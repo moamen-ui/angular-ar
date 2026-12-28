@@ -1,0 +1,1 @@
+import{t as M}from"./chunk-xZ_RW54B.js";import"./main-VURD3Y3Y.js";export{M as NameEditorComponent};

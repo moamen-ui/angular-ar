@@ -1,0 +1,25 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">النمط الخاطئ: ضبط NgModule.id على module.id</h1>
+  </div>
+    </header>
+    <p>استخدام <code>module.id</code> بوصفه <code>id</code> لـ NgModule نمط خاطئ شائع، وعلى الأرجح لا يؤدي غرضًا مفيدًا في شيفرتك.</p>
+<p>يمكن التصريح عن وحدات NgModule مع <code>id</code>:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/NgModule">NgModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  id: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'my_module'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div><p>يجعل التصريح عن <code>id</code> وحدةَ NgModule متاحة للبحث عنها عبر العملية <a href="api/core/getNgModuleById"><code>getNgModuleById()</code></a>. نادرًا ما تُستخدم هذه الوظيفة، وغالبًا في سيناريوهات حزم (bundling) محددة جدًا عند تحميل وحدات NgModule تحميلًا كسولًا دون الحصول على مراجع مباشرة إليها. في معظم شيفرة Angular، ينبغي استخدام <code>import()</code> الديناميكي في ES (<code>import(&#39;./path/to/module&#39;)</code>) بدلًا من ذلك، لأنه يوفّر مرجعًا مباشرًا إلى NgModule المُحمَّل دون الحاجة إلى أثر جانبي لتسجيل عام.</p>
+<p>إذا كنت لا تستخدم <a href="api/core/getNgModuleById"><code>getNgModuleById</code></a>، فلست بحاجة إلى توفير <code>id</code> لوحدات NgModule. ولتوفيره عيب كبير: إذ يجعل NgModule غير قابل لإزالة الشيفرة غير المستخدمة (tree shaking)، وقد يؤثر ذلك في حجم الحزمة.</p>
+<p>وعلى وجه الخصوص، ينتج نمط تحديد <code>id: module.id</code> عن سوء فهم لـ <a href="api/core/NgModule#id"><code>@NgModule.id</code></a>. ففي الإصدارات الأقدم من Angular، كان من الضروري أحيانًا تضمين الخاصية <code>moduleId: module.id</code> في البيانات الوصفية (metadata) لـ <a href="api/core/Component"><code>@Component</code></a>.</p>
+
+  <h2 id="debugging-the-error">
+    <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تصحيح الخطأ">تصحيح الخطأ</a>
+  </h2>
+  <p>يمكنك إزالة التصريح <code>id: module.id</code> من وحدات NgModule. يتجاهل المصرِّف هذا التصريح ويُصدر هذا التحذير بدلًا من ذلك.</p>

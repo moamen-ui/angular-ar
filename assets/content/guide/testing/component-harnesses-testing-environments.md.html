@@ -1,0 +1,101 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">إضافة دعم أدوات التسخير لبيئات اختبار إضافية</h1>
+  </div>
+    </header>
+    
+  <h2 id="before-you-start">
+    <a href="#before-you-start" class="docs-anchor" tabindex="-1" aria-label="رابط إلى قبل أن تبدأ">قبل أن تبدأ</a>
+  </h2>
+  
+      <div class="docs-alert docs-alert-tip">
+        <p><strong>نصيحة:</strong> يفترض هذا الدليل أنك قرأت <a href="guide/testing/component-harnesses-overview">دليل النظرة العامة على أدوات تسخير المكوّنات</a> (component harnesses). اقرأه أولًا إن لم يسبق لك استخدام أدوات تسخير المكوّنات.</p>
+      </div>
+      
+  <h3 id="when-does-adding-support-for-a-test-environment-make-sense">
+    <a href="#when-does-adding-support-for-a-test-environment-make-sense" class="docs-anchor" tabindex="-1" aria-label="رابط إلى متى تكون إضافة دعم لبيئة اختبار منطقية؟">متى تكون إضافة دعم لبيئة اختبار منطقية؟</a>
+  </h3>
+  <p>لاستخدام أدوات تسخير المكوّنات في البيئتين التاليتين، يمكنك استخدام البيئتين المدمجتين في Angular CDK:</p>
+
+  <ul class="docs-list">
+    <li>اختبارات الوحدة</li>
+<li>اختبارات WebDriver من طرف إلى طرف (end-to-end)</li>
+
+  </ul>
+  <p>لاستخدام بيئة اختبار مدعومة، اقرأ <a href="guide/testing/creating-component-harnesses">دليل إنشاء أدوات تسخير لمكوّناتك</a>.</p>
+<p>وبخلاف ذلك، لإضافة دعم لبيئات أخرى، تحتاج إلى تعريف كيفية التفاعل مع عنصر DOM وكيف تعمل تفاعلات DOM في بيئتك. تابع القراءة لمعرفة المزيد.</p>
+
+  <h3 id="cdk-installation">
+    <a href="#cdk-installation" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تثبيت CDK">تثبيت CDK</a>
+  </h3>
+  <p><a href="https://material.angular.dev/cdk/categories" target="_blank">Component Dev Kit (CDK)</a> هي مجموعة من اللبنات السلوكية الأساسية لبناء المكوّنات. لاستخدام أدوات تسخير المكوّنات، ثبّت أولًا <code>@angular/cdk</code> من npm. يمكنك فعل ذلك من الطرفية باستخدام Angular CLI:</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> add</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @angular/cdk</span></span></code></pre>
+  </div>
+  <h2 id="creating-a-testelement-implementation">
+    <a href="#creating-a-testelement-implementation" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء تنفيذ لـ TestElement">إنشاء تنفيذ لـ <code>TestElement</code></a>
+  </h2>
+  <p>يجب على كل بيئة اختبار أن تعرّف تنفيذًا لـ <a href="api/cdk/testing/TestElement"><code>TestElement</code></a>. الواجهة (interface) <a href="api/cdk/testing/TestElement"><code>TestElement</code></a> هي تمثيل لعنصر DOM لا يرتبط ببيئة بعينها. فهي تمكّن أدوات التسخير من التفاعل مع عناصر DOM أيًّا كانت البيئة التي تعمل فيها. ولأن بعض البيئات لا تدعم التفاعل مع عناصر DOM بشكل متزامن (مثل WebDriver)، فإن جميع دوال <a href="api/cdk/testing/TestElement"><code>TestElement</code></a> غير متزامنة، وتعيد <code>Promise</code> تحمل نتيجة العملية.</p>
+<p>توفّر <a href="api/cdk/testing/TestElement"><code>TestElement</code></a> عددًا من الدوال للتفاعل مع عنصر DOM الذي تمثّله، مثل <code>blur()</code> و<code>click()</code> و<code>getAttribute()</code> وغيرها. راجع <a href="api/cdk/testing/TestElement">صفحة مرجع الواجهة البرمجية الخاصة بـ TestElement</a> للاطلاع على القائمة الكاملة للدوال.</p>
+<p>تتكون الواجهة <a href="api/cdk/testing/TestElement"><code>TestElement</code></a> في معظمها من دوال تشبه الدوال المتاحة في <code>HTMLElement</code>. وتوجد دوال مماثلة في معظم بيئات الاختبار، ما يجعل تنفيذ الدوال يسيرًا إلى حد بعيد. غير أن هناك فرقًا مهمًا ينبغي ملاحظته عند تنفيذ الدالة <code>sendKeys</code>، وهو أن رموز المفاتيح في التعداد (enum) <a href="api/cdk/testing/TestKey"><code>TestKey</code></a> تختلف على الأرجح عن رموز المفاتيح المستخدمة في بيئة الاختبار. وعلى مؤلفي البيئات أن يحافظوا على جدول يربط رموز <a href="api/cdk/testing/TestKey"><code>TestKey</code></a> بالرموز المستخدمة في بيئة الاختبار المعنية.</p>
+<p>ويمثّل التنفيذان <a href="api/cdk/testing/testbed/UnitTestElement">UnitTestElement</a> و<a href="api/cdk/testing/selenium-webdriver/SeleniumWebDriverElement">SeleniumWebDriverElement</a> في Angular CDK مثالين جيدين على تنفيذ هذه الواجهة.</p>
+
+  <h2 id="creating-a-harnessenvironment-implementation">
+    <a href="#creating-a-harnessenvironment-implementation" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء تنفيذ لـ HarnessEnvironment">إنشاء تنفيذ لـ <code>HarnessEnvironment</code></a>
+  </h2>
+  <p>يستخدم كُتّاب الاختبارات <a href="api/cdk/testing/HarnessEnvironment"><code>HarnessEnvironment</code></a> لإنشاء نسخ من أدوات تسخير المكوّنات لاستخدامها في الاختبارات. <a href="api/cdk/testing/HarnessEnvironment"><code>HarnessEnvironment</code></a> صنف مجرد يجب توسيعه لإنشاء صنف فرعي ملموس للبيئة الجديدة. وعند دعم بيئة اختبار جديدة، أنشئ صنفًا فرعيًا من <a href="api/cdk/testing/HarnessEnvironment"><code>HarnessEnvironment</code></a> يضيف تنفيذات ملموسة لجميع الأعضاء المجردة.</p>
+<p>لـ <a href="api/cdk/testing/HarnessEnvironment"><code>HarnessEnvironment</code></a> معامِل نوع عام (generic): <code>HarnessEnvironment&lt;E&gt;</code>. ويمثّل هذا المعامِل <code>E</code> نوع العنصر الخام في البيئة. فعلى سبيل المثال، هذا المعامِل هو Element في بيئات اختبارات الوحدة.</p>
+<p>وفيما يلي الدوال المجردة التي يجب تنفيذها:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الدالة</th>
+<th align="left">الوصف</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>abstract getDocumentRoot(): E</code></td>
+<td align="left">تحصل على العنصر الجذر للبيئة (مثل <code>document.body</code>).</td>
+</tr>
+<tr>
+<td align="left"><code>abstract createTestElement(element: E): TestElement</code></td>
+<td align="left">تنشئ <a href="api/cdk/testing/TestElement"><code>TestElement</code></a> للعنصر الخام المعطى.</td>
+</tr>
+<tr>
+<td align="left"><code>abstract createEnvironment(element: E): HarnessEnvironment</code></td>
+<td align="left">تنشئ <a href="api/cdk/testing/HarnessEnvironment"><code>HarnessEnvironment</code></a> جذرها العنصر الخام المعطى.</td>
+</tr>
+<tr>
+<td align="left"><code>abstract getAllRawElements(selector: string): Promise&lt;E[]&gt;</code></td>
+<td align="left">تحصل على جميع العناصر الخام تحت العنصر الجذر للبيئة التي تطابق المحدِّد المعطى.</td>
+</tr>
+<tr>
+<td align="left"><code>abstract forceStabilize(): Promise&lt;void&gt;</code></td>
+<td align="left">تحصل على <code>Promise</code> تُحسم حين يستقر <a href="api/core/NgZone"><code>NgZone</code></a>. وإضافةً إلى ذلك، تأمر <a href="api/core/NgZone"><code>NgZone</code></a> بالاستقرار عند الاقتضاء (مثل استدعاء <a href="api/core/testing/flush"><code>flush()</code></a> في اختبار <a href="api/core/testing/fakeAsync"><code>fakeAsync</code></a>).</td>
+</tr>
+<tr>
+<td align="left"><code>abstract waitForTasksOutsideAngular(): Promise&lt;void&gt;</code></td>
+<td align="left">تحصل على <code>Promise</code> تُحسم حين تستقر المنطقة (zone) الأم لـ <a href="api/core/NgZone"><code>NgZone</code></a>.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>وإضافةً إلى تنفيذ الدوال الناقصة، ينبغي أن يوفّر هذا الصنف طريقة تتيح لكُتّاب الاختبارات الحصول على نسخ من <a href="api/cdk/testing/ComponentHarness"><code>ComponentHarness</code></a>. ينبغي لك أن تعرّف دالة بناء محمية (protected constructor) وأن توفّر دالة ثابتة (static) باسم <code>loader</code> تُرجع نسخة من <a href="api/cdk/testing/HarnessLoader"><code>HarnessLoader</code></a>. ويتيح هذا لكُتّاب الاختبارات كتابة شيفرة مثل: <code>SomeHarnessEnvironment.loader().getHarness(...)</code>. وبحسب احتياجات البيئة المعنية، قد يوفّر الصنف عدة دوال ثابتة مختلفة أو يشترط تمرير وسائط. (فمثلًا تأخذ الدالة <code>loader</code> في <a href="api/cdk/testing/testbed/TestbedHarnessEnvironment"><code>TestbedHarnessEnvironment</code></a> وسيطًا من النوع <a href="api/core/testing/ComponentFixture"><code>ComponentFixture</code></a>، ويوفّر الصنف دوال ثابتة إضافية تُسمى <code>documentRootLoader</code> و<code>harnessForFixture</code>).</p>
+<p>ويمثّل التنفيذان <a href="api/cdk/testing/testbed/TestbedHarnessEnvironment"><code>TestbedHarnessEnvironment</code></a> و<a href="api/cdk/testing/selenium-webdriver/SeleniumWebDriverHarnessEnvironment">SeleniumWebDriverHarnessEnvironment</a> في Angular CDK مثالين جيدين على تنفيذ هذه الواجهة.</p>
+
+  <h2 id="handling-auto-change-detection">
+    <a href="#handling-auto-change-detection" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التعامل مع كشف التغييرات التلقائي">التعامل مع كشف التغييرات التلقائي</a>
+  </h2>
+  <p>لدعم <a href="api/cdk/testing/manualChangeDetection"><code>manualChangeDetection</code></a> وواجهات برمجية المتوازية، ينبغي أن تثبّت بيئتك معالجًا لحالة كشف التغييرات التلقائي.</p>
+<p>عندما تريد بيئتك البدء في معالجة حالة كشف التغييرات التلقائي، يمكنها استدعاء <code>handleAutoChangeDetectionStatus(handler)</code>. وستتلقى دالة المعالج كائن <a href="api/cdk/testing/AutoChangeDetectionStatus"><code>AutoChangeDetectionStatus</code></a> له خاصيتان هما <code>isDisabled</code> و<code>onDetectChangesNow()</code>. راجع <a href="api/cdk/testing/AutoChangeDetectionStatus">صفحة مرجع الواجهة البرمجية الخاصة بـ AutoChangeDetectionStatus</a> لمزيد من المعلومات.
+وإذا أرادت بيئتك التوقف عن معالجة حالة كشف التغييرات التلقائي، فيمكنها استدعاء <a href="api/cdk/testing/stopHandlingAutoChangeDetectionStatus"><code>stopHandlingAutoChangeDetectionStatus()</code></a>.</p>

@@ -1,0 +1,112 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">الرسوم المتحركة القابلة لإعادة الاستخدام</h1>
+  </div>
+    </header>
+    
+      <div class="docs-alert docs-alert-important">
+        <p><strong>مهم:</strong> حزمة <code>@angular/animations</code> أصبحت الآن مهملة (deprecated). يوصي فريق Angular باستخدام CSS الأصلية مع <code>animate.enter</code> و<code>animate.leave</code> للرسوم المتحركة في كل الشيفرة الجديدة. تعرّف على المزيد في <a href="guide/animations">دليل الرسوم المتحركة</a> الجديد الخاص بالدخول والخروج. راجع أيضًا <a href="guide/animations/migration">الترحيل من حزمة الرسوم المتحركة في Angular</a> لتعرف كيف تبدأ الترحيل إلى رسوم CSS المتحركة الخالصة في تطبيقاتك.</p>
+      </div>
+      <p>يقدّم هذا الموضوع أمثلة على كيفية إنشاء رسوم متحركة قابلة لإعادة الاستخدام.</p>
+
+  <h2 id="create-reusable-animations">
+    <a href="#create-reusable-animations" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء رسوم متحركة قابلة لإعادة الاستخدام">إنشاء رسوم متحركة قابلة لإعادة الاستخدام</a>
+  </h2>
+  <p>لإنشاء رسم متحرك قابل لإعادة الاستخدام، استخدم الدالة <a href="api/animations/animation"><code>animation()</code></a> لتعريف رسم متحرك في ملف <code>.ts</code> منفصل، وصرّح بتعريف هذا الرسم كمتغير <code>const</code> مُصدَّر.
+ويمكنك بعد ذلك استيراد هذا الرسم وإعادة استخدامه في مكوّنات (components) تطبيقك باستخدام الدالة <a href="api/animations/useAnimation"><code>useAnimation()</code></a>.</p>
+<div class="docs-code" path="adev/src/content/examples/animations/src/app/animations.1.ts" header="animations.ts">
+    <div class="docs-code-header"><h3>animations.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {animation, style, animate, trigger, transition, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/animations/useAnimation">useAnimation</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/animations'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> transitionAnimation</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> animation</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">([</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    height: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'{{ height }}'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    opacity: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'{{ opacity }}'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    backgroundColor: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'{{ backgroundColor }}'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'{{ time }}'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]);</span></span></code></pre>
+  </div><p>في مقتطف الشيفرة السابق، صار <code>transitionAnimation</code> قابلًا لإعادة الاستخدام بالتصريح به كمتغير مُصدَّر.</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> تُستبدل المُدخلات <code>height</code> و<code>opacity</code> و<code>backgroundColor</code> و<code>time</code> أثناء وقت التشغيل.</p>
+      </div>
+      <p>يمكنك أيضًا تصدير جزء من رسم متحرك.
+على سبيل المثال، يصدّر المقتطف التالي مشغّل الرسوم المتحركة <code>trigger</code>.</p>
+<div class="docs-code" path="adev/src/content/examples/animations/src/app/animations.1.ts" header="animations.ts">
+    <div class="docs-code-header"><h3>animations.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {animation, style, animate, trigger, transition, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/animations/useAnimation">useAnimation</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/animations'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> triggerAnimation</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> trigger</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'openClose'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'open =&gt; closed'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/animations/useAnimation">useAnimation</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(transitionAnimation, {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      params: {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        height: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        opacity: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        backgroundColor: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'red'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        time: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'1s'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]);</span></span></code></pre>
+  </div><p>بعد ذلك، يمكنك استيراد متغيرات الرسوم المتحركة القابلة لإعادة الاستخدام إلى صنف مكوّنك.
+على سبيل المثال، يستورد مقتطف الشيفرة التالي المتغير <code>transitionAnimation</code> ويستخدمه عبر الدالة <a href="api/animations/useAnimation"><code>useAnimation()</code></a>.</p>
+<div class="docs-code" path="adev/src/content/examples/animations/src/app/open-close.3.ts" header="open-close.ts">
+    <div class="docs-code-header"><h3>open-close.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, input} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {transition, trigger, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/animations/useAnimation">useAnimation</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/animations/AnimationEvent">AnimationEvent</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/animations'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {transitionAnimation} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> './animations'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-open-close-reusable'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  animations: [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    trigger</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'openClose'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'open =&gt; closed'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">        </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/animations/useAnimation">useAnimation</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(transitionAnimation, {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          params: {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">            height: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">            opacity: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">            backgroundColor: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'red'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">            time: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'1s'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        }),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      ]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  templateUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'open-close.html'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  styleUrls: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'open-close.css'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span></code></pre>
+  </div>
+  <h2 id="more-on-angular-animations">
+    <a href="#more-on-angular-animations" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المزيد عن رسوم Angular المتحركة">المزيد عن رسوم Angular المتحركة</a>
+  </h2>
+  <p>قد يهمك أيضًا ما يلي:</p>
+
+    <nav class="docs-pill-row">
+      
+    <a class="docs-pill" href="guide/legacy-animations">
+      مقدمة إلى رسوم Angular المتحركة
+    </a>
+    
+    <a class="docs-pill" href="guide/legacy-animations/transition-and-triggers">
+      الانتقالات والمشغّلات
+    </a>
+    
+    <a class="docs-pill" href="guide/legacy-animations/complex-sequences">
+      تسلسلات الرسوم المتحركة المعقدة
+    </a>
+    
+    <a class="docs-pill" href="guide/routing/route-transition-animations">
+      رسوم انتقال المسارات المتحركة
+    </a>
+    
+    <a class="docs-pill" href="guide/animations/migration">
+      الترحيل إلى رسوم CSS المتحركة الأصلية
+    </a>
+    
+
+    </nav>
+    

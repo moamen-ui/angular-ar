@@ -1,0 +1,119 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">حدود الأخطاء باستخدام <code>@boundary</code></h1>
+  </div>
+    </header>
+    
+      <div class="docs-alert docs-alert-important">
+        <p><strong>مهم:</strong> <code>@boundary</code> في مرحلة <a href="reference/releases#developer-preview">معاينة للمطورين</a>.</p>
+      </div>
+      <p>تدعم قوالب Angular حدود الأخطاء (error boundaries) لمعالجة أخطاء وقت التشغيل التي تقع أثناء العرض وكشف التغييرات (change detection) معالجةً سلسة.</p>
+<p>تمنع حدود الأخطاء أن يؤدي إخفاق مكوّن (component) واحد إلى انهيار التطبيق بأكمله، وتوفر طريقة لعرض واجهة مستخدم احتياطية للمستخدم.</p>
+
+  <h2 id="catching-errors-with-boundary-and-error">
+    <a href="#catching-errors-with-boundary-and-error" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التقاط الأخطاء باستخدام @boundary و@error">التقاط الأخطاء باستخدام <code>@boundary</code> و<code>@error</code></a>
+  </h2>
+  <p>تغلّف كتلة <code>@boundary</code> قسمًا من قالبك. فإذا رمى أي مكوّن أو موجّه (directive) داخل هذا الحد خطأً أثناء التهيئة أو كشف التغييرات، فإن إطار العمل يلتقط الخطأ ويعرض كتلة <code>@error</code> بدلًا من ذلك.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@boundary {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-risky-component</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@error</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Something went wrong!&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h2 id="accessing-the-error-object">
+    <a href="#accessing-the-error-object" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الوصول إلى كائن الخطأ">الوصول إلى كائن الخطأ</a>
+  </h2>
+  <p>يمكنك الوصول إلى الخطأ الملتقط عبر المتغير الضمني <code>$error</code>:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@boundary {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-risky-component</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@error</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Error occurred: {{ $error.message }}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h2 id="resetting-the-boundary">
+    <a href="#resetting-the-boundary" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعادة ضبط الحد">إعادة ضبط الحد</a>
+  </h2>
+  <p>يمكنك محاولة إعادة عرض محتوى <code>@boundary</code> باستدعاء الدالة الضمنية <code>$reset</code> داخل كتلة <code>@error</code>. وعند استدعائها، تعيد ضبط حالة الحد وتحاول عرض المحتوى الأصلي من جديد.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@boundary {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-flaky-component</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@error</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Loading failed.&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (click)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"$reset()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Try again&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h2 id="conditional-error-handling-with-when">
+    <a href="#conditional-error-handling-with-when" class="docs-anchor" tabindex="-1" aria-label="رابط إلى معالجة الأخطاء المشروطة باستخدام when">معالجة الأخطاء المشروطة باستخدام <code>when</code></a>
+  </h2>
+  <p>يمكنك استخدام عبارات <code>when</code> لمعالجة أنواع محددة من الأخطاء بشروط، مما يتيح لك توفير واجهات مستخدم احتياطية مختلفة. ويقيّم Angular هذا الشرط عندما يلتقط خطأً.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@boundary {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-chart-dashboard</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@error</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">let</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> err; reset </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> $reset; when </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">isRenderError</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(err)) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Network issue. Check your connection.&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (click)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"reset()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Retry&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@error</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;An unexpected error occurred: {{ $error.message }}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>رتّب كتل <code>@error</code> من الأكثر تحديدًا إلى الأقل تحديدًا، لأن Angular يقيّم عبارات <code>when</code> بالترتيب ويستخدم أول عبارة قيمتها true. وتعمل كتلة <code>@error</code> الأخيرة التي ليس فيها عبارة <code>when</code> بديلًا احتياطيًا يلتقط كل ما تبقى.</p>
+
+  <h2 id="global-error-handler-integration">
+    <a href="#global-error-handler-integration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التكامل مع معالج الأخطاء العام">التكامل مع معالج الأخطاء العام</a>
+  </h2>
+  <p>عندما يلتقط أحد الحدود خطأً، يظل بإمكان Angular إخطار <a href="api/core/ErrorHandler"><code>ErrorHandler</code></a> العام. ويمكنك تنفيذ الخطّاف (hook) الاختياري <code>onViewError</code> في <a href="api/core/ErrorHandler"><code>ErrorHandler</code></a> المخصص لديك لتسجيل هذه الأخطاء الملتقطة في خدمة تتبع الأخطاء التي تستخدمها.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Injectable">Injectable</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyErrorHandler</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> implements</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/ErrorHandler">ErrorHandler</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  handleError</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">error</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> any</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> void</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // Handle uncaught errors</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  onViewError</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">error</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Error</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">details</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/ErrorDetails">ErrorDetails</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> void</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // Handle errors caught by a @boundary</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">warn</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Caught by boundary:'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, details.boundary);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    myErrorTrackingService.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(error);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+      <div class="docs-alert docs-alert-important">
+        <p><strong>مهم:</strong> إذا رمت كتلة <code>@error</code> نفسها خطأً، فإن الخطأ ينتشر إلى <code>@boundary</code> الخارجية التالية، وإلا فإن Angular يعامله على أنه خطأ غير معالَج في التطبيق.</p>
+      </div>
+      
+  <h2 id="content-projection">
+    <a href="#content-projection" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إسقاط المحتوى">إسقاط المحتوى</a>
+  </h2>
+  <p>إذا كان مكوّنك يستخدم <a href="guide/components/content-projection">إسقاط المحتوى</a> (content projection)، فإن تغليف <code>&lt;ng-content&gt;</code> داخل <code>@boundary</code> لا يلتقط الأخطاء الصادرة عن المحتوى المُسقَط. فهذا المحتوى ينتمي إلى العرض (view) الذي يصرّح عنه، لا إلى عرض المكوّن المستقبِل.</p>
+<p>فمثلًا، المكوّن المغلِّف ذو القالب التالي لا يلتقط أخطاء المكوّنات المُسقَطة فيه:</p>
+<div class="docs-code docs-code-avoid">
+    <div class="docs-code-header"><span class="docs-code-header-style ">تجنّب</span></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@boundary {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">ng-content</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@error</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Something went wrong!&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>لالتقاط تلك الأخطاء، غلّف المكوّن المغلِّف ومحتواه المُسقَط داخل <code>@boundary</code> في القالب الأب:</p>
+<div class="docs-code docs-code-prefer">
+    <div class="docs-code-header"><span class="docs-code-header-style ">يُفضَّل</span></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@boundary {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-wrapper</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-risky-component</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-wrapper</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@error</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Something went wrong!&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h2 id="dynamic-views-and-programmatic-error-handling">
+    <a href="#dynamic-views-and-programmatic-error-handling" class="docs-anchor" tabindex="-1" aria-label="رابط إلى العروض الديناميكية ومعالجة الأخطاء برمجيًا">العروض الديناميكية ومعالجة الأخطاء برمجيًا</a>
+  </h2>
+  <p>لا تقتصر معالجة الأخطاء على صياغة القوالب. فإذا كنت تنشئ مكوّنات أو عروضًا مضمّنة بشكل ديناميكي، يمكنك استخدام الخيار <code>onError</code> لمعالجة الأخطاء. راجع قسم <a href="guide/components/programmatic-rendering#handling-rendering-errors">معالجة أخطاء العرض</a> في دليل العرض البرمجي لمزيد من المعلومات.</p>

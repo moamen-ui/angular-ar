@@ -1,0 +1,105 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">استخدام Tailwind CSS مع Angular</h1>
+  </div>
+    </header>
+    <p><a href="https://tailwindcss.com/" target="_blank">Tailwind CSS</a> إطار عمل (framework) لـ CSS يقوم على الأصناف المساعِدة (utility-first)، ويمكن استخدامه لبناء مواقع حديثة من دون مغادرة HTML. سيرشدك هذا الدليل خلال إعداد Tailwind CSS في مشروع Angular الخاص بك.</p>
+
+  <h2 id="automated-setup-with-ng-add">
+    <a href="#automated-setup-with-ng-add" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الإعداد الآلي باستخدام ng add">الإعداد الآلي باستخدام <code>ng add</code></a>
+  </h2>
+  <p>يوفر Angular CLI طريقة مبسّطة لدمج Tailwind CSS في مشروعك باستخدام الأمر <code>ng add</code>. يثبّت هذا الأمر الحزم اللازمة تلقائيًا، ويضبط Tailwind CSS، ويحدّث إعدادات البناء (build) في مشروعك.</p>
+<p>أولًا، انتقل في الطرفية إلى المجلد الجذر لمشروع Angular ونفّذ الأمر التالي:</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> add</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> tailwindcss</span></span></code></pre>
+  </div><p>ينفّذ هذا الأمر الإجراءات التالية:</p>
+
+  <ul class="docs-list">
+    <li>يثبّت <code>tailwindcss</code> والتبعيات النظيرة (peer dependencies) له.</li>
+<li>يضبط المشروع لاستخدام Tailwind CSS.</li>
+<li>يضيف عبارة <code>@import</code> الخاصة بـ Tailwind CSS إلى ملفات الأنماط لديك.</li>
+
+  </ul>
+  <p>بعد تنفيذ <code>ng add tailwindcss</code>، يمكنك البدء فورًا باستخدام أصناف Tailwind المساعِدة في قوالب مكوّناتك.</p>
+
+  <h2 id="manual-setup-alternative-method">
+    <a href="#manual-setup-alternative-method" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الإعداد اليدوي (طريقة بديلة)">الإعداد اليدوي (طريقة بديلة)</a>
+  </h2>
+  <p>إذا كنت تفضل إعداد Tailwind CSS يدويًا، فاتبع الخطوات التالية:</p>
+
+  <h3 id="1-create-an-angular-project">
+    <a href="#1-create-an-angular-project" class="docs-anchor" tabindex="-1" aria-label="رابط إلى 1. أنشئ مشروع Angular">1. أنشئ مشروع Angular</a>
+  </h3>
+  <p>أولًا، أنشئ مشروع Angular جديدًا إن لم يكن لديك مشروع مُعدّ بالفعل.</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> new</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> my-project</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">cd</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> my-project</span></span></code></pre>
+  </div>
+  <h3 id="2-install-tailwind-css">
+    <a href="#2-install-tailwind-css" class="docs-anchor" tabindex="-1" aria-label="رابط إلى 2. ثبّت Tailwind CSS">2. ثبّت Tailwind CSS</a>
+  </h3>
+  <p>بعد ذلك، افتح طرفية في المجلد الجذر لمشروع Angular ونفّذ الأمر التالي لتثبيت Tailwind CSS والتبعيات النظيرة له:</p>
+<div class="docs-code-multifile" style="display: none">
+    <div class="docs-code shell" header="npm">
+    <div class="docs-code-header"><h3>npm</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> install</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> tailwindcss</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @tailwindcss/postcss</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> postcss</span></span></code></pre>
+  </div><div class="docs-code shell" header="yarn">
+    <div class="docs-code-header"><h3>yarn</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">yarn</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> add</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> tailwindcss</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @tailwindcss/postcss</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> postcss</span></span></code></pre>
+  </div><div class="docs-code shell" header="pnpm">
+    <div class="docs-code-header"><h3>pnpm</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">pnpm</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> add</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> tailwindcss</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @tailwindcss/postcss</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> postcss</span></span></code></pre>
+  </div><div class="docs-code shell" header="bun">
+    <div class="docs-code-header"><h3>bun</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">bun</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> add</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> tailwindcss</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @tailwindcss/postcss</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> postcss</span></span></code></pre>
+  </div>
+    </div>
+  <h3 id="3-configure-postcss-plugins">
+    <a href="#3-configure-postcss-plugins" class="docs-anchor" tabindex="-1" aria-label="رابط إلى 3. اضبط إضافات PostCSS">3. اضبط إضافات PostCSS</a>
+  </h3>
+  <p>بعد ذلك، أضف ملف <code>.postcssrc.json</code> في المجلد الجذر للمشروع.
+وأضف الإضافة <code>@tailwindcss/postcss</code> إلى إعدادات PostCSS لديك.</p>
+<div class="docs-code" header=".postcssrc.json">
+    <div class="docs-code-header"><h3>.postcssrc.json</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "plugins"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "@tailwindcss/postcss"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {}</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h3 id="4-import-tailwind-css">
+    <a href="#4-import-tailwind-css" class="docs-anchor" tabindex="-1" aria-label="رابط إلى 4. استورد Tailwind CSS">4. استورد Tailwind CSS</a>
+  </h3>
+  <p>أضف <code>@import</code> إلى <code>./src/styles.css</code> لاستيراد Tailwind CSS.</p>
+<div class="docs-code" header="src/styles.css">
+    <div class="docs-code-header"><h3>src/styles.css</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@import</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'tailwindcss'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
+  </div><p>إذا كنت تستخدم SCSS، فأضف <code>@use</code> إلى <code>./src/styles.scss</code>.</p>
+<div class="docs-code" header="src/styles.scss">
+    <div class="docs-code-header"><h3>src/styles.scss</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@use</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'tailwindcss'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
+  </div>
+  <h3 id="5-start-using-tailwind-in-your-project">
+    <a href="#5-start-using-tailwind-in-your-project" class="docs-anchor" tabindex="-1" aria-label="رابط إلى 5. ابدأ باستخدام Tailwind في مشروعك">5. ابدأ باستخدام Tailwind في مشروعك</a>
+  </h3>
+  <p>يمكنك الآن البدء باستخدام أصناف Tailwind المساعِدة في قوالب مكوّناتك لتنسيق تطبيقك. شغّل عملية البناء باستخدام <code>ng serve</code>، ومن المفترض أن ترى العنوان منسقًا.</p>
+<p>على سبيل المثال، يمكنك إضافة ما يلي إلى ملف <code>app.html</code> لديك:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h1</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"text-3xl font-bold underline"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Hello world!&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div>
+  <h2 id="additional-resources">
+    <a href="#additional-resources" class="docs-anchor" tabindex="-1" aria-label="رابط إلى موارد إضافية">موارد إضافية</a>
+  </h2>
+  
+  <ul class="docs-list">
+    <li><a href="https://tailwindcss.com/docs" target="_blank">توثيق Tailwind CSS</a></li>
+
+  </ul>
+  

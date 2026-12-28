@@ -1,0 +1,48 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">أدوات الاختبار الخاصة بـ Zone.js</h1>
+  </div>
+    </header>
+    <p>يصف هذا الدليل أدوات الاختبار التي تُستخدم أساسًا لإدارة المهام غير المتزامنة (async) والتحكم فيها داخل اختبارات الوحدة. وهذه الأدوات هي في جوهرها أدوات الساعة المحاكاة الخاصة بـ Zone.js، وهي مهمة خصوصًا للتحكم في تدفق العمليات غير المتزامنة داخل الاختبارات.</p>
+<p>للاطلاع على أدوات اختبار Angular العامة، ومنها <a href="api/core/testing/TestBed"><code>TestBed</code></a> و<a href="api/core/testing/ComponentFixture"><code>ComponentFixture</code></a>، راجع دليل <a href="guide/testing/utility-apis">واجهات برمجية لأدوات الاختبار</a>.</p>
+<p>فيما يلي ملخص للدوال الخاصة بـ Zone.js:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الدالة</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><a href="api/core/testing/waitForAsync"><code>waitForAsync</code></a></td>
+<td align="left">تتتبّع المهام غير المتزامنة ولا تُنهي الاختبارات إلا حين لا يبقى في منطقة الاختبار (test zone) أي مهام صغيرة (microtasks) أو مهام كبيرة (macrotasks).</td>
+</tr>
+<tr>
+<td align="left"><a href="api/core/testing/fakeAsync"><code>fakeAsync</code></a></td>
+<td align="left">تشغّل متن الاختبار (<code>it</code>) داخل <em>منطقة اختبار fakeAsync</em> خاصة، مما يتيح أسلوب برمجة خطيًّا في تدفق التحكم.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/core/testing/tick"><code>tick</code></a></td>
+<td align="left">تحاكي مرور الوقت واكتمال الأنشطة غير المتزامنة المعلّقة، وذلك بإفراغ طابورَي <em>المؤقتات</em> و_المهام الصغيرة_ داخل <em>منطقة اختبار fakeAsync</em>. وقد يستمتع القارئ الفضولي المتعمق بهذه التدوينة الطويلة، <a href="https://jakearchibald.com/2015/tasks-microtasks-queues-and-schedules" target="_blank">"<em>المهام والمهام الصغيرة والطوابير والجداول</em>"</a>. تقبل وسيطًا اختياريًا يقدّم الساعة الافتراضية بعدد المللي ثانية المحدد، فتُنجز الأنشطة غير المتزامنة المجدولة ضمن تلك المدة.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/core/testing/discardPeriodicTasks"><code>discardPeriodicTasks</code></a></td>
+<td align="left">تتخلص من أي مهام دورية (مثل <code>setInterval</code>) أُنشئت داخل Zone الخاصة بـ <a href="api/core/testing/fakeAsync"><code>fakeAsync</code></a>.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/core/testing/flushMicrotasks"><code>flushMicrotasks</code></a></td>
+<td align="left">حين ينتهي اختبار <a href="api/core/testing/fakeAsync"><code>fakeAsync()</code></a> وفيه <em>مهام صغيرة</em> معلّقة، مثل وعود (promises) لم تُحسم، يفشل الاختبار برسالة خطأ واضحة. <br /> وبوجه عام، ينبغي أن ينتظر الاختبار انتهاء المهام الصغيرة. وعندما يكون وجود مهام صغيرة معلّقة متوقعًا، استدعِ <a href="api/core/testing/flushMicrotasks"><code>flushMicrotasks</code></a> لإفراغ طابور <em>المهام الصغيرة</em> وتجنّب الخطأ.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  

@@ -1,0 +1,128 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">اشتقاق الحالة باستخدام الإشارات المرتبطة</h1>
+  </div>
+    </header>
+    <p>تعلّمت <a href="tutorials/signals/2-deriving-state-with-computed-signals">كيفية اشتقاق الحالة باستخدام الإشارات المحسوبة (computed signals)</a>، وأنشأت إشارة محسوبة باسم <code>notificationsEnabled</code> تتبع حالة المستخدم تلقائيًا. لكن ماذا لو أراد المستخدمون تعطيل الإشعارات يدويًا حتى وهم متصلون؟ هنا يأتي دور الإشارات المرتبطة (linked signals).</p>
+<p>الإشارات المرتبطة إشارات قابلة للكتابة تحافظ على اتصال تفاعلي بإشاراتها المصدر. وهي مثالية لإنشاء حالة تتبع عادةً عملية حسابية، لكن يمكن تجاوزها عند الحاجة.</p>
+<p>في هذا النشاط، ستتعلم كيف يختلف <a href="api/core/linkedSignal"><code>linkedSignal()</code></a> عن <a href="api/core/computed"><code>computed()</code></a> من خلال تحويل الإشارة المحسوبة <code>notificationsEnabled</code> في نظام حالة المستخدم السابق إلى إشارة مرتبطة قابلة للكتابة.</p>
+<hr />
+    <ol class="docs-steps">
+      
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="import-linkedsignal-function">
+    <a href="#import-linkedsignal-function" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استورد الدالة linkedSignal">استورد الدالة linkedSignal</a>
+  </h3>
+  
+      <p>أضف <a href="api/core/linkedSignal"><code>linkedSignal</code></a> إلى عبارات الاستيراد الموجودة.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Add linkedSignal to existing imports</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/computed">computed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/linkedSignal">linkedSignal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/ChangeDetectionStrategy">ChangeDetectionStrategy</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
+  </div>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="convert-computed-to-linkedsignal-with-the-same-expression">
+    <a href="#convert-computed-to-linkedsignal-with-the-same-expression" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حوّل computed إلى linkedSignal بالتعبير نفسه">حوّل computed إلى linkedSignal بالتعبير نفسه</a>
+  </h3>
+  
+      <p>استبدل الإشارة المحسوبة <code>notificationsEnabled</code> بإشارة linkedSignal تستخدم التعبير نفسه تمامًا:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Previously (from lesson 2):</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// notificationsEnabled = computed(() =&gt; this.userStatus() === 'online');</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Now with linkedSignal - same expression, but writable:</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">notificationsEnabled </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/linkedSignal">linkedSignal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">userStatus</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">===</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'online'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
+  </div><p>التعبير مطابق، لكن linkedSignal تنشئ إشارة قابلة للكتابة. ستظل تتحدّث تلقائيًا عند تغيّر <code>userStatus</code>، ويمكنك أيضًا تعيين قيمتها يدويًا.</p>
+
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="add-a-method-to-manually-toggle-notifications">
+    <a href="#add-a-method-to-manually-toggle-notifications" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أضف دالة لتبديل الإشعارات يدويًا">أضف دالة لتبديل الإشعارات يدويًا</a>
+  </h3>
+  
+      <p>أضف دالة توضّح إمكانية الكتابة في الإشارات المرتبطة مباشرة:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toggleNotifications</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // This works with linkedSignal but would error with computed!</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.notificationsEnabled.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">set</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">notificationsEnabled</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">());</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>هذا هو الفرق الجوهري: الإشارات المحسوبة للقراءة فقط، أما الإشارات المرتبطة فيمكن تحديثها يدويًا مع احتفاظها باتصالها التفاعلي.</p>
+
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="update-the-template-to-add-manual-notification-control">
+    <a href="#update-the-template-to-add-manual-notification-control" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حدّث القالب لإضافة تحكم يدوي بالإشعارات">حدّث القالب لإضافة تحكم يدوي بالإشعارات</a>
+  </h3>
+  
+      <p>حدّث القالب لإضافة زر تبديل للإشعارات:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"status-info"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"notifications"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">strong</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Notifications:&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">strong</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    @if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">notificationsEnabled</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      Enabled</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@else</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      Disabled</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (click)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"toggleNotifications()"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"override-btn"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      @if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">notificationsEnabled</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        Disable</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@else</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        Enable</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  &lt;!-- existing message and working-hours divs remain --&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="observe-the-reactive-behavior">
+    <a href="#observe-the-reactive-behavior" class="docs-anchor" tabindex="-1" aria-label="رابط إلى راقب السلوك التفاعلي">راقب السلوك التفاعلي</a>
+  </h3>
+  
+      <p>اختبر السلوك الآن:</p>
+
+    <ol class="docs-ordered-list">
+      <li>غيّر حالة المستخدم، ولاحظ كيف تتحدّث <code>notificationsEnabled</code> تلقائيًا</li>
+<li>بدّل الإشعارات يدويًا، فيتجاوز ذلك القيمة المحسوبة</li>
+<li>غيّر الحالة مرة أخرى، فتعيد الإشارة المرتبطة مزامنة نفسها مع عمليتها الحسابية</li>
+
+    </ol>
+    <p>يبيّن هذا أن الإشارات المرتبطة تحافظ على اتصالها التفاعلي حتى بعد تعيين قيمتها يدويًا!</p>
+
+    </li>
+    
+    </ol>
+    <p>ممتاز! لقد تعلّمت الفروق الأساسية بين الإشارات المحسوبة والمرتبطة:</p>
+
+  <ul class="docs-list">
+    <li><strong>الإشارات المحسوبة</strong>: للقراءة فقط، ومشتقة دائمًا من إشارات أخرى</li>
+<li><strong>الإشارات المرتبطة</strong>: قابلة للكتابة، ويمكن أن تكون مشتقة وأن تُحدَّث يدويًا أيضًا</li>
+<li><strong>استخدم computed عندما</strong>: يجب أن تكون القيمة محسوبة دائمًا</li>
+<li><strong>استخدم linkedSignal عندما</strong>: تحتاج إلى حساب افتراضي يمكن تجاوزه</li>
+
+  </ul>
+  <p>في الدرس التالي، ستتعلم <a href="tutorials/signals/4-managing-async-data-with-signals">كيفية إدارة البيانات غير المتزامنة باستخدام الإشارات</a>!</p>

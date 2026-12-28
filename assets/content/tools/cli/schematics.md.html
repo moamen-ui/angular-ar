@@ -1,0 +1,126 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">توليد الشيفرة باستخدام مخططات التوليد</h1>
+  </div>
+    </header>
+    <p>مخطط التوليد (schematic) مولّد شيفرة يعتمد على القوالب (templates) ويدعم المنطق المعقد.
+وهو مجموعة من التعليمات لتحويل مشروع برمجي بتوليد الشيفرة أو تعديلها.
+تُحزَّم مخططات التوليد في مجموعات (collections) وتُثبَّت عبر npm.</p>
+<p>يمكن أن تكون مجموعة مخططات التوليد أداة قوية لإنشاء أي مشروع برمجي وتعديله وصيانته، لكنها مفيدة على وجه الخصوص لتخصيص مشاريع Angular بما يلائم الاحتياجات الخاصة بمؤسستك.
+فقد تستخدم مخططات التوليد مثلًا لتوليد أنماط واجهة مستخدم شائعة الاستخدام أو مكوّنات (components) محددة، باستخدام قوالب أو تخطيطات معرّفة مسبقًا.
+استخدم مخططات التوليد لفرض القواعد والاصطلاحات المعمارية، بما يجعل مشاريعك متسقة وقابلة للعمل معًا.</p>
+
+  <h2 id="schematics-for-the-angular-cli">
+    <a href="#schematics-for-the-angular-cli" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مخططات التوليد في Angular CLI">مخططات التوليد في Angular CLI</a>
+  </h2>
+  <p>مخططات التوليد جزء من منظومة Angular.
+يستخدم Angular CLI مخططات التوليد لتطبيق التحويلات على مشروع تطبيق ويب.
+ويمكنك تعديل هذه المخططات، وتعريف مخططات جديدة لأداء أمور مثل تحديث شيفرتك لإصلاح التغييرات الكاسرة في إحدى التبعيات مثلًا، أو لإضافة خيار إعداد جديد أو إطار عمل إلى مشروع موجود.</p>
+<p>تُشغَّل مخططات التوليد المضمَّنة في المجموعة <code>@schematics/angular</code> افتراضيًا بواسطة الأمرين <code>ng generate</code> و<code>ng add</code>.
+تحتوي الحزمة على مخططات مسمّاة تضبط الخيارات المتاحة في CLI للأوامر الفرعية للأمر <code>ng generate</code>، مثل <code>ng generate component</code> و<code>ng generate service</code>.
+والأوامر الفرعية للأمر <code>ng generate</code> اختصارات لمخططات التوليد المقابلة لها.
+لتحديد مخطط توليد معين، أو مجموعة من مخططات التوليد، وتنفيذه، استخدم الصياغة الطويلة:</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> my-schematic-collection:my-schematic-name</span></span></code></pre>
+  </div>
+  <h3 id="configuring-cli-schematics">
+    <a href="#configuring-cli-schematics" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ضبط مخططات CLI">ضبط مخططات CLI</a>
+  </h3>
+  <p>من بنية JSON (schema) المرتبطة بمخطط التوليد يعرف Angular CLI الخيارات المتاحة للأوامر والأوامر الفرعية، وهي التي تحدد القيم الافتراضية.
+ويمكن تجاوز هذه القيم الافتراضية بتمرير قيمة مختلفة للخيار في سطر الأوامر.
+راجع <a href="reference/configs/workspace-config">إعدادات مساحة العمل</a> لمعرفة كيفية تغيير القيم الافتراضية لخيارات التوليد في مساحة العمل الخاصة بك.</p>
+<p>تُجمع بنى JSON الخاصة بمخططات التوليد الافتراضية، التي تستخدمها CLI لتوليد المشاريع وأجزائها، في الحزمة <a href="https://github.com/angular/angular-cli/tree/main/packages/schematics/angular" target="_blank"><code>@schematics/angular</code></a>.
+وتصف بنية JSON الخيارات المتاحة في CLI لكل أمر فرعي من أوامر <code>ng generate</code>، كما تظهر في مُخرجات <code>--help</code>.</p>
+
+  <h3 id="automatic-formatting">
+    <a href="#automatic-formatting" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التنسيق التلقائي">التنسيق التلقائي</a>
+  </h3>
+  <p>إذا كان <a href="https://prettier.io/" target="_blank">Prettier</a> أو <a href="https://oxc.rs/docs/guide/usage/formatter.html" target="_blank">Oxfmt</a> مثبّتًا في مساحة العمل، تنسّق Angular CLI تلقائيًا أي ملفات تنشئها أو تعدّلها مخططات التوليد وعمليات الترحيل (migration) الخاصة بـ <code>ng update</code>.
+ولا تنسّق CLI إلا الملفات المتأثرة، وتترك جميع الملفات الأخرى دون مساس.</p>
+
+  <h2 id="developing-schematics-for-libraries">
+    <a href="#developing-schematics-for-libraries" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تطوير مخططات التوليد للمكتبات">تطوير مخططات التوليد للمكتبات</a>
+  </h2>
+  <p>بصفتك مطوّر مكتبة، يمكنك إنشاء مجموعاتك الخاصة من مخططات التوليد المخصصة لدمج مكتبتك مع Angular CLI.</p>
+
+  <ul class="docs-list">
+    <li>يتيح <em>مخطط الإضافة</em> (add schematic) للمطورين تثبيت مكتبتك في مساحة عمل Angular باستخدام <code>ng add</code></li>
+<li>يمكن لـ <em>مخططات الإنشاء</em> (generation schematics) أن تحدد للأوامر الفرعية للأمر <code>ng generate</code> كيفية تعديل المشاريع، وإضافة الإعدادات والسكربتات، وإنشاء هياكل العناصر المعرّفة في مكتبتك</li>
+<li>يمكن لـ <em>مخطط التحديث</em> (update schematic) أن يحدد للأمر <code>ng update</code> كيفية تحديث تبعيات مكتبتك والتكيف مع التغييرات الكاسرة عند إصدارك نسخة جديدة</li>
+
+  </ul>
+  <p>لمزيد من التفاصيل حول شكل هذه المخططات وكيفية إنشائها، راجع:</p>
+
+    <nav class="docs-pill-row">
+      
+    <a class="docs-pill" href="tools/cli/schematics-authoring">
+      تأليف مخططات التوليد
+    </a>
+    
+    <a class="docs-pill" href="tools/cli/schematics-for-libraries">
+      مخططات التوليد للمكتبات
+    </a>
+    
+
+    </nav>
+    
+  <h3 id="add-schematics">
+    <a href="#add-schematics" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مخططات الإضافة">مخططات الإضافة</a>
+  </h3>
+  <p>عادةً ما يُقدَّم <em>مخطط الإضافة</em> مع المكتبة، حتى يمكن إضافتها إلى مشروع موجود باستخدام <code>ng add</code>.
+يستخدم الأمر <code>add</code> مدير الحزم لديك لتنزيل التبعيات الجديدة، ويستدعي سكربت تثبيت منفَّذًا على شكل مخطط توليد.</p>
+<p>فمثلًا، يوجّه مخطط <a href="https://material.angular.dev/guide/schematics" target="_blank"><code>@angular/material</code></a> الأمرَ <code>add</code> إلى تثبيت Angular Material وإعدادها مع نظام السمات (theming)، وتسجيل مكوّنات ابتدائية جديدة يمكن إنشاؤها باستخدام <code>ng generate</code>.
+اطّلع على هذا المخطط بوصفه مثالًا ونموذجًا لمخطط الإضافة الخاص بك.</p>
+<p>كما تدعم مكتبات الشركاء والجهات الخارجية Angular CLI بمخططات إضافة.
+فمثلًا، يضيف <code>@ng-bootstrap/schematics</code> مكتبة <a href="https://ng-bootstrap.github.io" target="_blank">ng-bootstrap</a> إلى التطبيق، ويثبّت <code>@clr/angular</code> مكتبة <a href="https://clarity.design/documentation/get-started" target="_blank">Clarity من VMWare</a> ويعدّها.</p>
+<p>يمكن لـ <em>مخطط الإضافة</em> أيضًا أن يحدّث المشروع بتغييرات في الإعدادات، أو يضيف تبعيات إضافية (مثل polyfills)، أو ينشئ شيفرة إعداد خاصة بالحزمة.
+فمثلًا، يحوّل المخطط <code>@angular/pwa</code> تطبيقك إلى PWA بإضافة ملف بيان التطبيق (manifest) وعامل الخدمة (service worker).</p>
+
+  <h3 id="generation-schematics">
+    <a href="#generation-schematics" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مخططات الإنشاء">مخططات الإنشاء</a>
+  </h3>
+  <p>مخططات الإنشاء (generation schematics) هي تعليمات للأمر <code>ng generate</code>.
+تستخدم الأوامر الفرعية الموثَّقة مخططات الإنشاء الافتراضية في Angular، لكن يمكنك تحديد مخطط مختلف (بدلًا من الأمر الفرعي) لتوليد عنصر معرّف في مكتبتك.</p>
+<p>فمثلًا، يوفر Angular Material مخططات إنشاء لمكوّنات واجهة المستخدم التي تعرّفها.
+يستخدم الأمر التالي أحد هذه المخططات لعرض جدول <code>&lt;mat-table&gt;</code> من Angular Material مُعدّ مسبقًا بمصدر بيانات للفرز وتقسيم الصفحات.</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @angular/material:table</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> &lt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">component-nam</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">e</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span></code></pre>
+  </div>
+  <h3 id="update-schematics">
+    <a href="#update-schematics" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مخططات التحديث">مخططات التحديث</a>
+  </h3>
+  <p>يمكن استخدام الأمر <code>ng update</code> لتحديث تبعيات المكتبات في مساحة العمل لديك.
+إذا لم تمرّر أي خيارات أو استخدمت خيار المساعدة، يفحص الأمر مساحة العمل ويقترح المكتبات المراد تحديثها.</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> update</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">We</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> analyzed</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> your</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> package.json,</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> there</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> are</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> some</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> packages</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> to</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> update:</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    Name</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">                                      </span><a style="--shiki-light:#032F62;--shiki-dark:#9ECBFF" href="api/core/Version">Version</a><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">                     Command</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> to</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> update</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    --------------------------------------------------------------------------------</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    @angular/cdk</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">                       7.2.2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> -</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 7.3.1</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">           ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> update</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @angular/cdk</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    @angular/cli</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">                       7.2.3</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> -</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 7.3.0</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">           ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> update</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @angular/cli</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    @angular/core</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">                      7.2.2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> -</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 7.2.3</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">           ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> update</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @angular/core</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    @angular/material</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">                  7.2.2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> -</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 7.3.1</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">           ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> update</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @angular/material</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    rxjs</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">                                      6.3.3</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> -</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 6.4.0</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">           ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> update</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> rxjs</span></span></code></pre>
+  </div><p>إذا مرّرت للأمر مجموعة من المكتبات المراد تحديثها، فإنه يحدّث تلك المكتبات، وتبعيات الأقران (peer dependencies) الخاصة بها، وتبعيات الأقران التي تعتمد عليها.</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> إذا وُجد تعارض (على سبيل المثال، إذا تعذرت مطابقة تبعيات الأقران بنطاق <a href="https://semver.org" target="_blank">semver</a> بسيط)، فإن الأمر يُصدر خطأً ولا يغيّر شيئًا في مساحة العمل.</p>
+      </div>
+      <p>نوصي بألا تفرض تحديث جميع التبعيات بشكل افتراضي.
+جرّب أولًا تحديث تبعيات محددة.</p>
+<p>لمزيد من المعلومات حول آلية عمل الأمر <code>ng update</code>، راجع <a href="https://github.com/angular/angular-cli/blob/main/docs/specifications/update.md" target="_blank">أمر التحديث</a>.</p>
+<p>إذا أنشأت إصدارًا جديدًا من مكتبتك يتضمن تغييرات قد تكون كاسرة، يمكنك توفير <em>مخطط تحديث</em> يمكّن الأمر <code>ng update</code> من معالجة أي تغييرات من هذا النوع تلقائيًا في المشروع الذي يجري تحديثه.</p>
+<p>على سبيل المثال، لنفترض أنك تريد تحديث مكتبة Angular Material.</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> update</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @angular/material</span></span></code></pre>
+  </div><p>يحدّث هذا الأمر كلًّا من <code>@angular/material</code> وتبعيتها <code>@angular/cdk</code> في ملف <code>package.json</code> الخاص بمساحة العمل.
+وإذا احتوت أي من الحزمتين على مخطط تحديث يغطي الترحيل من الإصدار الحالي إلى إصدار جديد، فإن الأمر يشغّل ذلك المخطط على مساحة العمل.</p>

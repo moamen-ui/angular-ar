@@ -1,0 +1,458 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">التحميل المؤجل باستخدام <code>@defer</code></h1>
+  </div>
+    </header>
+    <p>العروض المؤجلة (deferrable views)، وتُعرف أيضًا بكتل <code>@defer</code>، تقلل حجم حزمة (bundle) تطبيقك الأولية عبر تأجيل تحميل الشيفرة غير الضرورية تمامًا للعرض الأولي للصفحة. وينتج عن ذلك غالبًا تحميل أولي أسرع وتحسّن في Core Web Vitals (CWV)، وبخاصة Largest Contentful Paint (LCP) وTime to First Byte (TTFB).</p>
+<p>لاستخدام هذه الميزة، يمكنك بأسلوب تصريحي تغليف جزء من قالبك (template) داخل كتلة @defer:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">large-component</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>تُفصل شيفرة أي مكوّنات (components) وموجّهات (directives) وأنابيب (pipes) داخل كتلة <code>@defer</code> في ملف JavaScript مستقل، ولا تُحمَّل إلا عند الحاجة، بعد عرض بقية القالب.</p>
+<p>تدعم العروض المؤجلة مجموعة متنوعة من المشغّلات (triggers) وخيارات الجلب المسبق، وكتلًا فرعية لإدارة حالات العنصر النائب والتحميل والخطأ.</p>
+
+  <h2 id="which-dependencies-are-deferred">
+    <a href="#which-dependencies-are-deferred" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ما التبعيات التي تُؤجَّل؟">ما التبعيات التي تُؤجَّل؟</a>
+  </h2>
+  <p>يمكن تأجيل المكوّنات والموجّهات والأنابيب وأي أنماط CSS خاصة بالمكوّنات عند تحميل التطبيق.</p>
+<p>لكي تُؤجَّل التبعيات (dependencies) داخل كتلة <code>@defer</code>، يجب أن تستوفي شرطين:</p>
+
+    <ol class="docs-ordered-list">
+      <li><strong>أن تكون مستقلة (standalone).</strong> لا يمكن تأجيل التبعيات غير المستقلة، وتظل تُحمَّل فورًا، حتى لو كانت داخل كتل <code>@defer</code>.</li>
+<li><strong>ألا يُشار إليها خارج كتل <code>@defer</code> في الملف نفسه.</strong> إذا أُشير إليها خارج كتلة <code>@defer</code> أو أُشير إليها في استعلامات ViewChild، فستُحمَّل التبعيات فورًا.</li>
+
+    </ol>
+    <p>ولا يلزم أن تكون التبعيات <em>غير المباشرة (transitive)</em> للمكوّنات والموجّهات والأنابيب المستخدمة في كتلة <code>@defer</code> مستقلة بالضرورة، إذ يمكن أن تبقى التبعيات غير المباشرة معلنة في <a href="api/core/NgModule"><code>NgModule</code></a> وتشارك في التحميل المؤجل.</p>
+<p>يُنتج مصرِّف Angular تعليمة <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import" target="_blank">استيراد ديناميكي</a> لكل مكوّن وموجّه وأنبوب مستخدم في كتلة <code>@defer</code>. ويُعرض المحتوى الرئيسي للكتلة بعد اكتمال جميع عمليات الاستيراد. ولا يضمن Angular أي ترتيب معين لعمليات الاستيراد هذه.</p>
+
+  <h2 id="how-to-manage-different-stages-of-deferred-loading">
+    <a href="#how-to-manage-different-stages-of-deferred-loading" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كيفية إدارة المراحل المختلفة للتحميل المؤجل">كيفية إدارة المراحل المختلفة للتحميل المؤجل</a>
+  </h2>
+  <p>تحتوي كتل <code>@defer</code> على عدة كتل فرعية تتيح لك التعامل بسلاسة مع المراحل المختلفة في عملية التحميل المؤجل.</p>
+
+  <h3 id="defer">
+    <a href="#defer" class="docs-anchor" tabindex="-1" aria-label="رابط إلى @defer"><code>@defer</code></a>
+  </h3>
+  <p>هذه هي الكتلة الأساسية التي تحدد جزء المحتوى الذي يُحمَّل بالتحميل الكسول. وهي لا تُعرض في البداية، إذ يُحمَّل المحتوى المؤجل ويُعرض فور حدوث <a href="#controlling-deferred-content-loading-with-triggers">المشغّل</a> المحدد أو تحقق شرط <code>when</code>.</p>
+<p>افتراضيًا، تُشغَّل كتلة <code>@defer</code> عندما تصبح حالة المتصفح <a href="guide/templates/defer#idle">خاملة (idle)</a>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">large-component</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h3 id="show-placeholder-content-with-placeholder">
+    <a href="#show-placeholder-content-with-placeholder" class="docs-anchor" tabindex="-1" aria-label="رابط إلى عرض محتوى العنصر النائب باستخدام @placeholder">عرض محتوى العنصر النائب باستخدام <code>@placeholder</code></a>
+  </h3>
+  <p>افتراضيًا، لا تعرض كتل التأجيل أي محتوى قبل تشغيلها.</p>
+<p><code>@placeholder</code> كتلة اختيارية تحدد المحتوى الذي يُعرض قبل تشغيل كتلة <code>@defer</code>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">large-component</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@placeholder</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Placeholder content&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>ومع أنها اختيارية، فقد تتطلب بعض المشغّلات وجود <code>@placeholder</code> أو <a href="guide/templates/variables#template-reference-variables">متغيّر مرجع القالب</a> لكي تعمل. راجع قسم <a href="#controlling-deferred-content-loading-with-triggers">المشغّلات</a> لمزيد من التفاصيل.</p>
+<p>يُحِلّ Angular المحتوى الرئيسي محل محتوى العنصر النائب فور اكتمال التحميل. يمكنك استخدام أي محتوى في قسم العنصر النائب، بما في ذلك HTML العادي والمكوّنات والموجّهات والأنابيب. تذكّر أن <em>تبعيات كتلة العنصر النائب تُحمَّل فورًا</em>.</p>
+<p>تقبل كتلة <code>@placeholder</code> معاملًا اختياريًا يحدد الحد الأدنى <code>minimum</code> من الوقت الذي ينبغي أن يظل فيه العنصر النائب ظاهرًا بعد أول عرض لمحتواه.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">large-component</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@placeholder</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (minimum 500ms) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Placeholder content&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>يُحدَّد المعامل <code>minimum</code> بوحدات زمنية من الملّي ثانية (ms) أو الثواني (s). يمكنك استخدامه لمنع الوميض السريع لمحتوى العنصر النائب في حال جُلبت التبعيات المؤجلة بسرعة.</p>
+
+  <h3 id="show-loading-content-with-loading">
+    <a href="#show-loading-content-with-loading" class="docs-anchor" tabindex="-1" aria-label="رابط إلى عرض محتوى التحميل باستخدام @loading">عرض محتوى التحميل باستخدام <code>@loading</code></a>
+  </h3>
+  <p>كتلة <code>@loading</code> كتلة اختيارية تتيح لك تحديد المحتوى الذي يُعرض أثناء تحميل التبعيات المؤجلة. وهي تحل محل كتلة <code>@placeholder</code> فور بدء التحميل.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">large-component</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@loading</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> alt</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"loading..."</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> src</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"loading.gif"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@placeholder</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Placeholder content&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>وتُحمَّل تبعياتها فورًا (كما هو الحال مع <code>@placeholder</code>).</p>
+<p>تقبل كتلة <code>@loading</code> معاملين اختياريين يساعدان على منع الوميض السريع للمحتوى الذي قد يحدث عندما تُجلب التبعيات المؤجلة بسرعة:</p>
+
+  <ul class="docs-list">
+    <li><code>minimum</code> - الحد الأدنى من الوقت الذي ينبغي أن يظل فيه هذا العنصر النائب ظاهرًا</li>
+<li><code>after</code> - مقدار الوقت المنتظَر بعد بدء التحميل قبل عرض قالب التحميل</li>
+
+  </ul>
+  <div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">large-component</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@loading</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (after 100ms; minimum 1s) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> alt</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"loading..."</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> src</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"loading.gif"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>يُحدَّد كلا المعاملين بوحدات زمنية من الملّي ثانية (ms) أو الثواني (s). إضافةً إلى ذلك، يبدأ مؤقتا المعاملين كليهما فور تشغيل التحميل.</p>
+
+  <h3 id="show-error-state-when-deferred-loading-fails-with-error">
+    <a href="#show-error-state-when-deferred-loading-fails-with-error" class="docs-anchor" tabindex="-1" aria-label="رابط إلى عرض حالة الخطأ عند فشل التحميل المؤجل باستخدام @error">عرض حالة الخطأ عند فشل التحميل المؤجل باستخدام <code>@error</code></a>
+  </h3>
+  <p>كتلة <code>@error</code> كتلة اختيارية تُعرض إذا فشل التحميل المؤجل. ومثل <code>@placeholder</code> و<code>@loading</code>، تُحمَّل تبعيات كتلة @error فورًا.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">large-component</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@error</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Failed to load large component.&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h2 id="controlling-deferred-content-loading-with-triggers">
+    <a href="#controlling-deferred-content-loading-with-triggers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحكم في تحميل المحتوى المؤجل باستخدام المشغّلات">التحكم في تحميل المحتوى المؤجل باستخدام المشغّلات</a>
+  </h2>
+  <p>يمكنك تحديد <strong>مشغّلات</strong> تتحكم في توقيت تحميل Angular للمحتوى المؤجل وعرضه.</p>
+<p>عندما تُشغَّل كتلة <code>@defer</code>، فإنها تُحِلّ محتوى يُحمَّل بالتحميل الكسول محل محتوى العنصر النائب.</p>
+<p>يمكن تعريف عدة مشغّلات أحداث بفصلها بفاصلة منقوطة، <code>;</code>، وستُقيَّم بوصفها شروط «أو» (OR).</p>
+<p>هناك نوعان من المشغّلات: <code>on</code> و<code>when</code>.</p>
+
+  <h3 id="on">
+    <a href="#on" class="docs-anchor" tabindex="-1" aria-label="رابط إلى on"><code>on</code></a>
+  </h3>
+  <p>تحدد <code>on</code> شرطًا لتوقيت تشغيل كتلة <code>@defer</code>.</p>
+<p>المشغّلات المتاحة هي كما يلي:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th>المشغّل</th>
+<th>الوصف</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td><a href="#idle"><code>idle</code></a></td>
+<td>يُشغَّل عندما يكون المتصفح خاملًا. يدعم مهلة اختيارية.</td>
+</tr>
+<tr>
+<td><a href="#viewport"><code>viewport</code></a></td>
+<td>يُشغَّل عندما يدخل المحتوى المحدد إلى نافذة العرض</td>
+</tr>
+<tr>
+<td><a href="#interaction"><code>interaction</code></a></td>
+<td>يُشغَّل عندما يتفاعل المستخدم مع العنصر المحدد</td>
+</tr>
+<tr>
+<td><a href="#hover"><code>hover</code></a></td>
+<td>يُشغَّل عندما يمر مؤشر الفأرة فوق المنطقة المحددة</td>
+</tr>
+<tr>
+<td><a href="#immediate"><code>immediate</code></a></td>
+<td>يُشغَّل فور انتهاء عرض المحتوى غير المؤجل</td>
+</tr>
+<tr>
+<td><a href="#timer"><code>timer</code></a></td>
+<td>يُشغَّل بعد مدة محددة</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h4 id="idle">
+    <a href="#idle" class="docs-anchor" tabindex="-1" aria-label="رابط إلى idle"><code>idle</code></a>
+  </h4>
+  <p>يحمّل المشغّل <code>idle</code> المحتوى المؤجل بمجرد وصول المتصفح إلى حالة الخمول، استنادًا إلى requestIdleCallback. وهذا هو السلوك الافتراضي لكتلة التأجيل.</p>
+<p>يمكنك اختياريًا تحديد مهلة بالملّي ثانية تُمرَّر إلى <a href="https://developer.mozilla.org/docs/Web/API/Window/requestIdleCallback" target="_blank"><code>requestIdleCallback</code></a>. فإذا لم يجدول المتصفح دالة رد النداء (callback) في وقت قريب بما يكفي، فسيُنفَّذ العمل في موعد لا يتجاوز المهلة المحددة.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- @defer (on idle) --&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">large-cmp</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@placeholder</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Large component placeholder&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- With a 500ms timeout --&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (on </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">idle</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">500</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">large-cmp</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h5 id="customizing-idle-behavior">
+    <a href="#customizing-idle-behavior" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تخصيص سلوك idle">تخصيص سلوك <code>idle</code></a>
+  </h5>
+  <p>يمكنك تخصيص المشغّل <code>idle</code> بتقديم تنفيذك الخاص لـ<a href="api/core/IdleService"><code>IdleService</code></a> وتسجيله باستخدام <a href="api/core/provideIdleServiceWith"><code>provideIdleServiceWith</code></a> في مزوّدي (providers) تطبيقك.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> CustomIdleService</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> implements</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/IdleService">IdleService</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  requestOnIdle</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">callback</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">deadline</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> IdleDeadline</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> void</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">options</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> IdleRequestOptions</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> number</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // Custom idle scheduling logic can be implemented here.</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> requestIdleCallback</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(callback, options);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  cancelOnIdle</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">id</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> number</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // Implement custom idle cancellation here.</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(App, {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/provideIdleServiceWith">provideIdleServiceWith</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(CustomIdleService)],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div>
+  <h4 id="viewport">
+    <a href="#viewport" class="docs-anchor" tabindex="-1" aria-label="رابط إلى viewport"><code>viewport</code></a>
+  </h4>
+  <p>يحمّل المشغّل <code>viewport</code> المحتوى المؤجل عندما يدخل المحتوى المحدد إلى نافذة العرض (viewport)، باستخدام <a href="https://developer.mozilla.org/docs/Web/API/Intersection_Observer_API" target="_blank">Intersection Observer API</a>. وقد يكون المحتوى المراقَب محتوى <code>@placeholder</code> أو مرجعًا صريحًا إلى عنصر.</p>
+<p>افتراضيًا، تراقب كتلة <code>@defer</code> دخول العنصر النائب إلى نافذة العرض. ويجب أن يكون للعناصر النائبة المستخدمة بهذه الطريقة عنصر جذر واحد.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (on viewport) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">large-cmp</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@placeholder</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Large component placeholder&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>وبدلًا من ذلك، يمكنك تحديد <a href="guide/templates/variables">متغيّر مرجع القالب</a> في القالب نفسه الذي توجد فيه كتلة <code>@defer</code> بوصفه العنصر الذي يُراقَب دخوله إلى نافذة العرض. ويُمرَّر هذا المتغير معاملًا إلى مشغّل viewport.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> #greeting</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Hello!&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (on </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">viewport</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(greeting)) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">greetings-cmp</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>إذا أردت تخصيص خيارات <code>IntersectionObserver</code>، فإن المشغّل <code>viewport</code> يدعم تمرير كائن حرفي (object literal). يدعم هذا الكائن الحرفي جميع خصائص المعامل الثاني لـ<code>IntersectionObserver</code>، باستثناء <code>root</code>. وعند استخدام صياغة الكائن الحرفي، عليك تمرير المشغّل باستخدام الخاصية <code>trigger</code>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> #greeting</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Hello!&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- With options and a trigger --&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  on </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">viewport</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({trigger: greeting, rootMargin: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'100px'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, scrollMargin: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'50px'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, threshold: 0.</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">5</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">greetings-cmp</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- With options and an implied trigger --&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (on </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">viewport</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({rootMargin: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'100px'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, scrollMargin: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'50px'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, threshold: 0.</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">5</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">greetings-cmp</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@placeholder</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Implied trigger&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h4 id="interaction">
+    <a href="#interaction" class="docs-anchor" tabindex="-1" aria-label="رابط إلى interaction"><code>interaction</code></a>
+  </h4>
+  <p>يحمّل المشغّل <code>interaction</code> المحتوى المؤجل عندما يتفاعل المستخدم مع العنصر المحدد عبر حدثي <code>click</code> أو <code>keydown</code>.</p>
+<p>افتراضيًا، يعمل العنصر النائب بوصفه عنصر التفاعل. ويجب أن يكون للعناصر النائبة المستخدمة بهذه الطريقة عنصر جذر واحد.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (on interaction) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">large-cmp</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@placeholder</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Large component placeholder&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>وبدلًا من ذلك، يمكنك تحديد <a href="guide/templates/variables">متغيّر مرجع القالب</a> في القالب نفسه الذي توجد فيه كتلة <code>@defer</code> بوصفه العنصر الذي تُراقَب التفاعلات معه. ويُمرَّر هذا المتغير معاملًا إلى مشغّل interaction.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> #greeting</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Hello!&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (on </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">interaction</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(greeting)) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">greetings-cmp</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h4 id="hover">
+    <a href="#hover" class="docs-anchor" tabindex="-1" aria-label="رابط إلى hover"><code>hover</code></a>
+  </h4>
+  <p>يحمّل المشغّل <code>hover</code> المحتوى المؤجل عندما يمر مؤشر الفأرة فوق منطقة التشغيل عبر حدثي <code>mouseover</code> و<code>focusin</code>.</p>
+<p>افتراضيًا، يعمل العنصر النائب بوصفه عنصر التفاعل. ويجب أن يكون للعناصر النائبة المستخدمة بهذه الطريقة عنصر جذر واحد.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (on hover) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">large-cmp</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@placeholder</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Large component placeholder&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>وبدلًا من ذلك، يمكنك تحديد <a href="guide/templates/variables">متغيّر مرجع القالب</a> في القالب نفسه الذي توجد فيه كتلة <code>@defer</code> بوصفه العنصر الذي يمر المؤشر فوقه. ويُمرَّر هذا المتغير معاملًا إلى مشغّل hover.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> #greeting</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Hello!&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (on </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">hover</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(greeting)) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">greetings-cmp</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h4 id="immediate">
+    <a href="#immediate" class="docs-anchor" tabindex="-1" aria-label="رابط إلى immediate"><code>immediate</code></a>
+  </h4>
+  <p>يحمّل المشغّل <code>immediate</code> المحتوى المؤجل على الفور. ويعني ذلك أن الكتلة المؤجلة تُحمَّل بمجرد انتهاء عرض كل المحتوى الآخر غير المؤجل.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (on immediate) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">large-cmp</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@placeholder</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Large component placeholder&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h4 id="timer">
+    <a href="#timer" class="docs-anchor" tabindex="-1" aria-label="رابط إلى timer"><code>timer</code></a>
+  </h4>
+  <p>يحمّل المشغّل <code>timer</code> المحتوى المؤجل بعد مدة محددة.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (on </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">timer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(500ms)) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">large-cmp</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@placeholder</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Large component placeholder&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>يجب تحديد معامل المدة بالملّي ثانية (<code>ms</code>) أو الثواني (<code>s</code>).</p>
+
+  <h3 id="when">
+    <a href="#when" class="docs-anchor" tabindex="-1" aria-label="رابط إلى when"><code>when</code></a>
+  </h3>
+  <p>يقبل المشغّل <code>when</code> تعبيرًا شرطيًا مخصصًا، ويحمّل المحتوى المؤجل عندما تصبح قيمة الشرط صحيحة منطقيًا (truthy).</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (when condition) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">large-cmp</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@placeholder</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Large component placeholder&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>هذه عملية تحدث مرة واحدة، فكتلة <code>@defer</code> لا تعود إلى العنصر النائب إذا تغيرت قيمة الشرط إلى قيمة خاطئة منطقيًا (falsy) بعد أن كانت صحيحة منطقيًا.</p>
+
+  <h2 id="prefetching-data-with-prefetch">
+    <a href="#prefetching-data-with-prefetch" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الجلب المسبق للبيانات باستخدام prefetch">الجلب المسبق للبيانات باستخدام <code>prefetch</code></a>
+  </h2>
+  <p>إضافةً إلى تحديد شرط يقرر توقيت عرض المحتوى المؤجل، يمكنك اختياريًا تحديد <strong>مشغّل جلب مسبق</strong>. يتيح لك هذا المشغّل تحميل JavaScript المرتبط بكتلة <code>@defer</code> قبل عرض المحتوى المؤجل.</p>
+<p>يتيح الجلب المسبق سلوكيات أكثر تقدمًا، مثل السماح لك ببدء الجلب المسبق للموارد قبل أن يرى المستخدم كتلة التأجيل أو يتفاعل معها فعليًا، ما دام من المحتمل أن يتفاعل معها قريبًا، مما يجعل الموارد متاحة بشكل أسرع.</p>
+<p>يمكنك تحديد مشغّل الجلب المسبق بطريقة مشابهة للمشغّل الرئيسي للكتلة، لكن مسبوقًا بالكلمة المفتاحية <code>prefetch</code>. ويُفصل بين المشغّل الرئيسي للكتلة ومشغّل الجلب المسبق بمحرف الفاصلة المنقوطة (<code>;</code>).</p>
+<p>في المثال أدناه، يبدأ الجلب المسبق عندما يصبح المتصفح خاملًا، ولا تُعرض محتويات الكتلة إلا بعد أن يتفاعل المستخدم مع العنصر النائب.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (on interaction; prefetch on idle) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">large-cmp</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@placeholder</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Large component placeholder&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- Prefetching with a 500ms idle timeout --&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (on interaction; prefetch on </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">idle</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">500</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">large-cmp</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h2 id="testing-defer-blocks">
+    <a href="#testing-defer-blocks" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اختبار كتل @defer">اختبار كتل <code>@defer</code></a>
+  </h2>
+  <p>يوفر Angular واجهات برمجة في TestBed لتبسيط عملية اختبار كتل <code>@defer</code> وتشغيل الحالات المختلفة أثناء الاختبار. افتراضيًا، تعمل كتل <code>@defer</code> في الاختبارات كما تتصرف كتلة التأجيل في تطبيق حقيقي. وإذا أردت الانتقال بين الحالات يدويًا، فيمكنك تغيير سلوك كتلة التأجيل إلى <code>Manual</code> في إعدادات TestBed.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">it</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'should render a defer block in different states'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">async</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // configures the defer block behavior to start in "paused" state for manual control.</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/testing/TestBed">TestBed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">configureTestingModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({deferBlockBehavior: </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/testing/DeferBlockBehavior">DeferBlockBehavior</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.Manual});</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  @</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // ...</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      @defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">large-component</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@placeholder</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        Placeholder</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@loading</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        Loading...</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    `</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  })</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ExampleA</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Create component fixture.</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> componentFixture</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/testing/TestBed">TestBed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/createComponent">createComponent</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(ExampleA);</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Retrieve the list of all defer block fixtures and get the first block.</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> deferBlockFixture</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">await</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> componentFixture.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">getDeferBlocks</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">())[</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Renders placeholder state by default.</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  expect</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(componentFixture.nativeElement.innerHTML).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toContain</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Placeholder'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Render loading state and verify rendered output.</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  await</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> deferBlockFixture.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">render</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/testing/DeferBlockState">DeferBlockState</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.Loading);</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  expect</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(componentFixture.nativeElement.innerHTML).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toContain</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Loading'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Render final state and verify the output.</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  await</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> deferBlockFixture.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">render</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/testing/DeferBlockState">DeferBlockState</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.Complete);</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  expect</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(componentFixture.nativeElement.innerHTML).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toContain</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'large works!'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div>
+  <h2 id="does-defer-work-with-ngmodule">
+    <a href="#does-defer-work-with-ngmodule" class="docs-anchor" tabindex="-1" aria-label="رابط إلى هل تعمل @defer مع NgModule؟">هل تعمل <code>@defer</code> مع <code>NgModule</code>؟</a>
+  </h2>
+  <p>كتل <code>@defer</code> متوافقة مع المكوّنات والموجّهات والأنابيب المستقلة وكذلك المعتمدة على NgModule. لكن <strong>لا يمكن تأجيل سوى المكوّنات والموجّهات والأنابيب المستقلة</strong>. فالتبعيات المعتمدة على NgModule لا تُؤجَّل، وتُضمَّن في الحزمة التي تُحمَّل فورًا.</p>
+
+  <h2 id="compatibility-between-defer-blocks-and-hot-module-reload-hmr">
+    <a href="#compatibility-between-defer-blocks-and-hot-module-reload-hmr" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التوافق بين كتل @defer وإعادة التحميل الفوري للوحدات (HMR)">التوافق بين كتل <code>@defer</code> وإعادة التحميل الفوري للوحدات (HMR)</a>
+  </h2>
+  <p>عندما يكون الاستبدال الفوري للوحدات (Hot Module Replacement - HMR) مفعّلًا، تُجلب جميع أجزاء (chunks) كتل <code>@defer</code> فورًا، متجاوزةً أي مشغّلات مضبوطة. لاستعادة سلوك المشغّلات المعتاد، يجب عليك تعطيل HMR بتشغيل تطبيقك مع الراية <code>--no-hmr</code>.</p>
+
+  <h2 id="how-does-defer-work-with-server-side-rendering-ssr-and-static-site-generation-ssg">
+    <a href="#how-does-defer-work-with-server-side-rendering-ssr-and-static-site-generation-ssg" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كيف تعمل @defer مع العرض من جهة الخادم (SSR) وتوليد المواقع الثابتة (SSG)؟">كيف تعمل <code>@defer</code> مع العرض من جهة الخادم (SSR) وتوليد المواقع الثابتة (SSG)؟</a>
+  </h2>
+  <p>افتراضيًا، عند عرض تطبيق على الخادم (باستخدام SSR أو SSG)، تعرض كتل التأجيل دائمًا <code>@placeholder</code> الخاص بها (أو لا شيء إذا لم يُحدَّد عنصر نائب)، ولا تُستدعى المشغّلات. أما على جهة العميل، فيخضع محتوى <code>@placeholder</code> للترطيب (hydration) وتُفعَّل المشغّلات.</p>
+<p>لعرض المحتوى الرئيسي لكتل <code>@defer</code> على الخادم (في كل من SSR وSSG)، يمكنك تفعيل <a href="guide/incremental-hydration">ميزة الترطيب التدريجي</a> وضبط مشغّلات <code>hydrate</code> للكتل التي تحتاج إليها.</p>
+
+  <h2 id="barrel-files-and-lazy-chunks">
+    <a href="#barrel-files-and-lazy-chunks" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ملفات التجميع (barrel) والأجزاء الكسولة">ملفات التجميع (barrel) والأجزاء الكسولة</a>
+  </h2>
+  <p>إذا كنت تستخدم <code>@defer</code> لكنك لا ترى جزءًا كسولًا منفصلًا في مخرجات البناء، فتحقق من طريقة استيرادك للمكوّن المؤجل. فالاستيراد عبر ملف تجميع (<code>index.ts</code>) سبب شائع، إذ ترى أدوات التحزيم ملف التجميع وحدةً واحدة وتبقي كل صادراته معًا، فينتهي المطاف بمكوّنك في الحزمة الرئيسية بصرف النظر عن <code>@defer</code>.</p>
+<div class="docs-code" header="index.ts">
+    <div class="docs-code-header"><h3>index.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {HeavyComponent} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> './heavy.component'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {OtherComponent} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> './other.component'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
+  </div><div class="docs-code" header="parent.component.ts">
+    <div class="docs-code-header"><h3>parent.component.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {HeavyComponent} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> './index'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// pulls in OtherComponent too</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  imports: [HeavyComponent],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`@defer {</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    &lt;heavy-component /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  }`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ParentComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div><p>الحل بسيط، وهو الاستيراد مباشرةً من ملف المكوّن نفسه:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {HeavyComponent} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> './heavy.component'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
+  </div><p>وهذا يكفي لكي تفصله أداة التحزيم في جزء خاص به وتحمّله بالتحميل الكسول عند انطلاق المشغّل.</p>
+
+  <h2 id="best-practices-for-deferring-views">
+    <a href="#best-practices-for-deferring-views" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أفضل الممارسات لتأجيل العروض">أفضل الممارسات لتأجيل العروض</a>
+  </h2>
+  
+  <h3 id="avoid-cascading-loads-with-nested-defer-blocks">
+    <a href="#avoid-cascading-loads-with-nested-defer-blocks" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تجنّب التحميل المتتالي مع كتل @defer المتداخلة">تجنّب التحميل المتتالي مع كتل <code>@defer</code> المتداخلة</a>
+  </h3>
+  <p>عندما تكون لديك كتل <code>@defer</code> متداخلة، ينبغي أن تكون لها مشغّلات مختلفة لتجنب تحميلها في الوقت نفسه، إذ يسبب ذلك طلبات متتالية وقد يؤثر سلبًا على أداء تحميل الصفحة.</p>
+
+  <h3 id="avoid-layout-shifts">
+    <a href="#avoid-layout-shifts" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تجنّب انزياحات التخطيط">تجنّب انزياحات التخطيط</a>
+  </h3>
+  <p>تجنّب تأجيل المكوّنات الظاهرة في نافذة عرض المستخدم عند التحميل الأولي. فقد يؤثر ذلك سلبًا على Core Web Vitals بالتسبب في زيادة الانزياح التراكمي للتخطيط (CLS).</p>
+<p>وفي حال كان ذلك ضروريًا، فتجنب مشغّلات <code>immediate</code> و<code>timer</code> و<code>viewport</code> ومشغّلات <code>when</code> المخصصة التي تؤدي إلى تحميل المحتوى أثناء العرض الأولي للصفحة.</p>
+
+  <h3 id="keep-accessibility-in-mind">
+    <a href="#keep-accessibility-in-mind" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ضع إمكانية الوصول في الحسبان">ضع إمكانية الوصول في الحسبان</a>
+  </h3>
+  <p>عند استخدام كتل <code>@defer</code>، راعِ تأثيرها على المستخدمين الذين يعتمدون على التقنيات المساعدة مثل قارئات الشاشة.
+فقارئات الشاشة التي تركز على قسم مؤجل ستقرأ في البداية محتوى العنصر النائب أو محتوى التحميل، لكنها قد لا تعلن التغييرات عند تحميل المحتوى المؤجل.</p>
+<p>لضمان إعلان تغييرات المحتوى المؤجل لقارئات الشاشة، يمكنك تغليف كتلة <code>@defer</code> في عنصر يحتوي على منطقة حية (live region):</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> aria-live</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"polite"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> aria-atomic</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"true"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  @defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (on </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">timer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2000</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">user-profile</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [user]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"currentUser"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@placeholder</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    Loading user profile...</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@loading</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    Please wait...</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@error</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    Failed to load profile</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>يضمن ذلك إعلان التغييرات للمستخدم عند حدوث الانتقالات (العنصر النائب &rarr; التحميل &rarr; المحتوى/الخطأ).</p>

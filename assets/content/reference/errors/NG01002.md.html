@@ -1,0 +1,53 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">قيمة عنصر التحكم مفقودة</h1>
+  </div>
+    </header>
+    <p>يحدث هذا الخطأ عندما تستدعي <code>setValue</code> على <a href="api/forms/FormGroup"><code>FormGroup</code></a> أو <a href="api/forms/FormArray"><code>FormArray</code></a> لكن القيمة التي تمررها تنقصها قيمة أحد عناصر التحكم (controls) المسجلة.</p>
+<p><code>setValue</code> صارمة، فهي تتوقع قيمة لكل عنصر تحكم. إذا أردت تحديث بعض عناصر التحكم فقط، فاستخدم <code>patchValue</code> بدلًا منها.</p>
+
+  <h2 id="debugging-the-error">
+    <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تصحيح الخطأ">تصحيح الخطأ</a>
+  </h2>
+  <p>تحقق من عنصر التحكم المذكور في رسالة الخطأ، ثم تأكد من أن كائن القيمة يتضمنه.</p>
+<p>من المصادر الشائعة لهذا الخطأ نشر (spread) كائن لا يحتوي على كل المفاتيح:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> someValue</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {first: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Nancy'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}; </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// 'last' is missing</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">form.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">setValue</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">...</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">someValue}); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// throws NG01002</span></span></code></pre>
+  </div><p>يمكن أن يحدث هذا إذا كانت <code>someValue</code> آتية من استجابة واجهة برمجية، أو من تحديث جزئي للحالة، أو من نوع لا يطابق بنية النموذج تمامًا. في تلك الحالات، إما أن تملأ المفاتيح المفقودة صراحةً أو أن تنتقل إلى <code>patchValue</code>.</p>
+
+  <h3 id="formgroup">
+    <a href="#formgroup" class="docs-anchor" tabindex="-1" aria-label="رابط إلى FormGroup">FormGroup</a>
+  </h3>
+  <div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> form</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormGroup">FormGroup</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  first: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  last: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// 'last' is not in the value — throws NG01002</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">form.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">setValue</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({first: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Nancy'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// both controls are covered — works fine</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">form.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">setValue</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({first: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Nancy'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, last: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Drew'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div>
+  <h3 id="formarray">
+    <a href="#formarray" class="docs-anchor" tabindex="-1" aria-label="رابط إلى FormArray">FormArray</a>
+  </h3>
+  <div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> </span><a style="--shiki-light:#005CC5;--shiki-dark:#79B8FF" href="api/forms/FormArrayDirective">formArray</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormArray">FormArray</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">([</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">), </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)]);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// only one value for two controls — throws NG01002</span></span>
+<span class="line"><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/FormArrayDirective">formArray</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">setValue</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">([</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Nancy'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// one value per control — works fine</span></span>
+<span class="line"><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/FormArrayDirective">formArray</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">setValue</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">([</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Nancy'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Drew'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]);</span></span></code></pre>
+  </div>

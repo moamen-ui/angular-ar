@@ -1,0 +1,43 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">تغيّر التعبير بعد التحقق منه</h1>
+  </div>
+    </header>
+    
+    <div class="docs-video-container">
+      <a
+        class="docs-video-facade"
+        href="https://www.youtube.com/watch?v=O47uUnJjbJc&autoplay=1"
+        target="_blank"
+        rel="noopener"
+        aria-label="تشغيل الفيديو"
+        data-video-src="https://www.youtube.com/embed/O47uUnJjbJc"
+        
+      >
+        <img class="docs-video-thumbnail" src="https://i.ytimg.com/vi/O47uUnJjbJc/maxresdefault.jpg" alt="" loading="lazy" />
+        <span class="docs-video-play-button" aria-hidden="true">
+          <svg viewBox="0 0 68 48" width="68" height="48">
+            <path
+              class="docs-video-play-button-bg"
+              d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"
+            />
+            <path d="M45 24 27 14v20z" fill="#fff" />
+          </svg>
+        </span>
+      </a>
+    </div>
+    <p>يرمي Angular الخطأ <code>ExpressionChangedAfterItHasBeenCheckedError</code> عندما تتغير قيمة تعبير بعد اكتمال كشف التغييرات (change detection). ولا يُطلق Angular هذا الخطأ إلا في وضع التطوير.</p>
+<p>في وضع التطوير، يُجري Angular فحصًا إضافيًا بعد كل دورة من كشف التغييرات للتأكد من أن الربط (binding) لم يتغير. ويلتقط ذلك الأخطاء التي يبقى فيها العرض (view) في حالة غير متسقة. قد يحدث هذا مثلًا إذا أرجعت دالة أو getter قيمة مختلفة في كل استدعاء، أو إذا غيّر مكوّن (component) ابن قيمًا في أبيه. وحدوث أيٍّ منهما علامة على أن كشف التغييرات لم يستقر. يرمي Angular الخطأ لضمان انعكاس البيانات دائمًا بشكل صحيح في العرض، مما يمنع سلوكًا مضطربًا في الواجهة أو حلقة لا نهائية محتملة.</p>
+<p>يحدث هذا الخطأ عادةً عندما تضيف تعبيرات إلى القالب (template) أو تبدأ في تنفيذ خطّافات دورة الحياة (lifecycle hook) مثل <code>ngAfterViewInit</code> أو <code>ngOnChanges</code>. وهو شائع أيضًا عند التعامل مع حالة التحميل والعمليات غير المتزامنة (asynchronous)، أو عندما يغيّر مكوّن ابن روابط أبيه.</p>
+
+  <h2 id="debugging-the-error">
+    <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تصحيح الخطأ">تصحيح الخطأ</a>
+  </h2>
+  <p><a href="https://developer.mozilla.org/docs/Tools/Debugger/How_to/Use_a_source_map" target="_blank">خرائط المصدر (source maps)</a> التي يولّدها CLI مفيدة جدًا عند تصحيح الأخطاء. تنقّل صعودًا في مكدس الاستدعاءات حتى تجد تعبيرًا في القالب تغيّرت فيه القيمة المعروضة في الخطأ.</p>
+<p>تأكد من عدم حدوث تغييرات في عمليات الربط في القالب بعد تشغيل كشف التغييرات. وكثيرًا ما يعني ذلك إعادة هيكلة الشيفرة لاستخدام خطّاف دورة الحياة المناسب لحالتك. إذا كانت المشكلة داخل <code>ngAfterViewInit</code>، فالحل الموصى به هو استخدام المُنشئ (constructor) أو <code>ngOnInit</code> لضبط القيم الأولية، أو استخدام <code>ngAfterContentInit</code> لربط القيم الأخرى.</p>
+<p>إذا كنت تربط بتوابع في العرض، فتأكد من أن استدعاءها لا يحدّث أيًّا من الروابط الأخرى في القالب.</p>
+<p>اقرأ المزيد عن الحل المناسب لك في <a href="https://medium.com/angular-in-depth/everything-you-need-to-know-about-the-expressionchangedafterithasbeencheckederror-error-e3fd9ce7dbb4" target="_blank">'Everything you need to know about the "ExpressionChangedAfterItHasBeenCheckedError" error'</a>، وعن سبب فائدة ذلك في <a href="https://blog.angular-university.io/angular-debugging" target="_blank">'Angular Debugging "Expression has changed after it was checked": Simple Explanation (and Fix)'</a>.</p>

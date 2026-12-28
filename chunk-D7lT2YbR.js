@@ -1,0 +1,1 @@
+import{Jr as Ua,Kn as Ba,Ui as jE,Ur as SU,aa as mv}from"./main-VURD3Y3Y.js";SU();var l=(()=>{class e{static ɵfac=function(t){return new(t||e)};static ɵcmp=mv({type:e,selectors:[[`app-home`]],decls:2,vars:0,template:function(t,r){t&1&&(Ba(0,`p`),jE(1,`Welcome to Animations in Angular!`),Ua())},encapsulation:2})}return e})();export{l as Home};

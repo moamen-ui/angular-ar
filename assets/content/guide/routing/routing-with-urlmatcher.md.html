@@ -1,0 +1,162 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">إنشاء مطابقات مسارات مخصصة</h1>
+  </div>
+    </header>
+    <p>يدعم موجِّه Angular استراتيجية مطابقة قوية يمكنك استخدامها لمساعدة المستخدمين على التنقل في تطبيقك.
+وتدعم استراتيجية المطابقة هذه المسارات الثابتة، والمسارات المتغيرة ذات المعاملات، ومسارات محرف البدل (wildcard)، وغيرها.
+كما يمكنك بناء مطابقة أنماط مخصصة خاصة بك للحالات التي تكون فيها عناوين URL أكثر تعقيدًا.</p>
+<p>في هذا الدرس التعليمي، ستبني مطابِق مسارات (route matcher) مخصصًا باستخدام <a href="api/router/UrlMatcher"><code>UrlMatcher</code></a> من Angular.
+يبحث هذا المطابِق في عنوان URL عن معرّف حساب على X (Twitter سابقًا).</p>
+
+  <h2 id="objectives">
+    <a href="#objectives" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الأهداف">الأهداف</a>
+  </h2>
+  <p>تنفيذ <a href="api/router/UrlMatcher"><code>UrlMatcher</code></a> الخاص بـ Angular لإنشاء مطابِق مسارات مخصص.</p>
+
+  <h2 id="create-a-sample-application">
+    <a href="#create-a-sample-application" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء تطبيق نموذجي">إنشاء تطبيق نموذجي</a>
+  </h2>
+  <p>باستخدام Angular CLI، أنشئ تطبيقًا جديدًا باسم <em>angular-custom-route-match</em>.
+وإضافةً إلى إطار تطبيق Angular الافتراضي، ستنشئ أيضًا مكوّنًا باسم <em>profile</em>.</p>
+
+    <ol class="docs-ordered-list">
+      <li><p>أنشئ مشروع Angular جديدًا باسم <em>angular-custom-route-match</em>.</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> new</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> angular-custom-route-match</span></span></code></pre>
+  </div><p>عندما يظهر لك السؤال <code>Would you like to add Angular routing?</code>، اختر <code>Y</code>.</p>
+<p>وعندما يظهر لك السؤال <code>Which stylesheet format would you like to use?</code>، اختر <code>CSS</code>.</p>
+<p>بعد لحظات قليلة، يصبح المشروع الجديد <code>angular-custom-route-match</code> جاهزًا.</p>
+</li>
+<li><p>من الطرفية، انتقل إلى المجلد <code>angular-custom-route-match</code>.</p>
+</li>
+<li><p>أنشئ مكوّنًا باسم <em>profile</em>.</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> component</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> profile</span></span></code></pre>
+  </div></li>
+<li><p>في محرر الشيفرة، حدد موقع الملف <code>profile.html</code> وضع شيفرة HTML التالية مكان المحتوى المؤقت فيه.</p>
+<div class="docs-code" path="adev/src/content/examples/routing-with-urlmatcher/src/app/profile/profile.html" header="profile.html">
+    <div class="docs-code-header"><h3>profile.html</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Hello {{ </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">username</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() }}!&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div></li>
+<li><p>في محرر الشيفرة، حدد موقع الملف <code>app.html</code> وضع شيفرة HTML التالية مكان المحتوى المؤقت فيه.</p>
+<div class="docs-code" path="adev/src/content/examples/routing-with-urlmatcher/src/app/app.html" header="app.html">
+    <div class="docs-code-header"><h3>app.html</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Routing with Custom Matching&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">Navigate to &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/RouterLink">routerLink</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"/@Angular"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;my profile&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">router-outlet</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div></li>
+
+    </ol>
+    
+  <h2 id="configure-your-routes-for-your-application">
+    <a href="#configure-your-routes-for-your-application" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعداد المسارات في تطبيقك">إعداد المسارات في تطبيقك</a>
+  </h2>
+  <p>بعد أن أصبح إطار تطبيقك جاهزًا، تحتاج بعد ذلك إلى إضافة إمكانيات التوجيه إلى الملف <code>app.config.ts</code>.
+وضمن هذه العملية، ستنشئ مطابِق URL مخصصًا يبحث في العنوان عن معرّف حساب على X.
+ويُعرَف هذا المعرّف بالرمز <code>@</code> الذي يسبقه.</p>
+
+    <ol class="docs-ordered-list">
+      <li><p>في محرر الشيفرة، افتح الملف <code>app.config.ts</code>.</p>
+</li>
+<li><p>أضف عبارة <code>import</code> لكل من <a href="api/router/provideRouter"><code>provideRouter</code></a> و<a href="api/router/withComponentInputBinding"><code>withComponentInputBinding</code></a> من Angular، وكذلك لمسارات التطبيق.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/provideRouter">provideRouter</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/withComponentInputBinding">withComponentInputBinding</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/router'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {routes} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> './app.routes'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
+  </div></li>
+<li><p>في مصفوفة المزوّدات (providers)، أضف العبارة <code>provideRouter(routes, withComponentInputBinding())</code>.</p>
+</li>
+<li><p>عرّف مطابِق المسارات المخصص بإضافة الشيفرة التالية إلى مسارات التطبيق.</p>
+<div class="docs-code" path="adev/src/content/examples/routing-with-urlmatcher/src/app/app.routes.ts" header="app.routes.ts">
+    <div class="docs-code-header"><h3>app.routes.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  matcher</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">url</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (url.</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">length</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> ===</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 1</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> &amp;&amp;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> url[</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">].path.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">match</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">/</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">^</span><span style="--shiki-light:#032F62;--shiki-dark:#DBEDFF">@</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">[\w]</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">+$</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">/</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">gm</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)) {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {consumed: url, posParams: {username: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/UrlSegment">UrlSegment</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(url[</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">].path.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">slice</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">), {})}};</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  component</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: Profile,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">},</span></span></code></pre>
+  </div></li>
+
+    </ol>
+    <p>هذا المطابِق المخصص دالة تنفذ المهام التالية:</p>
+
+  <ul class="docs-list">
+    <li>يتحقق المطابِق من أن المصفوفة تحتوي على مقطع واحد فقط</li>
+<li>يستخدم المطابِق تعبيرًا نمطيًا للتأكد من تطابق صيغة اسم المستخدم</li>
+<li>إذا حدث تطابق، تُرجع الدالة عنوان URL بأكمله، وتعرّف معامل مسار باسم <code>username</code> بوصفه جزءًا من نص المسار</li>
+<li>إذا لم يحدث تطابق، تُرجع الدالة <code>null</code> ويتابع الموجِّه البحث عن مسارات أخرى تطابق العنوان</li>
+
+  </ul>
+  
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> يتصرف مطابِق URL المخصص مثل أي تعريف مسار آخر. عرّف المسارات الفرعية أو المسارات ذات التحميل الكسول كما تفعل مع أي مسار آخر.</p>
+      </div>
+      
+  <h2 id="reading-the-route-parameters">
+    <a href="#reading-the-route-parameters" class="docs-anchor" tabindex="-1" aria-label="رابط إلى قراءة معاملات المسار">قراءة معاملات المسار</a>
+  </h2>
+  <p>بعد تجهيز المطابِق المخصص، يمكنك الآن ربط معامل المسار في المكوّن <code>profile</code>.</p>
+<p>في محرر الشيفرة، افتح الملف <code>profile.ts</code> وأنشئ مُدخلًا <code>input</code> يطابق المعامل <code>username</code>.
+لقد أضفنا سابقًا الميزة <a href="api/router/withComponentInputBinding"><code>withComponentInputBinding</code></a>
+إلى <a href="api/router/provideRouter"><code>provideRouter</code></a>. ويسمح هذا للموجِّه <a href="api/router/Router"><code>Router</code></a> بربط المعلومات مباشرةً بمكوّنات المسار.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">username </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> input.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;();</span></span></code></pre>
+  </div>
+  <h2 id="test-your-custom-url-matcher">
+    <a href="#test-your-custom-url-matcher" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اختبار مطابِق URL المخصص">اختبار مطابِق URL المخصص</a>
+  </h2>
+  <p>بعد أن أصبحت الشيفرة جاهزة، يمكنك الآن اختبار مطابِق URL المخصص.</p>
+
+    <ol class="docs-ordered-list">
+      <li><p>من نافذة الطرفية، شغّل الأمر <code>ng serve</code>.</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> serve</span></span></code></pre>
+  </div></li>
+<li><p>افتح المتصفح على <code>http://localhost:4200</code>.</p>
+<p>يُفترض أن ترى صفحة ويب واحدة تحتوي على جملة نصها <code>Navigate to my profile</code>.</p>
+</li>
+<li><p>انقر على الرابط التشعبي <strong>my profile</strong>.</p>
+<p>تظهر على الصفحة جملة جديدة نصها <code>Hello, Angular!</code>.</p>
+</li>
+
+    </ol>
+    
+  <h2 id="next-steps">
+    <a href="#next-steps" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الخطوات التالية">الخطوات التالية</a>
+  </h2>
+  <p>تمنحك مطابقة الأنماط باستخدام موجِّه Angular مرونة كبيرة عندما تكون في تطبيقك عناوين URL ديناميكية.
+لمعرفة المزيد عن موجِّه Angular، انظر الموضوعات التالية:</p>
+
+    <nav class="docs-pill-row">
+      
+    <a class="docs-pill" href="guide/routing/common-router-tasks">
+      التوجيه والتنقل داخل التطبيق
+    </a>
+    
+    <a class="docs-pill" href="api/router/Router">
+      واجهة Router API
+    </a>
+    
+
+    </nav>
+    
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> يستند هذا المحتوى إلى مقال <a href="https://medium.com/@brandontroberts/custom-route-matching-with-the-angular-router-fbdd48665483" target="_blank">Custom Route Matching with the Angular Router</a> بقلم <a href="https://x.com/brandontroberts" target="_blank">Brandon Roberts</a>.</p>
+      </div>
+      

@@ -1,0 +1,86 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">الأخطاء غير المعالَجة في Angular</h1>
+  </div>
+    </header>
+    <p>أثناء تشغيل تطبيق Angular، قد ترمي بعض أجزاء شيفرتك خطأً. وإذا تُركت هذه الأخطاء دون معالجة، فقد تؤدي إلى سلوك غير متوقع وواجهة مستخدم لا تستجيب. يتناول هذا الدليل كيفية تعامل Angular مع الأخطاء التي لا تلتقطها شيفرة تطبيقك صراحةً. وللحصول على إرشادات حول كتابة منطق معالجة الأخطاء الخاص بك داخل تطبيقك، راجع أفضل الممارسات لمعالجة الأخطاء في JavaScript وAngular.</p>
+<p>من المبادئ الأساسية في استراتيجية Angular لمعالجة الأخطاء أنه ينبغي إظهار الأخطاء للمطورين في موضع الاستدعاء كلما أمكن ذلك. يضمن هذا النهج أن تملك الشيفرة التي بدأت العملية السياق اللازم لفهم الخطأ ومعالجته معالجةً مناسبة، وتحديد ما يجب أن تكون عليه حالة التطبيق الملائمة. وبإظهار الأخطاء في مصدرها، يستطيع المطورون تنفيذ معالجة أخطاء خاصة بالعملية التي فشلت، وتملك الوصول إلى المعلومات ذات الصلة للتعافي أو تقديم ملاحظات مفيدة للمستخدم النهائي. ويساعد هذا أيضًا على تجنب النمط السيئ (smell) المعروف بـ "الخطأ المفرط في العمومية"، حيث يُبلَّغ عن الأخطاء دون سياق كافٍ لفهم سببها.</p>
+<p>على سبيل المثال، لنفترض وجود مكوّن (component) يجلب بيانات المستخدم من واجهة برمجية. ينبغي أن تتضمن الشيفرة المسؤولة عن استدعاء API معالجةً للأخطاء (مثلًا باستخدام كتلة <code>try...catch</code> أو معامل <code>catchError</code> في RxJS) لإدارة مشكلات الشبكة المحتملة أو الأخطاء التي تعيدها API. يتيح ذلك للمكوّن عرض رسالة خطأ سهلة الفهم للمستخدم أو إعادة محاولة الطلب، بدلًا من ترك الخطأ ينتشر دون معالجة.</p>
+
+  <h2 id="unhandled-errors-are-reported-to-the-errorhandler">
+    <a href="#unhandled-errors-are-reported-to-the-errorhandler" class="docs-anchor" tabindex="-1" aria-label="رابط إلى يُبلَّغ ErrorHandler بالأخطاء غير المعالَجة">يُبلَّغ <code>ErrorHandler</code> بالأخطاء غير المعالَجة</a>
+  </h2>
+  <p>يُبلغ Angular عن الأخطاء غير المعالَجة إلى <a href="api/core/ErrorHandler"><code>ErrorHandler</code></a> الجذر في التطبيق. وعند توفير <a href="api/core/ErrorHandler"><code>ErrorHandler</code></a> مخصّص، وفّره في <a href="api/core/ApplicationConfig"><code>ApplicationConfig</code></a> ضمن استدعاء <a href="api/platform-browser/bootstrapApplication"><code>bootstrapApplication</code></a>.</p>
+<p>عند بناء تطبيق Angular، كثيرًا ما تكتب شيفرة يستدعيها <em>إطار العمل</em> (framework) تلقائيًا. فمثلًا، Angular مسؤول عن استدعاء مُنشئ المكوّن ودوال دورة حياته عندما يظهر ذلك المكوّن في قالب (template). وعندما يشغّل إطار العمل شيفرتك، لا يوجد موضع معقول يمكنك أن تضيف فيه كتلة <code>try</code> لمعالجة الأخطاء بسلاسة. في مثل هذه الحالات، يلتقط Angular الأخطاء ويرسلها إلى <a href="api/core/ErrorHandler"><code>ErrorHandler</code></a>.</p>
+<p><em>لا</em> يلتقط Angular الأخطاء داخل واجهات برمجية التي تستدعيها شيفرتك مباشرةً. فمثلًا، إذا كانت لديك خدمة (service) فيها دالة ترمي خطأً واستدعيت تلك الدالة في مكوّنك، فلن يلتقط Angular ذلك الخطأ تلقائيًا. وتقع على عاتقك مسؤولية معالجته باستخدام آليات مثل <code>try...catch</code>.</p>
+<p>لا يلتقط Angular الأخطاء <em>غير المتزامنة</em> الصادرة عن كائنات promise الخاصة بالمستخدم أو الكائنات القابلة للمراقبة (observables) إلا عندما:</p>
+
+  <ul class="docs-list">
+    <li>يوجد عقد صريح يقضي بأن ينتظر Angular نتيجة العملية غير المتزامنة ويستخدمها،</li>
+<li>وعندما لا تُعرض الأخطاء في القيمة المعادة أو في الحالة (state).</li>
+
+  </ul>
+  <p>فمثلًا، يمرّر <a href="api/common/AsyncPipe"><code>AsyncPipe</code></a> و<a href="api/core/PendingTasks#run"><code>PendingTasks.run</code></a> الأخطاء إلى <a href="api/core/ErrorHandler"><code>ErrorHandler</code></a>، بينما يعرض <a href="api/core/resource"><code>resource</code></a> الخطأ في الخاصيتين <code>status</code> و<code>error</code>.</p>
+<p>الأخطاء التي يُبلغ Angular بها <a href="api/core/ErrorHandler"><code>ErrorHandler</code></a> هي أخطاء <em>غير متوقعة</em>. وقد يتعذر التعافي من هذه الأخطاء، أو قد تكون مؤشرًا على أن حالة التطبيق قد تلفت. ينبغي للتطبيقات أن توفر معالجة للأخطاء باستخدام كتل <code>try</code> أو معاملات معالجة الأخطاء المناسبة (مثل <code>catchError</code> في RxJS) في موضع حدوث الخطأ كلما أمكن، بدلًا من الاعتماد على <a href="api/core/ErrorHandler"><code>ErrorHandler</code></a>، فأكثر استخداماته شيوعًا وملاءمةً أن يكون مجرد آلية لإبلاغ بنية تتبع الأخطاء وتسجيلها بالأخطاء التي يُحتمل أن تكون قاتلة.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> GlobalErrorHandler</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> implements</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/ErrorHandler">ErrorHandler</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> readonly</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> analyticsService</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(AnalyticsService);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> readonly</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> router</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/Router">Router</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  handleError</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">error</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> any</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> url</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.router.url;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> errorMessage</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> error?.message </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">??</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'unknown'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.analyticsService.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">trackEvent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      eventName: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'exception'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      description: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`Screen: ${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">url</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">} | ${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">errorMessage</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">error</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(GlobalErrorHandler.name, {error});</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h3 id="testbed-rethrows-errors-by-default">
+    <a href="#testbed-rethrows-errors-by-default" class="docs-anchor" tabindex="-1" aria-label="رابط إلى يعيد TestBed رمي الأخطاء افتراضيًا">يعيد <code>TestBed</code> رمي الأخطاء افتراضيًا</a>
+  </h3>
+  <p>في كثير من الحالات، قد يكتفي <a href="api/core/ErrorHandler"><code>ErrorHandler</code></a> بتسجيل الأخطاء ويسمح للتطبيق بمواصلة العمل. أما في الاختبارات، فأنت تريد دائمًا تقريبًا إظهار هذه الأخطاء. يعيد <a href="api/core/testing/TestBed"><code>TestBed</code></a> في Angular رمي الأخطاء غير المتوقعة لضمان ألا تفوتك الأخطاء التي التقطها إطار العمل أو تتجاهلها دون قصد. وفي ظروف نادرة، قد يحاول اختبار ما التأكد تحديدًا من أن الأخطاء لا تتسبب في توقف التطبيق عن الاستجابة أو انهياره. في هذه الحالات، يمكنك <a href="api/core/testing/TestModuleMetadata#rethrowApplicationErrors">ضبط <code>TestBed</code> كي <em>لا</em> يعيد رمي أخطاء التطبيق</a> باستخدام <a href="api/core/testing/TestBed#configureTestingModule"><code>TestBed.configureTestingModule({rethrowApplicationErrors: false})</code></a>.</p>
+
+  <h3 id="errors-thrown-while-your-app-is-still-starting-up">
+    <a href="#errors-thrown-while-your-app-is-still-starting-up" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الأخطاء المرمية أثناء إقلاع تطبيقك">الأخطاء المرمية أثناء إقلاع تطبيقك</a>
+  </h3>
+  <p>هناك لحظة وجيزة لا يستطيع Angular خلالها إرسال الأخطاء إلى <a href="api/core/ErrorHandler"><code>ErrorHandler</code></a> الخاص بك بعد، وذلك أثناء استمراره في إنشاء الوحدة الجذر أو المكوّن الجذر لتطبيقك. يحتاج Angular إلى وجود تلك النسخة (instance) الجذر قبل أن يتمكن من البحث عن <a href="api/core/ErrorHandler"><code>ErrorHandler</code></a> الذي وفّرته، لذلك فإن الخطأ المرمي قبل ذلك لا يجد وجهة يذهب إليها. ويسلك عندئذٍ سلوك أي خطأ عادي غير ملتقَط بدلًا من الإبلاغ عنه عبر <a href="api/core/ErrorHandler"><code>ErrorHandler</code></a>.</p>
+<p>يزداد احتمال أن تواجه هذا الأمر عند استخدام <a href="guide/elements">عناصر Angular</a>. إذا عرّفت عنصرًا مخصّصًا (custom element) بينما وسمه موجود بالفعل في الصفحة، فإن المتصفح يرقّيه فورًا، فيشغّل مُنشئ المكوّن و<code>ngOnInit</code> ضمن أعمال الإقلاع المبكرة تلك. وقد يضيع أي خطأ يُرمى هناك.</p>
+<p>إذا حدث هذا معك، فانقل الشيفرة التي ترمي الخطأ بحيث تعمل بعد انتهاء إقلاع تطبيقك، على سبيل المثال:</p>
+
+  <ul class="docs-list">
+    <li>غلّفها داخل <code>setTimeout(() =&gt; /* your code */)</code> كي تعمل في دورها الخاص بدلًا من أن تعمل أثناء الإقلاع.</li>
+<li>وفّرها بوصفها <a href="api/core/APP_BOOTSTRAP_LISTENER"><code>APP_BOOTSTRAP_LISTENER</code></a> بدلًا من تشغيلها من مُنشئ.</li>
+<li>عرّف عناصرك المخصّصة في <code>ngDoBootstrap</code> بدلًا من مُنشئ الوحدة الجذر.</li>
+
+  </ul>
+  <p>قد يساعد أيضًا تفعيل <a href="api/core/provideBrowserGlobalErrorListeners"><code>provideBrowserGlobalErrorListeners()</code></a> (انظر أدناه) على التقاط هذه الأخطاء، لأنها تظل تصل إلى المتصفح بوصفها أخطاء غير ملتقَطة.</p>
+
+  <h2 id="global-error-listeners">
+    <a href="#global-error-listeners" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المستمعون العامون للأخطاء">المستمعون العامون للأخطاء</a>
+  </h2>
+  <p>قد تصل إلى النطاق العام الأخطاء التي لا تلتقطها شيفرة التطبيق ولا نسخة التطبيق الخاصة بإطار العمل. ويمكن أن تكون للأخطاء التي تصل إلى النطاق العام عواقب غير مقصودة إن لم تُؤخذ في الحسبان. ففي البيئات غير المتصفحية، قد تتسبب في انهيار العملية. وفي المتصفح، قد تمر هذه الأخطاء دون إبلاغ، وقد يرى زوار الموقع الأخطاء في وحدة تحكم المتصفح. يوفر Angular مستمعين عامين لكلتا البيئتين لمعالجة هذه المشكلات.</p>
+
+  <h3 id="client-side-rendering">
+    <a href="#client-side-rendering" class="docs-anchor" tabindex="-1" aria-label="رابط إلى العرض من جهة العميل">العرض من جهة العميل</a>
+  </h3>
+  <p>تؤدي إضافة <a href="api/core/provideBrowserGlobalErrorListeners"><code>provideBrowserGlobalErrorListeners()</code></a> إلى <a href="guide/di/defining-dependency-providers#application-bootstrap">ApplicationConfig</a> إلى إضافة المستمعين <code>&#39;error&#39;</code> و<code>&#39;unhandledrejection&#39;</code> إلى نافذة المتصفح وتمرير تلك الأخطاء إلى <a href="api/core/ErrorHandler"><code>ErrorHandler</code></a>. ينشئ Angular CLI التطبيقات الجديدة مع هذا المزوّد افتراضيًا. ويوصي فريق Angular بمعالجة هذه الأخطاء العامة في معظم التطبيقات، إما بمستمعي إطار العمل المدمجين أو بمستمعين مخصّصين خاصين بك. وإذا وفرت مستمعين مخصّصين، فيمكنك إزالة <a href="api/core/provideBrowserGlobalErrorListeners"><code>provideBrowserGlobalErrorListeners</code></a>.</p>
+
+  <h3 id="server-side-and-hybrid-rendering">
+    <a href="#server-side-and-hybrid-rendering" class="docs-anchor" tabindex="-1" aria-label="رابط إلى العرض من جهة الخادم والعرض الهجين">العرض من جهة الخادم والعرض الهجين</a>
+  </h3>
+  <p>عند استخدام <a href="guide/ssr">Angular مع SSR</a>، يضيف Angular تلقائيًا المستمعين <code>&#39;unhandledRejection&#39;</code> و<code>&#39;uncaughtException&#39;</code> إلى عملية الخادم. تمنع هذه المعالجات الخادم من الانهيار، وتسجل بدلًا من ذلك الأخطاء الملتقَطة في وحدة التحكم.</p>
+
+      <div class="docs-alert docs-alert-important">
+        <p><strong>مهم:</strong> إذا كان التطبيق يستخدم Zone.js، فلن يُضاف سوى معالج <code>&#39;unhandledRejection&#39;</code>. فعند وجود Zone.js، تُمرَّر الأخطاء داخل منطقة (Zone) التطبيق بالفعل إلى <a href="api/core/ErrorHandler"><code>ErrorHandler</code></a> الخاص بالتطبيق ولا تصل إلى عملية الخادم.</p>
+      </div>
+      

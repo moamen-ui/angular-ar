@@ -1,0 +1,312 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">استراتيجيات العرض في Angular</h1>
+  </div>
+    </header>
+    <p>يساعدك هذا الدليل على اختيار استراتيجية العرض (rendering) المناسبة للأجزاء المختلفة من تطبيق Angular الخاص بك.</p>
+
+  <h2 id="what-are-rendering-strategies">
+    <a href="#what-are-rendering-strategies" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ما استراتيجيات العرض؟">ما استراتيجيات العرض؟</a>
+  </h2>
+  <p>تحدد استراتيجيات العرض متى وأين يُولَّد محتوى HTML لتطبيق Angular. وتقدم كل استراتيجية مفاضلة مختلفة بين أداء التحميل الأولي للصفحة، والتفاعلية، وإمكانيات تحسين محركات البحث (SEO)، واستهلاك موارد الخادم.</p>
+<p>يدعم Angular ثلاث استراتيجيات عرض رئيسية:</p>
+
+  <ul class="docs-list">
+    <li><strong>العرض من جهة العميل (CSR)</strong> - يُعرض المحتوى بالكامل في المتصفح</li>
+<li><strong>توليد المواقع الثابتة (SSG/العرض المسبق)</strong> - يُعرض المحتوى مسبقًا وقت البناء</li>
+<li><strong>العرض من جهة الخادم (SSR)</strong> - يُعرض المحتوى على الخادم عند الطلب الأولي للمسار</li>
+
+  </ul>
+  
+  <h2 id="client-side-rendering-csr">
+    <a href="#client-side-rendering-csr" class="docs-anchor" tabindex="-1" aria-label="رابط إلى العرض من جهة العميل (CSR)">العرض من جهة العميل (CSR)</a>
+  </h2>
+  <p><strong>العرض من جهة العميل هو الوضع الافتراضي في Angular.</strong> يُعرض المحتوى بالكامل في المتصفح بعد تحميل JavaScript.</p>
+
+  <h3 id="when-to-use-csr">
+    <a href="#when-to-use-csr" class="docs-anchor" tabindex="-1" aria-label="رابط إلى متى تستخدم CSR">متى تستخدم CSR</a>
+  </h3>
+  <p><span class="docs-emoji">✅ قد يكون مناسبًا لما يلي:</span></p>
+
+  <ul class="docs-list">
+    <li>التطبيقات التفاعلية (لوحات المعلومات ولوحات الإدارة)</li>
+<li>التطبيقات الفورية (real-time)</li>
+<li>الأدوات الداخلية التي لا يهم فيها تحسين محركات البحث</li>
+<li>تطبيقات الصفحة الواحدة ذات الحالة المعقدة من جهة العميل</li>
+
+  </ul>
+  <p><span class="docs-emoji">❌ حاول تجنبه متى أمكن في الحالات التالية:</span></p>
+
+  <ul class="docs-list">
+    <li>المحتوى الموجَّه للعموم الذي يحتاج إلى تحسين محركات البحث</li>
+<li>الصفحات التي يكون فيها أداء التحميل الأولي حاسمًا</li>
+
+  </ul>
+  
+  <h3 id="csr-trade-offs">
+    <a href="#csr-trade-offs" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مفاضلات CSR">مفاضلات CSR</a>
+  </h3>
+  
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الجانب</th>
+<th align="left">الأثر</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><strong>تحسين محركات البحث</strong></td>
+<td align="left">ضعيف - المحتوى غير مرئي لزواحف البحث حتى يُنفَّذ JavaScript</td>
+</tr>
+<tr>
+<td align="left"><strong>التحميل الأولي</strong></td>
+<td align="left">أبطأ - يجب تنزيل JavaScript وتنفيذه أولًا</td>
+</tr>
+<tr>
+<td align="left"><strong>التفاعلية</strong></td>
+<td align="left">فورية بمجرد التحميل</td>
+</tr>
+<tr>
+<td align="left"><strong>متطلبات الخادم</strong></td>
+<td align="left">ضئيلة باستثناء بعض الإعدادات</td>
+</tr>
+<tr>
+<td align="left"><strong>التعقيد</strong></td>
+<td align="left">الأبسط لأنه يعمل بأقل قدر من الإعداد</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h2 id="static-site-generation-ssg-prerendering">
+    <a href="#static-site-generation-ssg-prerendering" class="docs-anchor" tabindex="-1" aria-label="رابط إلى توليد المواقع الثابتة (SSG/العرض المسبق)">توليد المواقع الثابتة (SSG/العرض المسبق)</a>
+  </h2>
+  <p><strong>يعرض SSG الصفحات مسبقًا وقت البناء</strong> في ملفات HTML ثابتة. ويرسل الخادم HTML المبني سلفًا عند التحميل الأولي للصفحة. وبعد الترطيب (hydration)، يعمل تطبيقك بالكامل في المتصفح كتطبيق صفحة واحدة (SPA) تقليدي - فكل تنقل لاحق وتغيير للمسارات واستدعاء لواجهات API يحدث من جهة العميل دون عرض من الخادم.</p>
+
+  <h3 id="when-to-use-ssg">
+    <a href="#when-to-use-ssg" class="docs-anchor" tabindex="-1" aria-label="رابط إلى متى تستخدم SSG">متى تستخدم SSG</a>
+  </h3>
+  <p><span class="docs-emoji">✅ قد يكون مناسبًا لما يلي:</span></p>
+
+  <ul class="docs-list">
+    <li>صفحات التسويق وصفحات الهبوط</li>
+<li>منشورات المدونات والتوثيق</li>
+<li>كتالوجات المنتجات ذات المحتوى المستقر</li>
+<li>المحتوى الذي لا يتغير من مستخدم لآخر</li>
+
+  </ul>
+  <p><span class="docs-emoji">❌ حاول تجنبه متى أمكن في الحالات التالية:</span></p>
+
+  <ul class="docs-list">
+    <li>المحتوى الخاص بكل مستخدم</li>
+<li>البيانات المتغيرة كثيرًا</li>
+<li>المعلومات الفورية</li>
+
+  </ul>
+  
+  <h3 id="ssg-trade-offs">
+    <a href="#ssg-trade-offs" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مفاضلات SSG">مفاضلات SSG</a>
+  </h3>
+  
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الجانب</th>
+<th align="left">الأثر</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><strong>تحسين محركات البحث</strong></td>
+<td align="left">ممتاز - يتوفر HTML كاملًا فورًا</td>
+</tr>
+<tr>
+<td align="left"><strong>التحميل الأولي</strong></td>
+<td align="left">الأسرع - HTML مولَّد مسبقًا</td>
+</tr>
+<tr>
+<td align="left"><strong>التفاعلية</strong></td>
+<td align="left">بعد اكتمال الترطيب</td>
+</tr>
+<tr>
+<td align="left"><strong>متطلبات الخادم</strong></td>
+<td align="left">لا شيء لتقديم الملفات (ملائم لشبكات CDN)</td>
+</tr>
+<tr>
+<td align="left"><strong>وقت البناء</strong></td>
+<td align="left">أطول - تُولَّد جميع الصفحات مقدمًا</td>
+</tr>
+<tr>
+<td align="left"><strong>تحديثات المحتوى</strong></td>
+<td align="left">تتطلب إعادة البناء وإعادة النشر</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p><span class="docs-emoji">📖 </span><strong>التنفيذ:</strong> انظر <a href="guide/ssr#customizing-build-time-prerendering-ssg">تخصيص العرض المسبق وقت البناء</a> في دليل SSR.</p>
+
+  <h2 id="server-side-rendering-ssr">
+    <a href="#server-side-rendering-ssr" class="docs-anchor" tabindex="-1" aria-label="رابط إلى العرض من جهة الخادم (SSR)">العرض من جهة الخادم (SSR)</a>
+  </h2>
+  <p><strong>يولّد SSR محتوى HTML على الخادم عند الطلب الأولي للمسار</strong>، فيوفر محتوى ديناميكيًا مع تحسين جيد لمحركات البحث. يعرض الخادم HTML ويرسله إلى العميل.</p>
+<p>وبمجرد أن يعرض العميل الصفحة، <a href="guide/hydration#what-is-hydration">يرطّب</a> Angular التطبيق، ثم يعمل بالكامل في المتصفح كتطبيق صفحة واحدة تقليدي - فكل تنقل لاحق وتغيير للمسارات واستدعاء لواجهات API يحدث من جهة العميل دون عرض إضافي من الخادم.</p>
+
+  <h3 id="when-to-use-ssr">
+    <a href="#when-to-use-ssr" class="docs-anchor" tabindex="-1" aria-label="رابط إلى متى تستخدم SSR">متى تستخدم SSR</a>
+  </h3>
+  <p><span class="docs-emoji">✅ قد يكون مناسبًا لما يلي:</span></p>
+
+  <ul class="docs-list">
+    <li>صفحات المنتجات في المتاجر الإلكترونية (أسعار ومخزون متغيران)</li>
+<li>مواقع الأخبار وموجزات وسائل التواصل الاجتماعي</li>
+<li>المحتوى المخصص الذي يتغير كثيرًا</li>
+
+  </ul>
+  <p><span class="docs-emoji">❌ حاول تجنبه متى أمكن في الحالات التالية:</span></p>
+
+  <ul class="docs-list">
+    <li>المحتوى الثابت (استخدم SSG بدلًا منه)</li>
+<li>عندما تكون تكاليف الخادم مصدر قلق</li>
+
+  </ul>
+  
+  <h3 id="ssr-trade-offs">
+    <a href="#ssr-trade-offs" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مفاضلات SSR">مفاضلات SSR</a>
+  </h3>
+  
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الجانب</th>
+<th align="left">الأثر</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><strong>تحسين محركات البحث</strong></td>
+<td align="left">ممتاز - HTML كامل لزواحف البحث</td>
+</tr>
+<tr>
+<td align="left"><strong>التحميل الأولي</strong></td>
+<td align="left">سريع - ظهور فوري للمحتوى</td>
+</tr>
+<tr>
+<td align="left"><strong>التفاعلية</strong></td>
+<td align="left">تتأخر حتى الترطيب</td>
+</tr>
+<tr>
+<td align="left"><strong>متطلبات الخادم</strong></td>
+<td align="left">يتطلب خادمًا</td>
+</tr>
+<tr>
+<td align="left"><strong>التخصيص</strong></td>
+<td align="left">وصول كامل إلى سياق المستخدم</td>
+</tr>
+<tr>
+<td align="left"><strong>تكاليف الخادم</strong></td>
+<td align="left">أعلى - يعرض عند الطلب الأولي للمسار</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p><span class="docs-emoji">📖 </span><strong>التنفيذ:</strong> انظر <a href="guide/ssr#server-routing">التوجيه من جهة الخادم</a> و<a href="guide/ssr#authoring-server-compatible-components">كتابة مكوّنات متوافقة مع الخادم</a> في دليل SSR.</p>
+
+  <h2 id="choosing-the-right-strategy">
+    <a href="#choosing-the-right-strategy" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اختيار الاستراتيجية المناسبة">اختيار الاستراتيجية المناسبة</a>
+  </h2>
+  
+  <h3 id="decision-matrix">
+    <a href="#decision-matrix" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مصفوفة القرار">مصفوفة القرار</a>
+  </h3>
+  
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">إذا كنت تحتاج إلى...</th>
+<th align="left">فاستخدم هذه الاستراتيجية</th>
+<th align="left">السبب</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><strong>تحسين محركات البحث + محتوى ثابت</strong></td>
+<td align="left">SSG</td>
+<td align="left">HTML معروض مسبقًا، وأسرع تحميل</td>
+</tr>
+<tr>
+<td align="left"><strong>تحسين محركات البحث + محتوى ديناميكي</strong></td>
+<td align="left">SSR</td>
+<td align="left">محتوى حديث عند الطلب الأولي للمسار</td>
+</tr>
+<tr>
+<td align="left"><strong>تفاعلية دون تحسين محركات البحث</strong></td>
+<td align="left">CSR</td>
+<td align="left">الأبسط، ولا يحتاج إلى خادم</td>
+</tr>
+<tr>
+<td align="left"><strong>متطلبات مختلطة</strong></td>
+<td align="left">هجين</td>
+<td align="left">استراتيجيات مختلفة لكل مسار</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h2 id="making-ssr-ssg-interactive-with-hydration">
+    <a href="#making-ssr-ssg-interactive-with-hydration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى جعل SSR/SSG تفاعليًا بالترطيب">جعل SSR/SSG تفاعليًا بالترطيب</a>
+  </h2>
+  <p>عند استخدام SSR أو SSG، «يرطّب» Angular محتوى HTML المعروض على الخادم ليجعله تفاعليًا.</p>
+<p><strong>الاستراتيجيات المتاحة:</strong></p>
+
+  <ul class="docs-list">
+    <li><strong>الترطيب الكامل</strong> - يصبح التطبيق بأكمله تفاعليًا دفعة واحدة (الافتراضي)</li>
+<li><strong>الترطيب التدريجي</strong> - تصبح الأجزاء تفاعلية عند الحاجة (أداء أفضل)</li>
+<li><strong>إعادة تشغيل الأحداث</strong> - تلتقط النقرات التي تحدث قبل اكتمال الترطيب</li>
+
+  </ul>
+  <p><span class="docs-emoji">📖 </span><strong>لمعرفة المزيد:</strong></p>
+
+  <ul class="docs-list">
+    <li><a href="guide/hydration">دليل الترطيب</a> - الإعداد الكامل للترطيب</li>
+<li><a href="guide/incremental-hydration">الترطيب التدريجي</a> - ترطيب متقدم باستخدام كتل <code>@defer</code></li>
+
+  </ul>
+  
+  <h2 id="next-steps">
+    <a href="#next-steps" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الخطوات التالية">الخطوات التالية</a>
+  </h2>
+  
+    <nav class="docs-pill-row">
+      
+    <a class="docs-pill" href="guide/ssr">
+      العرض من جهة الخادم
+    </a>
+    
+    <a class="docs-pill" href="guide/hydration">
+      الترطيب
+    </a>
+    
+    <a class="docs-pill" href="guide/incremental-hydration">
+      الترطيب التدريجي
+    </a>
+    
+
+    </nav>
+    

@@ -1,0 +1,140 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">نظرة عامة على عامل الخدمة في Angular</h1>
+  </div>
+    </header>
+    
+      <div class="docs-alert docs-alert-important">
+        <p><strong>مهم:</strong> عامل الخدمة (service worker) في Angular أداة أساسية للتخزين المؤقت، تقدّم دعمًا بسيطًا للعمل دون اتصال بمجموعة محدودة من الميزات. لن نقبل أي ميزات جديدة غير إصلاحات الأمان. وللحصول على إمكانات أكثر تقدمًا في التخزين المؤقت والعمل دون اتصال، نوصي باستكشاف واجهات برمجية الأصلية للمتصفح مباشرة.</p>
+      </div>
+      <p>توسّع عوامل الخدمة نموذج نشر الويب التقليدي، وتمكّن التطبيقات من تقديم تجربة استخدام بموثوقية وأداء يضاهيان الشيفرة المكتوبة لتعمل على نظام التشغيل والعتاد لديك.
+وإضافة عامل خدمة إلى تطبيق Angular إحدى خطوات تحويل التطبيق إلى <a href="https://web.dev/progressive-web-apps/" target="_blank">Progressive Web App</a> (تُعرف أيضًا باسم PWA).</p>
+<p>عامل الخدمة في أبسط صوره سكربت يعمل في متصفح الويب ويدير التخزين المؤقت لتطبيق ما.</p>
+<p>تعمل عوامل الخدمة بوصفها وكيلًا (proxy) للشبكة.
+فهي تعترض جميع طلبات HTTP الصادرة من التطبيق، ويمكنها اختيار طريقة الاستجابة لها.
+يمكنها مثلًا الاستعلام من ذاكرة تخزين مؤقت محلية وتسليم استجابة مخزّنة إن توفرت.
+ولا يقتصر عمل الوكيل على الطلبات المُرسلة عبر واجهات برمجية مثل <code>fetch</code>، بل يشمل أيضًا الموارد المشار إليها في HTML، وحتى الطلب الأول لملف <code>index.html</code>.
+وبذلك يكون التخزين المؤقت القائم على عامل الخدمة قابلًا للبرمجة بالكامل، ولا يعتمد على ترويسات التخزين المؤقت التي يحددها الخادم.</p>
+<p>وعلى خلاف السكربتات الأخرى التي يتكون منها التطبيق، مثل حزمة تطبيق Angular، يبقى عامل الخدمة محفوظًا بعد أن يغلق المستخدم علامة التبويب.
+وفي المرة التالية التي يحمّل فيها ذلك المتصفح التطبيق، يُحمَّل عامل الخدمة أولًا، ويمكنه اعتراض كل طلب للموارد اللازمة لتحميل التطبيق.
+وإذا صُمم عامل الخدمة لذلك، فيمكنه <em>تلبية تحميل التطبيق كاملًا دون الحاجة إلى الشبكة</em>.</p>
+<p>وحتى عبر شبكة سريعة وموثوقة، قد يسبب زمن الذهاب والإياب تأخيرًا ملحوظًا عند تحميل التطبيق.
+واستخدام عامل خدمة لتقليل الاعتماد على الشبكة يمكن أن يحسّن تجربة المستخدم كثيرًا.</p>
+
+  <h2 id="service-workers-in-angular">
+    <a href="#service-workers-in-angular" class="docs-anchor" tabindex="-1" aria-label="رابط إلى عوامل الخدمة في Angular">عوامل الخدمة في Angular</a>
+  </h2>
+  <p>تطبيقات Angular، بوصفها تطبيقات ذات صفحة واحدة، مهيأة تمامًا للاستفادة من مزايا عوامل الخدمة. ويأتي Angular مزودًا بتنفيذ لعامل الخدمة. ويمكن لمطوري Angular الاستفادة من عامل الخدمة هذا ومن الموثوقية والأداء الأفضل اللذين يقدمهما، دون الحاجة إلى البرمجة على واجهات برمجية منخفضة المستوى.</p>
+<p>صُمم عامل الخدمة في Angular لتحسين تجربة المستخدم النهائي عند استخدام تطبيق عبر اتصال شبكة بطيء أو غير موثوق، مع تقليل مخاطر تقديم محتوى قديم أيضًا.</p>
+<p>ولتحقيق ذلك، يتبع عامل الخدمة في Angular الإرشادات التالية:</p>
+
+  <ul class="docs-list">
+    <li><p>تخزين تطبيق مؤقتًا يشبه تثبيت تطبيق أصلي.
+يُخزَّن التطبيق وحدةً واحدة، وتُحدَّث جميع ملفاته معًا.</p>
+</li>
+<li><p>يستمر التطبيق قيد التشغيل في العمل بالإصدار نفسه من جميع الملفات.
+فلا يبدأ فجأة في استلام ملفات مخزّنة من إصدار أحدث، وهي على الأرجح غير متوافقة.</p>
+</li>
+<li><p>عندما يعيد المستخدمون تحميل التطبيق، يرون أحدث إصدار مخزّن بالكامل.
+وتحمّل علامات التبويب الجديدة أحدث شيفرة مخزّنة.</p>
+</li>
+<li><p>تحدث التحديثات في الخلفية، بعد وقت قصير نسبيًا من نشر التغييرات.
+ويستمر تقديم الإصدار السابق من التطبيق إلى أن يُثبَّت التحديث ويصبح جاهزًا.</p>
+</li>
+<li><p>يوفّر عامل الخدمة استهلاك النطاق الترددي حيثما أمكن.
+فلا تُنزَّل الموارد إلا إذا تغيرت.</p>
+</li>
+
+  </ul>
+  <p>ولدعم هذه السلوكيات، يحمّل عامل الخدمة في Angular ملف <em>بيان (manifest)</em> من الخادم.
+يصف هذا الملف، المسمى <code>ngsw.json</code> (لا تخلط بينه وبين <a href="https://developer.mozilla.org/docs/Web/Manifest" target="_blank">بيان تطبيق الويب</a>)، الموارد المطلوب تخزينها مؤقتًا، ويتضمن قيم التجزئة (hashes) لمحتويات كل ملف.
+وعند نشر تحديث للتطبيق، تتغير محتويات البيان، فيعلم عامل الخدمة أنه ينبغي تنزيل إصدار جديد من التطبيق وتخزينه.
+ويُولَّد هذا البيان من ملف إعداد تولّده CLI يسمى <code>ngsw-config.json</code>.</p>
+<p>تثبيت عامل الخدمة في Angular سهل بقدر <a href="ecosystem/service-workers/getting-started#adding-a-service-worker-to-your-project">تنفيذ أمر من Angular CLI</a>.
+وإضافةً إلى تسجيل عامل الخدمة في المتصفح، يجعل هذا الأمر أيضًا بعض الخدمات متاحة للحقن، وهي تتفاعل مع عامل الخدمة ويمكن استخدامها للتحكم فيه.
+يمكن للتطبيق مثلًا أن يطلب إشعاره عند توفر تحديث جديد، أو أن يطلب من عامل الخدمة التحقق من وجود تحديثات على الخادم.</p>
+
+  <h2 id="before-you-start">
+    <a href="#before-you-start" class="docs-anchor" tabindex="-1" aria-label="رابط إلى قبل أن تبدأ">قبل أن تبدأ</a>
+  </h2>
+  <p>للاستفادة من جميع ميزات عوامل الخدمة في Angular، استخدم أحدث إصدارات Angular و<a href="tools/cli">Angular CLI</a>.</p>
+<p>لكي تُسجَّل عوامل الخدمة، يجب الوصول إلى التطبيق عبر HTTPS وليس HTTP.
+تتجاهل المتصفحات عوامل الخدمة في الصفحات المقدَّمة عبر اتصال غير آمن.
+والسبب أن عوامل الخدمة قوية جدًا، لذا يلزم قدر إضافي من العناية لضمان عدم العبث بسكربت عامل الخدمة.</p>
+<p>وهناك استثناء واحد لهذه القاعدة: لتسهيل التطوير المحلي، <em>لا</em> تشترط المتصفحات اتصالًا آمنًا عند الوصول إلى تطبيق على <code>localhost</code>.</p>
+
+  <h3 id="browser-support">
+    <a href="#browser-support" class="docs-anchor" tabindex="-1" aria-label="رابط إلى دعم المتصفحات">دعم المتصفحات</a>
+  </h3>
+  <p>للاستفادة من عامل الخدمة في Angular، يجب أن يعمل تطبيقك في متصفح ويب يدعم عوامل الخدمة عمومًا.
+وعوامل الخدمة مدعومة حاليًا في أحدث إصدارات Chrome وFirefox وEdge وSafari وOpera وUC Browser (إصدار Android) وSamsung Internet.
+أما متصفحات مثل IE وOpera Mini فلا تدعم عوامل الخدمة.</p>
+<p>إذا كان المستخدم يصل إلى تطبيقك بمتصفح لا يدعم عوامل الخدمة، فلن يُسجَّل عامل الخدمة، ولن يحدث السلوك المرتبط به، مثل إدارة ذاكرة التخزين المؤقت للعمل دون اتصال والإشعارات الفورية (push notifications).
+وعلى وجه التحديد:</p>
+
+  <ul class="docs-list">
+    <li>لا ينزّل المتصفح سكربت عامل الخدمة ولا ملف البيان <code>ngsw.json</code></li>
+<li>تُرجع المحاولات الفعلية للتفاعل مع عامل الخدمة، مثل استدعاء <a href="api/service-worker/SwUpdate#checkForUpdate"><code>SwUpdate.checkForUpdate()</code></a>، وعودًا (promises) مرفوضة</li>
+<li>لا تُطلَق أحداث الكائنات القابلة للمراقبة (observable) في الخدمات المرتبطة، مثل <a href="api/service-worker/SwUpdate#versionUpdates"><code>SwUpdate.versionUpdates</code></a></li>
+
+  </ul>
+  <p>يُوصى بشدة بأن تتأكد من أن تطبيقك يعمل حتى دون دعم عامل الخدمة في المتصفح.
+فعلى الرغم من أن المتصفح غير الداعم يتجاهل التخزين المؤقت لعامل الخدمة، فإنه يظل يبلّغ عن أخطاء إذا حاول التطبيق التفاعل مع عامل الخدمة.
+فاستدعاء <a href="api/service-worker/SwUpdate#checkForUpdate"><code>SwUpdate.checkForUpdate()</code></a> مثلًا يُرجع وعودًا مرفوضة.
+ولتجنب مثل هذا الخطأ، تحقق مما إذا كان عامل الخدمة في Angular مفعّلًا باستخدام <a href="api/service-worker/SwUpdate#isEnabled"><code>SwUpdate.isEnabled</code></a>.</p>
+<p>لمعرفة المزيد عن المتصفحات الأخرى الجاهزة لعوامل الخدمة، راجع صفحة <a href="https://caniuse.com/#feat=serviceworkers" target="_blank">Can I Use</a> و<a href="https://developer.mozilla.org/docs/Web/API/Service_Worker_API" target="_blank">توثيق MDN</a>.</p>
+
+  <h2 id="related-resources">
+    <a href="#related-resources" class="docs-anchor" tabindex="-1" aria-label="رابط إلى موارد ذات صلة">موارد ذات صلة</a>
+  </h2>
+  <p>تتناول بقية المقالات في هذا القسم تنفيذ Angular لعوامل الخدمة تحديدًا.</p>
+
+    <nav class="docs-pill-row">
+      
+    <a class="docs-pill" href="ecosystem/service-workers/config">
+      ملف الإعداد
+    </a>
+    
+    <a class="docs-pill" href="ecosystem/service-workers/communications">
+      التواصل مع عامل الخدمة
+    </a>
+    
+    <a class="docs-pill" href="ecosystem/service-workers/push-notifications">
+      الإشعارات الفورية
+    </a>
+    
+    <a class="docs-pill" href="ecosystem/service-workers/devops">
+      عمليات DevOps لعامل الخدمة
+    </a>
+    
+    <a class="docs-pill" href="ecosystem/service-workers/app-shell">
+      نمط هيكل التطبيق (app shell)
+    </a>
+    
+
+    </nav>
+    <p>لمزيد من المعلومات عن عوامل الخدمة عمومًا، راجع <a href="https://developers.google.com/web/fundamentals/primers/service-workers" target="_blank">Service Workers: an Introduction</a>.</p>
+<p>ولمزيد من المعلومات عن دعم المتصفحات، راجع قسم <a href="https://developers.google.com/web/fundamentals/primers/service-workers/#browser_support" target="_blank">دعم المتصفحات</a> في <a href="https://developers.google.com/web/fundamentals/primers/service-workers" target="_blank">Service Workers: an Introduction</a>، ومقالة Jake Archibald بعنوان <a href="https://jakearchibald.github.io/isserviceworkerready" target="_blank">Is Serviceworker ready?</a>، وموقع <a href="https://caniuse.com/serviceworkers" target="_blank">Can I Use</a>.</p>
+<p>للاطلاع على توصيات وأمثلة إضافية، راجع:</p>
+
+    <nav class="docs-pill-row">
+      
+    <a class="docs-pill" href="https://web.dev/precaching-with-the-angular-service-worker" target="_blank">
+      التخزين المؤقت المسبق باستخدام عامل الخدمة في Angular
+    </a>
+    
+    <a class="docs-pill" href="https://web.dev/creating-pwa-with-angular-cli" target="_blank">
+      إنشاء PWA باستخدام Angular CLI
+    </a>
+    
+
+    </nav>
+    
+  <h2 id="next-step">
+    <a href="#next-step" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الخطوة التالية">الخطوة التالية</a>
+  </h2>
+  <p>للبدء في استخدام عوامل الخدمة في Angular، راجع <a href="ecosystem/service-workers/getting-started">البدء مع عوامل الخدمة</a>.</p>

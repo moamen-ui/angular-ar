@@ -1,0 +1,76 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">رمز حقن غير صالح</h1>
+  </div>
+    </header>
+    <p>يحدث هذا الخطأ عندما لا يستطيع Angular حلّ تبعية (dependency) لصنف (class) أثناء حقن التبعيات (dependency injection). ويؤثر ذلك غالبًا في الأصناف التي تستخدم الحقن عبر المُنشئ، إذ يعتمد Angular على بيانات TypeScript الوصفية (metadata) لتحديد أنواع المعاملات.</p>
+<p>أكثر الأسباب شيوعًا:</p>
+
+    <ol class="docs-ordered-list">
+      <li>صنف خدمة (service) ينقصه المزخرِف (decorator) <a href="api/core/Service"><code>@Service()</code></a> أو <a href="api/core/Injectable"><code>@Injectable</code></a></li>
+<li><a href="api/core/InjectionToken"><code>InjectionToken</code></a> يفتقر إلى تعريف مزوّد (provider) سليم</li>
+<li>معامل في المُنشئ لا يمكن حلّه</li>
+
+    </ol>
+    
+      <div class="docs-alert docs-alert-note">
+        <p><strong>ملاحظة:</strong> تأخذ الدالة <code>inject()</code> رمزًا صريحًا، لذا لا ينطبق سيناريو «المعامل الذي لا يمكن حلّه» عليها مباشرة. ومع ذلك، إذا كان الصنف المحقون نفسه ينقصه <a href="api/core/Service"><code>@Service()</code></a> وله تبعيات في مُنشئه، فقد يحدث الخطأ رغم ذلك.</p>
+      </div>
+      
+  <h2 id="common-scenarios">
+    <a href="#common-scenarios" class="docs-anchor" tabindex="-1" aria-label="رابط إلى السيناريوهات الشائعة">السيناريوهات الشائعة</a>
+  </h2>
+  
+  <h3 id="missing-service-decorator">
+    <a href="#missing-service-decorator" class="docs-anchor" tabindex="-1" aria-label="رابط إلى غياب المزخرِف @Service()">غياب المزخرِف <code>@Service()</code></a>
+  </h3>
+  <p>عندما يكون للصنف تبعيات في المُنشئ لكنه يفتقر إلى المزخرِف <a href="api/core/Service"><code>@Service()</code></a>، لا يستطيع Angular حلّ معاملاته:</p>
+<div class="docs-code" header="Missing @Service() decorator">
+    <div class="docs-code-header"><h3>Missing @Service() decorator</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> UserClient</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  constructor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">private</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> http</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/http/HttpClient">HttpClient</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {} </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Angular can't resolve this</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>أضف المزخرِف <a href="api/core/Service"><code>@Service()</code></a> لإصلاح ذلك:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> UserClient</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  constructor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">private</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> http</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/http/HttpClient">HttpClient</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {}</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h3 id="unresolvable-constructor-parameters">
+    <a href="#unresolvable-constructor-parameters" class="docs-anchor" tabindex="-1" aria-label="رابط إلى معاملات مُنشئ لا يمكن حلّها">معاملات مُنشئ لا يمكن حلّها</a>
+  </h3>
+  <p>يظهر هذا الخطأ أيضًا عندما لا يستطيع Angular تحديد نوع (type) معامل في المُنشئ:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> DataStore</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Angular can't resolve 'config' without a provider</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  constructor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">private</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> config</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AppConfig</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {}</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>تأكد من أن جميع معاملات المُنشئ لها مزوّدون مُعَدّون، أو استخدم <a href="api/core/Optional"><code>@Optional()</code></a> للتبعيات الاختيارية.</p>
+
+  <h2 id="debugging-the-error">
+    <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تصحيح الخطأ">تصحيح الخطأ</a>
+  </h2>
+  <p>تتضمن رسالة الخطأ تفاصيل عن الرمز الذي تعذّر حلّه:</p>
+
+  <ul class="docs-list">
+    <li><code>Can&#39;t resolve all parameters for X: (?, ?, ?)</code>: تشير علامات <code>?</code> إلى معاملات لا يمكن حلّها. تحقق من أن الصنف يحمل <a href="api/core/Service"><code>@Service</code></a> أو <a href="api/core/Injectable"><code>@Injectable()</code></a> وأن لجميع التبعيات مزوّدات.</li>
+<li><code>Token X is missing a ɵprov definition</code>: استُخدم <a href="api/core/InjectionToken"><code>InjectionToken</code></a> دون إعداد مزوّد. سجّل الرمز بقيمة باستخدام <code>{provide: TOKEN, useValue: ...}</code> أو أضف دالة مصنعية افتراضية إلى تعريف الرمز.</li>
+
+  </ul>
+  <p>انطلق من تتبع المكدس (stack trace) الخاص بالخطأ وارجع إلى الخلف لتحديد مكان الحقن المسبب للمشكلة، ثم تحقق مما يلي:</p>
+
+    <ol class="docs-ordered-list">
+      <li>الصنف يحمل المزخرِف <a href="api/core/Service"><code>@Service</code></a> أو <a href="api/core/Injectable"><code>@Injectable()</code></a></li>
+<li>جميع معاملات المُنشئ لها مزوّدون مسجَّلون</li>
+<li>أي <a href="api/core/InjectionToken"><code>InjectionToken</code></a> له مزوّد مُعَدّ أو قيمة افتراضية</li>
+
+    </ol>
+    

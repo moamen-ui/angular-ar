@@ -1,0 +1,248 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">التأثيرات</h1>
+  </div>
+    </header>
+    <p>تكمن فائدة الإشارات (signals) في أنها تُعلم المستهلكين المهتمين بها عندما تتغير. و<strong>التأثير</strong> (effect) عملية تُنفَّذ كلما تغيرت قيمة إشارة واحدة أو أكثر. يمكنك إنشاء تأثير باستخدام الدالة <a href="api/core/effect"><code>effect</code></a>:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/effect">effect</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/effect">effect</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`The current count is: ${</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">count</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">()</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div><p>تعمل التأثيرات دائمًا <strong>مرة واحدة على الأقل.</strong> وعندما يعمل تأثير، فإنه يتتبّع أي قراءات لقيم الإشارات. وكلما تغيرت أيٌّ من قيم هذه الإشارات، يعمل التأثير من جديد. وعلى غرار الإشارات المحسوبة، تتتبّع التأثيرات تبعياتها (dependencies) ديناميكيًا، ولا تتتبّع إلا الإشارات التي قُرئت في آخر تنفيذ.</p>
+<p>تُنفَّذ التأثيرات دائمًا <strong>بشكل غير متزامن</strong>، أثناء عملية كشف التغييرات (change detection).</p>
+
+  <h2 id="use-cases-for-effects">
+    <a href="#use-cases-for-effects" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حالات استخدام التأثيرات">حالات استخدام التأثيرات</a>
+  </h2>
+  <p>ينبغي أن تكون التأثيرات آخر واجهة برمجية تلجأ إليها. فضّل دائمًا <a href="api/core/computed"><code>computed()</code></a> للقيم المشتقة و<a href="api/core/linkedSignal"><code>linkedSignal()</code></a> للقيم التي يمكن اشتقاقها وتعيينها يدويًا معًا. وإذا وجدت نفسك تنسخ البيانات من إشارة إلى أخرى باستخدام تأثير، فهذه علامة على أنه ينبغي نقل مصدر الحقيقة إلى مستوى أعلى واستخدام <a href="api/core/computed"><code>computed()</code></a> أو <a href="api/core/linkedSignal"><code>linkedSignal()</code></a> بدلًا من ذلك. وأنسب استخدام للتأثيرات هو مزامنة حالة الإشارات مع واجهات برمجية إجرائية (imperative) لا تعتمد على الإشارات.</p>
+
+      <div class="docs-alert docs-alert-tip">
+        <p><strong>نصيحة:</strong> لا توجد حالات يكون فيها استخدام التأثير جيدًا، بل حالات يكون فيها مناسبًا فحسب.</p>
+      </div>
+      
+  <ul class="docs-list">
+    <li>تسجيل قيم الإشارات، سواء لأغراض التحليلات أو بوصفه أداة لتصحيح الأخطاء.</li>
+<li>إبقاء البيانات متزامنة مع أنواع مختلفة من التخزين: <code>window.localStorage</code>، وتخزين الجلسة (session storage)، وملفات تعريف الارتباط (cookies)، وغيرها.</li>
+<li>إضافة سلوك DOM مخصص لا يمكن التعبير عنه بصياغة القوالب (templates).</li>
+<li>تنفيذ عرض مخصص على عنصر <code>&lt;canvas&gt;</code>، أو مكتبة رسوم بيانية، أو مكتبة واجهة مستخدم أخرى من طرف ثالث.</li>
+
+  </ul>
+  
+    <div class="docs-callout docs-callout-critical">
+      <h3>متى لا تستخدم التأثيرات</h3>
+      <p>تجنّب استخدام التأثيرات لنشر تغييرات الحالة (state). فقد يؤدي ذلك إلى أخطاء <code>ExpressionChangedAfterItHasBeenChecked</code>، أو تحديثات دائرية لا نهائية، أو دورات غير ضرورية من كشف التغييرات.</p>
+<p>وبدلًا من ذلك، استخدم إشارات <a href="api/core/computed"><code>computed</code></a> لتمثيل الحالة التي تعتمد على حالة أخرى.</p>
+
+    </div>
+    
+  <h2 id="injection-context">
+    <a href="#injection-context" class="docs-anchor" tabindex="-1" aria-label="رابط إلى سياق الحقن">سياق الحقن</a>
+  </h2>
+  <p>افتراضيًا، لا يمكنك إنشاء <a href="api/core/effect"><code>effect()</code></a> إلا داخل <a href="guide/di/dependency-injection-context">سياق حقن</a> (حيث يمكنك الوصول إلى الدالة <code>inject</code>). وأسهل طريقة لتلبية هذا الشرط هي استدعاء <a href="api/core/effect"><code>effect</code></a> داخل <code>constructor</code> الخاص بمكوّن (component) أو موجّه (directive) أو خدمة (service):</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> EffectiveCounter</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  readonly</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> count</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  constructor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // Register a new effect.</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/effect">effect</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`The count is: ${</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">count</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">()</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>لإنشاء تأثير خارج الدالة البانية (constructor)، يمكنك تمرير <a href="api/core/Injector"><code>Injector</code></a> إلى <a href="api/core/effect"><code>effect</code></a> عبر خياراته:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> EffectiveCounter</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  readonly</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> count</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> injector</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Injector">Injector</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  initializeLogging</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> void</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/effect">effect</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`The count is: ${</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">count</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">()</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      {injector: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.injector},</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    );</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h2 id="execution-of-effects">
+    <a href="#execution-of-effects" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تنفيذ التأثيرات">تنفيذ التأثيرات</a>
+  </h2>
+  <p>يعرّف Angular ضمنيًا سلوكين لتأثيراته بحسب السياق الذي أُنشئت فيه.</p>
+<p>"تأثير العرض" (View Effect) هو <a href="api/core/effect"><code>effect</code></a> يُنشأ في سياق إنشاء نسخة من مكوّن. ويشمل ذلك التأثيرات التي تنشئها الخدمات المرتبطة بحاقنات المكوّنات.<br>
+أما "التأثير الجذري" (Root Effect) فيُنشأ في سياق إنشاء نسخة من خدمة موفَّرة على مستوى الجذر.</p>
+<p>يرتبط تنفيذ كلا النوعين من <a href="api/core/effect"><code>effect</code></a> بعملية كشف التغييرات.</p>
+
+  <ul class="docs-list">
+    <li>تُنفَّذ "تأثيرات العرض" <em>قبل</em> أن تفحص عملية كشف التغييرات المكوّن المقابل لها.</li>
+<li>تُنفَّذ "التأثيرات الجذرية" قبل أن تفحص عملية كشف التغييرات أي مكوّن.</li>
+
+  </ul>
+  <p>في كلتا الحالتين، إذا تغيرت واحدة على الأقل من تبعيات التأثير أثناء تنفيذه، فسيعاد تشغيل التأثير قبل المضي قدمًا في عملية كشف التغييرات.</p>
+
+  <h2 id="destroying-effects">
+    <a href="#destroying-effects" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تدمير التأثيرات">تدمير التأثيرات</a>
+  </h2>
+  <p>عند تدمير مكوّن أو موجّه، ينظّف Angular تلقائيًا أي تأثيرات مرتبطة به.</p>
+<p>يمكن إنشاء <a href="api/core/effect"><code>effect</code></a> في سياقين مختلفين يؤثران في توقيت تدميره:</p>
+
+  <ul class="docs-list">
+    <li>يُدمَّر "تأثير العرض" عند تدمير المكوّن.</li>
+<li>يُدمَّر "التأثير الجذري" عند تدمير التطبيق.</li>
+
+  </ul>
+  <p>تُرجع التأثيرات كائن <a href="api/core/EffectRef"><code>EffectRef</code></a>. ويمكنك استخدام الدالة <code>destroy</code> الخاص بهذا المرجع للتخلص من تأثير يدويًا. ويمكنك الجمع بين ذلك وخيار <code>manualCleanup</code> عند إنشاء تأثير لتعطيل التنظيف التلقائي. احرص على تدمير مثل هذه التأثيرات فعليًا عندما لا تعود مطلوبة.</p>
+
+  <h2 id="effect-cleanup-functions">
+    <a href="#effect-cleanup-functions" class="docs-anchor" tabindex="-1" aria-label="رابط إلى دوال تنظيف التأثيرات">دوال تنظيف التأثيرات</a>
+  </h2>
+  <p>عند تدمير مكوّن أو موجّه، ينظّف Angular تلقائيًا أي تأثيرات مرتبطة به.
+قد تبدأ التأثيرات عمليات طويلة الأمد، وينبغي لك إلغاؤها إذا دُمِّر التأثير أو عمل من جديد قبل انتهاء العملية الأولى. عند إنشاء تأثير، يمكن لدالتك أن تقبل اختياريًا دالة <code>onCleanup</code> بوصفها معاملها الأول. تتيح لك دالة <code>onCleanup</code> هذه تسجيل دالة رد نداء (callback) تُستدعى قبل بدء التنفيذ التالي للتأثير، أو عند تدمير التأثير.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/effect">effect</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">((</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">onCleanup</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> user</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> currentUser</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> timer</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> setTimeout</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`1 second ago, the user became ${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">user</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1000</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  onCleanup</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    clearTimeout</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(timer);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div>
+  <h2 id="side-effects-on-dom-elements">
+    <a href="#side-effects-on-dom-elements" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الآثار الجانبية على عناصر DOM">الآثار الجانبية على عناصر DOM</a>
+  </h2>
+  <p>الدالة <a href="api/core/effect"><code>effect</code></a> أداة عامة الغرض لتشغيل شيفرة استجابةً لتغيّرات الإشارات. لكنها تعمل <em>قبل</em> أن يحدّث Angular شجرة DOM. وفي بعض الحالات قد تحتاج إلى فحص DOM أو تعديله يدويًا، أو إلى دمج مكتبة من طرف ثالث تتطلب وصولًا مباشرًا إلى DOM.</p>
+<p>لهذه الحالات، يمكنك استخدام <a href="api/core/afterRenderEffect"><code>afterRenderEffect</code></a>. وهي تعمل مثل <a href="api/core/effect"><code>effect</code></a>، لكنها تُنفَّذ بعد أن ينتهي Angular من العرض ويثبّت تغييراته في DOM.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyFancyChart</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  chartData</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> input.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ChartData</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;();</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  canvas</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/viewChild">viewChild</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/ElementRef">ElementRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">HTMLCanvasElement</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&gt;(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'canvas'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  chart</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ChartInstance</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  constructor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // Run a single time to create the chart instance</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/afterNextRender">afterNextRender</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      write</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.chart </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> initializeChart</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">canvas</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().nativeElement, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">chartData</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">());</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // Re-run after DOM has been updated whenever `chartData` changes</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/afterRenderEffect">afterRenderEffect</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.chart.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">updateData</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">chartData</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">());</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>في هذا المثال تُستخدم <a href="api/core/afterRenderEffect"><code>afterRenderEffect</code></a> لتحديث رسم بياني أنشأته مكتبة من طرف ثالث.</p>
+
+      <div class="docs-alert docs-alert-tip">
+        <p><strong>نصيحة:</strong> غالبًا لا تحتاج إلى <a href="api/core/afterRenderEffect"><code>afterRenderEffect</code></a> للتحقق من تغيّرات DOM. فالواجهات البرمجية مثل <code>ResizeObserver</code> و<code>MutationObserver</code> و<code>IntersectionObserver</code> أفضل من <a href="api/core/effect"><code>effect</code></a> أو <a href="api/core/afterRenderEffect"><code>afterRenderEffect</code></a> متى أمكن.</p>
+      </div>
+      
+  <h3 id="render-phases">
+    <a href="#render-phases" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مراحل العرض">مراحل العرض</a>
+  </h3>
+  <p>قد يؤثر الوصول إلى DOM وتعديله في أداء تطبيقك، مثلًا عبر التسبب في عدد كبير من عمليات <a href="https://developer.mozilla.org/en-US/docs/Glossary/Reflow" target="_blank">إعادة التدفق (reflow)</a> غير الضرورية.</p>
+<p>ولتحسين هذه العمليات، توفّر <a href="api/core/afterRenderEffect"><code>afterRenderEffect</code></a> أربع مراحل لتجميع دوال رد النداء وتنفيذها بترتيب محسَّن.</p>
+<p>المراحل هي:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th>المرحلة</th>
+<th>الوصف</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td><code>earlyRead</code></td>
+<td>استخدم هذه المرحلة للقراءة من DOM قبل دالة رد نداء لاحقة تكتب فيه، مثلًا لتنفيذ تخطيط مخصص لا يوفّر المتصفح دعمًا أصيلًا له. فضّل مرحلة القراءة إذا كان من الممكن تأجيل القراءة.</td>
+</tr>
+<tr>
+<td><code>write</code></td>
+<td>استخدم هذه المرحلة للكتابة في DOM. <strong>لا</strong> تقرأ من DOM في هذه المرحلة <strong>أبدًا</strong>.</td>
+</tr>
+<tr>
+<td><code>mixedReadWrite</code></td>
+<td>استخدم هذه المرحلة للقراءة من DOM والكتابة فيه في الوقت نفسه. لا تستخدم هذه المرحلة أبدًا إذا كان من الممكن تقسيم العمل على المراحل الأخرى بدلًا منها.</td>
+</tr>
+<tr>
+<td><code>read</code></td>
+<td>استخدم هذه المرحلة للقراءة من DOM. <strong>لا</strong> تكتب في DOM في هذه المرحلة <strong>أبدًا</strong>.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>يساعد استخدام هذه المراحل على منع إعادة حساب التخطيط المتكررة (layout thrashing)، ويضمن تنفيذ عمليات DOM الخاصة بك بطريقة آمنة وفعالة.</p>
+<p>يمكنك تحديد المراحل بتمرير كائن يحتوي على دالة رد نداء لكل مرحلة إلى <a href="api/core/afterRenderEffect"><code>afterRenderEffect</code></a>:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/afterRenderEffect">afterRenderEffect</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  earlyRead</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">cleanupFn</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    /* ... */</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  write</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">previousPhaseValue</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">cleanupFn</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    /* ... */</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  mixedReadWrite</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">previousPhaseValue</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">cleanupFn</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    /* ... */</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  read</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">previousPhaseValue</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">cleanupFn</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    /* ... */</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div>
+      <div class="docs-alert docs-alert-critical">
+        <p><strong>تحذير:</strong> إذا لم تحدد المرحلة، تُنفّذ <a href="api/core/afterRenderEffect"><code>afterRenderEffect</code></a> دوال رد النداء خلال مرحلة <code>mixedReadWrite</code>. وقد يؤدي ذلك إلى تدهور أداء التطبيق بالتسبب في عمليات إعادة تدفق إضافية في DOM.</p>
+      </div>
+      
+  <h4 id="phase-executions">
+    <a href="#phase-executions" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تنفيذ المراحل">تنفيذ المراحل</a>
+  </h4>
+  <p>لا تستقبل دالة رد النداء لمرحلة <code>earlyRead</code> سوى دالة التنظيف. أما كل مرحلة لاحقة فتستقبل القيمة المُرجعة من دالة رد النداء للمرحلة السابقة على هيئة إشارة. ويمكنك استخدام ذلك لتنسيق العمل بين المراحل.</p>
+<p>تعمل التأثيرات بترتيب المراحل التالي:</p>
+
+    <ol class="docs-ordered-list">
+      <li><code>earlyRead</code></li>
+<li><code>write</code></li>
+<li><code>mixedReadWrite</code></li>
+<li><code>read</code></li>
+
+    </ol>
+    <p>إذا عدّلت إحدى المراحل قيمة إشارة تتتبّعها <a href="api/core/afterRenderEffect"><code>afterRenderEffect</code></a>، فستُنفَّذ المراحل المتأثرة مرة أخرى.</p>
+
+  <h4 id="cleanup">
+    <a href="#cleanup" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التنظيف">التنظيف</a>
+  </h4>
+  <p>توفّر كل مرحلة دالة رد نداء للتنظيف بوصفها وسيطًا. وتُنفَّذ دوال رد النداء الخاصة بالتنظيف عند تدمير <a href="api/core/afterRenderEffect"><code>afterRenderEffect</code></a> أو قبل إعادة تشغيل تأثيرات المرحلة.</p>
+
+  <h3 id="server-side-rendering-caveats">
+    <a href="#server-side-rendering-caveats" class="docs-anchor" tabindex="-1" aria-label="رابط إلى محاذير العرض من جهة الخادم">محاذير العرض من جهة الخادم</a>
+  </h3>
+  <p>لا تعمل <a href="api/core/afterRenderEffect"><code>afterRenderEffect</code></a>، على غرار <a href="api/core/afterNextRender"><code>afterNextRender</code></a>/<a href="api/core/afterEveryRender"><code>afterEveryRender</code></a>، إلا على العميل.</p>
+
+      <div class="docs-alert docs-alert-note">
+        <p><strong>ملاحظة:</strong> ليس من المضمون أن تكون المكوّنات قد خضعت <a href="guide/hydration">للترطيب (hydration)</a> قبل تنفيذ دالة رد النداء. لذا يجب أن تتوخى الحذر عند قراءة DOM والتخطيط أو الكتابة فيهما مباشرةً.</p>
+      </div>
+      

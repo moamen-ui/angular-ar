@@ -1,0 +1,84 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">نظرة عامة على النماذج</h1>
+  </div>
+    </header>
+    <p>النماذج (forms) جزء كبير من كثير من التطبيقات، لأنها تمكّن تطبيقك من استقبال ما يُدخله المستخدم. لنتعرّف على كيفية التعامل مع النماذج في Angular.</p>
+<p>في Angular نوعان من النماذج: المعتمدة على القالب (template-driven) والتفاعلية (reactive). ستتعرّف على كليهما خلال الأنشطة القليلة القادمة.</p>
+
+      <div class="docs-alert docs-alert-note">
+        <p><strong>ملاحظة:</strong> تعرّف على المزيد حول <a href="guide/forms">النماذج في Angular في الدليل المفصّل</a>.</p>
+      </div>
+      <p>في هذا النشاط، ستتعلم كيف تُعدّ نموذجًا باستخدام الأسلوب المعتمد على القالب.</p>
+<hr>
+    <ol class="docs-steps">
+      
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="create-an-input-field">
+    <a href="#create-an-input-field" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنشئ حقل إدخال">أنشئ حقل إدخال</a>
+  </h3>
+  
+      <p>في <code>user.ts</code>، حدّث القالب بإضافة حقل إدخال نصي، مع ضبط <code>id</code> على <code>framework</code>، والنوع على <code>text</code>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"framework"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  Favorite Framework:</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> id</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"framework"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"text"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="import-formsmodule">
+    <a href="#import-formsmodule" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استورد FormsModule">استورد <code>FormsModule</code></a>
+  </h3>
+  
+      <p>لكي يستخدم هذا النموذج ميزات Angular التي تتيح ربط البيانات بالنماذج، عليك استيراد <a href="api/forms/FormsModule"><code>FormsModule</code></a>.</p>
+<p>استورد <a href="api/forms/FormsModule"><code>FormsModule</code></a> من <code>@angular/forms</code> وأضفه إلى المصفوفة <code>imports</code> في <code>User</code>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line highlighted"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/FormsModule">FormsModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">...</span></span>
+<span class="line highlighted"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">imports: [</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/FormsModule">FormsModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> User</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="add-binding-to-the-value-of-the-input">
+    <a href="#add-binding-to-the-value-of-the-input" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أضف ربطًا بقيمة حقل الإدخال">أضف ربطًا بقيمة حقل الإدخال</a>
+  </h3>
+  
+      <p>تحتوي <a href="api/forms/FormsModule"><code>FormsModule</code></a> على موجّه (directive) اسمه <a href="api/forms/NgModel"><code>ngModel</code></a> يربط قيمة حقل الإدخال بخاصية في الصنف (class) الخاص بك.</p>
+<p>حدّث حقل الإدخال ليستخدم الموجّه <a href="api/forms/NgModel"><code>ngModel</code></a>، وتحديدًا بالصياغة التالية <code>[(ngModel)]=&quot;favoriteFramework&quot;</code> لربطه بالخاصية <code>favoriteFramework</code>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"framework"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  Favorite Framework:</span></span>
+<span class="line highlighted"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> id</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"framework"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"text"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [(</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/NgModel">ngModel</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">)]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"favoriteFramework"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>بعد إجراء التغييرات، جرّب إدخال قيمة في حقل الإدخال. لاحظ كيف تتحدّث على الشاشة (نعم، أمر رائع جدًا).</p>
+
+      <div class="docs-alert docs-alert-note">
+        <p><strong>ملاحظة:</strong> تُعرف الصياغة <code>[()]</code> باسم "banana in a box" (موزة في صندوق)، لكنها تمثّل الربط ثنائي الاتجاه: ربط الخصائص وربط الأحداث. تعرّف على المزيد في <a href="guide/templates/two-way-binding">توثيق Angular حول ربط البيانات ثنائي الاتجاه</a>.</p>
+      </div>
+      
+    </li>
+    
+    </ol>
+    <p>لقد خطوت الآن خطوة أولى مهمة نحو بناء النماذج مع Angular.</p>
+<p>عمل رائع. لنحافظ على هذا الزخم!</p>

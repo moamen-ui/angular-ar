@@ -1,0 +1,1 @@
+import{t as U}from"./chunk-Co2ukV6S.js";import"./main-VURD3Y3Y.js";export{U as ProfileEditorComponent};

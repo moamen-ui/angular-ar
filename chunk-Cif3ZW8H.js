@@ -1,0 +1,18 @@
+import{t as Am}from"./chunk-DHw45Qjt.js";import{Et as Bt,Ir as Pd,Pr as Oy,Ui as jE,Ur as SU,Wi as jd,aa as mv,ar as Fd,dr as Ha,ta as mi}from"./main-VURD3Y3Y.js";SU();var h=(()=>{class o{exampleHtml=x;exampleTs=f;static ɵfac=function(a){return new(a||o)};static ɵcmp=mv({type:o,selectors:[[`adev-defer-example`]],decls:24,vars:3,consts:[[1,`two-column-step`],[1,`step-description`],[1,`header`],[1,`description`],[`routerLink`,`/guide/templates/defer`,1,`docs-primary-btn`],[1,`step-code`],[1,`code-block`],[1,`code-header`],[1,`copy-icon`],[`language`,`angular-html`,3,`code`],[3,`code`]],template:function(a,d){a&1&&(mi(0,`div`,0)(1,`div`,1)(2,`div`,2),jE(3,`العروض المؤجلة`),Ha(),mi(4,`div`,3),jE(5,` تقلل العروض المؤجلة (المعروفة أيضًا بكتل `),mi(6,`code`),jE(7,`@defer`),Ha(),jE(8,`) حجم الحزمة الأولية لتطبيقك بتأجيل تحميل الشيفرة غير الضرورية للعرض الأولي للصفحة. `),Ha(),mi(9,`button`,4),jE(10,` اعرف المزيد عن التحميل المؤجل `),Ha()(),mi(11,`div`,5)(12,`div`,6)(13,`div`,7)(14,`span`),jE(15,`data-visualization-page.html`),Ha(),jd(16,`span`,8),Ha(),jd(17,`adev-code-block`,9),Ha(),mi(18,`div`,6)(19,`div`,7)(20,`span`),jE(21,`data-visualization-page.ts`),Ha(),jd(22,`span`,8),Ha(),jd(23,`adev-code-block`,10),Ha()()()),a&2&&(Oy(9),Pd(`text`,`اعرف المزيد عن التحميل المؤجل`),Oy(8),Fd(`code`,d.exampleHtml),Oy(6),Fd(`code`,d.exampleTs))},dependencies:[Bt,Am],styles:[`.two-column-step[_ngcontent-%COMP%]{display:grid;grid-template-columns:1fr 1fr;gap:3rem;text-align:start;width:100%;max-width:1200px;margin:0 auto;box-sizing:border-box;background-color:var(--%NS%card-background);border:1px solid var(--%NS%senary-contrast);border-radius:.5rem;padding:2rem}@media(max-width:775px){.two-column-step[_ngcontent-%COMP%]{grid-template-columns:1fr;gap:2rem;padding:1.5rem}}@media(max-width:700px){.two-column-step[_ngcontent-%COMP%]{padding:1rem}}.step-description[_ngcontent-%COMP%]{display:flex;flex-direction:column;gap:1.5rem}.step-description[_ngcontent-%COMP%]   .header[_ngcontent-%COMP%]{font-size:1.5rem;font-weight:500}.step-description[_ngcontent-%COMP%]   .description[_ngcontent-%COMP%]{font-size:1.1rem;line-height:1.6;color:var(--%NS%secondary-contrast)}.step-code[_ngcontent-%COMP%]{display:flex;flex-direction:column;gap:1.5rem;min-width:0}.step-code[_ngcontent-%COMP%]   .code-block[_ngcontent-%COMP%]{background:var(--%NS%card-background);border:1px solid var(--%NS%senary-contrast);border-radius:.5rem;font-size:.9rem;overflow:auto}.step-code[_ngcontent-%COMP%]   .code-block[_ngcontent-%COMP%]   .code-header[_ngcontent-%COMP%]{display:flex;padding:.75rem;background:var(--%NS%subtle-purple);border-radius:.25rem .25rem 0 0;transition:background .3s ease}.step-code[_ngcontent-%COMP%]   .code-block[_ngcontent-%COMP%]   .code-header[_ngcontent-%COMP%] > span[_ngcontent-%COMP%]{background-image:var(--%NS%purple-to-blue-horizontal-gradient);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:.875rem;font-style:normal;font-weight:400;line-height:1.4rem;letter-spacing:0;margin:0;word-wrap:break-word;width:fit-content}.step-code[_ngcontent-%COMP%]   .code-block[_ngcontent-%COMP%]   pre[_ngcontent-%COMP%]{font-family:JetBrains Mono,monospace;margin:0;color:#a9b7c6}`]})}return o})();var f=`
+@Component({
+  // importing the component that will be loaded lazily
+  imports: [DataVisualization],
+})
+export class DataVisualizationPage {
+  dataService = inject(DataService);
+  dataSet = this.dataService.getData();
+}
+`.trim();var x=`
+<section>
+  <h2>Data visualization</h2>
+  @defer {
+    <!-- lazy loading a heavy component -->
+    <app-data-visualization [data]="dataSet">
+  }
+</section>
+`.trim();export{h as DeferrableViewsExample};

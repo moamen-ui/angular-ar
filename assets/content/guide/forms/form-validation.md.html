@@ -1,0 +1,645 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">التحقق من مدخلات النماذج</h1>
+  </div>
+    </header>
+    <p>يمكنك تحسين الجودة الإجمالية للبيانات بالتحقق من دقة مدخلات المستخدم واكتمالها.
+توضح هذه الصفحة كيفية التحقق من مدخلات المستخدم القادمة من واجهة المستخدم وعرض رسائل تحقق مفيدة، في كل من النماذج التفاعلية (reactive) والنماذج المعتمدة على القالب (template-driven).</p>
+
+  <h2 id="validating-input-in-template-driven-forms">
+    <a href="#validating-input-in-template-driven-forms" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحقق من المدخلات في النماذج المعتمدة على القالب">التحقق من المدخلات في النماذج المعتمدة على القالب</a>
+  </h2>
+  <p>لإضافة التحقق إلى نموذج معتمد على القالب، أضف سمات التحقق نفسها التي تستخدمها مع <a href="https://developer.mozilla.org/docs/Web/Guide/HTML/HTML5/Constraint_validation" target="_blank">التحقق الأصلي من نماذج HTML</a>.
+يستخدم Angular الموجّهات (directives) لمطابقة هذه السمات مع دوال التحقق في إطار العمل.</p>
+<p>في كل مرة تتغير فيها قيمة أحد عناصر التحكم في النموذج، يشغّل Angular التحقق، ويولّد إما قائمة بأخطاء التحقق تؤدي إلى الحالة <code>INVALID</code>، أو <code>null</code> التي تؤدي إلى الحالة <code>VALID</code>.</p>
+<p>يمكنك بعد ذلك فحص حالة عنصر التحكم بتصدير <a href="api/forms/NgModel"><code>ngModel</code></a> إلى متغير محلي في القالب.
+يصدّر المثال التالي <a href="api/forms/NgModel"><code>NgModel</code></a> إلى متغير اسمه <code>name</code>:</p>
+<div class="docs-code" path="adev/src/content/examples/form-validation/src/app/template/actor-form-template.component.html" header="actor-form-template.component.html (name)">
+    <div class="docs-code-header"><h3>actor-form-template.component.html (name)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"text"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  id</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"name"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"name"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"form-control"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  required</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/MinLengthValidator">minlength</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"4"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  appForbiddenName</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"bob"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  [(</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/NgModel">ngModel</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">)]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"actor.name"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  #name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"<a href="api/forms/NgModel">ngModel</a>"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (name.invalid </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&amp;&amp;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (name.dirty </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">||</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> name.touched)) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"alert"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    @if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (name.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">hasError</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'required'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Name is required.&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    @if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (name.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">hasError</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'<a href="api/forms/MinLengthValidator">minlength</a>'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Name must be at least 4 characters long.&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    @if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (name.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">hasError</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'forbiddenName'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Name cannot be Bob.&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>لاحظ الميزات التالية التي يوضحها المثال.</p>
+
+  <ul class="docs-list">
+    <li><p>يحمل العنصر <code>&lt;input&gt;</code> سمات التحقق الخاصة بـ HTML: <code>required</code> و<a href="api/forms/MinLengthValidator"><code>minlength</code></a>.
+ويحمل أيضًا موجّه تحقق مخصصًا هو <code>forbiddenName</code>.
+لمزيد من المعلومات، راجع قسم <a href="#defining-custom-validators">المدققات المخصصة</a>.</p>
+</li>
+<li><p>يصدّر <code>#name=&quot;ngModel&quot;</code> الموجّه <a href="api/forms/NgModel"><code>NgModel</code></a> إلى متغير محلي اسمه <code>name</code>.
+يعكس <a href="api/forms/NgModel"><code>NgModel</code></a> كثيرًا من خصائص نسخة (instance) <a href="api/forms/FormControl"><code>FormControl</code></a> التي يقوم عليها، لذا يمكنك استخدامه في القالب لفحص حالات عنصر التحكم مثل <code>valid</code> و<code>dirty</code>.
+للاطلاع على القائمة الكاملة لخصائص عناصر التحكم، راجع مرجع API الخاص بـ <a href="api/forms/AbstractControl">AbstractControl</a>.</p>
+
+  <ul class="docs-list">
+    <li><p>تُظهر كتلة <code>@if</code> الخارجية مجموعة من الرسائل المتداخلة، لكن فقط إذا كان <code>name</code> غير صالح وكان عنصر التحكم في الحالة <code>dirty</code> أو <code>touched</code>.</p>
+</li>
+<li><p>يمكن لكل كتلة <code>@if</code> متداخلة أن تعرض رسالة مخصصة لأحد أخطاء التحقق المحتملة.
+توجد رسائل لكل من <code>required</code> و<a href="api/forms/MinLengthValidator"><code>minlength</code></a> و<code>forbiddenName</code>.</p>
+</li>
+
+  </ul>
+  </li>
+
+  </ul>
+  
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> لمنع المدقق من عرض الأخطاء قبل أن تتاح للمستخدم فرصة تعديل النموذج، تحقق من الحالة <code>dirty</code> أو <code>touched</code> في عنصر التحكم.</p>
+      </div>
+      
+  <ul class="docs-list">
+    <li>عندما يغيّر المستخدم قيمة الحقل المراقَب، يُعلَّم عنصر التحكم بأنه "dirty"</li>
+<li>عندما يغادر المستخدم عنصر التحكم فيفقد التركيز (blur)، يُعلَّم عنصر التحكم بأنه "touched"</li>
+
+  </ul>
+  
+  <h2 id="validating-input-in-reactive-forms">
+    <a href="#validating-input-in-reactive-forms" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحقق من المدخلات في النماذج التفاعلية">التحقق من المدخلات في النماذج التفاعلية</a>
+  </h2>
+  <p>في النموذج التفاعلي، يكون صنف المكوّن (component) هو مصدر الحقيقة (source of truth).
+وبدلًا من إضافة المدققات (validators) عبر سمات في القالب، تضيف دوال التحقق مباشرةً إلى نموذج عنصر التحكم في صنف المكوّن.
+ثم يستدعي Angular هذه الدوال كلما تغيرت قيمة عنصر التحكم.</p>
+
+  <h3 id="validator-functions">
+    <a href="#validator-functions" class="docs-anchor" tabindex="-1" aria-label="رابط إلى دوال التحقق">دوال التحقق</a>
+  </h3>
+  <p>يمكن أن تكون دوال التحقق متزامنة أو غير متزامنة.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">نوع المدقق</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left">المدققات المتزامنة</td>
+<td align="left">دوال متزامنة تأخذ نسخة من عنصر التحكم وتُرجع فورًا إما مجموعة من أخطاء التحقق أو <code>null</code>. مرّرها كوسيط ثانٍ عند إنشاء <a href="api/forms/FormControl"><code>FormControl</code></a>.</td>
+</tr>
+<tr>
+<td align="left">المدققات غير المتزامنة</td>
+<td align="left">دوال غير متزامنة تأخذ نسخة من عنصر التحكم وتُرجع Promise أو Observable يُصدر لاحقًا مجموعة من أخطاء التحقق أو <code>null</code>. مرّرها كوسيط ثالث عند إنشاء <a href="api/forms/FormControl"><code>FormControl</code></a>.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>لأسباب تتعلق بالأداء، لا يشغّل Angular المدققات غير المتزامنة إلا إذا نجحت جميع المدققات المتزامنة.
+ويجب أن يكتمل كل منها قبل تعيين الأخطاء.</p>
+
+  <h3 id="built-in-validator-functions">
+    <a href="#built-in-validator-functions" class="docs-anchor" tabindex="-1" aria-label="رابط إلى دوال التحقق المدمجة">دوال التحقق المدمجة</a>
+  </h3>
+  <p>يمكنك <a href="#defining-custom-validators">كتابة دوال التحقق الخاصة بك</a>، أو استخدام بعض المدققات المدمجة في Angular.</p>
+<p>المدققات المدمجة نفسها المتاحة كسمات في النماذج المعتمدة على القالب، مثل <code>required</code> و<a href="api/forms/MinLengthValidator"><code>minlength</code></a>، متاحة كلها للاستخدام كدوال من الصنف <a href="api/forms/Validators"><code>Validators</code></a>.
+للاطلاع على القائمة الكاملة للمدققات المدمجة، راجع مرجع API الخاص بـ <a href="api/forms/Validators">Validators</a>.</p>
+<p>لتحويل نموذج الممثل إلى نموذج تفاعلي، استخدم بعض المدققات المدمجة
+نفسها، ولكن هذه المرة على هيئة دوال، كما في المثال التالي.</p>
+<div class="docs-code" path="adev/src/content/examples/form-validation/src/app/reactive/actor-form-reactive.component.1.ts" header="actor-form-reactive.component.ts (validator functions)">
+    <div class="docs-code-header"><h3>actor-form-reactive.component.ts (validator functions)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">actorForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormGroup">FormGroup</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  name: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.actor.name, [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/Validators">Validators</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.required,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/Validators">Validators</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">minLength</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">4</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    forbiddenNameValidator</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">/</span><span style="--shiki-light:#032F62;--shiki-dark:#DBEDFF">bob</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">/</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">i</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">), </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// &lt;-- Here's how you pass in the custom validator.</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  role: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.actor.role),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  skill: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.actor.skill, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/Validators">Validators</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.required),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">get </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  return</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.actorForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'name'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">get </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">skill</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  return</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.actorForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'skill'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>في هذا المثال، يُعِدّ عنصر التحكم <code>name</code> مدققين مدمجين هما <a href="api/forms/Validators#required"><code>Validators.required</code></a> و<a href="api/forms/Validators#minLength"><code>Validators.minLength(4)</code></a>، ومدققًا مخصصًا واحدًا هو <code>forbiddenNameValidator</code>.</p>
+<p>جميع هذه المدققات متزامنة، لذا تُمرَّر كوسيط ثانٍ.
+لاحظ أنه يمكنك دعم عدة مدققات بتمرير الدوال على هيئة مصفوفة.</p>
+<p>يضيف هذا المثال أيضًا بعض دوال الجلب (getter).
+في النموذج التفاعلي، يمكنك دائمًا الوصول إلى أي عنصر تحكم عبر الدالة <code>get</code> في المجموعة الأم، لكن من المفيد أحيانًا تعريف دوال جلب كاختصار للقالب.</p>
+<p>إذا نظرت إلى قالب حقل الإدخال <code>name</code> مرة أخرى، فستجده مشابهًا إلى حد كبير لمثال النموذج المعتمد على القالب.</p>
+<div class="docs-code" path="adev/src/content/examples/form-validation/src/app/reactive/actor-form-reactive.component.html" header="actor-form-reactive.component.html (name with error msg)">
+    <div class="docs-code-header"><h3>actor-form-reactive.component.html (name with error msg)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"text"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> id</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"name"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"form-control"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControlName">formControlName</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"name"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (name.invalid </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&amp;&amp;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (name.dirty </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">||</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> name.touched)) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"alert alert-danger"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    @if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (name.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">hasError</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'required'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Name is required.&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    @if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (name.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">hasError</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'<a href="api/forms/MinLengthValidator">minlength</a>'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Name must be at least 4 characters long.&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    @if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (name.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">hasError</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'forbiddenName'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Name cannot be Bob.&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>يختلف هذا النموذج عن النسخة المعتمدة على القالب في أنه لم يعد يصدّر أي موجّهات. وبدلًا من ذلك، يستخدم دالة الجلب <code>name</code> المعرّفة في صنف المكوّن.</p>
+<p>لاحظ أن السمة <code>required</code> ما زالت موجودة في القالب. ومع أنها ليست ضرورية للتحقق، فينبغي الإبقاء عليها لأغراض إمكانية الوصول.</p>
+
+  <h2 id="defining-custom-validators">
+    <a href="#defining-custom-validators" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعريف مدققات مخصصة">تعريف مدققات مخصصة</a>
+  </h2>
+  <p>لا تطابق المدققات المدمجة دائمًا حالة الاستخدام المحددة في تطبيقك، لذا تحتاج أحيانًا إلى إنشاء مدقق مخصص.</p>
+<p>خذ على سبيل المثال الدالة <code>forbiddenNameValidator</code> من المثال السابق.
+إليك تعريف هذه الدالة.</p>
+<div class="docs-code" path="adev/src/content/examples/form-validation/src/app/shared/forbidden-name.directive.ts" header="forbidden-name.directive.ts (forbiddenNameValidator)">
+    <div class="docs-code-header"><h3>forbidden-name.directive.ts (forbiddenNameValidator)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/** An actor's name can't match the given regular expression */</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> function</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> forbiddenNameValidator</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">nameRe</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> RegExp</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/ValidatorFn">ValidatorFn</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">control</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/AbstractControl">AbstractControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/ValidationErrors">ValidationErrors</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> forbidden</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> nameRe.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">test</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(control.value);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> forbidden </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {forbiddenName: {value: control.value}} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  };</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>هذه الدالة دالة مُنتِجة (factory) تأخذ تعبيرًا نمطيًا لاكتشاف اسم محظور <em>معيّن</em>، وتُرجع دالة تحقق.</p>
+<p>في هذه العينة، الاسم المحظور هو "bob"، لذا يرفض المدقق أي اسم ممثل يحتوي على "bob".
+ويمكنه في مكان آخر أن يرفض "alice" أو أي اسم يطابقه التعبير النمطي المُعَدّ.</p>
+<p>تُرجع الدالة المُنتِجة <code>forbiddenNameValidator</code> دالة التحقق بعد إعدادها.
+تأخذ تلك الدالة كائن عنصر تحكم في Angular وتُرجع <em>إما</em> null إذا كانت قيمة عنصر التحكم صالحة، <em>أو</em> كائن خطأ تحقق.
+يحتوي كائن خطأ التحقق عادةً على خاصية اسمها هو مفتاح التحقق، <code>&#39;forbiddenName&#39;</code>، وقيمتها قاموس من أي قيم تختارها ويمكنك إدراجها في رسالة الخطأ، <code>{name}</code>.</p>
+<p>المدققات المخصصة غير المتزامنة مشابهة للمدققات المتزامنة، لكنها يجب أن تُرجع بدلًا من ذلك Promise أو كائنًا قابلًا للمراقبة (observable) يُصدر لاحقًا null أو كائن خطأ تحقق.
+وفي حالة الكائن القابل للمراقبة، يجب أن يكتمل، وعندئذ يستخدم النموذج آخر قيمة أصدرها في التحقق.</p>
+
+  <h3 id="adding-custom-validators-to-reactive-forms">
+    <a href="#adding-custom-validators-to-reactive-forms" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة المدققات المخصصة إلى النماذج التفاعلية">إضافة المدققات المخصصة إلى النماذج التفاعلية</a>
+  </h3>
+  <p>في النماذج التفاعلية، أضف المدقق المخصص بتمرير الدالة مباشرةً إلى <a href="api/forms/FormControl"><code>FormControl</code></a>.</p>
+<div class="docs-code" path="adev/src/content/examples/form-validation/src/app/reactive/actor-form-reactive.component.1.ts" header="actor-form-reactive.component.ts (validator functions)">
+    <div class="docs-code-header"><h3>actor-form-reactive.component.ts (validator functions)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">actorForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormGroup">FormGroup</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  name: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.actor.name, [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/Validators">Validators</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.required,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/Validators">Validators</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">minLength</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">4</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    forbiddenNameValidator</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">/</span><span style="--shiki-light:#032F62;--shiki-dark:#DBEDFF">bob</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">/</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">i</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">), </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// &lt;-- Here's how you pass in the custom validator.</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  role: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.actor.role),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  skill: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.actor.skill, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/Validators">Validators</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.required),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div>
+  <h3 id="adding-custom-validators-to-template-driven-forms">
+    <a href="#adding-custom-validators-to-template-driven-forms" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة المدققات المخصصة إلى النماذج المعتمدة على القالب">إضافة المدققات المخصصة إلى النماذج المعتمدة على القالب</a>
+  </h3>
+  <p>في النماذج المعتمدة على القالب، أضف إلى القالب موجّهًا يغلّف دالة التحقق.
+فعلى سبيل المثال، يعمل الموجّه المقابل <code>ForbiddenValidatorDirective</code> غلافًا حول <code>forbiddenNameValidator</code>.</p>
+<p>يتعرف Angular على دور الموجّه في عملية التحقق لأن الموجّه يسجّل نفسه لدى المزوّد (provider) <a href="api/forms/NG_VALIDATORS"><code>NG_VALIDATORS</code></a>، كما يوضح المثال التالي.
+<a href="api/forms/NG_VALIDATORS"><code>NG_VALIDATORS</code></a> مزوّد معرّف مسبقًا يضم مجموعة من المدققات قابلة للتوسيع.</p>
+<div class="docs-code" path="adev/src/content/examples/form-validation/src/app/shared/forbidden-name.directive.ts" header="forbidden-name.directive.ts (providers)">
+    <div class="docs-code-header"><h3>forbidden-name.directive.ts (providers)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">providers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      provide: </span><a style="--shiki-light:#005CC5;--shiki-dark:#79B8FF" href="api/forms/NG_VALIDATORS">NG_VALIDATORS</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      useExisting: </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/forwardRef">forwardRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ForbiddenValidatorDirective),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      multi: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ForbiddenValidatorDirective</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> implements</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Validator</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  readonly</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> forbiddenName</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> input</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, {alias: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'appForbiddenName'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/signals/validate">validate</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">control</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/AbstractControl">AbstractControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/ValidationErrors">ValidationErrors</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">forbiddenName</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      ?</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> forbiddenNameValidator</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> RegExp</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">forbiddenName</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(), </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'i'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">))(control)</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      :</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>بعد ذلك ينفّذ صنف الموجّه الواجهة <code>Validator</code>، ليتمكن من الاندماج بسهولة مع نماذج Angular.
+إليك بقية الموجّه لتكوّن فكرة عن كيفية ترابط الأجزاء كلها.</p>
+<div class="docs-code" path="adev/src/content/examples/form-validation/src/app/shared/forbidden-name.directive.ts" header="forbidden-name.directive.ts (directive)">
+    <div class="docs-code-header"><h3>forbidden-name.directive.ts (directive)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'[appForbiddenName]'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      provide: </span><a style="--shiki-light:#005CC5;--shiki-dark:#79B8FF" href="api/forms/NG_VALIDATORS">NG_VALIDATORS</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      useExisting: </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/forwardRef">forwardRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ForbiddenValidatorDirective),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      multi: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ForbiddenValidatorDirective</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> implements</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Validator</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  readonly</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> forbiddenName</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> input</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, {alias: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'appForbiddenName'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/signals/validate">validate</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">control</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/AbstractControl">AbstractControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/ValidationErrors">ValidationErrors</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">forbiddenName</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      ?</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> forbiddenNameValidator</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> RegExp</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">forbiddenName</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(), </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'i'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">))(control)</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      :</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>بعد أن يصبح <code>ForbiddenValidatorDirective</code> جاهزًا، يمكنك إضافة محدِّده (selector)، <code>appForbiddenName</code>، إلى أي عنصر إدخال لتفعيله.
+على سبيل المثال:</p>
+<div class="docs-code" path="adev/src/content/examples/form-validation/src/app/template/actor-form-template.component.html" header="actor-form-template.component.html (forbidden-name-input)">
+    <div class="docs-code-header"><h3>actor-form-template.component.html (forbidden-name-input)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"text"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  id</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"name"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"name"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"form-control"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  required</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/MinLengthValidator">minlength</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"4"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  appForbiddenName</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"bob"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  [(</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/NgModel">ngModel</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">)]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"actor.name"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  #name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"<a href="api/forms/NgModel">ngModel</a>"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/&gt;</span></span></code></pre>
+  </div>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> لاحظ أن موجّه التحقق المخصص يُنشأ باستخدام <code>useExisting</code> لا <code>useClass</code>.
+يجب أن يكون المدقق المسجَّل هو <em>هذه النسخة</em> من <code>ForbiddenValidatorDirective</code>، أي النسخة الموجودة في النموذج التي رُبطت خاصيتها <code>forbiddenName</code> بالقيمة "bob".</p>
+      </div>
+      <p>لو استخدمت <code>useClass</code> بدلًا من <code>useExisting</code>، لسجّلت نسخة جديدة من الصنف لا تملك قيمة <code>forbiddenName</code>.</p>
+
+  <h2 id="control-status-css-classes">
+    <a href="#control-status-css-classes" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أصناف CSS الخاصة بحالة عنصر التحكم">أصناف CSS الخاصة بحالة عنصر التحكم</a>
+  </h2>
+  <p>يعكس Angular تلقائيًا كثيرًا من خصائص عناصر التحكم على عنصر التحكم في النموذج على هيئة أصناف CSS.
+استخدم هذه الأصناف لتنسيق عناصر التحكم في النموذج وفق حالة النموذج.
+الأصناف المدعومة حاليًا هي التالية.</p>
+
+  <ul class="docs-list">
+    <li><code>.ng-valid</code></li>
+<li><code>.ng-invalid</code></li>
+<li><code>.ng-pending</code></li>
+<li><code>.ng-pristine</code></li>
+<li><code>.ng-dirty</code></li>
+<li><code>.ng-untouched</code></li>
+<li><code>.ng-touched</code></li>
+<li><code>.ng-submitted</code> (على عنصر النموذج المحيط فقط)</li>
+
+  </ul>
+  <p>في المثال التالي، يستخدم نموذج الممثل الصنفين <code>.ng-valid</code> و<code>.ng-invalid</code>
+لتعيين لون حدود كل عنصر تحكم في النموذج.</p>
+<div class="docs-code" path="adev/src/content/examples/form-validation/src/assets/forms.css" header="forms.css (status classes)">
+    <div class="docs-code-header"><h3>forms.css (status classes)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.ng-valid</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">], </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.ng-valid.required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  border-left</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">5</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">px</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> solid</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> #42A948</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* green */</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.ng-invalid:not</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)  {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  border-left</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">5</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">px</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> solid</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> #a94442</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* red */</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.alert</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D"> div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  background-color</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">#fed3d3</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  color</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">#820000</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  padding</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">rem</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  margin-bottom</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">rem</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.form-group</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  margin-bottom</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">rem</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  display</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">block</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  margin-bottom</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">.5</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">rem</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">select</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  width</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">100</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">%</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  padding</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">.5</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">rem</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h2 id="cross-field-validation">
+    <a href="#cross-field-validation" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحقق عبر الحقول">التحقق عبر الحقول</a>
+  </h2>
+  <p>مدقق التحقق عبر الحقول (cross-field) هو <a href="#defining-custom-validators" title="اقرأ عن المدققات المخصصة">مدقق مخصص</a> يقارن قيم حقول مختلفة في النموذج ويقبلها أو يرفضها مجتمعةً.
+فقد يكون لديك مثلًا نموذج يقدّم خيارات متعارضة فيما بينها، بحيث يستطيع المستخدم اختيار A أو B، لا كليهما.
+وقد تعتمد قيم بعض الحقول أيضًا على غيرها؛ فقد يُسمح للمستخدم باختيار B فقط إذا اختار A أيضًا.</p>
+<p>توضح أمثلة التحقق عبر الحقول التالية كيفية تنفيذ ما يلي:</p>
+
+  <ul class="docs-list">
+    <li>التحقق من مدخلات النموذج التفاعلي أو المعتمد على القالب بناءً على قيم عنصري تحكم شقيقين،</li>
+<li>عرض رسالة خطأ وصفية بعد تفاعل المستخدم مع النموذج وفشل التحقق.</li>
+
+  </ul>
+  <p>تستخدم الأمثلة التحقق عبر الحقول لضمان ألا يعيد الممثلون استخدام الاسم نفسه في دورهم عند تعبئة نموذج الممثل.
+وتنفّذ المدققات ذلك بالتأكد من أن اسم الممثل ودوره غير متطابقين.</p>
+
+  <h3 id="adding-cross-validation-to-reactive-forms">
+    <a href="#adding-cross-validation-to-reactive-forms" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة التحقق عبر الحقول إلى النماذج التفاعلية">إضافة التحقق عبر الحقول إلى النماذج التفاعلية</a>
+  </h3>
+  <p>للنموذج البنية التالية:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> actorForm</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormGroup">FormGroup</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  'name'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(),</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  'role'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(),</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  'skill'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div><p>لاحظ أن <code>name</code> و<code>role</code> عنصرا تحكم شقيقان.
+لتقييم عنصري التحكم معًا في مدقق مخصص واحد، يجب إجراء التحقق في عنصر تحكم سلف مشترك، وهو <a href="api/forms/FormGroup"><code>FormGroup</code></a>.
+استعلم من <a href="api/forms/FormGroup"><code>FormGroup</code></a> عن عناصر التحكم الأبناء لتتمكن من مقارنة قيمها.</p>
+<p>لإضافة مدقق إلى <a href="api/forms/FormGroup"><code>FormGroup</code></a>، مرّر المدقق الجديد كوسيط ثانٍ عند الإنشاء.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> actorForm</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormGroup">FormGroup</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    'name'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(),</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    'role'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(),</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    'skill'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {validators: unambiguousRoleValidator},</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
+  </div><p>فيما يلي شيفرة المدقق.</p>
+<div class="docs-code" path="adev/src/content/examples/form-validation/src/app/shared/unambiguous-role.directive.ts" header="unambiguous-role.directive.ts">
+    <div class="docs-code-header"><h3>unambiguous-role.directive.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/** An actor's name can't match the actor's role */</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> unambiguousRoleValidator</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/ValidatorFn">ValidatorFn</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  control</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/AbstractControl">AbstractControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/ValidationErrors">ValidationErrors</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> name</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> control.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'name'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> role</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> control.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'role'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> name </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&amp;&amp;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> role </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&amp;&amp;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> name.value </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">===</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> role.value </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {unambiguousRole: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
+  </div><p>ينفّذ المدقق <code>unambiguousRoleValidator</code> الواجهة <a href="api/forms/ValidatorFn"><code>ValidatorFn</code></a>.
+فهو يأخذ كائن عنصر تحكم في Angular كوسيط، ويُرجع إما null إذا كان النموذج صالحًا، أو <a href="api/forms/ValidationErrors"><code>ValidationErrors</code></a> خلاف ذلك.</p>
+<p>يسترجع المدقق عناصر التحكم الأبناء باستدعاء الدالة <a href="api/forms/AbstractControl#get">get</a> الخاصة بـ <a href="api/forms/FormGroup"><code>FormGroup</code></a>، ثم يقارن قيمتي عنصري التحكم <code>name</code> و<code>role</code>.</p>
+<p>إذا لم تتطابق القيمتان، فالدور لا لبس فيه، وكلاهما صالح، ويُرجع المدقق null.
+أما إذا تطابقتا، فدور الممثل ملتبس، وعلى المدقق أن يعلّم النموذج بأنه غير صالح بإرجاع كائن خطأ.</p>
+<p>لتقديم تجربة أفضل للمستخدم، يعرض القالب رسالة خطأ مناسبة عندما يكون النموذج غير صالح.</p>
+<div class="docs-code" path="adev/src/content/examples/form-validation/src/app/reactive/actor-form-reactive.component.html" header="actor-form-reactive.component.html">
+    <div class="docs-code-header"><h3>actor-form-reactive.component.html</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (actorForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">hasError</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'unambiguousRole'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&amp;&amp;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (actorForm.touched </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">||</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> actorForm.dirty)) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"cross-validation-error-message alert alert-danger"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    Name cannot match role or audiences will be confused.</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>تعرض كتلة <code>@if</code> هذه الخطأ إذا كان في <a href="api/forms/FormGroup"><code>FormGroup</code></a> خطأ التحقق عبر الحقول الذي أرجعه المدقق <code>unambiguousRoleValidator</code>، ولكن فقط إذا انتهى المستخدم من <a href="#control-status-css-classes">التفاعل مع النموذج</a>.</p>
+
+  <h3 id="adding-cross-validation-to-template-driven-forms">
+    <a href="#adding-cross-validation-to-template-driven-forms" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة التحقق عبر الحقول إلى النماذج المعتمدة على القالب">إضافة التحقق عبر الحقول إلى النماذج المعتمدة على القالب</a>
+  </h3>
+  <p>في النموذج المعتمد على القالب، يجب أن تنشئ موجّهًا يغلّف دالة التحقق.
+وتوفّر هذا الموجّه بوصفه المدقق باستخدام <a href="api/forms/NG_VALIDATORS">الرمز <code>NG_VALIDATORS</code></a>، كما يوضح المثال التالي.</p>
+<div class="docs-code" path="adev/src/content/examples/form-validation/src/app/shared/unambiguous-role.directive.ts" header="unambiguous-role.directive.ts">
+    <div class="docs-code-header"><h3>unambiguous-role.directive.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'[appUnambiguousRole]'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      provide: </span><a style="--shiki-light:#005CC5;--shiki-dark:#79B8FF" href="api/forms/NG_VALIDATORS">NG_VALIDATORS</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      useExisting: </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/forwardRef">forwardRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> UnambiguousRoleValidatorDirective),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      multi: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> UnambiguousRoleValidatorDirective</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> implements</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Validator</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/signals/validate">validate</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">control</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/AbstractControl">AbstractControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/ValidationErrors">ValidationErrors</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> unambiguousRoleValidator</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(control);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>يجب أن تضيف الموجّه الجديد إلى قالب HTML.
+ولأن المدقق يجب أن يُسجَّل في أعلى مستوى من النموذج، يضع القالب التالي الموجّه على وسم <code>form</code>.</p>
+<div class="docs-code" path="adev/src/content/examples/form-validation/src/app/template/actor-form-template.component.html" header="actor-form-template.component.html">
+    <div class="docs-code-header"><h3>actor-form-template.component.html</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">form</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> #actorForm</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"<a href="api/forms/NgForm">ngForm</a>"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> appUnambiguousRole</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>لتقديم تجربة أفضل للمستخدم، تظهر رسالة خطأ مناسبة عندما يكون النموذج غير صالح.</p>
+<div class="docs-code" path="adev/src/content/examples/form-validation/src/app/template/actor-form-template.component.html" header="actor-form-template.component.html">
+    <div class="docs-code-header"><h3>actor-form-template.component.html</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (actorForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">hasError</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'unambiguousRole'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&amp;&amp;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (actorForm.touched </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">||</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> actorForm.dirty)) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"cross-validation-error-message alert"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Name cannot match role.&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>وينطبق الأمر نفسه على كل من النماذج المعتمدة على القالب والنماذج التفاعلية.</p>
+
+  <h2 id="creating-asynchronous-validators">
+    <a href="#creating-asynchronous-validators" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء المدققات غير المتزامنة">إنشاء المدققات غير المتزامنة</a>
+  </h2>
+  <p>تنفّذ المدققات غير المتزامنة الواجهتين <a href="api/forms/AsyncValidatorFn"><code>AsyncValidatorFn</code></a> و<a href="api/forms/AsyncValidator"><code>AsyncValidator</code></a>.
+وهي تشبه كثيرًا نظيراتها المتزامنة، مع الاختلافات التالية.</p>
+
+  <ul class="docs-list">
+    <li>يجب أن تُرجع دوال <a href="api/forms/signals/validate"><code>validate()</code></a> إما Promise أو كائنًا قابلًا للمراقبة،</li>
+<li>يجب أن يكون الكائن القابل للمراقبة المُرجَع منتهيًا، أي أن يكتمل في وقت ما.
+لتحويل كائن قابل للمراقبة غير منتهٍ إلى منتهٍ، مرّره عبر معامل ترشيح (operator) مثل <code>first</code> أو <code>last</code> أو <code>take</code> أو <code>takeUntil</code>.</li>
+
+  </ul>
+  <p>يجري التحقق غير المتزامن بعد التحقق المتزامن، ولا يُنفَّذ إلا إذا نجح التحقق المتزامن.
+يتيح هذا الفحص للنماذج تجنب عمليات التحقق غير المتزامنة التي قد تكون مكلفة (مثل طلب HTTP) إذا كانت طرق التحقق الأساسية قد وجدت بالفعل مدخلات غير صالحة.</p>
+<p>بعد بدء التحقق غير المتزامن، يدخل عنصر التحكم في النموذج الحالة <code>pending</code>.
+افحص الخاصية <code>pending</code> لعنصر التحكم واستخدمها لإعطاء إشارة مرئية بأن عملية التحقق جارية.</p>
+<p>من الأنماط الشائعة في واجهة المستخدم عرض مؤشر تحميل دوّار أثناء تنفيذ التحقق غير المتزامن.
+يوضح المثال التالي كيفية تحقيق ذلك في نموذج معتمد على القالب.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [(</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/NgModel">ngModel</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">)]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"name"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> #<a href="api/core/model">model</a></span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"<a href="api/forms/NgModel">ngModel</a>"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> appSomeAsyncValidator</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/model">model</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.pending) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-spinner</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h3 id="implementing-a-custom-async-validator">
+    <a href="#implementing-a-custom-async-validator" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تنفيذ مدقق غير متزامن مخصص">تنفيذ مدقق غير متزامن مخصص</a>
+  </h3>
+  <p>في المثال التالي، يضمن مدقق غير متزامن أن تُسند إلى الممثلين أدوار لم يشغلها أحد بعد.
+يتقدم ممثلون جدد لتجارب الأداء باستمرار ويتقاعد ممثلون قدامى، لذا لا يمكن جلب قائمة الأدوار المتاحة مسبقًا.
+للتحقق من الدور المُدخل المحتمل، يجب أن يبدأ المدقق عملية غير متزامنة للرجوع إلى قاعدة بيانات مركزية لجميع الممثلين المُسندة إليهم أدوار حاليًا.</p>
+<p>تنشئ الشيفرة التالية صنف المدقق <code>UniqueRoleValidator</code>، الذي ينفّذ الواجهة <a href="api/forms/AsyncValidator"><code>AsyncValidator</code></a>.</p>
+<div class="docs-code" path="adev/src/content/examples/form-validation/src/app/shared/role.directive.ts" header="role.directive.ts">
+    <div class="docs-code-header"><h3>role.directive.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> UniqueRoleValidator</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> implements</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/AsyncValidator">AsyncValidator</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> readonly</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> actorsService</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(ActorsService);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/signals/validate">validate</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">control</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/AbstractControl">AbstractControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Observable</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/ValidationErrors">ValidationErrors</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.actorsService.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">isRoleTaken</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(control.value).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">pipe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      map</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">((</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">isTaken</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (isTaken </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {uniqueRole: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      catchError</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> of</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    );</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>تُهيَّأ الخاصية <code>actorsService</code> بنسخة من الرمز <code>ActorsService</code>، الذي يعرّف الواجهة التالية.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">interface</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ActorsService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  isRoleTaken</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">role</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Observable</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">boolean</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>في تطبيق واقعي، تكون الخدمة <code>ActorsService</code> مسؤولة عن إرسال طلب HTTP إلى قاعدة بيانات الممثلين للتحقق من توفر الدور.
+ومن وجهة نظر المدقق، لا يهم التنفيذ الفعلي للخدمة، لذا يمكن للمثال أن يكتب شيفرته اعتمادًا على الواجهة <code>ActorsService</code> فقط.</p>
+<p>عند بدء التحقق، يفوّض <code>UniqueRoleValidator</code> المهمة إلى الدالة <code>isRoleTaken()</code> في <code>ActorsService</code> بالقيمة الحالية لعنصر التحكم.
+عند هذه النقطة يُعلَّم عنصر التحكم بأنه <code>pending</code> ويبقى في هذه الحالة إلى أن تكتمل سلسلة الكائنات القابلة للمراقبة المُرجَعة من الدالة <a href="api/forms/signals/validate"><code>validate()</code></a>.</p>
+<p>ترسل الدالة <code>isRoleTaken()</code> طلب HTTP يتحقق من توفر الدور، وتُرجع <code>Observable&lt;boolean&gt;</code> نتيجةً لذلك.
+تمرر الدالة <a href="api/forms/signals/validate"><code>validate()</code></a> الاستجابة عبر المعامل <code>map</code> وتحولها إلى نتيجة تحقق.</p>
+<p>ثم تُرجع الدالة، كأي مدقق، <code>null</code> إذا كان النموذج صالحًا، و<a href="api/forms/ValidationErrors"><code>ValidationErrors</code></a> إذا لم يكن كذلك.
+يعالج هذا المدقق أي أخطاء محتملة باستخدام المعامل <code>catchError</code>.
+وفي هذه الحالة، يتعامل المدقق مع خطأ <code>isRoleTaken()</code> على أنه تحقق ناجح، لأن الإخفاق في إرسال طلب التحقق لا يعني بالضرورة أن الدور غير صالح.
+ويمكنك معالجة الخطأ بطريقة مختلفة وإرجاع كائن <a href="api/forms/signals/ValidationError"><code>ValidationError</code></a> بدلًا من ذلك.</p>
+<p>بعد مرور بعض الوقت، تكتمل سلسلة الكائنات القابلة للمراقبة وينتهي التحقق غير المتزامن.
+تُضبط العلامة <code>pending</code> على <code>false</code>، وتُحدَّث صلاحية النموذج.</p>
+
+  <h3 id="adding-async-validators-to-reactive-forms">
+    <a href="#adding-async-validators-to-reactive-forms" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة المدققات غير المتزامنة إلى النماذج التفاعلية">إضافة المدققات غير المتزامنة إلى النماذج التفاعلية</a>
+  </h3>
+  <p>لاستخدام مدقق غير متزامن في النماذج التفاعلية، ابدأ بحقن (inject) المدقق في خاصية من خصائص صنف المكوّن.</p>
+<div class="docs-code" path="adev/src/content/examples/form-validation/src/app/reactive/actor-form-reactive.component.2.ts" header="actor-form-reactive.component.ts">
+    <div class="docs-code-header"><h3>actor-form-reactive.component.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">roleValidator </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(UniqueRoleValidator);</span></span></code></pre>
+  </div><p>ثم مرّر دالة التحقق مباشرةً إلى <a href="api/forms/FormControl"><code>FormControl</code></a> لتطبيقها.</p>
+<p>في المثال التالي، تُطبَّق الدالة <a href="api/forms/signals/validate"><code>validate</code></a> الخاصة بـ <code>UniqueRoleValidator</code> على <code>roleControl</code> بتمريرها إلى خيار <code>asyncValidators</code> لعنصر التحكم وربطها بنسخة <code>UniqueRoleValidator</code> التي حُقنت في <code>ActorFormReactiveComponent</code>.
+يمكن أن تكون قيمة <code>asyncValidators</code> إما دالة تحقق غير متزامنة واحدة أو مصفوفة من الدوال.
+لمعرفة المزيد عن خيارات <a href="api/forms/FormControl"><code>FormControl</code></a>، راجع مرجع API الخاص بـ <a href="api/forms/AbstractControlOptions">AbstractControlOptions</a>.</p>
+<div class="docs-code" path="adev/src/content/examples/form-validation/src/app/reactive/actor-form-reactive.component.2.ts" header="actor-form-reactive.component.ts">
+    <div class="docs-code-header"><h3>actor-form-reactive.component.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> roleControl</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  asyncValidators: [</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.roleValidator.</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/signals/validate">validate</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">bind</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.roleValidator)],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  updateOn: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'blur'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div>
+  <h3 id="adding-async-validators-to-template-driven-forms">
+    <a href="#adding-async-validators-to-template-driven-forms" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة المدققات غير المتزامنة إلى النماذج المعتمدة على القالب">إضافة المدققات غير المتزامنة إلى النماذج المعتمدة على القالب</a>
+  </h3>
+  <p>لاستخدام مدقق غير متزامن في النماذج المعتمدة على القالب، أنشئ موجّهًا جديدًا وسجّل عليه المزوّد <a href="api/forms/NG_ASYNC_VALIDATORS"><code>NG_ASYNC_VALIDATORS</code></a>.</p>
+<p>في المثال أدناه، يحقن الموجّه الصنف <code>UniqueRoleValidator</code> الذي يحتوي على منطق التحقق الفعلي، ويستدعيه في الدالة <a href="api/forms/signals/validate"><code>validate</code></a> التي يشغّلها Angular عندما يحين وقت التحقق.</p>
+<div class="docs-code" path="adev/src/content/examples/form-validation/src/app/shared/role.directive.ts" header="role.directive.ts">
+    <div class="docs-code-header"><h3>role.directive.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'[appUniqueRole]'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      provide: </span><a style="--shiki-light:#005CC5;--shiki-dark:#79B8FF" href="api/forms/NG_ASYNC_VALIDATORS">NG_ASYNC_VALIDATORS</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      useExisting: </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/forwardRef">forwardRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> UniqueRoleValidatorDirective),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      multi: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> UniqueRoleValidatorDirective</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> implements</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/AsyncValidator">AsyncValidator</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> readonly</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> validator</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(UniqueRoleValidator);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/signals/validate">validate</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">control</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/AbstractControl">AbstractControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Observable</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/ValidationErrors">ValidationErrors</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.validator.</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/signals/validate">validate</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(control);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>ثم، كما هو الحال مع المدققات المتزامنة، أضف محدِّد الموجّه إلى حقل إدخال لتفعيله.</p>
+<div class="docs-code" path="adev/src/content/examples/form-validation/src/app/template/actor-form-template.component.html" header="actor-form-template.component.html (unique-unambiguous-role-input)">
+    <div class="docs-code-header"><h3>actor-form-template.component.html (unique-unambiguous-role-input)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"text"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  id</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"role"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"role"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  #role</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"<a href="api/forms/NgModel">ngModel</a>"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  [(</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/NgModel">ngModel</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">)]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"actor.role"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  [ngModelOptions]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"{updateOn: 'blur'}"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  appUniqueRole</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/&gt;</span></span></code></pre>
+  </div>
+  <h3 id="optimizing-performance-of-async-validators">
+    <a href="#optimizing-performance-of-async-validators" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تحسين أداء المدققات غير المتزامنة">تحسين أداء المدققات غير المتزامنة</a>
+  </h3>
+  <p>افتراضيًا، تعمل جميع المدققات بعد كل تغيير في قيم النموذج.
+وفي المدققات المتزامنة، لا يكون لهذا عادةً تأثير ملحوظ في أداء التطبيق.
+أما المدققات غير المتزامنة، فتنفّذ عادةً نوعًا من طلبات HTTP للتحقق من عنصر التحكم.
+وقد يشكّل إرسال طلب HTTP بعد كل ضغطة مفتاح ضغطًا على API الخلفية، وينبغي تجنبه إن أمكن.</p>
+<p>يمكنك تأخير تحديث صلاحية النموذج بتغيير الخاصية <code>updateOn</code> من <code>change</code> (الافتراضي) إلى <a href="api/forms/signals/submit"><code>submit</code></a> أو <code>blur</code>.</p>
+<p>في النماذج المعتمدة على القالب، عيّن الخاصية في القالب.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [(</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/NgModel">ngModel</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">)]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"name"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [ngModelOptions]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"{updateOn: 'blur'}"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div><p>وفي النماذج التفاعلية، عيّن الخاصية في نسخة <a href="api/forms/FormControl"><code>FormControl</code></a>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, {updateOn: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'blur'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div>
+  <h2 id="managing-validators-dynamically-in-reactive-forms">
+    <a href="#managing-validators-dynamically-in-reactive-forms" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إدارة المدققات ديناميكيًا في النماذج التفاعلية">إدارة المدققات ديناميكيًا في النماذج التفاعلية</a>
+  </h2>
+  <p>في النماذج التفاعلية المعقدة، قد تحتاج إلى إضافة مدققات أو إزالتها أو تعديلها بناءً على مدخلات المستخدم أو حالة التطبيق.
+يوفّر Angular عدة دوال في <a href="api/forms/AbstractControl"><code>AbstractControl</code></a> لإدارة المدققات في وقت التشغيل دون إعادة إنشاء عناصر التحكم في النموذج.</p>
+
+  <h3 id="adding-and-removing-validators">
+    <a href="#adding-and-removing-validators" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة المدققات وإزالتها">إضافة المدققات وإزالتها</a>
+  </h3>
+  <p>تتيح لك الدالتان <a href="api/forms/AbstractControl#addValidators"><code>addValidators</code></a> و<a href="api/forms/AbstractControl#removeValidators"><code>removeValidators</code></a> تعديل مدققات عنصر التحكم بعد تهيئته.
+يطابق Angular المدققات بالمرجع (reference)، لذا يجب أن تمرر إلى <code>removeValidators</code> الدالة نفسها التي مررتها إلى <code>addValidators</code>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">private readonly usPostalCode </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/Validators">Validators</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">pattern</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">/</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">^</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">\d</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">{5}$</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">onCountryChange</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(country: string) {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> postalCodeControl</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.profileForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'postalCode'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (country </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">===</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'US'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">      // Add validators for US postal codes</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      postalCodeControl.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">addValidators</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">([</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/Validators">Validators</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.required, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.usPostalCode]);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">else</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">      // Remove validators when not US</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      postalCodeControl.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">removeValidators</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">([</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/Validators">Validators</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.required, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.usPostalCode]);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    postalCodeControl.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">updateValueAndValidity</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h3 id="replacing-all-validators">
+    <a href="#replacing-all-validators" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استبدال جميع المدققات">استبدال جميع المدققات</a>
+  </h3>
+  <p>استخدم <a href="api/forms/AbstractControl#setValidators"><code>setValidators</code></a> لاستبدال جميع المدققات المتزامنة الموجودة على عنصر التحكم، أو <a href="api/forms/AbstractControl#clearValidators"><code>clearValidators</code></a> لإزالة جميع المدققات.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toggleStrictNameValidation</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(isStrict: boolean) {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> nameControl</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.profileForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'name'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (isStrict) {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // Set strict validation rules</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    nameControl.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">setValidators</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">([</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/Validators">Validators</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.required,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/Validators">Validators</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">minLength</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">3</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/Validators">Validators</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">pattern</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">/</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">^</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">[a-zA-Z]</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">+$</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ]);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">else</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // Clear all validators</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    nameControl.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">clearValidators</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  nameControl.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">updateValueAndValidity</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>ينطبق النمط نفسه على المدققات غير المتزامنة باستخدام <a href="api/forms/AbstractControl#addAsyncValidators"><code>addAsyncValidators</code></a> و<a href="api/forms/AbstractControl#removeAsyncValidators"><code>removeAsyncValidators</code></a> و<a href="api/forms/AbstractControl#setAsyncValidators"><code>setAsyncValidators</code></a> و<a href="api/forms/AbstractControl#clearAsyncValidators"><code>clearAsyncValidators</code></a>.</p>
+
+  <h3 id="triggering-validation-updates">
+    <a href="#triggering-validation-updates" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تشغيل تحديثات التحقق">تشغيل تحديثات التحقق</a>
+  </h3>
+  <p>بعد تعديل المدققات، استدعِ <a href="api/forms/AbstractControl#updateValueAndValidity"><code>updateValueAndValidity</code></a> لإعادة حساب حالة التحقق لعنصر التحكم.
+تقبل هذه الدالة خيارات للتحكم في سلوك التحديث.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Update control and notify parent</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">control.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">updateValueAndValidity</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Update control only, don't notify parent or emit events</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">control.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">updateValueAndValidity</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({onlySelf: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, emitEvent: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div>
+  <h2 id="interaction-with-native-html-form-validation">
+    <a href="#interaction-with-native-html-form-validation" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التفاعل مع التحقق الأصلي من نماذج HTML">التفاعل مع التحقق الأصلي من نماذج HTML</a>
+  </h2>
+  <p>افتراضيًا، يعطّل Angular <a href="https://developer.mozilla.org/docs/Web/Guide/HTML/Constraint_validation" target="_blank">التحقق الأصلي من نماذج HTML</a> بإضافة السمة <code>novalidate</code> إلى العنصر <code>&lt;form&gt;</code> المحيط، ويستخدم الموجّهات لمطابقة هذه السمات مع دوال التحقق في إطار العمل.
+إذا أردت استخدام التحقق الأصلي <strong>إلى جانب</strong> التحقق المعتمد على Angular، فيمكنك إعادة تفعيله بالموجّه <code>ngNativeValidate</code>.
+راجع <a href="api/forms/NgForm#native-dom-validation-ui">وثائق API</a> للاطلاع على التفاصيل.</p>

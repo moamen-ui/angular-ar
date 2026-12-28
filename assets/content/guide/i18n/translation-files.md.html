@@ -1,0 +1,399 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">العمل مع ملفات الترجمة</h1>
+  </div>
+    </header>
+    <p>بعد أن تُعدّ مكوّنًا للترجمة، استخدم الأمر <a href="cli/extract-i18n" title="ng extract-i18n | CLI | Angular"><code>extract-i18n</code></a> في <a href="cli" title="CLI Overview and Command Reference | Angular">Angular CLI</a> لاستخراج النص المعلَّم في المكوّن (component) إلى ملف <em>اللغة المصدر</em>.</p>
+<p>يشمل النص المعلَّم النص المعلَّم بـ <code>i18n</code>، والسمات المعلَّمة بـ <code>i18n-</code><em>attribute</em>، والنص الموسوم بـ <a href="api/localize/init/$localize"><code>$localize</code></a> كما هو موضح في <a href="guide/i18n/prepare" title="Prepare component for translation | Angular">إعداد المكوّن للترجمة</a>.</p>
+<p>أكمل الخطوات التالية لإنشاء ملفات الترجمة لمشروعك وتحديثها.</p>
+
+    <ol class="docs-ordered-list">
+      <li><a href="guide/i18n/translation-files#extract-the-source-language-file" title="Extract the source language file - Work with translation files | Angular">استخرج ملف اللغة المصدر</a>.
+    <ol class="docs-ordered-list">
+      <li>اختياريًا، غيّر الموقع والتنسيق والاسم.</li>
+
+    </ol>
+    </li>
+<li>انسخ ملف اللغة المصدر من أجل <a href="guide/i18n/translation-files#create-a-translation-file-for-each-language" title="Create a translation file for each language - Work with translation files | Angular">إنشاء ملف ترجمة لكل لغة</a>.</li>
+<li><a href="guide/i18n/translation-files#translate-each-translation-file" title="Translate each translation file - Work with translation files | Angular">ترجم كل ملف ترجمة</a>.</li>
+<li>ترجم صيغ الجمع والتعبيرات البديلة بشكل منفصل.
+    <ol class="docs-ordered-list">
+      <li><a href="guide/i18n/translation-files#translate-plurals" title="Translate plurals - Work with translation files | Angular">ترجم صيغ الجمع</a>.</li>
+<li><a href="guide/i18n/translation-files#translate-alternate-expressions" title="Translate alternate expressions - Work with translation files | Angular">ترجم التعبيرات البديلة</a>.</li>
+<li><a href="guide/i18n/translation-files#translate-nested-expressions" title="Translate nested expressions - Work with translation files | Angular">ترجم التعبيرات المتداخلة</a>.</li>
+
+    </ol>
+    </li>
+
+    </ol>
+    
+  <h2 id="extract-the-source-language-file">
+    <a href="#extract-the-source-language-file" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخراج ملف اللغة المصدر">استخراج ملف اللغة المصدر</a>
+  </h2>
+  <p>لاستخراج ملف اللغة المصدر، نفّذ الإجراءات التالية.</p>
+
+    <ol class="docs-ordered-list">
+      <li>افتح نافذة طرفية.</li>
+<li>انتقل إلى المجلد الجذر لمشروعك.</li>
+<li>شغّل أمر CLI التالي.</li>
+
+    </ol>
+    <div class="docs-code" path="adev/src/content/examples/i18n/doc-files/commands.sh">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">ng extract</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">i18n</span></span></code></pre>
+  </div><p>ينشئ الأمر <code>extract-i18n</code> ملف لغة مصدر باسم <code>messages.xlf</code> في المجلد الجذر لمشروعك.
+لمزيد من المعلومات عن تنسيق ملفات تبادل التوطين المبني على XML (XML Localization Interchange File Format) (XLIFF، الإصدار 1.2)، راجع <a href="https://en.wikipedia.org/wiki/XLIFF" title="XLIFF | Wikipedia" target="_blank">XLIFF</a>.</p>
+<p>استخدم خيارات الأمر <a href="cli/extract-i18n" title="ng extract-i18n | CLI | Angular"><code>extract-i18n</code></a> التالية لتغيير موقع ملف اللغة المصدر وتنسيقه واسمه.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">خيار الأمر</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>--format</code></td>
+<td align="left">تعيين تنسيق الملف الناتج</td>
+</tr>
+<tr>
+<td align="left"><code>--out-file</code></td>
+<td align="left">تعيين اسم الملف الناتج</td>
+</tr>
+<tr>
+<td align="left"><code>--output-path</code></td>
+<td align="left">تعيين مسار مجلد المخرجات</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h3 id="change-the-source-language-file-location">
+    <a href="#change-the-source-language-file-location" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تغيير موقع ملف اللغة المصدر">تغيير موقع ملف اللغة المصدر</a>
+  </h3>
+  <p>لإنشاء ملف في المجلد <code>src/locale</code>، حدد مسار المخرجات بوصفه خيارًا.</p>
+
+  <h4 id="extract-i18n---output-path-example">
+    <a href="#extract-i18n---output-path-example" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مثال extract-i18n --output-path">مثال <code>extract-i18n --output-path</code></a>
+  </h4>
+  <p>يحدد المثال التالي مسار المخرجات بوصفه خيارًا.</p>
+<div class="docs-code" path="adev/src/content/examples/i18n/doc-files/commands.sh">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">ng extract</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">i18n </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">--</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/output">output</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">path src</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">locale</span></span></code></pre>
+  </div>
+  <h3 id="change-the-source-language-file-format">
+    <a href="#change-the-source-language-file-format" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تغيير تنسيق ملف اللغة المصدر">تغيير تنسيق ملف اللغة المصدر</a>
+  </h3>
+  <p>ينشئ الأمر <code>extract-i18n</code> الملفات بتنسيقات الترجمة التالية.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">تنسيق الترجمة</th>
+<th align="left">التفاصيل</th>
+<th align="left">امتداد الملف</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left">ARB</td>
+<td align="left"><a href="https://github.com/google/app-resource-bundle/wiki/ApplicationResourceBundleSpecification" title="ApplicationResourceBundleSpecification | google/app-resource-bundle | GitHub" target="_blank">Application Resource Bundle</a></td>
+<td align="left"><code>.arb</code></td>
+</tr>
+<tr>
+<td align="left">JSON</td>
+<td align="left"><a href="https://www.json.org" title="Introducing JSON | JSON" target="_blank">JavaScript Object Notation</a></td>
+<td align="left"><code>.json</code></td>
+</tr>
+<tr>
+<td align="left">XLIFF 1.2</td>
+<td align="left"><a href="https://docs.oasis-open.org/xliff/v1.2/os/xliff-core.html" title="XLIFF Version 1.2 Specification | Oasis Open Docs" target="_blank">تنسيق ملفات تبادل التوطين المبني على XML، الإصدار 1.2</a></td>
+<td align="left"><code>.xlf</code></td>
+</tr>
+<tr>
+<td align="left">XLIFF 2</td>
+<td align="left"><a href="https://docs.oasis-open.org/xliff/xliff-core/v2.0/cos01/xliff-core-v2.0-cos01.html" title="XLIFF Version 2.0 | Oasis Open Docs" target="_blank">تنسيق ملفات تبادل التوطين المبني على XML، الإصدار 2</a></td>
+<td align="left"><code>.xlf</code></td>
+</tr>
+<tr>
+<td align="left">XMB</td>
+<td align="left"><a href="https://cldr.unicode.org/development/development-process/design-proposals/xmb" title="XMB | CLDR - Unicode Common Locale Data Repository | Unicode" target="_blank">XML Message Bundle</a></td>
+<td align="left"><code>.xmb</code> (<code>.xtb</code>)</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>حدد تنسيق الترجمة صراحةً بخيار الأمر <code>--format</code>.</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> يولّد تنسيق XMB ملفات لغة مصدر بامتداد <code>.xmb</code>، لكنه يستخدم ملفات ترجمة بامتداد <code>.xtb</code>.</p>
+      </div>
+      
+  <h4 id="extract-i18n---format-example">
+    <a href="#extract-i18n---format-example" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مثال extract-i18n --format">مثال <code>extract-i18n --format</code></a>
+  </h4>
+  <p>يوضح المثال التالي عدة تنسيقات للترجمة.</p>
+<div class="docs-code" path="adev/src/content/examples/i18n/doc-files/commands.sh">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">ng extract</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">i18n </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">--</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">format</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">xlf</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">ng extract</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">i18n </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">--</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">format</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">xlf2</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">ng extract</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">i18n </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">--</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">format</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">xmb</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">ng extract</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">i18n </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">--</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">format</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">json</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">ng extract</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">i18n </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">--</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">format</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">arb</span></span></code></pre>
+  </div>
+  <h3 id="change-the-source-language-file-name">
+    <a href="#change-the-source-language-file-name" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تغيير اسم ملف اللغة المصدر">تغيير اسم ملف اللغة المصدر</a>
+  </h3>
+  <p>لتغيير اسم ملف اللغة المصدر الذي تولّده أداة الاستخراج، استخدم خيار الأمر <code>--out-file</code>.</p>
+
+  <h4 id="extract-i18n---out-file-example">
+    <a href="#extract-i18n---out-file-example" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مثال extract-i18n --out-file">مثال <code>extract-i18n --out-file</code></a>
+  </h4>
+  <p>يوضح المثال التالي تسمية الملف الناتج.</p>
+<div class="docs-code" path="adev/src/content/examples/i18n/doc-files/commands.sh">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">ng extract</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">i18n </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">--</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">out</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">file source.xlf</span></span></code></pre>
+  </div>
+  <h2 id="create-a-translation-file-for-each-language">
+    <a href="#create-a-translation-file-for-each-language" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء ملف ترجمة لكل لغة">إنشاء ملف ترجمة لكل لغة</a>
+  </h2>
+  <p>لإنشاء ملف ترجمة للغة محلية (locale) أو للغة، نفّذ الإجراءات التالية.</p>
+
+    <ol class="docs-ordered-list">
+      <li><p><a href="guide/i18n/translation-files#extract-the-source-language-file" title="Extract the source language file - Work with translation files | Angular">استخرج ملف اللغة المصدر</a>.</p>
+</li>
+<li><p>أنشئ نسخة من ملف اللغة المصدر لإنشاء ملف <em>ترجمة</em> لكل لغة.</p>
+</li>
+<li><p>أعد تسمية ملف <em>الترجمة</em> لإضافة اللغة المحلية.</p>
+<div class="docs-code" hidecopy="true">
+    
+    messages.xlf --&gt; messages.{locale}.xlf
+  </div></li>
+<li><p>أنشئ مجلدًا جديدًا في جذر مشروعك باسم <code>locale</code>.</p>
+<div class="docs-code" hidecopy="true">
+    
+    src/locale
+  </div></li>
+<li><p>انقل ملف <em>الترجمة</em> إلى المجلد الجديد.</p>
+</li>
+<li><p>أرسل ملف <em>الترجمة</em> إلى المترجم.</p>
+</li>
+<li><p>كرر الخطوات أعلاه لكل لغة تريد إضافتها إلى تطبيقك.</p>
+</li>
+
+    </ol>
+    
+  <h3 id="extract-i18n-example-for-french">
+    <a href="#extract-i18n-example-for-french" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مثال extract-i18n للغة الفرنسية">مثال <code>extract-i18n</code> للغة الفرنسية</a>
+  </h3>
+  <p>على سبيل المثال، لإنشاء ملف ترجمة فرنسي، نفّذ الإجراءات التالية.</p>
+
+    <ol class="docs-ordered-list">
+      <li>شغّل الأمر <code>extract-i18n</code>.</li>
+<li>أنشئ نسخة من ملف اللغة المصدر <code>messages.xlf</code>.</li>
+<li>أعد تسمية النسخة إلى <code>messages.fr.xlf</code> من أجل الترجمة إلى اللغة الفرنسية (<code>fr</code>).</li>
+<li>انقل ملف الترجمة <code>fr</code> إلى المجلد <code>src/locale</code>.</li>
+<li>أرسل ملف الترجمة <code>fr</code> إلى المترجم.</li>
+
+    </ol>
+    
+  <h2 id="translate-each-translation-file">
+    <a href="#translate-each-translation-file" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ترجمة كل ملف ترجمة">ترجمة كل ملف ترجمة</a>
+  </h2>
+  <p>ما لم تكن تتقن اللغة ولديك الوقت لتحرير الترجمات، فالأرجح أنك ستكمل الخطوات التالية.</p>
+
+    <ol class="docs-ordered-list">
+      <li>أرسل كل ملف ترجمة إلى مترجم.</li>
+<li>يستخدم المترجم محرر ملفات XLIFF لإتمام الإجراءات التالية.
+    <ol class="docs-ordered-list">
+      <li>إنشاء الترجمة.</li>
+<li>تحرير الترجمة.</li>
+
+    </ol>
+    </li>
+
+    </ol>
+    
+  <h3 id="translation-process-example-for-french">
+    <a href="#translation-process-example-for-french" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مثال على عملية الترجمة للغة الفرنسية">مثال على عملية الترجمة للغة الفرنسية</a>
+  </h3>
+  <p>لتوضيح العملية، راجع ملف <code>messages.fr.xlf</code> في <a href="guide/i18n/example" title="Example Angular Internationalization application | Angular">تطبيق المثال للتدويل في Angular</a>. يتضمن <a href="guide/i18n/example" title="Example Angular Internationalization application | Angular">تطبيق المثال للتدويل في Angular</a> ترجمة فرنسية يمكنك تحريرها دون محرر XLIFF خاص ودون معرفة بالفرنسية.</p>
+<p>تصف الإجراءات التالية عملية الترجمة إلى الفرنسية.</p>
+
+    <ol class="docs-ordered-list">
+      <li><p>افتح <code>messages.fr.xlf</code> وابحث عن أول عنصر <code>&lt;trans-unit&gt;</code>.
+هذه <em>وحدة ترجمة (translation unit)</em>، وتُعرف أيضًا باسم <em>العقدة النصية (text node)</em>، وهي تمثل ترجمة وسم تحية <code>&lt;h1&gt;</code> الذي علّمته سابقًا بالسمة <code>i18n</code>.</p>
+<div class="docs-code" path="adev/src/content/examples/i18n/doc-files/messages.fr.xlf" header="src/locale/messages.fr.xlf (&lt;trans-unit&gt;)">
+    <div class="docs-code-header"><h3>src/locale/messages.fr.xlf (&lt;trans-unit&gt;)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">trans</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">unit id</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"introductionHeader"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> datatype</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"html"</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">source</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Hello i18n</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">source</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">note priority</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"1"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> from</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"description"</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">An introduction header for </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> sample</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">note</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">note priority</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"1"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> from</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"meaning"</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">User welcome</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">note</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">trans</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">unit</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span></code></pre>
+  </div><p>الجزء <code>id=&quot;introductionHeader&quot;</code> هو <a href="guide/i18n/manage-marked-text" title="Manage marked text with custom IDs | Angular">معرّف مخصص</a>، لكن دون البادئة <code>@@</code> المطلوبة في HTML المصدر.</p>
+</li>
+<li><p>انسخ العنصر <code>&lt;source&gt;... &lt;/source&gt;</code> في العقدة النصية، وأعد تسمية النسخة إلى <code>target</code>، ثم استبدل محتواها بالنص الفرنسي.</p>
+<div class="docs-code" path="adev/src/content/examples/i18n/doc-files/messages.fr.xlf" header="src/locale/messages.fr.xlf (&lt;trans-unit&gt;, after translation)">
+    <div class="docs-code-header"><h3>src/locale/messages.fr.xlf (&lt;trans-unit&gt;, after translation)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">trans</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">unit id</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"introductionHeader"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> datatype</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"html"</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">source</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Hello i18n</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">source</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">target</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Bonjour i18n </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">target</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">note priority</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"1"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> from</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"description"</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">An introduction header for </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> sample</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">note</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">note priority</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"1"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> from</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"meaning"</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">User welcome</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">note</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">trans</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">unit</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span></code></pre>
+  </div><p>في الترجمات الأكثر تعقيدًا، تساعدك المعلومات والسياق الموجودان في <a href="guide/i18n/prepare#add-helpful-descriptions-and-meanings" title="Add helpful descriptions and meanings - Prepare component for translation | Angular">عنصرَي الوصف والمعنى</a> على اختيار الكلمات المناسبة للترجمة.</p>
+</li>
+<li><p>ترجم العقد النصية الأخرى.
+يعرض المثال التالي طريقة الترجمة.</p>
+<div class="docs-code" path="adev/src/content/examples/i18n/doc-files/messages.fr.xlf" header="src/locale/messages.fr.xlf (&lt;trans-unit&gt;)">
+    <div class="docs-code-header"><h3>src/locale/messages.fr.xlf (&lt;trans-unit&gt;)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">trans</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">unit id</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"ba0cc104d3d69bf669f97b8d96a4c5d8d9559aa3"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> datatype</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"html"</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">source</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">I</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> don</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&amp;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">apos;t </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/output">output</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> any element</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">source</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">target</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Je n</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'affiche aucun élément&lt;/target</span><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">trans</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">unit</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">trans</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">unit id</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"701174153757adf13e7c24a248c8a873ac9f5193"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> datatype</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"html"</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">source</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Angular logo</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">source</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">target</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Logo d</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Angular&lt;/target</span><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">trans</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">unit</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span></code></pre>
+  </div></li>
+
+    </ol>
+    
+      <div class="docs-alert docs-alert-important">
+        <p><strong>مهم:</strong> لا تغيّر معرّفات وحدات الترجمة.
+يولّد Angular كل سمة <code>id</code>، وهي تعتمد على محتوى نص المكوّن والمعنى المعيَّن له.</p>
+      </div>
+      <p>إذا غيّرت النص أو المعنى، فإن السمة <code>id</code> تتغير.
+للمزيد عن إدارة تحديثات النصوص والمعرّفات، راجع <a href="guide/i18n/manage-marked-text" title="Manage marked text with custom IDs | Angular">المعرّفات المخصصة</a>.</p>
+
+  <h2 id="translate-plurals">
+    <a href="#translate-plurals" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ترجمة صيغ الجمع">ترجمة صيغ الجمع</a>
+  </h2>
+  <p>أضف حالات الجمع أو احذفها حسب حاجة كل لغة.</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> لمعرفة قواعد الجمع في اللغات، راجع <a href="https://cldr.unicode.org/index/cldr-spec/plural-rules" title="Language Plural Rules - CLDR Charts | Unicode | GitHub" target="_blank">قواعد الجمع في CLDR</a>.</p>
+      </div>
+      
+  <h3 id="minute-plural-example">
+    <a href="#minute-plural-example" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مثال plural لـ minute">مثال <code>plural</code> لـ <code>minute</code></a>
+  </h3>
+  <p>لترجمة <code>plural</code>، ترجم قيم المطابقة في تنسيق ICU.</p>
+
+  <ul class="docs-list">
+    <li><code>just now</code></li>
+<li><code>one minute ago</code></li>
+<li><code>&lt;x id=&quot;INTERPOLATION&quot; equiv-text=&quot;{{minutes}}&quot;/&gt; minutes ago</code></li>
+
+  </ul>
+  <p>يعرض المثال التالي طريقة الترجمة.</p>
+<div class="docs-code" path="adev/src/content/examples/i18n/doc-files/messages.fr.xlf" header="src/locale/messages.fr.xlf (&lt;trans-unit&gt;)">
+    <div class="docs-code-header"><h3>src/locale/messages.fr.xlf (&lt;trans-unit&gt;)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">trans</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">unit id</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"5a134dee893586d02bffc9611056b9cadf9abfad"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> datatype</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"html"</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">source</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;{VAR_PLURAL, plural, =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {just now} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {one minute ago} other {</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">x id</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"INTERPOLATION"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> equiv</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">text</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"{{minutes}}"</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">/&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> minutes ago} }</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">source</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">target</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;{VAR_PLURAL, plural, =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {à l'instant} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {il y a une minute} other {il y a </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">x id</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"INTERPOLATION"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> equiv</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">text</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"{{minutes}}"</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">/&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> minutes} }</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">target</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">trans</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">unit</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span></code></pre>
+  </div>
+  <h2 id="translate-alternate-expressions">
+    <a href="#translate-alternate-expressions" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ترجمة التعبيرات البديلة">ترجمة التعبيرات البديلة</a>
+  </h2>
+  <p>يستخرج Angular أيضًا تعبيرات <code>select</code> البديلة من نوع ICU بوصفها وحدات ترجمة منفصلة.</p>
+
+  <h3 id="gender-select-example">
+    <a href="#gender-select-example" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مثال select لـ gender">مثال <code>select</code> لـ <code>gender</code></a>
+  </h3>
+  <p>يعرض المثال التالي تعبير ICU من نوع <code>select</code> في قالب المكوّن.</p>
+<div class="docs-code" path="adev/src/content/examples/i18n/src/app/app.component.html" header="app.component.html">
+    <div class="docs-code-header"><h3>app.component.html</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">span</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> i18n</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;The author is {gender, select, male {male} female {female} other {other}}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">span</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>في هذا المثال، يستخرج Angular التعبير إلى وحدتَي ترجمة.
+تحتوي الأولى على النص الواقع خارج العبارة <code>select</code>، وتستخدم عنصرًا نائبًا للعبارة <code>select</code> (<code>&lt;x id=&quot;ICU&quot;&gt;</code>):</p>
+<div class="docs-code" path="adev/src/content/examples/i18n/doc-files/messages.fr.xlf" header="src/locale/messages.fr.xlf (&lt;trans-unit&gt;)">
+    <div class="docs-code-header"><h3>src/locale/messages.fr.xlf (&lt;trans-unit&gt;)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">trans</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">unit id</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"f99f34ac9bd4606345071bd813858dec29f3b7d1"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> datatype</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"html"</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">source</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;The author is </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">x id</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"ICU"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> equiv</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">text</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"{gender, select, male {...} female {...} other {...}}"</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">/&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">source</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">target</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">L</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'auteur est &lt;x id="ICU" equiv-text="{gender, select, male {...} female {...} other {...}}"/&gt;&lt;/target</span><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">trans</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">unit</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span></code></pre>
+  </div>
+      <div class="docs-alert docs-alert-important">
+        <p><strong>مهم:</strong> عند ترجمة النص، انقل العنصر النائب إذا لزم الأمر، لكن لا تحذفه.
+إذا حذفت العنصر النائب، فسيُزال تعبير ICU من تطبيقك المترجم.</p>
+      </div>
+      <p>يعرض المثال التالي وحدة الترجمة الثانية التي تحتوي على العبارة <code>select</code>.</p>
+<div class="docs-code" path="adev/src/content/examples/i18n/doc-files/messages.fr.xlf" header="src/locale/messages.fr.xlf (&lt;trans-unit&gt;)">
+    <div class="docs-code-header"><h3>src/locale/messages.fr.xlf (&lt;trans-unit&gt;)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">trans</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">unit id</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"eff74b75ab7364b6fa888f1cbfae901aaaf02295"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> datatype</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"html"</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">source</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;{VAR_SELECT, select, male {male} female {female} other {other} }</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">source</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">target</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;{VAR_SELECT, select, male {un homme} female {une femme} other {autre} }</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">target</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">trans</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">unit</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span></code></pre>
+  </div><p>يعرض المثال التالي وحدتَي الترجمة بعد اكتمال الترجمة.</p>
+<div class="docs-code" path="adev/src/content/examples/i18n/doc-files/messages.fr.xlf" header="src/locale/messages.fr.xlf (&lt;trans-unit&gt;)">
+    <div class="docs-code-header"><h3>src/locale/messages.fr.xlf (&lt;trans-unit&gt;)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">trans</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">unit id</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"f99f34ac9bd4606345071bd813858dec29f3b7d1"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> datatype</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"html"</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">source</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;The author is </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">x id</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"ICU"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> equiv</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">text</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"{gender, select, male {...} female {...} other {...}}"</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">/&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">source</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">target</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">L</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'auteur est &lt;x id="ICU" equiv-text="{gender, select, male {...} female {...} other {...}}"/&gt;&lt;/target</span><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">trans</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">unit</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">trans</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">unit id</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"eff74b75ab7364b6fa888f1cbfae901aaaf02295"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> datatype</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"html"</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">source</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;{VAR_SELECT, select, male {male} female {female} other {other} }</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">source</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">target</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;{VAR_SELECT, select, male {un homme} female {une femme} other {autre} }</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">target</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">trans</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">unit</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span></code></pre>
+  </div>
+  <h2 id="translate-nested-expressions">
+    <a href="#translate-nested-expressions" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ترجمة التعبيرات المتداخلة">ترجمة التعبيرات المتداخلة</a>
+  </h2>
+  <p>يعامل Angular التعبير المتداخل بالطريقة نفسها التي يعامل بها التعبير البديل.
+يستخرج Angular التعبير إلى وحدتَي ترجمة.</p>
+
+  <h3 id="nested-plural-example">
+    <a href="#nested-plural-example" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مثال plural المتداخل">مثال <code>plural</code> المتداخل</a>
+  </h3>
+  <p>يعرض المثال التالي وحدة الترجمة الأولى التي تحتوي على النص الواقع خارج التعبير المتداخل.</p>
+<div class="docs-code" path="adev/src/content/examples/i18n/doc-files/messages.fr.xlf" header="src/locale/messages.fr.xlf (&lt;trans-unit&gt;)">
+    <div class="docs-code-header"><h3>src/locale/messages.fr.xlf (&lt;trans-unit&gt;)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">trans</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">unit id</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"972cb0cf3e442f7b1c00d7dab168ac08d6bdf20c"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> datatype</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"html"</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">source</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Updated</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: &lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">x</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> id</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"ICU"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> equiv</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">-</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">text</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"{minutes, plural, =0 {...} =1 {...} other {...}}"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/&gt;&lt;/</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">source</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">target</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Mis à </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">jour</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: &lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">x</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> id</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"ICU"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> equiv</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">-</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">text</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"{minutes, plural, =0 {...} =1 {...} other {...}}"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/&gt;&lt;/</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">target</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">trans</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">unit</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span></code></pre>
+  </div><p>يعرض المثال التالي وحدة الترجمة الثانية التي تحتوي على التعبير المتداخل كاملًا.</p>
+<div class="docs-code" path="adev/src/content/examples/i18n/doc-files/messages.fr.xlf" header="src/locale/messages.fr.xlf (&lt;trans-unit&gt;)">
+    <div class="docs-code-header"><h3>src/locale/messages.fr.xlf (&lt;trans-unit&gt;)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">trans</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">unit id</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"7151c2e67748b726f0864fc443861d45df21d706"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> datatype</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"html"</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">source</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;{VAR_PLURAL, plural, =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {just now} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {one minute ago} other {</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">x id</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"INTERPOLATION"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> equiv</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">text</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"{{minutes}}"</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">/&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> minutes ago by {</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">VAR_SELECT</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, select, male {male} female {female} other {other} }} }</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">source</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">target</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;{VAR_PLURAL, plural, =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {à l'instant} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {il y a une minute} other {il y a </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">x id</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"INTERPOLATION"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> equiv</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">text</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"{{minutes}}"</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">/&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> minutes par {</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">VAR_SELECT</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, select, male {un homme} female {une femme} other {autre} }} }</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">target</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">trans</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">unit</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span></code></pre>
+  </div><p>يعرض المثال التالي وحدتَي الترجمة بعد ترجمتهما.</p>
+<div class="docs-code" path="adev/src/content/examples/i18n/doc-files/messages.fr.xlf" header="src/locale/messages.fr.xlf (&lt;trans-unit&gt;)">
+    <div class="docs-code-header"><h3>src/locale/messages.fr.xlf (&lt;trans-unit&gt;)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">trans</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">unit id</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"972cb0cf3e442f7b1c00d7dab168ac08d6bdf20c"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> datatype</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"html"</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">source</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Updated</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: &lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">x</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> id</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"ICU"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> equiv</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">-</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">text</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"{minutes, plural, =0 {...} =1 {...} other {...}}"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/&gt;&lt;/</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">source</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">target</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Mis à </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">jour</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: &lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">x</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> id</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"ICU"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> equiv</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">-</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">text</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"{minutes, plural, =0 {...} =1 {...} other {...}}"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/&gt;&lt;/</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">target</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">trans</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">unit</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">trans</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">unit id</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"7151c2e67748b726f0864fc443861d45df21d706"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> datatype</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"html"</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">source</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;{VAR_PLURAL, plural, =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {just now} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {one minute ago} other {</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">x id</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"INTERPOLATION"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> equiv</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">text</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"{{minutes}}"</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">/&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> minutes ago by {</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">VAR_SELECT</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, select, male {male} female {female} other {other} }} }</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">source</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">target</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;{VAR_PLURAL, plural, =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {à l'instant} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {il y a une minute} other {il y a </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">x id</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"INTERPOLATION"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> equiv</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">text</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"{{minutes}}"</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">/&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> minutes par {</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">VAR_SELECT</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, select, male {un homme} female {une femme} other {autre} }} }</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">target</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">trans</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">unit</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span></code></pre>
+  </div>
+  <h2 id="whats-next">
+    <a href="#whats-next" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ما التالي">ما التالي</a>
+  </h2>
+  
+    <nav class="docs-pill-row">
+      
+    <a class="docs-pill" href="guide/i18n/merge">
+      دمج الترجمات في التطبيق
+    </a>
+    
+
+    </nav>
+    

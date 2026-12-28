@@ -1,0 +1,260 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">خيارات مصرِّف Angular</h1>
+  </div>
+    </header>
+    <p>عند استخدام <a href="tools/cli/aot-compiler">التصريف المسبق (AOT)</a>، يمكنك التحكم في كيفية ترجمة تطبيقك بتحديد خيارات مصرِّف Angular في <a href="https://www.typescriptlang.org/docs/handbook/tsconfig-json.html" target="_blank">ملف إعدادات TypeScript</a>.</p>
+<p>كائن خيارات Angular، المسمى <code>angularCompilerOptions</code>، هو كائن شقيق للكائن <code>compilerOptions</code> الذي يزوّد مصرِّف TypeScript بالخيارات القياسية.</p>
+<div class="docs-code" path="adev/src/content/examples/angular-compiler-options/tsconfig.json" header="tsconfig.json">
+    <div class="docs-code-header"><h3>tsconfig.json</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "compileOnSave"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "compilerOptions"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // ...</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "angularCompilerOptions"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "enableI18nLegacyMessageIdFormat"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "strictInjectionParameters"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // ...</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h2 id="configuration-inheritance-with-extends">
+    <a href="#configuration-inheritance-with-extends" class="docs-anchor" tabindex="-1" aria-label="رابط إلى وراثة الإعدادات باستخدام extends">وراثة الإعدادات باستخدام <code>extends</code></a>
+  </h2>
+  <p>على غرار مصرِّف TypeScript، يدعم مصرِّف AOT في Angular أيضًا <code>extends</code> في قسم <code>angularCompilerOptions</code> من ملف إعدادات TypeScript.
+وتقع خاصية <code>extends</code> في المستوى الأعلى، بموازاة <code>compilerOptions</code> و<code>angularCompilerOptions</code>.</p>
+<p>يمكن لإعدادات TypeScript أن ترث الإعدادات من ملف آخر باستخدام خاصية <code>extends</code>.
+تُحمَّل خيارات الإعدادات من الملف الأساسي أولًا، ثم تتجاوزها الخيارات الموجودة في ملف الإعدادات الوارث.</p>
+<p>على سبيل المثال:</p>
+<div class="docs-code" path="adev/src/content/examples/angular-compiler-options/tsconfig.app.json" header="tsconfig.app.json">
+    <div class="docs-code-header"><h3>tsconfig.app.json</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "extends"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"./tsconfig.json"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "compilerOptions"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "outDir"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"./out-tsc/app"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // ...</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // ...</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "angularCompilerOptions"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "preserveWhitespaces"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // ...</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>لمزيد من المعلومات، راجع <a href="https://www.typescriptlang.org/docs/handbook/tsconfig-json.html" target="_blank">دليل TypeScript</a>.</p>
+
+  <h2 id="template-options">
+    <a href="#template-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خيارات القوالب">خيارات القوالب</a>
+  </h2>
+  <p>تتوفر الخيارات التالية لإعداد مصرِّف AOT في Angular.</p>
+
+  <h3 id="annotationsas">
+    <a href="#annotationsas" class="docs-anchor" tabindex="-1" aria-label="رابط إلى annotationsAs"><code>annotationsAs</code></a>
+  </h3>
+  <p>يغيّر طريقة إصدار التعليقات التوضيحية (annotations) الخاصة بـ Angular لتحسين إزالة الشيفرة غير المستخدمة (tree shaking).
+ولا تتأثر التعليقات التوضيحية التي لا تخص Angular.
+القيمة إما <code>static fields</code> أو <code>decorators</code>. والقيمة الافتراضية هي <code>static fields</code>.</p>
+
+  <ul class="docs-list">
+    <li><p>افتراضيًا، يضع المصرِّف حقلًا ثابتًا في الصنف بدلًا من المزخرِفات (decorators)، مما يتيح لأدوات إزالة الشيفرة غير المستخدمة المتقدمة مثل <a href="https://github.com/google/closure-compiler" target="_blank">Closure compiler</a> إزالة الأصناف غير المستخدمة</p>
+</li>
+<li><p>تترك القيمة <code>decorators</code> المزخرِفات في مكانها، مما يجعل التصريف أسرع.
+يُصدر TypeScript استدعاءات للدالة المساعدة <code>__decorate</code>.
+استخدم <code>--emitDecoratorMetadata</code> للانعكاس (reflection) في وقت التشغيل.</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> الشيفرة الناتجة لا يمكن إزالة الأجزاء غير المستخدمة منها بشكل سليم.</p>
+      </div>
+      </li>
+
+  </ul>
+  
+  <h3 id="annotateforclosurecompiler">
+    <a href="#annotateforclosurecompiler" class="docs-anchor" tabindex="-1" aria-label="رابط إلى annotateForClosureCompiler"><code>annotateForClosureCompiler</code></a>
+  </h3>
+  <!-- vale Angular.Angular_Spelling = NO --><p>عند ضبطه على <code>true</code>، يُستخدم <a href="https://github.com/angular/tsickle" target="_blank">Tsickle</a> لإضافة تعليقات <a href="https://jsdoc.app" target="_blank">JSDoc</a> التي يحتاجها <a href="https://github.com/google/closure-compiler" target="_blank">Closure Compiler</a> إلى شيفرة JavaScript الصادرة.
+القيمة الافتراضية <code>false</code>.</p>
+<!-- vale Angular.Angular_Spelling = YES -->
+  <h3 id="compilationmode">
+    <a href="#compilationmode" class="docs-anchor" tabindex="-1" aria-label="رابط إلى compilationMode"><code>compilationMode</code></a>
+  </h3>
+  <p>يحدّد وضع التصريف المراد استخدامه.
+الأوضاع التالية متاحة:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الأوضاع</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>&#39;full&#39;</code></td>
+<td align="left">ينتج شيفرة مصرَّفة بالكامل بأسلوب AOT. تكون واجهة ABI للمصرِّف (واجهات برمجية الداخلية لوقت التشغيل التي تستخدمها هذه الشيفرة) مستقرة عبر إصدارات التصحيح للإصدار الثانوي نفسه.</td>
+</tr>
+<tr>
+<td align="left"><code>&#39;partial&#39;</code></td>
+<td align="left">ينتج شيفرة بصيغة مستقرة لكنها وسيطة تناسب المكتبات المنشورة بشكل مستقل.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>القيمة الافتراضية هي <code>&#39;full&#39;</code>.</p>
+<p>في معظم التطبيقات، يكون <code>&#39;full&#39;</code> هو وضع الترجمة الصحيح.</p>
+<p>استخدم <code>&#39;partial&#39;</code> للمكتبات المنشورة بشكل مستقل، مثل حزم NPM.
+تُخرج عمليات الترجمة بوضع <code>&#39;partial&#39;</code> صيغة وسيطة مستقرة تدعم بشكل أفضل استخدامها من تطبيقات مبنية بإصدارات Angular رئيسية أو ثانوية مختلفة عن إصدار المكتبة.
+أما المكتبات المبنية عند "HEAD" جنبًا إلى جنب مع تطبيقاتها والتي تستخدم إصدار Angular نفسه، كما في المستودع الأحادي (mono-repository)، فيمكنها استخدام <code>&#39;full&#39;</code> إذ لا يوجد خطر تباين الإصدارات بين الإصدارات الثانوية. لاحظ أن واجهة ABI للمصرِّف مستقرة عبر إصدارات التصحيح للإصدار الثانوي نفسه، مما يسمح بمشاركة آمنة لوقت تشغيل Angular في معماريات الواجهات الأمامية المصغّرة (microfrontend) التي قد تكون فيها التطبيقات المختلفة على مستويات تصحيح مختلفة.</p>
+
+  <h3 id="disabletypescriptversioncheck">
+    <a href="#disabletypescriptversioncheck" class="docs-anchor" tabindex="-1" aria-label="رابط إلى disableTypeScriptVersionCheck"><code>disableTypeScriptVersionCheck</code></a>
+  </h3>
+  <p>عند ضبطه على <code>true</code>، لا يتحقق المصرِّف من إصدار TypeScript ولا يبلغ عن خطأ عند استخدام إصدار غير مدعوم من TypeScript.
+لا يُنصح بذلك، لأن إصدارات TypeScript غير المدعومة قد يكون لها سلوك غير محدد.
+القيمة الافتراضية <code>false</code>.</p>
+
+  <h3 id="enablei18nlegacymessageidformat">
+    <a href="#enablei18nlegacymessageidformat" class="docs-anchor" tabindex="-1" aria-label="رابط إلى enableI18nLegacyMessageIdFormat"><code>enableI18nLegacyMessageIdFormat</code></a>
+  </h3>
+  <p>يوجّه مصرِّف قوالب (templates) Angular إلى إنشاء معرّفات قديمة للرسائل المُعلَّمة في القوالب بالسمة <code>i18n</code>.
+راجع <a href="guide/i18n/prepare#mark-text-in-component-template" title="Mark text in component template - Prepare component for translation | Angular">تعليم النص للترجمة</a> لمزيد من المعلومات حول تعليم الرسائل للتوطين (localization).</p>
+<p>اضبط هذا الخيار على <code>false</code> ما لم يكن مشروعك يعتمد على ترجمات أُنشئت سابقًا باستخدام المعرّفات القديمة.
+القيمة الافتراضية <code>true</code>.</p>
+<p>أنشأت أدوات استخراج الرسائل السابقة لـ Ivy مجموعة متنوعة من الصيغ القديمة لمعرّفات الرسائل المستخرجة.
+تعاني صيغ الرسائل هذه من بعض المشكلات، مثل التعامل مع المسافات البيضاء والاعتماد على معلومات داخل HTML الأصلي للقالب.</p>
+<p>صيغة الرسائل الجديدة أكثر مقاومة لتغييرات المسافات البيضاء، وهي موحّدة عبر جميع صيغ ملفات الترجمة، ويمكن إنشاؤها مباشرة من استدعاءات <a href="api/localize/init/$localize"><code>$localize</code></a>.
+يتيح هذا لرسائل <a href="api/localize/init/$localize"><code>$localize</code></a> في شيفرة التطبيق استخدام المعرّف نفسه الذي تستخدمه رسائل <code>i18n</code> المطابقة في قوالب المكوّنات (components).</p>
+
+      <div class="docs-alert docs-alert-important">
+        <p><strong>مهم:</strong> هذا الخيار مدعوم فقط من أداة البناء <code>@angular-devkit/build-angular:browser</code>.
+عند استخدام أداة البناء <code>@angular/build:application</code> (المبنية على esbuild)، لا يكون لهذا الخيار أي تأثير، وتُستخدم دائمًا صيغة المعرّف العشرية الجديدة للرسائل بغض النظر عن هذا الإعداد.</p>
+      </div>
+      
+  <h3 id="enableresourceinlining">
+    <a href="#enableresourceinlining" class="docs-anchor" tabindex="-1" aria-label="رابط إلى enableResourceInlining"><code>enableResourceInlining</code></a>
+  </h3>
+  <p>عند ضبطه على <code>true</code>، يضع محتوى مضمّنًا في الخاصيتين <code>template</code> و<code>styles</code> بدلًا من الخاصيتين <code>templateUrl</code> و<code>styleUrls</code> في جميع مزخرِفات <a href="api/core/Component"><code>@Component</code></a>.</p>
+<p>عند تفعيله، لا يتضمن ناتج <code>.js</code> من <code>ngc</code> أي عناوين URL لقوالب أو أنماط تُحمَّل تحميلًا كسولًا.</p>
+
+  <h3 id="flatmoduleid">
+    <a href="#flatmoduleid" class="docs-anchor" tabindex="-1" aria-label="رابط إلى flatModuleId"><code>flatModuleId</code></a>
+  </h3>
+  <p>معرّف الوحدة المستخدم لاستيراد وحدة مسطّحة (flat module) (عندما يكون <code>flatModuleOutFile</code> مساويًا <code>true</code>).
+تستخدم المراجع التي ينشئها مصرِّف القوالب اسم الوحدة هذا عند استيراد الرموز من الوحدة المسطّحة.
+يُتجاهل إذا كان <code>flatModuleOutFile</code> مساويًا <code>false</code>.</p>
+
+  <h3 id="flatmoduleoutfile">
+    <a href="#flatmoduleoutfile" class="docs-anchor" tabindex="-1" aria-label="رابط إلى flatModuleOutFile"><code>flatModuleOutFile</code></a>
+  </h3>
+  <p>عند ضبطه على <code>true</code>، ينشئ فهرس وحدة مسطّحة باسم الملف المعطى والبيانات الوصفية المقابلة للوحدة المسطّحة.
+استخدمه لإنشاء وحدات مسطّحة محزَّمة بطريقة مشابهة لـ <code>@angular/core</code> و<code>@angular/common</code>.
+عند استخدام هذا الخيار، ينبغي أن يشير ملف <code>package.json</code> الخاص بالمكتبة إلى فهرس الوحدة المسطّحة المُنشأ بدلًا من ملف فهرس المكتبة.</p>
+<p>لا ينتج سوى ملف <code>.metadata.json</code> واحد، يحتوي على جميع البيانات الوصفية اللازمة للرموز المُصدَّرة من فهرس المكتبة.
+وفي ملفات <code>.ngfactory.js</code> المُنشأة، يُستخدم فهرس الوحدة المسطّحة لاستيراد الرموز. وتشمل هذه الرموز كلًا من واجهة برمجية العامة من فهرس المكتبة والرموز الداخلية المحجوبة.</p>
+<p>افتراضيًا، يُفترض أن ملف <code>.ts</code> المُعطى في حقل <code>files</code> هو فهرس المكتبة.
+إذا حُدِّد أكثر من ملف <code>.ts</code> واحد، يُستخدم <code>libraryIndex</code> لاختيار الملف المراد استخدامه.
+وإذا زُوِّد أكثر من ملف <code>.ts</code> دون <code>libraryIndex</code>، ينتج خطأ.</p>
+<p>يُنشأ ملفا <code>.d.ts</code> و<code>.js</code> لفهرس الوحدة المسطّحة بالاسم المعطى في <code>flatModuleOutFile</code> في الموقع نفسه الذي يوجد فيه ملف <code>.d.ts</code> لفهرس المكتبة.</p>
+<p>على سبيل المثال، إذا كانت المكتبة تستخدم ملف <code>public_api.ts</code> بوصفه فهرس المكتبة للوحدة، فسيكون حقل <code>files</code> في <code>tsconfig.json</code> هو <code>[&quot;public_api.ts&quot;]</code>.
+ويمكن عندئذ ضبط خيار <code>flatModuleOutFile</code> على <code>&quot;index.js&quot;</code> مثلًا، مما ينتج ملفي <code>index.d.ts</code> و<code>index.metadata.json</code>.
+وسيكون حقل <code>module</code> في ملف <code>package.json</code> الخاص بالمكتبة هو <code>&quot;index.js&quot;</code> وحقل <code>typings</code> هو <code>&quot;index.d.ts&quot;</code>.</p>
+
+  <h3 id="generatecodeforlibraries">
+    <a href="#generatecodeforlibraries" class="docs-anchor" tabindex="-1" aria-label="رابط إلى generateCodeForLibraries"><code>generateCodeForLibraries</code></a>
+  </h3>
+  <p>عند ضبطه على <code>true</code>، ينشئ ملفات المصانع (factory) (<code>.ngfactory.js</code> و<code>.ngstyle.js</code>) لملفات <code>.d.ts</code> التي لها ملف <code>.metadata.json</code> مقابل. والقيمة الافتراضية <code>true</code>.</p>
+<p>عند ضبطه على <code>false</code>، تُنشأ ملفات المصانع لملفات <code>.ts</code> فقط.
+افعل ذلك عند استخدام ملخصات المصانع (factory summaries).</p>
+
+  <h3 id="preservewhitespaces">
+    <a href="#preservewhitespaces" class="docs-anchor" tabindex="-1" aria-label="رابط إلى preserveWhitespaces"><code>preserveWhitespaces</code></a>
+  </h3>
+  <p>عند ضبطه على <code>false</code>، وهي القيمة الافتراضية، تُزال عقد النص الفارغة من القوالب المصرَّفة، مما يؤدي إلى وحدات مصانع قوالب صادرة أصغر حجمًا.
+اضبطه على <code>true</code> للإبقاء على عقد النص الفارغة.</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> عند استخدام الترطيب (hydration)، يُنصح باستخدام <code>preserveWhitespaces: false</code>، وهي القيمة الافتراضية. وإذا اخترت تفعيل الحفاظ على المسافات البيضاء بإضافة <code>preserveWhitespaces: true</code> إلى ملف tsconfig، فمن المحتمل أن تواجه مشكلات في الترطيب. فهذا الإعداد ليس مدعومًا بالكامل بعد. تأكد أيضًا من ضبطه بشكل متسق بين ملفي tsconfig للخادم والعميل. راجع <a href="guide/hydration#preserve-whitespaces-configuration">دليل الترطيب</a> لمزيد من التفاصيل.</p>
+      </div>
+      
+  <h3 id="skipmetadataemit">
+    <a href="#skipmetadataemit" class="docs-anchor" tabindex="-1" aria-label="رابط إلى skipMetadataEmit"><code>skipMetadataEmit</code></a>
+  </h3>
+  <p>عند ضبطه على <code>true</code>، لا ينتج ملفات <code>.metadata.json</code>.
+القيمة الافتراضية <code>false</code>.</p>
+<p>تحتوي ملفات <code>.metadata.json</code> على معلومات يحتاجها مصرِّف القوالب من ملف <code>.ts</code> ولا يتضمنها ملف <code>.d.ts</code> الذي ينتجه مصرِّف TypeScript.
+تشمل هذه المعلومات، على سبيل المثال، محتوى التعليقات التوضيحية، مثل قالب المكوّن، الذي يُصدره TypeScript إلى ملف <code>.js</code> لا إلى ملف <code>.d.ts</code>.</p>
+<p>يمكنك ضبطه على <code>true</code> عند استخدام ملخصات المصانع، لأن ملخصات المصانع تتضمن نسخة من المعلومات الموجودة في ملف <code>.metadata.json</code>.</p>
+<p>اضبطه على <code>true</code> إذا كنت تستخدم خيار <code>--outFile</code> في TypeScript، لأن ملفات البيانات الوصفية غير صالحة لهذا النمط من مخرجات TypeScript.
+لا يوصي مجتمع Angular باستخدام <code>--outFile</code> مع Angular.
+استخدم أداة تحزيم مثل <a href="https://webpack.js.org" target="_blank">webpack</a> بدلًا من ذلك.</p>
+
+  <h3 id="skiptemplatecodegen">
+    <a href="#skiptemplatecodegen" class="docs-anchor" tabindex="-1" aria-label="رابط إلى skipTemplateCodegen"><code>skipTemplateCodegen</code></a>
+  </h3>
+  <p>عند ضبطه على <code>true</code>، لا يُصدر ملفات <code>.ngfactory.js</code> و<code>.ngstyle.js</code>.
+يؤدي هذا إلى إيقاف معظم مصرِّف القوالب وتعطيل الإبلاغ عن تشخيصات القوالب.</p>
+<p>يمكن استخدامه لتوجيه مصرِّف القوالب إلى إنتاج ملفات <code>.metadata.json</code> لتوزيعها مع حزمة <code>npm</code>. ويتجنب هذا إنتاج ملفات <code>.ngfactory.js</code> و<code>.ngstyle.js</code> التي لا يمكن توزيعها على <code>npm</code>.</p>
+
+  <h3 id="strictmetadataemit">
+    <a href="#strictmetadataemit" class="docs-anchor" tabindex="-1" aria-label="رابط إلى strictMetadataEmit"><code>strictMetadataEmit</code></a>
+  </h3>
+  <p>عند ضبطه على <code>true</code>، يبلغ عن خطأ في ملف <code>.metadata.json</code> إذا كان <code>&quot;skipMetadataEmit&quot;</code> مساويًا <code>false</code>.
+القيمة الافتراضية <code>false</code>.
+استخدمه فقط عندما يكون <code>&quot;skipMetadataEmit&quot;</code> مساويًا <code>false</code> و<code>&quot;skipTemplateCodegen&quot;</code> مساويًا <code>true</code>.</p>
+<p>الغرض من هذا الخيار التحقق من ملفات <code>.metadata.json</code> الصادرة لتحزيمها مع حزمة <code>npm</code>.
+التحقق صارم، وقد يُصدر أخطاء لبيانات وصفية لن تسبب أبدًا خطأً عند استخدامها من مصرِّف القوالب.
+يمكنك اختيار إخفاء الخطأ الذي يصدره هذا الخيار لرمز مُصدَّر بتضمين <code>@dynamic</code> في التعليق الموثّق للرمز.</p>
+<p>من المقبول أن تحتوي ملفات <code>.metadata.json</code> على أخطاء.
+يبلغ مصرِّف القوالب عن هذه الأخطاء إذا استُخدمت البيانات الوصفية لتحديد محتويات تعليق توضيحي.
+لا يستطيع جامع البيانات الوصفية التنبؤ بالرموز المصممة للاستخدام في تعليق توضيحي. لذلك يُدرج استباقيًا عقد أخطاء في البيانات الوصفية للرموز المُصدَّرة.
+ويمكن لمصرِّف القوالب بعد ذلك استخدام عقد الأخطاء للإبلاغ عن خطأ إذا استُخدمت هذه الرموز.</p>
+<p>إذا كان عميل المكتبة ينوي استخدام رمز في تعليق توضيحي، فإن مصرِّف القوالب لا يبلغ عن ذلك عادةً. بل يُبلَّغ عنه بعد أن يستخدم العميل الرمز فعليًا.
+يتيح هذا الخيار اكتشاف هذه الأخطاء أثناء مرحلة بناء المكتبة، ويُستخدم مثلًا في إنتاج مكتبات Angular نفسها.</p>
+
+  <h3 id="strictinjectionparameters">
+    <a href="#strictinjectionparameters" class="docs-anchor" tabindex="-1" aria-label="رابط إلى strictInjectionParameters"><code>strictInjectionParameters</code></a>
+  </h3>
+  <p>عند ضبطه على <code>true</code>، يبلغ عن خطأ إذا تعذّر تحديد نوع الحقن لمعامل مُزوَّد.
+وعند ضبطه على <code>false</code>، تنتج معاملات مُنشئات الأصناف المُعلَّمة بـ <a href="api/core/Injectable"><code>@Injectable</code></a> التي يتعذر تحديد نوعها تحذيرًا.
+القيمة الموصى بها <code>true</code>، لكن القيمة الافتراضية <code>false</code>.</p>
+<p>عند استخدام أمر Angular CLI المسمى <code>ng new --strict</code>، يُضبط على <code>true</code> في إعدادات المشروع المُنشأ.</p>
+
+  <h3 id="stricttemplates">
+    <a href="#stricttemplates" class="docs-anchor" tabindex="-1" aria-label="رابط إلى strictTemplates"><code>strictTemplates</code></a>
+  </h3>
+  <p>عند ضبطه على <code>true</code>، يفعّل <a href="tools/cli/template-typecheck#strict-mode">التحقق الصارم من أنواع القوالب</a>.</p>
+<p>تتيح لك رايات الصرامة التي يفعّلها هذا الخيار تشغيل أنواع معينة من التحقق الصارم من أنواع القوالب وإيقافها.
+راجع <a href="tools/cli/template-typecheck#troubleshooting-template-errors">استكشاف أخطاء القوالب وإصلاحها</a>.
+القيمة الافتراضية <code>true</code>.</p>
+
+  <h3 id="strictstandalone">
+    <a href="#strictstandalone" class="docs-anchor" tabindex="-1" aria-label="رابط إلى strictStandalone"><code>strictStandalone</code></a>
+  </h3>
+  <p>عند ضبطه على <code>true</code>، يبلغ عن خطأ إذا كان أحد المكوّنات أو الموجّهات أو الأنابيب غير مستقل.</p>
+
+  <h3 id="trace">
+    <a href="#trace" class="docs-anchor" tabindex="-1" aria-label="رابط إلى trace"><code>trace</code></a>
+  </h3>
+  <p>عند ضبطه على <code>true</code>، يطبع معلومات إضافية أثناء ترجمة القوالب.
+القيمة الافتراضية <code>false</code>.</p>
+
+  <h3 id="typecheckhostbindings">
+    <a href="#typecheckhostbindings" class="docs-anchor" tabindex="-1" aria-label="رابط إلى typeCheckHostBindings"><code>typeCheckHostBindings</code></a>
+  </h3>
+  <p>عند ضبطه على <code>true</code>، يفعّل التحقق من أنواع التعبيرات في الكائن الحرفي <code>host</code> ومزخرِفي <a href="api/core/HostBinding"><code>@HostBinding</code></a>/<a href="api/core/HostListener"><code>@HostListener</code></a> في المكوّنات والموجّهات.
+القيمة الافتراضية <code>true</code>.</p>
+
+  <h2 id="command-line-options">
+    <a href="#command-line-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خيارات سطر الأوامر">خيارات سطر الأوامر</a>
+  </h2>
+  <p>في معظم الأحيان، تتعامل مع مصرِّف Angular بشكل غير مباشر باستخدام <a href="reference/configs/angular-compiler-options">Angular CLI</a>. وعند تصحيح بعض المشكلات، قد تجد من المفيد استدعاء مصرِّف Angular مباشرةً.
+يمكنك استخدام الأمر <code>ngc</code> الذي توفره حزمة npm المسماة <code>@angular/compiler-cli</code> لاستدعاء المصرِّف من سطر الأوامر.</p>
+<p>الأمر <code>ngc</code> غلاف حول أمر مصرِّف TypeScript المسمى <code>tsc</code>. يُضبط مصرِّف Angular أساسًا عبر <code>tsconfig.json</code> بينما يُضبط Angular CLI أساسًا عبر <code>angular.json</code>.</p>
+<p>إلى جانب ملف الإعدادات، يمكنك أيضًا استخدام <a href="https://www.typescriptlang.org/docs/handbook/compiler-options.html" target="_blank">خيارات سطر أوامر <code>tsc</code></a> لضبط <code>ngc</code>.</p>

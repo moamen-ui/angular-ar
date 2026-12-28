@@ -1,0 +1,223 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">إمكانية الوصول في Angular</h1>
+  </div>
+    </header>
+    <p>يستخدم الويب طيف واسع من الناس، ومنهم من لديهم إعاقات بصرية أو حركية.
+وتتوفر مجموعة متنوعة من التقنيات المساعِدة التي تسهّل كثيرًا على هذه الفئات التفاعل مع تطبيقات البرمجيات المعتمدة على الويب.
+كما أن تصميم التطبيق ليكون أكثر إتاحةً يحسّن عمومًا تجربة الاستخدام لجميع المستخدمين.</p>
+<p>للحصول على مقدمة متعمقة حول مشكلات وتقنيات تصميم تطبيقات ميسَّرة الوصول، راجع دورة <a href="https://web.dev/learn/accessibility/" target="_blank">Learn Accessibility</a> على web.dev من Google.</p>
+<p>تناقش هذه الصفحة أفضل الممارسات لتصميم تطبيقات Angular تعمل جيدًا مع جميع المستخدمين، ومنهم من يعتمدون على التقنيات المساعِدة.</p>
+
+  <h2 id="accessibility-attributes">
+    <a href="#accessibility-attributes" class="docs-anchor" tabindex="-1" aria-label="رابط إلى سمات إمكانية الوصول">سمات إمكانية الوصول</a>
+  </h2>
+  <p>غالبًا ما يتضمن بناء تجارب ويب تراعي إمكانية الوصول (accessibility) ضبط <a href="https://web.dev/learn/accessibility/aria-html/" target="_blank">سمات Accessible Rich Internet Applications (ARIA)</a> لتوفير المعنى الدلالي حيث قد يكون مفقودًا.
+استخدم صياغة <a href="guide/templates/binding#binding-dynamic-properties-and-attributes">ربط السمات</a> في القالب (template) للتحكم في قيم السمات المتعلقة بإمكانية الوصول.</p>
+
+  <h3 id="aria-attributes-and-properties">
+    <a href="#aria-attributes-and-properties" class="docs-anchor" tabindex="-1" aria-label="رابط إلى سمات وخصائص ARIA">سمات وخصائص ARIA</a>
+  </h3>
+  <p>عند الربط بسمات ARIA في Angular، يمكنك استخدامها مباشرة مثل أي سمة HTML أخرى.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [aria-label]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"myActionLabel"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;…&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>تعمل سمات ARIA الثابتة مثل سمات HTML العادية.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> aria-label</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"Save document"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;…&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> من المتعارف عليه أن سمات HTML تستخدم أسماء بأحرف صغيرة (<code>tabindex</code>)، بينما تستخدم الخصائص أسماء بصيغة camelCase (<code>tabIndex</code>).</p>
+      </div>
+      <p>تتيح بعض أنماط ARIA واجهات DOM أو مُدخلات للموجّهات (directive inputs) تقبل قيمًا منظَّمة (مثل مجموعات من مراجع <code>Element</code>). استخدم ربط الخصائص القياسي في هذه الحالات لتبقى العلاقة الأساسية متزامنة.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h2</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> #dialogTitle</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Attention&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> #dialogDescription</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Please review your answers before continuing.&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">section</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> role</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"dialog"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [ariaLabelledByElements]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"[dialogTitle, dialogDescription]"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">ng-content</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">section</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  `</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ReviewDialog</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div><p>هنا تقبل <code>[ariaLabelledByElements]</code> مصفوفة من العناصر، لذا يُبقي ربط الخصائص مراجع العناصر محدَّثة كلما تغيّرت بيانات القالب.</p>
+<p>راجع <a href="guide/templates/binding#aria-attributes">دليل الربط</a> للاطلاع على ملخص لصياغة سمات ARIA.</p>
+
+  <h2 id="angular-ui-components">
+    <a href="#angular-ui-components" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مكوّنات واجهة المستخدم في Angular">مكوّنات واجهة المستخدم في Angular</a>
+  </h2>
+  <p>مكتبة <a href="https://material.angular.dev" target="_blank">Angular Material</a>، التي يتولى فريق Angular صيانتها، مجموعة من مكوّنات (components) واجهة المستخدم القابلة لإعادة الاستخدام، وتهدف إلى أن تكون ميسَّرة الوصول بالكامل.
+وتتضمن <a href="https://material.angular.dev/cdk/categories" target="_blank">Component Development Kit (CDK)</a> الحزمة <code>a11y</code> التي توفر أدوات تدعم مجالات متنوعة من إمكانية الوصول.
+على سبيل المثال:</p>
+
+  <ul class="docs-list">
+    <li><p>تُستخدم <code>LiveAnnouncer</code> للإعلان عن الرسائل لمستخدمي قارئات الشاشة عبر منطقة <code>aria-live</code>.
+راجع توثيق W3C لمزيد من المعلومات حول <a href="https://www.w3.org/WAI/PF/aria-1.1/states_and_properties#aria-live" target="_blank">مناطق aria-live</a>.</p>
+</li>
+<li><p>يحصر الموجّه <code>cdkTrapFocus</code> تركيز مفتاح Tab داخل عنصر.
+استخدمه لإنشاء تجربة ميسَّرة للمكوّنات مثل مربعات الحوار المشروطة (modal)، حيث يجب تقييد التركيز.</p>
+</li>
+
+  </ul>
+  <p>للاطلاع على التفاصيل الكاملة لهذه الأدوات وغيرها، راجع <a href="https://material.angular.dev/cdk/a11y/overview" target="_blank">نظرة عامة على إمكانية الوصول في Angular CDK</a>.</p>
+<p>للمكوّنات ذات التنسيق المخصص التي تحتاج إلى أنماط تفاعل WAI-ARIA قابلة لإعادة الاستخدام، يوفر <a href="guide/aria/overview">Angular Aria</a> موجّهات بلا واجهة (headless) لأنماط مثل الأكورديون ومربع التحرير والسرد (combobox) ومربع القائمة (listbox) والقائمة وعلامات التبويب وشريط الأدوات.
+تتولى هذه الموجّهات التفاعل عبر لوحة المفاتيح، وسمات ARIA، وإدارة التركيز، ودعم قارئات الشاشة، وتترك لك بنية HTML والتنسيق الخاصين بتطبيقك.</p>
+
+  <h3 id="augmenting-native-elements">
+    <a href="#augmenting-native-elements" class="docs-anchor" tabindex="-1" aria-label="رابط إلى توسيع العناصر الأصلية">توسيع العناصر الأصلية</a>
+  </h3>
+  <p>تغطي عناصر HTML الأصلية عدة أنماط تفاعل قياسية مهمة لإمكانية الوصول.
+عند كتابة مكوّنات Angular، ينبغي إعادة استخدام هذه العناصر الأصلية مباشرة متى أمكن، بدلًا من إعادة تطبيق سلوكيات مدعومة جيدًا.</p>
+<p>فمثلًا، بدلًا من إنشاء عنصر مخصص لنوع جديد من الأزرار، أنشئ مكوّنًا يستخدم محدِّد سمة (attribute selector) مع عنصر <code>&lt;button&gt;</code> أصلي.
+ينطبق هذا غالبًا على <code>&lt;button&gt;</code> و <code>&lt;a&gt;</code>، لكن يمكن استخدامه مع أنواع كثيرة أخرى من العناصر.</p>
+<p>يمكنك رؤية أمثلة على هذا النمط في Angular Material:
+<a href="https://github.com/angular/components/blob/main/src/material/button/button.ts#L33C3-L36C5" target="_blank"><code>MatButton</code></a> و <a href="https://github.com/angular/components/blob/main/src/material/tabs/tab-nav-bar/tab-nav-bar.ts#L62" target="_blank"><code>MatTabNav</code></a> و <a href="https://github.com/angular/components/blob/main/src/material/table/table.ts#L40" target="_blank"><code>MatTable</code></a>.</p>
+
+  <h3 id="using-containers-for-native-elements">
+    <a href="#using-containers-for-native-elements" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام الحاويات للعناصر الأصلية">استخدام الحاويات للعناصر الأصلية</a>
+  </h3>
+  <p>أحيانًا يتطلب استخدام العنصر الأصلي المناسب عنصرًا حاويًا.
+فمثلًا، لا يمكن أن يحتوي العنصر الأصلي <code>&lt;input&gt;</code> على عناصر أبناء، لذا تحتاج أي مكوّنات مخصصة لإدخال النص إلى تغليف <code>&lt;input&gt;</code> بعناصر إضافية.
+وإذا اكتفيت بتضمين <code>&lt;input&gt;</code> في قالب مكوّنك المخصص، يستحيل على مستخدمي المكوّن ضبط ما يريدون من خصائص وسمات على عنصر <code>&lt;input&gt;</code>.
+بدلًا من ذلك، أنشئ مكوّنًا حاويًا يستخدم إسقاط المحتوى (content projection) لتضمين عنصر التحكم الأصلي في واجهة المكوّن.</p>
+<p>يمكنك الاطلاع على <a href="https://material.angular.dev/components/form-field/overview" target="_blank"><code>MatFormField</code></a> مثالًا على هذا النمط.</p>
+
+  <h2 id="case-study-building-a-custom-progress-bar">
+    <a href="#case-study-building-a-custom-progress-bar" class="docs-anchor" tabindex="-1" aria-label="رابط إلى دراسة حالة: بناء شريط تقدّم مخصص">دراسة حالة: بناء شريط تقدّم مخصص</a>
+  </h2>
+  <p>يوضّح المثال التالي كيف تجعل شريط التقدّم ميسَّر الوصول باستخدام ربط المضيف للتحكم في السمات المتعلقة بإمكانية الوصول.</p>
+
+  <ul class="docs-list">
+    <li>يعرّف المكوّن عنصرًا مهيأً لإمكانية الوصول باستخدام سمة HTML القياسية <code>role</code> وسمات ARIA معًا.
+وتُربط سمة ARIA <code>aria-valuenow</code> بما يُدخله المستخدم.</li>
+<li>في القالب، تضمن السمة <code>aria-label</code> أن يكون عنصر التحكم متاحًا لقارئات الشاشة.</li>
+
+  </ul>
+  <div class="docs-code-multifile" style="display: none">
+    <div class="docs-code" path="adev/src/content/examples/accessibility/src/app/progress-bar.component.ts">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">1</span><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, input} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">2</span><span class="line"></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">3</span><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/**</span></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">4</span><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"> * Example progressbar component.</span></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">5</span><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"> */</span></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">6</span><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">7</span><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-example-progressbar'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">8</span><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'&lt;div class="bar" [style.width.%]="value()"&gt;&lt;/div&gt;'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">9</span><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  styleUrls: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./progress-bar.component.css'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">10</span><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  host: {</span></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">11</span><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // Sets the role for this component to "progressbar"</span></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">12</span><span class="line highlighted"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    role: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'progressbar'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">13</span><span class="line highlighted"></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">14</span><span class="line highlighted"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // Sets the minimum and maximum values for the progressbar role.</span></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">15</span><span class="line highlighted"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    'aria-valuemin'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'0'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">16</span><span class="line highlighted"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    'aria-valuemax'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'100'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">17</span><span class="line highlighted"></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">18</span><span class="line highlighted"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // <a href="api/core/Binding">Binding</a> that updates the current value of the progressbar.</span></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">19</span><span class="line highlighted"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    '[aria-valuenow]'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'value()'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">20</span><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">21</span><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">22</span><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ExampleProgressbarComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">23</span><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  /** Current value of the progressbar. */</span></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">24</span><span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  value</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> input</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">25</span><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><div class="docs-code" path="adev/src/content/examples/accessibility/src/app/app.component.html">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">1</span><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Accessibility Example&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">2</span><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"progress-value"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">3</span><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  Enter an example progress value</span></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">4</span><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">5</span><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    id</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"progress-value"</span></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">6</span><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"number"</span></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">7</span><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    min</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"0"</span></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">8</span><span class="line highlighted"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    max</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"100"</span></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">9</span><span class="line highlighted"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    [value]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"progress"</span></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">10</span><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    (input)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"setProgress($event)"</span></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">11</span><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  /&gt;</span></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">12</span><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">13</span><span class="line"></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">14</span><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- The user of the progressbar sets an aria-label to communicate what the progress means. --&gt;</span></span>
+<span role="presentation" class="shiki-ln-number" data-pagefind-ignore="">15</span><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-example-progressbar</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [value]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"progress"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> aria-label</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"Example of a progress bar"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div>
+    </div>
+  <h2 id="routing">
+    <a href="#routing" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التوجيه">التوجيه</a>
+  </h2>
+  
+  <h3 id="focus-management-after-navigation">
+    <a href="#focus-management-after-navigation" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إدارة التركيز بعد التنقل">إدارة التركيز بعد التنقل</a>
+  </h3>
+  <p>يُعدّ تتبّع <a href="https://web.dev/learn/accessibility/focus/" target="_blank">التركيز</a> والتحكم فيه في واجهة المستخدم اعتبارًا مهمًا عند التصميم لإمكانية الوصول.
+عند استخدام التوجيه (routing) في Angular، ينبغي أن تقرر أين ينتقل تركيز الصفحة عند التنقل.</p>
+<p>ولتجنب الاعتماد على الإشارات البصرية وحدها، عليك التأكد من أن شيفرة التوجيه تحدّث التركيز بعد التنقل بين الصفحات.
+استخدم الحدث <a href="api/router/NavigationEnd"><code>NavigationEnd</code></a> من خدمة <a href="api/router/Router"><code>Router</code></a> لمعرفة متى تحدّث التركيز.</p>
+<p>يوضّح المثال التالي كيف تعثر على ترويسة المحتوى الرئيسي في DOM وتنقل التركيز إليها بعد التنقل.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">router.events.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">pipe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">filter</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">((</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">e</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> e </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">instanceof</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/NavigationEnd">NavigationEnd</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">subscribe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> mainHeader</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> document.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">querySelector</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'#main-content-header'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (mainHeader) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    mainHeader.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">focus</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div><p>في التطبيق الفعلي، يعتمد العنصر الذي يتلقى التركيز على بنية تطبيقك وتخطيطه.
+وينبغي أن يضع العنصر الذي يتلقى التركيز المستخدمين في موضع يتيح لهم الانتقال فورًا إلى المحتوى الرئيسي الذي وُجِّهوا إليه للتو.
+تجنّب الحالات التي يعود فيها التركيز إلى عنصر <code>body</code> بعد تغيير المسار.</p>
+
+  <h3 id="active-links-identification">
+    <a href="#active-links-identification" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تمييز الروابط النشطة">تمييز الروابط النشطة</a>
+  </h3>
+  <p>توفر أصناف CSS المطبَّقة على عناصر <a href="api/router/RouterLink"><code>RouterLink</code></a> النشطة، مثل <a href="api/router/RouterLinkActive"><code>RouterLinkActive</code></a>، إشارة بصرية لتمييز الرابط النشط.
+لكن الإشارة البصرية لا تفيد للأسف المستخدمين المكفوفين أو ضعاف البصر.
+ويساعد تطبيق السمة <code>aria-current</code> على العنصر في تمييز الرابط النشط.
+للمزيد من المعلومات، راجع <a href="https://developer.mozilla.org/docs/Web/Accessibility/ARIA/Attributes/aria-current" target="_blank">Mozilla Developer Network (MDN) aria-current</a>).</p>
+<p>يوفر الموجّه <a href="api/router/RouterLinkActive"><code>RouterLinkActive</code></a> المُدخل <code>ariaCurrentWhenActive</code> الذي يضبط <code>aria-current</code> على قيمة محددة عندما يصبح الرابط نشطًا.</p>
+<p>يوضّح المثال التالي كيف تطبّق الصنف <code>active-page</code> على الروابط النشطة، وكيف تضبط سمة <code>aria-current</code> فيها على <code>&quot;page&quot;</code> عندما تكون نشطة:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">nav</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/RouterLink">routerLink</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"home"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/RouterLinkActive">routerLinkActive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"active-page"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ariaCurrentWhenActive</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"page"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; Home &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/RouterLink">routerLink</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"about"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/RouterLinkActive">routerLinkActive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"active-page"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ariaCurrentWhenActive</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"page"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; About &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/RouterLink">routerLink</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"shop"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/RouterLinkActive">routerLinkActive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"active-page"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ariaCurrentWhenActive</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"page"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; Shop &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">nav</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><!-- vale Angular.Angular_Spelling = NO -->
+  <h2 id="deferred-loading">
+    <a href="#deferred-loading" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحميل المؤجَّل">التحميل المؤجَّل</a>
+  </h2>
+  <p>عند استخدام كتل <code>@defer</code> في Angular للتحميل الكسول (lazy loading) للمحتوى، ضع في حسبانك آثاره على إمكانية الوصول للمستخدمين الذين يعتمدون على التقنيات المساعِدة.
+فقد لا تعلن قارئات الشاشة تلقائيًا عن تغيّرات المحتوى عند تحميل المكوّنات المؤجلة، مما قد يترك المستخدمين غير مدركين للمحتوى الجديد.</p>
+<p>ولضمان الإعلان عن تغيّرات المحتوى المؤجل بشكل صحيح، غلّف كتل <code>@defer</code> بعناصر تحتوي على مناطق ARIA حية مناسبة.
+للحصول على إرشادات وأمثلة مفصلة، راجع <a href="guide/templates/defer#keep-accessibility-in-mind">قسم إمكانية الوصول في دليل defer</a>.</p>
+
+  <h2 id="more-information">
+    <a href="#more-information" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مزيد من المعلومات">مزيد من المعلومات</a>
+  </h2>
+  
+  <ul class="docs-list">
+    <li><a href="https://developers.google.com/web/fundamentals/accessibility" target="_blank">Accessibility - Google Web Fundamentals</a></li>
+<li><a href="https://www.w3.org/TR/wai-aria" target="_blank">مواصفة ARIA وممارسات التأليف</a></li>
+<li><a href="https://material.io/design/usability/accessibility.html" target="_blank">Material Design - Accessibility</a></li>
+<li><a href="https://www.smashingmagazine.com/search/?q=accessibility" target="_blank">Smashing Magazine</a></li>
+<li><a href="https://inclusive-components.design" target="_blank">Inclusive Components</a></li>
+<li><a href="https://dequeuniversity.com/resources" target="_blank">موارد إمكانية الوصول وأمثلة الشيفرة</a></li>
+<li><a href="https://www.w3.org/WAI/people-use-web" target="_blank">W3C - Web Accessibility Initiative</a></li>
+<li><a href="https://www.youtube.com/watch?v=HtTyRajRuyY" target="_blank">Rob Dodson A11ycasts</a></li>
+<li>يوفر <a href="https://github.com/angular-eslint/angular-eslint#functionality" target="_blank">Angular ESLint</a> قواعد فحص (linting) تساعدك على التأكد من أن شيفرتك تستوفي معايير إمكانية الوصول.</li>
+
+  </ul>
+  <!-- vale Angular.Angular_Spelling = YES --><p>كتب</p>
+<!-- vale Angular.Google_Quotes = NO -->
+  <ul class="docs-list">
+    <li>"A Web for Everyone: Designing Accessible User Experiences," Sarah Horton and Whitney Quesenbery</li>
+<li>"Inclusive Design Patterns," Heydon Pickering</li>
+
+  </ul>
+  <!-- vale Angular.Google_Quotes = YES -->

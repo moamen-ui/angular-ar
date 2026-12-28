@@ -1,0 +1,1117 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">الحاقنات الهرمية</h1>
+  </div>
+    </header>
+    <p>يتناول هذا الدليل بالتفصيل نظام حقن التبعيات (dependency injection) الهرمي في Angular، بما في ذلك قواعد تحليل التبعيات، والمعدِّلات، والأنماط المتقدمة.</p>
+
+      <div class="docs-alert docs-alert-note">
+        <p><strong>ملاحظة:</strong> للتعرف على المفاهيم الأساسية لتسلسل الحاقنات (injector) الهرمي ونطاق المزوّدات (providers)، راجع <a href="guide/di/defining-dependency-providers#injector-hierarchy-in-angular">دليل تعريف مزوّدات التبعيات</a>.</p>
+      </div>
+      
+  <h2 id="types-of-injector-hierarchies">
+    <a href="#types-of-injector-hierarchies" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنواع تسلسلات الحاقنات الهرمية">أنواع تسلسلات الحاقنات الهرمية</a>
+  </h2>
+  <p>يوجد في Angular تسلسلان هرميان للحاقنات:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">تسلسلات الحاقنات الهرمية</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left">تسلسل <a href="api/core/EnvironmentInjector"><code>EnvironmentInjector</code></a></td>
+<td align="left">اضبط <a href="api/core/EnvironmentInjector"><code>EnvironmentInjector</code></a> في هذا التسلسل باستخدام <a href="api/core/Service"><code>@Service()</code></a> أو مصفوفة <code>providers</code> في <a href="api/core/ApplicationConfig"><code>ApplicationConfig</code></a>.</td>
+</tr>
+<tr>
+<td align="left">تسلسل <code>ElementInjector</code></td>
+<td align="left">يُنشأ ضمنيًا عند كل عنصر DOM. يكون <code>ElementInjector</code> فارغًا افتراضيًا ما لم تضبطه في خاصية <code>providers</code> في <a href="api/core/Directive"><code>@Directive()</code></a> أو <a href="api/core/Component"><code>@Component()</code></a>.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+    <div class="docs-callout docs-callout-helpful">
+      <h3>التطبيقات المعتمدة على NgModule</h3>
+      <p>في التطبيقات المعتمدة على <a href="api/core/NgModule"><code>NgModule</code></a>، يمكنك توفير التبعيات (dependency) عبر تسلسل <code>ModuleInjector</code> باستخدام التوصيف <a href="api/core/NgModule"><code>@NgModule()</code></a> أو <a href="api/core/Injectable"><code>@Injectable()</code></a>.</p>
+
+    </div>
+    
+  <h3 id="environmentinjector">
+    <a href="#environmentinjector" class="docs-anchor" tabindex="-1" aria-label="رابط إلى EnvironmentInjector"><code>EnvironmentInjector</code></a>
+  </h3>
+  <p>يمكن ضبط <a href="api/core/EnvironmentInjector"><code>EnvironmentInjector</code></a> بإحدى طريقتين باستخدام:</p>
+
+  <ul class="docs-list">
+    <li><a href="api/core/Service"><code>@Service()</code></a></li>
+<li>مصفوفة <code>providers</code> في <a href="api/core/ApplicationConfig"><code>ApplicationConfig</code></a></li>
+
+  </ul>
+  
+    <div class="docs-callout docs-callout-helpful">
+      <h3>إزالة الشيفرة غير المستخدمة و@Service()</h3>
+      <p>استخدام المزخرِف (decorator) <a href="api/core/Service"><code>@Service()</code></a> أفضل من استخدام مصفوفة <code>providers</code> في <a href="api/core/ApplicationConfig"><code>ApplicationConfig</code></a>. فمع <a href="api/core/Service"><code>@Service</code></a>، يمكن لأدوات التحسين إجراء إزالة الشيفرة غير المستخدمة (tree shaking)، التي تزيل الخدمات (service) التي لا يستخدمها تطبيقك. ويؤدي ذلك إلى حزم أصغر حجمًا.</p>
+<p>وتفيد إزالة الشيفرة غير المستخدمة المكتبات (library) بوجه خاص، لأن التطبيق الذي يستخدم المكتبة قد لا يحتاج إلى حقنها.</p>
+
+    </div>
+    <p>يُضبط <a href="api/core/EnvironmentInjector"><code>EnvironmentInjector</code></a> من خلال <a href="api/core/ApplicationConfig#providers"><code>ApplicationConfig.providers</code></a>.</p>
+<p>وفّر الخدمات باستخدام <a href="api/core/Service"><code>@Service()</code></a> على النحو التالي:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// &lt;--provides this service in the root EnvironmentInjector</span></span>
+<span class="line highlighted"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ItemService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  name</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'telephone'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>يحدِّد المزخرِف <a href="api/core/Service"><code>@Service()</code></a> أو <a href="api/core/Injectable"><code>@Injectable()</code></a> صنف (class) الخدمة.</p>
+
+  <h3 id="moduleinjector">
+    <a href="#moduleinjector" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ModuleInjector">ModuleInjector</a>
+  </h3>
+  <p>في التطبيقات المعتمدة على <a href="api/core/NgModule"><code>NgModule</code></a>، يمكن ضبط ModuleInjector بإحدى طريقتين باستخدام:</p>
+
+  <ul class="docs-list">
+    <li>المزخرِف <a href="api/core/Service"><code>@Service()</code></a>،</li>
+<li>خاصية <code>providedIn</code> في <a href="api/core/Injectable"><code>@Injectable()</code></a> للإشارة إلى <code>root</code> أو <code>platform</code></li>
+<li>مصفوفة <code>providers</code> في <a href="api/core/NgModule"><code>@NgModule()</code></a></li>
+
+  </ul>
+  <p>يُضبط <code>ModuleInjector</code> من خلال <a href="api/core/NgModule#providers"><code>@NgModule.providers</code></a> وخاصية <a href="api/core/NgModule#imports"><code>NgModule.imports</code></a>. و<code>ModuleInjector</code> هو دمج مسطَّح لكل مصفوفات providers التي يمكن الوصول إليها باتباع <a href="api/core/NgModule#imports"><code>NgModule.imports</code></a> بشكل تعاودي.</p>
+<p>تُنشأ تسلسلات <code>ModuleInjector</code> الفرعية عند التحميل الكسول (lazy loading) لوحدات <code>@NgModules</code> أخرى.</p>
+
+  <h3 id="platform-injector">
+    <a href="#platform-injector" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حاقن المنصة">حاقن المنصة</a>
+  </h3>
+  <p>يوجد حاقنان آخران فوق <code>root</code>، هما <a href="api/core/EnvironmentInjector"><code>EnvironmentInjector</code></a> إضافي و<code>NullInjector()</code>.</p>
+<p>لننظر كيف يبدأ Angular تشغيل التطبيق (bootstrap) بالشيفرة التالية في <code>main.ts</code>:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(App, appConfig);</span></span></code></pre>
+  </div><p>تنشئ الدالة <a href="api/platform-browser/bootstrapApplication"><code>bootstrapApplication()</code></a> حاقنًا فرعيًا لحاقن المنصة، ويُضبط هذا الحاقن من خلال نسخة (instance) <a href="api/core/ApplicationConfig"><code>ApplicationConfig</code></a>.
+وهذا هو <a href="api/core/EnvironmentInjector"><code>EnvironmentInjector</code></a> المسمى <code>root</code>.</p>
+<p>تنشئ الدالة <a href="api/platform-browser/bootstrapApplication"><code>bootstrapApplication()</code></a> أيضًا حاقن المنصة (أو تعيد استخدامه)، وهو يحتوي على تبعيات خاصة بالمنصة.
+ويتيح ذلك لعدة تطبيقات مشاركة إعدادات المنصة.
+فعلى سبيل المثال، لا يملك المتصفح سوى شريط عنوان واحد، مهما كان عدد التطبيقات التي تشغّلها.
+ويمكنك ضبط مزوّدات إضافية خاصة بالمنصة على مستوى المنصة بتمرير <code>extraProviders</code> باستخدام الدالة <a href="api/platform-browser/platformBrowser"><code>platformBrowser()</code></a>.</p>
+<p>الحاقن الأب التالي في التسلسل هو <code>NullInjector()</code>، وهو قمة الشجرة.
+إذا صعدت في الشجرة حتى صرت تبحث عن خدمة في <code>NullInjector()</code>، فستحصل على خطأ ما لم تكن قد استخدمت <a href="api/core/Optional"><code>@Optional()</code></a>، لأن كل الطلبات تنتهي آخر الأمر عند <code>NullInjector()</code> فيُرجع خطأ، أو يُرجع <code>null</code> في حالة <a href="api/core/Optional"><code>@Optional()</code></a>.
+لمزيد من المعلومات عن <a href="api/core/Optional"><code>@Optional()</code></a>، راجع <a href="#optional">قسم <code>@Optional()</code></a> في هذا الدليل.</p>
+<p>يمثل المخطط التالي العلاقة بين <code>ModuleInjector</code> المسمى <code>root</code> وحاقناته الآباء كما تصفها الفقرات السابقة.</p>
+<svg xmlns="http://www.w3.org/2000/svg" id="mermaid-generated-diagram" class="mermaid mermaid-state statediagram" viewBox="0 0 201 521" width="100%" role="img" aria-roledescription="stateDiagram" data-mermaid-version="13.0.0" style="max-width:201px;--_ff:var(--mermaid-fontFamily,Arimo, Arial, &quot;Liberation Sans&quot;, Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,16px);--_sw:var(--mermaid-strokeWidth,1px);--_sbg:var(--mermaid-stateBkg,var(--_mb));--_mb:var(--mermaid-mainBkg,var(--_p));--_p:var(--mermaid-primaryColor,#fff4dd);--_nb:var(--mermaid-nodeBorder,var(--_pb));--_pb:var(--mermaid-primaryBorderColor,color-mix(in srgb,var(--_p) 85%,black));--_stx:var(--mermaid-stateLabelColor,var(--_pt));--_pt:var(--mermaid-primaryTextColor,#333333);--_trc:var(--mermaid-transitionColor,var(--_l));--_l:var(--mermaid-lineColor,color(from var(--_bg) srgb calc(1 - r) calc(1 - g) calc(1 - b) / alpha));--_bg:var(--mermaid-background,#f4f4f4);--_ah:var(--mermaid-arrowheadColor,var(--_l))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="clusters"/><g class="edgePaths" fill="none" stroke="var(--_trc)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge0" data-ast="e:rootInjector&gt;elementInjector"><path d="M100.05,361L100.05,318"/><path class="marker" d="M100.05,311L104.05,319L96.05,319Z" fill="var(--_ah)" stroke="none"/></g><g class="transition edge-thickness-normal edge-pattern-solid" data-id="edge1" data-ast="e:elementInjector&gt;nullInjector"><path d="M100.05,159L100.05,116"/><path class="marker" d="M100.05,109L104.05,117L96.05,117Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_stx)"><g class="node statediagram-state" data-id="elementInjector" data-ast="n:elementInjector" transform="translate(100.05,235)"><rect x="-79.14" y="-76" width="158.29" height="152" rx="5" fill="var(--_sbg)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-54">EnvironmentInjector</tspan><tspan x="0" y="-37">(configured by</tspan><tspan x="0" y="-20">Angular)</tspan><tspan x="0" y="-3">has special</tspan><tspan x="0" y="14">things like</tspan><tspan x="0" y="31">PlatformLocation</tspan><tspan x="0" y="48">=&gt; providedIn</tspan><tspan x="0" y="65">'platform'</tspan></text></g><g class="node statediagram-state" data-id="rootInjector" data-ast="n:rootInjector" transform="translate(100.05,437)"><rect x="-92.05" y="-76" width="184.09" height="152" rx="5" fill="var(--_sbg)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-54">root</tspan><tspan x="0" y="-37">EnvironmentInjector</tspan><tspan x="0" y="-20">(configured by</tspan><tspan x="0" y="-3">AppConfig)</tspan><tspan x="0" y="14">has things for</tspan><tspan x="0" y="31">your app =&gt;</tspan><tspan x="0" y="48">bootstrapApplication(...,</tspan><tspan x="0" y="65">AppConfig)</tspan></text></g><g class="node statediagram-state" data-id="nullInjector" data-ast="n:nullInjector" transform="translate(100.05,58.5)"><rect x="-68" y="-50.5" width="136" height="101" rx="5" fill="var(--_sbg)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-28.5">NullInjector</tspan><tspan x="0" y="-11.5">always throws</tspan><tspan x="0" y="5.5">an error unless</tspan><tspan x="0" y="22.5">you use</tspan><tspan x="0" y="39.5">@Optional()</tspan></text></g></g></svg><p>مع أن الاسم <code>root</code> اسم بديل خاص، فإن تسلسلات <a href="api/core/EnvironmentInjector"><code>EnvironmentInjector</code></a> الأخرى لا تملك أسماء بديلة.
+ولديك خيار إنشاء تسلسلات <a href="api/core/EnvironmentInjector"><code>EnvironmentInjector</code></a> كلما أُنشئ مكوّن (component) محمَّل ديناميكيًا، كما يحدث مع الموجِّه (Router) الذي ينشئ تسلسلات <a href="api/core/EnvironmentInjector"><code>EnvironmentInjector</code></a> فرعية.</p>
+<p>تُمرَّر كل الطلبات صعودًا إلى الحاقن الجذر، سواء أضبطته بنسخة <a href="api/core/ApplicationConfig"><code>ApplicationConfig</code></a> الممررة إلى الدالة <a href="api/platform-browser/bootstrapApplication"><code>bootstrapApplication()</code></a>، أم سجّلت كل المزوّدات مع <code>root</code> في خدماتها.</p>
+
+    <div class="docs-callout docs-callout-helpful">
+      <h3>@Injectable() مقابل ApplicationConfig</h3>
+      <p>إذا ضبطت مزوّدًا على مستوى التطبيق كله في <a href="api/core/ApplicationConfig"><code>ApplicationConfig</code></a> الخاص بـ<a href="api/platform-browser/bootstrapApplication"><code>bootstrapApplication</code></a>، فإنه يتجاوز (override) المزوّد المضبوط لـ<code>root</code> في البيانات الوصفية (metadata) لـ<a href="api/core/Injectable"><code>@Injectable()</code></a>.
+ويمكنك فعل ذلك لضبط مزوّد غير افتراضي لخدمة تتشاركها عدة تطبيقات.</p>
+<p>إليك مثالًا على حالة يتضمن فيها إعداد الموجِّه <a href="guide/routing/common-router-tasks#locationstrategy-and-browser-url-styles">استراتيجية مواقع</a> غير افتراضية بإدراج مزوّدها في قائمة <code>providers</code> الخاصة بـ<a href="api/core/ApplicationConfig"><code>ApplicationConfig</code></a>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">providers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [{provide: </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/common/LocationStrategy">LocationStrategy</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, useClass: </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/common/HashLocationStrategy">HashLocationStrategy</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}];</span></span></code></pre>
+  </div><p>في التطبيقات المعتمدة على <a href="api/core/NgModule"><code>NgModule</code></a>، اضبط المزوّدات على مستوى التطبيق كله في <code>providers</code> الخاصة بـ<code>AppModule</code>.</p>
+
+    </div>
+    
+  <h3 id="elementinjector">
+    <a href="#elementinjector" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ElementInjector"><code>ElementInjector</code></a>
+  </h3>
+  <p>ينشئ Angular تسلسلات <code>ElementInjector</code> ضمنيًا لكل عنصر DOM.</p>
+<p>يؤدي توفير خدمة في المزخرِف <a href="api/core/Component"><code>@Component()</code></a> باستخدام خاصيته <code>providers</code> أو <code>viewProviders</code> إلى ضبط <code>ElementInjector</code>.
+فعلى سبيل المثال، يضبط المكوّن <code>TestComponent</code> التالي <code>ElementInjector</code> بتوفير الخدمة على النحو التالي:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  /* … */</span></span>
+<span class="line highlighted"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [{ provide: ItemService, useValue: { name: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'lamp'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> } }]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> TestComponent</span></span></code></pre>
+  </div>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> راجع قسم <a href="#resolution-rules">قواعد التحليل</a> لفهم العلاقة بين شجرة <a href="api/core/EnvironmentInjector"><code>EnvironmentInjector</code></a> و<code>ModuleInjector</code> وشجرة <code>ElementInjector</code>.</p>
+      </div>
+      <p>عندما توفّر خدمة في مكوّن، تصبح تلك الخدمة متاحة عبر <code>ElementInjector</code> في نسخة ذلك المكوّن.
+وقد تكون مرئية أيضًا للمكوّنات والموجّهات (directive) الأبناء وفقًا لقواعد الرؤية الموضحة في قسم <a href="#resolution-rules">قواعد التحليل</a>.</p>
+<p>وعند تدمير نسخة المكوّن، تُدمَّر نسخة الخدمة معها.</p>
+
+  <h4 id="directive-and-component">
+    <a href="#directive-and-component" class="docs-anchor" tabindex="-1" aria-label="رابط إلى @Directive() و@Component()"><code>@Directive()</code> و<code>@Component()</code></a>
+  </h4>
+  <p>المكوّن نوع خاص من الموجّهات، وهذا يعني أنه كما يملك <a href="api/core/Directive"><code>@Directive()</code></a> خاصية <code>providers</code>، يملكها <a href="api/core/Component"><code>@Component()</code></a> أيضًا.
+ويعني ذلك أنه يمكن للموجّهات وكذلك المكوّنات ضبط المزوّدات باستخدام خاصية <code>providers</code>.
+وعندما تضبط مزوّدًا لمكوّن أو موجّه باستخدام خاصية <code>providers</code>، ينتمي ذلك المزوّد إلى <code>ElementInjector</code> الخاص بذلك المكوّن أو الموجّه.
+وتتشارك المكوّنات والموجّهات الموجودة على العنصر نفسه حاقنًا واحدًا.</p>
+
+  <h2 id="resolution-rules">
+    <a href="#resolution-rules" class="docs-anchor" tabindex="-1" aria-label="رابط إلى قواعد التحليل">قواعد التحليل</a>
+  </h2>
+  <p>عند تحليل رمز (token) لمكوّن أو موجّه، يحلله Angular على مرحلتين:</p>
+
+    <ol class="docs-ordered-list">
+      <li>بالبحث في آبائه ضمن تسلسل <code>ElementInjector</code>.</li>
+<li>بالبحث في آبائه ضمن تسلسل <a href="api/core/EnvironmentInjector"><code>EnvironmentInjector</code></a>.</li>
+
+    </ol>
+    <p>عندما يعلن مكوّن تبعية، يحاول Angular تلبيتها باستخدام <code>ElementInjector</code> الخاص به.
+وإذا لم يكن المزوّد موجودًا في حاقن المكوّن، فإنه يمرر الطلب صعودًا إلى <code>ElementInjector</code> الخاص بالمكوّن الأب.</p>
+<p>وتستمر الطلبات في الصعود حتى يجد Angular حاقنًا قادرًا على معالجة الطلب، أو تنفد تسلسلات <code>ElementInjector</code> العليا.</p>
+<p>إذا لم يجد Angular المزوّد في أي من تسلسلات <code>ElementInjector</code>، يعود إلى العنصر الذي صدر منه الطلب ويبحث في تسلسل <a href="api/core/EnvironmentInjector"><code>EnvironmentInjector</code></a>.
+وإذا لم يجد Angular المزوّد بعد ذلك، يرمي خطأ.</p>
+<p>إذا سجّلت مزوّدًا لرمز الحقن نفسه في مستويات مختلفة، فإن أول مزوّد يصادفه Angular هو الذي يستخدمه لتحليل التبعية.
+فمثلًا، إذا كان المزوّد مسجَّلًا محليًا في المكوّن الذي يحتاج إلى خدمة،
+فلن يبحث Angular عن مزوّد آخر للخدمة نفسها.</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> في التطبيقات المعتمدة على <a href="api/core/NgModule"><code>NgModule</code></a>، يبحث Angular في تسلسل <code>ModuleInjector</code> إذا لم يجد مزوّدًا في تسلسلات <code>ElementInjector</code>.</p>
+      </div>
+      
+  <h2 id="resolution-modifiers">
+    <a href="#resolution-modifiers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى معدِّلات التحليل">معدِّلات التحليل</a>
+  </h2>
+  <p>يمكن تعديل سلوك التحليل في Angular باستخدام <code>optional</code> و<code>self</code> و<code>skipSelf</code> و<code>host</code>.
+مرّر أيًّا منها خيارًا إلى <a href="api/core/inject"><code>inject</code></a> عند حقن (inject) خدمتك، مثل <code>inject(FlowerService, {self: true})</code>.</p>
+
+  <h3 id="types-of-modifiers">
+    <a href="#types-of-modifiers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنواع المعدِّلات">أنواع المعدِّلات</a>
+  </h3>
+  <p>تنقسم معدِّلات التحليل إلى ثلاث فئات:</p>
+
+  <ul class="docs-list">
+    <li>ما يجب فعله إذا لم يجد Angular ما تبحث عنه، وهو <code>optional</code></li>
+<li>من أين يبدأ البحث، وهو <code>skipSelf</code></li>
+<li>أين يتوقف البحث، وهما <code>host</code> و<code>self</code></li>
+
+  </ul>
+  <p>افتراضيًا، يبدأ Angular دائمًا من <a href="api/core/Injector"><code>Injector</code></a> الحالي ويستمر في البحث صعودًا حتى النهاية.
+وتتيح لك المعدِّلات تغيير موضع البداية، أي الموضع <em>الذاتي</em>، وموضع النهاية.</p>
+<p>وفوق ذلك، يمكنك الجمع بين كل المعدِّلات ما عدا:</p>
+
+  <ul class="docs-list">
+    <li><code>host</code> و<code>self</code></li>
+<li><code>skipSelf</code> و<code>self</code>.</li>
+
+  </ul>
+  
+  <h3 id="optional">
+    <a href="#optional" class="docs-anchor" tabindex="-1" aria-label="رابط إلى optional"><code>optional</code></a>
+  </h3>
+  <p>يتيح <code>optional</code> لـAngular اعتبار الخدمة التي تحقنها اختيارية.
+وبهذه الطريقة، إذا تعذّر تحليلها وقت التشغيل، يحلل Angular الخدمة على أنها <code>null</code> بدلًا من رمي خطأ.
+في المثال التالي، لم تُوفَّر الخدمة <code>OptionalService</code> في الخدمة ولا في <a href="api/core/ApplicationConfig"><code>ApplicationConfig</code></a> ولا في <a href="api/core/NgModule"><code>@NgModule()</code></a> ولا في صنف المكوّن، ولذلك فهي غير متاحة في أي مكان من التطبيق.</p>
+<div class="docs-code" header="src/app/optional/optional.ts">
+    <div class="docs-code-header"><h3>src/app/optional/optional.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Optional">Optional</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  public</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> optional</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(OptionalService, {optional: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h3 id="self">
+    <a href="#self" class="docs-anchor" tabindex="-1" aria-label="رابط إلى self"><code>self</code></a>
+  </h3>
+  <p>استخدم <code>self</code> لكي ينظر Angular في <code>ElementInjector</code> الخاص بالمكوّن أو الموجّه الحالي فقط.</p>
+<p>ومن حالات استخدام <code>self</code> المناسبة حقن خدمة بشرط أن تكون متاحة على العنصر المضيف (host element) الحالي فقط.
+ولتجنب الأخطاء في هذه الحالة، اجمع بين <code>self</code> و<code>optional</code>.</p>
+<p>فعلى سبيل المثال، في <code>SelfNoData</code> التالي، لاحظ حقن <code>LeafService</code> بوصفها خاصية.</p>
+<div class="docs-code" header="self-no-data.ts">
+    <div class="docs-code-header"><h3>self-no-data.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-self-no-data'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  templateUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./self-no-data.html'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  styleUrls: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./self-no-data.css'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> SelfNoData</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line highlighted"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  public</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> leaf</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(LeafService, {optional: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, self: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>في هذا المثال، يوجد مزوّد في الأب، وحقن الخدمة سيُرجع القيمة، لكن حقنها مع <code>self</code> و<code>optional</code> سيُرجع <code>null</code> لأن <code>self</code> يطلب من الحاقن التوقف عن البحث عند العنصر المضيف الحالي.</p>
+<p>ويعرض مثال آخر صنف المكوّن مع مزوّد لـ<code>FlowerService</code>.
+في هذه الحالة، لا يبحث الحاقن أبعد من <code>ElementInjector</code> الحالي لأنه يجد <code>FlowerService</code><span class="docs-emoji"> فيُرجع زهرة التوليب 🌷.</span></p>
+<div class="docs-code" header="src/app/self/self.ts">
+    <div class="docs-code-header"><h3>src/app/self/self.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-self'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  templateUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./self.html'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  styleUrls: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./self.css'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [{provide: FlowerService, useValue: {emoji: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'🌷'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}}],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Self">Self</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  public</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> flower</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(FlowerService, {self: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h3 id="skipself">
+    <a href="#skipself" class="docs-anchor" tabindex="-1" aria-label="رابط إلى skipSelf"><code>skipSelf</code></a>
+  </h3>
+  <p><code>skipSelf</code> هو عكس <code>self</code>.
+فمع <code>skipSelf</code>، يبدأ Angular البحث عن الخدمة في <code>ElementInjector</code> الأب بدلًا من الحالي.
+فلو كان <code>ElementInjector</code> الأب يستخدم قيمة السرخس <code><span class="docs-emoji">🌿</span></code> لـ<code>emoji</code>، وكانت لديك ورقة القيقب <code><span class="docs-emoji">🍁</span></code> في مصفوفة <code>providers</code> الخاصة بالمكوّن، فسيتجاهل Angular ورقة القيقب <code><span class="docs-emoji">🍁</span></code> ويستخدم السرخس <code><span class="docs-emoji">🌿</span></code>.</p>
+<p>لرؤية ذلك في الشيفرة، افترض أن القيمة التالية لـ<code>emoji</code> هي التي يستخدمها المكوّن الأب، كما في هذه الخدمة:</p>
+<div class="docs-code" header="leaf.service.ts">
+    <div class="docs-code-header"><h3>leaf.service.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> LeafService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  emoji</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '🌿'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p><span class="docs-emoji">تخيّل أن لديك في المكوّن الابن قيمة مختلفة، وهي ورقة القيقب 🍁، لكنك تريد استخدام قيمة الأب بدلًا منها.
+عندئذٍ تستخدم </span><code>skipSelf</code>:</p>
+<div class="docs-code" header="skipself.ts">
+    <div class="docs-code-header"><h3>skipself.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-skipself'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  templateUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./skipself.html'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  styleUrls: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./skipself.css'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Angular would ignore this LeafService instance</span></span>
+<span class="line highlighted"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [{provide: LeafService, useValue: {emoji: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'🍁'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}}],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Skipself</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Use skipSelf as inject option</span></span>
+<span class="line highlighted"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  public</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> leaf</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(LeafService, {skipSelf: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>في هذه الحالة، تكون القيمة التي تحصل عليها لـ<code>emoji</code> هي السرخس <code><span class="docs-emoji">🌿</span></code>، لا ورقة القيقب <code><span class="docs-emoji">🍁</span></code>.</p>
+
+  <h4 id="skipself-option-with-optional">
+    <a href="#skipself-option-with-optional" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خيار skipSelf مع optional">خيار <code>skipSelf</code> مع <code>optional</code></a>
+  </h4>
+  <p>استخدم خيار <code>skipSelf</code> مع <code>optional</code> لمنع حدوث خطأ إذا كانت القيمة <code>null</code>.</p>
+<p>في المثال التالي، تُحقن الخدمة <code>Person</code> أثناء تهيئة الخاصية.
+يطلب <code>skipSelf</code> من Angular تخطي الحاقن الحالي، ويمنع <code>optional</code> حدوث خطأ إذا كانت الخدمة <code>Person</code> تساوي <code>null</code>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Person</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  parent</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(Person, {optional: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, skipSelf: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h3 id="host">
+    <a href="#host" class="docs-anchor" tabindex="-1" aria-label="رابط إلى host"><code>host</code></a>
+  </h3>
+  <!-- TODO: Remove ambiguity between host and self. --><p>يتيح لك <code>host</code> تعيين مكوّن ليكون المحطة الأخيرة في شجرة الحاقنات عند البحث عن المزوّدات.</p>
+<p>وحتى لو وُجدت نسخة من الخدمة أعلى في الشجرة، فلن يواصل Angular البحث.
+استخدم <code>host</code> على النحو التالي:</p>
+<div class="docs-code" header="host.ts">
+    <div class="docs-code-header"><h3>host.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-host'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  templateUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./host.html'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  styleUrls: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./host.css'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // provide the service</span></span>
+<span class="line highlighted"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [{provide: FlowerService, useValue: {emoji: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'🌷'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}}],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Host</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line highlighted"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // use host when injecting the service</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  flower</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(FlowerService, {host: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, optional: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>بما أن <code>Host</code> يستخدم الخيار <code>host</code>، فمهما كانت قيمة <code>flower.emoji</code> في أب <code>Host</code>، سيستخدم <code>Host</code> زهرة التوليب <code><span class="docs-emoji">🌷</span></code>.</p>
+
+  <h3 id="modifiers-with-constructor-injection">
+    <a href="#modifiers-with-constructor-injection" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المعدِّلات مع الحقن عبر الدالة البانية">المعدِّلات مع الحقن عبر الدالة البانية</a>
+  </h3>
+  <p>كما عرضنا سابقًا، يمكن تعديل سلوك الحقن عبر الدالة البانية (constructor) باستخدام <a href="api/core/Optional"><code>@Optional()</code></a> و<a href="api/core/Self"><code>@Self()</code></a> و<a href="api/core/SkipSelf"><code>@SkipSelf()</code></a> و<a href="api/core/Host"><code>@Host()</code></a>.</p>
+<p>استورد أيًّا منها من <code>@angular/core</code> واستخدمه في الدالة البانية لصنف المكوّن عند حقن خدمتك.</p>
+<div class="docs-code" header="self-no-data.ts">
+    <div class="docs-code-header"><h3>self-no-data.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> SelfNoData</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line highlighted"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  constructor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Self">Self</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() @</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Optional">Optional</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">public</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> leaf</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> LeafService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {}</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h2 id="logical-structure-of-the-template">
+    <a href="#logical-structure-of-the-template" class="docs-anchor" tabindex="-1" aria-label="رابط إلى البنية المنطقية للقالب">البنية المنطقية للقالب</a>
+  </h2>
+  <p>عندما توفّر خدمات في صنف المكوّن، تكون مرئية داخل شجرة <code>ElementInjector</code> بحسب مكان توفيرها وطريقته.</p>
+<p>ويمنحك فهم البنية المنطقية الكامنة لقالب (template) Angular أساسًا لضبط الخدمات، ومن ثَمّ التحكم في رؤيتها.</p>
+<p>تُستخدم المكوّنات في قوالبك، كما في المثال التالي:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;; &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> عادةً ما تصرّح بالمكوّنات وقوالبها في ملفات منفصلة.
+ولفهم طريقة عمل نظام الحقن، يفيد النظر إليها من منظور شجرة منطقية مدمجة.
+ويميّزها المصطلح <em>منطقية</em> عن شجرة العرض، وهي شجرة DOM الخاصة بتطبيقك.
+ولتحديد مواضع قوالب المكوّنات، يستخدم هذا الدليل العنصر الزائف <code>&lt;#VIEW&gt;</code>، وهو غير موجود فعليًا في شجرة العرض، وإنما وُضع لأغراض النموذج الذهني فقط.</p>
+      </div>
+      <p>يوضح المثال التالي كيف تُدمج شجرتا العرض (view) الخاصتان بـ<code>&lt;app-root&gt;</code> و<code>&lt;app-child&gt;</code> في شجرة منطقية واحدة:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">#VIEW&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">     &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">#VIEW&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">       …content goes here…</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">     &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/#VIEW&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/#VIEW&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>إن فهم فكرة الحد الفاصل <code>&lt;#VIEW&gt;</code> مهم بوجه خاص عند ضبط الخدمات في صنف المكوّن.</p>
+
+  <h2 id="example-providing-services-in-component">
+    <a href="#example-providing-services-in-component" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مثال: توفير الخدمات في @Component()">مثال: توفير الخدمات في <code>@Component()</code></a>
+  </h2>
+  <p>تحدد طريقة توفيرك للخدمات باستخدام المزخرِف <a href="api/core/Component"><code>@Component()</code></a> (أو <a href="api/core/Directive"><code>@Directive()</code></a>) مدى رؤيتها.
+توضح الأقسام التالية <code>providers</code> و<code>viewProviders</code> إضافةً إلى طرق تعديل رؤية الخدمة باستخدام <code>skipSelf</code> و<code>host</code>.</p>
+<p>يمكن لصنف المكوّن توفير الخدمات بطريقتين:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">المصفوفات</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left">بمصفوفة <code>providers</code></td>
+<td align="left"><code>@Component({ providers: [SomeService] })</code></td>
+</tr>
+<tr>
+<td align="left">بمصفوفة <code>viewProviders</code></td>
+<td align="left"><code>@Component({ viewProviders: [SomeService] })</code></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>في الأمثلة أدناه، سترى الشجرة المنطقية لتطبيق Angular.
+ولتوضيح كيف يعمل الحاقن في سياق القوالب، تمثل الشجرة المنطقية بنية HTML الخاصة بالتطبيق.
+فمثلًا، تُظهر الشجرة المنطقية أن <code>&lt;child-component&gt;</code> ابن مباشر لـ<code>&lt;parent-component&gt;</code>.</p>
+<p>في الشجرة المنطقية، سترى سمات خاصة: <code>@Provide</code> و<a href="api/core/Inject"><code>@Inject</code></a> و<a href="api/core/ApplicationConfig"><code>@ApplicationConfig</code></a>.
+وهذه ليست سمات حقيقية، بل وُضعت لتوضيح ما يجري خلف الكواليس.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">سمة خدمة Angular</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>@Inject(Token)=&gt;Value</code></td>
+<td align="left">إذا حُقن <code>Token</code> في هذا الموضع من الشجرة المنطقية، فستكون قيمته <code>Value</code>.</td>
+</tr>
+<tr>
+<td align="left"><code>@Provide(Token=Value)</code></td>
+<td align="left">تشير إلى أن <code>Token</code> موفَّر بالقيمة <code>Value</code> في هذا الموضع من الشجرة المنطقية.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/core/ApplicationConfig"><code>@ApplicationConfig</code></a></td>
+<td align="left">توضح أنه ينبغي استخدام <a href="api/core/EnvironmentInjector"><code>EnvironmentInjector</code></a> احتياطي في هذا الموضع.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h3 id="example-app-structure">
+    <a href="#example-app-structure" class="docs-anchor" tabindex="-1" aria-label="رابط إلى بنية التطبيق المثال">بنية التطبيق المثال</a>
+  </h3>
+  <p>يحتوي التطبيق المثال على <code>FlowerService</code> موفَّرة في <code>root</code> بقيمة <code>emoji</code> هي زهرة الخطمي الحمراء <code><span class="docs-emoji">🌺</span></code>.</p>
+<div class="docs-code" header="flower.service.ts">
+    <div class="docs-code-header"><h3>flower.service.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> FlowerService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  emoji</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '🌺'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>لنفترض تطبيقًا لا يحتوي إلا على <code>App</code> و<code>Child</code>.
+سيبدو أبسط عرض ناتج كعناصر HTML متداخلة كما يلي:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  &lt;!-- App selector --&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- Child selector --&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>لكن خلف الكواليس، يستخدم Angular تمثيلًا منطقيًا للعرض على النحو التالي عند تحليل طلبات الحقن:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- App selector --&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">#VIEW&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- Child selector --&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">      &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">#VIEW&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">      &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/#VIEW&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/#VIEW&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>يمثل <code>&lt;#VIEW&gt;</code> هنا نسخة من قالب.
+ولاحظ أن لكل مكوّن <code>&lt;#VIEW&gt;</code> خاصًا به.</p>
+<p>ويمكن أن تساعدك معرفة هذه البنية في تحديد طريقة توفير خدماتك وحقنها، وتمنحك تحكمًا كاملًا في رؤية الخدمات.</p>
+<p>الآن، لنفترض أن <code>&lt;app-root&gt;</code> يحقن <code>FlowerService</code>:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> App</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  flower</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(FlowerService);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>أضف ربطًا (binding) إلى قالب <code>&lt;app-root&gt;</code> لعرض النتيجة:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Emoji from FlowerService: {{flower.emoji}}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>سيكون الناتج في العرض:</p>
+<div class="docs-code" hidecopy="true">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>Emoji from FlowerService: 🌺</span></span></code></pre>
+  </div><p>وفي الشجرة المنطقية، يُمثَّل ذلك على النحو التالي:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> @</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/ApplicationConfig">ApplicationConfig</a></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">        @</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Inject">Inject</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">(FlowerService)</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> flower</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=&gt;"🌺"&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">#VIEW&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Emoji from FlowerService: {{flower.emoji}} (🌺)&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">      &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">#VIEW&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">      &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/#VIEW&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/#VIEW&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>عندما يطلب <code>&lt;app-root&gt;</code> الخدمة <code>FlowerService</code>، تكون مهمة الحاقن تحليل الرمز <code>FlowerService</code>.
+ويجري تحليل الرمز على مرحلتين:</p>
+
+    <ol class="docs-ordered-list">
+      <li><p>يحدد الحاقن موضع بداية البحث في الشجرة المنطقية وموضع نهايته.
+يبدأ الحاقن من موضع البداية ويبحث عن الرمز في كل مستوى عرض في الشجرة المنطقية.
+وإذا عُثر على الرمز، يُعاد.</p>
+</li>
+<li><p>إذا لم يُعثر على الرمز، يبحث الحاقن عن أقرب <a href="api/core/EnvironmentInjector"><code>EnvironmentInjector</code></a> أب ليفوّض الطلب إليه.</p>
+</li>
+
+    </ol>
+    <p>في المثال، تكون القيود كما يلي:</p>
+
+    <ol class="docs-ordered-list">
+      <li><p>ابدأ من <code>&lt;#VIEW&gt;</code> التابع لـ<code>&lt;app-root&gt;</code> وانتهِ عند <code>&lt;app-root&gt;</code>.</p>
+
+  <ul class="docs-list">
+    <li>عادةً تكون نقطة بداية البحث هي موضع الحقن.
+لكن في هذه الحالة <code>&lt;app-root&gt;</code> مكوّن. ولمكوّنات <a href="api/core/Component"><code>@Component</code></a> وضع خاص لأنها تشمل أيضًا <code>viewProviders</code> الخاصة بها، ولهذا يبدأ البحث من <code>&lt;#VIEW&gt;</code> التابع لـ<code>&lt;app-root&gt;</code>.
+ولن يكون الأمر كذلك لموجّه مطابق في الموضع نفسه.</li>
+<li>ويتصادف أن موضع النهاية هو المكوّن نفسه، لأنه أعلى مكوّن في هذا التطبيق.</li>
+
+  </ul>
+  </li>
+<li><p>يعمل <a href="api/core/EnvironmentInjector"><code>EnvironmentInjector</code></a> الذي يوفّره <a href="api/core/ApplicationConfig"><code>ApplicationConfig</code></a> حاقنًا احتياطيًا عندما يتعذر العثور على رمز الحقن في تسلسلات <code>ElementInjector</code>.</p>
+</li>
+
+    </ol>
+    
+  <h3 id="using-the-providers-array">
+    <a href="#using-the-providers-array" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام مصفوفة providers">استخدام مصفوفة <code>providers</code></a>
+  </h3>
+  <p>الآن، أضف في صنف <code>Child</code> مزوّدًا لـ<code>FlowerService</code> لتوضيح قواعد تحليل أكثر تعقيدًا في الأقسام القادمة:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-child'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  templateUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./child.html'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  styleUrls: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./child.css'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // use the providers array to provide a service</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [{provide: FlowerService, useValue: {emoji: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'🌻'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}}],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // inject the service</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  flower</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(FlowerService);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>وبما أن <code>FlowerService</code> صارت موفَّرة الآن في المزخرِف <a href="api/core/Component"><code>@Component()</code></a>، فعندما يطلب <code>&lt;app-child&gt;</code> الخدمة، لا يحتاج الحاقن إلى البحث أبعد من <code>ElementInjector</code> في <code>&lt;app-child&gt;</code>.
+ولن يضطر إلى مواصلة البحث أبعد من ذلك في شجرة الحاقنات.</p>
+<p>الخطوة التالية هي إضافة ربط إلى قالب <code>Child</code>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Emoji from FlowerService: {{flower.emoji}}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>لعرض القيم الجديدة، أضف <code>&lt;app-child&gt;</code> إلى أسفل قالب <code>App</code> حتى تظهر في العرض أيضًا زهرة عباد الشمس:</p>
+<div class="docs-code" hidecopy="true">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>Child </span><a href="api/core/Component">Component</a></span>
+<span class="line"><span>Emoji from FlowerService: 🌻</span></span></code></pre>
+  </div><p>وفي الشجرة المنطقية، يُمثَّل ذلك على النحو التالي:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> @</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/ApplicationConfig">ApplicationConfig</a></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">          @</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Inject">Inject</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">(FlowerService)</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> flower</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=&gt;"🌺"&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">#VIEW&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Emoji from FlowerService: {{flower.emoji}} (🌺)&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> @Provide(FlowerService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"🌻"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> )</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">             @</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Inject">Inject</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">(FlowerService)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=&gt;"🌻"&gt; </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- search ends here --&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">    &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">#VIEW&gt; </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- search starts here --&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Child </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Emoji from FlowerService: {{flower.emoji}} (🌻)&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  #VIEW&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/#VIEW&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>عندما يطلب <code>&lt;app-child&gt;</code> الخدمة <code>FlowerService</code>، يبدأ الحاقن بحثه من <code>&lt;#VIEW&gt;</code> التابع لـ<code>&lt;app-child&gt;</code> (يُشمل <code>&lt;#VIEW&gt;</code> لأن الحقن يجري من <a href="api/core/Component"><code>@Component()</code></a>) وينتهي عند <code>&lt;app-child&gt;</code>.
+في هذه الحالة، تُحلَّل <code>FlowerService</code> في مصفوفة <code>providers</code> الخاصة بـ<code>&lt;app-child&gt;</code> بقيمة عباد الشمس <code><span class="docs-emoji">🌻</span></code>.
+ولا يحتاج الحاقن إلى البحث أبعد من ذلك في شجرة الحاقنات.
+فهو يتوقف حالما يجد <code>FlowerService</code> ولا يرى زهرة الخطمي الحمراء <code><span class="docs-emoji">🌺</span></code> أبدًا.</p>
+
+  <h3 id="using-the-viewproviders-array">
+    <a href="#using-the-viewproviders-array" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام مصفوفة viewProviders">استخدام مصفوفة <code>viewProviders</code></a>
+  </h3>
+  <p>استخدم مصفوفة <code>viewProviders</code> طريقةً أخرى لتوفير الخدمات في المزخرِف <a href="api/core/Component"><code>@Component()</code></a>.
+يؤدي استخدام <code>viewProviders</code> إلى جعل الخدمات مرئية في <code>&lt;#VIEW&gt;</code>.</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> الخطوات هي نفسها كما في استخدام مصفوفة <code>providers</code>، باستثناء استخدام مصفوفة <code>viewProviders</code> بدلًا منها.</p>
+      </div>
+      <p>للحصول على تعليمات خطوة بخطوة، تابع هذا القسم.
+وإذا كان بإمكانك إعداده بنفسك، فانتقل مباشرة إلى <a href="#visibility-of-provided-tokens">تعديل إتاحة الخدمة</a>.</p>
+<p>للتوضيح، سنبني <code>AnimalService</code> لشرح <code>viewProviders</code>.
+أولًا، أنشئ <code>AnimalService</code> بخاصية <code>emoji</code> قيمتها الحوت <code><span class="docs-emoji">🐳</span></code>:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AnimalService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  emoji</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '🐳'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>باتباع النمط نفسه المستخدم مع <code>FlowerService</code>، احقن <code>AnimalService</code> في صنف <code>App</code>:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> App</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  public</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> flower</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(FlowerService);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  public</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> animal</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(AnimalService);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> يمكنك إبقاء كل الشيفرة المتعلقة بـ<code>FlowerService</code> في مكانها، لأنها ستتيح المقارنة مع <code>AnimalService</code>.</p>
+      </div>
+      <p>أضف مصفوفة <code>viewProviders</code> واحقن <code>AnimalService</code> في صنف <code>&lt;app-child&gt;</code> أيضًا، لكن امنح <code>emoji</code><span class="docs-emoji"> قيمة مختلفة.
+وقيمتها هنا هي الكلب 🐶.</span></p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-child'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  templateUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./child.html'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  styleUrls: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./child.css'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // provide services</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [{provide: FlowerService, useValue: {emoji: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'🌻'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}}],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  viewProviders: [{provide: AnimalService, useValue: {emoji: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'🐶'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}}],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // inject services</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  flower</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(FlowerService);</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  animal</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(AnimalService);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>أضف عمليات ربط إلى قالبي <code>Child</code> و<code>App</code>.
+في قالب <code>Child</code>، أضف الربط التالي:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Emoji from AnimalService: {{animal.emoji}}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>وأضف الشيء نفسه إلى قالب <code>App</code>:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Emoji from AnimalService: {{animal.emoji}}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>الآن يُفترض أن ترى القيمتين في المتصفح:</p>
+<div class="docs-code" hidecopy="true">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>App</span></span>
+<span class="line"><span>Emoji from AnimalService: 🐳</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Child </span><a href="api/core/Component">Component</a></span>
+<span class="line"><span>Emoji from AnimalService: 🐶</span></span></code></pre>
+  </div><p>الشجرة المنطقية لمثال <code>viewProviders</code> هذا هي كما يلي:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> @</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/ApplicationConfig">ApplicationConfig</a></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">          @</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Inject">Inject</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">(AnimalService)</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> animal</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=&gt;"🐳"&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">#VIEW&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">    &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">#VIEW @Provide(AnimalService="🐶")</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    @</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Inject">Inject</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(AnimalService=&gt;"🐶")&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    &lt;!-- ^^using viewProviders means AnimalService is available in &lt;#VIEW&gt;--&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Emoji from AnimalService: {{animal.emoji}} (🐶)&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  #VIEW&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/#VIEW&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>وكما في مثال <code>FlowerService</code>، وُفِّرت <code>AnimalService</code> في المزخرِف <a href="api/core/Component"><code>@Component()</code></a> الخاص بـ<code>&lt;app-child&gt;</code>.
+وهذا يعني أنه لما كان الحاقن يبحث أولًا في <code>ElementInjector</code> الخاص بالمكوّن، فإنه يجد قيمة <code>AnimalService</code> وهي الكلب <code><span class="docs-emoji">🐶</span></code>.
+ولا يحتاج إلى مواصلة البحث في شجرة <code>ElementInjector</code>، ولا إلى البحث في <code>ModuleInjector</code>.</p>
+
+  <h3 id="providers-vs-viewproviders">
+    <a href="#providers-vs-viewproviders" class="docs-anchor" tabindex="-1" aria-label="رابط إلى providers مقابل viewProviders"><code>providers</code> مقابل <code>viewProviders</code></a>
+  </h3>
+  <p>يشبه الحقل <code>viewProviders</code> من الناحية المفاهيمية <code>providers</code>، لكن هناك فرقًا ملحوظًا واحدًا.
+فالمزوّدات في <code>viewProviders</code> لا تكون مرئية إلا داخل عرض المكوّن نفسه، ولا يستطيع المحتوى المُسقَط في المكوّن عبر <code>&lt;ng-content&gt;</code> رؤيتها.</p>
+<p>لرؤية الفرق بين استخدام <code>providers</code> و<code>viewProviders</code>، أضف مكوّنًا آخر إلى المثال وسمِّه <code>Inspector</code>.
+سيكون <code>Inspector</code> ابنًا لـ<code>Child</code>.
+في <code>inspector.ts</code>، احقن <code>FlowerService</code> و<code>AnimalService</code> أثناء تهيئة الخصائص:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Inspector</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  flower</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(FlowerService);</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  animal</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(AnimalService);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>لا تحتاج إلى مصفوفة <code>providers</code> أو <code>viewProviders</code>.
+بعد ذلك، أضف في <code>inspector.html</code> الترميز نفسه المستخدم في المكوّنات السابقة:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Emoji from FlowerService: {{flower.emoji}}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Emoji from AnimalService: {{animal.emoji}}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>تذكّر إضافة <code>Inspector</code> إلى مصفوفة <code>imports</code> في <code>Child</code>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  ...</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  imports: [Inspector]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span></code></pre>
+  </div><p>بعد ذلك، أضف ما يلي إلى <code>child.html</code>:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">...</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"container"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h3</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Content projection&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h3</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">ng-content</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h3</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Inside the view&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h3</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-inspector</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div><p>يتيح لك <code>&lt;ng-content&gt;</code> إسقاط المحتوى (content projection)، ووضع <code>&lt;app-inspector&gt;</code> داخل قالب <code>Child</code> يجعل <code>Inspector</code> مكوّنًا ابنًا لـ<code>Child</code>.</p>
+<p>بعد ذلك، أضف ما يلي إلى <code>app.html</code> للاستفادة من إسقاط المحتوى.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-inspector</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>يعرض المتصفح الآن ما يلي، مع حذف الأمثلة السابقة للاختصار:</p>
+<div class="docs-code" hidecopy="true">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>...</span></span>
+<span class="line"><span>Content projection</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Emoji from FlowerService: 🌻</span></span>
+<span class="line"><span>Emoji from AnimalService: 🐳</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Emoji from FlowerService: 🌻</span></span>
+<span class="line"><span>Emoji from AnimalService: 🐶</span></span></code></pre>
+  </div><p>توضح هذه عمليات الربط الأربعة الفرق بين <code>providers</code> و<code>viewProviders</code>.
+تذكّر أن رمز الكلب التعبيري <code><span class="docs-emoji">🐶</span></code> معلَن داخل <code>&lt;#VIEW&gt;</code> الخاص بـ<code>Child</code> وغير مرئي للمحتوى المُسقَط.
+وبدلًا من ذلك، يرى المحتوى المُسقَط الحوت <code><span class="docs-emoji">🐳</span></code>.</p>
+<p>قد تتساءل لماذا لا يزال <code>&lt;app-inspector&gt;</code> المُسقَط قادرًا على رؤية <code><span class="docs-emoji">🐳</span></code>، وهي <code>AnimalService</code> الموفَّرة في الجذر.
+والسبب أن حقن التبعيات في Angular يتتبع <strong>مكان إعلان المكوّن</strong>، لا المكان الذي ينتهي فيه عرضه.
+فـ<code>&lt;app-inspector&gt;</code> يعيش في قالب <code>App</code>، داخل <code>&lt;#VIEW&gt;</code> الخاص بـ<code>App</code>، ولذلك لا يمر بحثه أبدًا عبر <code>&lt;#VIEW&gt;</code> الخاص بـ<code>Child</code>.
+وإسقاطه داخل <code>Child</code> يقطع وصوله إلى <code>viewProviders</code> الخاصة بـ<code>Child</code> (<code><span class="docs-emoji">🐶</span></code>)، لكن <code>AnimalService</code> الجذر (<code><span class="docs-emoji">🐳</span></code>) يظل الوصول إليها ممكنًا بالصعود في الشجرة.</p>
+<p>أما في القسم التالي من الناتج، فإن <code>Inspector</code> مكوّن ابن فعلي لـ<code>Child</code>، وهو داخل <code>&lt;#VIEW&gt;</code>، ولذلك عندما يطلب <code>AnimalService</code> يرى الكلب <code><span class="docs-emoji">🐶</span></code>.</p>
+<p>ستبدو <code>AnimalService</code> في الشجرة المنطقية هكذا:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> @</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/ApplicationConfig">ApplicationConfig</a></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">          @</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Inject">Inject</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">(AnimalService)</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> animal</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=&gt;"🐳"&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">#VIEW&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">    &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">#VIEW @Provide(AnimalService="🐶")</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    @</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Inject">Inject</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(AnimalService=&gt;"🐶")&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    &lt;!-- ^^using viewProviders means AnimalService is available in &lt;#VIEW&gt;--&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Emoji from AnimalService: {{animal.emoji}} (🐶)&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"container"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h3</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Content projection&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h3</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-inspector</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> @</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Inject">Inject</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">(AnimalService)</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> animal</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=&gt;"🐳"&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Emoji from AnimalService: {{animal.emoji}} (🐳)&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-inspector</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-inspector</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">      &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">#VIEW @</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Inject">Inject</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(AnimalService) animal=&gt;"🐶"&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Emoji from AnimalService: {{animal.emoji}} (🐶)&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">    &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    #VIEW&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-inspector</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  #VIEW&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/#VIEW&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>يحصل <code>&lt;app-inspector&gt;</code> المُسقَط على <code><span class="docs-emoji">🐳</span></code> لأن <code><span class="docs-emoji">🐶</span></code> تنتمي إلى عرض <code>Child</code> ولا يستطيع المحتوى المُسقَط الوصول إليها.
+وتكون <code><span class="docs-emoji">🐳</span></code> متاحة لأن <code>&lt;app-inspector&gt;</code> أُعلن في قالب <code>App</code>، ولذلك لا يزال بإمكانه الصعود إلى <code>AnimalService</code> الجذر.</p>
+<p>أما <code>&lt;app-inspector&gt;</code> الموجود مباشرة داخل قالب <code>Child</code> (غير المُسقَط) فيحصل على <code><span class="docs-emoji">🐶</span></code>، لأنه داخل <code>&lt;#VIEW&gt;</code>، فلا يوجد حد يعبره.</p>
+
+  <h3 id="giving-projected-content-access-to-a-view-injector">
+    <a href="#giving-projected-content-access-to-a-view-injector" class="docs-anchor" tabindex="-1" aria-label="رابط إلى منح المحتوى المُسقَط الوصول إلى حاقن العرض">منح المحتوى المُسقَط الوصول إلى حاقن العرض</a>
+  </h3>
+  <p>لا يستطيع المحتوى المُسقَط باستخدام <code>&lt;ng-content&gt;</code> رؤية <code>viewProviders</code> الخاصة بالمكوّن، لأن Angular يحلل الحقن استنادًا إلى الحاقن الذي أُعلن فيه المحتوى، لا الموضع الذي يُعرض فيه.</p>
+<p>وعندما تريد تحديدًا أن يصل المحتوى المُسقَط إلى خدمة على مستوى العرض، أو إلى نسخة المكوّن المُسقِط نفسه، فاقبل المحتوى على هيئة قالب بدلًا من <code>&lt;ng-content&gt;</code> واعرضه بحاقن صريح.</p>
+<p>حدّث <code>Child</code> ليوفّر <code>AnimalService</code> في <code>viewProviders</code>، ويستعلم عن القالب المُسقَط، ويعرضه عبر <a href="api/common/NgTemplateOutlet"><code>NgTemplateOutlet</code></a> مع ضبط <code>ngTemplateOutletInjector</code> على حاقن يستطيع رؤية تلك الخدمة:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-child'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  viewProviders: [AnimalService],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  imports: [</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/common/NgTemplateOutlet">NgTemplateOutlet</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    &lt;ng-container [ngTemplateOutlet]="content()" [ngTemplateOutletInjector]="injector" /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  `</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  readonly</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> content</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/contentChild">contentChild</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/TemplateRef">TemplateRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  readonly</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> injector</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Injector">Injector</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>ويغلّف المستهلك الترميز المُسقَط في <code>&lt;ng-template&gt;</code>:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">ng-template</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-inspector</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">ng-template</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>ينشئ <code>Child</code> الآن <code>&lt;app-inspector&gt;</code> عند المنفذ (outlet) باستخدام حاقنه الخاص، فتُحلَّل <code>AnimalService</code> إلى الكلب <code><span class="docs-emoji">🐶</span></code> مع أن الترميز مكتوب في قالب <code>App</code>. والثمن هو قليل من الترميز الإضافي على الجانبين مقارنةً بـ<code>&lt;ng-content&gt;</code>.</p>
+
+  <h3 id="visibility-of-provided-tokens">
+    <a href="#visibility-of-provided-tokens" class="docs-anchor" tabindex="-1" aria-label="رابط إلى رؤية الرموز الموفَّرة">رؤية الرموز الموفَّرة</a>
+  </h3>
+  <p>تؤثر مزخرِفات الرؤية في موضع بداية البحث عن رمز الحقن وموضع نهايته في الشجرة المنطقية.
+ولتحقيق ذلك، ضع إعداد الرؤية في موضع الحقن، أي عند استدعاء <code>inject()</code>، لا في موضع الإعلان.</p>
+<p>لتغيير الموضع الذي يبدأ منه الحاقن البحث عن <code>FlowerService</code>، أضف <code>skipSelf</code> إلى استدعاء <code>inject()</code> في <code>&lt;app-child&gt;</code> حيث تُحقن <code>FlowerService</code>.
+وهذا الاستدعاء هو مهيِّئ خاصية في <code>&lt;app-child&gt;</code> كما يظهر في <code>child.ts</code>:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">flower </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(FlowerService, {skipSelf: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div><p>مع <code>skipSelf</code>، لا يبحث حاقن <code>&lt;app-child&gt;</code> في نفسه عن <code>FlowerService</code>.
+بل يبدأ الحاقن البحث عن <code>FlowerService</code> في <code>ElementInjector</code> الخاص بـ<code>&lt;app-root&gt;</code>، حيث لا يجد شيئًا.
+ثم يعود إلى <code>ModuleInjector</code> الخاص بـ<code>&lt;app-child&gt;</code> فيجد قيمة الخطمي الأحمر <code><span class="docs-emoji">🌺</span></code>، وهي متاحة لأن <code>&lt;app-child&gt;</code> و<code>&lt;app-root&gt;</code> يتشاركان <code>ModuleInjector</code> نفسه.
+وتعرض واجهة المستخدم ما يلي:</p>
+<div class="docs-code" hidecopy="true">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>Emoji from FlowerService: 🌺</span></span></code></pre>
+  </div><p>وفي الشجرة المنطقية، قد تبدو الفكرة نفسها هكذا:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> @</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/ApplicationConfig">ApplicationConfig</a></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">          @</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Inject">Inject</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">(FlowerService)</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> flower</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=&gt;"🌺"&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">#VIEW&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> @Provide(FlowerService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"🌻"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> )</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">    &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">#VIEW @</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Inject">Inject</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(FlowerService, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/SkipSelf">SkipSelf</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)=&gt;"🌺"&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    &lt;!-- With </span><a style="--shiki-light:#6A737D;--shiki-dark:#6A737D" href="api/core/SkipSelf">SkipSelf</a><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">, the injector looks to the next injector up the tree (app-root) --&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  #VIEW&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/#VIEW&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>مع أن <code>&lt;app-child&gt;</code> يوفّر عباد الشمس <code><span class="docs-emoji">🌻</span></code>، يعرض التطبيق الخطمي الأحمر <code><span class="docs-emoji">🌺</span></code> لأن <code>skipSelf</code> يجعل الحاقن الحالي (<code>app-child</code>) يتخطى نفسه وينظر إلى أبيه.</p>
+<p>إذا أضفت الآن <code>host</code> (إضافةً إلى <code>skipSelf</code>)، فستكون النتيجة <code>null</code>.
+وذلك لأن <code>host</code> يحصر الحد الأعلى للبحث في <code>&lt;#VIEW&gt;</code> الخاص بـ<code>app-child</code>.
+وإليك الفكرة في الشجرة المنطقية:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> @</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/ApplicationConfig">ApplicationConfig</a></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">          @</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Inject">Inject</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">(FlowerService)</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> flower</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=&gt;"🌺"&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">#VIEW&gt; </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- end search here with null--&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> @Provide(FlowerService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"🌻"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> )</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- start search here --&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">    &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">#VIEW inject(FlowerService, {skipSelf: true, host: true, optional:true})=&gt;null&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  #VIEW&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-parent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/#VIEW&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>هنا الخدمات وقيمها هي نفسها، لكن <code>host</code> يمنع الحاقن من البحث أبعد من <code>&lt;#VIEW&gt;</code> عن <code>FlowerService</code>، فلا يجدها ويُرجع <code>null</code>.</p>
+
+  <h3 id="skipself-and-viewproviders">
+    <a href="#skipself-and-viewproviders" class="docs-anchor" tabindex="-1" aria-label="رابط إلى skipSelf وviewProviders"><code>skipSelf</code> و<code>viewProviders</code></a>
+  </h3>
+  <p>تذكّر أن <code>&lt;app-child&gt;</code> يوفّر <code>AnimalService</code> في مصفوفة <code>viewProviders</code> بقيمة الكلب <code><span class="docs-emoji">🐶</span></code>.
+وبما أن الحاقن لا يحتاج إلا إلى النظر في <code>ElementInjector</code> الخاص بـ<code>&lt;app-child&gt;</code> للعثور على <code>AnimalService</code>، فإنه لا يرى الحوت <code><span class="docs-emoji">🐳</span></code> أبدًا.</p>
+<p>وكما في مثال <code>FlowerService</code>، إذا أضفت <code>skipSelf</code> إلى <code>inject()</code> الخاص بـ<code>AnimalService</code>، فلن يبحث الحاقن في <code>ElementInjector</code> الخاص بـ<code>&lt;app-child&gt;</code> الحالي عن <code>AnimalService</code>.
+بل سيبدأ الحاقن من <code>ElementInjector</code> الخاص بـ<code>&lt;app-root&gt;</code>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-child'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  …</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  viewProviders: [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    { provide: AnimalService, useValue: { emoji: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'🐶'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> } },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span></code></pre>
+  </div><p>تبدو الشجرة المنطقية هكذا مع <code>skipSelf</code> في <code>&lt;app-child&gt;</code>:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> @</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/ApplicationConfig">ApplicationConfig</a></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">          @</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Inject">Inject</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">(AnimalService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=&gt;"🐳")&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">#VIEW&gt;</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- search begins here --&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">    &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">#VIEW @Provide(AnimalService="🐶")</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    @</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Inject">Inject</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(AnimalService, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/SkipSelf">SkipSelf</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=&gt;"🐳")&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    &lt;!--Add skipSelf --&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  #VIEW&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/#VIEW&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>مع <code>skipSelf</code> في <code>&lt;app-child&gt;</code>، يبدأ الحاقن بحثه عن <code>AnimalService</code> في <code>ElementInjector</code> الخاص بـ<code>&lt;app-root&gt;</code><span class="docs-emoji"> فيجد الحوت 🐳.</span></p>
+
+  <h3 id="host-and-viewproviders">
+    <a href="#host-and-viewproviders" class="docs-anchor" tabindex="-1" aria-label="رابط إلى host وviewProviders"><code>host</code> و<code>viewProviders</code></a>
+  </h3>
+  <p>إذا استخدمت <code>host</code> وحده لحقن <code>AnimalService</code>، تكون النتيجة الكلب <code><span class="docs-emoji">🐶</span></code> لأن الحاقن يجد <code>AnimalService</code> في <code>&lt;#VIEW&gt;</code> الخاص بـ<code>&lt;app-child&gt;</code> نفسه.
+ويضبط <code>Child</code> قيمة <code>viewProviders</code> بحيث يُوفَّر رمز الكلب التعبيري قيمةً لـ<code>AnimalService</code>.
+ويمكنك أيضًا رؤية <code>host</code> في <code>inject()</code>:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-child'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  …</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  viewProviders: [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    { provide: AnimalService, useValue: { emoji: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'🐶'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> } },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  animal</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(AnimalService, { host: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> })</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>يجعل <code>host: true</code> الحاقن يبحث حتى يصل إلى حافة <code>&lt;#VIEW&gt;</code>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> @</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/ApplicationConfig">ApplicationConfig</a></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">          @</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Inject">Inject</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">(AnimalService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=&gt;"🐳")&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">#VIEW&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">    &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">#VIEW @Provide(AnimalService="🐶")</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    inject(AnimalService, {host: true}=&gt;"🐶")&gt; </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- host stops search here --&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  #VIEW&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/#VIEW&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>أضف مصفوفة <code>viewProviders</code> فيها حيوان ثالث، وهو القنفذ <code><span class="docs-emoji">🦔</span></code>، إلى البيانات الوصفية لـ<a href="api/core/Component"><code>@Component()</code></a> في <code>app.ts</code>:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-root'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  templateUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./app.html'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  styleUrls: [ </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./app.css'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  viewProviders: [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    { provide: AnimalService, useValue: { emoji: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'🦔'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> } },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span></code></pre>
+  </div><p>بعد ذلك، أضف <code>skipSelf</code> مع <code>host</code> إلى <code>inject()</code> الخاص بحقن <code>AnimalService</code> في <code>child.ts</code>.
+وإليك <code>host</code> و<code>skipSelf</code> في تهيئة الخاصية <code>animal</code>:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  animal</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(AnimalService, {host: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, skipSelf: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><!-- TODO: This requires a rework. It seems not well explained what `viewProviders`/`injectors` is here
+  and how `host` works.
+ --><p>عند تطبيق <code>host</code> و<code>skipSelf</code> على <code>FlowerService</code>، الموجودة في مصفوفة <code>providers</code>، كانت النتيجة <code>null</code> لأن <code>skipSelf</code> يبدأ البحث في حاقن <code>&lt;app-child&gt;</code>، لكن <code>host</code> يوقف البحث عند <code>&lt;#VIEW&gt;</code>، حيث لا توجد <code>FlowerService</code>
+وفي الشجرة المنطقية، يمكنك أن ترى أن <code>FlowerService</code> مرئية في <code>&lt;app-child&gt;</code>، لا في <code>&lt;#VIEW&gt;</code> الخاص به.</p>
+<p>أما <code>AnimalService</code>، الموفَّرة في مصفوفة <code>viewProviders</code> في <code>App</code>، فهي مرئية.</p>
+<p>ويوضح تمثيل الشجرة المنطقية سبب ذلك:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> @</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/ApplicationConfig">ApplicationConfig</a></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">          @</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Inject">Inject</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">(AnimalService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=&gt;"🐳")&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">#VIEW @Provide(AnimalService="🦔")</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  @</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Inject">Inject</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(AnimalService, @</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Optional">Optional</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)=&gt;"🦔"&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  &lt;!-- ^^skipSelf starts here,  host stops here^^ --&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">    &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">#VIEW @Provide(AnimalService="🐶")</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    inject(AnimalService, {skipSelf:true, host: true, optional: true})=&gt;"🦔"&gt;</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    &lt;!-- Add skipSelf ^^--&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  &lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  #VIEW&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/#VIEW&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-root</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>يجعل <code>skipSelf</code> الحاقن يبدأ بحثه عن <code>AnimalService</code> من <code>&lt;app-root&gt;</code>، لا من <code>&lt;app-child&gt;</code> الذي صدر منه الطلب، ويوقف <code>host</code> البحث عند <code>&lt;#VIEW&gt;</code> الخاص بـ<code>&lt;app-root&gt;</code>.
+وبما أن <code>AnimalService</code> موفَّرة عبر مصفوفة <code>viewProviders</code>، يجد الحاقن القنفذ <code><span class="docs-emoji">🦔</span></code> في <code>&lt;#VIEW&gt;</code>.</p>
+
+  <h2 id="example-elementinjector-use-cases">
+    <a href="#example-elementinjector-use-cases" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مثال: حالات استخدام ElementInjector">مثال: حالات استخدام <code>ElementInjector</code></a>
+  </h2>
+  <p>تتيح القدرة على ضبط مزوّد أو أكثر في مستويات مختلفة إمكانات مفيدة.</p>
+
+  <h3 id="scenario-service-isolation">
+    <a href="#scenario-service-isolation" class="docs-anchor" tabindex="-1" aria-label="رابط إلى سيناريو: عزل الخدمة">سيناريو: عزل الخدمة</a>
+  </h3>
+  <p>قد تدفعك أسباب معمارية إلى تقييد الوصول إلى خدمة بمجال التطبيق الذي تنتمي إليه.
+فمثلًا، لنفترض أننا نبني <code>VillainsList</code> لعرض قائمة من الأشرار.
+وهي تحصل على أولئك الأشرار من <code>VillainsService</code>.</p>
+<p>إذا وفّرت <code>VillainsService</code> في <code>AppModule</code> الجذر، فستصبح <code>VillainsService</code> مرئية في كل مكان من التطبيق.
+وإذا عدّلت <code>VillainsService</code> لاحقًا، فقد تُعطّل شيئًا في مكوّنات أخرى بدأت تعتمد على هذه الخدمة عن طريق الخطأ.</p>
+<p>بدلًا من ذلك، ينبغي أن توفّر <code>VillainsService</code> في البيانات الوصفية <code>providers</code> الخاصة بـ<code>VillainsList</code> هكذا:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-villains-list'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  templateUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./villains-list.html'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [VillainsService],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> VillainsList</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div><p>بتوفير <code>VillainsService</code> في البيانات الوصفية لـ<code>VillainsList</code> دون أي مكان آخر، تصبح الخدمة متاحة فقط في <code>VillainsList</code> وشجرة مكوّناتها الفرعية.</p>
+<p><code>VillainsService</code> نسخة وحيدة (singleton) بالنسبة إلى <code>VillainsList</code> لأنها أُعلنت هناك.
+وما دامت <code>VillainsList</code> لم تُدمَّر، ستبقى نسخة <code>VillainsService</code> نفسها، لكن إذا وُجدت عدة نسخ من <code>VillainsList</code>، فستحصل كل نسخة من <code>VillainsList</code> على نسختها الخاصة من <code>VillainsService</code>.</p>
+
+  <h3 id="scenario-multiple-edit-sessions">
+    <a href="#scenario-multiple-edit-sessions" class="docs-anchor" tabindex="-1" aria-label="رابط إلى سيناريو: جلسات تحرير متعددة">سيناريو: جلسات تحرير متعددة</a>
+  </h3>
+  <p>تتيح تطبيقات كثيرة للمستخدمين العمل على عدة مهام مفتوحة في الوقت نفسه.
+فمثلًا، في تطبيق لإعداد الضرائب، قد يعمل مُعِدّ الإقرارات على عدة إقرارات ضريبية، متنقلًا بينها طوال اليوم.</p>
+<p>لتوضيح هذا السيناريو، تخيّل <code>HeroList</code> تعرض قائمة من الأبطال الخارقين.</p>
+<p>لفتح الإقرار الضريبي لأحد الأبطال، ينقر مُعِدّ الإقرارات على اسم البطل، فيُفتح مكوّن لتحرير ذلك الإقرار.
+ويُفتح الإقرار الضريبي لكل بطل محدد في مكوّنه الخاص، ويمكن فتح عدة إقرارات في الوقت نفسه.</p>
+<p>يتمتع كل مكوّن إقرار ضريبي بالخصائص التالية:</p>
+
+  <ul class="docs-list">
+    <li>يمثل جلسة تحرير خاصة بإقراره الضريبي</li>
+<li>يمكنه تغيير إقرار ضريبي دون التأثير في إقرار في مكوّن آخر</li>
+<li>لديه القدرة على حفظ التغييرات على إقراره الضريبي أو إلغائها</li>
+
+  </ul>
+  <p>لنفترض أن <code>HeroTaxReturnEditor</code> يحتوي على منطق لإدارة التغييرات واستعادتها.
+ستكون تلك مهمة بسيطة في حالة إقرار ضريبي لبطل.
+أما في العالم الحقيقي، مع نموذج بيانات غني للإقرار الضريبي، فستكون إدارة التغييرات معقدة.
+ويمكنك تفويض تلك الإدارة إلى خدمة مساعدة، كما يفعل هذا المثال.</p>
+<p>تخزّن <code>HeroTaxReturnService</code> مؤقتًا <code>HeroTaxReturn</code> واحدًا، وتتتبّع التغييرات عليه، ويمكنها حفظه أو استعادته.
+كما تفوّض إلى <code>HeroService</code>، وهي نسخة وحيدة على مستوى التطبيق كله، تحصل عليها بالحقن.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {inject, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {HeroTaxReturn} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> './hero'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {HeroesService} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> './heroes.service'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({autoProvided: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> HeroTaxReturnService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> currentTaxReturn</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> HeroTaxReturn</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> originalTaxReturn</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> HeroTaxReturn</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> heroService</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(HeroesService);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  set</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> taxReturn</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">htr</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> HeroTaxReturn</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.originalTaxReturn </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> htr;</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.currentTaxReturn </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> htr.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">clone</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  get</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> taxReturn</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> HeroTaxReturn</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.currentTaxReturn;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  restoreTaxReturn</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.taxReturn </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.originalTaxReturn;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  saveTaxReturn</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.taxReturn </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.currentTaxReturn;</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.heroService.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">saveTaxReturn</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.currentTaxReturn).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">subscribe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>وإليك <code>HeroTaxReturnEditor</code> الذي يستخدم <code>HeroTaxReturnService</code>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/effect">effect</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject, input, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/output">output</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {HeroTaxReturn} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> './hero'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {HeroTaxReturnService} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> './hero-tax-return.service'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-hero-tax-return'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  templateUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./hero-tax-return.html'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  styleUrls: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./hero-tax-return.css'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [HeroTaxReturnService],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> HeroTaxReturnEditor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  message</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  close</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/output">output</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">void</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;();</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  taxReturn</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> input.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">HeroTaxReturn</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;();</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> heroTaxReturnService</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(HeroTaxReturnService);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  constructor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/effect">effect</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.heroTaxReturnService.taxReturn </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">taxReturn</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  onCanceled</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">flashMessage</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Canceled'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.heroTaxReturnService.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">restoreTaxReturn</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  onClose</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.close.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">emit</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  onSaved</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">flashMessage</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Saved'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.heroTaxReturnService.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">saveTaxReturn</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  flashMessage</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">msg</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.message </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> msg;</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    setTimeout</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.message </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">), </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">500</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>يصل <em>الإقرار المطلوب تحريره</em> عبر مُدخل الإشارة (signal input) <code>taxReturn</code>.
+ويهيّئ <a href="api/core/effect"><code>effect</code></a> نسخة <code>HeroTaxReturnService</code> الخاصة بالمكوّن بالإقرار الوارد كلما تغيّر المُدخل.
+ويُرجع القارئ (getter) في الخدمة دائمًا ما تقول الخدمة إنه الحالة (state) الحالية للبطل.
+كما يطلب المكوّن من الخدمة حفظ هذا الإقرار الضريبي واستعادته.</p>
+<p>لن ينجح هذا إذا كانت الخدمة نسخة وحيدة على مستوى التطبيق كله.
+إذ سيتشارك كل مكوّن نسخة الخدمة نفسها، وسيكتب كل مكوّن فوق الإقرار الضريبي الخاص ببطل آخر.</p>
+<p>لمنع ذلك، اضبط الحاقن على مستوى المكوّن لـ<code>HeroTaxReturnEditor</code> ليوفّر الخدمة، باستخدام خاصية <code>providers</code> في البيانات الوصفية للمكوّن.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">providers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [HeroTaxReturnService];</span></span></code></pre>
+  </div><p>لدى <code>HeroTaxReturnEditor</code> مزوّده الخاص لـ<code>HeroTaxReturnService</code>.
+وتذكّر أن لكل <em>نسخة</em> من المكوّن حاقنها الخاص.
+ويضمن توفير الخدمة على مستوى المكوّن أن تحصل <em>كل</em> نسخة من المكوّن على نسخة خاصة من الخدمة. وهذا يضمن ألا يُكتب فوق أي إقرار ضريبي.</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> تعتمد بقية شيفرة السيناريو على ميزات وتقنيات أخرى في Angular يمكنك التعرف عليها في مواضع أخرى من التوثيق.</p>
+      </div>
+      
+  <h3 id="scenario-specialized-providers">
+    <a href="#scenario-specialized-providers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى سيناريو: مزوّدات متخصصة">سيناريو: مزوّدات متخصصة</a>
+  </h3>
+  <p>من الأسباب الأخرى لتوفير خدمة مرة أخرى في مستوى آخر أن تُحلّ محلها تنفيذًا <em>أكثر تخصصًا</em> لتلك الخدمة، في مستوى أعمق من شجرة المكوّنات.</p>
+<p>فمثلًا، تخيّل مكوّن <code>Car</code> يتضمن معلومات خدمة الإطارات ويعتمد على خدمات أخرى لتوفير مزيد من التفاصيل عن السيارة.</p>
+<p>يستخدم الحاقن الجذر، المشار إليه بـ(A)، مزوّدات <em>عامة</em> لتفاصيل <code>CarService</code> و<code>EngineService</code>.</p>
+
+    <ol class="docs-ordered-list">
+      <li><p>مكوّن <code>Car</code> (A). يعرض المكوّن (A) بيانات خدمة الإطارات الخاصة بسيارة، ويحدد خدمات عامة لتوفير مزيد من المعلومات عنها.</p>
+</li>
+<li><p>المكوّن الابن (B). يعرّف المكوّن (B) مزوّدات خاصة به و_متخصصة_ لـ<code>CarService</code> و<code>EngineService</code> تملك قدرات خاصة تناسب ما يجري في المكوّن (B).</p>
+</li>
+<li><p>المكوّن الابن (C)، وهو ابن للمكوّن (B). يعرّف المكوّن (C) مزوّدًا خاصًا به و_أكثر تخصصًا_ لـ<code>CarService</code>.</p>
+</li>
+
+    </ol>
+    <svg xmlns="http://www.w3.org/2000/svg" id="mermaid-generated-diagram" class="mermaid mermaid-flowchart" viewBox="0 0 276 169" width="100%" role="img" aria-roledescription="flowchart" data-mermaid-version="13.0.0" style="max-width:276px;--_ff:var(--mermaid-fontFamily,Arimo, Arial, &quot;Liberation Sans&quot;, Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,16px);--_mb:var(--mermaid-mainBkg,var(--_p));--_p:var(--mermaid-primaryColor,#fff4dd);--_nb:var(--mermaid-nodeBorder,var(--_pb));--_pb:var(--mermaid-primaryBorderColor,color-mix(in srgb,var(--_p) 85%,black));--_nt:var(--mermaid-nodeTextColor,color(from color(from var(--_mb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.231668)*1e9,1) 0 0 / 1) srgb calc(0.956863 + -0.756863*r) calc(0.956863 + -0.756863*r) calc(0.956863 + -0.756863*r)));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,color(from var(--_bg) srgb calc(1 - r) calc(1 - g) calc(1 - b) / alpha));--_bg:var(--mermaid-background,#f4f4f4);--_ah:var(--mermaid-arrowheadColor,var(--_l));--_cb:var(--mermaid-clusterBkg,var(--_t));--_t:var(--mermaid-tertiaryColor,hsl(from hsl(from var(--_p) calc(h + 180) s l / alpha) h s clamp(0, l + 5, 100) / alpha));--_cs:var(--mermaid-clusterBorder,var(--_tb));--_tb:var(--mermaid-tertiaryBorderColor,color-mix(in srgb,var(--_t) 85%,black));--_cw:var(--mermaid-clusterStrokeWidth,1px);--_tc:var(--mermaid-titleColor,color(from color(from var(--_cb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.231668)*1e9,1) 0 0 / 1) srgb calc(0.956863 + -0.756863*r) calc(0.956863 + -0.756863*r) calc(0.956863 + -0.756863*r)))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="clusters"><g class="cluster noShadow" data-id="COMPONENT_A" data-ast="s:COMPONENT_A"><rect x="8" y="8" width="260" height="153" fill="#BDD7EE" stroke="var(--_cs)" stroke-width="var(--_cw)"/><text class="cluster-label" fill="var(--_tc)" x="138" y="30" text-anchor="middle">Component A</text></g><g class="cluster noShadow" data-id="COMPONENT_B" data-ast="s:COMPONENT_B"><rect x="28" y="41" width="220" height="100" fill="#FFE699" stroke="var(--_cs)" stroke-width="var(--_cw)"/><text class="cluster-label" fill="var(--_tc)" x="138" y="63" text-anchor="middle">Component B</text></g></g><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"/><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default noShadow" data-id="COMPONENT_C" data-ast="n:COMPONENT_C" transform="translate(138,97.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="#A9D18E" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text fill="#000" x="0" y="5.5" text-anchor="middle">Component C</text></g></g></svg><p>خلف الكواليس، ينشئ كل مكوّن حاقنه الخاص بصفر أو واحد أو أكثر من المزوّدات المعرَّفة لذلك المكوّن نفسه.</p>
+<p>عندما تحلل نسخة من <code>Car</code> في أعمق مكوّن (C)، ينتج حاقنه:</p>
+
+  <ul class="docs-list">
+    <li>نسخة من <code>Car</code> يحللها الحاقن (C)</li>
+<li><code>Engine</code> يحلله الحاقن (B)</li>
+<li>و<code>Tires</code> الخاصة به يحللها الحاقن الجذر (A).</li>
+
+  </ul>
+  <svg xmlns="http://www.w3.org/2000/svg" id="mermaid-generated-diagram" class="mermaid mermaid-flowchart" viewBox="0 0 906 625" width="100%" role="img" aria-roledescription="flowchart" data-mermaid-version="13.0.0" style="max-width:906px;--_ff:var(--mermaid-fontFamily,Arimo, Arial, &quot;Liberation Sans&quot;, Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,16px);--_mb:var(--mermaid-mainBkg,var(--_p));--_p:var(--mermaid-primaryColor,#fff4dd);--_nb:var(--mermaid-nodeBorder,var(--_pb));--_pb:var(--mermaid-primaryBorderColor,color-mix(in srgb,var(--_p) 85%,black));--_nt:var(--mermaid-nodeTextColor,color(from color(from var(--_mb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.231668)*1e9,1) 0 0 / 1) srgb calc(0.956863 + -0.756863*r) calc(0.956863 + -0.756863*r) calc(0.956863 + -0.756863*r)));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,color(from var(--_bg) srgb calc(1 - r) calc(1 - g) calc(1 - b) / alpha));--_bg:var(--mermaid-background,#f4f4f4);--_ah:var(--mermaid-arrowheadColor,var(--_l));--_cb:var(--mermaid-clusterBkg,var(--_t));--_t:var(--mermaid-tertiaryColor,hsl(from hsl(from var(--_p) calc(h + 180) s l / alpha) h s clamp(0, l + 5, 100) / alpha));--_cs:var(--mermaid-clusterBorder,var(--_tb));--_tb:var(--mermaid-tertiaryBorderColor,color-mix(in srgb,var(--_t) 85%,black));--_cw:var(--mermaid-clusterStrokeWidth,1px);--_tc:var(--mermaid-titleColor,color(from color(from var(--_cb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.231668)*1e9,1) 0 0 / 1) srgb calc(0.956863 + -0.756863*r) calc(0.956863 + -0.756863*r) calc(0.956863 + -0.756863*r)))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="clusters"><g class="cluster noShadow" data-id="A" data-ast="s:A"><rect x="8" y="8" width="450" height="141" fill="var(--_cb)" stroke="var(--_cs)" stroke-width="var(--_cw)"/></g><g class="cluster noShadow" data-id="B" data-ast="s:B"><rect x="8" y="199" width="450" height="144" fill="var(--_cb)" stroke="var(--_cs)" stroke-width="var(--_cw)"/></g><g class="cluster noShadow" data-id="C" data-ast="s:C"><rect x="8" y="393" width="450" height="127" fill="var(--_cb)" stroke="var(--_cs)" stroke-width="var(--_cw)"/></g></g><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_car_ChildInjector_0" data-ast="e:car&gt;ChildInjector"><path d="M348,570L348,487" fill="none"/><path class="marker" d="M348,480L352,488L344,488Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_ChildInjector_ParentInjector_0" data-ast="e:ChildInjector&gt;ParentInjector"><path d="M348,433L348,310" fill="none"/><path class="marker" d="M348,303L352,311L344,311Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_ParentInjector_RootInjector_0" data-ast="e:ParentInjector&gt;RootInjector"><path d="M348,239L348,116" fill="none"/><path class="marker" d="M348,109L352,117L344,117Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default noShadow" data-id="RootInjector" data-ast="n:RootInjector" transform="translate(348,85.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="#BDD7EE" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text fill="#000" x="0" y="5.5" text-anchor="middle">(A) RootInjector</text></g><g class="node default noShadow" data-id="ServicesA" data-ast="n:ServicesA" transform="translate(118,68.5)"><rect x="-90" y="-40.5" width="180" height="81" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-11.5">CarService,</tspan><tspan x="0" y="5.5">EngineService,</tspan><tspan x="0" y="22.5">TiresService</tspan></text></g><g class="node default noShadow" data-id="ParentInjector" data-ast="n:ParentInjector" transform="translate(348,271)"><rect x="-90" y="-32" width="180" height="64" fill="#FFE699" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text fill="#000" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">(B)</tspan><tspan x="0" y="14">ParentInjector</tspan></text></g><g class="node default noShadow" data-id="ServicesB" data-ast="n:ServicesB" transform="translate(118,271)"><rect x="-90" y="-32" width="180" height="64" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-3">CarService2,</tspan><tspan x="0" y="14">EngineService2</tspan></text></g><g class="node default noShadow" data-id="ChildInjector" data-ast="n:ChildInjector" transform="translate(348,456.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="#A9D18E" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text fill="#000" x="0" y="5.5" text-anchor="middle">(C) ChildInjector</text></g><g class="node default noShadow" data-id="ServicesC" data-ast="n:ServicesC" transform="translate(118,456.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">CarService3</text></g><g class="node default noShadow" data-id="car" data-ast="n:car" transform="translate(348,593.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="#A9D18E" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text fill="#000" x="0" y="5.5" text-anchor="middle">(C) Car</text></g><g class="node default noShadow" data-id="engine" data-ast="n:engine" transform="translate(578,593.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="#FFE699" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text fill="#000" x="0" y="5.5" text-anchor="middle">(B) Engine</text></g><g class="node default noShadow" data-id="tires" data-ast="n:tires" transform="translate(808,593.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="#BDD7EE" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text fill="#000" x="0" y="5.5" text-anchor="middle">(A) Tires</text></g></g></svg>
+  <h2 id="more-on-dependency-injection">
+    <a href="#more-on-dependency-injection" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المزيد عن حقن التبعيات">المزيد عن حقن التبعيات</a>
+  </h2>
+  
+    <nav class="docs-pill-row">
+      
+    <a class="docs-pill" href="guide/di/defining-dependency-providers">
+      مزوّدات حقن التبعيات
+    </a>
+    
+
+    </nav>
+    

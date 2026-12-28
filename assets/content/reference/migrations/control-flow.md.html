@@ -1,0 +1,42 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">الترحيل إلى صياغة التحكم في التدفق</h1>
+  </div>
+    </header>
+    <p><a href="guide/templates/control-flow">صياغة التحكم في التدفق</a> متاحة بدءًا من Angular v17. والصياغة الجديدة مدمجة في القالب (template) نفسه، لذا لم تعد بحاجة إلى استيراد <a href="api/common/CommonModule"><code>CommonModule</code></a>.</p>
+<p>يرحّل مخطط التوليد (schematic) هذا كل الشيفرة الموجودة في تطبيقك لتستخدم صياغة التحكم في التدفق الجديدة.</p>
+<p>شغّل المخطط بالأمر التالي:</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @angular/core:control-flow</span></span></code></pre>
+  </div>
+  <h2 id="configuration-options">
+    <a href="#configuration-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خيارات الإعداد">خيارات الإعداد</a>
+  </h2>
+  <p>يدعم الترحيل (migration) بعض الخيارات لضبطه بدقة وفق احتياجاتك الخاصة.</p>
+
+  <h3 id="--path">
+    <a href="#--path" class="docs-anchor" tabindex="-1" aria-label="رابط إلى --path"><code>--path</code></a>
+  </h3>
+  <p>افتراضيًا، يحدّث الترحيل مساحة عمل (workspace) Angular CLI بأكملها.
+ويمكنك باستخدام هذا الخيار حصر الترحيل في مجلد فرعي محدد.</p>
+
+  <h3 id="--format">
+    <a href="#--format" class="docs-anchor" tabindex="-1" aria-label="رابط إلى --format"><code>--format</code></a>
+  </h3>
+  <p>افتراضيًا، يعيد الترحيل تنسيق القوالب التي يعدّلها.
+عطّل هذا الخيار للإبقاء على تنسيق قوالبك الحالي.</p>
+
+  <h2 id="breaking-changes">
+    <a href="#breaking-changes" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التغييرات غير المتوافقة">التغييرات غير المتوافقة</a>
+  </h2>
+  
+  <h3 id="for-view-reuse">
+    <a href="#for-view-reuse" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعادة استخدام العرض في @for">إعادة استخدام العرض في <code>@for</code></a>
+  </h3>
+  <p>إذا تغيّرت خاصية (property) مستخدمة في تعبير <code>track</code> الخاص بكتلة <code>@for</code> مع بقاء مرجع الكائن كما هو (تعديل في المكان)، فإن Angular يحدّث عمليات الربط (bindings) في العرض (view)، بما فيها مُدخلات (inputs) المكوّنات، بدلًا من تدمير العنصر وإعادة إنشائه.</p>
+<p>ويختلف هذا عن <code>*ngFor</code>، الذي كان سيعيد تركيب العنصر (تدميره وإعادة إنشائه) في حالة مماثلة إذا أرجعت الدالة <code>trackBy</code> قيمة مختلفة.</p>

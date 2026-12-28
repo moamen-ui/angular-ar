@@ -1,0 +1,264 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">الترطيب التدريجي</h1>
+  </div>
+    </header>
+    <p><strong>الترطيب التدريجي (incremental hydration)</strong> نوع متقدم من <a href="guide/hydration">الترطيب</a> يمكنه ترك أجزاء من تطبيقك غير مرطَّبة، ثم تشغيل ترطيب تلك الأجزاء <em>تدريجيًا</em> عند الحاجة إليها.</p>
+
+  <h2 id="why-use-incremental-hydration">
+    <a href="#why-use-incremental-hydration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى لماذا تستخدم الترطيب التدريجي؟">لماذا تستخدم الترطيب التدريجي؟</a>
+  </h2>
+  <p>الترطيب التدريجي تحسين للأداء يُبنى على ترطيب التطبيق الكامل. ويمكنه إنتاج حزم أولية أصغر مع الحفاظ على تجربة للمستخدم النهائي تضاهي تجربة ترطيب التطبيق الكامل. تحسّن الحزم الأصغر أوقات التحميل الأولي، ما يقلل <a href="https://web.dev/fid" target="_blank">تأخير الإدخال الأول (FID)</a> و<a href="https://web.dev/cls" target="_blank">إزاحة التخطيط التراكمية (CLS)</a>.</p>
+<p>يتيح لك الترطيب التدريجي أيضًا استخدام العروض المؤجلة (<code>@defer</code>، deferrable views) لمحتوى ربما لم يكن تأجيله ممكنًا من قبل. وتحديدًا، يمكنك الآن استخدام العروض المؤجلة للمحتوى الظاهر في الجزء العلوي من الصفحة قبل التمرير. فقبل الترطيب التدريجي، كان وضع كتلة <code>@defer</code> في هذا الجزء يؤدي إلى عرض محتوى العنصر النائب (placeholder) ثم استبداله بمحتوى القالب (template) الرئيسي لكتلة <code>@defer</code>، ما يسبب إزاحة في التخطيط. أما مع الترطيب التدريجي، فيُعرض القالب الرئيسي لكتلة <code>@defer</code> دون أي إزاحة في التخطيط عند الترطيب.</p>
+
+  <h2 id="how-do-you-enable-incremental-hydration-in-angular">
+    <a href="#how-do-you-enable-incremental-hydration-in-angular" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كيف تفعّل الترطيب التدريجي في Angular؟">كيف تفعّل الترطيب التدريجي في Angular؟</a>
+  </h2>
+  <p>يمكنك تفعيل الترطيب التدريجي للتطبيقات التي تستخدم بالفعل العرض من جهة الخادم (SSR) مع الترطيب. اتبع أولًا <a href="guide/ssr">دليل SSR في Angular</a> لتفعيل العرض من جهة الخادم، و<a href="guide/hydration">دليل الترطيب في Angular</a> لتفعيل الترطيب.</p>
+<p>يكون الترطيب التدريجي مفعّلًا افتراضيًا عند استخدام <a href="api/platform-browser/provideClientHydration"><code>provideClientHydration()</code></a>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/platform-browser/provideClientHydration">provideClientHydration</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/platform-browser'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(App, {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/platform-browser/provideClientHydration">provideClientHydration</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div>
+      <div class="docs-alert docs-alert-note">
+        <p><strong>ملاحظة:</strong> يعتمد الترطيب التدريجي على <a href="guide/hydration#capturing-and-replaying-events">إعادة تشغيل الأحداث</a> ويفعّلها تلقائيًا. إذا كان <a href="api/platform-browser/withEventReplay"><code>withEventReplay()</code></a> موجودًا بالفعل في قائمتك، فيمكنك إزالته بأمان.</p>
+      </div>
+      <p>لإلغاء تفعيل الترطيب التدريجي، استخدم <a href="api/platform-browser/withNoIncrementalHydration"><code>withNoIncrementalHydration()</code></a>:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/platform-browser/provideClientHydration">provideClientHydration</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/platform-browser/withNoIncrementalHydration">withNoIncrementalHydration</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/platform-browser'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(App, {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/platform-browser/provideClientHydration">provideClientHydration</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/platform-browser/withNoIncrementalHydration">withNoIncrementalHydration</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">())],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div>
+  <h2 id="how-does-incremental-hydration-work">
+    <a href="#how-does-incremental-hydration-work" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كيف يعمل الترطيب التدريجي؟">كيف يعمل الترطيب التدريجي؟</a>
+  </h2>
+  <p>يُبنى الترطيب التدريجي على <a href="guide/hydration">ترطيب</a> التطبيق الكامل، و<a href="guide/templates/defer">العروض المؤجلة</a>، و<a href="guide/hydration#capturing-and-replaying-events">إعادة تشغيل الأحداث</a>. ومع الترطيب التدريجي، يمكنك إضافة مشغّلات (triggers) إضافية إلى كتل <code>@defer</code> تحدد حدود الترطيب التدريجي. تخبر إضافة مشغّل <code>hydrate</code> إلى كتلة defer إطار Angular بأن عليه تحميل تبعيات (dependencies) تلك الكتلة أثناء العرض من جهة الخادم، وعرض القالب الرئيسي بدلًا من <code>@placeholder</code>. أما عند العرض من جهة العميل، فتظل التبعيات مؤجلة، ويبقى محتوى كتلة defer غير مرطَّب إلى أن ينطلق مشغّل <code>hydrate</code> الخاص به. ويخبر ذلك المشغّل كتلة defer بأن تجلب تبعياتها وترطّب المحتوى. وأي أحداث متصفح يُطلقها المستخدم قبل الترطيب، وتحديدًا تلك التي تطابق المستمعين (listeners) المسجَّلين في مكوّنك (component)، توضع في قائمة انتظار، ثم يُعاد تشغيلها بمجرد اكتمال عملية الترطيب.</p>
+
+  <h2 id="controlling-hydration-of-content-with-triggers">
+    <a href="#controlling-hydration-of-content-with-triggers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحكم في ترطيب المحتوى باستخدام المشغّلات">التحكم في ترطيب المحتوى باستخدام المشغّلات</a>
+  </h2>
+  <p>يمكنك تحديد <strong>مشغّلات الترطيب</strong> التي تتحكم في وقت تحميل Angular للمحتوى المؤجل وترطيبه. وهي مشغّلات إضافية يمكن استخدامها إلى جانب مشغّلات <code>@defer</code> العادية.</p>
+<p>يمكن أن يكون لكل كتلة <code>@defer</code> عدة مشغّلات أحداث للترطيب، تفصل بينها فاصلة منقوطة (<code>;</code>). ويشغّل Angular الترطيب عندما ينطلق <em>أي</em> من هذه المشغّلات.</p>
+<p>هناك ثلاثة أنواع من مشغّلات الترطيب: <code>hydrate on</code> و<code>hydrate when</code> و<code>hydrate never</code>.</p>
+
+  <h3 id="hydrate-on">
+    <a href="#hydrate-on" class="docs-anchor" tabindex="-1" aria-label="رابط إلى hydrate on"><code>hydrate on</code></a>
+  </h3>
+  <p>يحدد <code>hydrate on</code> الشرط الذي يُشغَّل عنده ترطيب كتلة <code>@defer</code>.</p>
+<p>المشغّلات المتاحة هي:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th>المشغّل</th>
+<th>الوصف</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td><a href="#hydrate-on-idle"><code>hydrate on idle</code></a></td>
+<td>ينطلق عندما يكون المتصفح خاملًا. ويدعم مهلة اختيارية.</td>
+</tr>
+<tr>
+<td><a href="#hydrate-on-viewport"><code>hydrate on viewport</code></a></td>
+<td>ينطلق عندما يدخل المحتوى المحدد إلى نافذة العرض (viewport)</td>
+</tr>
+<tr>
+<td><a href="#hydrate-on-interaction"><code>hydrate on interaction</code></a></td>
+<td>ينطلق عندما يتفاعل المستخدم مع العنصر المحدد</td>
+</tr>
+<tr>
+<td><a href="#hydrate-on-hover"><code>hydrate on hover</code></a></td>
+<td>ينطلق عندما يمر مؤشر الفأرة فوق المنطقة المحددة</td>
+</tr>
+<tr>
+<td><a href="#hydrate-on-immediate"><code>hydrate on immediate</code></a></td>
+<td>ينطلق فور انتهاء عرض المحتوى غير المؤجل</td>
+</tr>
+<tr>
+<td><a href="#hydrate-on-timer"><code>hydrate on timer</code></a></td>
+<td>ينطلق بعد مدة محددة</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h4 id="hydrate-on-idle">
+    <a href="#hydrate-on-idle" class="docs-anchor" tabindex="-1" aria-label="رابط إلى hydrate on idle"><code>hydrate on idle</code></a>
+  </h4>
+  <p>يحمّل المشغّل <code>hydrate on idle</code> تبعيات العرض المؤجل ويرطّب المحتوى بمجرد وصول المتصفح إلى حالة الخمول، اعتمادًا على <code>requestIdleCallback</code>.</p>
+<p>يمكنك اختياريًا تحديد مهلة بالملّي ثانية تُمرَّر إلى <a href="https://developer.mozilla.org/docs/Web/API/Window/requestIdleCallback" target="_blank"><code>requestIdleCallback</code></a>. إذا لم يجدول المتصفح دالة رد النداء (callback) في وقت قريب بما يكفي، فسيُنفَّذ العمل في موعد لا يتجاوز المهلة المحددة.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (hydrate on idle) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">large-cmp</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@placeholder</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Large component placeholder&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- With a 500ms timeout --&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (hydrate on </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">idle</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">500</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">large-cmp</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h4 id="hydrate-on-viewport">
+    <a href="#hydrate-on-viewport" class="docs-anchor" tabindex="-1" aria-label="رابط إلى hydrate on viewport"><code>hydrate on viewport</code></a>
+  </h4>
+  <p>يحمّل المشغّل <code>hydrate on viewport</code> تبعيات العرض المؤجل ويرطّب الجزء المقابل من صفحة التطبيق عندما يدخل المحتوى المحدد إلى نافذة العرض، باستخدام
+<a href="https://developer.mozilla.org/docs/Web/API/Intersection_Observer_API" target="_blank">واجهة Intersection Observer البرمجية</a>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (hydrate on viewport) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">large-cmp</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@placeholder</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Large component placeholder&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h4 id="hydrate-on-interaction">
+    <a href="#hydrate-on-interaction" class="docs-anchor" tabindex="-1" aria-label="رابط إلى hydrate on interaction"><code>hydrate on interaction</code></a>
+  </h4>
+  <p>يحمّل المشغّل <code>hydrate on interaction</code> تبعيات العرض المؤجل ويرطّب المحتوى عندما يتفاعل المستخدم مع العنصر المحدد عبر
+الحدث <code>click</code> أو <code>keydown</code>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (hydrate on interaction) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">large-cmp</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@placeholder</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Large component placeholder&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h4 id="hydrate-on-hover">
+    <a href="#hydrate-on-hover" class="docs-anchor" tabindex="-1" aria-label="رابط إلى hydrate on hover"><code>hydrate on hover</code></a>
+  </h4>
+  <p>يحمّل المشغّل <code>hydrate on hover</code> تبعيات العرض المؤجل ويرطّب المحتوى عندما يمر مؤشر الفأرة فوق المنطقة المشغِّلة عبر
+حدثَي <code>mouseover</code> و<code>focusin</code>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (hydrate on hover) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">large-cmp</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@placeholder</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Large component placeholder&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h4 id="hydrate-on-immediate">
+    <a href="#hydrate-on-immediate" class="docs-anchor" tabindex="-1" aria-label="رابط إلى hydrate on immediate"><code>hydrate on immediate</code></a>
+  </h4>
+  <p>يحمّل المشغّل <code>hydrate on immediate</code> تبعيات العرض المؤجل ويرطّب المحتوى فورًا. وهذا يعني أن الكتلة المؤجلة تُحمَّل بمجرد
+انتهاء عرض كل المحتوى الآخر غير المؤجل.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (hydrate on immediate) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">large-cmp</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@placeholder</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Large component placeholder&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h4 id="hydrate-on-timer">
+    <a href="#hydrate-on-timer" class="docs-anchor" tabindex="-1" aria-label="رابط إلى hydrate on timer"><code>hydrate on timer</code></a>
+  </h4>
+  <p>يحمّل المشغّل <code>hydrate on timer</code> تبعيات العرض المؤجل ويرطّب المحتوى بعد مدة محددة.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (hydrate on </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">timer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(500ms)) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">large-cmp</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@placeholder</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Large component placeholder&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>يجب تحديد معامل المدة بالملّي ثانية (<code>ms</code>) أو بالثواني (<code>s</code>).</p>
+
+  <h3 id="hydrate-when">
+    <a href="#hydrate-when" class="docs-anchor" tabindex="-1" aria-label="رابط إلى hydrate when"><code>hydrate when</code></a>
+  </h3>
+  <p>يقبل المشغّل <code>hydrate when</code> تعبيرًا شرطيًا مخصصًا، ويحمّل تبعيات العرض المؤجل ويرطّب المحتوى عندما
+تصبح قيمة الشرط صحيحة (truthy).</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (hydrate when condition) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">large-cmp</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@placeholder</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Large component placeholder&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+      <div class="docs-alert docs-alert-note">
+        <p><strong>ملاحظة:</strong> لا تنطلق شروط <code>hydrate when</code> إلا عندما تكون كتلتها هي أعلى كتلة <code>@defer</code> غير مرطَّبة. فالشرط المقدَّم للمشغّل
+محدد في المكوّن الأب، الذي يجب أن يكون موجودًا قبل أن يمكن تشغيله. وإذا كانت الكتلة الأم غير مرطَّبة، فلن يتمكن Angular
+بعدُ من تقييم ذلك التعبير.</p>
+      </div>
+      
+  <h3 id="hydrate-never">
+    <a href="#hydrate-never" class="docs-anchor" tabindex="-1" aria-label="رابط إلى hydrate never"><code>hydrate never</code></a>
+  </h3>
+  <p>يتيح <code>hydrate never</code> للمستخدمين تحديد أن المحتوى في كتلة defer يجب أن يبقى غير مرطَّب إلى أجل غير مسمى، فيصبح عمليًا محتوى
+ثابتًا. لاحظ أن هذا ينطبق على العرض الأولي فقط. ففي أثناء أي عرض لاحق من جهة العميل، ستظل كتلة <code>@defer</code> التي تحمل <code>hydrate never</code>
+تجلب التبعيات، لأن الترطيب لا ينطبق إلا على التحميل الأولي للمحتوى المعروض من جهة الخادم. في المثال أدناه، ستحمّل عمليات العرض
+اللاحقة من جهة العميل تبعيات كتلة <code>@defer</code> عند دخولها نافذة العرض.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (on viewport; hydrate never) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">large-cmp</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@placeholder</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Large component placeholder&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+      <div class="docs-alert docs-alert-note">
+        <p><strong>ملاحظة:</strong> يمنع استخدام <code>hydrate never</code> ترطيب الشجرة الفرعية المتداخلة بأكملها تحت كتلة <code>@defer</code> المعنية. ولا ينطلق أي مشغّل <code>hydrate</code> آخر للمحتوى المتداخل تحت تلك الكتلة.</p>
+      </div>
+      
+  <h2 id="hydrate-triggers-alongside-regular-triggers">
+    <a href="#hydrate-triggers-alongside-regular-triggers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مشغّلات الترطيب إلى جانب المشغّلات العادية">مشغّلات الترطيب إلى جانب المشغّلات العادية</a>
+  </h2>
+  <p>مشغّلات الترطيب مشغّلات إضافية تُستخدم إلى جانب المشغّلات العادية على كتلة <code>@defer</code>. والترطيب تحسين للتحميل الأولي، ما يعني أن مشغّلات الترطيب لا تنطبق إلا على ذلك التحميل الأولي. أما أي عرض لاحق من جهة العميل فسيظل يستخدم المشغّل العادي.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (on idle; hydrate on interaction) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">example-cmp</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@placeholder</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Example Placeholder&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>في هذا المثال، ينطبق <code>hydrate on interaction</code> عند التحميل الأولي. وسيُشغَّل الترطيب عند التفاعل مع المكوّن <code>&lt;example-cmp /&gt;</code>. أما في أي تحميل لاحق للصفحة يُعرض من جهة العميل، مثلًا عندما ينقر المستخدم على routerLink يحمّل صفحة تحتوي على هذا المكوّن، فسينطبق <code>on idle</code>.</p>
+
+  <h2 id="how-does-incremental-hydration-work-with-nested-defer-blocks">
+    <a href="#how-does-incremental-hydration-work-with-nested-defer-blocks" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كيف يعمل الترطيب التدريجي مع كتل @defer المتداخلة؟">كيف يعمل الترطيب التدريجي مع كتل <code>@defer</code> المتداخلة؟</a>
+  </h2>
+  <p>نظام المكوّنات والتبعيات في Angular هرمي، ما يعني أن ترطيب أي مكوّن يتطلب ترطيب جميع آبائه أيضًا. لذا إذا شُغّل الترطيب لكتلة <code>@defer</code> ابنة ضمن مجموعة متداخلة من كتل <code>@defer</code> غير المرطَّبة، فإن الترطيب يُشغَّل من أعلى كتلة <code>@defer</code> غير مرطَّبة نزولًا إلى الابنة التي شُغّلت، وينطلق بهذا الترتيب.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (hydrate on interaction) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">parent-block-cmp</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  @defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (hydrate on hover) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">child-block-cmp</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@placeholder</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Child placeholder&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@placeholder</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Parent Placeholder&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>في المثال أعلاه، يؤدي تمرير المؤشر فوق كتلة <code>@defer</code> المتداخلة إلى تشغيل الترطيب. تُرطَّب أولًا كتلة <code>@defer</code> الأم التي تحتوي على <code>&lt;parent-block-cmp /&gt;</code>، ثم تُرطَّب بعدها كتلة <code>@defer</code> الابنة التي تحتوي على <code>&lt;child-block-cmp /&gt;</code>.</p>
+
+  <h2 id="constraints">
+    <a href="#constraints" class="docs-anchor" tabindex="-1" aria-label="رابط إلى القيود">القيود</a>
+  </h2>
+  <p>للترطيب التدريجي القيود نفسها التي لترطيب التطبيق الكامل، ومنها القيود على التعامل المباشر مع DOM واشتراط بنية HTML صالحة. راجع قسم <a href="guide/hydration#constraints">قيود دليل الترطيب</a> لمزيد من التفاصيل.</p>
+
+  <h2 id="do-i-still-need-to-specify-placeholder-blocks">
+    <a href="#do-i-still-need-to-specify-placeholder-blocks" class="docs-anchor" tabindex="-1" aria-label="رابط إلى هل ما زلت بحاجة إلى تحديد كتل @placeholder؟">هل ما زلت بحاجة إلى تحديد كتل <code>@placeholder</code>؟</a>
+  </h2>
+  <p>نعم. لا يُستخدم محتوى كتلة <code>@placeholder</code> في الترطيب التدريجي، لكن <code>@placeholder</code> ما زالت ضرورية لحالات العرض اللاحقة من جهة العميل. فإذا لم يكن محتواك في المسار (route) الذي كان جزءًا من التحميل الأولي، فإن أي انتقال إلى المسار الذي يحتوي على محتوى كتلة <code>@defer</code> يعرضه كأي كتلة <code>@defer</code> عادية. ولذلك تُعرض <code>@placeholder</code> في حالات العرض من جهة العميل هذه.</p>

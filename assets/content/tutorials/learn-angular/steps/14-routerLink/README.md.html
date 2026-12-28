@@ -1,0 +1,66 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">استخدم RouterLink للتنقل</h1>
+  </div>
+    </header>
+    <p>في الحالة الحالية للتطبيق، يُعاد تحميل الصفحة كاملةً عند النقر على رابط داخلي موجود ضمن التطبيق. قد لا يبدو هذا مهمًا في تطبيق صغير، لكنه قد يؤثر في الأداء في الصفحات الأكبر ذات المحتوى الكثير، إذ يضطر المستخدمون إلى إعادة تنزيل الأصول وإجراء الحسابات من جديد.</p>
+
+      <div class="docs-alert docs-alert-note">
+        <p><strong>ملاحظة:</strong> تعرّف على المزيد حول <a href="guide/routing/define-routes#adding-the-router-to-your-application">إضافة المسارات إلى تطبيقك في الدليل المفصّل</a>.</p>
+      </div>
+      <p>في هذا النشاط، ستتعلم كيف تستفيد من الموجّه (directive) <a href="api/router/RouterLink"><code>RouterLink</code></a> لتحقيق أقصى استفادة من موجِّه Angular (Angular Router).</p>
+<hr>
+    <ol class="docs-steps">
+      
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="import-routerlink-directive">
+    <a href="#import-routerlink-directive" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استورد الموجّه RouterLink">استورد الموجّه <code>RouterLink</code></a>
+  </h3>
+  
+      <p>في <code>app.ts</code>، أضف استيراد الموجّه <a href="api/router/RouterLink"><code>RouterLink</code></a> إلى عبارة الاستيراد الموجودة من <code>@angular/router</code>، ثم أضفه إلى المصفوفة <code>imports</code> في مزخرِف (decorator) المكوّن (component).</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">...</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/RouterLink">RouterLink</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/RouterOutlet">RouterOutlet</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/router'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  imports: [</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/RouterLink">RouterLink</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/RouterOutlet">RouterOutlet</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  ...</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span></code></pre>
+  </div>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="add-a-routerlink-to-template">
+    <a href="#add-a-routerlink-to-template" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أضف routerLink إلى القالب">أضف <code>routerLink</code> إلى القالب</a>
+  </h3>
+  
+      <p>لاستخدام الموجّه <a href="api/router/RouterLink"><code>RouterLink</code></a>، ضع <a href="api/router/RouterLink"><code>routerLink</code></a> مكان سمات <code>href</code>. حدّث القالب (template) بهذا التغيير.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/RouterLink">RouterLink</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/RouterOutlet">RouterOutlet</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/router'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  ...</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ...</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> <a href="api/router/RouterLink">routerLink</a></span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"/"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Home&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> <a href="api/router/RouterLink">routerLink</a></span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"/user"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;User&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ...</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  `</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  imports: [</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/RouterLink">RouterLink</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/RouterOutlet">RouterOutlet</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span></code></pre>
+  </div>
+    </li>
+    
+    </ol>
+    <p>عندما تنقر الآن على الروابط في شريط التنقل، ينبغي ألا ترى أي وميض، وألا يتغيّر سوى محتوى الصفحة نفسها (أي <code>router-outlet</code><span class="docs-emoji">) 🎉</span></p>
+<p>أحسنت في تعلّم التوجيه مع Angular. هذا جزء يسير فقط من واجهة <a href="api/router/Router"><code>Router</code></a> البرمجية، ولمعرفة المزيد اطّلع على <a href="guide/routing">توثيق موجِّه Angular</a>.</p>

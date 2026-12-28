@@ -1,0 +1,156 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">إعداد <code>HttpClient</code></h1>
+  </div>
+    </header>
+    <p><a href="api/common/http/HttpClient"><code>HttpClient</code></a> متاح للحقن افتراضيًا في Angular v21 والإصدارات الأحدث.</p>
+
+  <h2 id="providing-httpclient-through-dependency-injection">
+    <a href="#providing-httpclient-through-dependency-injection" class="docs-anchor" tabindex="-1" aria-label="رابط إلى توفير HttpClient عبر حقن التبعيات">توفير <code>HttpClient</code> عبر حقن التبعيات</a>
+  </h2>
+  <p>يمكنك استخدام الدالة المساعدة <a href="api/common/http/provideHttpClient"><code>provideHttpClient</code></a> لإعداد مجموعة ميزات HTTP الافتراضية أو لإضافة ميزات في مصفوفة <code>providers</code> للتطبيق في <code>app.config.ts</code>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> appConfig</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/ApplicationConfig">ApplicationConfig</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/http/provideHttpClient">provideHttpClient</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* add features here, such as withInterceptors(...) */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
+  </div><p>أما إذا كان تطبيقك يستخدم الإقلاع المعتمد على NgModule، فيمكنك تضمين <a href="api/common/http/provideHttpClient"><code>provideHttpClient</code></a> في مزوّدات NgModule الخاص بتطبيقك لإعداد مجموعة ميزات HTTP الافتراضية أو لإضافة ميزات:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/NgModule">NgModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/http/provideHttpClient">provideHttpClient</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* add features here, such as withInterceptors(...) */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)],</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // ... other application configuration</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AppModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div><p>يمكنك بعد ذلك حقن (inject) الخدمة <a href="api/common/http/HttpClient"><code>HttpClient</code></a> بوصفها تبعية لمكوّناتك أو خدماتك أو أصنافك الأخرى:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ConfigService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> http</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/common/http/HttpClient">HttpClient</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // This service can now make HTTP requests via `this.http`.</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h2 id="configuring-features-of-httpclient">
+    <a href="#configuring-features-of-httpclient" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعداد ميزات HttpClient">إعداد ميزات <code>HttpClient</code></a>
+  </h2>
+  <p>تقبل <a href="api/common/http/provideHttpClient"><code>provideHttpClient</code></a> قائمة من إعدادات الميزات الاختيارية لتفعيل جوانب مختلفة من العميل أو إعدادها. يشرح هذا القسم الميزات الاختيارية وطريقة استخدامها.</p>
+
+  <h3 id="withxhr">
+    <a href="#withxhr" class="docs-anchor" tabindex="-1" aria-label="رابط إلى withXhr"><code>withXhr</code></a>
+  </h3>
+  <div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> appConfig</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/ApplicationConfig">ApplicationConfig</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/http/provideHttpClient">provideHttpClient</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/http/withXhr">withXhr</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">())],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
+  </div><p>افتراضيًا، يستخدم <a href="api/common/http/HttpClient"><code>HttpClient</code></a> واجهة <a href="https://developer.mozilla.org/docs/Web/API/Fetch_API" target="_blank"><code>fetch</code></a> لإرسال الطلبات. أما الميزة <a href="api/common/http/withXhr"><code>withXhr</code></a> فتحوّل العميل إلى استخدام واجهة <a href="https://developer.mozilla.org/docs/Web/API/XMLHttpRequest" target="_blank"><code>XMLHttpRequest</code></a> بدلًا منها.</p>
+<p><code>fetch</code> واجهة أحدث، وهي متاحة في بعض البيئات التي لا تدعم <code>XMLHttpRequest</code>. لكن لها بعض القيود، مثل عدم إنتاج أحداث تقدم الرفع.</p>
+
+    <div class="docs-callout docs-callout-critical">
+      <h3>لا تستخدم <a href="api/common/http/withXhr"><code>withXhr</code></a> في بيئات العرض من جهة الخادم (SSR)</h3>
+      <p>دعم XHR على الخادم <strong>مهمل</strong> ومن المقرر إزالته في Angular 23. فمكتبة <code>xhr2</code> التي يقوم عليها لا تتعامل مع عمليات إعادة التوجيه بأمان: إذ يمكنها تمرير ترويسات <code>Authorization</code> عند إعادة التوجيه إلى أصل مختلف، وهي عرضة لهجمات حجب الخدمة (DoS) عبر حلقات إعادة التوجيه. في تطبيقات SSR، استخدم الواجهة الخلفية الافتراضية <code>fetch</code> بدلًا من ذلك.</p>
+
+    </div>
+    
+  <h3 id="withinterceptors">
+    <a href="#withinterceptors" class="docs-anchor" tabindex="-1" aria-label="رابط إلى withInterceptors(...)"><code>withInterceptors(...)</code></a>
+  </h3>
+  <p>تُعِدّ <a href="api/common/http/withInterceptors"><code>withInterceptors</code></a> مجموعة دوال المعترِضات (interceptors) التي ستعالج الطلبات المرسلة عبر <a href="api/common/http/HttpClient"><code>HttpClient</code></a>. لمزيد من المعلومات، راجع <a href="guide/http/interceptors">دليل المعترِضات</a>.</p>
+
+  <h3 id="withinterceptorsfromdi">
+    <a href="#withinterceptorsfromdi" class="docs-anchor" tabindex="-1" aria-label="رابط إلى withInterceptorsFromDi()"><code>withInterceptorsFromDi()</code></a>
+  </h3>
+  <p>تضمّن <a href="api/common/http/withInterceptorsFromDi"><code>withInterceptorsFromDi</code></a> النمط الأقدم من المعترِضات القائمة على الأصناف في إعداد <a href="api/common/http/HttpClient"><code>HttpClient</code></a>. لمزيد من المعلومات، راجع <a href="guide/http/interceptors">دليل المعترِضات</a>.</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> للمعترِضات الدالية (عبر <a href="api/common/http/withInterceptors"><code>withInterceptors</code></a>) ترتيب أكثر قابلية للتوقع، ونوصي بها بدلًا من المعترِضات القائمة على حقن التبعيات (DI).</p>
+      </div>
+      
+  <h3 id="withrequestsmadeviaparent">
+    <a href="#withrequestsmadeviaparent" class="docs-anchor" tabindex="-1" aria-label="رابط إلى withRequestsMadeViaParent()"><code>withRequestsMadeViaParent()</code></a>
+  </h3>
+  <p>افتراضيًا، عندما تُعِدّ <a href="api/common/http/HttpClient"><code>HttpClient</code></a> باستخدام <a href="api/common/http/provideHttpClient"><code>provideHttpClient</code></a> داخل حاقن (injector) معيّن، فإن هذا الإعداد يتجاوز أي إعداد لـ <a href="api/common/http/HttpClient"><code>HttpClient</code></a> قد يكون موجودًا في الحاقن الأب.</p>
+<p>عندما تضيف <a href="api/common/http/withRequestsMadeViaParent"><code>withRequestsMadeViaParent()</code></a>، يُعَدّ <a href="api/common/http/HttpClient"><code>HttpClient</code></a> ليمرر الطلبات بدلًا من ذلك إلى نسخة <a href="api/common/http/HttpClient"><code>HttpClient</code></a> في الحاقن الأب، بعد مرورها بأي معترِضات مُعَدّة في هذا المستوى. يفيدك هذا إذا أردت <em>إضافة</em> معترِضات في حاقن ابن مع استمرار إرسال الطلب عبر معترِضات الحاقن الأب.</p>
+
+      <div class="docs-alert docs-alert-critical">
+        <p><strong>تحذير:</strong> يجب أن تُعِدّ نسخة من <a href="api/common/http/HttpClient"><code>HttpClient</code></a> في مستوى أعلى من الحاقن الحالي، وإلا فلن يكون هذا الخيار صالحًا وستحصل على خطأ وقت التشغيل عند محاولة استخدامه.</p>
+      </div>
+      
+  <h3 id="withjsonpsupport">
+    <a href="#withjsonpsupport" class="docs-anchor" tabindex="-1" aria-label="رابط إلى withJsonpSupport()"><code>withJsonpSupport()</code></a>
+  </h3>
+  
+    <div class="docs-callout docs-callout-critical">
+      <h3>JSONP مهمل</h3>
+      <p><a href="api/common/http/withJsonpSupport"><code>withJsonpSupport</code></a> و<a href="api/common/http/HttpClientJsonpModule"><code>HttpClientJsonpModule</code></a> والدالة <code>.jsonp()</code> في <a href="api/common/http/HttpClient"><code>HttpClient</code></a> مهملة، لأن JSONP قد يسبب ثغرات البرمجة النصية عبر المواقع (XSS). استخدم بدلًا من ذلك طلبات HTTP القياسية مع <a href="https://developer.mozilla.org/docs/Web/HTTP/CORS" target="_blank">CORS</a>.</p>
+
+    </div>
+    <p>يؤدي تضمين <a href="api/common/http/withJsonpSupport"><code>withJsonpSupport</code></a> إلى تفعيل الدالة <code>.jsonp()</code> في <a href="api/common/http/HttpClient"><code>HttpClient</code></a>، التي ترسل طلب GET وفق <a href="https://en.wikipedia.org/wiki/JSONP" target="_blank">اصطلاح JSONP</a> لتحميل البيانات من نطاقات أخرى.</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> يُفضَّل استخدام <a href="https://developer.mozilla.org/docs/Web/HTTP/CORS" target="_blank">CORS</a> بدلًا من JSONP لإرسال الطلبات عبر النطاقات متى أمكن.</p>
+      </div>
+      
+  <h3 id="withxsrfconfiguration">
+    <a href="#withxsrfconfiguration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى withXsrfConfiguration(...)"><code>withXsrfConfiguration(...)</code></a>
+  </h3>
+  <p>يتيح تضمين هذا الخيار تخصيص وظيفة الحماية من XSRF المدمجة في <a href="api/common/http/HttpClient"><code>HttpClient</code></a>. لمزيد من المعلومات، راجع <a href="best-practices/security">دليل الأمان</a>.</p>
+
+  <h3 id="withnoxsrfprotection">
+    <a href="#withnoxsrfprotection" class="docs-anchor" tabindex="-1" aria-label="رابط إلى withNoXsrfProtection()"><code>withNoXsrfProtection()</code></a>
+  </h3>
+  <p>يؤدي تضمين هذا الخيار إلى تعطيل وظيفة الحماية من XSRF المدمجة في <a href="api/common/http/HttpClient"><code>HttpClient</code></a>. لمزيد من المعلومات، راجع <a href="best-practices/security">دليل الأمان</a>.</p>
+
+  <h2 id="httpclientmodule-based-configuration">
+    <a href="#httpclientmodule-based-configuration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الإعداد المعتمد على HttpClientModule">الإعداد المعتمد على <code>HttpClientModule</code></a>
+  </h2>
+  <p>قد تُعِدّ بعض التطبيقات <a href="api/common/http/HttpClient"><code>HttpClient</code></a> باستخدام API الأقدم المعتمدة على وحدات NgModule.</p>
+<p>يسرد هذا الجدول وحدات NgModule المتاحة من <code>@angular/common/http</code> وعلاقتها بدوال إعداد المزوّدات المذكورة أعلاه.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th><strong>NgModule</strong></th>
+<th>المكافئ في <a href="api/common/http/provideHttpClient"><code>provideHttpClient()</code></a></th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td><a href="api/common/http/HttpClientModule"><code>HttpClientModule</code></a></td>
+<td><code>provideHttpClient(withInterceptorsFromDi(), withXhr())</code></td>
+</tr>
+<tr>
+<td><a href="api/common/http/HttpClientJsonpModule"><code>HttpClientJsonpModule</code></a> (مهمل)</td>
+<td><a href="api/common/http/withJsonpSupport"><code>withJsonpSupport()</code></a> (مهمل)</td>
+</tr>
+<tr>
+<td><code>HttpClientXsrfModule.withOptions(...)</code></td>
+<td><code>withXsrfConfiguration(...)</code></td>
+</tr>
+<tr>
+<td><a href="api/common/http/HttpClientXsrfModule#disable"><code>HttpClientXsrfModule.disable()</code></a></td>
+<td><a href="api/common/http/withNoXsrfProtection"><code>withNoXsrfProtection()</code></a></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+      <div class="docs-alert docs-alert-note">
+        <p><strong>ملاحظة:</strong> الوحدتان <a href="api/common/http/HttpClientModule"><code>HttpClientModule</code></a> و<a href="api/common/http/HttpClientXsrfModule"><code>HttpClientXsrfModule</code></a> مهملتان أيضًا. استخدم بدلًا منهما <a href="api/common/http/provideHttpClient"><code>provideHttpClient</code></a> مع الميزات المقابلة.</p>
+      </div>
+      
+    <div class="docs-callout docs-callout-important">
+      <h3>توخَّ الحذر عند استخدام HttpClientModule في عدة حواقن</h3>
+      <p>عندما تكون <a href="api/common/http/HttpClientModule"><code>HttpClientModule</code></a> موجودة في عدة حواقن، يكون سلوك المعترِضات غير محدد بدقة، ويعتمد على الخيارات المستخدمة وترتيب المزوّدات والاستيرادات.</p>
+<p>يُفضَّل استخدام <a href="api/common/http/provideHttpClient"><code>provideHttpClient</code></a> في الإعدادات متعددة الحواقن، لأن سلوكها أكثر استقرارًا. راجع ميزة <a href="api/common/http/withRequestsMadeViaParent"><code>withRequestsMadeViaParent</code></a> أعلاه.</p>
+
+    </div>
+    

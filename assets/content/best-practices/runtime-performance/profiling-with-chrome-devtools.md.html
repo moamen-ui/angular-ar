@@ -1,0 +1,122 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">تحليل الأداء باستخدام Chrome DevTools</h1>
+  </div>
+    </header>
+    <p>يتكامل Angular مع <a href="https://developer.chrome.com/docs/devtools/performance/extension" target="_blank">واجهة قابلية التوسيع البرمجية في Chrome DevTools</a> ليعرض البيانات والمعلومات الخاصة بإطار العمل مباشرة في <a href="https://developer.chrome.com/docs/devtools/performance/overview" target="_blank">لوحة الأداء في Chrome DevTools</a>.</p>
+<p>مع تفعيل التكامل، يمكنك <a href="https://developer.chrome.com/docs/devtools/performance#record" target="_blank">تسجيل ملف تحليل أداء (performance profile)</a> يحتوي على مجموعتين من البيانات:</p>
+
+  <ul class="docs-list">
+    <li>إدخالات الأداء القياسية المستندة إلى فهم Chrome لشيفرتك التي تُنفَّذ في المتصفح، و</li>
+<li>إدخالات خاصة بـ Angular يساهم بها إطار العمل أثناء التشغيل.</li>
+
+  </ul>
+  <p>تُعرض مجموعتا البيانات معًا في علامة التبويب نفسها، لكن في مسارين منفصلين:</p>
+<img alt="مسار Angular المخصص في محلل الأداء في Chrome DevTools" src="assets/images/best-practices/runtime-performance/angular-perf-in-chrome.png"><p>يُعبَّر عن البيانات الخاصة بـ Angular بمفاهيم إطار العمل (المكوّنات (components)، وكشف التغييرات (change detection)، وخطّافات (hooks) دورة الحياة (lifecycle)، وما إلى ذلك) إلى جانب استدعاءات الدوال (functions and methods) ذات المستوى الأدنى التي يلتقطها المتصفح. ومجموعتا البيانات هاتان مترابطتان، ويمكنك التبديل بين العروض ومستويات التفصيل المختلفة.</p>
+<p>يمكنك استخدام مسار Angular لفهم كيفية عمل شيفرتك في المتصفح بشكل أفضل، ويشمل ذلك:</p>
+
+  <ul class="docs-list">
+    <li>تحديد ما إذا كانت كتلة معينة من الشيفرة جزءًا من تطبيق Angular، أم أنها تنتمي إلى سكربت آخر يعمل في الصفحة نفسها.</li>
+<li>تحديد اختناقات الأداء ونسبتها إلى مكوّنات أو خدمات معينة.</li>
+<li>اكتساب فهم أعمق لطريقة عمل Angular الداخلية من خلال تفصيل مرئي لكل دورة من دورات كشف التغييرات.</li>
+
+  </ul>
+  
+  <h2 id="recording-a-profile">
+    <a href="#recording-a-profile" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تسجيل ملف تحليل أداء">تسجيل ملف تحليل أداء</a>
+  </h2>
+  
+  <h3 id="enable-integration">
+    <a href="#enable-integration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تفعيل التكامل">تفعيل التكامل</a>
+  </h3>
+  <p>يمكنك تفعيل تحليل الأداء في Angular بإحدى طريقتين:</p>
+
+    <ol class="docs-ordered-list">
+      <li>شغّل <a href="api/core/enableProfiling"><code>ng.enableProfiling()</code></a> في لوحة وحدة التحكم (console) في Chrome، أو</li>
+<li>ضمِّن استدعاءً لـ <a href="api/core/enableProfiling"><code>enableProfiling()</code></a> في شيفرة بدء تشغيل تطبيقك (مستوردةً من <code>@angular/core</code>).</li>
+
+    </ol>
+    
+      <div class="docs-alert docs-alert-note">
+        <p><strong>ملاحظة:</strong> يعمل تحليل الأداء في Angular في وضع التطوير حصرًا.</p>
+      </div>
+      <p>إليك مثالًا على كيفية تفعيل التكامل أثناء إقلاع التطبيق (bootstrap) لالتقاط جميع الأحداث الممكنة:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {enableProfiling} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/platform-browser'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {MyApp} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> './my-app'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Turn on profiling *before* bootstrapping your application</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// in order to capture all of the code run on start-up.</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">enableProfiling</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(MyApp);</span></span></code></pre>
+  </div>
+  <h3 id="record-a-profile">
+    <a href="#record-a-profile" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تسجيل ملف تحليل">تسجيل ملف تحليل</a>
+  </h3>
+  <p>استخدم زر <strong>Record</strong> في لوحة الأداء في Chrome DevTools:</p>
+<img alt="تسجيل ملف تحليل أداء" src="assets/images/best-practices/runtime-performance/recording-profile-in-chrome.png"><p>راجع <a href="https://developer.chrome.com/docs/devtools/performance#record" target="_blank">توثيق Chrome DevTools</a> لمزيد من التفاصيل حول تسجيل ملفات التحليل.</p>
+
+  <h2 id="open-a-component-in-angular-devtools">
+    <a href="#open-a-component-in-angular-devtools" class="docs-anchor" tabindex="-1" aria-label="رابط إلى فتح مكوّن في Angular DevTools">فتح مكوّن في Angular DevTools</a>
+  </h2>
+  <p>بعد تسجيل ملف التحليل، حدد حدث مكوّن في مسار <strong>Angular</strong>.
+يمكن أن تتضمن علامة التبويب <strong>Summary</strong> رابط <strong>Component</strong> يستخدم مخطط عناوين URL من نوع <code>angular-devtools://component/...</code>.</p>
+<img alt="لوحة الأداء في Chrome DevTools تظهر مسار Angular المخصص مع تحديد حدث _MainComponent. تعرض علامة التبويب Summary رابط Component يستخدم مخطط عناوين URL من نوع angular-devtools://component." src="assets/images/best-practices/runtime-performance/chrome-performance-deep-link.png"><p>انقر على الرابط لفتح Angular DevTools وتحديد المكوّن المطابق في علامة التبويب <strong>Components</strong>.
+يساعدك هذا على الانتقال من ملف تحليل على مستوى المتصفح إلى حالة المكوّن وبياناته الوصفية (metadata) لحدث محدد.</p>
+
+      <div class="docs-alert docs-alert-note">
+        <p><strong>ملاحظة:</strong> يتطلب فتح روابط المكوّنات إضافة Angular DevTools لمتصفح Chrome وتفعيل الخيار التجريبي <code>chrome://flags/#enable-devtools-deep-link-via-extensibility-api</code> في Chrome.</p>
+      </div>
+      
+  <h2 id="interpreting-a-recorded-profile">
+    <a href="#interpreting-a-recorded-profile" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تفسير ملف التحليل المسجل">تفسير ملف التحليل المسجل</a>
+  </h2>
+  <p>يمكنك استخدام المسار المخصص "Angular" لتحديد مشكلات الأداء وتشخيصها بسرعة. تصف الأقسام التالية بعض سيناريوهات تحليل الأداء الشائعة.</p>
+
+  <h3 id="differentiating-between-your-angular-application-and-other-tasks-on-the-same-page">
+    <a href="#differentiating-between-your-angular-application-and-other-tasks-on-the-same-page" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التمييز بين تطبيق Angular والمهام الأخرى في الصفحة نفسها">التمييز بين تطبيق Angular والمهام الأخرى في الصفحة نفسها</a>
+  </h3>
+  <p>نظرًا لأن بيانات Angular وبيانات Chrome تُعرض في مسارين منفصلين لكنهما مترابطان، يمكنك رؤية متى تُنفَّذ شيفرة تطبيق Angular في مقابل معالجة أخرى يقوم بها المتصفح (عادةً التخطيط والرسم) أو سكربتات أخرى تعمل في الصفحة نفسها (وفي هذه الحالة لا يحتوي مسار Angular المخصص على أي بيانات):</p>
+<img alt="بيانات ملف التحليل: تنفيذ Angular مقارنةً بالسكربتات الخارجية" src="assets/images/best-practices/runtime-performance/profile-angular-vs-3rd-party.png"><p>يتيح لك ذلك تحديد ما إذا كان ينبغي أن يركز البحث اللاحق على شيفرة تطبيق Angular أم على أجزاء أخرى من قاعدة الشيفرة أو التبعيات.</p>
+
+  <h3 id="color-coding">
+    <a href="#color-coding" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الترميز بالألوان">الترميز بالألوان</a>
+  </h3>
+  <p>يستخدم Angular الألوان في مخطط اللهب (flame chart) للتمييز بين أنواع المهام:</p>
+
+  <ul class="docs-list">
+    <li><span class="docs-emoji">🟦 يمثل اللون الأزرق شيفرة TypeScript التي كتبها مطور التطبيق (مثلًا: الخدمات، ودوال البناء (constructors) للمكوّنات، وخطّافات دورة الحياة، وما إلى ذلك).</span></li>
+<li><span class="docs-emoji">🟪 يمثل اللون البنفسجي شيفرة القوالب (templates) التي كتبها مطور التطبيق وحوّلها مصرِّف Angular.</span></li>
+<li><span class="docs-emoji"><span class="docs-emoji">🟩 يمثل اللون الأخضر نقاط الدخول إلى شيفرة التطبيق ويحدد </span><em>أسباب</em> تنفيذ الشيفرة.</span></li>
+
+  </ul>
+  <p>توضح الأمثلة التالية الترميز بالألوان الموصوف في تسجيلات متنوعة من الواقع.</p>
+
+  <h4 id="example-application-bootstrapping">
+    <a href="#example-application-bootstrapping" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مثال: إقلاع التطبيق">مثال: إقلاع التطبيق</a>
+  </h4>
+  <p>تتكون عملية إقلاع التطبيق عادةً مما يلي:</p>
+
+  <ul class="docs-list">
+    <li>المُطلِقات المعلَّمة باللون الأزرق، مثل استدعاء <a href="api/platform-browser/bootstrapApplication"><code>bootstrapApplication</code></a>، وإنشاء المكوّن الجذر، وكشف التغييرات الأولي</li>
+<li>خدمات حقن التبعيات (DI) المتنوعة التي تُنشأ أثناء الإقلاع، والمعلَّمة باللون الأخضر.</li>
+
+  </ul>
+  <img alt="بيانات ملف التحليل: إقلاع التطبيق" src="assets/images/best-practices/runtime-performance/profile-bootstrap-application.png">
+  <h4 id="example-component-execution">
+    <a href="#example-component-execution" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مثال: تنفيذ المكوّن">مثال: تنفيذ المكوّن</a>
+  </h4>
+  <p>تُمثَّل معالجة مكوّن واحد عادةً بنقطة دخول (أزرق) يليها تنفيذ قالبه (بنفسجي). وقد يؤدي القالب بدوره إلى إنشاء موجّهات (directives) وتنفيذ خطّافات دورة الحياة (أخضر):</p>
+<img alt="بيانات ملف التحليل: معالجة المكوّن" src="assets/images/best-practices/runtime-performance/profile-component-processing.png">
+  <h4 id="example-change-detection">
+    <a href="#example-change-detection" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مثال: كشف التغييرات">مثال: كشف التغييرات</a>
+  </h4>
+  <p>تتكون دورة كشف التغييرات عادةً من تمريرة واحدة أو أكثر لمزامنة البيانات (أزرق)، تمر كل تمريرة منها على مجموعة فرعية من المكوّنات.</p>
+<img alt="بيانات ملف التحليل: كشف التغييرات" src="assets/images/best-practices/runtime-performance/profile-change-detection.png"><p>بفضل هذا العرض المرئي للبيانات، يمكنك فورًا تحديد المكوّنات التي شملها كشف التغييرات وتلك التي جرى تخطيها (عادةً مكوّنات <code>OnPush</code> التي لم تُعلَّم على أنها متسخة (dirty)).</p>
+<p>بالإضافة إلى ذلك، يمكنك فحص عدد تمريرات المزامنة في عملية واحدة لكشف التغييرات. إن وجود أكثر من تمريرة مزامنة يشير إلى أن الحالة تُحدَّث أثناء كشف التغييرات. ينبغي أن تتجنب ذلك، لأنه يبطئ تحديثات الصفحة وقد يؤدي في أسوأ الحالات إلى حلقات لا نهائية.</p>

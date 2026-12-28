@@ -1,0 +1,32 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">نتيجة استعلام الأبناء مطلوبة لكن لا توجد قيمة متاحة.</h1>
+  </div>
+    </header>
+    <p>جرت قراءة نتيجة استعلام أبناء مطلوب (<a href="api/core/contentChild"><code>contentChild.required</code></a> أو <a href="api/core/viewChild"><code>viewChild.required</code></a>) قبل حساب نتائج الاستعلام، أو أن الاستعلام ليس له أي تطابقات.</p>
+<p>يمكن أن يحدث هذا في حالتين مختلفتين:</p>
+
+  <ul class="docs-list">
+    <li>قُرئت نتائج الاستعلام قبل أن يتمكن الاستعلام المعني من جمعها؛</li>
+<li>نُفّذ استعلام لكنه لم يطابق أي عقد، وبالتالي ليس له نتائج.</li>
+
+  </ul>
+  <p>تَحسب استعلامات المحتوى واستعلامات العرض نتائجها في أوقات مختلفة:</p>
+
+  <ul class="docs-list">
+    <li>تكون نتائج <a href="api/core/contentChild"><code>contentChild</code></a> متاحة بعد إنشاء العرض (view) <em>المضيف</em> (القالب (template) الذي يُستخدم فيه الموجّه (directive) الذي يصرّح بالاستعلام)؛</li>
+<li>تكون نتائج <a href="api/core/viewChild"><code>viewChild</code></a> متاحة بعد إنشاء قالب المكوّن (component) الذي يصرّح بالاستعلام.</li>
+
+  </ul>
+  <p>تؤدي قراءة نتائج الاستعلام قبل توفرها إلى الخطأ الموصوف في هذه الصفحة. والأهم أن نتائج الاستعلام لا تكون متاحة <em>أبدًا</em> في مُنشئ (constructor) المكوّن أو الموجّه الذي يصرّح بالاستعلام.</p>
+
+  <h2 id="fixing-the-error">
+    <a href="#fixing-the-error" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إصلاح الخطأ">إصلاح الخطأ</a>
+  </h2>
+  <p>يمكن قراءة نتائج استعلام <a href="api/core/contentChild"><code>contentChild</code></a> في خطّاف دورة الحياة (lifecycle hook) <a href="api/core/AfterContentChecked"><code>AfterContentChecked</code></a>، أو في وقت لاحق.
+ويمكن قراءة نتائج استعلام <a href="api/core/viewChild"><code>viewChild</code></a> في خطّاف دورة الحياة <a href="api/core/AfterViewChecked"><code>AfterViewChecked</code></a>، أو في وقت لاحق.</p>
+<p>تأكد من أن الاستعلام المطلوب يطابق عقدة واحدة على الأقل وأن له نتائج أصلًا. يمكنك التحقق من ذلك بقراءة نتائج الاستعلام في خطّافات دورة الحياة المذكورة أعلاه.</p>

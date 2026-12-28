@@ -1,0 +1,62 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">تحذيرات أداء وقت التشغيل</h1>
+  </div>
+    </header>
+    
+  <h3 id="oversized-images">
+    <a href="#oversized-images" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الصور المفرطة الحجم">الصور المفرطة الحجم</a>
+  </h3>
+  <p>عند تحميل الصور، يُقارَن <strong>الحجم الأصلي</strong> للملف المنزَّل بالحجم الفعلي للصورة على الصفحة. يُحسب الحجم الفعلي من <strong>الحجم المعروض</strong> للصورة بعد تطبيق CSS، مضروبًا في <a href="https://web.dev/codelab-density-descriptors/#pixel-density" target="_blank">نسبة بكسلات الجهاز</a>. إذا كانت الصورة المنزَّلة أكبر بكثير (بأكثر من 1200px في أي من البعدين)، يُطلَق هذا التحذير. قد يؤدي تنزيل صور مفرطة الحجم إلى إبطاء تحميل الصفحة، ويؤثر سلبًا في <a href="https://web.dev/vitals/" target="_blank">مؤشرات الويب الأساسية (Core Web Vitals)</a>.</p>
+
+  <h3 id="lazy-loaded-lcp-element">
+    <a href="#lazy-loaded-lcp-element" class="docs-anchor" tabindex="-1" aria-label="رابط إلى عنصر LCP ذو التحميل الكسول">عنصر LCP ذو التحميل الكسول</a>
+  </h3>
+  <p>أكبر عنصر محتوى على الصفحة أثناء التحميل يُعدّ «عنصر LCP»، وهو مرتبط بمقياس <a href="https://web.dev/lcp/" target="_blank">أكبر رسم محتوى (Largest Contentful Paint)</a>، أحد مؤشرات الويب الأساسية. للتحميل الكسول (lazy loading) لعنصر LCP أثر سلبي قوي على أداء الصفحة. فبهذه الاستراتيجية، على المتصفح إكمال حسابات التخطيط ليحدد ما إذا كان العنصر داخل نافذة العرض قبل أن يبدأ تنزيل الصورة. ولذلك يُطلَق تحذير عندما يكتشف Angular أن عنصر LCP قد أُعطي السمة <code>loading=&quot;lazy&quot;</code>.</p>
+
+  <h3 id="debugging-the-error">
+    <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تصحيح الخطأ">تصحيح الخطأ</a>
+  </h3>
+  <p>استخدم عنوان URL للصورة الوارد في تحذير وحدة التحكم للعثور على عنصر <code>&lt;img&gt;</code> المعني.</p>
+
+  <h3 id="ways-to-fix-oversized-images">
+    <a href="#ways-to-fix-oversized-images" class="docs-anchor" tabindex="-1" aria-label="رابط إلى طرق إصلاح الصور المفرطة الحجم">طرق إصلاح الصور المفرطة الحجم</a>
+  </h3>
+  
+  <ul class="docs-list">
+    <li>استخدم صورة مصدر أصغر</li>
+<li>أضف <a href="https://web.dev/learn/design/responsive-images/#responsive-images-with-srcset" target="_blank"><code>srcset</code></a> إذا احتجت إلى أحجام متعددة لتخطيطات مختلفة.</li>
+<li>انتقل إلى استخدام موجّه (directive) الصور المدمج في Angular (<a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a>)، الذي يولّد <a href="guide/image-optimization#request-images-at-the-correct-size-with-automatic-srcset">سمات srcset تلقائيًا</a>.</li>
+
+  </ul>
+  
+  <h3 id="ways-to-fix-lazy-loaded-lcp-element">
+    <a href="#ways-to-fix-lazy-loaded-lcp-element" class="docs-anchor" tabindex="-1" aria-label="رابط إلى طرق إصلاح عنصر LCP ذي التحميل الكسول">طرق إصلاح عنصر LCP ذي التحميل الكسول</a>
+  </h3>
+  
+  <ul class="docs-list">
+    <li>غيّر السمة <code>loading</code> إلى قيمة مختلفة مثل <code>&quot;eager&quot;</code>.</li>
+<li>انتقل إلى استخدام موجّه الصور المدمج في Angular (<a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a>)، الذي يتيح بسهولة <a href="guide/image-optimization#mark-images-as-priority">إعطاء الأولوية لصور LCP</a>.</li>
+
+  </ul>
+  
+  <h3 id="disabling-image-performance-warnings">
+    <a href="#disabling-image-performance-warnings" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعطيل تحذيرات أداء الصور">تعطيل تحذيرات أداء الصور</a>
+  </h3>
+  <p>يمكن تعطيل كلا التحذيرين كلٌّ على حدة، على مستوى الموقع كله، باستخدام مزوّد (provider) في جذر تطبيقك:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">providers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    provide: </span><a style="--shiki-light:#005CC5;--shiki-dark:#79B8FF" href="api/common/IMAGE_CONFIG">IMAGE_CONFIG</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    useValue: {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      disableImageSizeWarning: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      disableImageLazyLoadWarning: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span></code></pre>
+  </div>

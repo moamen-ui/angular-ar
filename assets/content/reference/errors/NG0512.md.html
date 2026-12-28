@@ -1,0 +1,23 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">نص مفقود أثناء الترطيب</h1>
+  </div>
+    </header>
+    <p>يشبه هذا الخطأ <a href="errors/NG0500">الخطأ NG0500</a>، لكنه يعني أن عملية الترطيب (hydration) في Angular توقعت عقدة نصية في موضع محدد من DOM فلم تجد شيئًا هناك. راجع صفحة <a href="errors/NG0500">الخطأ NG0500</a> لمعرفة الأسباب المتعلقة بالتلاعب المباشر بـ DOM.</p>
+
+  <h2 id="a-common-cause-the-server-html-changed-before-hydration">
+    <a href="#a-common-cause-the-server-html-changed-before-hydration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى سبب شائع: تغيّر HTML الخادم قبل الترطيب">سبب شائع: تغيّر HTML الخادم قبل الترطيب</a>
+  </h2>
+  <p>يعيد الترطيب استخدام العقد النصية التي أنتجها العرض من جهة الخادم (SSR). إذا أزال شيء ما تلك العقد النصية أو دمجها قبل أن يشغّل المتصفح التطبيق، فإن العقدة التي يبحث عنها Angular تكون قد اختفت.</p>
+<p>من المصادر الشائعة: أداة تصغير HTML، أو وكيل (proxy) أو CDN يعيد كتابة الاستجابة، أو إضافة في المتصفح، أو شيفرة في التطبيق تكتب نصًا باستخدام <code>innerHTML</code> خارج Angular.</p>
+
+  <h2 id="debugging-the-error">
+    <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تصحيح الخطأ">تصحيح الخطأ</a>
+  </h2>
+  <p>راجع <a href="errors/NG0500">الخطأ NG0500</a> للحصول على نصائح لتصحيح الأسباب المتعلقة بالتلاعب المباشر بـ DOM.</p>
+<p>قارن HTML الذي أرسله الخادم بـ HTML الذي استقبله المتصفح. استخدم مصدر الصفحة بدلًا من فاحص العناصر، لأن الفاحص يعرض DOM بعد تنفيذ الترطيب. إذا كان النص موجودًا في استجابة الخادم لكنه مفقود في المتصفح، فابحث عن أداة وسيطة تعيد كتابة HTML.</p>
+<p>إذا كنت لا تتحكم في HTML الخاص بمكوّن (component)، فيمكنك كملاذ أخير إضافة السمة <code>ngSkipHydration</code> إلى عقدته المضيفة. يعطّل هذا الترطيب لذلك المكوّن وأبنائه، وينبغي اعتباره خللًا يجب إصلاحه.</p>

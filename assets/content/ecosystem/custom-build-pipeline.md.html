@@ -1,0 +1,42 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">مسار بناء مخصّص</h1>
+  </div>
+    </header>
+    <p>عند بناء تطبيق Angular، نوصيك بشدة باستخدام Angular CLI للاستفادة من ميزة التحديث المعتمدة على البنية ومن تجريد نظام البناء. بهذه الطريقة تستفيد مشاريعك من أحدث تحسينات الأمان والأداء وواجهات برمجية، ومن تحسينات البناء التي لا تتطلب منك أي تدخل.</p>
+<p>تستعرض هذه الصفحة <strong>حالات الاستخدام النادرة</strong> التي تحتاج فيها إلى مسار بناء (build pipeline) مخصّص لا يستخدم Angular CLI. جميع الأدوات المذكورة أدناه إضافات بناء مفتوحة المصدر يشرف على صيانتها أعضاء من مجتمع Angular. لمعرفة المزيد عن نموذج الدعم وحالة الصيانة لديها، اطّلع على توثيقها وروابط مستودعاتها على GitHub.</p>
+
+  <h2 id="when-should-you-use-a-custom-build-pipeline">
+    <a href="#when-should-you-use-a-custom-build-pipeline" class="docs-anchor" tabindex="-1" aria-label="رابط إلى متى ينبغي استخدام مسار بناء مخصّص؟">متى ينبغي استخدام مسار بناء مخصّص؟</a>
+  </h2>
+  <p>توجد بعض حالات الاستخدام المحدودة التي قد ترغب فيها في المحافظة على مسار بناء مخصّص. على سبيل المثال:</p>
+
+  <ul class="docs-list">
+    <li>لديك تطبيق قائم يستخدم سلسلة أدوات مختلفة وتريد إضافة Angular إليه</li>
+<li>مشروعك مرتبط ارتباطًا وثيقًا بـ <a href="https://module-federation.io/" target="_blank">module federation</a> ولا يمكنك اعتماد <a href="https://www.npmjs.com/package/@angular-architects/native-federation" target="_blank">native federation</a> المستقلة عن أداة التحزيم</li>
+<li>تريد إنشاء تجربة قصيرة العمر باستخدام أداة البناء المفضلة لديك</li>
+
+  </ul>
+  
+  <h2 id="what-are-the-options">
+    <a href="#what-are-the-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ما الخيارات المتاحة؟">ما الخيارات المتاحة؟</a>
+  </h2>
+  <p>توجد حاليًا أداتان مجتمعيتان مدعومتان جيدًا تتيحان لك إنشاء مسار بناء مخصّص باستخدام <a href="https://www.npmjs.com/package/@analogjs/vite-plugin-angular" target="_blank">إضافة Vite</a> و<a href="https://www.npmjs.com/package/@nx/angular-rspack" target="_blank">إضافة Rspack</a>. تستخدم كلتاهما التجريدات الأساسية التي يقوم عليها Angular CLI. وتتيحان لك إنشاء مسار بناء مرن، لكنهما تتطلبان صيانة يدوية ولا توفران تجربة تحديث آلية.</p>
+
+  <h3 id="rspack">
+    <a href="#rspack" class="docs-anchor" tabindex="-1" aria-label="رابط إلى Rspack">Rspack</a>
+  </h3>
+  <p>Rspack أداة تحزيم مبنية بلغة Rust تهدف إلى توفير التوافق مع منظومة إضافات webpack.</p>
+<p>إذا كان مشروعك مرتبطًا ارتباطًا وثيقًا بمنظومة webpack، ويعتمد اعتمادًا كبيرًا على إعدادات webpack مخصّصة، فيمكنك الاستفادة من Rspack لتحسين أوقات البناء.</p>
+<p>يمكنك معرفة المزيد عن Angular Rspack في <a href="https://nx.dev/recipes/angular/rspack/introduction" target="_blank">موقع توثيق</a> المشروع.</p>
+
+  <h3 id="vite">
+    <a href="#vite" class="docs-anchor" tabindex="-1" aria-label="رابط إلى Vite">Vite</a>
+  </h3>
+  <p>Vite أداة بناء للواجهات الأمامية تهدف إلى توفير تجربة تطوير أسرع وأخف لمشاريع الويب الحديثة. كما أن Vite قابلة للتوسيع عبر نظام الإضافات الخاص بها، الذي يتيح للمنظومات المختلفة بناء تكاملات مع Vite، مثل Vitest لاختبار الوحدات والاختبار في المتصفح، وStorybook لتأليف المكوّنات بمعزل عن غيرها، وغير ذلك. ويستخدم Angular CLI أيضًا Vite خادمَ تطوير له.</p>
+<p>تتيح <a href="https://www.npmjs.com/package/@analogjs/vite-plugin-angular" target="_blank">إضافة Vite التي يوفّرها AnalogJS لـ Angular</a> اعتماد Angular مع مشروع أو إطار عمل يستخدم Vite أو مبنيٍّ عليها. وقد يشمل ذلك تطوير مشروع Angular وبناءه باستخدام Vite مباشرة، أو إضافة Angular إلى مشروع أو مسار بناء قائم. ومن أمثلة ذلك دمج مكوّنات واجهة مستخدم من Angular في موقع توثيق باستخدام <a href="https://analogjs.org/docs/packages/astro-angular/overview" target="_blank">Astro وStarlight</a>.</p>
+<p>يمكنك معرفة المزيد عن AnalogJS وكيفية استخدام الإضافة من <a href="https://analogjs.org/docs/packages/vite-plugin-angular/overview" target="_blank">صفحة التوثيق</a> الخاصة بها.</p>

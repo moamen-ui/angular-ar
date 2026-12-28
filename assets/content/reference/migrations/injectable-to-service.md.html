@@ -1,0 +1,89 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">الترحيل من <code>@Injectable</code> إلى <code>@Service</code></h1>
+  </div>
+    </header>
+    <p>يحوّل مخطط التوليد (schematic) هذا أصناف (classes) <a href="api/core/Injectable"><code>@Injectable</code></a> المؤهلة إلى المزخرِف (decorator) <a href="api/core/Service"><code>@Service</code></a>، وهو اختصار مريح لـ <code>@Injectable({providedIn: &#39;root&#39;})</code>.
+وهو متاح بدءًا من الإصدار v22.1، ولا يرحّل إلا الأصناف التي يُعدّ ترحيلها آمنًا.</p>
+<p>شغّل المخطط بالأمر التالي:</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @angular/core:service</span></span></code></pre>
+  </div><p>الصنف المصرَّح عنه بـ <code>providedIn: &#39;root&#39;</code> يصبح <a href="api/core/Service"><code>@Service</code></a> دون أي خيارات.</p>
+
+  <h4 id="before">
+    <a href="#before" class="docs-anchor" tabindex="-1" aria-label="رابط إلى قبل">قبل</a>
+  </h4>
+  <div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Injectable">Injectable</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Injectable">Injectable</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({providedIn: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'root'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div>
+  <h4 id="after">
+    <a href="#after" class="docs-anchor" tabindex="-1" aria-label="رابط إلى بعد">بعد</a>
+  </h4>
+  <div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div><p>الصنف المصرَّح عنه دون خيارات لا يُوفَّر تلقائيًا، لذا يحافظ الترحيل (migration) على هذا السلوك باستخدام <code>autoProvided: false</code>.
+وتظل مسؤولًا عن إضافته إلى مصفوفة <code>providers</code>، كما كان الحال سابقًا.</p>
+
+  <h4 id="no-options-before">
+    <a href="#no-options-before" class="docs-anchor" tabindex="-1" aria-label="رابط إلى قبل">قبل</a>
+  </h4>
+  <div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Injectable">Injectable</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Injectable">Injectable</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div>
+  <h4 id="no-options-after">
+    <a href="#no-options-after" class="docs-anchor" tabindex="-1" aria-label="رابط إلى بعد">بعد</a>
+  </h4>
+  <div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({autoProvided: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div><p>لمزيد من التفاصيل، انظر <a href="guide/di/creating-and-using-services#opting-out-of-automatic-provisioning">إلغاء التزويد التلقائي</a>.</p>
+
+  <h2 id="configuration-options">
+    <a href="#configuration-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خيارات الإعداد">خيارات الإعداد</a>
+  </h2>
+  
+  <h3 id="--path">
+    <a href="#--path" class="docs-anchor" tabindex="-1" aria-label="رابط إلى --path"><code>--path</code></a>
+  </h3>
+  <p>افتراضيًا، يحدّث الترحيل مساحة عمل (workspace) Angular CLI بأكملها، بما في ذلك ملفات الاختبار.
+ويمكنك باستخدام هذا الخيار حصر الترحيل في مجلد فرعي محدد.</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @angular/core:service</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --path</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> src/app/sub-component</span></span></code></pre>
+  </div>
+  <h2 id="limitations">
+    <a href="#limitations" class="docs-anchor" tabindex="-1" aria-label="رابط إلى القيود">القيود</a>
+  </h2>
+  <p>لتجنّب إدخال أعطال إلى تطبيقك، يتخطى المخطط الصنف في الحالات التالية:</p>
+
+  <ul class="docs-list">
+    <li>إذا كانت الدالة البانية للصنف، أو لأقرب صنف أب له يعرّف دالة بانية في شيفرتك المصدرية، تحقن (inject) تبعيات (dependencies).</li>
+<li>إذا كان المزخرِف <a href="api/core/Injectable"><code>@Injectable</code></a> يتلقى أي خيار غير <code>providedIn</code>.</li>
+<li>إذا كانت قيمة الخيار <code>providedIn</code> أي شيء غير <code>&#39;root&#39;</code>.</li>
+
+  </ul>
+  <p>عندما يُرحَّل كل <a href="api/core/Injectable"><code>@Injectable</code></a> في ملف، يزيل الترحيل استيراد <a href="api/core/Injectable"><code>Injectable</code></a>.
+أما الملف الذي يحوي أصنافًا مُرحَّلة وأخرى متخطاة فيحتفظ بالاستيرادين معًا.</p>
+<p>إذا أبلغ الترحيل بأنه لم يعثر على أي ملفات لترحيلها، فهو لم يغيّر أي ملف.
+فإما أنه لم يجد صنف <a href="api/core/Injectable"><code>@Injectable</code></a> يمكنه تحويله، وإما أن الشيفرة مُرحَّلة بالفعل.
+ويُعدّ الحقن عبر الدالة البانية السبب الأكثر شيوعًا للتخطي، ويمكنك تشغيل <a href="reference/migrations/inject-function">الترحيل إلى الدالة <code>inject</code></a> أولًا، ثم تشغيل هذا الترحيل مرة أخرى.</p>

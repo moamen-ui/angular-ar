@@ -1,0 +1,561 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">انتقالات الرسوم المتحركة ومشغّلاتها</h1>
+  </div>
+    </header>
+    
+      <div class="docs-alert docs-alert-important">
+        <p><strong>مهم:</strong> حزمة <code>@angular/animations</code> أصبحت الآن مهملة (deprecated). يوصي فريق Angular باستخدام CSS الأصلية مع <code>animate.enter</code> و<code>animate.leave</code> للرسوم المتحركة في كل الشيفرة الجديدة. تعرّف على المزيد في <a href="guide/animations">دليل الرسوم المتحركة</a> الجديد الخاص بالدخول والخروج. راجع أيضًا <a href="guide/animations/migration">الترحيل من حزمة الرسوم المتحركة في Angular</a> لتعرف كيف تبدأ الترحيل إلى رسوم CSS المتحركة الخالصة في تطبيقاتك.</p>
+      </div>
+      <p>يتعمّق هذا الدليل في حالات الانتقال الخاصة مثل محرف البدل <code>*</code> و<code>void</code>. ويوضح أيضًا كيف تُستخدم هذه الحالات للعناصر التي تدخل إلى العرض (view) أو تغادره.
+ويستكشف هذا القسم أيضًا المشغّلات المتعددة للرسوم المتحركة، ودوال رد نداء الرسوم المتحركة، والتحريك القائم على التسلسل باستخدام الإطارات الرئيسية (keyframes).</p>
+
+  <h2 id="predefined-states-and-wildcard-matching">
+    <a href="#predefined-states-and-wildcard-matching" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الحالات المعرّفة مسبقًا والمطابقة بمحرف البدل">الحالات المعرّفة مسبقًا والمطابقة بمحرف البدل</a>
+  </h2>
+  <p>في Angular، يمكن تعريف حالات الانتقال صراحةً عبر الدالة <a href="api/animations/state"><code>state()</code></a>، أو باستخدام محرف البدل المعرّف مسبقًا <code>*</code> والحالة <code>void</code>.</p>
+
+  <h3 id="wildcard-state">
+    <a href="#wildcard-state" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حالة محرف البدل">حالة محرف البدل</a>
+  </h3>
+  <p>تطابق النجمة <code>*</code> أو <em>محرف البدل</em> (wildcard) أي حالة للرسوم المتحركة.
+ويفيد ذلك في تعريف انتقالات تنطبق بغض النظر عن الحالة الابتدائية لعنصر HTML أو حالته النهائية.</p>
+<p>على سبيل المثال، ينطبق الانتقال <code>open =&gt; *</code> عندما تتغير حالة العنصر من open إلى أي حالة أخرى.</p>
+<img alt="تعابير حالة محرف البدل" src="assets/images/guide/animations/wildcard-state-500.png"><p>فيما يلي عينة شيفرة أخرى تستخدم حالة محرف البدل مع المثال السابق الذي يستخدم الحالتين <code>open</code> و<code>closed</code>.
+فبدلًا من تعريف كل زوج انتقال من حالة إلى حالة، يستغرق أي انتقال إلى <code>closed</code> ثانية واحدة، ويستغرق أي انتقال إلى <code>open</code> 0.5 ثانية.</p>
+<p>يتيح هذا إضافة حالات جديدة دون الحاجة إلى تضمين انتقالات منفصلة لكل منها.</p>
+<div class="docs-code" path="adev/src/content/examples/animations/src/app/open-close.ts" header="open-close.ts">
+    <div class="docs-code-header"><h3>open-close.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animations</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  trigger</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'openClose'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // ...</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    state</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">      'open'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        height: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'200px'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        opacity: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        backgroundColor: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'yellow'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    state</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">      'closed'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        height: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'100px'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        opacity: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0.8</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        backgroundColor: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'blue'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'* =&gt; closed'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'1s'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)]),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'* =&gt; open'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'0.5s'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span></code></pre>
+  </div><p>استخدم صيغة السهم المزدوج لتحديد الانتقالات من حالة إلى حالة في كلا الاتجاهين.</p>
+<div class="docs-code" path="adev/src/content/examples/animations/src/app/open-close.ts" header="open-close.ts">
+    <div class="docs-code-header"><h3>open-close.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'open &lt;=&gt; closed'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'0.5s'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)]),</span></span></code></pre>
+  </div>
+  <h3 id="use-wildcard-state-with-multiple-transition-states">
+    <a href="#use-wildcard-state-with-multiple-transition-states" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام حالة محرف البدل مع حالات انتقال متعددة">استخدام حالة محرف البدل مع حالات انتقال متعددة</a>
+  </h3>
+  <p>في مثال الزر ذي الحالتين، لا تفيد حالة محرف البدل كثيرًا لوجود حالتين ممكنتين فقط، هما <code>open</code> و<code>closed</code>.
+استخدم عمومًا حالات محرف البدل عندما يكون للعنصر عدة حالات محتملة يمكنه الانتقال إليها.
+فإذا كان بإمكان الزر الانتقال من <code>open</code> إلى <code>closed</code> أو إلى شيء مثل <code>inProgress</code>، فقد يقلل استخدام حالة محرف البدل مقدار الشيفرة المطلوبة.</p>
+<img alt="حالة محرف البدل مع 3 حالات" src="assets/images/guide/animations/wildcard-3-states.png"><div class="docs-code" path="adev/src/content/examples/animations/src/app/open-close.ts" header="open-close.ts">
+    <div class="docs-code-header"><h3>open-close.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animations</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  trigger</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'openClose'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // ...</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    state</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">      'open'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        height: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'200px'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        opacity: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        backgroundColor: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'yellow'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    state</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">      'closed'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        height: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'100px'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        opacity: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0.8</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        backgroundColor: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'blue'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'open =&gt; closed'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'1s'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)]),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'closed =&gt; open'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'0.5s'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)]),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'* =&gt; closed'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'1s'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)]),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'* =&gt; open'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'0.5s'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)]),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'open &lt;=&gt; closed'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'0.5s'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)]),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'* =&gt; open'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'1s'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({opacity: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'*'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}))]),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'* =&gt; *'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'1s'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)]),</span></span></code></pre>
+  </div><p>ينطبق الانتقال <code>* =&gt; *</code> عند حدوث أي تغيير بين حالتين.</p>
+<p>تُطابَق الانتقالات بالترتيب الذي عُرِّفت به.
+لذا يمكنك تطبيق انتقالات أخرى فوق الانتقال <code>* =&gt; *</code>.
+على سبيل المثال، عرّف تغييرات أنماط أو رسومًا متحركة تنطبق على <code>open =&gt; closed</code> فقط، ثم استخدم <code>* =&gt; *</code> كخيار احتياطي لأزواج الحالات التي لم تُذكر على وجه التحديد.</p>
+<p>ولفعل ذلك، ضع الانتقالات الأكثر تحديدًا <em>قبل</em> <code>* =&gt; *</code>.</p>
+
+  <h3 id="use-wildcards-with-styles">
+    <a href="#use-wildcards-with-styles" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام محارف البدل مع الأنماط">استخدام محارف البدل مع الأنماط</a>
+  </h3>
+  <p>استخدم محرف البدل <code>*</code> مع نمط لإخبار الرسوم المتحركة باستخدام قيمة النمط الحالية أيًّا كانت، والتحريك بها.
+محرف البدل قيمة احتياطية تُستخدم إذا لم تكن الحالة الجاري تحريكها معرَّفة داخل المشغّل.</p>
+<div class="docs-code" path="adev/src/content/examples/animations/src/app/open-close.ts" header="open-close.ts">
+    <div class="docs-code-header"><h3>open-close.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'* =&gt; open'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'1s'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({opacity: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'*'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}))]),</span></span></code></pre>
+  </div>
+  <h3 id="void-state">
+    <a href="#void-state" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حالة void">حالة void</a>
+  </h3>
+  <p>استخدم الحالة <code>void</code> لضبط انتقالات عنصر يدخل إلى صفحة أو يغادرها.
+راجع <a href="guide/legacy-animations/transition-and-triggers#aliases-enter-and-leave">تحريك الدخول إلى العرض والخروج منه</a>.</p>
+
+  <h3 id="combine-wildcard-and-void-states">
+    <a href="#combine-wildcard-and-void-states" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الجمع بين حالتي محرف البدل وvoid">الجمع بين حالتي محرف البدل وvoid</a>
+  </h3>
+  <p>اجمع بين حالتي محرف البدل و<code>void</code> في انتقال لتشغيل الرسوم المتحركة عند دخول الصفحة ومغادرتها:</p>
+
+  <ul class="docs-list">
+    <li>ينطبق الانتقال <code>* =&gt; void</code> عندما يغادر العنصر العرض، بغض النظر عن حالته قبل مغادرته</li>
+<li>ينطبق الانتقال <code>void =&gt; *</code> عندما يدخل العنصر العرض، بغض النظر عن الحالة التي يتخذها عند دخوله</li>
+<li>تطابق حالة محرف البدل <code>*</code> <em>أي</em> حالة، بما فيها <code>void</code></li>
+
+  </ul>
+  
+  <h2 id="animate-entering-and-leaving-a-view">
+    <a href="#animate-entering-and-leaving-a-view" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تحريك الدخول إلى العرض والخروج منه">تحريك الدخول إلى العرض والخروج منه</a>
+  </h2>
+  <p>يوضح هذا القسم كيفية تحريك العناصر التي تدخل الصفحة أو تغادرها.</p>
+<p>أضف سلوكًا جديدًا:</p>
+
+  <ul class="docs-list">
+    <li>عندما تضيف بطلًا إلى قائمة الأبطال، يبدو كأنه يطير إلى الصفحة من اليسار</li>
+<li>عندما تزيل بطلًا من القائمة، يبدو كأنه يطير خارجًا إلى اليمين</li>
+
+  </ul>
+  <div class="docs-code" path="adev/src/content/examples/animations/src/app/hero-list-enter-leave.ts" header="hero-list-enter-leave.ts">
+    <div class="docs-code-header"><h3>hero-list-enter-leave.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animations</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  trigger</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'flyInOut'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    state</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'in'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({transform: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'translateX(0)'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'void =&gt; *'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({transform: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'translateX(-100%)'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}), </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">100</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)]),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'* =&gt; void'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">100</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({transform: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'translateX(100%)'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}))]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span></code></pre>
+  </div><p>في الشيفرة السابقة، طبّقت الحالة <code>void</code> عندما لا يكون عنصر HTML مرفقًا بأي عرض.</p>
+
+  <h2 id="aliases-enter-and-leave">
+    <a href="#aliases-enter-and-leave" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الاسمان المستعاران :enter و:leave">الاسمان المستعاران :enter و:leave</a>
+  </h2>
+  <p><code>:enter</code> و<code>:leave</code> اسمان مستعاران للانتقالين <code>void =&gt; *</code> و<code>* =&gt; void</code>.
+وتستخدم هذه الأسماء المستعارة عدة دوال للرسوم المتحركة.</p>
+<div class="docs-code" hidecopy="true">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ( </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">':enter'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [ … ] ); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// alias for void =&gt; *</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ( </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">':leave'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [ … ] ); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// alias for * =&gt; void</span></span></code></pre>
+  </div><p>من الأصعب استهداف عنصر يدخل إلى العرض لأنه لم يصبح بعد في DOM.
+استخدم الاسمين المستعارين <code>:enter</code> و<code>:leave</code> لاستهداف عناصر HTML التي تُدرج في العرض أو تُزال منه.</p>
+
+  <h3 id="use-ngif-and-ngfor-with-enter-and-leave">
+    <a href="#use-ngif-and-ngfor-with-enter-and-leave" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام *ngIf و*ngFor مع :enter و:leave">استخدام <code>*ngIf</code> و<code>*ngFor</code> مع :enter و:leave</a>
+  </h3>
+  <p>يعمل الانتقال <code>:enter</code> عند وضع أي عروض <code>*ngIf</code> أو <code>*ngFor</code> على الصفحة، ويعمل <code>:leave</code> عند إزالة تلك العروض من الصفحة.</p>
+
+      <div class="docs-alert docs-alert-important">
+        <p><strong>مهم:</strong> قد تكون سلوكيات الدخول والخروج مربكة أحيانًا.
+كقاعدة عامة، اعتبر أن أي عنصر يضيفه Angular إلى DOM يمر عبر الانتقال <code>:enter</code>. أما الانتقال <code>:leave</code> فلا تمر به إلا العناصر التي يزيلها Angular من DOM مباشرةً. على سبيل المثال، يُزال عرض عنصر من DOM لأن العنصر الأب له يُزال من DOM.</p>
+      </div>
+      <p>يحتوي هذا المثال على مشغّل خاص لرسوم الدخول والخروج المتحركة يسمى <code>myInsertRemoveTrigger</code>.
+ويحتوي قالب (template) HTML على الشيفرة التالية.</p>
+<div class="docs-code" path="adev/src/content/examples/animations/src/app/insert-remove.html" header="insert-remove.html">
+    <div class="docs-code-header"><h3>insert-remove.html</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (isShown) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> @myInsertRemoveTrigger</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"insert-remove-container"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;The box is inserted&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>في ملف المكوّن (component)، يعيّن الانتقال <code>:enter</code> عتامة (opacity) أولية قيمتها 0. ثم يحرّك العنصر لتغيير تلك العتامة إلى 1 أثناء إدراج العنصر في العرض.</p>
+<div class="docs-code" path="adev/src/content/examples/animations/src/app/insert-remove.ts" header="insert-remove.ts">
+    <div class="docs-code-header"><h3>insert-remove.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">trigger</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'myInsertRemoveTrigger'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">':enter'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({opacity: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}), </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'100ms'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({opacity: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}))]),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">':leave'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'100ms'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({opacity: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}))]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]),</span></span></code></pre>
+  </div><p>لاحظ أن هذا المثال لا يحتاج إلى استخدام <a href="api/animations/state"><code>state()</code></a>.</p>
+
+  <h2 id="transition-increment-and-decrement">
+    <a href="#transition-increment-and-decrement" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الانتقالان :increment و:decrement">الانتقالان :increment و:decrement</a>
+  </h2>
+  <p>تقبل الدالة <a href="api/animations/transition"><code>transition()</code></a> قيم محدِّدات أخرى، هي <code>:increment</code> و<code>:decrement</code>.
+استخدمهما لبدء انتقال عند ارتفاع قيمة رقمية أو انخفاضها.</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> يستخدم المثال التالي الدالتين <a href="api/animations/query"><code>query()</code></a> و<a href="api/animations/stagger"><code>stagger()</code></a>.
+لمزيد من المعلومات عن هاتين الدالتين، راجع صفحة <a href="guide/legacy-animations/complex-sequences">التسلسلات المعقدة</a>.</p>
+      </div>
+      <div class="docs-code" path="adev/src/content/examples/animations/src/app/hero-list-page.ts" header="hero-list-page.ts">
+    <div class="docs-code-header"><h3>hero-list-page.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">trigger</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'filterAnimation'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">':enter, * =&gt; 0, * =&gt; -1'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, []),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">':increment'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    query</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">      ':enter'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">        style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({opacity: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, width: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">        </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/animations/stagger">stagger</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">50</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'300ms ease-out'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({opacity: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, width: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'*'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}))]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      ],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      {optional: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">},</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ]),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">':decrement'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    query</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">':leave'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/animations/stagger">stagger</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">50</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'300ms ease-out'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({opacity: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, width: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}))])]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]),</span></span></code></pre>
+  </div>
+  <h2 id="boolean-values-in-transitions">
+    <a href="#boolean-values-in-transitions" class="docs-anchor" tabindex="-1" aria-label="رابط إلى القيم المنطقية في الانتقالات">القيم المنطقية في الانتقالات</a>
+  </h2>
+  <p>إذا احتوى مشغّل على قيمة منطقية (Boolean) كقيمة ربط، فيمكن مطابقة هذه القيمة باستخدام تعبير <a href="api/animations/transition"><code>transition()</code></a> يقارن <code>true</code> و<code>false</code>، أو <code>1</code> و<code>0</code>.</p>
+<div class="docs-code" path="adev/src/content/examples/animations/src/app/open-close.2.html" header="open-close.html">
+    <div class="docs-code-header"><h3>open-close.html</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [@openClose]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"isOpen ? true : false"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"open-close-container"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>في مقتطف الشيفرة أعلاه، يربط قالب HTML عنصر <code>&lt;div&gt;</code> بمشغّل اسمه <code>openClose</code> بتعبير حالة هو <code>isOpen</code>، وبقيمتين ممكنتين هما <code>true</code> و<code>false</code>.
+هذا النمط بديل لممارسة إنشاء حالتين مسمّيتين مثل <code>open</code> و<code>close</code>.</p>
+<p>داخل البيانات الوصفية لـ <a href="api/core/Component"><code>@Component</code></a> تحت الخاصية <code>animations:</code>، عندما تُقيَّم الحالة بأنها <code>true</code>، يكون ارتفاع عنصر HTML المرتبط نمط محرف البدل أو الافتراضي.
+وفي هذه الحالة، تستخدم الرسوم المتحركة أي ارتفاع كان للعنصر قبل أن تبدأ.
+وعندما يكون العنصر <code>closed</code>، يُحرَّك إلى ارتفاع قيمته 0، مما يجعله غير مرئي.</p>
+<div class="docs-code" path="adev/src/content/examples/animations/src/app/open-close.2.ts" header="open-close.ts">
+    <div class="docs-code-header"><h3>open-close.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animations</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  trigger</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'openClose'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    state</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'true'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({height: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'*'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    state</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'false'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({height: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'0px'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'false &lt;=&gt; true'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">500</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span></code></pre>
+  </div>
+  <h2 id="multiple-animation-triggers">
+    <a href="#multiple-animation-triggers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مشغّلات رسوم متحركة متعددة">مشغّلات رسوم متحركة متعددة</a>
+  </h2>
+  <p>يمكنك تعريف أكثر من مشغّل رسوم متحركة لمكوّن واحد.
+أرفق مشغّلات الرسوم المتحركة بعناصر مختلفة، وستؤثر علاقات الأب والابن بين العناصر في كيفية تشغيل الرسوم المتحركة وتوقيتها.</p>
+
+  <h3 id="parent-child-animations">
+    <a href="#parent-child-animations" class="docs-anchor" tabindex="-1" aria-label="رابط إلى رسوم الأب والابن المتحركة">رسوم الأب والابن المتحركة</a>
+  </h3>
+  <p>في كل مرة تُشغَّل فيها رسوم متحركة في Angular، تحصل رسوم الأب المتحركة دائمًا على الأولوية وتُحجب رسوم الأبناء.
+ولكي تعمل رسوم ابن متحركة، يجب أن تستعلم رسوم الأب عن كل عنصر يحتوي على رسوم أبناء، ثم تسمح بتشغيلها باستخدام الدالة <a href="api/animations/animateChild"><code>animateChild()</code></a>.</p>
+
+  <h4 id="disable-an-animation-on-an-html-element">
+    <a href="#disable-an-animation-on-an-html-element" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعطيل الرسوم المتحركة على عنصر HTML">تعطيل الرسوم المتحركة على عنصر HTML</a>
+  </h4>
+  <p>يمكن وضع ربط خاص للتحكم في الرسوم المتحركة يسمى <code>@.disabled</code> على عنصر HTML لإيقاف الرسوم المتحركة على ذلك العنصر وعلى أي عناصر متداخلة فيه.
+وعندما تكون قيمته true، يمنع الربط <code>@.disabled</code> عرض جميع الرسوم المتحركة.</p>
+<p>توضح عينة الشيفرة التالية كيفية استخدام هذه الميزة.</p>
+<div class="docs-code-multifile" style="display: none">
+    <div class="docs-code" path="adev/src/content/examples/animations/src/app/open-close.4.html" header="open-close.html">
+    <div class="docs-code-header"><h3>open-close.html</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [@.disabled]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"isDisabled"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [@childAnimation]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"isOpen ? 'open' : 'closed'"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"open-close-container"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;The box is now {{ isOpen </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'Open'</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> :</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'Closed'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> }}!&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><div class="docs-code" path="adev/src/content/examples/animations/src/app/open-close.4.ts" header="open-close.ts">
+    <div class="docs-code-header"><h3>open-close.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  animations: [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    trigger</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'childAnimation'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">      // ...</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> OpenCloseChild</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  isDisabled</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  isOpen</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+    </div><p>عندما تكون قيمة الربط <code>@.disabled</code> هي true، لا ينطلق المشغّل <code>@childAnimation</code>.</p>
+<p>عندما تُوقَف الرسوم المتحركة على عنصر داخل قالب HTML باستخدام ربط المضيف <code>@.disabled</code>، تتوقف الرسوم المتحركة على جميع العناصر الداخلية أيضًا.
+ولا يمكنك إيقاف عدة رسوم متحركة على عنصر واحد بشكل انتقائي.<!-- vale off --></p>
+<p>ومع ذلك، يمكن تشغيل رسوم أبناء متحركة انتقائيًا على أب معطَّل بإحدى الطرق التالية:</p>
+
+  <ul class="docs-list">
+    <li>يمكن لرسوم الأب المتحركة استخدام الدالة <a href="api/animations/query"><code>query()</code></a> لجمع العناصر الداخلية الموجودة في مناطق معطَّلة من قالب HTML.
+ويمكن لتلك العناصر أن تتحرك رغم ذلك.</li>
+
+  </ul>
+  <!-- vale on -->
+  <ul class="docs-list">
+    <li>يمكن للأب الاستعلام عن رسوم ابن متحركة ثم تحريكها لاحقًا باستخدام الدالة <a href="api/animations/animateChild"><code>animateChild()</code></a></li>
+
+  </ul>
+  
+  <h4 id="disable-all-animations">
+    <a href="#disable-all-animations" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعطيل جميع الرسوم المتحركة">تعطيل جميع الرسوم المتحركة</a>
+  </h4>
+  <p>لإيقاف جميع الرسوم المتحركة في تطبيق Angular، ضع ربط المضيف <code>@.disabled</code> على مكوّن Angular الأعلى مستوى.</p>
+<div class="docs-code" path="adev/src/content/examples/animations/src/app/app.ts" header="app.ts">
+    <div class="docs-code-header"><h3>app.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-root'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  templateUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app.html'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  styleUrls: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app.css'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  imports: [</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/RouterLink">RouterLink</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/RouterOutlet">RouterOutlet</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  animations: [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    slideInAnimation,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AppComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  @</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/HostBinding">HostBinding</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'@.disabled'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  public</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> animationsDisabled</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> يفيد تعطيل الرسوم المتحركة على مستوى التطبيق كله أثناء الاختبار من طرف إلى طرف (E2E).</p>
+      </div>
+      
+  <h2 id="animation-callbacks">
+    <a href="#animation-callbacks" class="docs-anchor" tabindex="-1" aria-label="رابط إلى دوال رد نداء الرسوم المتحركة">دوال رد نداء الرسوم المتحركة</a>
+  </h2>
+  <p>تُصدر دالة الرسوم المتحركة <a href="api/animations/trigger"><code>trigger()</code></a> <em>دوال رد نداء</em> (callbacks) عند بدئها وعند انتهائها.
+يعرض المثال التالي مكوّنًا يحتوي على المشغّل <code>openClose</code>.</p>
+<div class="docs-code" path="adev/src/content/examples/animations/src/app/open-close.ts" header="open-close.ts">
+    <div class="docs-code-header"><h3>open-close.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-open-close'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  animations: [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    trigger</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'openClose'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">      // ...</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  templateUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'open-close.html'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  styleUrls: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'open-close.css'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> OpenClose</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  onAnimationEvent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">event</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/animations/AnimationEvent">AnimationEvent</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>في قالب HTML، يُمرَّر حدث الرسوم المتحركة عبر <code>$event</code>، على صورة <code>@triggerName.start</code> و<code>@triggerName.done</code>، حيث <code>triggerName</code> هو اسم المشغّل المستخدم.
+في هذا المثال، يظهر المشغّل <code>openClose</code> كما يلي.</p>
+<div class="docs-code" path="adev/src/content/examples/animations/src/app/open-close.3.html" header="open-close.html">
+    <div class="docs-code-header"><h3>open-close.html</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  [@openClose]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"isOpen ? 'open' : 'closed'"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  (@openClose.start)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"onAnimationEvent($event)"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  (@openClose.done)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"onAnimationEvent($event)"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"open-close-container"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>من الاستخدامات المحتملة لدوال رد نداء الرسوم المتحركة التغطية على استدعاء API بطيء، مثل البحث في قاعدة بيانات.
+على سبيل المثال، يمكن إعداد زر <strong>InProgress</strong> ليكون له رسم متحرك متكرر خاص به ريثما تنتهي عملية النظام الخلفي.</p>
+<p>ويمكن استدعاء رسم متحرك آخر عند انتهاء الرسم المتحرك الحالي.
+على سبيل المثال، ينتقل الزر من الحالة <code>inProgress</code> إلى الحالة <code>closed</code> عند اكتمال استدعاء API.</p>
+<p>يمكن للرسوم المتحركة أن تجعل المستخدم النهائي <em>يشعر</em> بأن العملية أسرع، حتى وإن لم تكن كذلك.</p>
+<p>يمكن أن تكون دوال رد النداء أداة لتصحيح الأخطاء، مثلًا بالاقتران مع <code>console.warn()</code> لعرض تقدم التطبيق في وحدة تحكم JavaScript للمطورين في المتصفح.
+ينشئ مقتطف الشيفرة التالي مخرجات سجل في وحدة التحكم للمثال الأصلي، وهو زر له الحالتان <code>open</code> و<code>closed</code>.</p>
+<div class="docs-code" path="adev/src/content/examples/animations/src/app/open-close.ts" header="open-close.ts">
+    <div class="docs-code-header"><h3>open-close.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> OpenClose</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  onAnimationEvent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">event</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/animations/AnimationEvent">AnimationEvent</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // openClose is trigger name in this example</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">warn</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`Animation Trigger: ${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">event</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">triggerName</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // phaseName is "start" or "done"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">warn</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`Phase: ${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">event</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">phaseName</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // in our example, totalTime is 1000 (number of milliseconds in a second)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">warn</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`Total time: ${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">event</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">totalTime</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // in our example, fromState is either "open" or "closed"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">warn</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`From: ${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">event</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">fromState</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // in our example, toState either "open" or "closed"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">warn</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`To: ${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">event</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">toState</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // the HTML element itself, the button in this case</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">warn</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`Element: ${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">event</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">element</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h2 id="keyframes">
+    <a href="#keyframes" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الإطارات الرئيسية">الإطارات الرئيسية</a>
+  </h2>
+  <p>لإنشاء رسم متحرك بعدة خطوات تُنفَّذ بالتتابع، استخدم <em>الإطارات الرئيسية</em>.</p>
+<p>تتيح الدالة <a href="api/animations/keyframes"><code>keyframes()</code></a> في Angular إجراء عدة تغييرات على الأنماط داخل مقطع توقيت واحد.
+على سبيل المثال، يمكن للزر، بدلًا من التلاشي، أن يغير لونه عدة مرات خلال مدة واحدة طولها ثانيتان.</p>
+<img alt="الإطارات الرئيسية" src="assets/images/guide/animations/keyframes-500.png"><p>قد تبدو شيفرة تغيير اللون هذا على النحو التالي.</p>
+<div class="docs-code" path="adev/src/content/examples/animations/src/app/status-slider.ts" header="status-slider.ts">
+    <div class="docs-code-header"><h3>status-slider.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'* =&gt; active'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    '2s'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    keyframes</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">([</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({backgroundColor: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'blue'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({backgroundColor: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'red'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({backgroundColor: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'orange'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ),</span></span></code></pre>
+  </div>
+  <h3 id="offset">
+    <a href="#offset" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الإزاحة (Offset)">الإزاحة (Offset)</a>
+  </h3>
+  <p>تتضمن الإطارات الرئيسية <code>offset</code> يحدد النقطة التي يحدث عندها كل تغيير في النمط أثناء الرسوم المتحركة.
+الإزاحات قياسات نسبية من صفر إلى واحد، تشير إلى بداية الرسوم المتحركة ونهايتها. ويجب تطبيقها على كل خطوة من خطوات الإطارات الرئيسية إذا استُخدمت مرة واحدة على الأقل.</p>
+<p>تعريف الإزاحات للإطارات الرئيسية اختياري.
+فإذا أغفلتها، تُعيَّن تلقائيًا إزاحات متباعدة بالتساوي.
+على سبيل المثال، تحصل ثلاثة إطارات رئيسية دون إزاحات معرّفة مسبقًا على الإزاحات 0 و0.5 و1.
+وقد يبدو تحديد إزاحة قيمتها 0.8 للانتقال الأوسط في المثال السابق كما يلي.</p>
+<img alt="الإطارات الرئيسية مع الإزاحة" src="assets/images/guide/animations/keyframes-offset-500.png"><p>وستكون الشيفرة مع تحديد الإزاحات كما يلي.</p>
+<div class="docs-code" path="adev/src/content/examples/animations/src/app/status-slider.ts" header="status-slider.ts">
+    <div class="docs-code-header"><h3>status-slider.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'* =&gt; active'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    '2s'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    keyframes</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">([</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({backgroundColor: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'blue'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, offset: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({backgroundColor: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'red'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, offset: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0.8</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({backgroundColor: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'#754600'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, offset: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1.0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'* =&gt; inactive'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    '2s'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    keyframes</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">([</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({backgroundColor: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'#754600'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, offset: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({backgroundColor: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'red'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, offset: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0.2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({backgroundColor: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'blue'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, offset: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1.0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]),</span></span></code></pre>
+  </div><p>يمكنك الجمع بين الإطارات الرئيسية و<code>duration</code> و<code>delay</code> و<code>easing</code> داخل رسم متحرك واحد.</p>
+
+  <h3 id="keyframes-with-a-pulsation">
+    <a href="#keyframes-with-a-pulsation" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الإطارات الرئيسية مع النبض">الإطارات الرئيسية مع النبض</a>
+  </h3>
+  <p>استخدم الإطارات الرئيسية لإنشاء تأثير نبض في رسومك المتحركة بتعريف أنماط عند إزاحات محددة على امتداد الرسم المتحرك.</p>
+<p>إليك مثالًا على استخدام الإطارات الرئيسية لإنشاء تأثير نبض:</p>
+
+  <ul class="docs-list">
+    <li>الحالتان الأصليتان <code>open</code> و<code>closed</code>، مع التغييرات الأصلية في الارتفاع واللون والعتامة، التي تحدث خلال إطار زمني طوله ثانية واحدة</li>
+<li>تسلسل إطارات رئيسية مُدرج في المنتصف يجعل الزر يبدو كأنه ينبض بشكل غير منتظم خلال الإطار الزمني نفسه البالغ ثانية واحدة</li>
+
+  </ul>
+  <img alt="الإطارات الرئيسية مع نبض غير منتظم" src="assets/images/guide/animations/keyframes-pulsation.png"><p>قد يبدو مقتطف شيفرة هذا الرسم المتحرك على النحو التالي.</p>
+<div class="docs-code" path="adev/src/content/examples/animations/src/app/open-close.1.ts" header="open-close.ts">
+    <div class="docs-code-header"><h3>open-close.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">trigger</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'openClose'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  state</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    'open'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      height: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'200px'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      opacity: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      backgroundColor: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'yellow'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  state</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    'close'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      height: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'100px'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      opacity: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0.5</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      backgroundColor: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'green'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ),</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // ...</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'* =&gt; *'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">      '1s'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      keyframes</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">([</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">        style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({opacity: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0.1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, offset: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0.1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">        style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({opacity: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0.6</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, offset: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0.2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">        style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({opacity: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, offset: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0.5</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">        style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({opacity: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0.2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, offset: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0.7</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      ]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]),</span></span></code></pre>
+  </div>
+  <h3 id="animatable-properties-and-units">
+    <a href="#animatable-properties-and-units" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الخصائص القابلة للتحريك والوحدات">الخصائص القابلة للتحريك والوحدات</a>
+  </h3>
+  <p>بُنيت رسوم Angular المتحركة فوق رسوم الويب المتحركة، لذا يمكنك تحريك أي خاصية يعدّها المتصفح قابلة للتحريك.
+ويشمل ذلك المواضع والأحجام والتحويلات والألوان والحدود وغير ذلك.
+وتحتفظ W3C بقائمة بالخصائص القابلة للتحريك في صفحة <a href="https://www.w3.org/TR/css-transitions-1" target="_blank">CSS Transitions</a>.</p>
+<p>بالنسبة إلى الخصائص ذات القيمة الرقمية، عرّف وحدة بتقديم القيمة كسلسلة نصية بين علامتي اقتباس، مع اللاحقة المناسبة:</p>
+
+  <ul class="docs-list">
+    <li><p>50 بكسل:
+<code>&#39;50px&#39;</code></p>
+</li>
+<li><p>حجم خط نسبي:
+<code>&#39;3em&#39;</code></p>
+</li>
+<li><p>نسبة مئوية:
+<code>&#39;100%&#39;</code></p>
+</li>
+
+  </ul>
+  <p>يمكنك أيضًا تقديم القيمة كرقم. وفي هذه الحالة يفترض Angular وحدة افتراضية هي البكسل، أي <code>px</code>.
+فالتعبير عن 50 بكسل بالقيمة <code>50</code> يماثل قولك <code>&#39;50px&#39;</code>.</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> أما السلسلة النصية <code>&quot;50&quot;</code> فلا تُعد صالحة).</p>
+      </div>
+      
+  <h3 id="automatic-property-calculation-with-wildcards">
+    <a href="#automatic-property-calculation-with-wildcards" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الحساب التلقائي للخصائص باستخدام محارف البدل">الحساب التلقائي للخصائص باستخدام محارف البدل</a>
+  </h3>
+  <p>أحيانًا لا تُعرف قيمة خاصية نمط الأبعاد إلا في وقت التشغيل.
+على سبيل المثال، كثيرًا ما يعتمد عرض العناصر وارتفاعها على محتواها أو على حجم الشاشة.
+وغالبًا ما يكون تحريك هذه الخصائص باستخدام CSS صعبًا.</p>
+<p>في هذه الحالات، يمكنك استخدام قيمة خاصة هي محرف البدل <code>*</code> ضمن <a href="api/animations/style"><code>style()</code></a>. تُحسب قيمة خاصية النمط تلك في وقت التشغيل ثم تُدرج في الرسم المتحرك.</p>
+<p>يحتوي المثال التالي على مشغّل اسمه <code>shrinkOut</code>، يُستخدم عندما يغادر عنصر HTML الصفحة.
+يأخذ الرسم المتحرك أي ارتفاع للعنصر قبل مغادرته، ويحرّكه من ذلك الارتفاع إلى الصفر.</p>
+<div class="docs-code" path="adev/src/content/examples/animations/src/app/hero-list-auto.ts" header="hero-list-auto.ts">
+    <div class="docs-code-header"><h3>hero-list-auto.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animations</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  trigger</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'shrinkOut'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    state</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'in'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({height: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'*'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'* =&gt; void'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({height: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'*'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}), </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">250</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({height: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}))]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span></code></pre>
+  </div>
+  <h3 id="keyframes-summary">
+    <a href="#keyframes-summary" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ملخص الإطارات الرئيسية">ملخص الإطارات الرئيسية</a>
+  </h3>
+  <p>تتيح لك الدالة <a href="api/animations/keyframes"><code>keyframes()</code></a> في Angular تحديد عدة أنماط وسيطة داخل انتقال واحد. ويمكن استخدام <code>offset</code> اختياري لتعريف النقطة التي يحدث عندها كل تغيير في النمط أثناء الرسم المتحرك.</p>
+
+  <h2 id="more-on-angular-animations">
+    <a href="#more-on-angular-animations" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المزيد عن رسوم Angular المتحركة">المزيد عن رسوم Angular المتحركة</a>
+  </h2>
+  <p>قد يهمك أيضًا ما يلي:</p>
+
+    <nav class="docs-pill-row">
+      
+    <a class="docs-pill" href="guide/legacy-animations">
+      مقدمة إلى رسوم Angular المتحركة
+    </a>
+    
+    <a class="docs-pill" href="guide/legacy-animations/complex-sequences">
+      تسلسلات الرسوم المتحركة المعقدة
+    </a>
+    
+    <a class="docs-pill" href="guide/legacy-animations/reusable-animations">
+      رسوم متحركة قابلة لإعادة الاستخدام
+    </a>
+    
+    <a class="docs-pill" href="guide/routing/route-transition-animations">
+      رسوم انتقال المسارات المتحركة
+    </a>
+    
+    <a class="docs-pill" href="guide/animations/migration">
+      الترحيل إلى رسوم CSS المتحركة الأصلية
+    </a>
+    
+
+    </nav>
+    

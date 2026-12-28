@@ -1,0 +1,291 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">بنية ملفات مساحة العمل والمشروع</h1>
+  </div>
+    </header>
+    <p>تطوّر التطبيقات في سياق مساحة عمل (workspace) خاصة بـ Angular.
+تحتوي مساحة العمل على ملفات مشروع واحد أو أكثر.
+والمشروع (project) هو مجموعة الملفات التي تكوّن تطبيقًا أو مكتبة (library) قابلة للمشاركة.</p>
+<p>يُنشئ أمر <code>ng new</code> في Angular CLI مساحة عمل.</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> new</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> my-project</span></span></code></pre>
+  </div><p>عند تنفيذ هذا الأمر، يثبّت CLI حزم npm الخاصة بـ Angular والتبعيات (dependencies) الأخرى اللازمة في مساحة عمل جديدة، مع تطبيق (application) على مستوى الجذر باسم <em>my-project</em>.</p>
+<p>افتراضيًا، يُنشئ <code>ng new</code> هيكلًا أوليًا لتطبيق على مستوى الجذر في مساحة العمل.
+وهذا الهيكل لتطبيق ترحيبي بسيط جاهز للتشغيل وسهل التعديل.
+يحمل التطبيق الذي على مستوى الجذر اسم مساحة العمل نفسه، وتوجد ملفاته المصدرية في المجلد الفرعي <code>src/</code> من مساحة العمل.</p>
+<p>هذا السلوك الافتراضي مناسب لأسلوب التطوير المعتاد «متعدد المستودعات»، حيث يقع كل تطبيق في مساحة عمل خاصة به.
+ويُنصح المبتدئون والمستخدمون المتوسطون باستخدام <code>ng new</code> لإنشاء مساحة عمل منفصلة لكل تطبيق.</p>
+<p>يدعم Angular أيضًا مساحات العمل التي تضم <a href="#multiple-projects">عدة مشاريع</a>.
+هذا النوع من بيئات التطوير مناسب للمستخدمين المتقدمين الذين يطوّرون مكتبات قابلة للمشاركة،
+وللمؤسسات التي تتبع أسلوب تطوير «المستودع الأحادي» (monorepo)، بمستودع واحد وإعداد عام لجميع مشاريع Angular.</p>
+<p>لإعداد مساحة عمل من نوع monorepo، ينبغي أن تتخطى إنشاء التطبيق الجذري.
+انظر <a href="#multiple-projects">الإعداد لمساحة عمل متعددة المشاريع</a> أدناه.</p>
+
+  <h2 id="workspace-configuration-files">
+    <a href="#workspace-configuration-files" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ملفات إعداد مساحة العمل">ملفات إعداد مساحة العمل</a>
+  </h2>
+  <p>تشترك جميع المشاريع داخل مساحة العمل في <a href="reference/configs/workspace-config">إعداد</a> واحد.
+يحتوي المستوى الأعلى من مساحة العمل على ملفات الإعداد العامة لمساحة العمل، وملفات إعداد التطبيق الذي على مستوى الجذر، ومجلدات فرعية لملفات المصدر والاختبار (test) الخاصة بهذا التطبيق.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">ملفات إعداد مساحة العمل</th>
+<th align="left">الغرض</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>.editorconfig</code></td>
+<td align="left">إعدادات محررات الشيفرة (code). انظر <a href="https://editorconfig.org" target="_blank">EditorConfig</a>.</td>
+</tr>
+<tr>
+<td align="left"><code>.gitignore</code></td>
+<td align="left">يحدد الملفات غير المتعقَّبة عمدًا التي ينبغي لـ <a href="https://git-scm.com" target="_blank">Git</a> تجاهلها.</td>
+</tr>
+<tr>
+<td align="left"><code>README.md</code></td>
+<td align="left">توثيق مساحة العمل.</td>
+</tr>
+<tr>
+<td align="left"><code>angular.json</code></td>
+<td align="left">إعدادات CLI لجميع المشاريع في مساحة العمل، بما فيها خيارات إعداد كيفية بناء (build) كل مشروع وتقديمه واختباره. للتفاصيل، انظر <a href="reference/configs/workspace-config">إعداد مساحة عمل Angular</a>.</td>
+</tr>
+<tr>
+<td align="left"><code>package.json</code></td>
+<td align="left">يضبط <a href="reference/configs/npm-packages">تبعيات حزم npm</a> المتاحة لجميع المشاريع في مساحة العمل. انظر <a href="https://docs.npmjs.com/files/package.json" target="_blank">توثيق npm</a> لمعرفة التنسيق المحدد لهذا الملف ومحتوياته.</td>
+</tr>
+<tr>
+<td align="left"><code>package-lock.json</code></td>
+<td align="left">يوفّر معلومات الإصدارات لجميع الحزم التي ثبّتها عميل npm في <code>node_modules</code>. انظر <a href="https://docs.npmjs.com/files/package-lock.json" target="_blank">توثيق npm</a> للتفاصيل.</td>
+</tr>
+<tr>
+<td align="left"><code>src/</code></td>
+<td align="left">الملفات المصدرية لمشروع التطبيق الذي على مستوى الجذر.</td>
+</tr>
+<tr>
+<td align="left"><code>public/</code></td>
+<td align="left">يحتوي على الصور وملفات الأصول الأخرى التي يقدّمها خادم التطوير كملفات ثابتة، وتُنسخ كما هي عند بناء تطبيقك.</td>
+</tr>
+<tr>
+<td align="left"><code>node_modules/</code></td>
+<td align="left"><a href="reference/configs/npm-packages">حزم npm</a> المثبّتة لمساحة العمل كلها. تكون تبعيات <code>node_modules</code> العامة لمساحة العمل مرئية لجميع المشاريع.</td>
+</tr>
+<tr>
+<td align="left"><code>tsconfig.json</code></td>
+<td align="left">إعداد <a href="https://www.typescriptlang.org" target="_blank">TypeScript</a> الأساسي لمشاريع مساحة العمل. ترث جميع ملفات الإعداد الأخرى من هذا الملف الأساسي. لمزيد من المعلومات، انظر <a href="https://www.typescriptlang.org/docs/handbook/tsconfig-json.html#tsconfig-bases" target="_blank">توثيق TypeScript ذا الصلة</a>.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h2 id="application-project-files">
+    <a href="#application-project-files" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ملفات مشروع التطبيق">ملفات مشروع التطبيق</a>
+  </h2>
+  <p>افتراضيًا، يُنشئ أمر CLI <code>ng new my-app</code> مجلد مساحة عمل باسم "my-app" ويولّد هيكل تطبيق جديد في مجلد <code>src/</code> في المستوى الأعلى من مساحة العمل.
+يحتوي التطبيق المولَّد حديثًا على الملفات المصدرية لمكوّن (component) جذري وقالبه (template).</p>
+<p>بعد أن تكتمل بنية ملفات مساحة العمل، يمكنك استخدام أمر <code>ng generate</code> في سطر الأوامر لإضافة وظائف وبيانات إلى التطبيق.
+وهذا التطبيق الأولي الذي على مستوى الجذر هو <em>التطبيق الافتراضي</em> لأوامر CLI (ما لم تغيّر الافتراضي بعد إنشاء <a href="#multiple-projects">تطبيقات إضافية</a>).</p>
+<p>في مساحة العمل ذات التطبيق الواحد، يحتوي المجلد الفرعي <code>src</code> في مساحة العمل على الملفات المصدرية (منطق التطبيق والبيانات والأصول) للتطبيق الجذري.
+وفي مساحة العمل متعددة المشاريع، تحتوي المشاريع الإضافية داخل المجلد <code>projects</code> على مجلد فرعي <code>project-name/src/</code> بالبنية نفسها.</p>
+
+  <h3 id="application-source-files">
+    <a href="#application-source-files" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ملفات مصدر التطبيق">ملفات مصدر التطبيق</a>
+  </h3>
+  <p>الملفات التي في المستوى الأعلى من <code>src/</code> تدعم تشغيل تطبيقك.
+وتحتوي المجلدات الفرعية على مصدر التطبيق والإعدادات الخاصة به.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">ملفات دعم التطبيق</th>
+<th align="left">الغرض</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>app/</code></td>
+<td align="left">يحتوي على ملفات المكوّنات التي يُعرَّف فيها منطق تطبيقك وبياناته. انظر التفاصيل أدناه.</td>
+</tr>
+<tr>
+<td align="left"><code>index.html</code></td>
+<td align="left">صفحة HTML الرئيسية التي تُقدَّم عندما يزور أحدهم موقعك. يضيف CLI تلقائيًا جميع ملفات JavaScript وCSS عند بناء تطبيقك، لذا لا تحتاج عادةً إلى إضافة أي وسوم <code>&lt;script&gt;</code> أو <code>&lt;link&gt;</code> هنا يدويًا.</td>
+</tr>
+<tr>
+<td align="left"><code>main.ts</code></td>
+<td align="left">نقطة الدخول الرئيسية لتطبيقك.</td>
+</tr>
+<tr>
+<td align="left"><code>styles.css</code></td>
+<td align="left">أنماط CSS العامة المطبَّقة على التطبيق كله.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>داخل المجلد <code>src</code>، يحتوي المجلد <code>app</code> على منطق مشروعك وبياناته.
+وفيه توضع مكوّنات Angular وقوالبها وأنماطها.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">ملفات <code>src/app/</code></th>
+<th align="left">الغرض</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>app.config.ts</code></td>
+<td align="left">يعرّف إعداد التطبيق الذي يخبر Angular بكيفية تجميعه. وكلما أضفت مزوّدات (providers) آخرين إلى التطبيق، ينبغي التصريح عنهم هنا.<br><br><em>لا يُولَّد إلا عند استخدام الخيار <code>--standalone</code>.</em></td>
+</tr>
+<tr>
+<td align="left"><code>app.ts</code></td>
+<td align="left">يعرّف المكوّن الجذري للتطبيق، واسمه <code>App</code>. يصبح العرض (view) المرتبط بهذا المكوّن الجذري جذرَ التسلسل الهرمي للعروض عند إضافة المكوّنات والخدمات (services) إلى تطبيقك.</td>
+</tr>
+<tr>
+<td align="left"><code>app.html</code></td>
+<td align="left">يعرّف قالب HTML المرتبط بـ <code>App</code>.</td>
+</tr>
+<tr>
+<td align="left"><code>app.css</code></td>
+<td align="left">يعرّف ملف أنماط CSS الخاص بـ <code>App</code>.</td>
+</tr>
+<tr>
+<td align="left"><code>app.spec.ts</code></td>
+<td align="left">يعرّف اختبار وحدة (unit test) لـ <code>App</code>.</td>
+</tr>
+<tr>
+<td align="left"><code>app-module.ts</code></td>
+<td align="left">يعرّف الوحدة الجذرية، واسمها <code>AppModule</code>، التي تخبر Angular بكيفية تجميع التطبيق. في البداية لا تصرّح إلا عن المكوّن <code>App</code>. وكلما أضفت مكوّنات أخرى إلى التطبيق، يجب التصريح عنها هنا.<br><br><em>لا يُولَّد إلا عند استخدام الخيار <code>--standalone false</code>.</em></td>
+</tr>
+<tr>
+<td align="left"><code>app.routes.ts</code></td>
+<td align="left">يعرّف إعداد التوجيه (routing) للتطبيق.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h3 id="application-configuration-files">
+    <a href="#application-configuration-files" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ملفات إعداد التطبيق">ملفات إعداد التطبيق</a>
+  </h3>
+  <p>توجد ملفات الإعداد الخاصة بالتطبيق الجذري على مستوى جذر مساحة العمل.
+أما في مساحة العمل متعددة المشاريع، فتوجد ملفات الإعداد الخاصة بكل مشروع في جذر المشروع، تحت <code>projects/project-name/</code>.</p>
+<p>ترث ملفات إعداد <a href="https://www.typescriptlang.org" target="_blank">TypeScript</a> الخاصة بكل مشروع من ملف <code>tsconfig.json</code> العام لمساحة العمل.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">ملفات الإعداد الخاصة بالتطبيق</th>
+<th align="left">الغرض</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>tsconfig.app.json</code></td>
+<td align="left"><a href="https://www.typescriptlang.org/docs/handbook/tsconfig-json.html" target="_blank">إعداد TypeScript</a> الخاص بالتطبيق، ويشمل <a href="reference/configs/angular-compiler-options">خيارات مصرِّف Angular</a>.</td>
+</tr>
+<tr>
+<td align="left"><code>tsconfig.spec.json</code></td>
+<td align="left"><a href="https://www.typescriptlang.org/docs/handbook/tsconfig-json.html" target="_blank">إعداد TypeScript</a> لاختبارات التطبيق.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h2 id="multiple-projects">
+    <a href="#multiple-projects" class="docs-anchor" tabindex="-1" aria-label="رابط إلى عدة مشاريع">عدة مشاريع</a>
+  </h2>
+  <p>تناسب مساحة العمل متعددة المشاريع المؤسسةَ التي تستخدم مستودعًا واحدًا وإعدادًا عامًا لعدة مشاريع Angular (نموذج «monorepo»).
+وتدعم مساحة العمل متعددة المشاريع أيضًا تطوير المكتبات.</p>
+
+  <h3 id="setting-up-for-a-multi-project-workspace">
+    <a href="#setting-up-for-a-multi-project-workspace" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الإعداد لمساحة عمل متعددة المشاريع">الإعداد لمساحة عمل متعددة المشاريع</a>
+  </h3>
+  <p>إذا كنت تنوي وضع عدة مشاريع في مساحة عمل واحدة، فيمكنك تخطي توليد التطبيق الأولي عند إنشاء مساحة العمل، وإعطاؤها اسمًا فريدًا.
+يُنشئ الأمر التالي مساحة عمل تحتوي على جميع ملفات الإعداد العامة لمساحة العمل، ولكن دون تطبيق على مستوى الجذر.</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> new</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> my-workspace</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --no-create-application</span></span></code></pre>
+  </div><p>بعد ذلك يمكنك توليد تطبيقات ومكتبات بأسماء فريدة داخل مساحة العمل.</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">cd</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> my-workspace</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> application</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> my-app</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> library</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> my-lib</span></span></code></pre>
+  </div>
+  <h3 id="multiple-project-file-structure">
+    <a href="#multiple-project-file-structure" class="docs-anchor" tabindex="-1" aria-label="رابط إلى بنية ملفات المشاريع المتعددة">بنية ملفات المشاريع المتعددة</a>
+  </h3>
+  <p>يوضع أول تطبيق تولّده صراحةً في المجلد <code>projects</code> مع جميع المشاريع الأخرى في مساحة العمل.
+وتُضاف المكتبات المولَّدة حديثًا تحت <code>projects</code> أيضًا.
+عند إنشاء المشاريع بهذه الطريقة، تكون بنية ملفات مساحة العمل متسقة تمامًا مع بنية <a href="reference/configs/workspace-config">ملف إعداد مساحة العمل</a>، <code>angular.json</code>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">my-workspace/</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">├── … (workspace-wide configuration files)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">└── projects/ (applications and libraries)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">├── my-app/ (an explicitly generated application)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">│ └── … (application-specific code and configuration)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">└── my-lib/ (a generated library)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">└── … (library-specific code and configuration)</span></span></code></pre>
+  </div>
+  <h2 id="library-project-files">
+    <a href="#library-project-files" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ملفات مشروع المكتبة">ملفات مشروع المكتبة</a>
+  </h2>
+  <p>عندما تولّد مكتبة باستخدام CLI (بأمر مثل <code>ng generate library my-lib</code>)، توضع الملفات المولَّدة في المجلد <code>projects/</code> بمساحة العمل.
+لمزيد من المعلومات حول إنشاء مكتباتك الخاصة، انظر <a href="tools/libraries/creating-libraries">إنشاء المكتبات</a>.</p>
+<p>بخلاف التطبيق، تملك المكتبة ملف إعداد <code>package.json</code> خاصًا بها.</p>
+<p>تحت المجلد <code>projects/</code>، يحتوي المجلد <code>my-lib</code> على شيفرة مكتبتك.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">ملفات مصدر المكتبة</th>
+<th align="left">الغرض</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>src/lib</code></td>
+<td align="left">يحتوي على منطق مشروع المكتبة وبياناته. وكما في مشروع التطبيق، يمكن أن يحتوي مشروع المكتبة على مكوّنات وخدمات ووحدات وموجّهات (directives) وأنابيب (pipes).</td>
+</tr>
+<tr>
+<td align="left"><code>src/public-api.ts</code></td>
+<td align="left">يحدد جميع الملفات المصدَّرة من نقطة الدخول الأساسية لمكتبتك.</td>
+</tr>
+<tr>
+<td align="left"><code>package.json</code></td>
+<td align="left">يضبط <a href="reference/configs/npm-packages">تبعيات حزم npm</a> ونقاط الدخول (<code>exports</code>) لهذه المكتبة.</td>
+</tr>
+<tr>
+<td align="left"><code>tsconfig.lib.json</code></td>
+<td align="left"><a href="https://www.typescriptlang.org/docs/handbook/tsconfig-json.html" target="_blank">إعداد TypeScript</a> الخاص بالمكتبة، ويشمل <a href="reference/configs/angular-compiler-options">خيارات مصرِّف Angular</a>.</td>
+</tr>
+<tr>
+<td align="left"><code>tsconfig.spec.json</code></td>
+<td align="left"><a href="https://www.typescriptlang.org/docs/handbook/tsconfig-json.html" target="_blank">إعداد TypeScript</a> لاختبارات الوحدة في المكتبة.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  

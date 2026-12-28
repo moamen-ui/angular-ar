@@ -1,0 +1,329 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">واجهات برمجية المساعدة للاختبار</h1>
+  </div>
+    </header>
+    
+      <div class="docs-alert docs-alert-note">
+        <p><strong>ملاحظة:</strong> بينما يجري تحديث هذا الدليل ليناسب Vitest، تُعرض حاليًا بعض الأوصاف والأمثلة الخاصة بواجهات برمجية المساعدة في سياق Karma/Jasmine. ونعمل بنشاط على توفير ما يقابلها في Vitest وإرشادات محدَّثة حيثما ينطبق ذلك.</p>
+      </div>
+      <p>تصف هذه الصفحة أكثر ميزات الاختبار فائدةً في Angular.</p>
+<p>تشمل أدوات الاختبار المساعدة في Angular الصنف <a href="api/core/testing/TestBed"><code>TestBed</code></a> و<a href="api/core/testing/ComponentFixture"><code>ComponentFixture</code></a> وعددًا قليلًا من الدوال التي تتحكم في بيئة الاختبار.
+ويُتناول الصنفان <a href="#testbed-class-summary"><code>TestBed</code></a> و<a href="#the-componentfixture"><code>ComponentFixture</code></a> كلٌّ على حدة.</p>
+<p>إليك ملخصًا للدوال المستقلة، مرتبةً حسب فائدتها المرجّحة:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الدالة</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left">[<code>inject</code>]</td>
+<td align="left">تحقن خدمة أو أكثر من حاقن <a href="api/core/testing/TestBed"><code>TestBed</code></a> الحالي في دالة اختبار. ولا يمكنها حقن خدمة يوفّرها المكوّن (component) نفسه. راجع مناقشة <a href="guide/testing/components-scenarios#get-injected-services">debugElement.injector</a>.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/core/testing/getTestBed"><code>getTestBed</code></a></td>
+<td align="left">تحصل على النسخة (instance) الحالية من <a href="api/core/testing/TestBed"><code>TestBed</code></a>. وهي غير ضرورية عادةً لأن دوال الصنف الثابتة في <a href="api/core/testing/TestBed"><code>TestBed</code></a> تكون كافية في العادة. وتكشف نسخة <a href="api/core/testing/TestBed"><code>TestBed</code></a> بضعة أعضاء نادرة الاستخدام غير متاحة كدوال ثابتة.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>للتعامل مع السيناريوهات غير المتزامنة المعقدة أو لاختبار التطبيقات القديمة المعتمدة على Zone.js، راجع دليل <a href="guide/testing/zone-js-testing-utilities">أدوات اختبار Zone.js المساعدة</a>.</p>
+
+  <h2 id="testbed-class-summary">
+    <a href="#testbed-class-summary" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ملخص الصنف TestBed">ملخص الصنف <code>TestBed</code></a>
+  </h2>
+  <p>الصنف <a href="api/core/testing/TestBed"><code>TestBed</code></a> هو أحد أدوات الاختبار المساعدة الرئيسية في Angular.
+وواجهة برمجية الخاصة به كبيرة جدًا وقد تبدو مربكة إلى أن تستكشفها شيئًا فشيئًا.
+اقرأ الجزء الأول من هذا الدليل أولًا لتتعرف على الأساسيات قبل محاولة استيعاب واجهة برمجية كاملةً.</p>
+<p>تعريف الوحدة (module) المُمرَّر إلى <code>configureTestingModule</code> هو مجموعة جزئية من خصائص البيانات الوصفية (metadata) لـ <a href="api/core/NgModule"><code>@NgModule</code></a>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">type</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/testing/TestModuleMetadata">TestModuleMetadata</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  providers</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> any</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[];</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  declarations</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> any</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[];</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  imports</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> any</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[];</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  schemas</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Array</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/SchemaMetadata">SchemaMetadata</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> any</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[]&gt;;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
+  </div><p>تأخذ كل دالة تجاوز (override) معاملًا من النوع <code>MetadataOverride&lt;T&gt;</code> حيث <code>T</code> هو نوع البيانات الوصفية المناسب للدالة، أي معامل <a href="api/core/NgModule"><code>@NgModule</code></a> أو <a href="api/core/Component"><code>@Component</code></a> أو <a href="api/core/Directive"><code>@Directive</code></a> أو <a href="api/core/Pipe"><code>@Pipe</code></a>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">type</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/testing/MetadataOverride">MetadataOverride</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">T</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  add</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Partial</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">T</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;;</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  remove</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Partial</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">T</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;;</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  set</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Partial</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">T</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
+  </div><p>تتألف واجهة برمجية لـ <a href="api/core/testing/TestBed"><code>TestBed</code></a> من دوال صنف ثابتة تُحدِّث نسخة <em>عمومية</em> (global) من <a href="api/core/testing/TestBed"><code>TestBed</code></a> أو تشير إليها.</p>
+<p>وداخليًا، تغطي جميع الدوال الثابتة دوال نسخة <a href="api/core/testing/TestBed"><code>TestBed</code></a> الحالية في وقت التشغيل، وهي النسخة نفسها التي تُرجعها الدالة <a href="api/core/testing/getTestBed"><code>getTestBed()</code></a>.</p>
+<p>استدعِ دوال <a href="api/core/testing/TestBed"><code>TestBed</code></a> <em>داخل</em> <code>beforeEach()</code> لضمان بداية جديدة قبل كل اختبار على حدة.</p>
+<p>إليك أهم الدوال الثابتة، مرتبةً حسب فائدتها المرجّحة.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الدوال</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>configureTestingModule</code></td>
+<td align="left">تُنشئ طبقات الإعداد الخاصة بالاختبار <a href="guide/testing">بيئة الاختبار الأولية</a> ووحدة اختبار افتراضية. وتُهيَّأ وحدة الاختبار الافتراضية بالعناصر التصريحية الأساسية وبعض بدائل خدمات Angular التي يحتاجها كل مُختبِر. <br /> استدعِ <code>configureTestingModule</code> لضبط إعداد وحدة الاختبار لمجموعة معينة من الاختبارات بإضافة الاستيرادات والتصريحات (للمكوّنات والموجّهات والأنابيب) والمزوّدات وإزالتها.</td>
+</tr>
+<tr>
+<td align="left"><code>compileComponents</code></td>
+<td align="left">تترجم وحدة الاختبار بشكل غير متزامن بعد أن تنتهي من إعدادها. <strong>يجب</strong> أن تستدعي هذه الدالة إذا كان لدى <em>أي</em> من مكوّنات وحدة الاختبار موارد تُحمَّل بشكل غير متزامن (مثل كتل @defer).</td>
+</tr>
+<tr>
+<td align="left"><code>createComponent&lt;T&gt;</code></td>
+<td align="left">تنشئ نسخة من مكوّن من النوع <code>T</code> استنادًا إلى إعداد <a href="api/core/testing/TestBed"><code>TestBed</code></a> الحالي. وبعد استدعاء <a href="api/core/createComponent"><code>createComponent</code></a>، يُجمَّد إعداد <a href="api/core/testing/TestBed"><code>TestBed</code></a> طوال مدة مواصفة الاختبار الحالية.</td>
+</tr>
+<tr>
+<td align="left"><code>overrideComponent</code></td>
+<td align="left">تستبدل البيانات الوصفية لصنف المكوّن المعطى، الذي قد يكون متداخلًا بعمق داخل وحدة داخلية.</td>
+</tr>
+<tr>
+<td align="left"><code>overrideDirective</code></td>
+<td align="left">تستبدل البيانات الوصفية لصنف الموجّه المعطى، الذي قد يكون متداخلًا بعمق داخل وحدة داخلية.</td>
+</tr>
+<tr>
+<td align="left"><code>overridePipe</code></td>
+<td align="left">تستبدل البيانات الوصفية لصنف الأنبوب المعطى، الذي قد يكون متداخلًا بعمق داخل وحدة داخلية.</td>
+</tr>
+<tr>
+<td align="left"><code>overrideModule</code></td>
+<td align="left">تستبدل البيانات الوصفية لـ <a href="api/core/NgModule"><code>NgModule</code></a> المعطى. تذكّر أن الوحدات يمكنها استيراد وحدات أخرى. ويمكن للدالة <code>overrideModule</code> أن تصل إلى أعماق وحدة الاختبار الحالية لتعديل إحدى هذه الوحدات الداخلية.</td>
+</tr>
+<tr>
+<td align="left"><code>inject</code></td>
+<td align="left">تسترجع خدمة من حاقن <a href="api/core/testing/TestBed"><code>TestBed</code></a> الحالي. وغالبًا ما تكون الدالة <code>inject</code> كافية لهذا الغرض. لكن <code>inject</code> ترمي خطأً إذا لم تتمكن من توفير الخدمة. <br /> وماذا لو كانت الخدمة اختيارية؟ <br /> تأخذ الدالة <a href="api/core/testing/TestBed#inject"><code>TestBed.inject()</code></a> معاملًا ثانيًا اختياريًا، وهو الكائن المطلوب إرجاعه إذا لم يتمكن Angular من العثور على المزوّد (<code>null</code> في هذا المثال): <code>expect(TestBed.inject(NotProvided, null)).toBeNull();</code> وبعد استدعاء <a href="api/core/testing/TestBed#inject"><code>TestBed.inject</code></a>، يُجمَّد إعداد <a href="api/core/testing/TestBed"><code>TestBed</code></a> طوال مدة مواصفة الاختبار الحالية.</td>
+</tr>
+<tr>
+<td align="left"><code>initTestEnvironment</code></td>
+<td align="left">تهيّئ بيئة الاختبار لتشغيل الاختبارات بأكمله. <br /> تستدعيها طبقات إعداد الاختبار نيابةً عنك، لذا نادرًا ما يكون هناك سبب لاستدعائها بنفسك. <br /> استدعِ هذه الدالة <em>مرة واحدة بالضبط</em>. ولتغيير هذا الإعداد الافتراضي في منتصف تشغيل الاختبارات، استدعِ <code>resetTestEnvironment</code> أولًا. <br /> حدد وحدة اختبار Angular افتراضية و<a href="api/core/PlatformRef"><code>PlatformRef</code></a>. وتتوفر بدائل لمنصات غير المتصفح بالصيغة العامة <code>@angular/platform-&lt;platform_name&gt;/testing</code>.</td>
+</tr>
+<tr>
+<td align="left"><code>resetTestEnvironment</code></td>
+<td align="left">تعيد ضبط بيئة الاختبار الأولية، بما فيها وحدة الاختبار الافتراضية.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>لا تغطي دوال <em>الصنف</em> الثابتة في <a href="api/core/testing/TestBed"><code>TestBed</code></a> بعضًا من دوال نسخة <a href="api/core/testing/TestBed"><code>TestBed</code></a>.
+ونادرًا ما تحتاج إليها.</p>
+
+  <h2 id="the-componentfixture">
+    <a href="#the-componentfixture" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ComponentFixture"><code>ComponentFixture</code></a>
+  </h2>
+  <p>تنشئ <a href="api/core/testing/TestBed#createComponent"><code>TestBed.createComponent&lt;T&gt;</code></a> نسخة من المكوّن <code>T</code> وتُرجع <a href="api/core/testing/ComponentFixture"><code>ComponentFixture</code></a> محدد النوع بدقة لذلك المكوّن.</p>
+<p>وتوفّر خصائص ودوال <a href="api/core/testing/ComponentFixture"><code>ComponentFixture</code></a> إمكانية الوصول إلى المكوّن وتمثيله في DOM وجوانب من بيئة Angular الخاصة به.</p>
+
+  <h3 id="componentfixture-properties">
+    <a href="#componentfixture-properties" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خصائص ComponentFixture">خصائص <code>ComponentFixture</code></a>
+  </h3>
+  <p>إليك أهم الخصائص للمُختبِرين، مرتبةً حسب فائدتها المرجّحة.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الخصائص</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>componentInstance</code></td>
+<td align="left">نسخة صنف المكوّن التي أنشأتها <a href="api/core/testing/TestBed#createComponent"><code>TestBed.createComponent</code></a>.</td>
+</tr>
+<tr>
+<td align="left"><code>debugElement</code></td>
+<td align="left">الكائن <a href="api/core/DebugElement"><code>DebugElement</code></a> المرتبط بالعنصر الجذر للمكوّن. <br /> يوفّر <code>debugElement</code> نظرة متعمقة إلى المكوّن وعنصر DOM الخاص به أثناء الاختبار وتصحيح الأخطاء. وهو خاصية بالغة الأهمية للمُختبِرين. وتُتناول أهم أعضائه <a href="#debugelement">أدناه</a>.</td>
+</tr>
+<tr>
+<td align="left"><code>nativeElement</code></td>
+<td align="left">عنصر DOM الأصلي في جذر المكوّن.</td>
+</tr>
+<tr>
+<td align="left"><code>changeDetectorRef</code></td>
+<td align="left">الكائن <a href="api/core/ChangeDetectorRef"><code>ChangeDetectorRef</code></a> الخاص بالعرض المضيف (host view) للمكوّن، لا الخاص بالمكوّن نفسه. راجع <a href="guide/zoneless#using-zoneless-in-testbed">استخدام Zoneless في <code>TestBed</code></a>.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h3 id="componentfixture-methods">
+    <a href="#componentfixture-methods" class="docs-anchor" tabindex="-1" aria-label="رابط إلى دوال ComponentFixture">دوال <code>ComponentFixture</code></a>
+  </h3>
+  <p>تجعل دوال <em>fixture</em> إطار Angular ينفّذ مهام معينة على شجرة المكوّنات.
+استدعِ هذه الدوال لتشغيل سلوك Angular استجابةً لإجراء مستخدم مُحاكى.</p>
+<p>إليك أكثر الدوال فائدةً للمُختبِرين.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الدوال</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>detectChanges</code></td>
+<td align="left">تشغّل دورة كشف تغييرات للمكوّن. <br /> استدعِها لتهيئة المكوّن (تستدعي <code>ngOnInit</code>) وبعد أن تغيّر شيفرة الاختبار قيم خصائص المكوّن المرتبطة بالبيانات. لا يستطيع Angular أن يرى أنك غيّرت <code>personComponent.name</code> ولن يحدّث ربط <code>name</code> حتى تستدعي <code>detectChanges</code>. <br /> وتشغّل بعد ذلك <code>checkNoChanges</code> للتأكد من عدم وجود تحديثات دائرية، ما لم تُستدعَ بالصيغة <code>detectChanges(false)</code>؛</td>
+</tr>
+<tr>
+<td align="left"><code>autoDetectChanges</code></td>
+<td align="left">اضبطها على <code>true</code> عندما تريد أن يكشف الـ fixture التغييرات تلقائيًا. <br /> عندما يكون الكشف التلقائي <code>true</code>، يستدعي fixture الاختبار <code>detectChanges</code> فور إنشاء المكوّن. ثم يستمع لأحداث المنطقة (zone) ذات الصلة ويستدعي <code>detectChanges</code> تبعًا لذلك. وعندما تعدّل شيفرة الاختبار قيم خصائص المكوّن مباشرةً، فالأرجح أنك ستظل بحاجة إلى استدعاء <code>fixture.detectChanges</code> لتشغيل تحديثات ربط البيانات. <br /> القيمة الافتراضية <code>true</code> مع كشف التغييرات بدون Zone (وهو الافتراضي في <a href="api/core/testing/TestBed"><code>TestBed</code></a>) و<code>false</code> مع كشف التغييرات المعتمد على Zone.</td>
+</tr>
+<tr>
+<td align="left"><code>checkNoChanges</code></td>
+<td align="left">تُجري دورة كشف تغييرات للتأكد من عدم وجود تغييرات معلَّقة. وترمي استثناءً إذا وُجدت.</td>
+</tr>
+<tr>
+<td align="left"><code>isStable</code></td>
+<td align="left">إذا كان الـ fixture <em>مستقرًا</em> حاليًا، تُرجع <code>true</code>. وإذا كانت هناك مهام غير متزامنة لم تكتمل، تُرجع <code>false</code>.</td>
+</tr>
+<tr>
+<td align="left"><code>whenStable</code></td>
+<td align="left">تُرجع وعدًا (promise) يُحَلّ عندما يصبح الـ fixture مستقرًا. <br /> لاستئناف الاختبار بعد اكتمال نشاط غير متزامن أو كشف تغييرات غير متزامن، اربط هذا الوعد. راجع <a href="guide/testing/components-scenarios#whenstable">whenStable</a>.</td>
+</tr>
+<tr>
+<td align="left"><code>destroy</code></td>
+<td align="left">تؤدي إلى تدمير المكوّن.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h4 id="debugelement">
+    <a href="#debugelement" class="docs-anchor" tabindex="-1" aria-label="رابط إلى DebugElement"><code>DebugElement</code></a>
+  </h4>
+  <p>يوفّر <a href="api/core/DebugElement"><code>DebugElement</code></a> رؤى بالغة الأهمية حول تمثيل المكوّن في DOM.</p>
+<p>انطلاقًا من <a href="api/core/DebugElement"><code>DebugElement</code></a> الخاص بالمكوّن الجذر للاختبار، الذي يُرجعه <code>fixture.debugElement</code>، يمكنك التنقل (والاستعلام) في كامل أشجار العناصر والمكوّنات الفرعية للـ fixture.</p>
+<p>إليك أكثر أعضاء <a href="api/core/DebugElement"><code>DebugElement</code></a> فائدةً للمُختبِرين، مرتبةً تقريبًا حسب الفائدة:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الأعضاء</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>nativeElement</code></td>
+<td align="left">عنصر DOM المقابل في المتصفح</td>
+</tr>
+<tr>
+<td align="left"><code>query</code></td>
+<td align="left">استدعاء <code>query(predicate: Predicate&lt;DebugElement&gt;)</code> يُرجع أول <a href="api/core/DebugElement"><code>DebugElement</code></a> يطابق المسند (predicate) على أي عمق في الشجرة الفرعية.</td>
+</tr>
+<tr>
+<td align="left"><code>queryAll</code></td>
+<td align="left">استدعاء <code>queryAll(predicate: Predicate&lt;DebugElement&gt;)</code> يُرجع جميع <code>DebugElements</code> المطابقة للمسند على أي عمق في الشجرة الفرعية.</td>
+</tr>
+<tr>
+<td align="left"><code>injector</code></td>
+<td align="left">حاقن التبعيات المضيف. فمثلًا، حاقن نسخة المكوّن للعنصر الجذر.</td>
+</tr>
+<tr>
+<td align="left"><code>componentInstance</code></td>
+<td align="left">نسخة المكوّن الخاصة بالعنصر، إن وُجدت.</td>
+</tr>
+<tr>
+<td align="left"><code>context</code></td>
+<td align="left">كائن يوفّر سياق الأب لهذا العنصر. وغالبًا ما يكون نسخة مكوّن سلف تحكم هذا العنصر. <br /> عندما يتكرر عنصر داخل كتلة <code>@for</code>، يكون السياق كائن <code>RepeaterContext</code>، وخاصيته <code>$implicit</code> هي قيمة نسخة الصف. مثل <code>hero</code> في <code>@for(hero of heroes; ...)</code>.</td>
+</tr>
+<tr>
+<td align="left"><code>children</code></td>
+<td align="left">أبناء <a href="api/core/DebugElement"><code>DebugElement</code></a> المباشرون. تنقّل في الشجرة بالنزول عبر <code>children</code>. ويحتوي <a href="api/core/DebugElement"><code>DebugElement</code></a> أيضًا على <code>childNodes</code>، وهي قائمة من كائنات <a href="api/core/DebugNode"><code>DebugNode</code></a>. ويشتق <a href="api/core/DebugElement"><code>DebugElement</code></a> من كائنات <a href="api/core/DebugNode"><code>DebugNode</code></a>، وغالبًا ما يكون عدد العقد أكبر من عدد العناصر. ويمكن للمُختبِرين عادةً تجاهل العقد العادية.</td>
+</tr>
+<tr>
+<td align="left"><code>parent</code></td>
+<td align="left">الأب من نوع <a href="api/core/DebugElement"><code>DebugElement</code></a>. ويكون Null إذا كان هذا هو العنصر الجذر.</td>
+</tr>
+<tr>
+<td align="left"><code>name</code></td>
+<td align="left">اسم وسم العنصر، إذا كان عنصرًا.</td>
+</tr>
+<tr>
+<td align="left"><code>triggerEventHandler</code></td>
+<td align="left">تطلق الحدث باسمه إذا كان هناك مستمع مقابل في مجموعة <code>listeners</code> الخاصة بالعنصر. والمعامل الثاني هو <em>كائن الحدث</em> الذي يتوقعه المعالج. <br /> إذا لم يكن للحدث مستمع أو كانت هناك مشكلة أخرى، ففكّر في استدعاء <code>nativeElement.dispatchEvent(eventObject)</code>.</td>
+</tr>
+<tr>
+<td align="left"><code>listeners</code></td>
+<td align="left">دوال رد النداء (callback) المرفقة بخصائص <a href="api/core/Output"><code>@Output</code></a> للمكوّن و/أو بخصائص أحداث العنصر.</td>
+</tr>
+<tr>
+<td align="left"><code>providerTokens</code></td>
+<td align="left">رموز البحث في حاقن هذا المكوّن. وتشمل المكوّن نفسه إضافةً إلى الرموز التي يدرجها المكوّن في بياناته الوصفية <code>providers</code>.</td>
+</tr>
+<tr>
+<td align="left"><code>references</code></td>
+<td align="left">قاموس الكائنات المرتبطة بمتغيرات القالب المحلية (مثل <code>#foo</code>)، مفهرسًا باسم المتغير المحلي.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>تأخذ الدالتان <a href="api/core/DebugElement#query"><code>DebugElement.query(predicate)</code></a> و<a href="api/core/DebugElement#queryAll"><code>DebugElement.queryAll(predicate)</code></a> مسندًا يرشّح الشجرة الفرعية للعنصر المصدر بحثًا عن <a href="api/core/DebugElement"><code>DebugElement</code></a> المطابقة.</p>
+<p>والمسند هو أي دالة تأخذ <a href="api/core/DebugElement"><code>DebugElement</code></a> وتُرجع قيمة <em>صادقة</em> (truthy).
+يعثر المثال التالي على جميع <code>DebugElements</code> التي لها مرجع إلى متغير قالب محلي اسمه "content":</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Filter for DebugElements with a #content reference</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> contentRefs</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> el.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">queryAll</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">((</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">de</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> de.references[</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'content'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]);</span></span></code></pre>
+  </div><p>يحتوي الصنف <a href="api/platform-browser/By"><code>By</code></a> في Angular على ثلاث دوال ثابتة للمسندات الشائعة:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الدالة الثابتة</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><a href="api/platform-browser/By#all"><code>By.all</code></a></td>
+<td align="left">تُرجع جميع العناصر</td>
+</tr>
+<tr>
+<td align="left"><a href="api/platform-browser/By#css"><code>By.css(selector)</code></a></td>
+<td align="left">تُرجع العناصر المطابقة لمحدِّدات CSS</td>
+</tr>
+<tr>
+<td align="left"><a href="api/platform-browser/By#directive"><code>By.directive(directive)</code></a></td>
+<td align="left">تُرجع العناصر التي طابقها Angular مع نسخة من صنف الموجّه</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Can find DebugElement either by css selector or by directive</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> h2</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> fixture.debugElement.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">query</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/platform-browser/By">By</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">css</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'h2'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">));</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> directive</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> fixture.debugElement.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">query</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/platform-browser/By">By</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">directive</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(Highlight));</span></span></code></pre>
+  </div>

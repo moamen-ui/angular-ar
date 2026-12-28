@@ -1,0 +1,234 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">مرجع الموجِّه</h1>
+  </div>
+    </header>
+    <p>تسلّط الأقسام التالية الضوء على بعض مفاهيم الموجِّه (Router) ومصطلحاته الأساسية.</p>
+
+  <h2 id="router-events">
+    <a href="#router-events" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أحداث الموجِّه">أحداث الموجِّه</a>
+  </h2>
+  <p>أثناء كل تنقل، يُصدر <a href="api/router/Router"><code>Router</code></a> أحداث التنقل (navigation events) عبر الخاصية <a href="api/router/Router#events"><code>Router.events</code></a>.
+ويعرض الجدول التالي هذه الأحداث.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">حدث الموجِّه</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><a href="api/router/NavigationStart"><code>NavigationStart</code></a></td>
+<td align="left">يُطلَق عند بدء التنقل.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/RouteConfigLoadStart"><code>RouteConfigLoadStart</code></a></td>
+<td align="left">يُطلَق قبل أن يحمّل <a href="api/router/Router"><code>Router</code></a> إعداد مسار تحميلًا كسولًا (lazy loading).</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/RouteConfigLoadEnd"><code>RouteConfigLoadEnd</code></a></td>
+<td align="left">يُطلَق بعد تحميل مسار تحميلًا كسولًا.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/RoutesRecognized"><code>RoutesRecognized</code></a></td>
+<td align="left">يُطلَق عندما يحلّل الموجِّه عنوان URL ويجري التعرّف على المسارات.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/GuardsCheckStart"><code>GuardsCheckStart</code></a></td>
+<td align="left">يُطلَق عندما يبدأ الموجِّه مرحلة الحرّاس (Guards) من التوجيه.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/ChildActivationStart"><code>ChildActivationStart</code></a></td>
+<td align="left">يُطلَق عندما يبدأ الموجِّه بتفعيل المسارات الفرعية لمسار ما.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/ActivationStart"><code>ActivationStart</code></a></td>
+<td align="left">يُطلَق عندما يبدأ الموجِّه بتفعيل مسار.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/GuardsCheckEnd"><code>GuardsCheckEnd</code></a></td>
+<td align="left">يُطلَق عندما ينهي الموجِّه مرحلة الحرّاس من التوجيه بنجاح.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/ResolveStart"><code>ResolveStart</code></a></td>
+<td align="left">يُطلَق عندما يبدأ الموجِّه مرحلة الحلّ (Resolve) من التوجيه.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/ResolveEnd"><code>ResolveEnd</code></a></td>
+<td align="left">يُطلَق عندما ينهي الموجِّه مرحلة الحلّ من التوجيه بنجاح.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/ActivationEnd"><code>ActivationEnd</code></a></td>
+<td align="left">يُطلَق عندما ينهي الموجِّه تفعيل مسار.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/ChildActivationEnd"><code>ChildActivationEnd</code></a></td>
+<td align="left">يُطلَق عندما ينهي الموجِّه تفعيل المسارات الفرعية لمسار ما.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/NavigationEnd"><code>NavigationEnd</code></a></td>
+<td align="left">يُطلَق عند انتهاء التنقل بنجاح.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/NavigationCancel"><code>NavigationCancel</code></a></td>
+<td align="left">يُطلَق عند إلغاء التنقل. يمكن أن يحدث ذلك عندما يُرجع حارس المسار (Route Guard) القيمة false أثناء التنقل، أو يعيد التوجيه بإرجاع <a href="api/router/UrlTree"><code>UrlTree</code></a> أو <a href="api/router/RedirectCommand"><code>RedirectCommand</code></a>.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/NavigationError"><code>NavigationError</code></a></td>
+<td align="left">يُطلَق عند فشل التنقل بسبب خطأ غير متوقع.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/Scroll"><code>Scroll</code></a></td>
+<td align="left">يمثّل حدث تمرير (scrolling).</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>عند تفعيل الميزة <a href="api/router/withDebugTracing"><code>withDebugTracing</code></a>، يسجّل Angular هذه الأحداث في وحدة التحكم (console).</p>
+
+  <h2 id="router-terminology">
+    <a href="#router-terminology" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مصطلحات الموجِّه">مصطلحات الموجِّه</a>
+  </h2>
+  <p>إليك مصطلحات <a href="api/router/Router"><code>Router</code></a> الأساسية ومعانيها:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">جزء الموجِّه</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><a href="api/router/Router"><code>Router</code></a></td>
+<td align="left">يعرض مكوّن (component) التطبيق الخاص بعنوان URL النشط. ويدير التنقل من مكوّن إلى التالي.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/provideRouter"><code>provideRouter</code></a></td>
+<td align="left">يوفّر مزوّدي الخدمات (service providers) اللازمين للتنقل بين عروض (views) التطبيق.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/RouterModule"><code>RouterModule</code></a></td>
+<td align="left">وحدة NgModule منفصلة توفّر مزوّدي الخدمات والموجّهات (directives) اللازمة للتنقل بين عروض التطبيق.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/Routes"><code>Routes</code></a></td>
+<td align="left">يعرّف مصفوفة من المسارات، يربط كلٌّ منها مسار عنوان URL بمكوّن.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/Route"><code>Route</code></a></td>
+<td align="left">يعرّف كيف ينبغي للموجِّه الانتقال إلى مكوّن استنادًا إلى نمط عنوان URL. يمكن أن تتضمن المسارات مسارات URL ومكوّنات ومسارات فرعية وحرّاسًا ومحلِّلات (resolvers) وموارد.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/RouterOutlet"><code>RouterOutlet</code></a></td>
+<td align="left">الموجّه (<code>&lt;router-outlet&gt;</code>) الذي يحدد الموضع الذي يعرض فيه الموجِّه العرض.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/RouterLink"><code>RouterLink</code></a></td>
+<td align="left">الموجّه الخاص بربط عنصر HTML قابل للنقر بمسار. يؤدي النقر على عنصر عليه الموجّه <a href="api/router/RouterLink"><code>routerLink</code></a> المربوط بـ <em>سلسلة نصية</em> أو <em>مصفوفة معاملات الرابط</em> إلى بدء تنقل.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/RouterLinkActive"><code>RouterLinkActive</code></a></td>
+<td align="left">الموجّه الخاص بإضافة أصناف CSS إلى عنصر HTML أو إزالتها منه عندما يصبح <a href="api/router/RouterLink"><code>routerLink</code></a> المرتبط الموجود على العنصر أو داخله نشطًا أو غير نشط. ويمكنه أيضًا ضبط <code>aria-current</code> للرابط النشط لتحسين إمكانية الوصول.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/ActivatedRoute"><code>ActivatedRoute</code></a></td>
+<td align="left">خدمة تُقدَّم لكل مكوّن مسار، وتحتوي على معلومات خاصة بالمسار مثل معاملات المسار والبيانات الثابتة وبيانات الحلّ وموارد المسار ومعاملات الاستعلام العامة والجزء (fragment) العام.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/router/RouterState"><code>RouterState</code></a></td>
+<td align="left">الحالة الحالية للموجِّه، وتشمل شجرة المسارات المفعّلة حاليًا إلى جانب دوال مساعدة لاجتياز شجرة المسارات.</td>
+</tr>
+<tr>
+<td align="left">مصفوفة معاملات الرابط</td>
+<td align="left">مصفوفة يفسّرها الموجِّه على أنها تعليمة توجيه. يمكنك ربط تلك المصفوفة بـ <a href="api/router/RouterLink"><code>RouterLink</code></a> أو تمريرها وسيطًا إلى الدالة <a href="api/router/Router#navigate"><code>Router.navigate</code></a>.</td>
+</tr>
+<tr>
+<td align="left">مكوّن التوجيه</td>
+<td align="left">مكوّن Angular يحتوي على <a href="api/router/RouterOutlet"><code>RouterOutlet</code></a> ويعرض العروض استنادًا إلى تنقلات الموجِّه.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h2 id="base-href">
+    <a href="#base-href" class="docs-anchor" tabindex="-1" aria-label="رابط إلى &lt;base href&gt;"><code>&lt;base href&gt;</code></a>
+  </h2>
+  <p>يستخدم الموجِّه <a href="https://developer.mozilla.org/docs/Web/API/History_API/Working_with_the_History_API#adding_and_modifying_history_entries" title="HTML5 browser history push-state" target="_blank">history.pushState</a> في المتصفح للتنقل.
+يتيح لك <code>pushState</code> تخصيص مسارات عناوين URL داخل التطبيق؛ مثل <code>localhost:4200/crisis-center</code>.
+ويمكن أن تكون عناوين URL داخل التطبيق غير قابلة للتمييز عن عناوين URL الخاصة بالخادم.</p>
+<p>كانت متصفحات HTML5 الحديثة أول من دعم <code>pushState</code>، ولهذا يشير كثيرون إلى هذه العناوين بوصفها عناوين URL «بأسلوب HTML5».</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> التنقل بأسلوب HTML5 هو الافتراضي في الموجِّه.
+في قسم <a href="guide/routing/common-router-tasks#locationstrategy-and-browser-url-styles">LocationStrategy وأنماط عناوين URL في المتصفح</a>، تعرّف على سبب تفضيل أسلوب HTML5، وكيفية ضبط سلوكه، وكيفية التبديل إلى أسلوب hash الأقدم (<code>#</code>) عند الحاجة.</p>
+      </div>
+      <p>يجب عليك إضافة <a href="https://developer.mozilla.org/docs/Web/HTML/Element/base" title="base href" target="_blank">عنصر <code>&lt;base href&gt;</code></a> إلى ملف <code>index.html</code> الخاص بالتطبيق حتى يعمل التوجيه بـ <code>pushState</code>.
+يستخدم المتصفح قيمة <code>&lt;base href&gt;</code> بادئةً لعناوين URL النسبية عند الإشارة إلى ملفات CSS والسكربتات والصور.</p>
+<p>أضف العنصر <code>&lt;base&gt;</code> مباشرةً بعد الوسم <code>&lt;head&gt;</code>.
+إذا كان المجلد <code>app</code> هو جذر التطبيق، كما هو الحال في هذا التطبيق، فاضبط قيمة <code>href</code> في <code>index.html</code> كما هو موضّح هنا.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">base</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> href</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"/"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div>
+  <h3 id="html5-urls-and-the-base-href">
+    <a href="#html5-urls-and-the-base-href" class="docs-anchor" tabindex="-1" aria-label="رابط إلى عناوين URL بأسلوب HTML5 و&lt;base href&gt;">عناوين URL بأسلوب HTML5 و<code>&lt;base href&gt;</code></a>
+  </h3>
+  <p>تشير الإرشادات التالية إلى أجزاء مختلفة من عنوان URL.
+يوضّح هذا المخطط ما تشير إليه تلك الأجزاء:</p>
+<div class="docs-code" hidecopy="true">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>foo://example.com:8042/over/there?name=ferret#nose</span></span>
+<span class="line"><span>\_/   \______________/\_________/ \_________/ \__/</span></span>
+<span class="line"><span> |           |            |            |        |</span></span>
+<span class="line"><span>scheme    authority      path        query   fragment</span></span></code></pre>
+  </div><p>مع أن الموجِّه يستخدم أسلوب <a href="https://developer.mozilla.org/docs/Web/API/History_API#Adding_and_modifying_history_entries" title="Browser history push-state" target="_blank">HTML5 pushState</a> افتراضيًا، يجب عليك ضبط تلك الاستراتيجية باستخدام <code>&lt;base href&gt;</code>.</p>
+<p>الطريقة المفضّلة لضبط الاستراتيجية هي إضافة وسم <a href="https://developer.mozilla.org/docs/Web/HTML/Element/base" title="base href" target="_blank">عنصر <code>&lt;base href&gt;</code></a> داخل <code>&lt;head&gt;</code> في <code>index.html</code>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">base</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> href</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"/"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div><p>من دون ذلك الوسم، قد لا يتمكن المتصفح من تحميل الموارد (الصور وCSS والسكربتات) عند "الربط العميق" (deep linking) بالتطبيق.</p>
+<p>قد لا يتمكن بعض المطورين من إضافة العنصر <code>&lt;base&gt;</code>، ربما لأنهم لا يملكون حق الوصول إلى <code>&lt;head&gt;</code> أو <code>index.html</code>.</p>
+<p>لا يزال بإمكان هؤلاء المطورين استخدام عناوين URL بأسلوب HTML5 باتباع الخطوتين التاليتين:</p>
+
+    <ol class="docs-ordered-list">
+      <li>زوّد الموجِّه بقيمة مناسبة لـ <a href="api/common/APP_BASE_HREF"><code>APP_BASE_HREF</code></a>.</li>
+<li>استخدم عناوين URL الجذرية (عناوين URL ذات <code>authority</code>) لجميع موارد الويب: CSS والصور والسكربتات وملفات HTML الخاصة بالقوالب.
+  <ul class="docs-list">
+    <li><p>ينبغي أن ينتهي <code>path</code> في <code>&lt;base href&gt;</code> بـ "/"، لأن المتصفحات تتجاهل المحارف في <code>path</code> التي تلي آخر "<code>/</code>"</p>
+</li>
+<li><p>إذا تضمّن <code>&lt;base href&gt;</code> جزء <code>query</code>، فلا يُستخدم <code>query</code> إلا إذا كان <code>path</code> الخاص برابط في الصفحة فارغًا ولا يحتوي على <code>query</code>.
+ويعني ذلك أن <code>query</code> في <code>&lt;base href&gt;</code> لا يُضمَّن إلا عند استخدام <a href="api/common/HashLocationStrategy"><code>HashLocationStrategy</code></a>.</p>
+</li>
+<li><p>إذا كان رابط في الصفحة عنوان URL جذريًا (أي له <code>authority</code>)، فلا يُستخدم <code>&lt;base href&gt;</code>.
+وبهذه الطريقة، فإن <a href="api/common/APP_BASE_HREF"><code>APP_BASE_HREF</code></a> ذا <code>authority</code> يجعل جميع الروابط التي ينشئها Angular تتجاهل قيمة <code>&lt;base href&gt;</code>.</p>
+</li>
+<li><p>الجزء (fragment) الموجود في <code>&lt;base href&gt;</code> لا يُحتفَظ به <em>أبدًا</em></p>
+</li>
+
+  </ul>
+  </li>
+
+    </ol>
+    <p>للحصول على معلومات أكمل عن كيفية استخدام <code>&lt;base href&gt;</code> في بناء عناوين URI المستهدفة، راجع قسم <a href="https://tools.ietf.org/html/rfc3986#section-5.2.2" target="_blank">RFC</a> الخاص بتحويل المراجع.</p>
+
+  <h3 id="hashlocationstrategy">
+    <a href="#hashlocationstrategy" class="docs-anchor" tabindex="-1" aria-label="رابط إلى HashLocationStrategy"><code>HashLocationStrategy</code></a>
+  </h3>
+  <p>استخدم <a href="api/common/HashLocationStrategy"><code>HashLocationStrategy</code></a> بتوفير <code>useHash: true</code> في كائن بوصفه الوسيط الثاني لـ <a href="api/router/RouterModule#forRoot"><code>RouterModule.forRoot()</code></a> في <code>AppModule</code>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">providers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/provideRouter">provideRouter</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(appRoutes, </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/withHashLocation">withHashLocation</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">())];</span></span></code></pre>
+  </div><p>عند استخدام <a href="api/router/RouterModule#forRoot"><code>RouterModule.forRoot</code></a>، يُهيَّأ ذلك باستخدام <code>useHash: true</code> في الوسيط الثاني: <a href="api/router/RouterModule#forRoot"><code>RouterModule.forRoot(routes, {useHash: true})</code></a>.</p>

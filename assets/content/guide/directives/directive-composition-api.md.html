@@ -1,0 +1,280 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">واجهة تركيب الموجّهات البرمجية</h1>
+  </div>
+    </header>
+    <p>تقدم موجّهات (directives) Angular طريقة رائعة لتغليف السلوكيات القابلة لإعادة الاستخدام. يمكن للموجّهات أن تطبق سمات وأصناف CSS ومستمعي أحداث على عنصر.</p>
+<p>تتيح لك <em>واجهة تركيب الموجّهات البرمجية</em> (directive composition API) تطبيق الموجّهات على العنصر المضيف (host element) للمكوّن من <em>داخل</em> صنف TypeScript الخاص بالمكوّن.</p>
+
+  <h2 id="adding-directives-to-a-component">
+    <a href="#adding-directives-to-a-component" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة موجّهات إلى مكوّن">إضافة موجّهات إلى مكوّن</a>
+  </h2>
+  <p>تطبّق الموجّهات على مكوّن (component) بإضافة خاصية <code>hostDirectives</code> إلى مزخرِف (decorator) المكوّن. تسمى هذه الموجّهات <em>موجّهات مضيفة</em> (host directives).</p>
+<p>في هذا المثال، يُطبَّق الموجّه <code>MenuBehavior</code> على العنصر المضيف لـ <code>AdminMenu</code>. يعمل هذا بطريقة مشابهة لتطبيق <code>MenuBehavior</code> على العنصر <code>&lt;admin-menu&gt;</code> في قالب (template).</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'admin-menu'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  templateUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./admin-menu.html'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  hostDirectives: [MenuBehavior],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AdminMenu</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div><p>عندما يعرض إطار العمل مكوّنًا، يُنشئ Angular أيضًا نسخة (instance) من كل موجّه مضيف. ويُطبَّق ربط العنصر المضيف الخاص بالموجّهات على العنصر المضيف للمكوّن. بشكل افتراضي، لا تُكشف مُدخلات (inputs) الموجّهات المضيفة ومُخرجاتها (outputs) ضمن الواجهة البرمجية العامة للمكوّن. راجع <a href="#including-inputs-and-outputs">تضمين المُدخلات والمُخرجات</a> أدناه للمزيد من المعلومات.</p>
+<p>تخضع الموجّهات المضيفة للقيود التالية:</p>
+
+  <ul class="docs-list">
+    <li><strong>يطبّق Angular الموجّهات المضيفة بشكل ساكن وقت التصريف (compile).</strong> لا يمكنك إضافة
+موجّهات ديناميكيًا وقت التشغيل.</li>
+<li><strong>لا يجوز للموجّهات المستخدمة في <code>hostDirectives</code> أن تحدد <code>standalone: false</code>.</strong></li>
+<li><strong>يتجاهل Angular خاصية <code>selector</code> للموجّهات المطبقة في خاصية <code>hostDirectives</code>.</strong></li>
+
+  </ul>
+  
+  <h2 id="including-inputs-and-outputs">
+    <a href="#including-inputs-and-outputs" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تضمين المُدخلات والمُخرجات">تضمين المُدخلات والمُخرجات</a>
+  </h2>
+  <p>عندما تطبّق <code>hostDirectives</code> على مكوّنك، لا تُضمَّن مُدخلات الموجّهات المضيفة ومُخرجاتها في الواجهة البرمجية لمكوّنك بشكل افتراضي. يمكنك تضمين المُدخلات والمُخرجات صراحةً في الواجهة البرمجية لمكوّنك بتوسيع العنصر المقابل في <code>hostDirectives</code>:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'admin-menu'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  templateUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./admin-menu.html'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  hostDirectives: [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      directive: MenuBehavior,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      inputs: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'menuId'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      outputs: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'menuClosed'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AdminMenu</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div><p>بتحديد المُدخلات والمُخرجات صراحةً، يمكن لمستخدمي المكوّن الذي يحمل <code>hostDirectives</code> ربطها في قالب:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">admin-menu</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> menuId</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"top-menu"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (menuClosed)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"logMenuClosed()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">admin-menu</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>علاوة على ذلك، يمكنك إعطاء أسماء مستعارة (alias) لمُدخلات موجّه مضيف ومُخرجاته لتخصيص الواجهة البرمجية لمكوّنك:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'admin-menu'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  templateUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./admin-menu.html'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  hostDirectives: [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      directive: MenuBehavior,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      inputs: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'menuId: id'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      outputs: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'menuClosed: closed'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AdminMenu</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div><div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">admin-menu</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> id</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"top-menu"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (closed)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"logMenuClosed()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">admin-menu</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div>
+  <h2 id="adding-directives-to-another-directive">
+    <a href="#adding-directives-to-another-directive" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة موجّهات إلى موجّه آخر">إضافة موجّهات إلى موجّه آخر</a>
+  </h2>
+  <p>يمكنك أيضًا إضافة <code>hostDirectives</code> إلى موجّهات أخرى، إضافة إلى المكوّنات. يتيح ذلك التجميع المتعدي لعدة سلوكيات.</p>
+<p>يعرّف المثال التالي موجّهين، <a href="api/aria/menu/Menu"><code>Menu</code></a> و<code>Tooltip</code>، ثم يركّب سلوكهما في <code>MenuWithTooltip</code>. وأخيرًا، يطبّق <code>MenuWithTooltip</code> على <code>SpecializedMenuWithTooltip</code>.</p>
+<p>عند استخدام <code>SpecializedMenuWithTooltip</code> في قالب، فإنه يُنشئ نسخًا من كل من <a href="api/aria/menu/Menu"><code>Menu</code></a> و<code>Tooltip</code> و<code>MenuWithTooltip</code>. ويُطبَّق ربط العنصر المضيف لكل من هذه الموجّهات على العنصر المضيف لـ <code>SpecializedMenuWithTooltip</code>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/aria/menu/Menu">Menu</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Tooltip</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// MenuWithTooltip can compose behaviors from multiple other directives</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  hostDirectives: [Tooltip, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/aria/menu/Menu">Menu</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MenuWithTooltip</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// CustomWidget can apply the already-composed behaviors from MenuWithTooltip</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  hostDirectives: [MenuWithTooltip],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> SpecializedMenuWithTooltip</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div>
+  <h2 id="host-directive-semantics">
+    <a href="#host-directive-semantics" class="docs-anchor" tabindex="-1" aria-label="رابط إلى دلالات الموجّهات المضيفة">دلالات الموجّهات المضيفة</a>
+  </h2>
+  
+  <h3 id="directive-execution-order">
+    <a href="#directive-execution-order" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ترتيب تنفيذ الموجّهات">ترتيب تنفيذ الموجّهات</a>
+  </h3>
+  <p>تمر الموجّهات المضيفة بدورة الحياة نفسها التي تمر بها المكوّنات والموجّهات المستخدمة مباشرة في قالب. لكن الموجّهات المضيفة تنفّذ دائمًا دالة البناء (constructor) وخطّافات دورة الحياة والربط الخاصة بها <em>قبل</em> المكوّن أو الموجّه الذي طُبِّقت عليه.</p>
+<p>يبيّن المثال التالي استخدامًا بسيطًا لموجّه مضيف:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'admin-menu'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  templateUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./admin-menu.html'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  hostDirectives: [MenuBehavior],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AdminMenu</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div><p>ترتيب التنفيذ هنا هو:</p>
+
+    <ol class="docs-ordered-list">
+      <li>إنشاء نسخة من <code>MenuBehavior</code></li>
+<li>إنشاء نسخة من <code>AdminMenu</code></li>
+<li>يستقبل <code>MenuBehavior</code> المُدخلات (<code>ngOnInit</code>)</li>
+<li>يستقبل <code>AdminMenu</code> المُدخلات (<code>ngOnInit</code>)</li>
+<li>يطبّق <code>MenuBehavior</code> ربط العنصر المضيف</li>
+<li>يطبّق <code>AdminMenu</code> ربط العنصر المضيف</li>
+
+    </ol>
+    <p>يعني ترتيب العمليات هذا أن المكوّنات التي لديها <code>hostDirectives</code> يمكنها تجاوز أي ربط للعنصر المضيف يحدده موجّه مضيف.</p>
+<p>يمتد ترتيب العمليات هذا إلى سلاسل الموجّهات المضيفة المتداخلة، كما يبيّن المثال التالي.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">...</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Tooltip</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  hostDirectives: [Tooltip],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> CustomTooltip</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  hostDirectives: [CustomTooltip],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> EvenMoreCustomTooltip</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { }</span></span></code></pre>
+  </div><p>في المثال أعلاه، ترتيب التنفيذ هو:</p>
+
+    <ol class="docs-ordered-list">
+      <li>إنشاء نسخة من <code>Tooltip</code></li>
+<li>إنشاء نسخة من <code>CustomTooltip</code></li>
+<li>إنشاء نسخة من <code>EvenMoreCustomTooltip</code></li>
+<li>يستقبل <code>Tooltip</code> المُدخلات (<code>ngOnInit</code>)</li>
+<li>يستقبل <code>CustomTooltip</code> المُدخلات (<code>ngOnInit</code>)</li>
+<li>يستقبل <code>EvenMoreCustomTooltip</code> المُدخلات (<code>ngOnInit</code>)</li>
+<li>يطبّق <code>Tooltip</code> ربط العنصر المضيف</li>
+<li>يطبّق <code>CustomTooltip</code> ربط العنصر المضيف</li>
+<li>يطبّق <code>EvenMoreCustomTooltip</code> ربط العنصر المضيف</li>
+
+    </ol>
+    
+  <h3 id="dependency-injection">
+    <a href="#dependency-injection" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حقن التبعيات">حقن التبعيات</a>
+  </h3>
+  <p>يمكن لمكوّن أو موجّه يحدد <code>hostDirectives</code> أن يحقن نسخ تلك الموجّهات المضيفة، والعكس صحيح.</p>
+<p>عند تطبيق موجّهات مضيفة على مكوّن، يمكن لكل من المكوّن والموجّهات المضيفة تعريف مزوّدات (providers).</p>
+<p>إذا كان كلٌّ من المكوّن أو الموجّه الذي لديه <code>hostDirectives</code> وتلك الموجّهات المضيفة يوفّر رمز الحقن (injection token) نفسه، فإن المزوّدات التي يعرّفها الصنف الذي لديه <code>hostDirectives</code> تكون لها الأولوية على المزوّدات التي تعرّفها الموجّهات المضيفة.</p>
+
+  <h3 id="host-directive-de-duplication">
+    <a href="#host-directive-de-duplication" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إزالة تكرار الموجّهات المضيفة">إزالة تكرار الموجّهات المضيفة</a>
+  </h3>
+  <p>عندما يظهر الموجّه نفسه أكثر من مرة في شجرة الموجّهات المضيفة المحلولة، تُزال النسخ المكررة تلقائيًا بدلًا من رمي خطأ. تُستخدم قاعدتان حتميتان لتقرير أي مطابقة تبقى.</p>
+
+  <h4 id="template-match-takes-precedence">
+    <a href="#template-match-takes-precedence" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مطابقة القالب لها الأولوية">مطابقة القالب لها الأولوية</a>
+  </h4>
+  <p>إذا طابق موجّه عنصرًا مرة عبر <strong>محدِّد قالب</strong> (template selector) وظهر أيضًا بوصفه <strong>موجّهًا مضيفًا</strong>، فإن Angular يُبقي مطابقة القالب فقط ويتخلص من جميع مطابقات الموجّه المضيف.</p>
+<p>النموذج الذهني هو أن مطابقة الموجّه المضيف تمثل <code>Partial&lt;YourDirective&gt;</code>، أي تطبيقًا جزئيًا تُكشف فيه فقط المُدخلات والمُخرجات المدرجة صراحةً في <code>hostDirectives</code>، بينما تمثل مطابقة القالب الموجّه الكامل بواجهته البرمجية العامة الكاملة.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'[hoverable]'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Hoverable</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-button'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  hostDirectives: [Hoverable],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div><div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- Hoverable is matched by selector AND as a host directive of Button. --&gt;</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- Angular keeps only the selector match, which has the full public API. --&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> hoverable</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div>
+  <h4 id="multiple-host-directive-matches-are-merged">
+    <a href="#multiple-host-directive-matches-are-merged" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تُدمج مطابقات الموجّه المضيف المتعددة">تُدمج مطابقات الموجّه المضيف المتعددة</a>
+  </h4>
+  <p>إذا ظهر الموجّه نفسه <strong>أكثر من مرة بوصفه موجّهًا مضيفًا</strong>، على سبيل المثال عندما يصرّح موجّهان كلاهما بتبعية مشتركة في <code>hostDirectives</code> الخاصة بهما، يدمج Angular جميع النسخ في نسخة موجّه واحدة. وتُجمع تعيينات المُدخلات والمُخرجات من جميع النسخ.</p>
+<p>يحل هذا <a href="https://en.wikipedia.org/wiki/Multiple_inheritance#The_diamond_problem" target="_blank">مشكلة الماسة</a> (diamond problem) التقليدية في تركيب الموجّهات المضيفة:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// A shared behavior that both triggers need</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  host: {</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    '[attr.data-trigger-id]'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'triggerId()'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> TriggerRef</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  readonly</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> triggerId</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> input</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`trigger-${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">crypto</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">randomUUID</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">()</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Two separate triggers, each declaring TriggerRef as a host directive</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"><a href="api/core/Directive">Directive</a></span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'[popoverTrigger]'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  hostDirectives: [TriggerRef],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> PopoverTrigger</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  readonly</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> triggerRef</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(TriggerRef);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"><a href="api/core/Directive">Directive</a></span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'[dropdownTrigger]'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  hostDirectives: [TriggerRef],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> DropdownTrigger</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  readonly</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> triggerRef</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(TriggerRef);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- Angular keeps one TriggerRef instance, shared by both triggers. --&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> popoverTrigger</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> dropdownTrigger</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Actions&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> لأن Angular ينتج نسخة واحدة فقط من الموجّه المشترك، فإن كلًا من <code>PopoverTrigger</code> و<code>DropdownTrigger</code> يستقبل نسخة <code>TriggerRef</code> نفسها عند حقنها.</p>
+      </div>
+      
+  <h4 id="conflicting-aliases">
+    <a href="#conflicting-aliases" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الأسماء المستعارة المتعارضة">الأسماء المستعارة المتعارضة</a>
+  </h4>
+  <p>عندما يدمج Angular مطابقات الموجّه المضيف المكررة، فإنه يدمج أيضًا تعيينات المُدخلات والمُخرجات الخاصة بها.</p>
+<p>إذا كشفت نسختان من الموجّه المضيف نفسه <strong>المُدخل أو المُخرج نفسه تحت أسماء بديلة مختلفة</strong>، يرمي Angular خطأ وقت التصريف (<a href="errors/NG8024">NG8024</a>).</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'[popoverTrigger]'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  hostDirectives: [{directive: TriggerRef, inputs: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'triggerId: popoverTriggerId'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]}],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> PopoverTrigger</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'[dropdownTrigger]'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  hostDirectives: [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    {directive: TriggerRef, inputs: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'triggerId: dropdownTriggerId'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]}, </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// different alias!</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> DropdownTrigger</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div><div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- Error: triggerId is exposed as both "popoverTriggerId" and "dropdownTriggerId". --&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> popoverTrigger</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> dropdownTrigger</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>لحل ذلك، تأكد من أن المسارين يكشفان المُدخل أو المُخرج المشترك تحت الاسم المستعار نفسه، أو لا يكشفانه إطلاقًا.</p>
+
+  <h2 id="whats-next">
+    <a href="#whats-next" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ما التالي">ما التالي</a>
+  </h2>
+  
+    <nav class="docs-pill-row">
+      
+    <a class="docs-pill" href="guide/directives/structural-directives">
+      الموجّهات البنيوية
+    </a>
+    
+    <a class="docs-pill" href="guide/components/host-elements">
+      العناصر المضيفة للمكوّنات
+    </a>
+    
+
+    </nav>
+    

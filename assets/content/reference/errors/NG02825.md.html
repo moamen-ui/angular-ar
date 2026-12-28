@@ -1,0 +1,46 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">جسم استجابة Fetch يتجاوز الحد المهيأ</h1>
+  </div>
+    </header>
+    <p>يُصدر Angular هذا الخطأ عندما يستخدم <a href="api/common/http/HttpClient"><code>HttpClient</code></a> الواجهة الخلفية fetch أثناء العرض من جهة الخادم (SSR) ويتجاوز عدد البايتات المخزنة مؤقتًا لجسم استجابة الحدَّ المهيأ <code>maxResponseBodySize</code>. افتراضيًا، يحدّ Angular كل جسم استجابة مخزن مؤقتًا بـ 1 ميغابايت لمنع الخادم من التخزين المؤقت لاستجابات كبيرة على نحو غير متوقع أثناء العرض.</p>
+
+  <h2 id="fixing-the-error">
+    <a href="#fixing-the-error" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إصلاح الخطأ">إصلاح الخطأ</a>
+  </h2>
+  <p>اضبط <code>maxResponseBodySize</code> في خيارات <code>provideServerRendering</code> لزيادة الحد:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {provideServerRendering, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/ssr/withRoutes">withRoutes</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/ssr'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/ApplicationConfig">ApplicationConfig</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {serverRoutes} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> './app.routes.server'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> serverConfig</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/ApplicationConfig">ApplicationConfig</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    provideServerRendering</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        maxResponseBodySize: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">5</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> *</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 1024</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> *</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 1024</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// 5MB</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      },</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/ssr/withRoutes">withRoutes</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(serverRoutes),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
+  </div><p>يضبط <code>maxResponseBodySize</code> الحد الأقصى لعدد بايتات جسم الاستجابة التي يخزنها Angular مؤقتًا لكل طلب <a href="api/common/http/HttpClient"><code>HttpClient</code></a> من جهة الخادم يستخدم الواجهة الخلفية fetch. تُضبط القيمة بالبايت وتُطبَّق على المستوى العام.</p>
+
+      <div class="docs-alert docs-alert-important">
+        <p><strong>مهم:</strong> أبقِ هذا الحد صغيرًا بقدر ما يسمح به تطبيقك. تتيح زيادته للطلبات من جهة الخادم تخزين أجسام استجابة أكبر مؤقتًا، وهو ما قد يزيد استهلاك الذاكرة وخطر هجمات حجب الخدمة. يُفضَّل نقل التنزيلات الكبيرة خارج العرض من جهة الخادم.</p>
+      </div>
+      
+  <h2 id="debugging-the-error">
+    <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تصحيح الخطأ">تصحيح الخطأ</a>
+  </h2>
+  <p>تتضمن رسالة الخطأ الحد المهيأ <code>maxResponseBodySize</code> بالبايت. لتحديد طلب HTTP الذي يُرجع استجابة كبيرة، تحقق من سجلات الشبكة أو من وحدة تحكم خادم SSR بحثًا عن عنوان URL للطلب الفاشل.</p>
+<p>إذا كانت الاستجابة الكبيرة لازمة على العميل فقط وغير مطلوبة للعرض من جهة الخادم، يمكنك تعطيل ذاكرة النقل المؤقتة (transfer cache) لذلك الطلب تحديدًا:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">httpClient.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/api/large-data'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, {transferCache: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div>

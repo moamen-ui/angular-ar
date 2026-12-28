@@ -1,0 +1,604 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">الترجمة البرمجية المسبقة (AOT)</h1>
+  </div>
+    </header>
+    <p>يتكون تطبيق Angular أساسًا من المكوّنات (components) وقوالب (templates) HTML الخاصة بها.
+ولأن المتصفح لا يستطيع فهم المكوّنات والقوالب التي يوفّرها Angular مباشرةً، فإن تطبيقات Angular تتطلب عملية ترجمة برمجية (compile) قبل أن تتمكن من العمل في المتصفح.</p>
+<p>يحوّل مصرِّف Angular المسبق (AOT) شيفرة HTML وTypeScript في Angular إلى شيفرة JavaScript فعّالة أثناء مرحلة البناء، <em>قبل</em> أن ينزّل المتصفح تلك الشيفرة ويشغّلها.
+وتوفّر ترجمة تطبيقك أثناء عملية البناء عرضًا أسرع في المتصفح.</p>
+<p>يشرح هذا الدليل كيفية تحديد البيانات الوصفية (metadata) وتطبيق خيارات المصرِّف المتاحة لترجمة تطبيقاتك بكفاءة باستخدام مصرِّف AOT.</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> <a href="https://www.youtube.com/watch?v=anphffaCZrQ" target="_blank">شاهد Alex Rickabaugh وهو يشرح مصرِّف Angular</a> في مؤتمر AngularConnect 2019.</p>
+      </div>
+      <p>إليك بعض الأسباب التي قد تدفعك إلى استخدام AOT.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الأسباب</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left">عرض أسرع</td>
+<td align="left">مع AOT، ينزّل المتصفح نسخة من التطبيق مصرِّفة مسبقًا. يحمّل المتصفح شيفرة قابلة للتنفيذ، فيمكنه عرض التطبيق فورًا دون انتظار ترجمة التطبيق أولًا.</td>
+</tr>
+<tr>
+<td align="left">طلبات غير متزامنة أقل</td>
+<td align="left"><em>يضمّن</em> المصرِّف قوالب HTML وأوراق أنماط CSS الخارجية داخل شيفرة JavaScript الخاصة بالتطبيق، مما يلغي طلبات ajax المنفصلة لتلك الملفات المصدرية.</td>
+</tr>
+<tr>
+<td align="left">حجم أصغر لتنزيل إطار عمل Angular</td>
+<td align="left">لا حاجة إلى تنزيل مصرِّف Angular إذا كان التطبيق مصرِّفًا بالفعل. يشكّل المصرِّف نحو نصف Angular نفسه، ولذلك فإن حذفه يقلّص حمولة التطبيق تقليصًا كبيرًا.</td>
+</tr>
+<tr>
+<td align="left">اكتشاف أخطاء القوالب مبكرًا</td>
+<td align="left">يكتشف مصرِّف AOT أخطاء ربط (binding) القوالب ويبلّغ عنها أثناء خطوة البناء قبل أن يراها المستخدمون.</td>
+</tr>
+<tr>
+<td align="left">أمان أفضل</td>
+<td align="left">يترجم AOT قوالب HTML والمكوّنات إلى ملفات JavaScript قبل وقت طويل من تقديمها إلى العميل. ومع عدم وجود قوالب تُقرأ، وعدم وجود تقييم محفوف بالمخاطر لشيفرة HTML أو JavaScript من جهة العميل، تقلّ فرص هجمات الحقن.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h2 id="choosing-a-compiler">
+    <a href="#choosing-a-compiler" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اختيار المصرِّف">اختيار المصرِّف</a>
+  </h2>
+  <p>يوفّر Angular طريقتين لترجمة تطبيقك:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">ترجمة Angular</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left">الترجمة الفورية (JIT)</td>
+<td align="left">تترجم تطبيقك في المتصفح وقت التشغيل. وكانت هي الافتراضية حتى Angular 8.</td>
+</tr>
+<tr>
+<td align="left">الترجمة المسبقة (AOT)</td>
+<td align="left">تترجم تطبيقك ومكتباتك وقت البناء. وهي الافتراضية ابتداءً من Angular 9.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>عند تشغيل أمر CLI <a href="cli/build"><code>ng build</code></a> (للبناء فقط) أو <a href="cli/serve"><code>ng serve</code></a> (للبناء والتشغيل محليًا)، يعتمد نوع الترجمة (JIT أو AOT) على قيمة الخاصية <code>aot</code> في إعدادات البناء المحددة في <code>angular.json</code>.
+وافتراضيًا، تُضبط <code>aot</code> على <code>true</code> في تطبيقات CLI الجديدة.</p>
+<p>راجع <a href="cli">مرجع أوامر CLI</a> و<a href="tools/cli/build">بناء تطبيقات Angular وتشغيلها</a> لمزيد من المعلومات.</p>
+
+  <h2 id="how-aot-works">
+    <a href="#how-aot-works" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كيف تعمل AOT">كيف تعمل AOT</a>
+  </h2>
+  <p>يستخرج مصرِّف Angular المسبق <strong>البيانات الوصفية</strong> لتفسير أجزاء التطبيق التي يُفترض أن يديرها Angular.
+يمكنك تحديد البيانات الوصفية صراحةً في <strong>المزخرِفات</strong> (decorators) مثل <a href="api/core/Component"><code>@Component()</code></a>، أو ضمنيًا في تصريحات الدالة البانية للأصناف المزخرَفة.
+وتخبر البيانات الوصفية Angular بكيفية إنشاء نسخ (instance) من أصناف تطبيقك والتفاعل معها وقت التشغيل.</p>
+<p>تعتمد الشيفرة التي يولّدها مصرِّف AOT على مجموعة من واجهات وقت التشغيل الداخلية تُعرف باسم <strong>Compiler ABI (Application Binary Interface)</strong>. ويحافظ Angular على استقرار ABI عبر جميع إصدارات التصحيح ضمن إصدار ثانوي واحد من إطار العمل. وهذا يضمن أن التطبيقات أو المكتبات المختلفة المبنية بإصدارات تصحيح مختلفة من الإصدار الثانوي نفسه يمكنها مشاركة وقت تشغيل Angular واحد بأمان عند التنفيذ.</p>
+<p>في المثال التالي، يخبر كائن البيانات الوصفية <a href="api/core/Component"><code>@Component()</code></a> والدالة البانية للصنف Angular بكيفية إنشاء نسخة من <code>Typical</code> وعرضها.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-typical'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;A typical component for {{</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">data</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().name}}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Typical</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  data</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> input.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">TypicalData</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;();</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> someService</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(SomeService);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>يستخرج مصرِّف Angular البيانات الوصفية <em>مرة واحدة</em>، ويولّد <em>مصنعًا</em> (factory) لـ <code>Typical</code>.
+وعندما يحتاج إلى إنشاء نسخة من <code>Typical</code>، يستدعي Angular المصنع، الذي ينتج عنصرًا مرئيًا جديدًا مربوطًا بنسخة جديدة من صنف المكوّن مع تبعيته المحقونة.</p>
+
+  <h3 id="compilation-phases">
+    <a href="#compilation-phases" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مراحل الترجمة">مراحل الترجمة</a>
+  </h3>
+  <p>تتكون ترجمة AOT من ثلاث مراحل.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left"></th>
+<th align="left">المرحلة</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left">1</td>
+<td align="left">تحليل الشيفرة</td>
+<td align="left">في هذه المرحلة، ينشئ مصرِّف TypeScript و_جامع AOT_ (AOT collector) تمثيلًا للشيفرة المصدرية. ولا يحاول الجامع تفسير البيانات الوصفية التي يجمعها، بل يمثّلها بأفضل ما يستطيع ويسجّل الأخطاء عندما يكتشف مخالفة لصياغة البيانات الوصفية.</td>
+</tr>
+<tr>
+<td align="left">2</td>
+<td align="left">توليد الشيفرة</td>
+<td align="left">في هذه المرحلة، يفسّر <code>StaticReflector</code> في المصرِّف البيانات الوصفية المجموعة في المرحلة 1، ويجري تحققًا إضافيًا منها، ويرمي خطأً إذا اكتشف مخالفة لقيود البيانات الوصفية.</td>
+</tr>
+<tr>
+<td align="left">3</td>
+<td align="left">التحقق من أنواع القوالب</td>
+<td align="left">في هذه المرحلة، يستخدم <em>مصرِّف قوالب</em> Angular مصرِّف TypeScript للتحقق من تعبيرات الربط في القوالب. ويكون التحقق الصارم في هذه المرحلة مفعّلًا افتراضيًا، ويتحكم فيه خيار الإعدادات <code>strictTemplates</code>؛ راجع <a href="reference/configs/angular-compiler-options">خيارات مصرِّف Angular</a>.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h3 id="metadata-restrictions">
+    <a href="#metadata-restrictions" class="docs-anchor" tabindex="-1" aria-label="رابط إلى قيود البيانات الوصفية">قيود البيانات الوصفية</a>
+  </h3>
+  <p>تكتب البيانات الوصفية بمجموعة <em>جزئية</em> من TypeScript يجب أن تلتزم بالقيود العامة التالية:</p>
+
+  <ul class="docs-list">
+    <li>اقتصر في <a href="#expression-syntax-limitations">صياغة التعبيرات</a> على المجموعة الجزئية المدعومة من JavaScript</li>
+<li>لا تُشِر إلا إلى الرموز المصدَّرة بعد <a href="#code-folding">طي الشيفرة</a></li>
+<li>لا تستدعِ إلا <a href="#supported-classes-and-functions">الدوال المدعومة</a> من المصرِّف</li>
+<li>يجب أن تكون المُدخلات/المُخرجات وأعضاء الصنف المربوطة بالبيانات عامة (public) أو محمية (protected). للمزيد من الإرشادات والتعليمات حول تجهيز تطبيق للترجمة المسبقة، راجع <a href="https://medium.com/sparkles-blog/angular-writing-aot-friendly-applications-7b64c8afbe3f" target="_blank">Angular: كتابة تطبيقات ملائمة لـ AOT</a>.</li>
+
+  </ul>
+  
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> تحدث أخطاء الترجمة المسبقة عادةً بسبب بيانات وصفية لا تتوافق مع متطلبات المصرِّف (كما هو موضح بتفصيل أكبر أدناه).
+للمساعدة في فهم هذه المشكلات وحلها، راجع <a href="tools/cli/aot-metadata-errors">أخطاء البيانات الوصفية في AOT</a>.</p>
+      </div>
+      
+  <h3 id="configuring-aot-compilation">
+    <a href="#configuring-aot-compilation" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ضبط الترجمة المسبقة">ضبط الترجمة المسبقة</a>
+  </h3>
+  <p>يمكنك تقديم خيارات في <a href="https://www.typescriptlang.org/docs/handbook/tsconfig-json.html" target="_blank">ملف إعدادات TypeScript</a> الذي يتحكم في عملية الترجمة.
+راجع <a href="reference/configs/angular-compiler-options">خيارات مصرِّف Angular</a> للاطلاع على قائمة كاملة بالخيارات المتاحة.</p>
+
+  <h2 id="phase-1-code-analysis">
+    <a href="#phase-1-code-analysis" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المرحلة 1: تحليل الشيفرة">المرحلة 1: تحليل الشيفرة</a>
+  </h2>
+  <p>يقوم مصرِّف TypeScript ببعض العمل التحليلي في المرحلة الأولى.
+فهو يُصدر <em>ملفات تعريف الأنواع</em> <code>.d.ts</code> التي تحتوي على معلومات الأنواع التي يحتاجها مصرِّف AOT لتوليد شيفرة التطبيق.
+وفي الوقت نفسه، يحلل <strong>جامع</strong> AOT البيانات الوصفية المسجلة في مزخرِفات Angular، ويُخرج معلومات البيانات الوصفية في ملفات <strong><code>.metadata.json</code></strong>، ملف واحد لكل ملف <code>.d.ts</code>.</p>
+<p>يمكنك أن تتصور <code>.metadata.json</code> على أنه رسم توضيحي للبنية العامة للبيانات الوصفية الخاصة بالمزخرِف، ممثَّلًا بصورة <a href="https://en.wikipedia.org/wiki/Abstract_syntax_tree" target="_blank">شجرة صياغة مجردة (AST)</a>.</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> يصف ملف <a href="https://github.com/angular/angular/blob/12.2.x/packages/compiler-cli/src/metadata/schema.ts" target="_blank">schema.ts</a> في Angular تنسيق JSON بوصفه مجموعة من واجهات TypeScript.</p>
+      </div>
+      
+  <h3 id="expression-syntax-limitations">
+    <a href="#expression-syntax-limitations" class="docs-anchor" tabindex="-1" aria-label="رابط إلى قيود صياغة التعبيرات">قيود صياغة التعبيرات</a>
+  </h3>
+  <p>لا يفهم جامع AOT إلا مجموعة جزئية من JavaScript.
+عرّف كائنات البيانات الوصفية بالصياغة المحدودة التالية:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الصياغة</th>
+<th align="left">مثال</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left">كائن حرفي</td>
+<td align="left"><code>{cherry: true, apple: true, mincemeat: false}</code></td>
+</tr>
+<tr>
+<td align="left">مصفوفة حرفية</td>
+<td align="left"><code>[&#39;cherries&#39;, &#39;flour&#39;, &#39;sugar&#39;]</code></td>
+</tr>
+<tr>
+<td align="left">النشر (spread) في مصفوفة حرفية</td>
+<td align="left"><code>[&#39;apples&#39;, &#39;flour&#39;, …]</code></td>
+</tr>
+<tr>
+<td align="left">الاستدعاءات</td>
+<td align="left"><code>bake(ingredients)</code></td>
+</tr>
+<tr>
+<td align="left">New</td>
+<td align="left"><code>new Oven()</code></td>
+</tr>
+<tr>
+<td align="left">الوصول إلى خاصية</td>
+<td align="left"><code>pie.slice</code></td>
+</tr>
+<tr>
+<td align="left">فهرس المصفوفة</td>
+<td align="left"><code>ingredients[0]</code></td>
+</tr>
+<tr>
+<td align="left">مرجع المعرِّف</td>
+<td align="left"><a href="api/core/Component"><code>Component</code></a></td>
+</tr>
+<tr>
+<td align="left">نص قالبي</td>
+<td align="left"><code><code>pie is ${multiplier} times better than cake</code></code></td>
+</tr>
+<tr>
+<td align="left">نص حرفي</td>
+<td align="left"><code>&#39;pi&#39;</code></td>
+</tr>
+<tr>
+<td align="left">رقم حرفي</td>
+<td align="left"><code>3.14153265</code></td>
+</tr>
+<tr>
+<td align="left">قيمة منطقية حرفية</td>
+<td align="left"><code>true</code></td>
+</tr>
+<tr>
+<td align="left">null حرفي</td>
+<td align="left"><code>null</code></td>
+</tr>
+<tr>
+<td align="left">عامل بادئ مدعوم</td>
+<td align="left"><code>!cake</code></td>
+</tr>
+<tr>
+<td align="left">عامل ثنائي مدعوم</td>
+<td align="left"><code>a+b</code></td>
+</tr>
+<tr>
+<td align="left">العامل الشرطي</td>
+<td align="left"><code>a ? b : c</code></td>
+</tr>
+<tr>
+<td align="left">الأقواس</td>
+<td align="left"><code>(a+b)</code></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>إذا استخدم تعبير صياغة غير مدعومة، يكتب الجامع عقدة خطأ في ملف <code>.metadata.json</code>.
+ويبلّغ المصرِّف لاحقًا عن الخطأ إذا احتاج إلى تلك القطعة من البيانات الوصفية لتوليد شيفرة التطبيق.</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> إذا أردت أن يبلّغ <code>ngc</code> عن أخطاء الصياغة فورًا بدلًا من إنتاج ملف <code>.metadata.json</code> يحتوي على أخطاء، فعيّن الخيار <code>strictMetadataEmit</code> في ملف إعدادات TypeScript.</p>
+      </div>
+      <div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"angularCompilerOptions"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  …</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "strictMetadataEmit"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>تستخدم مكتبات Angular هذا الخيار لضمان نظافة جميع ملفات <code>.metadata.json</code> في Angular، ومن أفضل الممارسات أن تفعل الأمر نفسه عند بناء مكتباتك الخاصة.</p>
+
+  <h3 id="code-folding">
+    <a href="#code-folding" class="docs-anchor" tabindex="-1" aria-label="رابط إلى طي الشيفرة">طي الشيفرة</a>
+  </h3>
+  <p>لا يستطيع المصرِّف حل المراجع إلا إلى الرموز <strong><em>المصدَّرة</em></strong>.
+غير أن الجامع يستطيع تقييم التعبير أثناء الجمع وتسجيل النتيجة في <code>.metadata.json</code> بدلًا من التعبير الأصلي.
+ويتيح لك ذلك استخدامًا محدودًا للرموز غير المصدَّرة داخل التعبيرات.</p>
+<p>على سبيل المثال، يستطيع الجامع تقييم التعبير <code>1 + 2 + 3 + 4</code> واستبداله بالنتيجة <code>10</code>.
+تسمى هذه العملية <em>الطي</em> (folding).
+والتعبير الذي يمكن اختزاله بهذه الطريقة يسمى <em>قابلًا للطي</em>.</p>
+<p>يستطيع الجامع تقييم المراجع إلى تصريحات <code>const</code> المحلية في الوحدة وتصريحات <code>var</code> و<code>let</code> المهيّأة بقيمة، فيزيلها فعليًا من ملف <code>.metadata.json</code>.</p>
+<p>تأمّل تعريف المكوّن التالي:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> template</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '&lt;div&gt;{{hero().name}}&lt;/div&gt;'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-hero'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: template,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Hero</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  hero</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> input.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Hero</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>لم يكن المصرِّف ليتمكن من الإشارة إلى الثابت <code>template</code> لأنه غير مصدَّر.
+غير أن الجامع يستطيع طي الثابت <code>template</code> في تعريف البيانات الوصفية بتضمين محتوياته مباشرةً.
+وتكون النتيجة كما لو أنك كتبت:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-hero'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;{{</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">hero</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().name}}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Hero</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  hero</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> input.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Hero</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>لم يعد هناك مرجع إلى <code>template</code>، ولذلك لا يوجد ما يزعج المصرِّف عندما يفسّر لاحقًا مخرجات <em>الجامع</em> في <code>.metadata.json</code>.</p>
+<p>يمكنك أن تمضي بهذا المثال خطوة أبعد بتضمين الثابت <code>template</code> في تعبير آخر:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> template</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '&lt;div&gt;{{hero().name}}&lt;/div&gt;'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-hero'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: template + '&lt;div&gt;{{hero().title}}</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">div</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'</span><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Hero</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  hero</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> input.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Hero</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>يختزل الجامع هذا التعبير إلى النص <em>المطوي</em> المكافئ له:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'&lt;div&gt;{{hero().name}}&lt;/div&gt;&lt;div&gt;{{hero().title}}&lt;/div&gt;'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
+  </div>
+  <h4 id="foldable-syntax">
+    <a href="#foldable-syntax" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الصياغة القابلة للطي">الصياغة القابلة للطي</a>
+  </h4>
+  <p>يصف الجدول التالي التعبيرات التي يستطيع الجامع طيها والتي لا يستطيع:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الصياغة</th>
+<th align="left">قابلة للطي</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left">كائن حرفي</td>
+<td align="left">نعم</td>
+</tr>
+<tr>
+<td align="left">مصفوفة حرفية</td>
+<td align="left">نعم</td>
+</tr>
+<tr>
+<td align="left">النشر (spread) في مصفوفة حرفية</td>
+<td align="left">لا</td>
+</tr>
+<tr>
+<td align="left">الاستدعاءات</td>
+<td align="left">لا</td>
+</tr>
+<tr>
+<td align="left">New</td>
+<td align="left">لا</td>
+</tr>
+<tr>
+<td align="left">الوصول إلى خاصية</td>
+<td align="left">نعم، إذا كان الهدف قابلًا للطي</td>
+</tr>
+<tr>
+<td align="left">فهرس المصفوفة</td>
+<td align="left">نعم، إذا كان الهدف والفهرس قابلين للطي</td>
+</tr>
+<tr>
+<td align="left">مرجع المعرِّف</td>
+<td align="left">نعم، إذا كان مرجعًا إلى متغير محلي</td>
+</tr>
+<tr>
+<td align="left">قالب نصي بلا استبدالات</td>
+<td align="left">نعم</td>
+</tr>
+<tr>
+<td align="left">قالب نصي مع استبدالات</td>
+<td align="left">نعم، إذا كانت الاستبدالات قابلة للطي</td>
+</tr>
+<tr>
+<td align="left">نص حرفي</td>
+<td align="left">نعم</td>
+</tr>
+<tr>
+<td align="left">رقم حرفي</td>
+<td align="left">نعم</td>
+</tr>
+<tr>
+<td align="left">قيمة منطقية حرفية</td>
+<td align="left">نعم</td>
+</tr>
+<tr>
+<td align="left">null حرفي</td>
+<td align="left">نعم</td>
+</tr>
+<tr>
+<td align="left">عامل بادئ مدعوم</td>
+<td align="left">نعم، إذا كان المعامَل قابلًا للطي</td>
+</tr>
+<tr>
+<td align="left">عامل ثنائي مدعوم</td>
+<td align="left">نعم، إذا كان الطرفان قابلين للطي</td>
+</tr>
+<tr>
+<td align="left">العامل الشرطي</td>
+<td align="left">نعم، إذا كان الشرط قابلًا للطي</td>
+</tr>
+<tr>
+<td align="left">الأقواس</td>
+<td align="left">نعم، إذا كان التعبير قابلًا للطي</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>إذا لم يكن التعبير قابلًا للطي، يكتبه الجامع في <code>.metadata.json</code> بصورة <a href="https://en.wikipedia.org/wiki/Abstract_syntax_tree" target="_blank">AST</a> ليحله المصرِّف.</p>
+
+  <h2 id="phase-2-code-generation">
+    <a href="#phase-2-code-generation" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المرحلة 2: توليد الشيفرة">المرحلة 2: توليد الشيفرة</a>
+  </h2>
+  <p>لا يحاول الجامع فهم البيانات الوصفية التي يجمعها ويُخرجها إلى <code>.metadata.json</code>.
+بل يمثّلها بأفضل ما يستطيع ويسجّل الأخطاء عندما يكتشف مخالفة لصياغة البيانات الوصفية.
+ومهمة المصرِّف هي تفسير <code>.metadata.json</code> في مرحلة توليد الشيفرة.</p>
+<p>يفهم المصرِّف جميع أشكال الصياغة التي يدعمها الجامع، لكنه قد يرفض بيانات وصفية صحيحة <em>من حيث الصياغة</em> إذا كانت <em>دلالتها</em> تخالف قواعد المصرِّف.</p>
+
+  <h3 id="public-or-protected-symbols">
+    <a href="#public-or-protected-symbols" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الرموز العامة أو المحمية">الرموز العامة أو المحمية</a>
+  </h3>
+  <p>لا يستطيع المصرِّف الإشارة إلا إلى <em>الرموز المصدَّرة</em>.</p>
+
+  <ul class="docs-list">
+    <li><p>يجب أن تكون أعضاء صنف المكوّن المزخرَفة عامة (public) أو محمية (protected).
+لا يمكنك جعل خاصية <a href="api/core/input"><code>input()</code></a> خاصة (private).</p>
+</li>
+<li><p>ويجب أيضًا أن تكون الخصائص المربوطة بالبيانات عامة أو محمية</p>
+</li>
+
+  </ul>
+  
+  <h3 id="supported-classes-and-functions">
+    <a href="#supported-classes-and-functions" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الأصناف والدوال المدعومة">الأصناف والدوال المدعومة</a>
+  </h3>
+  <p>يستطيع الجامع تمثيل استدعاء دالة أو إنشاء كائن باستخدام <code>new</code> ما دامت الصياغة صالحة.
+غير أن المصرِّف قد يرفض لاحقًا توليد استدعاء لدالة <em>معيّنة</em> أو إنشاء كائن <em>معيّن</em>.</p>
+<p>لا يستطيع المصرِّف إنشاء نسخ إلا من أصناف معيّنة، ولا يدعم إلا المزخرِفات الأساسية، ولا يدعم إلا استدعاءات وحدات الماكرو (macros) (الدوال أو دوال الأصناف الثابتة) التي تُرجع تعبيرات.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">إجراء المصرِّف</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left">النسخ الجديدة</td>
+<td align="left">لا يسمح المصرِّف إلا بالبيانات الوصفية التي تنشئ نسخًا من الصنف <a href="api/core/InjectionToken"><code>InjectionToken</code></a> من <code>@angular/core</code>.</td>
+</tr>
+<tr>
+<td align="left">المزخرِفات المدعومة</td>
+<td align="left">لا يدعم المصرِّف إلا البيانات الوصفية لـ <a href="api?type=decorator">مزخرِفات Angular في الوحدة <code>@angular/core</code></a>.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h3 id="functions-and-static-method-calls">
+    <a href="#functions-and-static-method-calls" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استدعاءات الدوال ودوال الأصناف الثابتة">استدعاءات الدوال ودوال الأصناف الثابتة</a>
+  </h3>
+  <p>يقبل الجامع أي دالة أو دالة صنف ثابتة يحتوي على عبارة <code>return</code> واحدة.
+غير أن المصرِّف لا يدعم إلا وحدات الماكرو على شكل دوال أو دوال أصناف ثابتة تُرجع <em>تعبيرًا</em>.</p>
+<p>على سبيل المثال، تأمّل الدالة التالية:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> function</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> wrapInArray</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">T</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">value</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> T</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> T</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[] {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [value];</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>يمكنك استدعاء <code>wrapInArray</code> في تعريف بيانات وصفية لأنها تُرجع قيمة تعبير يتوافق مع المجموعة الجزئية المقيَّدة من JavaScript التي يدعمها المصرِّف.</p>
+<p>قد تستخدم <code>wrapInArray()</code> على هذا النحو:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/NgModule">NgModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  declarations: </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">wrapInArray</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(Typical),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> TypicalModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div><p>ويعامل المصرِّف هذا الاستخدام كما لو أنك كتبت:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/NgModule">NgModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  declarations: [Typical],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> TypicalModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div><p>يصدّر <a href="api/router/RouterModule"><code>RouterModule</code></a> في Angular دالتي صنف ثابتتين من نوع الماكرو، هما <code>forRoot</code> و<code>forChild</code>، للمساعدة في التصريح عن المسارات الجذرية والفرعية.
+راجع <a href="https://github.com/angular/angular/blob/main/packages/router/src/router_module.ts#L139" title="RouterModule.forRoot source code" target="_blank">الشيفرة المصدرية</a>
+لهاتين الدالتين لترى كيف يمكن لوحدات الماكرو أن تبسّط ضبط <a href="guide/ngmodules/overview">NgModules</a> المعقدة.</p>
+
+  <h2 id="phase-3-template-type-checking">
+    <a href="#phase-3-template-type-checking" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المرحلة 3: التحقق من أنواع القوالب">المرحلة 3: التحقق من أنواع القوالب</a>
+  </h2>
+  <p>من أكثر ميزات مصرِّف Angular فائدةً قدرته على التحقق من أنواع التعبيرات داخل القوالب، واكتشاف أي أخطاء قبل أن تتسبب في أعطال وقت التشغيل.
+في مرحلة التحقق من أنواع القوالب، يستخدم مصرِّف قوالب Angular مصرِّف TypeScript للتحقق من تعبيرات الربط في القوالب.</p>
+<p>ويكون التحقق الصارم في هذه المرحلة مفعّلًا افتراضيًا، ويتحكم فيه خيار المصرِّف <code>&quot;strictTemplates&quot;</code> ضمن <code>&quot;angularCompilerOptions&quot;</code> في ملف إعدادات TypeScript للمشروع
+(راجع <a href="reference/configs/angular-compiler-options">خيارات مصرِّف Angular</a>).</p>
+<p>يُنتج التحقق من القوالب رسائل خطأ عند اكتشاف خطأ في النوع في تعبير ربط
+بالقالب، على غرار الطريقة التي يبلّغ بها مصرِّف TypeScript عن أخطاء الأنواع في الشيفرة الموجودة في ملف
+<code>.ts</code>.</p>
+<p>على سبيل المثال، تأمّل المكوّن التالي:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'my-component'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{{person.addresss.street}}</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  person</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Person</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>ينتج عن ذلك الخطأ التالي:</p>
+<div class="docs-code shell" hidecopy="true">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">my.component.ts.MyComponent.html(1,1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">): </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">:</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Property </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'addresss'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> does not exist on type </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Person'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">. Did you mean </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'address'</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?</span></span></code></pre>
+  </div><p>اسم الملف المذكور في رسالة الخطأ، <code>my.component.ts.MyComponent.html</code>، هو ملف اصطناعي
+يولّده مصرِّف القوالب ويحتوي على محتويات قالب الصنف <code>MyComponent</code>.
+ولا يكتب المصرِّف هذا الملف على القرص أبدًا.
+أرقام السطر والعمود نسبية إلى نص القالب في التعليق التوضيحي <a href="api/core/Component"><code>@Component</code></a> للصنف، وهو <code>MyComponent</code> في هذه الحالة.
+وإذا كان المكوّن يستخدم <code>templateUrl</code> بدلًا من <code>template</code>، فيُبلَّغ عن الأخطاء في ملف HTML الذي يشير إليه <code>templateUrl</code> بدلًا من ملف اصطناعي.</p>
+<p>موضع الخطأ هو بداية العقدة النصية التي تحتوي على تعبير الاستيفاء النصي المتضمن للخطأ.
+وإذا كان الخطأ في ربط سمة (attribute) مثل <code>[value]=&quot;person.address.street&quot;</code>، فإن موضع
+الخطأ هو موضع السمة التي تحتوي على الخطأ.</p>
+<p>يستخدم التحقق مدقِّق أنواع TypeScript والخيارات المقدَّمة إلى مصرِّف TypeScript للتحكم في مدى تفصيل التحقق من الأنواع.
+على سبيل المثال، إذا كان خيار TypeScript المسمى <code>strictNullChecks</code> مفعّلًا، فسيُبلَّغ أيضًا عن الخطأ</p>
+<div class="docs-code shell" hidecopy="true">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">my.component.ts.MyComponent.html(1,1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">): </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">:</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Object is possibly </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'undefined'</span></span></code></pre>
+  </div><p>إلى جانب رسالة الخطأ المذكورة أعلاه.</p>
+
+  <h3 id="type-narrowing">
+    <a href="#type-narrowing" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تضييق الأنواع">تضييق الأنواع</a>
+  </h3>
+  <p>يُستخدم التعبير المستعمل في الموجّه (directive) <a href="api/common/NgIf"><code>ngIf</code></a> لتضييق اتحادات الأنواع في مصرِّف قوالب
+Angular، بالطريقة نفسها التي يعمل بها تعبير <code>if</code> في TypeScript.
+على سبيل المثال، لتجنب الخطأ <code>Object is possibly &#39;undefined&#39;</code> في القالب أعلاه، عدّله بحيث لا يُصدر الاستيفاء النصي إلا إذا كانت قيمة <code>person</code> مهيّأة كما هو موضح أدناه:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'my-component'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">span</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> *<a href="api/common/NgIf">ngIf</a></span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"person"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; {{person.address.street}} &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">span</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  person</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Person</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>يتيح استخدام <code>*ngIf</code> لمصرِّف TypeScript أن يستنتج أن <code>person</code> المستخدم في تعبير الربط لن يكون <code>undefined</code> أبدًا.</p>
+<p>لمزيد من المعلومات حول تضييق أنواع المُدخلات، راجع <a href="guide/directives/structural-directives#improving-template-type-checking-for-custom-directives">تحسين التحقق من أنواع القوالب للموجّهات المخصصة</a>.</p>
+
+  <h3 id="non-null-type-assertion-operator">
+    <a href="#non-null-type-assertion-operator" class="docs-anchor" tabindex="-1" aria-label="رابط إلى عامل تأكيد النوع غير الفارغ">عامل تأكيد النوع غير الفارغ</a>
+  </h3>
+  <p>استخدم عامل تأكيد النوع غير الفارغ (non-null) لإسكات الخطأ <code>Object is possibly &#39;undefined&#39;</code> عندما يكون استخدام <code>*ngIf</code> غير ملائم، أو عندما يضمن قيد ما في المكوّن أن التعبير لن يكون فارغًا أبدًا وقت استيفاء تعبير الربط.</p>
+<p>في المثال التالي، تُعيَّن الخاصيتان <code>person</code> و<code>address</code> معًا دائمًا، مما يعني أن <code>address</code> لا يكون فارغًا أبدًا ما دام <code>person</code> غير فارغ.
+لا توجد طريقة ملائمة لوصف هذا القيد لـ TypeScript ومصرِّف القوالب، لكن الخطأ يُسكَت في المثال باستخدام <code>address!.street</code>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'my-component'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">span</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> *<a href="api/common/NgIf">ngIf</a></span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"person"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; {{person.name}} lives on {{address</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.street}} &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">span</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  person</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Person</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  address</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Address</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  setData</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">person</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Person</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">address</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Address</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.person </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> person;</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.address </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> address;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>ينبغي استخدام عامل تأكيد عدم الفراغ باعتدال، لأن إعادة هيكلة المكوّن قد تكسر هذا القيد.</p>
+<p>في هذا المثال، يوصى بتضمين التحقق من <code>address</code> في <code>*ngIf</code> كما هو موضح أدناه:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'my-component'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">span</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> *<a href="api/common/NgIf">ngIf</a></span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"person &amp;&amp; address"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; {{person.name}} lives on {{address.street}} &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">span</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  person</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Person</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  address</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Address</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  setData</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">person</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Person</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">address</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Address</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.person </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> person;</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.address </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> address;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>

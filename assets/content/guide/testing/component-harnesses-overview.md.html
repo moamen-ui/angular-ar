@@ -1,0 +1,60 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">نظرة عامة على أدوات تسخير المكوّنات</h1>
+  </div>
+    </header>
+    <p><strong>أداة تسخير المكوّن</strong> (component harness) هي صنف يتيح للاختبارات التفاعل مع المكوّنات بالطريقة التي يتفاعل بها المستخدم النهائي، وذلك عبر واجهة برمجية مدعومة. يمكنك إنشاء أدوات تسخير اختبار لأي مكوّن، من العناصر الصغيرة القابلة لإعادة الاستخدام إلى الصفحات الكاملة.</p>
+<p>توفّر أدوات التسخير فوائد عدة:</p>
+
+  <ul class="docs-list">
+    <li>تجعل الاختبارات أقل هشاشة لأنها تعزل نفسها عن تفاصيل تنفيذ المكوّن، مثل بنية DOM فيه</li>
+<li>تجعل الاختبارات أسهل قراءةً وصيانةً</li>
+<li>يمكن استخدامها عبر بيئات اختبار متعددة</li>
+
+  </ul>
+  <div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Example of test with a harness for a component called MyButtonComponent</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">it</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'should load button with exact text'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">async</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> button</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> await</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> loader.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">getHarness</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(MyButtonComponentHarness);</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  expect</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">await</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> button.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">getText</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toBe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Confirm'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div><p>تفيد أدوات تسخير المكوّنات بصفة خاصة في عناصر واجهة المستخدم المشتركة. فكثيرًا ما يكتب المطوّرون اختبارات تعتمد على تفاصيل التنفيذ الداخلية (private) لهذه العناصر، مثل بنية DOM وأصناف CSS. وتجعل هذه التبعيات الاختبارات هشة وصعبة الصيانة. وتقدم أدوات التسخير بديلًا، وهو واجهة برمجية مدعومة تتفاعل مع العنصر بالطريقة نفسها التي يتفاعل بها المستخدم النهائي. وبذلك تصبح تغييرات تنفيذ العنصر أقل عرضة لكسر اختبارات المستخدمين. على سبيل المثال، توفّر <a href="https://material.angular.dev/components/categories" target="_blank">Angular Material</a> أداة تسخير اختبار لكل مكوّن في المكتبة.</p>
+<p>تدعم أدوات تسخير المكوّنات بيئات اختبار متعددة. يمكنك استخدام تنفيذ أداة التسخير نفسه في اختبارات الوحدة والاختبارات من طرف إلى طرف (end-to-end). فلا يحتاج كُتّاب الاختبارات إلا إلى تعلّم واجهة برمجية واحدة، ولا يضطر مؤلفو المكوّنات إلى صيانة تنفيذين منفصلين لاختبارات الوحدة وللاختبارات من طرف إلى طرف.</p>
+<p>يمكن تصنيف كثير من المطوّرين ضمن إحدى الفئات التالية: كُتّاب الاختبارات، ومؤلفو أدوات تسخير المكوّنات، ومؤلفو بيئات التسخير. استخدم الجدول أدناه للعثور على القسم الأنسب لك في هذا الدليل بناءً على هذه الفئات:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">نوع المطوّر</th>
+<th align="left">الوصف</th>
+<th align="left">القسم المناسب</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left">كُتّاب الاختبارات</td>
+<td align="left">مطوّرون يستخدمون أدوات تسخير مكوّنات كتبها غيرهم لاختبار تطبيقهم. على سبيل المثال، قد يكون ذلك مطوّر تطبيقات يستخدم مكوّن قائمة من طرف ثالث ويحتاج إلى التفاعل مع القائمة في اختبار وحدة.</td>
+<td align="left"><a href="guide/testing/using-component-harnesses">استخدام أدوات تسخير المكوّنات في الاختبارات</a></td>
+</tr>
+<tr>
+<td align="left">مؤلفو أدوات تسخير المكوّنات</td>
+<td align="left">مطوّرون يتولّون صيانة بعض مكوّنات Angular القابلة لإعادة الاستخدام ويريدون إنشاء أداة تسخير اختبار ليستخدمها مستخدموها في اختباراتهم. على سبيل المثال، مؤلف مكتبة مكوّنات Angular من طرف ثالث، أو مطوّر يصون مجموعة من المكوّنات المشتركة لتطبيق Angular كبير.</td>
+<td align="left"><a href="guide/testing/creating-component-harnesses">إنشاء أدوات تسخير لمكوّناتك</a></td>
+</tr>
+<tr>
+<td align="left">مؤلفو بيئات التسخير</td>
+<td align="left">مطوّرون يريدون إضافة دعم استخدام أدوات تسخير المكوّنات في بيئات اختبار إضافية. للاطلاع على معلومات حول بيئات الاختبار المدعومة تلقائيًا دون إعداد إضافي، راجع <a href="guide/testing/using-component-harnesses#test-harness-environments-and-loaders">بيئات أدوات تسخير الاختبار والمحمّلات</a>.</td>
+<td align="left"><a href="guide/testing/component-harnesses-testing-environments">إضافة الدعم لبيئات اختبار إضافية</a></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>للاطلاع على المرجع الكامل للواجهة البرمجية، راجع <a href="api#angular_cdk_testing">صفحة مرجع الواجهة البرمجية لأدوات تسخير المكوّنات في Angular CDK</a>.</p>

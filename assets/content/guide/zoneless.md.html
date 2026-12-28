@@ -1,0 +1,195 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">Angular من دون ZoneJS (Zoneless)</h1>
+  </div>
+    </header>
+    
+  <h2 id="why-use-zoneless">
+    <a href="#why-use-zoneless" class="docs-anchor" tabindex="-1" aria-label="رابط إلى لماذا نستخدم Zoneless؟">لماذا نستخدم Zoneless؟</a>
+  </h2>
+  <p>المزايا الرئيسية لإزالة ZoneJS من التبعيات (dependencies) هي:</p>
+
+  <ul class="docs-list">
+    <li><strong>تحسين الأداء</strong>: تستخدم ZoneJS أحداث DOM والمهام غير المتزامنة (async) بوصفها مؤشرات على أن حالة (state) التطبيق <em>ربما</em> تحدّثت، ثم تطلق مزامنة التطبيق لتشغيل كشف التغييرات (change detection) على عروض (views) التطبيق. ولا تملك ZoneJS أي علم بما إذا كانت حالة التطبيق قد تغيّرت فعلًا، لذا تُطلَق هذه المزامنة أكثر من اللازم.</li>
+<li><strong>تحسين مؤشرات Core Web Vitals</strong>: تجلب ZoneJS قدرًا لا بأس به من العبء الإضافي، سواء في حجم الحمولة أو في وقت بدء التشغيل.</li>
+<li><strong>تجربة تصحيح أخطاء أفضل</strong>: تجعل ZoneJS تصحيح الشيفرة (code) أصعب. فتتبعات المكدس (stack traces) أصعب فهمًا مع ZoneJS. ومن الصعب أيضًا أن تفهم متى تتعطل الشيفرة بسبب وجودها خارج Angular Zone.</li>
+<li><strong>توافق أفضل مع المنظومة البرمجية</strong>: تعمل ZoneJS بترقيع واجهات برمجة المتصفح، لكنها لا تملك تلقائيًا رقعًا لكل واجهة برمجية جديدة في المتصفح. وبعض الواجهات، مثل <code>async</code>/<code>await</code>، لا يمكن ترقيعها بفعالية ويجب تحويلها إلى صياغة أقدم لتعمل مع ZoneJS. وأحيانًا تكون بعض مكتبات المنظومة غير متوافقة مع الطريقة التي ترقّع بها ZoneJS الواجهات الأصلية. وتضمن إزالة ZoneJS من التبعيات توافقًا أفضل على المدى الطويل، لأنها تزيل مصدرًا للتعقيد وللترقيع الديناميكي (monkey patching) وللصيانة المستمرة.</li>
+
+  </ul>
+  
+  <h2 id="enabling-zoneless-in-an-application">
+    <a href="#enabling-zoneless-in-an-application" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تفعيل Zoneless في تطبيق">تفعيل Zoneless في تطبيق</a>
+  </h2>
+  <p>Zoneless هو الافتراضي في Angular v21+، لذا لا تحتاج إلى فعل أي شيء لتفعيله. وينبغي أن تتحقق من أن <a href="api/core/provideZoneChangeDetection"><code>provideZoneChangeDetection</code></a> غير مستخدم في أي مكان لتجاوز الإعداد الافتراضي.</p>
+<p>إذا كنت تستخدم Angular v20، فمكّن كشف التغييرات من دون Zone بإضافة <a href="api/core/provideZonelessChangeDetection"><code>provideZonelessChangeDetection()</code></a> عند الإقلاع (bootstrap):</p>
+<div class="docs-code" header="standalone bootstrap">
+    <div class="docs-code-header"><h3>standalone bootstrap</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(MyApp, {providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/provideZonelessChangeDetection">provideZonelessChangeDetection</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()]});</span></span></code></pre>
+  </div><div class="docs-code" header="NgModule bootstrap">
+    <div class="docs-code-header"><h3>NgModule bootstrap</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/platform-browser/platformBrowser">platformBrowser</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">bootstrapModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(AppModule);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/NgModule">NgModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/provideZonelessChangeDetection">provideZonelessChangeDetection</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AppModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div>
+  <h2 id="removing-zonejs">
+    <a href="#removing-zonejs" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إزالة ZoneJS">إزالة ZoneJS</a>
+  </h2>
+  <p>ينبغي لتطبيقات Zoneless أن تزيل ZoneJS كليًا من البناء (build) لتقليل حجم الحزمة (bundle). وتُحمَّل ZoneJS عادةً
+عبر خيار <code>polyfills</code> في <code>angular.json</code>، ضمن هدفَي <code>build</code> و<code>test</code> كليهما. أزل <code>zone.js</code>
+و<code>zone.js/testing</code> من كليهما لإزالتها من البناء. أما المشاريع التي تستخدم ملف <code>polyfills.ts</code> صريحًا
+فينبغي أن تزيل <code>import &#39;zone.js&#39;;</code> و<code>import &#39;zone.js/testing&#39;;</code> من ذلك الملف.</p>
+<p>بعد إزالة ZoneJS من البناء، لا تعود هناك حاجة إلى التبعية <code>zone.js</code> أيضًا، ويمكن
+إزالة الحزمة كليًا:</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> uninstall</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> zone.js</span></span></code></pre>
+  </div>
+  <h2 id="requirements-for-zoneless-compatibility">
+    <a href="#requirements-for-zoneless-compatibility" class="docs-anchor" tabindex="-1" aria-label="رابط إلى متطلبات التوافق مع Zoneless">متطلبات التوافق مع Zoneless</a>
+  </h2>
+  <p>يعتمد Angular على إشعارات من الواجهات البرمجية الأساسية ليحدد متى يشغّل كشف التغييرات وعلى أي العروض.
+وتشمل هذه الإشعارات:</p>
+
+  <ul class="docs-list">
+    <li><a href="api/core/ChangeDetectorRef#markForCheck"><code>ChangeDetectorRef.markForCheck</code></a> (يستدعيه <a href="api/common/AsyncPipe"><code>AsyncPipe</code></a> تلقائيًا)</li>
+<li><a href="api/core/ComponentRef#setInput"><code>ComponentRef.setInput</code></a></li>
+<li>تحديث إشارة (signal) تُقرأ في قالب (template)</li>
+<li>دوال رد النداء (callbacks) لمستمعي العنصر المضيف أو القالب المربوطة</li>
+<li>إرفاق عرض وُسم بأنه يحتاج إلى تحديث (dirty) بواسطة أحد ما سبق</li>
+
+  </ul>
+  
+  <h3 id="onpush-compatible-components">
+    <a href="#onpush-compatible-components" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المكوّنات المتوافقة مع OnPush">المكوّنات المتوافقة مع <code>OnPush</code></a>
+  </h3>
+  <p>من الطرق التي تضمن أن المكوّن (component) يستخدم آليات الإشعار الصحيحة المذكورة أعلاه
+أن تستخدم <a href="best-practices/skipping-subtrees#using-onpush">ChangeDetectionStrategy.OnPush</a>.</p>
+<p>استراتيجية كشف التغييرات <code>OnPush</code> ليست إلزامية، لكنها خطوة موصى بها نحو التوافق مع Zoneless في مكوّنات التطبيق. ولا يمكن دائمًا لمكوّنات المكتبات أن تستخدم <a href="api/core/ChangeDetectionStrategy#OnPush"><code>ChangeDetectionStrategy.OnPush</code></a>.
+فعندما يكون مكوّن المكتبة مضيفًا لمكوّنات المستخدم التي قد تستخدم <a href="api/core/ChangeDetectionStrategy#Eager"><code>ChangeDetectionStrategy.Eager</code></a>، لا يمكنه استخدام <code>OnPush</code>، لأن ذلك سيمنع تحديث المكوّن الابن إذا لم يكن متوافقًا مع <code>OnPush</code> وكان يعتمد على ZoneJS لإطلاق كشف التغييرات. ويمكن للمكوّنات أن تستخدم استراتيجية <code>Eager</code> ما دامت تُعلم Angular عندما يلزم تشغيل كشف التغييرات (باستدعاء <code>markForCheck</code>، أو باستخدام الإشارات، أو <a href="api/common/AsyncPipe"><code>AsyncPipe</code></a>، وما إلى ذلك).
+أما أن يكون المكوّن مضيفًا لمكوّن مستخدم فيعني استخدام واجهة برمجية مثل <a href="api/core/ViewContainerRef#createComponent"><code>ViewContainerRef.createComponent</code></a>، لا مجرد استضافة جزء من قالب مأخوذ من مكوّن المستخدم (أي إسقاط المحتوى (content projection) أو استخدام مُدخل من نوع مرجع قالب).</p>
+
+  <h3 id="remove-ngzoneonmicrotaskempty-ngzoneonunstable-ngzoneisstable-or-ngzoneonstable">
+    <a href="#remove-ngzoneonmicrotaskempty-ngzoneonunstable-ngzoneisstable-or-ngzoneonstable" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إزالة NgZone.onMicrotaskEmpty أو NgZone.onUnstable أو NgZone.isStable أو NgZone.onStable">إزالة <code>NgZone.onMicrotaskEmpty</code> أو <code>NgZone.onUnstable</code> أو <code>NgZone.isStable</code> أو <code>NgZone.onStable</code></a>
+  </h3>
+  <p>تحتاج التطبيقات والمكتبات إلى إزالة استخدامات <a href="api/core/NgZone#onMicrotaskEmpty"><code>NgZone.onMicrotaskEmpty</code></a> و<a href="api/core/NgZone#onUnstable"><code>NgZone.onUnstable</code></a> و<a href="api/core/NgZone#onStable"><code>NgZone.onStable</code></a>.
+فلن تُصدر هذه الكائنات القابلة للمراقبة (observables) أي قيمة عندما يفعّل التطبيق كشف التغييرات من دون Zone.
+وبالمثل، ستكون <a href="api/core/NgZone#isStable"><code>NgZone.isStable</code></a> دائمًا <code>true</code>، ولا ينبغي استخدامها شرطًا لتنفيذ الشيفرة.</p>
+<p>تُستخدم <a href="api/core/NgZone#onMicrotaskEmpty"><code>NgZone.onMicrotaskEmpty</code></a> و<a href="api/core/NgZone#onStable"><code>NgZone.onStable</code></a> في الغالب للانتظار حتى يُكمل Angular
+كشف التغييرات قبل تنفيذ مهمة. ويمكن بدلًا منهما استخدام <a href="api/core/afterNextRender"><code>afterNextRender</code></a>
+إذا كان المطلوب انتظار دورة كشف تغييرات واحدة، أو <a href="api/core/afterEveryRender"><code>afterEveryRender</code></a> إذا كان هناك شرط قد يمتد
+عبر عدة دورات من كشف التغييرات. وفي حالات أخرى، استُخدمت هذه الكائنات لأنها كانت
+مألوفة وتوقيتها مشابه لما هو مطلوب. ويمكن بدلًا منها استخدام واجهات DOM أبسط أو مباشرة،
+مثل <code>MutationObserver</code> عندما تحتاج الشيفرة إلى انتظار حالة معينة في DOM (بدلًا من انتظارها بشكل غير مباشر
+عبر خطّافات العرض (render hooks) في Angular).</p>
+
+    <div class="docs-callout docs-callout-helpful">
+      <h3>NgZone.run وNgZone.runOutsideAngular متوافقتان مع Zoneless</h3>
+      <p>لا تلزم إزالة <a href="api/core/NgZone#run"><code>NgZone.run</code></a> و<a href="api/core/NgZone#runOutsideAngular"><code>NgZone.runOutsideAngular</code></a> لكي تكون الشيفرة متوافقة مع
+تطبيقات Zoneless. بل إن إزالة هذه الاستدعاءات قد تؤدي إلى تراجع في أداء المكتبات
+المستخدمة في تطبيقات ما تزال تعتمد على ZoneJS.</p>
+
+    </div>
+    
+  <h3 id="pendingtasks-for-server-side-rendering-ssr">
+    <a href="#pendingtasks-for-server-side-rendering-ssr" class="docs-anchor" tabindex="-1" aria-label="رابط إلى PendingTasks في العرض من جهة الخادم (SSR)"><code>PendingTasks</code> في العرض من جهة الخادم (SSR)</a>
+  </h3>
+  <p>إذا كنت تستخدم SSR مع Angular، فربما تعلم أنه يعتمد على ZoneJS للمساعدة في تحديد متى يصبح التطبيق
+«مستقرًا» ويمكن تسلسله (serialization). فإذا كانت هناك مهام غير متزامنة ينبغي أن تمنع التسلسل، فعلى التطبيق الذي
+لا يستخدم ZoneJS أن يُعلم Angular بها عبر خدمة <a href="api/core/PendingTasks">PendingTasks</a>. وسينتظر
+التسلسل أول لحظة تكون فيها جميع المهام المعلقة قد أُزيلت.</p>
+<p>أبسط استخدامين للمهام المعلقة هما عبر الدالة <code>run</code>:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> taskService</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/PendingTasks">PendingTasks</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">taskService.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">run</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">async</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> someResult</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> await</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> doSomeWorkThatNeedsToBeRendered</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.someState.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">set</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(someResult);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div><p>وفي حالات الاستخدام الأكثر تعقيدًا، يمكنك إضافة مهمة معلقة وإزالتها يدويًا:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> taskService</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/PendingTasks">PendingTasks</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> taskCleanup</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> taskService.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">add</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">try</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  await</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> doSomeWorkThatNeedsToBeRendered</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">catch</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // handle error</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">finally</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  taskCleanup</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>إضافةً إلى ذلك، تضمن الدالة المساعدة <a href="api/core/rxjs-interop/pendingUntilEvent">pendingUntilEvent</a> في <code>rxjs-interop</code> أن
+يظل التطبيق غير مستقر حتى يُصدر الكائن القابل للمراقبة قيمة، أو يكتمل، أو يرمي خطأً، أو يُلغى الاشتراك فيه.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">readonly myObservableState </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> someObservable.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">pipe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/rxjs-interop/pendingUntilEvent">pendingUntilEvent</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">());</span></span></code></pre>
+  </div><p>يستخدم إطار العمل هذه الخدمة داخليًا أيضًا لمنع التسلسل حتى تكتمل المهام غير المتزامنة. وتشمل هذه المهام، على سبيل المثال لا الحصر، عملية تنقل جارية في الموجِّه (Router) وطلب <a href="api/common/http/HttpClient"><code>HttpClient</code></a> لم يكتمل بعد.</p>
+
+  <h3 id="reactive-forms-in-zoneless-applications">
+    <a href="#reactive-forms-in-zoneless-applications" class="docs-anchor" tabindex="-1" aria-label="رابط إلى النماذج التفاعلية في تطبيقات Zoneless">النماذج التفاعلية في تطبيقات Zoneless</a>
+  </h3>
+  <p>تحدّث عمليات تعديل نموذج البيانات في النماذج التفاعلية (reactive forms) (أي <code>setValue</code> و<code>patchValue</code> و<a href="api/forms/FormArray#push"><code>FormArray.push</code></a> وما شابهها من الواجهات البرمجية) حالة النموذج وتُصدر قيمًا عبر الكائنات القابلة للمراقبة الخاصة به، لكنها لا تجدول تلقائيًا كشف التغييرات في المكوّن.</p>
+<p>إذا كان قالب ما يعتمد على حالة النماذج التفاعلية، فاربط الكائنات القابلة للمراقبة في النماذج بإشعار لكشف التغييرات (مثل <a href="api/core/ChangeDetectorRef#markForCheck"><code>ChangeDetectorRef.markForCheck()</code></a>)، أو اعكس البيانات عبر إشارات يستهلكها القالب.</p>
+
+  <h2 id="testing-and-debugging">
+    <a href="#testing-and-debugging" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الاختبار وتصحيح الأخطاء">الاختبار وتصحيح الأخطاء</a>
+  </h2>
+  
+  <h3 id="using-zoneless-in-testbed">
+    <a href="#using-zoneless-in-testbed" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام Zoneless في TestBed">استخدام Zoneless في <code>TestBed</code></a>
+  </h3>
+  <p>يستخدم <a href="api/core/testing/TestBed"><code>TestBed</code></a> كشف التغييرات من دون Zone افتراضيًا، حتى عند تحميل <code>zone.js</code> عبر <code>polyfills</code>.</p>
+<p>لاستخدام كشف التغييرات المعتمد على Zone في اختبار، أضف <a href="api/core/provideZoneChangeDetection"><code>provideZoneChangeDetection()</code></a> إلى مزوّدي <a href="api/core/testing/TestBed"><code>TestBed</code></a>. أما إضافة <a href="api/core/provideZonelessChangeDetection"><code>provideZonelessChangeDetection()</code></a> فاختيارية:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/testing/TestBed">TestBed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">configureTestingModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // <a href="api/core/Optional">Optional</a>: include the provider to force the testing environment</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // uses the same zoneless behavior as a zoneless application.</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/provideZonelessChangeDetection">provideZonelessChangeDetection</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> fixture</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/testing/TestBed">TestBed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/createComponent">createComponent</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(MyComponent);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">await</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> fixture.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">whenStable</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span></code></pre>
+  </div><p>لضمان أن يكون سلوك الاختبارات أقرب ما يمكن إلى سلوك شيفرة الإنتاج،
+تجنّب استخدام <code>fixture.detectChanges()</code> متى أمكن. فهو يُجبر
+كشف التغييرات على العمل حين ربما لم يكن Angular ليجدوله
+من نفسه. وينبغي أن تتأكد الاختبارات من أن هذه الإشعارات
+تحدث فعلًا، وأن تترك لـ Angular تحديد توقيت مزامنة
+الحالة بدلًا من فرض حدوثها يدويًا في الاختبار.</p>
+<p>بالنسبة إلى مجموعات الاختبارات الموجودة، يُعد استخدام <code>fixture.detectChanges()</code> نمطًا شائعًا،
+ومن المرجح ألا يستحق تحويلها إلى
+<code>await fixture.whenStable()</code> العناء. وسيظل <a href="api/core/testing/TestBed"><code>TestBed</code></a> يفرض أن
+يكون مكوّن تجهيزة الاختبار (fixture) متوافقًا مع <code>OnPush</code>، ويرمي <code>ExpressionChangedAfterItHasBeenCheckedError</code>
+إذا وجد أن قيم القالب حُدِّثت من دون
+إشعار بالتغيير (أي <code>fixture.componentInstance.someValue = &#39;newValue&#39;;</code>).
+فإذا كان المكوّن مستخدمًا في الإنتاج، فينبغي معالجة هذه المشكلة بتحديث
+المكوّن ليستخدم الإشارات للحالة أو ليستدعي <a href="api/core/ChangeDetectorRef#markForCheck"><code>ChangeDetectorRef.markForCheck()</code></a>.
+وإذا كان المكوّن مستخدمًا فقط بوصفه غلافًا للاختبار ولا يُستخدم أبدًا في تطبيق،
+فمن المقبول أن تستخدم له <a href="api/core/ChangeDetectionStrategy#Eager"><code>ChangeDetectionStrategy.Eager</code></a> وأن تستدعي <code>fixture.changeDetectorRef.markForCheck()</code>.</p>
+
+      <div class="docs-alert docs-alert-important">
+        <p><strong>مهم:</strong> ينتمي <code>fixture.changeDetectorRef</code> إلى العرض المضيف لتجهيزة الاختبار، لذا فإن <code>markForCheck()</code> الخاصة به
+لا تحدّث قالب مكوّن يستخدم <code>OnPush</code>. ولا ينبغي أن تحتاج مكوّنات تطبيقك إليه
+في الاختبارات. فإذا احتاج اختبار إليه، فالمكوّن عادةً ليس تفاعليًا بالكامل أو ليس
+<a href="#requirements-for-zoneless-compatibility">متوافقًا مع Zoneless</a>.</p>
+      </div>
+      
+  <h3 id="debug-mode-check-to-ensure-updates-are-detected">
+    <a href="#debug-mode-check-to-ensure-updates-are-detected" class="docs-anchor" tabindex="-1" aria-label="رابط إلى فحص في وضع التصحيح للتأكد من اكتشاف التحديثات">فحص في وضع التصحيح للتأكد من اكتشاف التحديثات</a>
+  </h3>
+  
+      <div class="docs-alert docs-alert-important">
+        <p><strong>مهم:</strong> <a href="api/core/provideCheckNoChangesConfig"><code>provideCheckNoChangesConfig</code></a> في مرحلة <a href="reference/releases#developer-preview">معاينة للمطورين</a>.</p>
+      </div>
+      <p>يوفر Angular أيضًا أداة إضافية تساعد على التحقق من أن التطبيق يُجري
+تحديثات الحالة بطريقة متوافقة مع Zoneless. إذ يمكن استخدام <code>provideCheckNoChangesConfig({exhaustive: true, interval: &lt;milliseconds&gt;})</code>
+للتحقق دوريًا من عدم تحديث أي ربط (binding)
+من دون إشعار. ويطلق Angular الخطأ <code>ExpressionChangedAfterItHasBeenCheckedError</code>
+إذا وُجد ربط محدَّث ما كان ليُحدَّث بكشف التغييرات
+من دون Zone.</p>

@@ -1,0 +1,1162 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">النماذج التفاعلية</h1>
+  </div>
+    </header>
+    <p>توفر النماذج التفاعلية (reactive forms) أسلوبًا قائمًا على النموذج (model) للتعامل مع مدخلات النماذج التي تتغير قيمها بمرور الوقت.
+يوضح لك هذا الدليل كيفية إنشاء عنصر تحكم أساسي في النموذج وتحديثه، واستخدام عدة عناصر تحكم ضمن مجموعة، والتحقق من قيم النموذج، وإنشاء نماذج ديناميكية يمكنك فيها إضافة عناصر التحكم أو إزالتها أثناء وقت التشغيل.</p>
+
+  <h2 id="overview-of-reactive-forms">
+    <a href="#overview-of-reactive-forms" class="docs-anchor" tabindex="-1" aria-label="رابط إلى نظرة عامة على النماذج التفاعلية">نظرة عامة على النماذج التفاعلية</a>
+  </h2>
+  <p>تستخدم النماذج التفاعلية أسلوبًا صريحًا وغير قابل للتغيير (immutable) لإدارة حالة النموذج في لحظة زمنية معينة.
+يُرجع كل تغيير في حالة النموذج حالة جديدة، مما يحافظ على سلامة نموذج البيانات بين التغييرات.
+تقوم النماذج التفاعلية على تدفقات الكائنات القابلة للمراقبة (observable)، حيث تُقدَّم مدخلات النموذج وقيمه في صورة تدفقات يمكن الوصول إليها بشكل متزامن.</p>
+<p>توفر النماذج التفاعلية أيضًا طريقًا سهلًا للاختبار، لأنك تضمن أن بياناتك متسقة ويمكن التنبؤ بها عند طلبها.
+ويمكن لأي مستهلك لهذه التدفقات أن يتعامل مع البيانات بأمان.</p>
+<p>تختلف النماذج التفاعلية عن <a href="guide/forms/template-driven-forms">النماذج المعتمدة على القالب (template-driven forms)</a> في جوانب واضحة.
+فالنماذج التفاعلية توفر وصولًا متزامنًا إلى نموذج البيانات، وعدم قابلية التغيير عبر معاملات (operators) الكائنات القابلة للمراقبة، وتتبع التغييرات عبر تدفقاتها.</p>
+<p>أما النماذج المعتمدة على القالب فتتيح تعديل البيانات مباشرة في القالب، لكنها أقل صراحة من النماذج التفاعلية لأنها تعتمد على موجّهات (directives) مضمّنة في القالب، إلى جانب بيانات قابلة للتغيير لتتبع التغييرات بشكل غير متزامن.
+راجع <a href="guide/forms">نظرة عامة على النماذج</a> للاطلاع على مقارنة مفصلة بين الأسلوبين.</p>
+
+  <h2 id="adding-a-basic-form-control">
+    <a href="#adding-a-basic-form-control" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة عنصر تحكم أساسي في النموذج">إضافة عنصر تحكم أساسي في النموذج</a>
+  </h2>
+  <p>هناك ثلاث خطوات لاستخدام عناصر التحكم في النماذج.</p>
+
+    <ol class="docs-ordered-list">
+      <li>أنشئ مكوّنًا (component) جديدًا وسجّل وحدة النماذج التفاعلية. تصرّح هذه الوحدة عن موجّهات النماذج التفاعلية اللازمة لاستخدام النماذج التفاعلية.</li>
+<li>أنشئ نسخة (instance) جديدة من <a href="api/forms/FormControl"><code>FormControl</code></a>.</li>
+<li>سجّل <a href="api/forms/FormControl"><code>FormControl</code></a> في القالب.</li>
+
+    </ol>
+    <p>بعدها يمكنك عرض النموذج بإضافة المكوّن إلى القالب.</p>
+<p>توضح الأمثلة التالية كيفية إضافة عنصر تحكم واحد.
+في هذا المثال، يُدخل المستخدم اسمه في حقل إدخال، فيلتقط التطبيق قيمة الإدخال هذه ويعرض القيمة الحالية لعنصر التحكم في النموذج.</p>
+
+    <ol class="docs-steps">
+      
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="generate-a-new-component-and-import-the-reactiveformsmodule">
+    <a href="#generate-a-new-component-and-import-the-reactiveformsmodule" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء مكوّن جديد واستيراد ReactiveFormsModule">إنشاء مكوّن جديد واستيراد ReactiveFormsModule</a>
+  </h3>
+  
+      <p>استخدم أمر CLI <code>ng generate component</code> لإنشاء مكوّن في مشروعك، ثم استورد <a href="api/forms/ReactiveFormsModule"><code>ReactiveFormsModule</code></a> من حزمة <code>@angular/forms</code> وأضفه إلى مصفوفة <code>imports</code> في المكوّن.</p>
+<div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/name-editor/name-editor.component.ts" header="name-editor.component.ts (مقتطف)">
+    <div class="docs-code-header"><h3>name-editor.component.ts (مقتطف)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/ReactiveFormsModule">ReactiveFormsModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-name-editor'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  templateUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./name-editor.component.html'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  styleUrls: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./name-editor.component.css'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  imports: [</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/ReactiveFormsModule">ReactiveFormsModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> NameEditorComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span></code></pre>
+  </div>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="declare-a-formcontrol-instance">
+    <a href="#declare-a-formcontrol-instance" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التصريح عن نسخة من FormControl">التصريح عن نسخة من FormControl</a>
+  </h3>
+  
+      <p>استخدم دالة البناء (constructor) الخاصة بـ <a href="api/forms/FormControl"><code>FormControl</code></a> لتعيين قيمته الأولية، وهي هنا سلسلة نصية فارغة. بإنشاء عناصر التحكم هذه في صنف المكوّن، تحصل فورًا على إمكانية الاستماع لحالة مدخل النموذج وتحديثها والتحقق منها.</p>
+<div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/name-editor/name-editor.component.ts" header="name-editor.component.ts">
+    <div class="docs-code-header"><h3>name-editor.component.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/ReactiveFormsModule">ReactiveFormsModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-name-editor'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  templateUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./name-editor.component.html'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  styleUrls: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./name-editor.component.css'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  imports: [</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/ReactiveFormsModule">ReactiveFormsModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> NameEditorComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  name</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="register-the-control-in-the-template">
+    <a href="#register-the-control-in-the-template" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تسجيل عنصر التحكم في القالب">تسجيل عنصر التحكم في القالب</a>
+  </h3>
+  
+      <p>بعد إنشاء عنصر التحكم في صنف المكوّن، يجب أن تربطه بعنصر تحكم في النموذج داخل القالب. حدّث القالب بعنصر التحكم باستخدام ربط <a href="api/forms/FormControlDirective"><code>formControl</code></a> الذي يوفره <a href="api/forms/FormControlDirective"><code>FormControlDirective</code></a>، وهو مضمَّن أيضًا في <a href="api/forms/ReactiveFormsModule"><code>ReactiveFormsModule</code></a>.</p>
+<div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/name-editor/name-editor.component.html" header="name-editor.component.html">
+    <div class="docs-code-header"><h3>name-editor.component.html</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"name"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Name: &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> id</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"name"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"text"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControlDirective">formControl</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"name"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div><p>باستخدام صيغة الربط في القالب، أصبح عنصر التحكم مسجلًا لدى عنصر الإدخال <code>name</code> داخل القالب. ويتواصل عنصر التحكم وعنصر DOM أحدهما مع الآخر: فالعرض (view) يعكس التغييرات في نموذج البيانات، ونموذج البيانات يعكس التغييرات في العرض.</p>
+
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="display-the-component">
+    <a href="#display-the-component" class="docs-anchor" tabindex="-1" aria-label="رابط إلى عرض المكوّن">عرض المكوّن</a>
+  </h3>
+  
+      <p>يُعرض <a href="api/forms/FormControl"><code>FormControl</code></a> المسند إلى الخاصية <code>name</code> عند إضافة المكوّن <code>&lt;app-name-editor&gt;</code> إلى قالب.</p>
+<div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/app.component.1.html" header="app.component.html (محرر الاسم)">
+    <div class="docs-code-header"><h3>app.component.html (محرر الاسم)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-name-editor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div>
+    </li>
+    
+    </ol>
+    
+  <h3 id="displaying-a-form-control-value">
+    <a href="#displaying-a-form-control-value" class="docs-anchor" tabindex="-1" aria-label="رابط إلى عرض قيمة عنصر التحكم في النموذج">عرض قيمة عنصر التحكم في النموذج</a>
+  </h3>
+  <p>يمكنك عرض القيمة بالطرق التالية:</p>
+
+  <ul class="docs-list">
+    <li>عبر الكائن القابل للمراقبة <code>valueChanges</code>، إذ يمكنك الاستماع للتغييرات في قيمة النموذج داخل القالب باستخدام <a href="api/common/AsyncPipe"><code>AsyncPipe</code></a>، أو داخل صنف المكوّن باستخدام الدالة <code>subscribe()</code></li>
+<li>باستخدام الخاصية <code>value</code> التي تمنحك لقطة للقيمة الحالية</li>
+
+  </ul>
+  <p>يوضح لك المثال التالي كيفية عرض القيمة الحالية باستخدام الاستيفاء النصي (interpolation) في القالب.</p>
+<div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/name-editor/name-editor.component.html" header="name-editor.component.html (قيمة عنصر التحكم)">
+    <div class="docs-code-header"><h3>name-editor.component.html (قيمة عنصر التحكم)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Value: {{ name.value }}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>تتغير القيمة المعروضة كلما حدّثت عنصر التحكم في النموذج.</p>
+<p>توفر النماذج التفاعلية إمكانية الوصول إلى معلومات عن عنصر تحكم معيّن عبر الخصائص والدوال المتوفرة مع كل نسخة.
+وتُستخدم خصائص ودوال الصنف الأساسي <a href="api/forms/AbstractControl" title="مرجع API">AbstractControl</a> للتحكم في حالة النموذج وتحديد وقت عرض الرسائل عند معالجة <a href="#validating-form-input" title="تعرّف على المزيد حول التحقق من مدخلات النماذج">التحقق من المدخلات</a>.</p>
+<p>اقرأ عن خصائص ودوال <a href="api/forms/FormControl"><code>FormControl</code></a> الأخرى في <a href="api/forms/FormControl" title="مرجع مفصل للصيغة">مرجع API</a>.</p>
+
+  <h3 id="replacing-a-form-control-value">
+    <a href="#replacing-a-form-control-value" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استبدال قيمة عنصر التحكم في النموذج">استبدال قيمة عنصر التحكم في النموذج</a>
+  </h3>
+  <p>تتضمن النماذج التفاعلية دوال لتغيير قيمة عنصر التحكم برمجيًا، مما يمنحك مرونة تحديث القيمة دون تفاعل المستخدم.
+توفر نسخة عنصر التحكم دالة <code>setValue()</code> التي تحدّث قيمة عنصر التحكم وتتحقق من أن بنية القيمة المقدمة تطابق بنية عنصر التحكم.
+فعلى سبيل المثال، عند استرجاع بيانات النموذج من واجهة برمجية خلفية أو من خدمة، استخدم الدالة <code>setValue()</code> لتحديث عنصر التحكم إلى قيمته الجديدة التي تحل محل القيمة القديمة كليًا.</p>
+<p>يضيف المثال التالي دالة إلى صنف المكوّن لتحديث قيمة عنصر التحكم إلى <em>Nancy</em> باستخدام الدالة <code>setValue()</code>.</p>
+<div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/name-editor/name-editor.component.ts" header="name-editor.component.ts (تحديث القيمة)">
+    <div class="docs-code-header"><h3>name-editor.component.ts (تحديث القيمة)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">updateName</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.name.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">setValue</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Nancy'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>حدّث القالب بزر يحاكي تحديث الاسم.
+عند النقر على الزر <strong>Update Name</strong>، تنعكس القيمة المُدخلة في عنصر التحكم على أنها قيمته الحالية.</p>
+<div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/name-editor/name-editor.component.html" header="name-editor.component.html (تحديث القيمة)">
+    <div class="docs-code-header"><h3>name-editor.component.html (تحديث القيمة)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"button"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (click)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"updateName()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Update Name&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>يمثل نموذج البيانات مصدر الحقيقة لعنصر التحكم، لذا عند النقر على الزر تتغير قيمة حقل الإدخال من داخل صنف المكوّن، متجاوزةً قيمته الحالية.</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> تستخدم في هذا المثال عنصر تحكم واحدًا.
+وعند استخدام الدالة <code>setValue()</code> مع نسخة من <a href="#grouping-form-controls">مجموعة نموذج (form group)</a> أو من <a href="#creating-dynamic-forms">مصفوفة نموذج (form array)</a>، يجب أن تطابق القيمة بنية المجموعة أو المصفوفة.</p>
+      </div>
+      
+  <h2 id="grouping-form-controls">
+    <a href="#grouping-form-controls" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تجميع عناصر التحكم في النموذج">تجميع عناصر التحكم في النموذج</a>
+  </h2>
+  <p>تحتوي النماذج عادةً على عدة عناصر تحكم مترابطة.
+وتوفر النماذج التفاعلية طريقتين لتجميع عدة عناصر تحكم مترابطة في نموذج إدخال واحد.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">مجموعات النموذج</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left">مجموعة النموذج</td>
+<td align="left">تعرّف نموذجًا بمجموعة ثابتة من عناصر التحكم يمكنك إدارتها معًا. يناقش هذا القسم أساسيات مجموعة النموذج. ويمكنك أيضًا <a href="#creating-nested-form-groups" title="اطّلع على المزيد حول تداخل المجموعات">وضع مجموعات النموذج بعضها داخل بعض</a> لإنشاء نماذج أكثر تعقيدًا.</td>
+</tr>
+<tr>
+<td align="left">مصفوفة النموذج</td>
+<td align="left">تعرّف نموذجًا ديناميكيًا يمكنك فيه إضافة عناصر التحكم وإزالتها أثناء وقت التشغيل. ويمكنك أيضًا وضع مصفوفات النموذج بعضها داخل بعض لإنشاء نماذج أكثر تعقيدًا. لمعرفة المزيد عن هذا الخيار، راجع <a href="#creating-dynamic-forms">إنشاء النماذج الديناميكية</a>.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>كما تمنحك نسخة عنصر التحكم تحكمًا في حقل إدخال واحد، تتتبع نسخة مجموعة النموذج حالة مجموعة من نسخ عناصر التحكم (نموذج مثلًا).
+ويُتتبَّع كل عنصر تحكم في نسخة مجموعة النموذج باسمه عند إنشاء المجموعة.
+يوضح المثال التالي كيفية إدارة عدة نسخ من عناصر التحكم ضمن مجموعة واحدة.</p>
+<p>أنشئ مكوّن <code>ProfileEditor</code> واستورد الصنفين <a href="api/forms/FormGroup"><code>FormGroup</code></a> و<a href="api/forms/FormControl"><code>FormControl</code></a> من حزمة <code>@angular/forms</code>.</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> component</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ProfileEditor</span></span></code></pre>
+  </div><div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.1.ts" header="profile-editor.component.ts (الاستيرادات)">
+    <div class="docs-code-header"><h3>profile-editor.component.ts (الاستيرادات)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/FormGroup">FormGroup</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/ReactiveFormsModule">ReactiveFormsModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-profile-editor'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  templateUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./profile-editor.component.html'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  styleUrls: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./profile-editor.component.css'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  imports: [</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/ReactiveFormsModule">ReactiveFormsModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ProfileEditorComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span></code></pre>
+  </div><p>لإضافة مجموعة نموذج إلى هذا المكوّن، اتبع الخطوات التالية.</p>
+
+    <ol class="docs-ordered-list">
+      <li>أنشئ نسخة من <a href="api/forms/FormGroup"><code>FormGroup</code></a>.</li>
+<li>اربط نموذج <a href="api/forms/FormGroup"><code>FormGroup</code></a> بالعرض.</li>
+<li>احفظ بيانات النموذج.</li>
+
+    </ol>
+    
+    <ol class="docs-steps">
+      
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="create-a-formgroup-instance">
+    <a href="#create-a-formgroup-instance" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء نسخة من FormGroup">إنشاء نسخة من FormGroup</a>
+  </h3>
+  
+      <p>أنشئ خاصية في صنف المكوّن باسم <code>profileForm</code> وعيّن لها نسخة جديدة من مجموعة النموذج. ولتهيئة مجموعة النموذج، مرّر إلى دالة البناء كائنًا من مفاتيح مسماة يقابل كلٌّ منها عنصر التحكم الخاص به.</p>
+<p>لنموذج الملف الشخصي، أضف نسختين من عناصر التحكم بالاسمين <code>firstName</code> و<code>lastName</code></p>
+<div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.1.ts" header="profile-editor.component.ts (مجموعة النموذج)">
+    <div class="docs-code-header"><h3>profile-editor.component.ts (مجموعة النموذج)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/FormGroup">FormGroup</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/ReactiveFormsModule">ReactiveFormsModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-profile-editor'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  templateUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./profile-editor.component.html'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  styleUrls: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./profile-editor.component.css'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  imports: [</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/ReactiveFormsModule">ReactiveFormsModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ProfileEditorComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  profileForm</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormGroup">FormGroup</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    firstName: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    lastName: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>أصبحت عناصر التحكم الفردية الآن مجمّعة ضمن مجموعة. توفر نسخة <a href="api/forms/FormGroup"><code>FormGroup</code></a> قيمة نموذجها في صورة كائن مُجمَّع من قيم كل عنصر تحكم في المجموعة. ولنسخة مجموعة النموذج الخصائص نفسها (مثل <code>value</code> و<code>untouched</code>) والدوال نفسها (مثل <code>setValue()</code>) التي لنسخة عنصر التحكم.</p>
+
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="associate-the-formgroup-model-and-view">
+    <a href="#associate-the-formgroup-model-and-view" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ربط نموذج FormGroup بالعرض">ربط نموذج FormGroup بالعرض</a>
+  </h3>
+  
+      <p>تتتبع مجموعة النموذج الحالة والتغييرات لكل عنصر من عناصر التحكم فيها، فإذا تغير أحدها، يُصدر عنصر التحكم الأب أيضًا حالة جديدة أو تغييرًا في القيمة. ويتكوّن نموذج المجموعة من أعضائها. بعد تعريف نموذج البيانات، يجب أن تحدّث القالب ليعكسه في العرض.</p>
+<div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.1.html" header="profile-editor.component.html (مجموعة النموذج في القالب)">
+    <div class="docs-code-header"><h3>profile-editor.component.html (مجموعة النموذج في القالب)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">form</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormGroupDirective">formGroup</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"profileForm"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"first-name"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;First Name: &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> id</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"first-name"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"text"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControlName">formControlName</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"firstName"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"last-name"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Last Name: &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> id</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"last-name"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"text"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControlName">formControlName</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"lastName"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>وكما تحتوي مجموعة النموذج على مجموعة من عناصر التحكم، فإن <a href="api/forms/FormGroup"><code>FormGroup</code></a> المسمى <em>profileForm</em> مربوط بعنصر <code>form</code> باستخدام الموجّه <a href="api/forms/FormGroup"><code>FormGroup</code></a>، مما ينشئ طبقة تواصل بين نموذج البيانات وعنصر <code>form</code> الذي يحتوي على المدخلات. ويربط المُدخل <a href="api/forms/FormControlName"><code>formControlName</code></a> الذي يوفره الموجّه <a href="api/forms/FormControlName"><code>FormControlName</code></a> كل حقل إدخال بعنصر التحكم المعرّف في <a href="api/forms/FormGroup"><code>FormGroup</code></a>. وتتواصل عناصر التحكم مع العناصر المقابلة لها. كما تنقل التغييرات إلى نسخة مجموعة النموذج التي توفر مصدر الحقيقة لقيمة النموذج.</p>
+
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="save-form-data">
+    <a href="#save-form-data" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حفظ بيانات النموذج">حفظ بيانات النموذج</a>
+  </h3>
+  
+      <p>يقبل المكوّن <code>ProfileEditor</code> المدخلات من المستخدم، لكنك في الحالات الواقعية تريد التقاط قيمة النموذج وإتاحتها للمعالجة خارج المكوّن. يستمع الموجّه <a href="api/forms/FormGroup"><code>FormGroup</code></a> إلى الحدث <a href="api/forms/signals/submit"><code>submit</code></a> الذي يطلقه عنصر <code>form</code>، ثم يطلق حدث <code>ngSubmit</code> يمكنك ربطه بدالة رد نداء (callback). أضف مستمعًا لحدث <code>ngSubmit</code> إلى الوسم <code>form</code> مع دالة رد النداء <code>onSubmit()</code>.</p>
+<div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.html" header="profile-editor.component.html (حدث الإرسال)">
+    <div class="docs-code-header"><h3>profile-editor.component.html (حدث الإرسال)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">form</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormGroupDirective">formGroup</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"profileForm"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (ngSubmit)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"onSubmit()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>تلتقط الدالة <code>onSubmit()</code> في المكوّن <code>ProfileEditor</code> القيمة الحالية لـ <code>profileForm</code>. استخدم <a href="api/core/output"><code>output()</code></a> للحفاظ على تغليف النموذج ولتقديم قيمته خارج المكوّن. يستخدم المثال التالي <code>console.warn</code> لتسجيل رسالة في وحدة تحكم المتصفح.</p>
+<div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.ts" header="profile-editor.component.ts (دالة الإرسال)">
+    <div class="docs-code-header"><h3>profile-editor.component.ts (دالة الإرسال)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">onSubmit</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // TODO: Use output() with form value</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">warn</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.profileForm.value);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>يُطلق الوسم <code>form</code> الحدث <a href="api/forms/signals/submit"><code>submit</code></a> باستخدام حدث DOM المدمج. وأنت تُطلق الحدث بالنقر على زر من النوع <a href="api/forms/signals/submit"><code>submit</code></a>. وهذا يتيح للمستخدم الضغط على المفتاح <strong>Enter</strong> لإرسال النموذج المكتمل.</p>
+<p>استخدم عنصر <code>button</code> لإضافة زر في أسفل النموذج يؤدي إلى إرساله.</p>
+<div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.html" header="profile-editor.component.html (زر الإرسال)">
+    <div class="docs-code-header"><h3>profile-editor.component.html (زر الإرسال)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Complete the form to enable button.&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"<a href="api/forms/signals/submit">submit</a>"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [disabled]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"!profileForm.valid"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Submit&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>يحمل الزر في المقتطف السابق أيضًا ربطًا لـ <code>disabled</code> يعطّله عندما يكون <code>profileForm</code> غير صالح. أنت لا تجري أي تحقق بعد، لذا يبقى الزر مفعّلًا دائمًا. ويتناول قسم <a href="#validating-form-input">التحقق من مدخلات النموذج</a> أساسيات التحقق من النماذج.</p>
+
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="display-the-component-form-group">
+    <a href="#display-the-component-form-group" class="docs-anchor" tabindex="-1" aria-label="رابط إلى عرض المكوّن">عرض المكوّن</a>
+  </h3>
+  
+      <p>لعرض المكوّن <code>ProfileEditor</code> الذي يحتوي على النموذج، أضفه إلى قالب مكوّن.</p>
+<div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/app.component.1.html" header="app.component.html (محرر الملف الشخصي)">
+    <div class="docs-code-header"><h3>app.component.html (محرر الملف الشخصي)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-profile-editor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div><p>يتيح لك <code>ProfileEditor</code> إدارة نسخ عناصر التحكم لعنصري <code>firstName</code> و<code>lastName</code> داخل نسخة مجموعة النموذج.</p>
+
+    </li>
+    
+    </ol>
+    
+  <h3 id="creating-nested-form-groups">
+    <a href="#creating-nested-form-groups" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء مجموعات نموذج متداخلة">إنشاء مجموعات نموذج متداخلة</a>
+  </h3>
+  <p>يمكن لمجموعات النموذج أن تقبل كأبناء لها كلًا من نسخ عناصر التحكم الفردية ونسخ مجموعات النموذج الأخرى.
+وهذا يسهّل صيانة نماذج البيانات المعقدة وتجميعها منطقيًا.</p>
+<p>عند بناء نماذج معقدة، تكون إدارة مجالات المعلومات المختلفة أسهل في أقسام أصغر.
+ويتيح لك استخدام نسخة مجموعة نموذج متداخلة تقسيم مجموعات النموذج الكبيرة إلى أجزاء أصغر يسهل التعامل معها.</p>
+<p>لإنشاء نماذج أكثر تعقيدًا، اتبع الخطوات التالية.</p>
+
+    <ol class="docs-ordered-list">
+      <li>أنشئ مجموعة متداخلة.</li>
+<li>جمّع النموذج المتداخل في القالب.</li>
+
+    </ol>
+    <p>تنتمي بعض أنواع المعلومات بطبيعتها إلى المجموعة نفسها.
+ويُعد الاسم والعنوان مثالين نموذجيين على هذه المجموعات المتداخلة، وهما المستخدمان في الأمثلة التالية.</p>
+
+    <ol class="docs-steps">
+      
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="create-a-nested-group">
+    <a href="#create-a-nested-group" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء مجموعة متداخلة">إنشاء مجموعة متداخلة</a>
+  </h3>
+  
+      <p>لإنشاء مجموعة متداخلة في <code>profileForm</code>، أضف عنصر <code>address</code> متداخلًا إلى نسخة مجموعة النموذج.</p>
+<div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.1.ts" header="profile-editor.component.ts (مجموعة نموذج متداخلة)">
+    <div class="docs-code-header"><h3>profile-editor.component.ts (مجموعة نموذج متداخلة)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/FormGroup">FormGroup</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/ReactiveFormsModule">ReactiveFormsModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-profile-editor'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  templateUrl: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./profile-editor.component.html'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  styleUrls: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./profile-editor.component.css'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  imports: [</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/ReactiveFormsModule">ReactiveFormsModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ProfileEditorComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  profileForm</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormGroup">FormGroup</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    firstName: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    lastName: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    address: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormGroup">FormGroup</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      street: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      city: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      state: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      zip: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>في هذا المثال، تجمع <code>address group</code> عنصري التحكم الحاليين <code>firstName</code> و<code>lastName</code> مع عناصر التحكم الجديدة <code>street</code> و<code>city</code> و<code>state</code> و<code>zip</code>. ومع أن عنصر <code>address</code> في مجموعة النموذج ابنٌ لعنصر <code>profileForm</code> العام فيها، فإن القواعد نفسها تنطبق على تغييرات القيمة والحالة. إذ تنتقل تغييرات الحالة والقيمة من مجموعة النموذج المتداخلة إلى مجموعة النموذج الأب، مما يحافظ على الاتساق مع النموذج الكلي.</p>
+
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="group-the-nested-form-in-the-template">
+    <a href="#group-the-nested-form-in-the-template" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تجميع النموذج المتداخل في القالب">تجميع النموذج المتداخل في القالب</a>
+  </h3>
+  
+      <p>بعد تحديث نموذج البيانات في صنف المكوّن، حدّث القالب لربط نسخة مجموعة النموذج بعناصر الإدخال التابعة لها. أضف مجموعة النموذج <code>address</code> التي تحتوي على الحقول <code>street</code> و<code>city</code> و<code>state</code> و<code>zip</code> إلى قالب <code>ProfileEditor</code>.</p>
+<div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.1.html" header="profile-editor.component.html (مجموعة نموذج متداخلة في القالب)">
+    <div class="docs-code-header"><h3>profile-editor.component.html (مجموعة نموذج متداخلة في القالب)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormGroupName">formGroupName</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"address"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Address&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"street"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Street: &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> id</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"street"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"text"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControlName">formControlName</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"street"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"city"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;City: &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> id</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"city"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"text"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControlName">formControlName</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"city"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"state"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;State: &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> id</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"state"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"text"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControlName">formControlName</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"state"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"zip"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Zip Code: &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> id</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"zip"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"text"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControlName">formControlName</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"zip"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>يُعرض نموذج <code>ProfileEditor</code> كمجموعة واحدة، لكن نموذج البيانات مقسّم أكثر ليمثل مجالات التجميع المنطقية.</p>
+<p>اعرض قيمة نسخة مجموعة النموذج في قالب المكوّن باستخدام الخاصية <code>value</code> والأنبوب <a href="api/common/JsonPipe"><code>JsonPipe</code></a>.</p>
+
+    </li>
+    
+    </ol>
+    
+  <h3 id="updating-parts-of-the-data-model">
+    <a href="#updating-parts-of-the-data-model" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تحديث أجزاء من نموذج البيانات">تحديث أجزاء من نموذج البيانات</a>
+  </h3>
+  <p>عند تحديث قيمة نسخة مجموعة نموذج تحتوي على عدة عناصر تحكم، قد ترغب في تحديث أجزاء من نموذج البيانات فقط.
+يتناول هذا القسم كيفية تحديث أجزاء محددة من نموذج بيانات عنصر التحكم.</p>
+<p>هناك طريقتان لتحديث قيمة نموذج البيانات:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الدوال</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>setValue()</code></td>
+<td align="left">تعيّن قيمة جديدة لعنصر تحكم فردي. تلتزم الدالة <code>setValue()</code> التزامًا صارمًا ببنية مجموعة النموذج، وتستبدل القيمة الكاملة لعنصر التحكم.</td>
+</tr>
+<tr>
+<td align="left"><code>patchValue()</code></td>
+<td align="left">تستبدل أي خصائص معرّفة في الكائن تغيرت في نموذج البيانات.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>تساعد الفحوصات الصارمة في الدالة <code>setValue()</code> على كشف أخطاء التداخل في النماذج المعقدة، بينما تفشل <code>patchValue()</code> بصمت عند وقوع هذه الأخطاء.</p>
+<p>في <code>ProfileEditorComponent</code>، استخدم الدالة <code>updateProfile</code> كما في المثال التالي لتحديث الاسم الأول وعنوان الشارع للمستخدم.</p>
+<div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.1.ts" header="profile-editor.component.ts (تحديث جزء من القيمة)">
+    <div class="docs-code-header"><h3>profile-editor.component.ts (تحديث جزء من القيمة)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">updateProfile</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.profileForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">patchValue</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    firstName: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Nancy'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    address: {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      street: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'123 Drew Street'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>حاكِ عملية التحديث بإضافة زر إلى القالب يحدّث ملف المستخدم الشخصي عند الطلب.</p>
+<div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.1.html" header="profile-editor.component.html (تحديث القيمة)">
+    <div class="docs-code-header"><h3>profile-editor.component.html (تحديث القيمة)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"button"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (click)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"updateProfile()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Update Profile&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>عندما ينقر المستخدم على الزر، يُحدَّث نموذج <code>profileForm</code> بقيم جديدة لـ <code>firstName</code> و<code>street</code>. لاحظ أن <code>street</code> مقدَّمة داخل كائن ضمن الخاصية <code>address</code>.
+وهذا ضروري لأن الدالة <code>patchValue()</code> تطبّق التحديث وفق بنية نموذج البيانات.
+ولا تحدّث <code>patchValue()</code> إلا الخصائص التي يعرّفها نموذج البيانات.</p>
+
+  <h2 id="using-the-formbuilder-service-to-generate-controls">
+    <a href="#using-the-formbuilder-service-to-generate-controls" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام خدمة FormBuilder لإنشاء عناصر التحكم">استخدام خدمة FormBuilder لإنشاء عناصر التحكم</a>
+  </h2>
+  <p>قد يصبح إنشاء نسخ عناصر التحكم يدويًا عملًا متكررًا عند التعامل مع عدة نماذج.
+توفر خدمة <a href="api/forms/FormBuilder"><code>FormBuilder</code></a> دوال ملائمة لإنشاء عناصر التحكم.</p>
+<p>اتبع الخطوات التالية للاستفادة من هذه الخدمة.</p>
+
+    <ol class="docs-ordered-list">
+      <li>استورد الصنف <a href="api/forms/FormBuilder"><code>FormBuilder</code></a>.</li>
+<li>احقن خدمة <a href="api/forms/FormBuilder"><code>FormBuilder</code></a>.</li>
+<li>أنشئ محتويات النموذج.</li>
+
+    </ol>
+    <p>توضح الأمثلة التالية كيفية إعادة هيكلة المكوّن <code>ProfileEditor</code> ليستخدم خدمة بناء النماذج في إنشاء نسخ عناصر التحكم ومجموعات النموذج.</p>
+
+    <ol class="docs-steps">
+      
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="import-the-formbuilder-class">
+    <a href="#import-the-formbuilder-class" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استيراد الصنف FormBuilder">استيراد الصنف FormBuilder</a>
+  </h3>
+  
+      <p>استورد الصنف <a href="api/forms/FormBuilder"><code>FormBuilder</code></a> من حزمة <code>@angular/forms</code>.</p>
+<div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.2.ts" header="profile-editor.component.ts (الاستيراد)">
+    <div class="docs-code-header"><h3>profile-editor.component.ts (الاستيراد)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/FormBuilder">FormBuilder</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/ReactiveFormsModule">ReactiveFormsModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
+  </div>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="inject-the-formbuilder-service">
+    <a href="#inject-the-formbuilder-service" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حقن خدمة FormBuilder">حقن خدمة FormBuilder</a>
+  </h3>
+  
+      <p>خدمة <a href="api/forms/FormBuilder"><code>FormBuilder</code></a> هي مزوّد قابل للحقن من وحدة النماذج التفاعلية. استخدم الدالة <code>inject()</code> لحقن هذه التبعية في مكوّنك.</p>
+<div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.2.ts" header="profile-editor.component.ts (تهيئة الخاصية)">
+    <div class="docs-code-header"><h3>profile-editor.component.ts (تهيئة الخاصية)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">private formBuilder </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/FormBuilder">FormBuilder</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
+  </div>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="generate-form-controls">
+    <a href="#generate-form-controls" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء عناصر التحكم في النموذج">إنشاء عناصر التحكم في النموذج</a>
+  </h3>
+  
+      <p>لخدمة <a href="api/forms/FormBuilder"><code>FormBuilder</code></a> أربع دوال: <code>control()</code> و<code>group()</code> و<code>record()</code> و<code>array()</code>. وهي دوال مصنع (factory) لإنشاء نسخ في أصناف مكوّناتك، وتشمل عناصر التحكم ومجموعات النموذج وسجلات النموذج (form records) ومصفوفات النموذج. استخدم الدالة <code>group</code> لإنشاء عناصر التحكم في <code>profileForm</code>.</p>
+<div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.2.ts" header="profile-editor.component.ts (بناء النموذج)">
+    <div class="docs-code-header"><h3>profile-editor.component.ts (بناء النموذج)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">profileForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.formBuilder.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">group</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  firstName: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  lastName: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  address: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.formBuilder.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">group</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    street: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    city: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    state: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    zip: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div><p>في المثال السابق، تستخدم الدالة <code>group()</code> مع الكائن نفسه لتعريف الخصائص في نموذج البيانات. وقيمة كل اسم عنصر تحكم هي مصفوفة تحتوي على القيمة الأولية بوصفها العنصر الأول فيها.</p>
+
+      <div class="docs-alert docs-alert-tip">
+        <p><strong>نصيحة:</strong> يمكنك تعريف عنصر التحكم بالقيمة الأولية فقط، لكن إذا كانت عناصر التحكم تحتاج إلى تحقق متزامن أو غير متزامن، فأضف المدققات (validators) المتزامنة وغير المتزامنة كعنصرين ثانٍ وثالث في المصفوفة. قارن بين استخدام خدمة بناء النماذج وإنشاء النسخ يدويًا.</p>
+      </div>
+      <div class="docs-code-multifile" style="display: none">
+    <div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.1.ts" header="profile-editor.component.ts (النسخ)">
+    <div class="docs-code-header"><h3>profile-editor.component.ts (النسخ)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">profileForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormGroup">FormGroup</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  firstName: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  lastName: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  address: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormGroup">FormGroup</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    street: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    city: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    state: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    zip: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div><div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.2.ts" header="profile-editor.component.ts (بناء النموذج)">
+    <div class="docs-code-header"><h3>profile-editor.component.ts (بناء النموذج)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">profileForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.formBuilder.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">group</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  firstName: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  lastName: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  address: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.formBuilder.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">group</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    street: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    city: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    state: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    zip: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div>
+    </div>
+    </li>
+    
+    </ol>
+    
+  <h2 id="validating-form-input">
+    <a href="#validating-form-input" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحقق من مدخلات النموذج">التحقق من مدخلات النموذج</a>
+  </h2>
+  <p>يُستخدم <em>التحقق من النموذج</em> (form validation) للتأكد من أن مدخلات المستخدم كاملة وصحيحة.
+يتناول هذا القسم إضافة مدقق واحد إلى عنصر تحكم وعرض الحالة العامة للنموذج.
+ويغطي دليل <a href="guide/forms/form-validation">التحقق من النماذج</a> هذا الموضوع بتوسع أكبر.</p>
+<p>اتبع الخطوات التالية لإضافة التحقق إلى النموذج.</p>
+
+    <ol class="docs-ordered-list">
+      <li>استورد دالة تحقق في مكوّن النموذج.</li>
+<li>أضف المدقق إلى الحقل في النموذج.</li>
+<li>أضف المنطق الذي يعالج حالة التحقق.</li>
+
+    </ol>
+    <p>أكثر أنواع التحقق شيوعًا هو جعل الحقل مطلوبًا.
+يوضح المثال التالي كيفية إضافة تحقق الإلزامية إلى عنصر التحكم <code>firstName</code> وعرض نتيجة التحقق.</p>
+
+    <ol class="docs-steps">
+      
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="import-a-validator-function">
+    <a href="#import-a-validator-function" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استيراد دالة تحقق">استيراد دالة تحقق</a>
+  </h3>
+  
+      <p>تتضمن النماذج التفاعلية مجموعة من دوال التحقق لحالات الاستخدام الشائعة. تستقبل هذه الدوال عنصر تحكم للتحقق منه، وتُرجع كائن خطأ أو القيمة null بحسب نتيجة الفحص.</p>
+<p>استورد الصنف <a href="api/forms/Validators"><code>Validators</code></a> من حزمة <code>@angular/forms</code>.</p>
+<div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.ts" header="profile-editor.component.ts (الاستيراد)">
+    <div class="docs-code-header"><h3>profile-editor.component.ts (الاستيراد)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/Validators">Validators</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
+  </div>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="make-a-field-required">
+    <a href="#make-a-field-required" class="docs-anchor" tabindex="-1" aria-label="رابط إلى جعل الحقل مطلوبًا">جعل الحقل مطلوبًا</a>
+  </h3>
+  
+      <p>في المكوّن <code>ProfileEditor</code>، أضف الدالة الثابتة <a href="api/forms/Validators#required"><code>Validators.required</code></a> كعنصر ثانٍ في المصفوفة الخاصة بعنصر التحكم <code>firstName</code>.</p>
+<div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.ts" header="profile-editor.component.ts (مدقق الإلزامية)">
+    <div class="docs-code-header"><h3>profile-editor.component.ts (مدقق الإلزامية)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">private formBuilder </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/FormBuilder">FormBuilder</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">profileForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.formBuilder.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">group</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  firstName: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/Validators">Validators</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.required],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  lastName: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  address: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.formBuilder.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">group</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    street: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    city: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    state: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    zip: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="display-form-status">
+    <a href="#display-form-status" class="docs-anchor" tabindex="-1" aria-label="رابط إلى عرض حالة النموذج">عرض حالة النموذج</a>
+  </h3>
+  
+      <p>عند إضافة حقل مطلوب إلى عنصر التحكم، تكون حالته الأولية غير صالحة. وتنتقل هذه الحالة غير الصالحة إلى عنصر مجموعة النموذج الأب، فتصبح حالته غير صالحة أيضًا. يمكنك الوصول إلى الحالة الحالية لنسخة مجموعة النموذج عبر خاصيتها <code>status</code>.</p>
+<p>اعرض الحالة الحالية لـ <code>profileForm</code> باستخدام الاستيفاء النصي.</p>
+<div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.html" header="profile-editor.component.html (عرض الحالة)">
+    <div class="docs-code-header"><h3>profile-editor.component.html (عرض الحالة)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/Form">Form</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Status: {{ profileForm.status }}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>الزر <strong>Submit</strong> معطّل لأن <code>profileForm</code> غير صالح بسبب عنصر التحكم المطلوب <code>firstName</code>. بعد ملء حقل <code>firstName</code>، يصبح النموذج صالحًا ويُفعَّل الزر <strong>Submit</strong>.</p>
+<p>لمعرفة المزيد عن التحقق من النماذج، راجع دليل <a href="guide/forms/form-validation">التحقق من النماذج</a>.</p>
+
+    </li>
+    
+    </ol>
+    
+  <h2 id="creating-dynamic-forms">
+    <a href="#creating-dynamic-forms" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء النماذج الديناميكية">إنشاء النماذج الديناميكية</a>
+  </h2>
+  <p><a href="api/forms/FormArray"><code>FormArray</code></a> بديل عن <a href="api/forms/FormGroup"><code>FormGroup</code></a> لإدارة أي عدد من عناصر التحكم غير المسماة.
+وكما في نسخ مجموعات النموذج، يمكنك إدراج عناصر التحكم في نسخ مصفوفات النموذج وإزالتها ديناميكيًا، وتُحسب قيمة نسخة مصفوفة النموذج وحالة التحقق فيها من عناصر التحكم التابعة لها.
+غير أنك لا تحتاج إلى تعريف مفتاح باسم لكل عنصر تحكم، لذا فهي خيار ممتاز عندما لا تعرف مسبقًا عدد القيم الفرعية.</p>
+<p>لتعريف نموذج ديناميكي، اتبع الخطوات التالية.</p>
+
+    <ol class="docs-ordered-list">
+      <li>استورد الصنف <a href="api/forms/FormArray"><code>FormArray</code></a>.</li>
+<li>عرّف عنصر تحكم من نوع <a href="api/forms/FormArray"><code>FormArray</code></a>.</li>
+<li>احصل على عنصر التحكم <a href="api/forms/FormArray"><code>FormArray</code></a> عبر دالة getter.</li>
+<li>اعرض مصفوفة النموذج في قالب.</li>
+
+    </ol>
+    <p>يوضح لك المثال التالي كيفية إدارة مصفوفة من <em>الأسماء البديلة</em> (aliases) في <code>ProfileEditor</code>.</p>
+
+    <ol class="docs-steps">
+      
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="import-the-formarray-class">
+    <a href="#import-the-formarray-class" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استيراد الصنف FormArray">استيراد الصنف <code>FormArray</code></a>
+  </h3>
+  
+      <p>استورد الصنف <a href="api/forms/FormArray"><code>FormArray</code></a> من <code>@angular/forms</code> لاستخدامه في معلومات الأنواع. أما خدمة <a href="api/forms/FormBuilder"><code>FormBuilder</code></a> فهي جاهزة لإنشاء نسخة من <a href="api/forms/FormArray"><code>FormArray</code></a>.</p>
+<div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.2.ts" header="profile-editor.component.ts (الاستيراد)">
+    <div class="docs-code-header"><h3>profile-editor.component.ts (الاستيراد)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/FormArray">FormArray</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
+  </div>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="define-a-formarray-control">
+    <a href="#define-a-formarray-control" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعريف عنصر تحكم من نوع FormArray">تعريف عنصر تحكم من نوع <code>FormArray</code></a>
+  </h3>
+  
+      <p>يمكنك تهيئة مصفوفة نموذج بأي عدد من عناصر التحكم، من صفر إلى كثير، بتعريفها في مصفوفة. أضف الخاصية <code>aliases</code> إلى نسخة مجموعة النموذج الخاصة بـ <code>profileForm</code> لتعريف مصفوفة النموذج.</p>
+<p>استخدم الدالة <a href="api/forms/FormBuilder#array"><code>FormBuilder.array()</code></a> لتعريف المصفوفة، والدالة <a href="api/forms/FormBuilder#control"><code>FormBuilder.control()</code></a> لملء المصفوفة بعنصر تحكم أولي.</p>
+<div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.ts" header="profile-editor.component.ts (مصفوفة النموذج للأسماء البديلة)">
+    <div class="docs-code-header"><h3>profile-editor.component.ts (مصفوفة النموذج للأسماء البديلة)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">private formBuilder </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/FormBuilder">FormBuilder</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">profileForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.formBuilder.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">group</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  firstName: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/Validators">Validators</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.required],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  lastName: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  address: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.formBuilder.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">group</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    street: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    city: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    state: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    zip: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  aliases: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.formBuilder.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">array</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">([</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.formBuilder.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">control</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div><p>أصبح عنصر التحكم aliases في نسخة مجموعة النموذج يحتوي الآن على عنصر تحكم واحد إلى أن تُضاف عناصر أخرى ديناميكيًا.</p>
+
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="access-the-formarray-control">
+    <a href="#access-the-formarray-control" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الوصول إلى عنصر التحكم FormArray">الوصول إلى عنصر التحكم <code>FormArray</code></a>
+  </h3>
+  
+      <p>توفر دالة getter وصولًا إلى الأسماء البديلة في نسخة مصفوفة النموذج بدلًا من تكرار استدعاء الدالة <code>profileForm.get()</code> للحصول على كل نسخة. تمثل نسخة مصفوفة النموذج عددًا غير محدد من عناصر التحكم في مصفوفة. ومن المريح الوصول إلى عنصر التحكم عبر getter، ويسهل تكرار هذا الأسلوب مع عناصر تحكم إضافية. <br /></p>
+<p>استخدم صيغة getter لإنشاء خاصية في الصنف باسم <code>aliases</code> تسترجع عنصر تحكم مصفوفة النموذج للأسماء البديلة من مجموعة النموذج الأب.</p>
+<div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.ts" header="profile-editor.component.ts (دالة getter للأسماء البديلة)">
+    <div class="docs-code-header"><h3>profile-editor.component.ts (دالة getter للأسماء البديلة)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">get </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">aliases</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  return</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.profileForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'aliases'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">as</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormArray">FormArray</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>لأن عنصر التحكم المُرجَع من النوع <a href="api/forms/AbstractControl"><code>AbstractControl</code></a>، تحتاج إلى تقديم نوع صريح للوصول إلى صيغة دوال نسخة مصفوفة النموذج. عرّف دالة تُدرج ديناميكيًا عنصر تحكم لاسم بديل في مصفوفة النموذج للأسماء البديلة. تُدرج الدالة <a href="api/forms/FormArray#push"><code>FormArray.push()</code></a> عنصر التحكم كعنصر جديد في المصفوفة، ويمكنك أيضًا تمرير مصفوفة من عناصر التحكم إلى FormArray.push() لتسجيل عدة عناصر دفعة واحدة.</p>
+<div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.ts" header="profile-editor.component.ts (إضافة اسم بديل)">
+    <div class="docs-code-header"><h3>profile-editor.component.ts (إضافة اسم بديل)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">addAlias</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.aliases.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">push</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.formBuilder.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">control</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">));</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>في القالب، يُعرض كل عنصر تحكم في حقل إدخال منفصل.</p>
+
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="display-the-form-array-in-the-template">
+    <a href="#display-the-form-array-in-the-template" class="docs-anchor" tabindex="-1" aria-label="رابط إلى عرض مصفوفة النموذج في القالب">عرض مصفوفة النموذج في القالب</a>
+  </h3>
+  
+      <p>لإرفاق الأسماء البديلة من نموذج البيانات، يجب أن تضيفها إلى القالب. على غرار المُدخل <a href="api/forms/FormGroupName"><code>formGroupName</code></a> الذي يوفره <a href="api/forms/FormGroupName"><code>FormGroupName</code></a>، يربط <a href="api/forms/FormArrayName"><code>formArrayName</code></a> نسخة مصفوفة النموذج بالقالب باستخدام <a href="api/forms/FormArrayName"><code>FormArrayName</code></a>.</p>
+<p>أضف شيفرة HTML التالية إلى القالب بعد الوسم <code>&lt;div&gt;</code> الذي يغلق عنصر <a href="api/forms/FormGroupName"><code>formGroupName</code></a>.</p>
+<div class="docs-code" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.html" header="profile-editor.component.html (قالب مصفوفة النموذج للأسماء البديلة)">
+    <div class="docs-code-header"><h3>profile-editor.component.html (قالب مصفوفة النموذج للأسماء البديلة)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormArrayName">formArrayName</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"aliases"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Aliases&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"button"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (click)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"addAlias()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;+ Add another alias&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  @for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">alias</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> of</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> aliases.controls; </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">track</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> $index; </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">let</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> i </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> $index) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">      &lt;!-- The repeated alias template --&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"alias-{{ </span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">i</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> }}"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Alias:&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> id</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"alias-{{ </span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">i</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> }}"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"text"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControlName">formControlName</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"i"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>تمر كتلة <code>@for</code> على كل نسخة من عناصر التحكم التي توفرها نسخة مصفوفة النموذج للأسماء البديلة. ولأن عناصر مصفوفة النموذج غير مسماة، فإنك تُسند الفهرس إلى المتغير <code>i</code> وتمرره إلى كل عنصر تحكم لربطه بالمُدخل <a href="api/forms/FormControlName"><code>formControlName</code></a>.</p>
+<p>في كل مرة تُضاف فيها نسخة اسم بديل جديدة، تزوَّد نسخة مصفوفة النموذج الجديدة بعنصر التحكم الخاص بها بحسب الفهرس. وهذا يتيح لك تتبع كل عنصر تحكم على حدة عند حساب حالة عنصر التحكم الجذر وقيمته.</p>
+
+      <div class="docs-alert docs-alert-note">
+        <p><strong>ملاحظة:</strong> في التطبيقات التي لا تستخدم Zone (zoneless)، لا يؤدي تعديل نموذج بيانات النماذج التفاعلية (مثل استدعاء <a href="api/forms/FormArray#push"><code>FormArray.push()</code></a>) إلى جدولة كشف التغييرات للمكوّن تلقائيًا. فإذا كان قالبك يعتمد على تغييرات في بنية نموذج البيانات مثل <code>aliases.controls</code>، فتأكد من أن المكوّن يُعلم Angular بتشغيل كشف التغييرات، مثلًا بربط كائن قابل للمراقبة خاص بالنماذج مع <a href="api/core/ChangeDetectorRef#markForCheck"><code>ChangeDetectorRef.markForCheck()</code></a>:</p>
+      </div>
+      <div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/ChangeDetectorRef">ChangeDetectorRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/rxjs-interop/takeUntilDestroyed">takeUntilDestroyed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core/rxjs-interop'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ProfileEditor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> readonly</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> cdr</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/ChangeDetectorRef">ChangeDetectorRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  constructor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.profileForm.valueChanges</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      .</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">pipe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/rxjs-interop/takeUntilDestroyed">takeUntilDestroyed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">())</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      .</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">subscribe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.cdr.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">markForCheck</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">());</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+    </li>
+    
+  <h3 id="using-formarraydirective-for-top-level-form-arrays">
+    <a href="#using-formarraydirective-for-top-level-form-arrays" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام FormArrayDirective لمصفوفات النموذج في المستوى الأعلى">استخدام <code>FormArrayDirective</code> لمصفوفات النموذج في المستوى الأعلى</a>
+  </h3>
+  <p>يمكنك ربط <a href="api/forms/FormArray"><code>FormArray</code></a> مباشرة بعنصر <code>&lt;form&gt;</code> باستخدام <a href="api/forms/FormArrayDirective"><code>FormArrayDirective</code></a>.<br>يفيد هذا عندما لا يستخدم النموذج <a href="api/forms/FormGroup"><code>FormGroup</code></a> في المستوى الأعلى، وتمثل المصفوفة نفسها نموذج البيانات الكامل.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/FormArray">FormArray</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/ReactiveFormsModule">ReactiveFormsModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'form-array-example'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  imports: [</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/ReactiveFormsModule">ReactiveFormsModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">form</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [<a href="api/forms/FormArrayDirective">formArray</a>]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"form"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      @for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">control</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> of</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> form.controls; </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">track</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> $index) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [<a href="api/forms/FormControlName">formControlName</a>]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"$index"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  `</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> FormArrayExampleComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  controls</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'fish'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">), </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'cat'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">), </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'dog'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)];</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  form</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormArray">FormArray</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.controls);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="add-an-alias">
+    <a href="#add-an-alias" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة اسم بديل">إضافة اسم بديل</a>
+  </h3>
+  
+      <p>في البداية، يحتوي النموذج على حقل <code>Alias</code> واحد. لإضافة حقل آخر، انقر على الزر <strong>Add Alias</strong>. ويمكنك أيضًا التحقق من مصفوفة الأسماء البديلة التي يبلّغ عنها نموذج البيانات المعروض عبر <code>Form Value</code> في أسفل القالب. وبدلًا من نسخة عنصر تحكم لكل اسم بديل، يمكنك تركيب نسخة أخرى من مجموعة نموذج بحقول إضافية. وعملية تعريف عنصر تحكم لكل عنصر هي نفسها.</p>
+
+    </li>
+    
+    </ol>
+    
+  <h2 id="unified-control-state-change-events">
+    <a href="#unified-control-state-change-events" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أحداث تغيّر حالة عنصر التحكم الموحدة">أحداث تغيّر حالة عنصر التحكم الموحدة</a>
+  </h2>
+  <p>تتيح جميع عناصر التحكم في النماذج تدفقًا موحدًا واحدًا من <strong>أحداث تغيّر حالة عنصر التحكم</strong> عبر الكائن القابل للمراقبة <code>events</code> في <a href="api/forms/AbstractControl"><code>AbstractControl</code></a> (أي <a href="api/forms/FormControl"><code>FormControl</code></a> و<a href="api/forms/FormGroup"><code>FormGroup</code></a> و<a href="api/forms/FormArray"><code>FormArray</code></a> و<a href="api/forms/FormRecord"><code>FormRecord</code></a>).
+يتيح لك هذا التدفق الموحد الاستجابة لتغييرات حالة <strong>القيمة (value)</strong> و<strong>الحالة (status)</strong> و<strong>عدم التعديل (pristine)</strong> و<strong>اللمس (touched)</strong> و<strong>إعادة التعيين (reset)</strong>، وكذلك <strong>الإجراءات على مستوى النموذج</strong> مثل <strong>الإرسال (submit)</strong>، مما يسمح لك بمعالجة كل التحديثات باشتراك واحد بدلًا من ربط عدة كائنات قابلة للمراقبة.</p>
+
+  <h3 id="event-types">
+    <a href="#event-types" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنواع الأحداث">أنواع الأحداث</a>
+  </h3>
+  <p>كل عنصر يُصدره <code>events</code> هو نسخة من صنف حدث محدد:</p>
+
+  <ul class="docs-list">
+    <li><strong><a href="api/forms/ValueChangeEvent"><code>ValueChangeEvent</code></a></strong> — عندما تتغير <strong>قيمة</strong> عنصر التحكم.</li>
+<li><strong><a href="api/forms/StatusChangeEvent"><code>StatusChangeEvent</code></a></strong> — عندما تتحدث <strong>حالة التحقق</strong> لعنصر التحكم إلى إحدى قيم <a href="api/forms/FormControlStatus"><code>FormControlStatus</code></a> (وهي <code>VALID</code> أو <code>INVALID</code> أو <code>PENDING</code> أو <code>DISABLED</code>).</li>
+<li><strong><a href="api/forms/PristineChangeEvent"><code>PristineChangeEvent</code></a></strong> — عندما تتغير حالة <strong>pristine/dirty</strong> (غير المعدّل/المعدّل) لعنصر التحكم.</li>
+<li><strong><a href="api/forms/TouchedChangeEvent"><code>TouchedChangeEvent</code></a></strong> — عندما تتغير حالة <strong>touched/untouched</strong> (الملموس/غير الملموس) لعنصر التحكم.</li>
+<li><strong><a href="api/forms/FormResetEvent"><code>FormResetEvent</code></a></strong> — عند إعادة تعيين عنصر تحكم أو نموذج، سواء عبر واجهة <code>reset()</code> أو بإجراء أصلي (native).</li>
+<li><strong><a href="api/forms/FormSubmittedEvent"><code>FormSubmittedEvent</code></a></strong> — عند إرسال النموذج.</li>
+
+  </ul>
+  <p>ترث كل أصناف الأحداث من <a href="api/forms/ControlEvent"><code>ControlEvent</code></a> وتتضمن مرجع <code>source</code> إلى <a href="api/forms/AbstractControl"><code>AbstractControl</code></a> الذي صدر عنه التغيير، وهذا مفيد في النماذج الكبيرة.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/ValueChangeEvent">ValueChangeEvent</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/StatusChangeEvent">StatusChangeEvent</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/PristineChangeEvent">PristineChangeEvent</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/TouchedChangeEvent">TouchedChangeEvent</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/FormResetEvent">FormResetEvent</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/FormSubmittedEvent">FormSubmittedEvent</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/ReactiveFormsModule">ReactiveFormsModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/FormGroup">FormGroup</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> UnifiedEventsBasicComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  form</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormGroup">FormGroup</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    username: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  constructor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.form.events.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">subscribe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">((</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">e</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (e </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">instanceof</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/ValueChangeEvent">ValueChangeEvent</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Value changed to: '</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, e.value);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (e </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">instanceof</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/StatusChangeEvent">StatusChangeEvent</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Status changed to: '</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, e.status);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (e </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">instanceof</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/PristineChangeEvent">PristineChangeEvent</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Pristine status changed to: '</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, e.pristine);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (e </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">instanceof</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/TouchedChangeEvent">TouchedChangeEvent</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Touched status changed to: '</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, e.touched);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (e </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">instanceof</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormResetEvent">FormResetEvent</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'<a href="api/forms/Form">Form</a> was reset'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (e </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">instanceof</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormSubmittedEvent">FormSubmittedEvent</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'<a href="api/forms/Form">Form</a> was submitted'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h3 id="filtering-specific-events">
+    <a href="#filtering-specific-events" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تصفية أحداث محددة">تصفية أحداث محددة</a>
+  </h3>
+  <p>يُفضَّل استخدام معاملات RxJS عندما لا تحتاج إلا إلى مجموعة فرعية من أنواع الأحداث.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {filter} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'rxjs/operators'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/StatusChangeEvent">StatusChangeEvent</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">control.events</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  .</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">pipe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">filter</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">((</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">e</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> e </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">instanceof</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/StatusChangeEvent">StatusChangeEvent</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">))</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  .</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">subscribe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">((</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">e</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Status:'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, e.status));</span></span></code></pre>
+  </div>
+  <h3 id="unifying-from-multiple-subscriptions">
+    <a href="#unifying-from-multiple-subscriptions" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التوحيد بين عدة اشتراكات">التوحيد بين عدة اشتراكات</a>
+  </h3>
+  <p><strong>قبل</strong></p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {combineLatest} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'rxjs'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">combineLatest</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">([control.valueChanges, control.statusChanges]).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">subscribe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(([</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">value</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">status</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  /* ... */</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div><p><strong>بعد</strong></p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">control.events.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">subscribe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">((</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">e</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Handle ValueChangeEvent, StatusChangeEvent, etc.</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div>
+      <div class="docs-alert docs-alert-note">
+        <p><strong>ملاحظة:</strong> عند تغيّر القيمة، يحدث الإصدار مباشرة بعد تحديث قيمة عنصر التحكم هذا. أما قيمة عنصر التحكم الأب (مثلًا إذا كان FormControl هذا جزءًا من FormGroup) فتُحدَّث لاحقًا، لذا فإن الوصول إلى قيمة عنصر التحكم الأب (باستخدام الخاصية <code>value</code>) من دالة رد النداء لهذا الحدث قد يعطيك قيمة لم تُحدَّث بعد. اشترك بدلًا من ذلك في <code>events</code> الخاصة بعنصر التحكم الأب.</p>
+      </div>
+      
+  <h2 id="managing-form-control-state">
+    <a href="#managing-form-control-state" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إدارة حالة عناصر التحكم في النموذج">إدارة حالة عناصر التحكم في النموذج</a>
+  </h2>
+  <p>تتتبع النماذج التفاعلية حالة عنصر التحكم عبر <strong>touched/untouched</strong> و<strong>pristine/dirty</strong>. يحدّث Angular هذه الحالات تلقائيًا أثناء التفاعلات مع DOM، لكن يمكنك أيضًا إدارتها برمجيًا.</p>
+<p><strong><a href="api/forms/FormControl#markAsTouched"><code>markAsTouched</code></a></strong> — تضع علامة «ملموس» (touched) على عنصر تحكم أو نموذج عند وقوع أحداث التركيز وفقدانه التي لا تغيّر القيمة. وتنتقل العلامة إلى عناصر التحكم الآباء افتراضيًا.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Show validation errors after user leaves a field</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">onEmailBlur</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> email</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.form.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'email'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  email.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">markAsTouched</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p><strong><a href="api/forms/FormControl#markAsUntouched"><code>markAsUntouched</code></a></strong> — تضع علامة «غير ملموس» (untouched) على عنصر تحكم أو نموذج. وتنتقل إلى جميع عناصر التحكم الأبناء، وتعيد حساب حالة اللمس لجميع عناصر التحكم الآباء.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Reset form state after successful submission</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">onSubmitSuccess</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.form.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">markAsUntouched</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.form.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">markAsPristine</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p><strong><a href="api/forms/FormControl#markAsDirty"><code>markAsDirty</code></a></strong> — تضع علامة «معدَّل» (dirty) على عنصر تحكم أو نموذج، أي أن القيمة قد تغيرت. وتنتقل إلى عناصر التحكم الآباء افتراضيًا.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Mark programmatically changed values as modified</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">autofillAddress</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> previousAddress</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> getAddress</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.form.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">patchValue</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(previousAddress, { emitEvent: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> });</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.form.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">markAsDirty</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p><strong><a href="api/forms/FormControl#markAsPristine"><code>markAsPristine</code></a></strong> — تضع علامة «غير معدَّل» (pristine) على عنصر تحكم أو نموذج. وتضع العلامة نفسها على جميع عناصر التحكم الأبناء، وتعيد حساب حالة عدم التعديل لجميع عناصر التحكم الآباء.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Reset pristine state after saving to track new changes</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">saveForm</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.api.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">save</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.form.value).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">subscribe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.form.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">markAsPristine</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p><strong><a href="api/forms/FormControl#markAllAsDirty"><code>markAllAsDirty</code></a></strong> — تضع علامة «معدَّل» على عنصر التحكم أو النموذج وجميع عناصر التحكم المتفرعة منه.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Mark imported data as dirty</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">loadData</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(data: FormData) {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.form.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">patchValue</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(data);</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.form.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">markAllAsDirty</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p><strong><a href="api/forms/FormControl#markAllAsTouched"><code>markAllAsTouched</code></a></strong> — تضع علامة «ملموس» على عنصر التحكم أو النموذج وجميع عناصر التحكم المتفرعة منه. وهي مفيدة لعرض أخطاء التحقق في النموذج كله.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Show all validation errors before submission</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">onSubmit</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.form.invalid) {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.form.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">markAllAsTouched</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">saveForm</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h2 id="controlling-event-emission-and-propagation">
+    <a href="#controlling-event-emission-and-propagation" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحكم في إصدار الأحداث وانتشارها">التحكم في إصدار الأحداث وانتشارها</a>
+  </h2>
+  <p>عند تحديث عناصر التحكم برمجيًا، يكون لديك تحكم دقيق في كيفية انتشار التغييرات عبر التسلسل الهرمي للنموذج، وفي ما إذا كانت الأحداث ستصدر.</p>
+
+  <h3 id="understanding-event-emission">
+    <a href="#understanding-event-emission" class="docs-anchor" tabindex="-1" aria-label="رابط إلى فهم إصدار الأحداث">فهم إصدار الأحداث</a>
+  </h3>
+  <p>افتراضيًا تكون <code>emitEvent: true</code>، فيُصدر أي تغيير في عنصر التحكم أحداثًا عبر الكائنين القابلين للمراقبة <code>valueChanges</code> و<code>statusChanges</code>. أما تعيين <code>emitEvent: false</code> فيمنع هذا الإصدار، وهو مفيد عند تعيين القيم برمجيًا دون تشغيل سلوك تفاعلي كالحفظ التلقائي، أو لتجنب التحديثات الدائرية بين عناصر التحكم، أو لإجراء تحديثات جماعية لا ينبغي أن تصدر فيها الأحداث إلا مرة واحدة في النهاية.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> BlogPostEditor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  postForm</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormGroup">FormGroup</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    title: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    content: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  constructor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // Auto-save draft every time user types</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.postForm.valueChanges.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">subscribe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">((</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">formValue</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">autosaveDraft</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(formValue);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  loadExistingDraft</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">savedDraft</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">title</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">content</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}) {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // Restore draft without triggering auto-save</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.postForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">setValue</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(savedDraft, {emitEvent: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h3 id="understanding-propagation-control">
+    <a href="#understanding-propagation-control" class="docs-anchor" tabindex="-1" aria-label="رابط إلى فهم التحكم في الانتشار">فهم التحكم في الانتشار</a>
+  </h3>
+  <p>افتراضيًا تكون <code>onlySelf: false</code>، فتنتقل التحديثات إلى عناصر التحكم الآباء، ويُعاد حساب قيمها وحالة التحقق فيها. أما تعيين <code>onlySelf: true</code> فيحصر التحديث في عنصر التحكم الحالي، ويمنع إشعار العناصر الآباء. وهذا مفيد في العمليات الدفعية التي تريد فيها تشغيل تحديث الأب يدويًا مرة واحدة.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">updatePostalCodeValidator</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(country: string) {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> postal</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.addressForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'postalCode'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> validators</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> country </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">===</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'US'</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    ?</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/Validators">Validators</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">maxLength</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">5</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)]</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    :</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/Validators">Validators</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">maxLength</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">7</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)];</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  postal.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">setValidators</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(validators);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  postal.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">updateValueAndValidity</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({ onlySelf: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, emitEvent: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> });</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> لإدارة المدققات ديناميكيًا أثناء وقت التشغيل، راجع قسم <a href="guide/forms/form-validation#managing-validators-dynamically-in-reactive-forms">إدارة المدققات ديناميكيًا في النماذج التفاعلية</a> في دليل التحقق من النماذج.</p>
+      </div>
+      
+  <h2 id="utility-functions-for-narrowing-form-control-types">
+    <a href="#utility-functions-for-narrowing-form-control-types" class="docs-anchor" tabindex="-1" aria-label="رابط إلى دوال مساعدة لتضييق أنواع عناصر التحكم">دوال مساعدة لتضييق أنواع عناصر التحكم</a>
+  </h2>
+  <p>يوفر Angular أربع دوال مساعدة تساعد على تحديد النوع الفعلي لـ <a href="api/forms/AbstractControl"><code>AbstractControl</code></a>. تعمل هذه الدوال بوصفها <strong>حراس أنواع (type guards)</strong>، وتضيّق نوع عنصر التحكم عندما تُرجع <code>true</code>، مما يتيح لك الوصول بأمان إلى الخصائص الخاصة بالنوع الفرعي داخل الكتلة نفسها.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الدالة المساعدة</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><a href="api/forms/isFormControl"><code>isFormControl</code></a></td>
+<td align="left">تُرجع <code>true</code> عندما يكون عنصر التحكم من نوع <a href="api/forms/FormControl"><code>FormControl</code></a>.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/forms/isFormGroup"><code>isFormGroup</code></a></td>
+<td align="left">تُرجع <code>true</code> عندما يكون عنصر التحكم من نوع <a href="api/forms/FormGroup"><code>FormGroup</code></a></td>
+</tr>
+<tr>
+<td align="left"><a href="api/forms/isFormRecord"><code>isFormRecord</code></a></td>
+<td align="left">تُرجع <code>true</code> عندما يكون عنصر التحكم من نوع <a href="api/forms/FormRecord"><code>FormRecord</code></a></td>
+</tr>
+<tr>
+<td align="left"><a href="api/forms/isFormArray"><code>isFormArray</code></a></td>
+<td align="left">تُرجع <code>true</code> عندما يكون عنصر التحكم من نوع <a href="api/forms/FormArray"><code>FormArray</code></a></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>تفيد هذه الأدوات المساعدة خصوصًا في <strong>المدققات المخصصة</strong>، حيث يستقبل توقيع الدالة <a href="api/forms/AbstractControl"><code>AbstractControl</code></a>، لكن المنطق مخصص لنوع محدد من عناصر التحكم.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/AbstractControl">AbstractControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/isFormArray">isFormArray</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> function</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> positiveValues</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">control</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/AbstractControl">AbstractControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/isFormArray">isFormArray</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(control)) {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Not a FormArray: validator is not applicable.</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Safe to access FormArray-specific API after narrowing.</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> hasNegative</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> control.controls.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">some</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">((</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">c</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> c.value </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hasNegative </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {positiveValues: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h2 id="reactive-forms-api-summary">
+    <a href="#reactive-forms-api-summary" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ملخص الواجهة البرمجية للنماذج التفاعلية">ملخص الواجهة البرمجية للنماذج التفاعلية</a>
+  </h2>
+  <p>يسرد الجدول التالي الأصناف الأساسية والخدمات المستخدمة لإنشاء عناصر التحكم في النماذج التفاعلية وإدارتها.
+وللاطلاع على تفاصيل الصيغة كاملة، راجع توثيق مرجع API لـ <a href="api#angular_forms" title="مرجع API">حزمة Forms</a>.</p>
+
+  <h3 id="classes">
+    <a href="#classes" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الأصناف">الأصناف</a>
+  </h3>
+  
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الصنف</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><a href="api/forms/AbstractControl"><code>AbstractControl</code></a></td>
+<td align="left">الصنف الأساسي المجرد لأصناف عناصر التحكم الفعلية <a href="api/forms/FormControl"><code>FormControl</code></a> و<a href="api/forms/FormGroup"><code>FormGroup</code></a> و<a href="api/forms/FormArray"><code>FormArray</code></a>. يوفر السلوكيات والخصائص المشتركة بينها.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/forms/FormControl"><code>FormControl</code></a></td>
+<td align="left">يدير قيمة عنصر تحكم فردي وحالة صلاحيته. ويقابل عنصر تحكم في نماذج HTML مثل <code>&lt;input&gt;</code> أو <code>&lt;select&gt;</code>.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/forms/FormGroup"><code>FormGroup</code></a></td>
+<td align="left">يدير قيمة مجموعة من نسخ <a href="api/forms/AbstractControl"><code>AbstractControl</code></a> وحالة صلاحيتها. وتشمل خصائص المجموعة عناصر التحكم الأبناء فيها. والنموذج في المستوى الأعلى في مكوّنك هو <a href="api/forms/FormGroup"><code>FormGroup</code></a>.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/forms/FormArray"><code>FormArray</code></a></td>
+<td align="left">يدير قيمة مصفوفة من نسخ <a href="api/forms/AbstractControl"><code>AbstractControl</code></a> مفهرسة رقميًا وحالة صلاحيتها.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/forms/FormBuilder"><code>FormBuilder</code></a></td>
+<td align="left">خدمة قابلة للحقن توفر دوال مصنع لإنشاء نسخ عناصر التحكم.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/forms/FormRecord"><code>FormRecord</code></a></td>
+<td align="left">يتتبع قيمة مجموعة من نسخ <a href="api/forms/FormControl"><code>FormControl</code></a> وحالة صلاحيتها، ولكل منها نوع القيمة نفسه.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h3 id="directives">
+    <a href="#directives" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الموجّهات">الموجّهات</a>
+  </h3>
+  
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الموجّه</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><a href="api/forms/FormControlDirective"><code>FormControlDirective</code></a></td>
+<td align="left">يزامن نسخة <a href="api/forms/FormControl"><code>FormControl</code></a> مستقلة مع عنصر تحكم في النموذج.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/forms/FormControlName"><code>FormControlName</code></a></td>
+<td align="left">يزامن <a href="api/forms/FormControl"><code>FormControl</code></a> في نسخة <a href="api/forms/FormGroup"><code>FormGroup</code></a> موجودة مع عنصر تحكم في النموذج بالاسم.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/forms/FormGroupDirective"><code>FormGroupDirective</code></a></td>
+<td align="left">يزامن نسخة <a href="api/forms/FormGroup"><code>FormGroup</code></a> موجودة مع عنصر DOM.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/forms/FormGroupName"><code>FormGroupName</code></a></td>
+<td align="left">يزامن نسخة <a href="api/forms/FormGroup"><code>FormGroup</code></a> متداخلة مع عنصر DOM.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/forms/FormArrayName"><code>FormArrayName</code></a></td>
+<td align="left">يزامن نسخة <a href="api/forms/FormArray"><code>FormArray</code></a> متداخلة مع عنصر DOM.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/forms/FormArrayDirective"><code>FormArrayDirective</code></a></td>
+<td align="left">يزامن نسخة <a href="api/forms/FormArray"><code>FormArray</code></a> مستقلة مع عنصر DOM.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  

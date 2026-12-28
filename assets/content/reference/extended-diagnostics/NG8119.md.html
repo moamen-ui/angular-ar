@@ -1,0 +1,70 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">خاصية CSS الرقمية تتطلب وحدة</h1>
+  </div>
+    </header>
+    <p>يرصد هذا التشخيص ربط قيمة رقمية بخاصية طول في CSS لا يكون لها أي أثر ما لم تُرفق بوحدة CSS.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- </span><a style="--shiki-light:#6A737D;--shiki-dark:#6A737D" href="api/core/Binding">Binding</a><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"> a bare number – has no visual </span><a style="--shiki-light:#6A737D;--shiki-dark:#6A737D" href="api/core/effect">effect</a><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"> --&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [style.width]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"500"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- </span><a style="--shiki-light:#6A737D;--shiki-dark:#6A737D" href="api/core/Binding">Binding</a><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"> a numeric string – also has no </span><a style="--shiki-light:#6A737D;--shiki-dark:#6A737D" href="api/core/effect">effect</a><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"> --&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [style.padding]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"'20'"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div>
+  <h2 id="whats-wrong-with-that">
+    <a href="#whats-wrong-with-that" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ما المشكلة في ذلك؟">ما المشكلة في ذلك؟</a>
+  </h2>
+  <p>تتطلب خصائص الطول في CSS، مثل <code>width</code> و<code>height</code> و<code>margin</code> و<code>padding</code> و<code>font-size</code> وغيرها الكثير، وحدةً (مثل <code>px</code> أو <code>em</code> أو <code>%</code> أو <code>rem</code>) كي يسري مفعولها. وربط رقم مجرد مثل <code>500</code> يضبط الخاصية على السلسلة النصية <code>&quot;500&quot;</code>، التي تعدها المتصفحات قيمة غير صالحة وتتجاهلها دون أي تنبيه. فيُعرض العنصر كأن النمط لم يُطبق قط.</p>
+
+  <h2 id="what-should-i-do-instead">
+    <a href="#what-should-i-do-instead" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ماذا ينبغي أن أفعل بدلًا من ذلك؟">ماذا ينبغي أن أفعل بدلًا من ذلك؟</a>
+  </h2>
+  <p>هناك طريقتان معتادتان لربط قيمة طول مع وحدة في قوالب Angular.</p>
+
+  <h3 id="use-the-unit-suffix-shorthand">
+    <a href="#use-the-unit-suffix-shorthand" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدم الاختصار بلاحقة الوحدة">استخدم الاختصار بلاحقة الوحدة</a>
+  </h3>
+  <p>ألحق الوحدة المطلوبة مباشرةً باسم الربط باستخدام صياغة اللاحقة <code>.unit</code>:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [style.width.px]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"500"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [style.padding.rem]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"1.5"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [style.margin-top.%]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"10"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div>
+  <h3 id="bind-a-string-that-already-includes-the-unit">
+    <a href="#bind-a-string-that-already-includes-the-unit" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اربط سلسلة نصية تتضمن الوحدة مسبقًا">اربط سلسلة نصية تتضمن الوحدة مسبقًا</a>
+  </h3>
+  <p>إذا احتجت إلى تركيب القيمة ديناميكيًا، فاربط بدلًا من ذلك سلسلة نصية تمثل قيمة CSS كاملة:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [style.width]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"'500px'"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [style.padding]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"myPadding + 'px'"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div>
+  <h2 id="configuration-requirements">
+    <a href="#configuration-requirements" class="docs-anchor" tabindex="-1" aria-label="رابط إلى متطلبات الإعداد">متطلبات الإعداد</a>
+  </h2>
+  <p>يجب تفعيل <a href="tools/cli/template-typecheck#strict-mode"><code>strictTemplates</code></a> كي يصدر أي من التشخيصات
+الموسَّعة (extended diagnostics).
+لا يتطلب <code>numericCssPropertyRequiresUnit</code> أي شيء إضافي غير <code>strictTemplates</code>.</p>
+
+  <h2 id="what-if-i-cant-avoid-this">
+    <a href="#what-if-i-cant-avoid-this" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ماذا لو لم أستطع تجنب ذلك؟">ماذا لو لم أستطع تجنب ذلك؟</a>
+  </h2>
+  <p>يمكن تعطيل هذا التشخيص بتعديل ملف <code>tsconfig.json</code> في المشروع:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "angularCompilerOptions"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "extendedDiagnostics"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "checks"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        "numericCssPropertyRequiresUnit"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"suppress"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>راجع <a href="extended-diagnostics#configuration">إعداد التشخيصات الموسَّعة</a> لمزيد من المعلومات.</p>

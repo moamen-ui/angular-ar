@@ -1,0 +1,350 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">دورة حياة المكوّن</h1>
+  </div>
+    </header>
+    
+      <div class="docs-alert docs-alert-tip">
+        <p><strong>نصيحة:</strong> يفترض هذا الدليل أنك قرأت بالفعل <a href="essentials">دليل الأساسيات</a>. اقرأه أولًا إذا كنت جديدًا على Angular.</p>
+      </div>
+      <p><strong>دورة حياة (lifecycle)</strong> المكوّن (component) هي تسلسل الخطوات التي تحدث بين إنشاء المكوّن
+وتدميره. تمثّل كل خطوة جزءًا مختلفًا من عملية Angular في عرض (rendering)
+المكوّنات والتحقق من وجود تحديثات فيها بمرور الوقت.</p>
+<p>في مكوّناتك، يمكنك تنفيذ <strong>خطّافات دورة الحياة (lifecycle hooks)</strong> لتشغيل الشيفرة أثناء هذه الخطوات.
+تُنفَّذ خطّافات دورة الحياة المتعلقة بنسخة (instance) محددة من المكوّن على هيئة دوال في
+صنف (class) المكوّن. أما خطّافات دورة الحياة المتعلقة بتطبيق Angular ككل فتُنفَّذ
+على هيئة دوال تقبل دالة رد نداء (callback).</p>
+<p>ترتبط دورة حياة المكوّن ارتباطًا وثيقًا بالطريقة التي يتحقق بها Angular من التغييرات في مكوّناتك
+بمرور الوقت. ولفهم دورة الحياة هذه، يكفيك أن تعرف أن Angular يمر على
+شجرة تطبيقك من الأعلى إلى الأسفل، ويتحقق من التغييرات في عمليات الربط (bindings) في القالب (template). وتعمل خطّافات دورة
+الحياة الموضحة أدناه أثناء قيام Angular بهذا المرور. يزور هذا المرور كل
+مكوّن مرة واحدة بالضبط، لذا ينبغي أن تتجنب دائمًا إجراء تغييرات إضافية على الحالة (state) في منتصف
+هذه العملية.</p>
+
+  <h2 id="summary">
+    <a href="#summary" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ملخص">ملخص</a>
+  </h2>
+  <div class="docs-table docs-scroll-track-transparent">
+  <table>
+    <tr>
+      <td><strong>المرحلة</strong></td>
+      <td><strong>الدالة</strong></td>
+      <td><strong>الملخص</strong></td>
+    </tr>
+    <tr>
+      <td>الإنشاء</td>
+      <td><code>constructor</code></td>
+      <td>
+        <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Classes/constructor" target="_blank">
+          دالة البناء (constructor) القياسية لأصناف JavaScript
+        </a>. تعمل عندما ينشئ Angular نسخة من المكوّن.
+      </td>
+    </tr>
+    <tr>
+      <td rowspan="7">كشف<br>التغييرات</td>
+      <td><code>ngOnInit</code>
+      </td>
+      <td>تعمل مرة واحدة بعد أن يهيّئ Angular جميع مُدخلات (inputs) المكوّن.</td>
+    </tr>
+    <tr>
+      <td><code>ngOnChanges</code></td>
+      <td>تعمل في كل مرة تتغير فيها مُدخلات المكوّن.</td>
+    </tr>
+    <tr>
+      <td><code>ngDoCheck</code></td>
+      <td>تعمل في كل مرة يُتحقق فيها من التغييرات في هذا المكوّن.</td>
+    </tr>
+    <tr>
+      <td><code>ngAfterContentInit</code></td>
+      <td>تعمل مرة واحدة بعد تهيئة <em>محتوى</em> المكوّن.</td>
+    </tr>
+    <tr>
+      <td><code>ngAfterContentChecked</code></td>
+      <td>تعمل في كل مرة يُتحقق فيها من التغييرات في محتوى هذا المكوّن.</td>
+    </tr>
+    <tr>
+      <td><code>ngAfterViewInit</code></td>
+      <td>تعمل مرة واحدة بعد تهيئة <em>عرض (view)</em> المكوّن.</td>
+    </tr>
+    <tr>
+      <td><code>ngAfterViewChecked</code></td>
+      <td>تعمل في كل مرة يُتحقق فيها من التغييرات في عرض المكوّن.</td>
+    </tr>
+    <tr>
+      <td rowspan="2">العرض</td>
+      <td><code>afterNextRender</code></td>
+      <td>تعمل مرة واحدة في المرة التالية التي تُعرض فيها <strong>جميع</strong> المكوّنات في DOM.</td>
+    </tr>
+    <tr>
+      <td><code>afterEveryRender</code></td>
+      <td>تعمل في كل مرة تُعرض فيها <strong>جميع</strong> المكوّنات في DOM.</td>
+    </tr>
+    <tr>
+      <td>التدمير</td>
+      <td><code>ngOnDestroy</code></td>
+      <td>تعمل مرة واحدة قبل تدمير المكوّن.</td>
+    </tr>
+  </table>
+</div>
+  <h3 id="ngoninit">
+    <a href="#ngoninit" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ngOnInit">ngOnInit</a>
+  </h3>
+  <p>تعمل الدالة <code>ngOnInit</code> بعد أن يهيّئ Angular جميع مُدخلات المكوّن
+بقيمها الأولية. وتعمل <code>ngOnInit</code> الخاصة بالمكوّن مرة واحدة بالضبط.</p>
+<p>تحدث هذه الخطوة <em>قبل</em> تهيئة قالب المكوّن نفسه. وهذا يعني أنه يمكنك
+تحديث حالة المكوّن بناءً على القيم الأولية لمُدخلاته.</p>
+
+  <h3 id="ngonchanges">
+    <a href="#ngonchanges" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ngOnChanges">ngOnChanges</a>
+  </h3>
+  <p>تعمل الدالة <code>ngOnChanges</code> بعد تغيّر أي من مُدخلات المكوّن.</p>
+<p>تحدث هذه الخطوة <em>قبل</em> التحقق من قالب المكوّن نفسه. وهذا يعني أنه يمكنك تحديث
+حالة المكوّن بناءً على القيم الأولية لمُدخلاته.</p>
+<p>أثناء التهيئة، تعمل <code>ngOnChanges</code> الأولى قبل <code>ngOnInit</code>.</p>
+
+  <h4 id="inspecting-changes">
+    <a href="#inspecting-changes" class="docs-anchor" tabindex="-1" aria-label="رابط إلى فحص التغييرات">فحص التغييرات</a>
+  </h4>
+  <p>تقبل الدالة <code>ngOnChanges</code> وسيطًا واحدًا من نوع <a href="api/core/SimpleChanges"><code>SimpleChanges</code></a>. هذا الكائن
+هو <a href="https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type" target="_blank"><code>Record</code></a>
+يربط اسم كل مُدخل من مُدخلات المكوّن بكائن <a href="api/core/SimpleChange"><code>SimpleChange</code></a>. ويحتوي كل <a href="api/core/SimpleChange"><code>SimpleChange</code></a> على
+القيمة السابقة للمُدخل، وقيمته الحالية، وعلامة تبيّن ما إذا كانت هذه هي المرة الأولى التي
+يتغير فيها المُدخل.</p>
+<p>يمكنك اختياريًا تمرير الصنف الحالي أو this بوصفه أول وسيط عام (generic) للحصول على تحقق أقوى من الأنواع.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> UserProfile</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  name</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> input</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  ngOnChanges</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">changes</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/SimpleChanges">SimpleChanges</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">UserProfile</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;) {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (changes.name) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`Previous: ${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">changes</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">name</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">previousValue</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`Current: ${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">changes</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">name</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">currentValue</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`Is first ${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">changes</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">name</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">firstChange</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>إذا حدّدت <code>alias</code> لأي من خصائص المُدخلات، فإن سجل <a href="api/core/SimpleChanges"><code>SimpleChanges</code></a> يظل يستخدم
+اسم الخاصية (property) في TypeScript مفتاحًا، لا الاسم المستعار.</p>
+
+  <h3 id="ngondestroy">
+    <a href="#ngondestroy" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ngOnDestroy">ngOnDestroy</a>
+  </h3>
+  <p>تعمل الدالة <code>ngOnDestroy</code> مرة واحدة قبيل تدمير المكوّن مباشرة. يدمّر Angular
+المكوّن عندما لا يعود معروضًا في الصفحة، كأن يُخفيه <code>@if</code> أو عند الانتقال
+إلى صفحة أخرى.</p>
+
+  <h4 id="destroyref">
+    <a href="#destroyref" class="docs-anchor" tabindex="-1" aria-label="رابط إلى DestroyRef">DestroyRef</a>
+  </h4>
+  <p>بديلًا عن الدالة <code>ngOnDestroy</code>، يمكنك حقن (inject) نسخة من <a href="api/core/DestroyRef"><code>DestroyRef</code></a>. ويمكنك
+تسجيل دالة رد نداء تُستدعى عند تدمير المكوّن باستدعاء الدالة <code>onDestroy</code>
+الخاصة بـ <a href="api/core/DestroyRef"><code>DestroyRef</code></a>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> UserProfile</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  constructor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/DestroyRef">DestroyRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">onDestroy</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'UserProfile destruction'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>يمكنك تمرير نسخة <a href="api/core/DestroyRef"><code>DestroyRef</code></a> إلى دوال أو أصناف خارج مكوّنك. استخدم هذا
+النمط إذا كانت لديك شيفرة أخرى ينبغي أن تنفّذ بعض أعمال التنظيف عند تدمير
+المكوّن.</p>
+<p>يمكنك أيضًا استخدام <a href="api/core/DestroyRef"><code>DestroyRef</code></a> لإبقاء شيفرة الإعداد قريبة من شيفرة التنظيف، بدلًا من وضع
+كل شيفرة التنظيف في الدالة <code>ngOnDestroy</code>.</p>
+
+  <h5 id="detecting-instance-destruction">
+    <a href="#detecting-instance-destruction" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اكتشاف تدمير النسخة">اكتشاف تدمير النسخة</a>
+  </h5>
+  <p>يوفّر <a href="api/core/DestroyRef"><code>DestroyRef</code></a> الخاصية <code>destroyed</code> التي تتيح التحقق مما إذا كانت نسخة معينة قد دُمّرت بالفعل. وهذا مفيد لتجنب تنفيذ عمليات على المكوّنات المدمَّرة، خاصة عند التعامل مع منطق مؤجل أو غير متزامن.</p>
+<p>بالتحقق من <code>destroyRef.destroyed</code>، يمكنك منع تنفيذ الشيفرة بعد تنظيف النسخة، فتتجنب أخطاءً محتملة مثل <code>NG0911: View has already been destroyed.</code>.</p>
+
+  <h3 id="ngdocheck">
+    <a href="#ngdocheck" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ngDoCheck">ngDoCheck</a>
+  </h3>
+  <p>تعمل الدالة <code>ngDoCheck</code> قبل كل مرة يتحقق فيها Angular من التغييرات في قالب المكوّن.</p>
+<p>يمكنك استخدام خطّاف دورة الحياة هذا للتحقق يدويًا من تغييرات الحالة خارج
+كشف التغييرات (change detection) المعتاد في Angular، مع تحديث حالة المكوّن يدويًا.</p>
+<p>تعمل هذه الدالة بوتيرة متكررة جدًا ويمكن أن تؤثر تأثيرًا كبيرًا على أداء صفحتك. تجنّب
+تعريف هذا الخطّاف كلما أمكن، ولا تستخدمه إلا عند انعدام البديل.</p>
+<p>أثناء التهيئة، تعمل <code>ngDoCheck</code> الأولى بعد <code>ngOnInit</code>.</p>
+
+  <h3 id="ngaftercontentinit">
+    <a href="#ngaftercontentinit" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ngAfterContentInit">ngAfterContentInit</a>
+  </h3>
+  <p>تعمل الدالة <code>ngAfterContentInit</code> مرة واحدة بعد تهيئة جميع الأبناء المتداخلين داخل المكوّن (أي
+<em>محتواه</em>).</p>
+<p>يمكنك استخدام خطّاف دورة الحياة هذا لقراءة نتائج
+<a href="guide/components/queries#content-queries">استعلامات المحتوى</a>. ومع أنه يمكنك الوصول إلى الحالة
+المهيأة لهذه الاستعلامات، فتجنّب تغيير أي حالة ليست إشارة (signal) سبق أن عرضها قالب
+أحد المكوّنات السلف. فقد يؤدي ذلك إلى
+الخطأ <a href="errors/NG0100">ExpressionChangedAfterItHasBeenCheckedError</a>.</p>
+
+  <h3 id="ngaftercontentchecked">
+    <a href="#ngaftercontentchecked" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ngAfterContentChecked">ngAfterContentChecked</a>
+  </h3>
+  <p>تعمل الدالة <code>ngAfterContentChecked</code> في كل مرة يُتحقق فيها من التغييرات في الأبناء المتداخلين داخل المكوّن (أي
+<em>محتواه</em>).</p>
+<p>تعمل هذه الدالة بوتيرة متكررة جدًا ويمكن أن تؤثر تأثيرًا كبيرًا على أداء صفحتك. تجنّب
+تعريف هذا الخطّاف كلما أمكن، ولا تستخدمه إلا عند انعدام البديل.</p>
+<p>ومع أنه يمكنك هنا الوصول إلى الحالة المحدَّثة
+لـ <a href="guide/components/queries#content-queries">استعلامات المحتوى</a>، فتجنّب تغيير أي حالة
+ليست إشارة سبق أن عرضها قالب أحد المكوّنات السلف. فقد يؤدي ذلك إلى
+الخطأ <a href="errors/NG0100">ExpressionChangedAfterItHasBeenCheckedError</a>.</p>
+
+  <h3 id="ngafterviewinit">
+    <a href="#ngafterviewinit" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ngAfterViewInit">ngAfterViewInit</a>
+  </h3>
+  <p>تعمل الدالة <code>ngAfterViewInit</code> مرة واحدة بعد تهيئة جميع الأبناء في قالب المكوّن (أي
+<em>عرضه</em>).</p>
+<p>يمكنك استخدام خطّاف دورة الحياة هذا لقراءة نتائج
+<a href="guide/components/queries#view-queries">استعلامات العرض</a>. ومع أنه يمكنك الوصول إلى الحالة المهيأة
+لهذه الاستعلامات، فتجنّب تغيير أي حالة ليست إشارة سبق أن عرضها أحد القوالب. فقد يؤدي ذلك
+إلى الخطأ <a href="errors/NG0100">ExpressionChangedAfterItHasBeenCheckedError</a>.</p>
+
+  <h3 id="ngafterviewchecked">
+    <a href="#ngafterviewchecked" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ngAfterViewChecked">ngAfterViewChecked</a>
+  </h3>
+  <p>تعمل الدالة <code>ngAfterViewChecked</code> في كل مرة يُتحقق فيها من التغييرات في الأبناء الموجودين في قالب المكوّن (أي
+<em>عرضه</em>).</p>
+<p>تعمل هذه الدالة بوتيرة متكررة جدًا ويمكن أن تؤثر تأثيرًا كبيرًا على أداء صفحتك. تجنّب
+تعريف هذا الخطّاف كلما أمكن، ولا تستخدمه إلا عند انعدام البديل.</p>
+<p>ومع أنه يمكنك هنا الوصول إلى الحالة المحدَّثة لـ <a href="guide/components/queries#view-queries">استعلامات العرض</a>،
+فتجنّب تغيير أي حالة ليست إشارة سبق أن عرضها أحد القوالب. فقد يؤدي ذلك
+إلى الخطأ <a href="errors/NG0100">ExpressionChangedAfterItHasBeenCheckedError</a>.</p>
+
+  <h3 id="aftereveryrender-and-afternextrender">
+    <a href="#aftereveryrender-and-afternextrender" class="docs-anchor" tabindex="-1" aria-label="رابط إلى afterEveryRender و afterNextRender">afterEveryRender و afterNextRender</a>
+  </h3>
+  <p>تتيح لك الدالتان <a href="api/core/afterEveryRender"><code>afterEveryRender</code></a> و <a href="api/core/afterNextRender"><code>afterNextRender</code></a> تسجيل <strong>دالة رد نداء للعرض</strong> تُستدعى
+بعد أن ينتهي Angular من عرض <em>جميع المكوّنات</em> في الصفحة داخل DOM.</p>
+<p>تختلف هاتان الدالتان عن خطّافات دورة الحياة الأخرى الموضحة في هذا الدليل. فبدلًا من أن تكونا
+دالتين في الصنف، هما دالتان مستقلتان تقبلان دالة رد نداء. ولا يرتبط تنفيذ دوال رد نداء
+العرض بأي نسخة محددة من المكوّنات، بل بخطّاف على مستوى التطبيق كله.</p>
+<p>يجب استدعاء <a href="api/core/afterEveryRender"><code>afterEveryRender</code></a> و <a href="api/core/afterNextRender"><code>afterNextRender</code></a> ضمن
+<a href="guide/di/dependency-injection-context">سياق الحقن</a>، وعادةً في
+دالة بناء المكوّن.</p>
+<p>يمكنك استخدام دوال رد نداء العرض لإجراء عمليات يدوية على DOM.
+راجع <a href="guide/components/dom-apis">استخدام واجهات DOM البرمجية</a> للإرشاد حول العمل مع DOM في Angular.</p>
+<p>لا تعمل دوال رد نداء العرض أثناء العرض من جهة الخادم (SSR) أو أثناء العرض المسبق في وقت البناء.</p>
+
+  <h4 id="afterrender-phases">
+    <a href="#afterrender-phases" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مراحل after*Render">مراحل after*Render</a>
+  </h4>
+  <p>عند استخدام <a href="api/core/afterEveryRender"><code>afterEveryRender</code></a> أو <a href="api/core/afterNextRender"><code>afterNextRender</code></a>، يمكنك اختياريًا تقسيم العمل إلى مراحل. تمنحك
+المرحلة تحكمًا في تسلسل عمليات DOM، فتتيح لك ترتيب عمليات <em>الكتابة</em>
+قبل عمليات <em>القراءة</em> من أجل تقليل
+<a href="https://web.dev/avoid-large-complex-layouts-and-layout-thrashing" target="_blank">اضطراب التخطيط (layout thrashing)</a>. ولكي
+تتواصل المراحل فيما بينها، يمكن لدالة المرحلة أن تُرجع قيمة ناتجة يمكن الوصول إليها في
+المرحلة التالية.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/ElementRef">ElementRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/afterNextRender">afterNextRender</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> UserProfile</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> prevPadding</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> elementHeight</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  constructor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> elementRef</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/ElementRef">ElementRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> nativeElement</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> elementRef.nativeElement;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/afterNextRender">afterNextRender</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">      // Use the `Write` phase to write to a geometric property.</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      write</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> padding</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> computePadding</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> changed</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> padding </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!==</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.prevPadding;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (changed) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          nativeElement.style.padding </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> padding;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        }</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> changed; </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Communicate whether anything changed to the read phase.</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      },</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">      // Use the `Read` phase to read geometric properties after all writes have occurred.</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      read</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">didWrite</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (didWrite) {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.elementHeight </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> nativeElement.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">getBoundingClientRect</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().height;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>هناك أربع مراحل، تعمل بالترتيب التالي:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th>المرحلة</th>
+<th>الوصف</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td><code>earlyRead</code></td>
+<td>استخدم هذه المرحلة لقراءة أي خصائص وأنماط في DOM تؤثر على التخطيط وتكون ضرورية حتمًا للحسابات اللاحقة. تجنّب هذه المرحلة إن أمكن، مفضّلًا مرحلتي <code>write</code> و <code>read</code>.</td>
+</tr>
+<tr>
+<td><code>write</code></td>
+<td>استخدم هذه المرحلة لكتابة خصائص DOM وأنماطه التي تؤثر على التخطيط.</td>
+</tr>
+<tr>
+<td><code>mixedReadWrite</code></td>
+<td>المرحلة الافتراضية. استخدمها لأي عمليات تحتاج إلى قراءة الخصائص والأنماط المؤثرة على التخطيط وكتابتها معًا. تجنّب هذه المرحلة إن أمكن، مفضّلًا المرحلتين الصريحتين <code>write</code> و <code>read</code>.</td>
+</tr>
+<tr>
+<td><code>read</code></td>
+<td>استخدم هذه المرحلة لقراءة أي خصائص في DOM تؤثر على التخطيط.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h2 id="lifecycle-interfaces">
+    <a href="#lifecycle-interfaces" class="docs-anchor" tabindex="-1" aria-label="رابط إلى واجهات دورة الحياة">واجهات دورة الحياة</a>
+  </h2>
+  <p>يوفّر Angular واجهة (interface) في TypeScript لكل دالة من دوال دورة الحياة. ويمكنك اختياريًا استيراد
+هذه الواجهات وتنفيذها عبر <code>implement</code> للتأكد من خلو تنفيذك من الأخطاء الإملائية
+أو الأسماء المكتوبة خطأً.</p>
+<p>تحمل كل واجهة اسم الدالة المقابلة لها دون البادئة <code>ng</code>. فعلى سبيل المثال،
+واجهة <code>ngOnInit</code> هي <a href="api/core/OnInit"><code>OnInit</code></a>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> UserProfile</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> implements</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/OnInit">OnInit</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  ngOnInit</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    /* ... */</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h2 id="execution-order">
+    <a href="#execution-order" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ترتيب التنفيذ">ترتيب التنفيذ</a>
+  </h2>
+  <p>توضّح المخططات التالية ترتيب تنفيذ خطّافات دورة الحياة في Angular.</p>
+
+  <h3 id="during-initialization">
+    <a href="#during-initialization" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أثناء التهيئة">أثناء التهيئة</a>
+  </h3>
+  <svg xmlns="http://www.w3.org/2000/svg" id="mermaid-generated-diagram" class="mermaid mermaid-flowchart" viewBox="0 0 546 820" width="100%" role="img" aria-roledescription="flowchart" data-mermaid-version="13.0.0" style="max-width:546px;--_ff:var(--mermaid-fontFamily,Arimo, Arial, &quot;Liberation Sans&quot;, Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,16px);--_mb:var(--mermaid-mainBkg,var(--_p));--_p:var(--mermaid-primaryColor,#fff4dd);--_nb:var(--mermaid-nodeBorder,var(--_pb));--_pb:var(--mermaid-primaryBorderColor,color-mix(in srgb,var(--_p) 85%,black));--_nt:var(--mermaid-nodeTextColor,color(from color(from var(--_mb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.231668)*1e9,1) 0 0 / 1) srgb calc(0.956863 + -0.756863*r) calc(0.956863 + -0.756863*r) calc(0.956863 + -0.756863*r)));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,color(from var(--_bg) srgb calc(1 - r) calc(1 - g) calc(1 - b) / alpha));--_bg:var(--mermaid-background,#f4f4f4);--_ah:var(--mermaid-arrowheadColor,var(--_l));--_cb:var(--mermaid-clusterBkg,var(--_t));--_t:var(--mermaid-tertiaryColor,hsl(from hsl(from var(--_p) calc(h + 180) s l / alpha) h s clamp(0, l + 5, 100) / alpha));--_cs:var(--mermaid-clusterBorder,var(--_tb));--_tb:var(--mermaid-tertiaryBorderColor,color-mix(in srgb,var(--_t) 85%,black));--_cw:var(--mermaid-clusterStrokeWidth,1px);--_tc:var(--mermaid-titleColor,color(from color(from var(--_cb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.231668)*1e9,1) 0 0 / 1) srgb calc(0.956863 + -0.756863*r) calc(0.956863 + -0.756863*r) calc(0.956863 + -0.756863*r)));--_feb:var(--mermaid-flowchartEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,var(--_bg));--_fel:var(--mermaid-flowchartEdgeLabelColor,color(from color(from var(--_feb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.323971)*1e9,1) 0 / 1) srgb calc(1 + -1*r + 0.2*g) calc(1 + -1*r + 0.2*g) calc(1 + -1*r + 0.2*g)))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="clusters"><g class="cluster" data-id="CHANGE" data-ast="s:CHANGE"><rect x="8" y="105" width="529.9" height="488" fill="var(--_cb)" stroke="var(--_cs)" stroke-width="var(--_cw)"/><text class="cluster-label" fill="var(--_tc)" x="272.95" y="127" text-anchor="middle">Change detection</text></g></g><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_id_CHANGE_0" data-ast="e:id&gt;CHANGE"><path d="M272.95,55L272.95,98" fill="none"/><path class="marker" d="M272.95,105L268.95,97L276.95,97Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_ngOnChanges_ngOnInit_0" data-ast="e:ngOnChanges&gt;ngOnInit"><path d="M278.36,185L278.36,228" fill="none"/><path class="marker" d="M278.36,235L274.36,227L282.36,227Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_ngOnInit_ngDoCheck_0" data-ast="e:ngOnInit&gt;ngDoCheck"><path d="M278.36,282L278.36,325" fill="none"/><path class="marker" d="M278.36,332L274.36,324L282.36,324Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_ngDoCheck_ngAfterContentInit_0" data-ast="e:ngDoCheck&gt;ngAfterContentInit"><path d="M240.36,379L240.36,399A5,5 0 0,1 235.36,404L148.39,404A5,5 0 0,0 143.39,409L143.39,422" fill="none"/><path class="marker" d="M143.39,429L139.39,421L147.39,421Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_ngDoCheck_ngAfterViewInit_0" data-ast="e:ngDoCheck&gt;ngAfterViewInit"><path d="M316.36,379L316.36,399A5,5 0 0,0 321.36,404L408.34,404A5,5 0 0,1 413.34,409L413.34,422" fill="none"/><path class="marker" d="M413.34,429L409.34,421L417.34,421Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_ngAfterContentInit_ngAfterContentChecked_0" data-ast="e:ngAfterContentInit&gt;ngAfterContentChecked"><path d="M143.39,476L143.39,519" fill="none"/><path class="marker" d="M143.39,526L139.39,518L147.39,518Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_ngAfterViewInit_ngAfterViewChecked_0" data-ast="e:ngAfterViewInit&gt;ngAfterViewChecked"><path d="M413.34,476L413.34,519" fill="none"/><path class="marker" d="M413.34,526L409.34,518L417.34,518Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_CHANGE_afterNextRender_0" data-ast="e:CHANGE&gt;afterNextRender"><path d="M272.95,593L272.95,661" fill="none"/><path class="marker" d="M272.95,668L268.95,660L276.95,660Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_afterNextRender_afterEveryRender_0" data-ast="e:afterNextRender&gt;afterEveryRender"><path d="M272.95,715L272.95,758" fill="none"/><path class="marker" d="M272.95,765L268.95,757L276.95,757Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="L_CHANGE_afterNextRender_0"><rect x="228.04" y="614.5" width="89.83" height="25" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="272.95" y="632.5" text-anchor="middle">Rendering</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="id" data-ast="n:id" transform="translate(272.95,31.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">constructor</text></g><g class="node default" data-id="ngOnChanges" data-ast="n:ngOnChanges" transform="translate(278.36,161.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">ngOnChanges</text></g><g class="node default" data-id="ngOnInit" data-ast="n:ngOnInit" transform="translate(278.36,258.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">ngOnInit</text></g><g class="node default" data-id="ngDoCheck" data-ast="n:ngDoCheck" transform="translate(278.36,355.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">ngDoCheck</text></g><g class="node default" data-id="ngAfterContentInit" data-ast="n:ngAfterContentInit" transform="translate(143.39,452.5)"><rect x="-94.48" y="-23.5" width="188.97" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">ngAfterContentInit</text></g><g class="node default" data-id="ngAfterViewInit" data-ast="n:ngAfterViewInit" transform="translate(413.34,452.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">ngAfterViewInit</text></g><g class="node default" data-id="ngAfterContentChecked" data-ast="n:ngAfterContentChecked" transform="translate(143.39,549.5)"><rect x="-115.39" y="-23.5" width="230.77" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">ngAfterContentChecked</text></g><g class="node default" data-id="ngAfterViewChecked" data-ast="n:ngAfterViewChecked" transform="translate(413.34,549.5)"><rect x="-104.56" y="-23.5" width="209.13" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">ngAfterViewChecked</text></g><g class="node default" data-id="afterNextRender" data-ast="n:afterNextRender" transform="translate(272.95,691.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">afterNextRender</text></g><g class="node default" data-id="afterEveryRender" data-ast="n:afterEveryRender" transform="translate(272.95,788.5)"><rect x="-92.7" y="-23.5" width="185.39" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">afterEveryRender</text></g></g></svg>
+  <h3 id="subsequent-updates">
+    <a href="#subsequent-updates" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحديثات اللاحقة">التحديثات اللاحقة</a>
+  </h3>
+  <svg xmlns="http://www.w3.org/2000/svg" id="mermaid-generated-diagram" class="mermaid mermaid-flowchart" viewBox="0 0 546 432" width="100%" role="img" aria-roledescription="flowchart" data-mermaid-version="13.0.0" style="max-width:546px;--_ff:var(--mermaid-fontFamily,Arimo, Arial, &quot;Liberation Sans&quot;, Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,16px);--_mb:var(--mermaid-mainBkg,var(--_p));--_p:var(--mermaid-primaryColor,#fff4dd);--_nb:var(--mermaid-nodeBorder,var(--_pb));--_pb:var(--mermaid-primaryBorderColor,color-mix(in srgb,var(--_p) 85%,black));--_nt:var(--mermaid-nodeTextColor,color(from color(from var(--_mb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.231668)*1e9,1) 0 0 / 1) srgb calc(0.956863 + -0.756863*r) calc(0.956863 + -0.756863*r) calc(0.956863 + -0.756863*r)));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,color(from var(--_bg) srgb calc(1 - r) calc(1 - g) calc(1 - b) / alpha));--_bg:var(--mermaid-background,#f4f4f4);--_ah:var(--mermaid-arrowheadColor,var(--_l));--_cb:var(--mermaid-clusterBkg,var(--_t));--_t:var(--mermaid-tertiaryColor,hsl(from hsl(from var(--_p) calc(h + 180) s l / alpha) h s clamp(0, l + 5, 100) / alpha));--_cs:var(--mermaid-clusterBorder,var(--_tb));--_tb:var(--mermaid-tertiaryBorderColor,color-mix(in srgb,var(--_t) 85%,black));--_cw:var(--mermaid-clusterStrokeWidth,1px);--_tc:var(--mermaid-titleColor,color(from color(from var(--_cb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.231668)*1e9,1) 0 0 / 1) srgb calc(0.956863 + -0.756863*r) calc(0.956863 + -0.756863*r) calc(0.956863 + -0.756863*r)));--_feb:var(--mermaid-flowchartEdgeLabelBackground,var(--_el));--_el:var(--mermaid-edgeLabelBackground,var(--_bg));--_fel:var(--mermaid-flowchartEdgeLabelColor,color(from color(from var(--_feb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.175)*1e9,1) clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.323971)*1e9,1) 0 / 1) srgb calc(1 + -1*r + 0.2*g) calc(1 + -1*r + 0.2*g) calc(1 + -1*r + 0.2*g)))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="clusters"><g class="cluster" data-id="CHANGE" data-ast="s:CHANGE"><rect x="8" y="8" width="529.9" height="294" fill="var(--_cb)" stroke="var(--_cs)" stroke-width="var(--_cw)"/><text class="cluster-label" fill="var(--_tc)" x="272.95" y="30" text-anchor="middle">Change detection</text></g></g><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_ngOnChanges_ngDoCheck_0" data-ast="e:ngOnChanges&gt;ngDoCheck"><path d="M278.36,88L278.36,131" fill="none"/><path class="marker" d="M278.36,138L274.36,130L282.36,130Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_ngDoCheck_ngAfterContentChecked_0" data-ast="e:ngDoCheck&gt;ngAfterContentChecked"><path d="M240.36,185L240.36,205A5,5 0 0,1 235.36,210L148.39,210A5,5 0 0,0 143.39,215L143.39,228" fill="none"/><path class="marker" d="M143.39,235L139.39,227L147.39,227Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_ngDoCheck_ngAfterViewChecked_0" data-ast="e:ngDoCheck&gt;ngAfterViewChecked"><path d="M316.36,185L316.36,205A5,5 0 0,0 321.36,210L408.34,210A5,5 0 0,1 413.34,215L413.34,228" fill="none"/><path class="marker" d="M413.34,235L409.34,227L417.34,227Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_CHANGE_afterEveryRender_0" data-ast="e:CHANGE&gt;afterEveryRender"><path d="M272.95,302L272.95,370" fill="none"/><path class="marker" d="M272.95,377L268.95,369L276.95,369Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"><g class="edgeLabel" data-id="L_CHANGE_afterEveryRender_0"><rect x="228.04" y="323.5" width="89.83" height="25" rx="6" fill="var(--_feb)" stroke="var(--_l)" stroke-width="1"/><text fill="var(--_fel)" x="272.95" y="341.5" text-anchor="middle">Rendering</text></g></g><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="ngOnChanges" data-ast="n:ngOnChanges" transform="translate(278.36,64.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">ngOnChanges</text></g><g class="node default" data-id="ngDoCheck" data-ast="n:ngDoCheck" transform="translate(278.36,161.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">ngDoCheck</text></g><g class="node default" data-id="ngAfterContentChecked" data-ast="n:ngAfterContentChecked" transform="translate(143.39,258.5)"><rect x="-115.39" y="-23.5" width="230.77" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">ngAfterContentChecked</text></g><g class="node default" data-id="ngAfterViewChecked" data-ast="n:ngAfterViewChecked" transform="translate(413.34,258.5)"><rect x="-104.56" y="-23.5" width="209.13" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">ngAfterViewChecked</text></g><g class="node default" data-id="afterEveryRender" data-ast="n:afterEveryRender" transform="translate(272.95,400.5)"><rect x="-92.7" y="-23.5" width="185.39" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">afterEveryRender</text></g></g></svg>
+  <h3 id="ordering-with-directives">
+    <a href="#ordering-with-directives" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الترتيب مع الموجّهات">الترتيب مع الموجّهات</a>
+  </h3>
+  <p>عندما تضع موجّهًا (directive) أو أكثر على العنصر نفسه الذي عليه مكوّن، سواء في قالب أو عبر
+الخاصية <code>hostDirectives</code>، فإن إطار العمل لا يضمن أي ترتيب لخطّاف دورة حياة معين
+بين المكوّن والموجّهات على عنصر واحد. لا تعتمد أبدًا على ترتيب لاحظته،
+فقد يتغير هذا في الإصدارات اللاحقة من Angular.</p>

@@ -1,0 +1,138 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">الأداء</h1>
+  </div>
+    </header>
+    <p>يتضمن Angular تحسينات كثيرة جاهزة للاستخدام، لكن مع نمو التطبيقات قد تحتاج إلى ضبط دقيق لسرعة تحميل تطبيقك ولمدى استجابته أثناء الاستخدام. تغطي هذه الأدلة الأدوات والتقنيات التي يوفرها Angular لمساعدتك على بناء تطبيقات سريعة.</p>
+
+  <h2 id="loading-performance">
+    <a href="#loading-performance" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أداء التحميل">أداء التحميل</a>
+  </h2>
+  <p>يحدد أداء التحميل مدى سرعة ظهور تطبيقك وقابليته للتفاعل. ويؤثر التحميل البطيء مباشرةً على <a href="https://web.dev/vitals/" target="_blank">Core Web Vitals</a> مثل Largest Contentful Paint (LCP) وTime to First Byte (TTFB).</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">التقنية</th>
+<th align="left">ما تفعله</th>
+<th align="left">متى تستخدمها</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><a href="best-practices/performance/lazy-loaded-routes#lazily-loaded-components-and-routes">المسارات ذات التحميل الكسول</a></td>
+<td align="left">يؤجل تحميل مكوّنات المسار إلى حين الانتقال إليه، مما يقلل حجم الحزمة الأولية</td>
+<td align="left">التطبيقات ذات المسارات المتعددة حين لا تكون كلها مطلوبة عند التحميل الأولي</td>
+</tr>
+<tr>
+<td align="left"><a href="best-practices/performance/defer">التحميل المؤجل باستخدام <code>@defer</code></a></td>
+<td align="left">يقسّم المكوّنات إلى حزم منفصلة تُحمَّل عند الطلب</td>
+<td align="left">المكوّنات غير المرئية عند العرض الأولي، ومكتبات الطرف الثالث الثقيلة، والمحتوى الذي لا يظهر إلا بعد التمرير</td>
+</tr>
+<tr>
+<td align="left"><a href="guide/di/lazy-loading-services">التحميل الكسول للخدمات باستخدام <code>injectAsync</code></a></td>
+<td align="left">يقسّم الخدمات نادرة الاستخدام إلى أجزاء (chunks) منفصلة ويحمّلها عند الطلب</td>
+<td align="left">الخدمات المعتمدة على مكتبات كبيرة أو الميزات قليلة الاستخدام</td>
+</tr>
+<tr>
+<td align="left"><a href="best-practices/performance/image-optimization">تحسين الصور</a></td>
+<td align="left">يعطي الأولوية لصور LCP، ويحمّل الباقي تحميلًا كسولًا، ويولّد سمات <code>srcset</code> متجاوبة</td>
+<td align="left">أي تطبيق يعرض صورًا</td>
+</tr>
+<tr>
+<td align="left"><a href="best-practices/performance/ssr">العرض من جهة الخادم</a></td>
+<td align="left">يعرض الصفحات على الخادم لتسريع أول ظهور للصفحة وتحسين ترتيبها في محركات البحث (SEO)، مع <a href="guide/hydration">الترطيب (hydration)</a> لاستعادة التفاعلية و<a href="guide/incremental-hydration">الترطيب التدريجي</a> لتأجيل ترطيب الأقسام إلى حين الحاجة إليها</td>
+<td align="left">التطبيقات الغنية بالمحتوى، والصفحات التي تحتاج إلى فهرسة محركات البحث</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h2 id="runtime-performance">
+    <a href="#runtime-performance" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أداء وقت التشغيل">أداء وقت التشغيل</a>
+  </h2>
+  <p>يحدد أداء وقت التشغيل مدى استجابة تطبيقك بعد تحميله. يبقي نظام كشف التغييرات (change detection) في Angular الـ DOM متزامنًا مع بياناتك، وتحسين كيفية تشغيله وتوقيته هو الأداة الرئيسية لتحسين أداء وقت التشغيل.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">التقنية</th>
+<th align="left">ما تفعله</th>
+<th align="left">متى تستخدمها</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><a href="guide/zoneless">كشف التغييرات دون Zone</a></td>
+<td align="left">يزيل العبء الإضافي لـ ZoneJS ويطلق كشف التغييرات فقط عندما تشير الإشارات أو الأحداث إلى تغيير</td>
+<td align="left">التطبيقات الجديدة (الافتراضي في Angular v21+)، أو التطبيقات الحالية الجاهزة للترحيل</td>
+</tr>
+<tr>
+<td align="left"><a href="best-practices/slow-computations">الحسابات البطيئة</a></td>
+<td align="left">يحدد تعبيرات القوالب وخطّافات دورة الحياة المكلفة ويحسّنها</td>
+<td align="left">عندما يكشف تحليل الأداء عن مكوّنات معينة تسبب دورات كشف تغييرات بطيئة</td>
+</tr>
+<tr>
+<td align="left"><a href="best-practices/skipping-subtrees">تخطي أشجار المكوّنات الفرعية</a></td>
+<td align="left">يستخدم كشف التغييرات <code>OnPush</code> لتخطي أشجار المكوّنات التي لم تتغير</td>
+<td align="left">التطبيقات التي تحتاج إلى تحكم أدق في كشف التغييرات</td>
+</tr>
+<tr>
+<td align="left"><a href="best-practices/zone-pollution">تلوّث الـ Zone</a></td>
+<td align="left">يمنع كشف التغييرات غير الضروري الناجم عن مكتبات الطرف الثالث أو المؤقتات</td>
+<td align="left">التطبيقات المعتمدة على Zone حين يكشف تحليل الأداء عن دورات كشف تغييرات مفرطة</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h2 id="measuring-performance">
+    <a href="#measuring-performance" class="docs-anchor" tabindex="-1" aria-label="رابط إلى قياس الأداء">قياس الأداء</a>
+  </h2>
+  <p>تحديد ما يجب تحسينه لا يقل أهمية عن معرفة كيفية تحسينه. يتكامل Angular مع أدوات المطور في المتصفح لمساعدتك على العثور على نقاط الاختناق.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الأداة</th>
+<th align="left">ما تفعله</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><a href="best-practices/profiling-with-chrome-devtools">تحليل الأداء في Chrome DevTools</a></td>
+<td align="left">يسجّل بيانات أداء خاصة بـ Angular إلى جانب تحليل المتصفح، مع مخططات لهبية مرمّزة بالألوان تُظهر عرض المكوّنات ودورات كشف التغييرات وخطّافات دورة الحياة</td>
+</tr>
+<tr>
+<td align="left"><a href="tools/devtools">Angular DevTools</a></td>
+<td align="left">إضافة للمتصفح توفر أداة فحص لشجرة المكوّنات وأداة تحليل لتصوير دورات كشف التغييرات</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h2 id="what-to-optimize-first">
+    <a href="#what-to-optimize-first" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ما الذي تحسّنه أولًا">ما الذي تحسّنه أولًا</a>
+  </h2>
+  <p>إذا لم تكن متأكدًا من نقطة البداية، فحلّل أداء تطبيقك أولًا باستخدام <a href="best-practices/profiling-with-chrome-devtools">مسار Angular في Chrome DevTools</a> لتحديد نقاط الاختناق بعينها.</p>
+<p>كنقطة انطلاق عامة:</p>
+
+  <ul class="docs-list">
+    <li><strong>تحميل أولي بطيء</strong> — استخدم <a href="best-practices/performance/defer"><code>@defer</code></a> لفصل المكوّنات الكبيرة عن الحزمة الرئيسية، و<a href="best-practices/performance/image-optimization"><code>NgOptimizedImage</code></a> لإعطاء الأولوية للصور التي تظهر قبل التمرير، و<a href="best-practices/performance/ssr">العرض من جهة الخادم</a> لتسليم المحتوى أسرع.</li>
+<li><strong>تفاعلات بطيئة بعد التحميل</strong> — تحقق مما إذا كان <a href="guide/zoneless">كشف التغييرات دون Zone</a> مفعّلًا، وابحث عن <a href="best-practices/slow-computations">الحسابات البطيئة</a> في القوالب أو خطّافات دورة الحياة، وفكّر في استخدام <a href="best-practices/skipping-subtrees"><code>OnPush</code></a> لتقليل كشف التغييرات غير الضروري.</li>
+
+  </ul>
+  

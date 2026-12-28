@@ -1,0 +1,52 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">لم يُعثر على العقدة المرجعية للإدراج</h1>
+  </div>
+    </header>
+    <p>أطلق Angular هذا الخطأ لأنه حاول إدراج عقدة DOM بجوار عقدة أخرى كان يتتبعها، لكن تلك العقدة لم تعد في المكان الذي يتوقعه Angular.</p>
+<p>يتتبع Angular عقد DOM التي يعرضها (render) كي يعرف لاحقًا أين يُدرج العناصر أو ينقلها أو يزيلها، مثلًا عند إعادة عرض كتلة <code>@for</code>. فإذا غيّر شيء من خارج Angular ذلك الجزء من DOM (أزال عقدة، أو نقلها إلى مكان آخر)، يصبح سجل Angular الداخلي قديمًا. وفي المرة التالية التي يحاول فيها الإدراج بجوار تلك العقدة، تحصل على هذا الخطأ بدلًا من خطأ <code>NotFoundError</code> الأصلي المُربك.</p>
+<p>قد يحدث هذا بسبب:</p>
+
+  <ul class="docs-list">
+    <li>شيفرة التطبيق التي تعدّل DOM مباشرة (<a href="api/core/ElementRef#nativeElement"><code>ElementRef.nativeElement</code></a> و<code>document.querySelector</code> و<code>innerHTML</code> وغيرها) بدلًا من المرور عبر Angular.</li>
+<li>إضافة متصفح تعبث بالصفحة، مثل أداة ترجمة أو مدقق نحوي أو مدير كلمات مرور.</li>
+<li>حالة حدّية في Angular نفسه، في الشيفرة التي تعيد ترتيب العروض (views) أو تعرضها بشكل شرطي (<code>@for</code> و<code>@if</code> والعروض المنشأة ديناميكيًا).</li>
+
+  </ul>
+  <p>المثال التالي يُطلق الخطأ:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-example'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (show) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">span</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;{{ text }}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">span</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Example</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  show</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  text</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'hello'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  hostElement</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/ElementRef">ElementRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">).nativeElement;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  ngAfterViewInit</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // Removing this node behind Angular's back is what causes the error.</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.hostElement.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">querySelector</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'span'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">remove</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h2 id="debugging-the-error">
+    <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تصحيح الخطأ">تصحيح الخطأ</a>
+  </h2>
+  <p>تخبرك رسالة الخطأ بالعقدة التي توقّع Angular العثور عليها، فابدأ من هناك.</p>
+
+  <ul class="docs-list">
+    <li>ابحث في هذا المكوّن (component)، أو في مكوّن أب، عن شيفرة تعدّل DOM مباشرة بدلًا من استخدام واجهات Angular البرمجية، وحوّلها إلى استخدام تلك الواجهات.</li>
+<li>إذا كان الخطأ يظهر لبعض المستخدمين فقط، أو كان بإمكانك إعادة إنتاجه محليًا مع إضافة مثبّتة، فجرّب نافذة التصفح الخفي مع تعطيل الإضافات.</li>
+<li>إذا كان يحدث باستمرار على المسار (route) نفسه لكثير من المستخدمين المختلفين، فالأرجح أنه ليس إضافة (فالإضافات تختلف من مستخدم لآخر). ابحث بدلًا من ذلك عن سبب حتمي في تلك الصفحة، مثل <code>@for</code>/<code>@if</code> يعيد ترتيب المحتوى أو يزيله بطريقة غير معتادة، أو أداة من طرف ثالث مضمّنة في تلك الصفحة.</li>
+<li>إذا لم يفسّر أيٌّ مما سبق المشكلة، فالرجاء فتح بلاغ (issue) مع مثال يعيد إنتاجها.</li>
+
+  </ul>
+  

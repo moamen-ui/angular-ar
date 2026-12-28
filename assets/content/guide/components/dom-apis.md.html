@@ -1,0 +1,87 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">استخدام واجهات DOM البرمجية</h1>
+  </div>
+    </header>
+    
+      <div class="docs-alert docs-alert-tip">
+        <p><strong>نصيحة:</strong> يفترض هذا الدليل أنك قرأت <a href="essentials">دليل الأساسيات</a>. اقرأه أولًا إن كنت جديدًا على Angular.</p>
+      </div>
+      <p>يتولى Angular عنك معظم عمليات إنشاء DOM وتحديثه وإزالته. لكنك قد تحتاج في حالات نادرة إلى
+التعامل مباشرةً مع DOM الخاص بمكوّن (component). يمكن للمكوّنات حقن ElementRef للحصول على مرجع إلى
+العنصر المضيف (host element) للمكوّن:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ProfilePhoto</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  constructor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> elementRef</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/ElementRef">ElementRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(elementRef.nativeElement);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>تشير الخاصية <code>nativeElement</code> إلى
+نسخة (instance) <a href="https://developer.mozilla.org/docs/Web/API/Element" target="_blank">Element</a> الخاصة بالعنصر المضيف.</p>
+<p>يمكنك استخدام دالتي Angular <a href="api/core/afterEveryRender"><code>afterEveryRender</code></a> و<a href="api/core/afterNextRender"><code>afterNextRender</code></a> لتسجيل <strong>دالة رد نداء (callback) خاصة
+بالعرض</strong> تُنفَّذ عندما ينتهي Angular من عرض (render) الصفحة.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ProfilePhoto</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  constructor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> elementRef</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/ElementRef">ElementRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/afterEveryRender">afterEveryRender</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">      // Focus the first input element in this component.</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      elementRef.nativeElement.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">querySelector</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'input'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)?.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">focus</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>يجب استدعاء <a href="api/core/afterEveryRender"><code>afterEveryRender</code></a> و<a href="api/core/afterNextRender"><code>afterNextRender</code></a> في <em>سياق حقن</em>، وهو عادةً
+دالة البناء (constructor) الخاصة بالمكوّن.</p>
+<p><strong>تجنب التلاعب المباشر بـ DOM كلما أمكن.</strong> فضّل دائمًا التعبير عن بنية DOM
+في قوالب (templates) المكوّنات وتحديثها عبر الربط (binding).</p>
+<p><strong>لا تُنفَّذ دوال رد النداء الخاصة بالعرض أبدًا أثناء العرض من جهة الخادم (SSR) أو العرض المسبق في وقت البناء.</strong></p>
+<p><strong>لا تتلاعب أبدًا بـ DOM مباشرةً داخل خطّافات دورة الحياة (lifecycle hooks) الأخرى في Angular</strong>. لا يضمن
+Angular أن يكون DOM المكوّن معروضًا بالكامل في أي مرحلة غير دوال رد النداء الخاصة بالعرض.
+علاوة على ذلك، قد تؤثر قراءة DOM أو تعديله أثناء خطّافات دورة الحياة الأخرى سلبًا في أداء
+الصفحة لأنها
+تسبب <a href="https://web.dev/avoid-large-complex-layouts-and-layout-thrashing" target="_blank">اضطراب التخطيط (layout thrashing)</a>.</p>
+
+  <h2 id="using-a-components-renderer">
+    <a href="#using-a-components-renderer" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام العارض (renderer) الخاص بالمكوّن">استخدام العارض (renderer) الخاص بالمكوّن</a>
+  </h2>
+  <p>يمكن للمكوّنات حقن نسخة من <a href="api/core/Renderer2"><code>Renderer2</code></a> لإجراء بعض عمليات التلاعب بـ DOM المرتبطة
+بميزات أخرى في Angular.</p>
+<p>تشارك أي عناصر DOM ينشئها <a href="api/core/Renderer2"><code>Renderer2</code></a> الخاص بمكوّن ما في
+<a href="guide/components/styling#style-scoping">تغليف الأنماط</a> لذلك المكوّن.</p>
+<p>ترتبط بعض واجهات <a href="api/core/Renderer2"><code>Renderer2</code></a> البرمجية أيضًا بنظام الحركات في Angular. يمكنك استخدام الدالة <code>setProperty</code>
+لتحديث خصائص الحركة الاصطناعية، والدالة <code>listen</code> لإضافة مستمعي الأحداث (event listeners)
+لأحداث الحركة الاصطناعية. راجع دليل <a href="guide/animations">الحركات</a> للتفاصيل.</p>
+<p>وفيما عدا هاتين الحالتين الضيقتين، لا يوجد فرق بين استخدام <a href="api/core/Renderer2"><code>Renderer2</code></a> وواجهات DOM
+الأصلية. كلاهما يعمل في العرض من جهة الخادم والعرض المسبق في وقت البناء، لكن DOM في الخادم يفتقر إلى
+الواجهات البرمجية الخاصة بالمتصفح فقط، مثل قياس التخطيط والمراقِبات (observers).</p>
+
+  <h2 id="when-to-use-dom-apis">
+    <a href="#when-to-use-dom-apis" class="docs-anchor" tabindex="-1" aria-label="رابط إلى متى تستخدم واجهات DOM البرمجية">متى تستخدم واجهات DOM البرمجية</a>
+  </h2>
+  <p>مع أن Angular يتولى معظم أمور العرض، فقد تتطلب بعض السلوكيات استخدام واجهات DOM البرمجية. ومن
+حالات الاستخدام الشائعة:</p>
+
+  <ul class="docs-list">
+    <li>إدارة تركيز العناصر</li>
+<li>قياس أبعاد العناصر، مثلًا باستخدام <code>getBoundingClientRect</code></li>
+<li>قراءة المحتوى النصي لعنصر</li>
+<li>إعداد المراقِبات الأصلية مثل
+<a href="https://developer.mozilla.org/docs/Web/API/MutationObserver" target="_blank"><code>MutationObserver</code></a>
+أو <a href="https://developer.mozilla.org/docs/Web/API/ResizeObserver" target="_blank"><code>ResizeObserver</code></a> أو
+<a href="https://developer.mozilla.org/docs/Web/API/Intersection_Observer_API" target="_blank"><code>IntersectionObserver</code></a>.</li>
+
+  </ul>
+  <p>تجنب إدراج عناصر DOM وإزالتها وتعديلها. وبشكل خاص، <strong>لا تضبط أبدًا الخاصية
+<code>innerHTML</code> لعنصر ما مباشرةً</strong>، إذ قد يجعل ذلك تطبيقك عرضة
+<a href="https://developer.mozilla.org/docs/Glossary/Cross-site_scripting" target="_blank">لهجمات البرمجة النصية عبر المواقع (XSS)</a>.
+يتضمن ربط قوالب Angular، بما فيه ربط <code>innerHTML</code>، إجراءات حماية تساعد على
+الوقاية من هجمات XSS. راجع <a href="best-practices/security">دليل الأمان</a> للتفاصيل.</p>

@@ -1,0 +1,281 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">التحكم في الوصول إلى المسارات باستخدام الحرّاس</h1>
+  </div>
+    </header>
+    
+      <div class="docs-alert docs-alert-critical">
+        <p><strong>تحذير:</strong> لا تعتمد أبدًا على الحرّاس من جهة العميل بوصفها المصدر الوحيد للتحكم في الوصول. يستطيع المستخدم الذي يشغّل المتصفح تعديل كل شيفرة JavaScript تعمل فيه. افرض دائمًا تخويل المستخدم من جهة الخادم، إضافةً إلى أي حرّاس من جهة العميل.</p>
+      </div>
+      <p>حرّاس المسارات (route guards) دوال تتحكم في ما إذا كان المستخدم يستطيع الانتقال إلى مسار (route) معين أو مغادرته. فهي تشبه نقاط التفتيش التي تدير إمكانية وصول المستخدم إلى مسارات محددة. ومن الأمثلة الشائعة على استخدام حرّاس المسارات المصادقة والتحكم في الوصول.</p>
+
+  <h2 id="creating-a-route-guard">
+    <a href="#creating-a-route-guard" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء حارس مسار">إنشاء حارس مسار</a>
+  </h2>
+  <p>يمكنك توليد حارس مسار باستخدام Angular CLI:</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> guard</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> CUSTOM_NAME</span></span></code></pre>
+  </div><p>سيطلب منك هذا الأمر اختيار <a href="#types-of-route-guards">نوع حارس المسار</a> الذي تريد استخدامه، ثم ينشئ ملف <code>CUSTOM_NAME-guard.ts</code> المقابل.</p>
+
+      <div class="docs-alert docs-alert-tip">
+        <p><strong>نصيحة:</strong> يمكنك أيضًا إنشاء حارس مسار يدويًا بإنشاء ملف TypeScript منفصل في مشروع Angular. يضيف المطورون عادةً اللاحقة <code>-guard.ts</code> إلى اسم الملف لتمييزه عن غيره من الملفات.</p>
+      </div>
+      
+  <h2 id="route-guard-return-types">
+    <a href="#route-guard-return-types" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنواع القيم التي تُرجعها حرّاس المسارات">أنواع القيم التي تُرجعها حرّاس المسارات</a>
+  </h2>
+  <p>تشترك جميع حرّاس المسارات في أنواع القيم الممكن إعادتها نفسها. ويمنحك ذلك مرونة في كيفية التحكم في التنقل:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th>أنواع القيم المعادة</th>
+<th>الوصف</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td><code>boolean</code></td>
+<td>تسمح القيمة <code>true</code> بالتنقل، وتمنعه القيمة <code>false</code> (انظر الملاحظة الخاصة بحارس <a href="api/router/CanMatch"><code>CanMatch</code></a>)</td>
+</tr>
+<tr>
+<td><a href="api/router/UrlTree"><code>UrlTree</code></a> أو <a href="api/router/RedirectCommand"><code>RedirectCommand</code></a></td>
+<td>يعيد التوجيه إلى مسار آخر بدلًا من المنع</td>
+</tr>
+<tr>
+<td><code>Promise&lt;T&gt;</code> أو <code>Observable&lt;T&gt;</code></td>
+<td>يستخدم الموجِّه (Router) أول قيمة تُصدَر ثم يلغي الاشتراك</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+      <div class="docs-alert docs-alert-note">
+        <p><strong>ملاحظة:</strong> يجب أن يُصدر حارس المسار قيمة. فالكائن <code>Observable</code> الذي يكتمل دون إصدار أي قيمة، مثل <code>EMPTY</code> أو أي <code>Observable&lt;never&gt;</code>، يترك الموجِّه بلا نتيجة، فيفشل التنقل بخطأ <code>EmptyError</code> من RxJS. وغالبًا ما يحدث هذا بسبب طلب يلغيه معترِض (interceptor). إذا كان من الممكن أن يكتمل مصدرك فارغًا، فأعطه قيمة باستخدام <code>defaultIfEmpty(false)</code>.</p>
+      </div>
+      
+      <div class="docs-alert docs-alert-note">
+        <p><strong>ملاحظة:</strong> الحارس <a href="api/router/CanMatch"><code>CanMatch</code></a> مختلف. فعندما يُرجع <code>false</code>، يجرّب Angular المسارات المطابقة الأخرى بدلًا من منع التنقل.</p>
+      </div>
+      
+  <h2 id="types-of-route-guards">
+    <a href="#types-of-route-guards" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنواع حرّاس المسارات">أنواع حرّاس المسارات</a>
+  </h2>
+  <p>يوفر Angular أربعة أنواع من حرّاس المسارات، لكل منها غرض مختلف:</p>
+
+    <nav class="docs-pill-row">
+      
+    <a class="docs-pill" href="#canactivate">
+      CanActivate
+    </a>
+    
+    <a class="docs-pill" href="#canactivatechild">
+      CanActivateChild
+    </a>
+    
+    <a class="docs-pill" href="#candeactivate">
+      CanDeactivate
+    </a>
+    
+    <a class="docs-pill" href="#canmatch">
+      CanMatch
+    </a>
+    
+
+    </nav>
+    <p>تستطيع جميع الحرّاس الوصول إلى <a href="guide/di/defining-dependency-providers#route-providers">الخدمات المقدَّمة على مستوى المسار</a>، وكذلك إلى المعلومات الخاصة بالمسار عبر الوسيط <code>route</code>.</p>
+
+  <h3 id="canactivate">
+    <a href="#canactivate" class="docs-anchor" tabindex="-1" aria-label="رابط إلى CanActivate">CanActivate</a>
+  </h3>
+  <p>يحدد الحارس <a href="api/router/CanActivate"><code>CanActivate</code></a> ما إذا كان المستخدم يستطيع الوصول إلى مسار. ويشيع استخدامه في المصادقة والتخويل.</p>
+<p>ويمكنه الوصول إلى الوسائط الافتراضية التالية:</p>
+
+  <ul class="docs-list">
+    <li><code>route</code>: <a href="api/router/ActivatedRouteSnapshot"><code>ActivatedRouteSnapshot</code></a> - يحتوي على معلومات عن المسار الجاري تفعيله</li>
+<li><code>state</code>: <a href="api/router/RouterStateSnapshot"><code>RouterStateSnapshot</code></a> - يحتوي على الحالة التي ينتقل إليها الموجِّه، وليس الحالة الحالية (استخدم <a href="api/router/Router#routerState"><code>Router.routerState</code></a> لذلك)</li>
+
+  </ul>
+  <p>ويمكنه أن يُرجع <a href="#route-guard-return-types">أنواع القيم القياسية للحرّاس</a>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> authGuard</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/CanActivateFn">CanActivateFn</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  route</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/ActivatedRouteSnapshot">ActivatedRouteSnapshot</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  state</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/RouterStateSnapshot">RouterStateSnapshot</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> authService</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(AuthService);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> authService.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">isAuthenticated</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
+  </div>
+      <div class="docs-alert docs-alert-tip">
+        <p><strong>نصيحة:</strong> إذا احتجت إلى إعادة توجيه المستخدم، فأعد <a href="api/router/UrlTree"><code>URLTree</code></a> أو <a href="api/router/RedirectCommand"><code>RedirectCommand</code></a>. <strong>لا</strong> تُعِد <code>false</code> ثم تنقل المستخدم برمجيًا باستخدام <code>navigate</code>.</p>
+      </div>
+      <p>لمزيد من المعلومات، اطّلع على <a href="api/router/CanActivateFn">توثيق API الخاص بـ CanActivateFn</a>.</p>
+
+  <h3 id="canactivatechild">
+    <a href="#canactivatechild" class="docs-anchor" tabindex="-1" aria-label="رابط إلى CanActivateChild">CanActivateChild</a>
+  </h3>
+  <p>يحدد الحارس <a href="api/router/CanActivateChild"><code>CanActivateChild</code></a> ما إذا كان المستخدم يستطيع الوصول إلى المسارات الفرعية لمسار أب معين. ويفيد هذا عندما تريد حماية قسم كامل من المسارات المتداخلة. بعبارة أخرى، يعمل <code>canActivateChild</code> على <em>جميع</em> المسارات الفرعية. فإذا كان هناك مكوّن (component) فرعي تحته مكوّن فرعي آخر، فسيعمل <code>canActivateChild</code> مرة واحدة لكل منهما.</p>
+<p>ويمكنه الوصول إلى الوسائط الافتراضية التالية:</p>
+
+  <ul class="docs-list">
+    <li><code>childRoute</code>: <a href="api/router/ActivatedRouteSnapshot"><code>ActivatedRouteSnapshot</code></a> - يحتوي على معلومات عن اللقطة «المستقبلية» (أي الحالة التي يحاول الموجِّه الانتقال إليها) للمسار الفرعي الجاري تفعيله</li>
+<li><code>state</code>: <a href="api/router/RouterStateSnapshot"><code>RouterStateSnapshot</code></a> - يحتوي على الحالة التي ينتقل إليها الموجِّه، وليس الحالة الحالية (استخدم <a href="api/router/Router#routerState"><code>Router.routerState</code></a> لذلك)</li>
+
+  </ul>
+  <p>ويمكنه أن يُرجع <a href="#route-guard-return-types">أنواع القيم القياسية للحرّاس</a>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> adminChildGuard</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/CanActivateChildFn">CanActivateChildFn</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  childRoute</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/ActivatedRouteSnapshot">ActivatedRouteSnapshot</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  state</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/RouterStateSnapshot">RouterStateSnapshot</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> authService</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(AuthService);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> authService.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">hasRole</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'admin'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
+  </div><p>لمزيد من المعلومات، اطّلع على <a href="api/router/CanActivateChildFn">توثيق API الخاص بـ CanActivateChildFn</a>.</p>
+
+  <h3 id="candeactivate">
+    <a href="#candeactivate" class="docs-anchor" tabindex="-1" aria-label="رابط إلى CanDeactivate">CanDeactivate</a>
+  </h3>
+  <p>يحدد الحارس <a href="api/router/CanDeactivate"><code>CanDeactivate</code></a> ما إذا كان المستخدم يستطيع مغادرة مسار. ومن السيناريوهات الشائعة منع الانتقال بعيدًا عن نماذج (forms) لم تُحفظ بعد.</p>
+<p>ويمكنه الوصول إلى الوسائط الافتراضية التالية:</p>
+
+  <ul class="docs-list">
+    <li><code>component</code>: <code>T</code> - نسخة (instance) المكوّن الجاري إلغاء تفعيله</li>
+<li><code>currentRoute</code>: <a href="api/router/ActivatedRouteSnapshot"><code>ActivatedRouteSnapshot</code></a> - يحتوي على معلومات عن المسار الحالي</li>
+<li><code>currentState</code>: <a href="api/router/RouterStateSnapshot"><code>RouterStateSnapshot</code></a> - يحتوي على حالة الموجِّه الحالية</li>
+<li><code>nextState</code>: <a href="api/router/RouterStateSnapshot"><code>RouterStateSnapshot</code></a> - يحتوي على حالة الموجِّه التالية التي يجري الانتقال إليها</li>
+
+  </ul>
+  <p>ويمكنه أن يُرجع <a href="#route-guard-return-types">أنواع القيم القياسية للحرّاس</a>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> unsavedChangesGuard</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/CanDeactivateFn">CanDeactivateFn</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/Form">Form</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  component</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/Form">Form</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  currentRoute</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/ActivatedRouteSnapshot">ActivatedRouteSnapshot</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  currentState</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/RouterStateSnapshot">RouterStateSnapshot</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  nextState</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/RouterStateSnapshot">RouterStateSnapshot</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> component.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">hasUnsavedChanges</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    ?</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> confirm</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'You have unsaved changes. Are you sure you want to leave?'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    :</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
+  </div><p>لمزيد من المعلومات، اطّلع على <a href="api/router/CanDeactivateFn">توثيق API الخاص بـ CanDeactivateFn</a>.</p>
+
+  <h3 id="canmatch">
+    <a href="#canmatch" class="docs-anchor" tabindex="-1" aria-label="رابط إلى CanMatch">CanMatch</a>
+  </h3>
+  <p>يحدد الحارس <a href="api/router/CanMatch"><code>CanMatch</code></a> ما إذا كان يمكن مطابقة مسار أثناء مطابقة المسار النصي. وعلى خلاف الحرّاس الأخرى، يؤدي الرفض إلى الانتقال لتجربة المسارات المطابقة الأخرى بدلًا من منع التنقل كليًا. وقد يفيد ذلك في مفاتيح تفعيل الميزات (feature flags)، أو اختبار A/B، أو التحميل المشروط للمسارات.</p>
+<p>ويمكنه الوصول إلى الوسائط الافتراضية التالية:</p>
+
+  <ul class="docs-list">
+    <li><code>route</code>: <a href="api/router/Route"><code>Route</code></a> - إعداد المسار الجاري تقييمها</li>
+<li><code>segments</code>: <code>UrlSegment[]</code> - مقاطع عنوان URL التي لم تستهلكها عمليات تقييم المسارات الأب السابقة</li>
+<li><code>currentSnapshot: PartialMatchRouteSnapshot</code> - لقطة المسار الحالية حتى هذه النقطة من عملية المطابقة</li>
+
+  </ul>
+  <p>ويمكنه أن يُرجع <a href="#route-guard-return-types">أنواع القيم القياسية للحرّاس</a>، لكن عندما يُرجع <code>false</code> يجرّب Angular المسارات المطابقة الأخرى بدلًا من منع التنقل تمامًا.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> featureToggleGuard</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/CanMatchFn">CanMatchFn</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  route</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/Route">Route</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  segments</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/UrlSegment">UrlSegment</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[],</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  currentSnapshot</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/PartialMatchRouteSnapshot">PartialMatchRouteSnapshot</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> featureService</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(FeatureService);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> featureService.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">isFeatureEnabled</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'newDashboard'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
+  </div><p>ويمكنه أيضًا أن يتيح لك استخدام مكوّنات مختلفة للمسار النصي نفسه.</p>
+<div class="docs-code" header="routes.ts">
+    <div class="docs-code-header"><h3>routes.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> routes</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/Routes">Routes</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'dashboard'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    component: AdminDashboard,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    canMatch: [adminGuard],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'dashboard'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    component: UserDashboard,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    canMatch: [userGuard],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
+  </div><p>في هذا المثال، عندما يزور المستخدم <code>/dashboard</code>، يُستخدم أول مسار يطابق الحارس الصحيح.</p>
+<p>لمزيد من المعلومات، اطّلع على <a href="api/router/CanMatchFn">توثيق API الخاص بـ CanMatchFn</a>.</p>
+
+  <h2 id="applying-guards-to-routes">
+    <a href="#applying-guards-to-routes" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تطبيق الحرّاس على المسارات">تطبيق الحرّاس على المسارات</a>
+  </h2>
+  <p>بعد إنشاء حرّاس المسارات، تحتاج إلى إعدادها في تعريفات المسارات.</p>
+<p>تُحدَّد الحرّاس على شكل مصفوفات في إعداد المسار لتتيح لك تطبيق أكثر من حارس على المسار الواحد. يبدأ الموجِّه تشغيل الحرّاس بالترتيب الذي تظهر به في المصفوفة، لكنه لا ينتظر انتهاء حارس قبل بدء التالي. ولذلك تعمل الحرّاس التي تُرجع <code>Promise</code> أو <code>Observable</code> بالتزامن.</p>
+<p>ويحدد ترتيب المصفوفة أي النتائج لها الأولوية. فلا يستمر التنقل إلا إذا أرجع كل حارس <code>true</code>. وإلا استخدم الموجِّه نتيجة أول حارس في المصفوفة لم يُرجِع <code>true</code>، حتى لو انتهى حارس لاحق قبله.</p>
+
+      <div class="docs-alert docs-alert-note">
+        <p><strong>ملاحظة:</strong> لأن الحرّاس غير المتزامنة تعمل بالتزامن، يجب ألا يعتمد حارس على عمل أنجزه حارس سابق في المصفوفة نفسها، مثل تحميل المستخدم الحالي. ضع ذلك العمل في خدمة (service) يستخدمها كلا الحارسين، أو ادمج عمليات التحقق في حارس واحد.</p>
+      </div>
+      <div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/Routes">Routes</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/router'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {authGuard} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> './guards/auth.guard'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {adminGuard} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> './guards/admin.guard'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {canDeactivateGuard} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> './guards/can-deactivate.guard'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {featureToggleGuard} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> './guards/feature-toggle.guard'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> routes</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/Routes">Routes</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Basic CanActivate - requires authentication</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'dashboard'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    component: Dashboard,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    canActivate: [authGuard],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Multiple CanActivate guards - requires authentication AND admin role</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'admin'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    component: Admin,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    canActivate: [authGuard, adminGuard],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // <a href="api/router/CanActivate">CanActivate</a> + CanDeactivate - protected route with unsaved changes check</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'profile'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    component: Profile,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    canActivate: [authGuard],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    canDeactivate: [canDeactivateGuard],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // <a href="api/router/CanActivateChild">CanActivateChild</a> - protects all child routes</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'users'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// /user - NOT protected</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    canActivateChild: [authGuard],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    children: [</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">      // /users/list - PROTECTED</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      {path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'list'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, component: UserList},</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">      // /users/detail/:id - PROTECTED</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      {path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'detail/:id'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, component: UserDetail},</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // <a href="api/router/CanMatch">CanMatch</a> - conditionally matches route based on feature flag</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'beta-feature'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    component: BetaFeature,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    canMatch: [featureToggleGuard],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Fallback route if beta feature is disabled</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'beta-feature'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    component: ComingSoon,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
+  </div>

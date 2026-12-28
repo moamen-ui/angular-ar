@@ -1,0 +1,200 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">إعادة توجيه المسارات</h1>
+  </div>
+    </header>
+    <p>تتيح لك إعادة توجيه المسارات نقل المستخدمين تلقائيًا من مسار إلى آخر. ويمكنك تشبيهها بإعادة توجيه البريد، حيث يُرسَل البريد الموجَّه إلى عنوان ما إلى عنوان آخر. ويفيد هذا في التعامل مع عناوين URL القديمة، أو تنفيذ المسارات الافتراضية، أو إدارة التحكم في الوصول.</p>
+
+  <h2 id="how-to-configure-redirects">
+    <a href="#how-to-configure-redirects" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كيفية إعداد إعادة التوجيه">كيفية إعداد إعادة التوجيه</a>
+  </h2>
+  <p>يمكنك تعريف عمليات إعادة التوجيه في إعداد المسارات باستخدام الخاصية <code>redirectTo</code>. وتقبل هذه الخاصية سلسلة نصية.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/Routes">Routes</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/router'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> routes</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/Routes">Routes</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Simple redirect</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'marketing'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, redirectTo: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'newsletter'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">},</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Redirect with path parameters</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'legacy-user/:id'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, redirectTo: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'users/:id'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">},</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Redirect any other URLs that don’t match</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // (also known as a "wildcard" redirect)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'**'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, redirectTo: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/login'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">},</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
+  </div><p>في هذا المثال، توجد ثلاث عمليات إعادة توجيه:</p>
+
+    <ol class="docs-ordered-list">
+      <li>عندما يزور المستخدم المسار <code>/marketing</code>، يُعاد توجيهه إلى <code>/newsletter</code>.</li>
+<li>عندما يزور المستخدم أي مسار من الصورة <code>/legacy-user/:id</code>، يُوجَّه إلى المسار المقابل <code>/users/:id</code>.</li>
+<li>عندما يزور المستخدم أي مسار غير معرّف في الموجِّه (Router)، يُعاد توجيهه إلى صفحة تسجيل الدخول بسبب تعريف مسار محرف البدل <code>**</code>.</li>
+
+    </ol>
+    
+  <h2 id="understanding-pathmatch">
+    <a href="#understanding-pathmatch" class="docs-anchor" tabindex="-1" aria-label="رابط إلى فهم pathMatch">فهم <code>pathMatch</code></a>
+  </h2>
+  <p>تمكّن الخاصية <code>pathMatch</code> في المسارات المطورين من التحكم في كيفية مطابقة Angular لعنوان URL مع المسارات.</p>
+<p>تقبل <code>pathMatch</code> قيمتين:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th>القيمة</th>
+<th>الوصف</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td><code>&#39;full&#39;</code></td>
+<td>يجب أن يتطابق مسار URL كاملًا تمامًا</td>
+</tr>
+<tr>
+<td><code>&#39;prefix&#39;</code></td>
+<td>يكفي أن تتطابق بداية عنوان URL فقط</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>تستخدم جميع عمليات إعادة التوجيه استراتيجية <code>prefix</code> افتراضيًا.</p>
+
+  <h3 id="pathmatch-prefix">
+    <a href="#pathmatch-prefix" class="docs-anchor" tabindex="-1" aria-label="رابط إلى pathMatch: &#39;prefix&#39;"><code>pathMatch: &#39;prefix&#39;</code></a>
+  </h3>
+  <p><code>pathMatch: &#39;prefix&#39;</code> هي الاستراتيجية الافتراضية، وهي مثالية عندما تريد من موجِّه Angular أن يطابق جميع المسارات اللاحقة عند تشغيل إعادة التوجيه.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> routes</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/Routes">Routes</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // This redirect route is equivalent to…</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'news'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, redirectTo: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'blog'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">},</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // This explicitly defined route redirect pathMatch</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'news'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, redirectTo: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'blog'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, pathMatch: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'prefix'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">},</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
+  </div><p>في هذا المثال، يُعاد توجيه جميع المسارات المسبوقة بـ <code>news</code> إلى ما يقابلها تحت <code>/blog</code>. وإليك بعض الأمثلة التي يُعاد فيها توجيه المستخدمين عند زيارة البادئة القديمة <code>news</code>:</p>
+
+  <ul class="docs-list">
+    <li>يُعاد توجيه <code>/news</code> إلى <code>/blog</code></li>
+<li>يُعاد توجيه <code>/news/article</code> إلى <code>/blog/article</code></li>
+<li>يُعاد توجيه <code>/news/article/:id</code> إلى <code>/blog/article/:id</code></li>
+
+  </ul>
+  
+  <h3 id="pathmatch-full">
+    <a href="#pathmatch-full" class="docs-anchor" tabindex="-1" aria-label="رابط إلى pathMatch: &#39;full&#39;"><code>pathMatch: &#39;full&#39;</code></a>
+  </h3>
+  <p>وعلى الجانب الآخر، تفيد <code>pathMatch: &#39;full&#39;</code> عندما تريد من موجِّه Angular ألا يعيد التوجيه إلا من مسار محدد.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> routes</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/Routes">Routes</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [{path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, redirectTo: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/dashboard'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, pathMatch: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'full'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}];</span></span></code></pre>
+  </div><p>في هذا المثال، كلما زار المستخدم عنوان URL الجذري (أي <code>&#39;&#39;</code>)، يعيد الموجِّه توجيه ذلك المستخدم إلى الصفحة <code>&#39;/dashboard&#39;</code>.</p>
+<p>أما الصفحات اللاحقة (مثل <code>/login</code> و<code>/about</code> و<code>/product/id</code> وغيرها) فتُتجاهَل ولا تشغّل إعادة التوجيه.</p>
+
+      <div class="docs-alert docs-alert-tip">
+        <p><strong>نصيحة:</strong> انتبه عند إعداد إعادة توجيه في الصفحة الجذرية (أي <code>&quot;/&quot;</code> أو <code>&quot;&quot;</code>). فإذا لم تضبط <code>pathMatch: &#39;full&#39;</code>، فسيعيد الموجِّه توجيه جميع عناوين URL.</p>
+      </div>
+      <p>لتوضيح ذلك أكثر، لو استخدم مثال <code>news</code> من القسم السابق <code>pathMatch: &#39;full&#39;</code> بدلًا من ذلك:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> routes</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/Routes">Routes</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [{path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'news'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, redirectTo: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/blog'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, pathMatch: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'full'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}];</span></span></code></pre>
+  </div><p>فهذا يعني أن:</p>
+
+    <ol class="docs-ordered-list">
+      <li>المسار <code>/news</code> وحده سيُعاد توجيهه إلى <code>/blog</code>.</li>
+<li>أي مقاطع لاحقة مثل <code>/news/articles</code> أو <code>/news/articles/1</code> لن يُعاد توجيهها إلى البادئة الجديدة <code>/blog</code>.</li>
+
+    </ol>
+    
+  <h2 id="conditional-redirects">
+    <a href="#conditional-redirects" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعادة التوجيه المشروطة">إعادة التوجيه المشروطة</a>
+  </h2>
+  <p>يمكن للخاصية <code>redirectTo</code> أيضًا أن تقبل دالة، وذلك لإضافة منطق إلى كيفية إعادة توجيه المستخدمين.</p>
+<p>لا تملك <a href="api/router/RedirectFunction">الدالة</a> وصولًا إلا إلى جزء من بيانات <a href="api/router/ActivatedRouteSnapshot"><code>ActivatedRouteSnapshot</code></a>، لأن بعض البيانات لا تكون معروفة بدقة في مرحلة مطابقة المسار. ومن أمثلتها: عناوين الصفحات المحلولة، والمكوّنات (components) المحمّلة تحميلًا كسولًا، وغيرها.</p>
+<p>تُرجع الدالة عادةً سلسلة نصية أو <a href="api/router/UrlTree"><code>URLTree</code></a>، لكن يمكنها أيضًا أن تُرجع كائنًا قابلًا للمراقبة (observable) أو Promise.</p>
+<p>إليك مثالًا يُعاد فيه توجيه المستخدم إلى قوائم طعام مختلفة بحسب الوقت من اليوم:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/Routes">Routes</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/router'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/aria/menu/Menu">Menu</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> './menu'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> routes</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/Routes">Routes</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'restaurant/:location/menu'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    pathMatch: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'full'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    redirectTo</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">activatedRouteSnapshot</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> location</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> activatedRouteSnapshot.params[</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'location'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> currentHour</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Date</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">getHours</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">      // Check if user requested a specific meal via query parameter</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (activatedRouteSnapshot.queryParams[</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'meal'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]) {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        return</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> `/restaurant/${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">location</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}/menu/${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">activatedRouteSnapshot</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">queryParams</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">[</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'meal'</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">]</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">      // Auto-redirect based on time of day</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (currentHour </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 5</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> &amp;&amp;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> currentHour </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 11</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        return</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> `/restaurant/${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">location</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}/menu/breakfast`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">else</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (currentHour </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 11</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> &amp;&amp;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> currentHour </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 17</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        return</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> `/restaurant/${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">location</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}/menu/lunch`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">else</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        return</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> `/restaurant/${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">location</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}/menu/dinner`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Destination routes</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'restaurant/:location/menu/breakfast'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, component: Menu},</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'restaurant/:location/menu/lunch'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, component: Menu},</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'restaurant/:location/menu/dinner'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, component: Menu},</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Default redirect</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, redirectTo: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/restaurant/downtown/menu'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, pathMatch: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'full'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">},</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
+  </div><p>لمعرفة المزيد، اطّلع على <a href="api/router/RedirectFunction">توثيق API الخاص بـ RedirectFunction</a>.</p>
+
+  <h2 id="redirecting-from-components-and-resources-with-redirectcommand">
+    <a href="#redirecting-from-components-and-resources-with-redirectcommand" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعادة التوجيه من المكوّنات والموارد باستخدام RedirectCommand">إعادة التوجيه من المكوّنات والموارد باستخدام <code>RedirectCommand</code></a>
+  </h2>
+  <p>بالإضافة إلى عمليات إعادة التوجيه الثابتة والمعتمدة على الدوال في المسارات، يمكن للمكوّنات وموارد المسار تشغيل إعادة التوجيه بأسلوب أمري (imperatively) برمي <a href="api/router/RedirectCommand"><code>RedirectCommand</code></a>. ويفيد هذا خصوصًا في إعادة توجيه المستخدمين غير المصادَق عليهم أو في معالجة فحوصات التخويل الديناميكية أثناء جلب البيانات:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/resource">resource</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/Router">Router</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/RedirectCommand">RedirectCommand</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/router'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-account'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Account: {{ accountData.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">value</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()?.name }}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AccountPage</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> router</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/Router">Router</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  accountData</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/resource">resource</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    loader</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">async</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> response</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> await</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> fetch</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/api/account'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (response.status </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">===</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 401</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">        // Redirects to /login once the template reads `accountData.value()`</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        throw</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/RedirectCommand">RedirectCommand</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.router.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">parseUrl</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/login'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">));</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> response.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">json</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>عند رمي <a href="api/router/RedirectCommand"><code>RedirectCommand</code></a> داخل الدالة البانية (constructor) لمكوّن موجَّه، أو خطّاف دورة حياة، أو محمِّل (loader) مورد مسار، يعترض موجِّه Angular الأمر ويبدأ التنقل إلى عنوان URL المستهدف تلقائيًا.</p>
+
+      <div class="docs-alert docs-alert-important">
+        <p><strong>مهم:</strong> يخزّن <a href="api/core/resource"><code>resource()</code></a> الخاص بالمكوّن الخطأ الصادر من محمِّله ويرميه عند قراءة <code>value()</code>، لذا لا تحدث إعادة التوجيه إلا إذا قرأ القالب (template) القيمة. وفحص <code>hasValue()</code> أولًا يمنع إعادة التوجيه، لأنه يُرجع <code>false</code> للمورد الفاشل. كما تتطلب عمليات إعادة التوجيه التي تُشغَّل أثناء عرض المكوّن <a href="guide/routing/error-boundaries#global-error-boundary-configuration"><code>withErrorBoundaries()</code></a>.</p>
+      </div>
+      
+  <h2 id="next-steps">
+    <a href="#next-steps" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الخطوات التالية">الخطوات التالية</a>
+  </h2>
+  <p>لمزيد من المعلومات حول الخاصية <code>redirectTo</code>، اطّلع على <a href="api/router/Route#redirectTo">توثيق API</a>.
+لمعرفة المزيد عن حدود الأخطاء (error boundaries) والتقاط إخفاقات المكوّنات، راجع <a href="guide/routing/error-boundaries">دليل حدود الأخطاء</a>.</p>

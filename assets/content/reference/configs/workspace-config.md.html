@@ -1,0 +1,1183 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">إعداد مساحة عمل Angular</h1>
+  </div>
+    </header>
+    <p>يوفّر ملف <code>angular.json</code> الموجود على مستوى جذر مساحة عمل (workspace) Angular القيمَ الافتراضية للإعدادات العامة لمساحة العمل والخاصة بكل مشروع (project). وتستخدمها أدوات البناء (build) والتطوير التي يوفّرها Angular CLI.
+قيم المسارات المحددة في الإعداد نسبية إلى المجلد الجذري لمساحة العمل.</p>
+
+  <h2 id="general-json-structure">
+    <a href="#general-json-structure" class="docs-anchor" tabindex="-1" aria-label="رابط إلى البنية العامة لملف JSON">البنية العامة لملف JSON</a>
+  </h2>
+  <p>في المستوى الأعلى من <code>angular.json</code>، تضبط بضع خصائص (properties) مساحةَ العمل، ويحتوي قسم <code>projects</code> على بقية خيارات الإعداد الخاصة بكل مشروع.
+يمكنك تجاوز (override) القيم الافتراضية لـ Angular CLI المضبوطة على مستوى مساحة العمل عبر القيم الافتراضية المضبوطة على مستوى المشروع.
+ويمكنك أيضًا تجاوز القيم الافتراضية المضبوطة على مستوى المشروع من سطر الأوامر.</p>
+<p>تضبط الخصائص التالية، في المستوى الأعلى من الملف، مساحةَ العمل.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الخصائص</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>version</code></td>
+<td align="left">إصدار ملف الإعداد.</td>
+</tr>
+<tr>
+<td align="left"><code>newProjectRoot</code></td>
+<td align="left">المسار الذي تُنشأ فيه المشاريع الجديدة بأدوات مثل <code>ng generate application</code> أو <code>ng generate library</code>. يمكن أن يكون المسار مطلقًا أو نسبيًا إلى مجلد مساحة العمل. القيمة الافتراضية (default) هي <code>projects</code></td>
+</tr>
+<tr>
+<td align="left"><code>cli</code></td>
+<td align="left">مجموعة خيارات تخصّص <a href="tools/cli">Angular CLI</a>. انظر <a href="#angular-cli-configuration-options">خيارات إعداد Angular CLI</a> أدناه.</td>
+</tr>
+<tr>
+<td align="left"><code>schematics</code></td>
+<td align="left">مجموعة من <a href="tools/cli/schematics">مخططات التوليد (schematics)</a> تخصّص القيم الافتراضية لخيارات أوامر <code>ng generate</code> الفرعية في مساحة العمل هذه. انظر <a href="#schematics">مخططات التوليد</a> أدناه.</td>
+</tr>
+<tr>
+<td align="left"><code>projects</code></td>
+<td align="left">يحتوي على قسم فرعي لكل تطبيق (application) أو مكتبة (library) في مساحة العمل، مع خيارات الإعداد الخاصة بالمشروع.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>يُدرج التطبيق الأولي الذي تنشئه بالأمر <code>ng new app-name</code> تحت "projects":</p>
+<p>وعندما تنشئ مشروع مكتبة بالأمر <code>ng generate library</code>، يُضاف مشروع المكتبة أيضًا إلى قسم <code>projects</code>.</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> لا يتطابق قسم <code>projects</code> في ملف الإعداد تمامًا مع بنية ملفات مساحة العمل.</p>
+      </div>
+      <!-- markdownlint-disable-next-line MD032 -->
+  <ul class="docs-list">
+    <li>يوجد التطبيق الأولي الذي ينشئه <code>ng new</code> في المستوى الأعلى من بنية ملفات مساحة العمل.</li>
+<li>توجد التطبيقات والمكتبات الأخرى تحت المجلد <code>projects</code> افتراضيًا.</li>
+
+  </ul>
+  <p>لمزيد من المعلومات، انظر <a href="reference/configs/file-structure">بنية ملفات مساحة العمل والمشروع</a>.</p>
+
+  <h2 id="angular-cli-configuration-options">
+    <a href="#angular-cli-configuration-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خيارات إعداد Angular CLI">خيارات إعداد Angular CLI</a>
+  </h2>
+  <p>الخصائص التالية مجموعة خيارات تخصّص Angular CLI.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الخاصية</th>
+<th align="left">التفاصيل</th>
+<th align="left">نوع القيمة</th>
+<th align="left">القيمة الافتراضية</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>analytics</code></td>
+<td align="left">مشاركة بيانات استخدام مجهولة الهوية مع فريق Angular. تشير القيمة المنطقية إلى مشاركة البيانات أو عدمها، بينما تشارك سلسلة UUID النصية البيانات باستخدام معرّف مستعار.</td>
+<td align="left"><code>boolean</code> | <code>string</code></td>
+<td align="left"><code>false</code></td>
+</tr>
+<tr>
+<td align="left"><code>cache</code></td>
+<td align="left">التحكم في <a href="cli/cache">ذاكرة التخزين المؤقت الدائمة على القرص</a> التي تستخدمها <a href="tools/cli/cli-builder">أدوات البناء في Angular CLI</a>.</td>
+<td align="left"><a href="#cache-options">خيارات ذاكرة التخزين المؤقت</a></td>
+<td align="left"><code>{}</code></td>
+</tr>
+<tr>
+<td align="left"><code>schematicCollections</code></td>
+<td align="left">قائمة مجموعات مخططات التوليد المستخدمة في <code>ng generate</code>.</td>
+<td align="left"><code>string[]</code></td>
+<td align="left"><code>[]</code></td>
+</tr>
+<tr>
+<td align="left"><code>packageManager</code></td>
+<td align="left">أداة إدارة الحزم المفضّل استخدامها.</td>
+<td align="left"><code>npm</code> | <code>pnpm</code> | <code>yarn</code> | <code>bun</code></td>
+<td align="left"><code>npm</code></td>
+</tr>
+<tr>
+<td align="left"><code>warnings</code></td>
+<td align="left">التحكم في تحذيرات وحدة التحكم الخاصة بـ Angular CLI.</td>
+<td align="left"><a href="#warnings-options">خيارات التحذيرات</a></td>
+<td align="left"><code>{}</code></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h3 id="cache-options">
+    <a href="#cache-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خيارات ذاكرة التخزين المؤقت">خيارات ذاكرة التخزين المؤقت</a>
+  </h3>
+  
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الخاصية</th>
+<th align="left">التفاصيل</th>
+<th align="left">نوع القيمة</th>
+<th align="left">القيمة الافتراضية</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>enabled</code></td>
+<td align="left">ضبط ما إذا كان التخزين المؤقت على القرص مفعّلًا لعمليات البناء.</td>
+<td align="left"><code>boolean</code></td>
+<td align="left"><code>true</code></td>
+</tr>
+<tr>
+<td align="left"><code>environment</code></td>
+<td align="left">ضبط البيئة التي يُفعَّل فيها التخزين المؤقت على القرص.<br><br>_ <code>ci</code> يفعّل التخزين المؤقت في بيئات التكامل المستمر (CI) فقط.<br>_ <code>local</code> يفعّل التخزين المؤقت <em>خارج</em> بيئات CI فقط.<br>* <code>all</code> يفعّل التخزين المؤقت في كل مكان.</td>
+<td align="left"><code>local</code> | <code>ci</code> | <code>all</code></td>
+<td align="left"><code>local</code></td>
+</tr>
+<tr>
+<td align="left"><code>path</code></td>
+<td align="left">المجلد المستخدم لتخزين نتائج التخزين المؤقت.</td>
+<td align="left"><code>string</code></td>
+<td align="left"><code>.angular/cache</code></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h3 id="warnings-options">
+    <a href="#warnings-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خيارات التحذيرات">خيارات التحذيرات</a>
+  </h3>
+  
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الخاصية</th>
+<th align="left">التفاصيل</th>
+<th align="left">نوع القيمة</th>
+<th align="left">القيمة الافتراضية</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>versionMismatch</code></td>
+<td align="left">إظهار تحذير عندما يكون إصدار Angular CLI العام أحدث من الإصدار المحلي.</td>
+<td align="left"><code>boolean</code></td>
+<td align="left"><code>true</code></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h2 id="project-configuration-options">
+    <a href="#project-configuration-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خيارات إعداد المشروع">خيارات إعداد المشروع</a>
+  </h2>
+  <p>تتوفر خصائص الإعداد التالية في المستوى الأعلى لكل مشروع، تحت <code>projects[&#39;project-name&#39;]</code>.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الخاصية</th>
+<th align="left">التفاصيل</th>
+<th align="left">نوع القيمة</th>
+<th align="left">القيمة الافتراضية</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>root</code></td>
+<td align="left">المجلد الجذري لملفات هذا المشروع، نسبيًا إلى مجلد مساحة العمل. يكون فارغًا للتطبيق الأولي الذي يقع في المستوى الأعلى من مساحة العمل.</td>
+<td align="left"><code>string</code></td>
+<td align="left">لا يوجد (مطلوب)</td>
+</tr>
+<tr>
+<td align="left"><code>projectType</code></td>
+<td align="left">إما "application" أو "library". يمكن للتطبيق أن يعمل بشكل مستقل في المتصفح، أما المكتبة فلا.</td>
+<td align="left"><code>application</code> | <code>library</code></td>
+<td align="left">لا يوجد (مطلوب)</td>
+</tr>
+<tr>
+<td align="left"><code>sourceRoot</code></td>
+<td align="left">المجلد الجذري للملفات المصدرية لهذا المشروع.</td>
+<td align="left"><code>string</code></td>
+<td align="left"><code>&#39;&#39;</code></td>
+</tr>
+<tr>
+<td align="left"><code>prefix</code></td>
+<td align="left">سلسلة نصية يضيفها Angular في بداية المحدِّدات (selectors) عند توليد مكوّنات (components) وموجّهات (directives) وأنابيب (pipes) جديدة بالأمر <code>ng generate</code>. يمكن تخصيصها لتمييز تطبيق أو جزء من وظائفه.</td>
+<td align="left"><code>string</code></td>
+<td align="left"><code>&#39;app&#39;</code></td>
+</tr>
+<tr>
+<td align="left"><code>i18n</code></td>
+<td align="left">خيارات التدويل (internationalization) للمشروع. تحدد لغة المصدر (locale) واللغات الإضافية المطلوب بناؤها. انظر <a href="guide/i18n/merge#define-locales-in-the-build-configuration">تعريف اللغات في إعداد البناء</a>.</td>
+<td align="left">انظر <a href="#i18n-options">خيارات i18n</a></td>
+<td align="left"><code>{}</code></td>
+</tr>
+<tr>
+<td align="left"><code>schematics</code></td>
+<td align="left">مجموعة من مخططات التوليد تخصّص القيم الافتراضية لخيارات أوامر <code>ng generate</code> الفرعية في هذا المشروع. انظر قسم <a href="#schematics">مخططات التوليد</a>.</td>
+<td align="left">انظر <a href="#schematics">مخططات التوليد</a></td>
+<td align="left"><code>{}</code></td>
+</tr>
+<tr>
+<td align="left"><code>architect</code></td>
+<td align="left">القيم الافتراضية لإعدادات أهداف أدوات البناء (builder targets) في Architect لهذا المشروع.</td>
+<td align="left">انظر <a href="#configuring-builder-targets">ضبط أهداف أدوات البناء</a></td>
+<td align="left"><code>{}</code></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h2 id="i18n-options">
+    <a href="#i18n-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خيارات i18n">خيارات i18n</a>
+  </h2>
+  <p>استخدم خيار المشروع <code>i18n</code> لتعريف لغة المصدر للتطبيق وأي لغات إضافية تريد بناءها.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الخاصية</th>
+<th align="left">التفاصيل</th>
+<th align="left">نوع القيمة</th>
+<th align="left">القيمة الافتراضية</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>sourceLocale</code></td>
+<td align="left">اللغة المستخدمة في الشيفرة المصدرية للتطبيق. يمكن أن تكون سلسلة معرّف لغة أو <a href="#sourcelocale-object">كائن إعداد</a>.</td>
+<td align="left"><code>string</code> | <a href="#sourcelocale-object">كائن sourceLocale</a></td>
+<td align="left"><code>&quot;en-US&quot;</code></td>
+</tr>
+<tr>
+<td align="left"><code>locales</code></td>
+<td align="left">خريطة تربط معرّفات اللغات بملفات الترجمة أو بـ <a href="#locale-object">كائنات إعداد اللغة</a>.</td>
+<td align="left"><code>object</code></td>
+<td align="left"><code>{}</code></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h3 id="sourcelocale-object">
+    <a href="#sourcelocale-object" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كائن sourceLocale">كائن <code>sourceLocale</code></a>
+  </h3>
+  <p>مرّر كائنًا بدلًا من سلسلة نصية لتخصيص مجلد المخرجات أو base HREF للغة المصدر:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الخاصية</th>
+<th align="left">التفاصيل</th>
+<th align="left">نوع القيمة</th>
+<th align="left">القيمة الافتراضية</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>code</code></td>
+<td align="left">معرّف لغة المصدر.</td>
+<td align="left"><code>string</code></td>
+<td align="left"><code>&quot;en-US&quot;</code></td>
+</tr>
+<tr>
+<td align="left"><code>baseHref</code></td>
+<td align="left">يتجاوز عنصر HTML <code>&lt;base href&gt;</code> لهذه اللغة. يبقى اسم مجلد المخرجات هو رمز اللغة. لا يمكن استخدامه مع <code>subPath</code>.</td>
+<td align="left"><code>string</code></td>
+<td align="left">رمز اللغة</td>
+</tr>
+<tr>
+<td align="left"><code>subPath</code></td>
+<td align="left">يضبط اسم مجلد المخرجات وعنصر HTML <code>&lt;base href&gt;</code> معًا لهذه اللغة. لا يمكن استخدامه مع <code>baseHref</code>.</td>
+<td align="left"><code>string</code></td>
+<td align="left">رمز اللغة</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h3 id="locale-object">
+    <a href="#locale-object" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كائن اللغة">كائن اللغة</a>
+  </h3>
+  <p>يمكن أن يكون كل إدخال في <code>locales</code> سلسلة مسار، أو مصفوفة مسارات، أو كائنًا:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الخاصية</th>
+<th align="left">التفاصيل</th>
+<th align="left">نوع القيمة</th>
+<th align="left">القيمة الافتراضية</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>translation</code></td>
+<td align="left">مسار أو مسارات ملف (ملفات) الترجمة لهذه اللغة.</td>
+<td align="left"><code>string</code> | <code>string[]</code></td>
+<td align="left"></td>
+</tr>
+<tr>
+<td align="left"><code>baseHref</code></td>
+<td align="left">يتجاوز عنصر HTML <code>&lt;base href&gt;</code> لهذه اللغة. يبقى اسم مجلد المخرجات هو معرّف اللغة. لا يمكن استخدامه مع <code>subPath</code>.</td>
+<td align="left"><code>string</code></td>
+<td align="left">رمز اللغة</td>
+</tr>
+<tr>
+<td align="left"><code>subPath</code></td>
+<td align="left">يضبط اسم مجلد المخرجات وعنصر HTML <code>&lt;base href&gt;</code> معًا لهذه اللغة. لا يمكن استخدامه مع <code>baseHref</code>.</td>
+<td align="left"><code>string</code></td>
+<td align="left">رمز اللغة</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> استخدم <code>subPath</code> بدلًا من <code>baseHref</code> عندما تحتاج أيضًا إلى إعادة تسمية مجلد المخرجات؛ مثلًا، لإخراج الملفات إلى <code>de-DE/</code> بدلًا من <code>de/</code>.</p>
+      </div>
+      
+  <h2 id="schematics">
+    <a href="#schematics" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مخططات التوليد">مخططات التوليد</a>
+  </h2>
+  <p><a href="tools/cli/schematics">مخططات توليد Angular</a> هي تعليمات لتعديل مشروع بإضافة ملفات جديدة أو تعديل الملفات الموجودة.
+ويمكن ضبطها بربط اسم المخطط بمجموعة من الخيارات الافتراضية.</p>
+<p>يكون «اسم» المخطط بالصيغة: <code>&lt;schematic-package&gt;:&lt;schematic-name&gt;</code>.
+تُجمَّع مخططات أوامر <code>ng generate</code> الفرعية الافتراضية في Angular CLI ضمن الحزمة <a href="https://github.com/angular/angular-cli/blob/main/packages/schematics/angular/application/schema.json" target="_blank"><code>@schematics/angular</code></a>.
+على سبيل المثال، مخطط توليد مكوّن بالأمر <code>ng generate component</code> هو <code>@schematics/angular:component</code>.</p>
+<p>تتوافق الحقول المذكورة في بنية المخطط (schema) مع قيم وسائط سطر الأوامر المسموح بها والقيم الافتراضية لخيارات أوامر Angular CLI الفرعية.
+يمكنك تحديث ملف بنية مساحة العمل لضبط قيمة افتراضية مختلفة لأحد خيارات أمر فرعي. مثلًا، لتعطيل <code>standalone</code> في <code>ng generate component</code> افتراضيًا:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "projects"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "my-app"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "schematics"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        "@schematics/angular:component"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "standalone"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h2 id="configuring-cli-builders">
+    <a href="#configuring-cli-builders" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ضبط أدوات البناء في CLI">ضبط أدوات البناء في CLI</a>
+  </h2>
+  <p>Architect هي الأداة التي يستخدمها Angular CLI لتنفيذ المهام المعقدة، مثل التصريف (compile) وتشغيل الاختبارات.
+وهي غلاف يشغّل أداة بناء (builder) محددة لتنفيذ مهمة معينة، وفقًا لإعداد هدف (target).
+يمكنك تعريف أدوات بناء وأهداف جديدة وضبطها لتوسيع Angular CLI.
+انظر <a href="tools/cli/cli-builder">أدوات البناء في Angular CLI</a>.</p>
+
+  <h3 id="default-architect-builders-and-targets">
+    <a href="#default-architect-builders-and-targets" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أدوات البناء والأهداف الافتراضية في Architect">أدوات البناء والأهداف الافتراضية في Architect</a>
+  </h3>
+  <p>يعرّف Angular أدوات بناء افتراضية لاستخدامها مع أوامر محددة، أو مع الأمر العام <code>ng run</code>.
+تُجمَّع بنى JSON (schemas) التي تعرّف خيارات كل أداة من أدوات البناء هذه وقيمها الافتراضية في الحزمة <a href="https://github.com/angular/angular-cli/blob/main/packages/angular/build/builders.json" target="_blank"><code>@angular/build</code></a>.
+وتضبط هذه البنى خيارات أدوات البناء التالية.</p>
+
+  <h3 id="configuring-builder-targets">
+    <a href="#configuring-builder-targets" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ضبط أهداف أدوات البناء">ضبط أهداف أدوات البناء</a>
+  </h3>
+  <p>يحتوي قسم <code>architect</code> في <code>angular.json</code> على مجموعة من أهداف Architect.
+يتوافق كثير من هذه الأهداف مع أوامر Angular CLI التي تشغّلها.
+ويمكن تنفيذ أهداف أخرى بالأمر <code>ng run</code>، كما يمكنك تعريف أهدافك الخاصة.</p>
+<p>يحدد كل كائن هدف الخاصيةَ <code>builder</code> لذلك الهدف، وهي حزمة npm الخاصة بالأداة التي يشغّلها Architect.
+ولكل هدف أيضًا قسم <code>options</code> يضبط الخيارات الافتراضية للهدف، وقسم <code>configurations</code> يسمّي الإعدادات البديلة للهدف ويحددها.
+انظر المثال في <a href="#build-target">هدف البناء</a> أدناه.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الخاصية</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>build</code></td>
+<td align="left">يضبط القيم الافتراضية لخيارات الأمر <code>ng build</code>. انظر قسم <a href="#build-target">هدف البناء</a> لمزيد من المعلومات.</td>
+</tr>
+<tr>
+<td align="left"><code>serve</code></td>
+<td align="left">يضبط القيم الافتراضية لخيارات الأمر <code>ng serve</code>. لخادم التطوير خياراته الخاصة، ويبني التطبيق باستخدام هدف البناء المحدد في خياره <code>buildTarget</code>.</td>
+</tr>
+<tr>
+<td align="left"><code>e2e</code></td>
+<td align="left">يضبط القيم الافتراضية لخيارات الأمر <code>ng e2e</code> الذي يشغّل الاختبارات الشاملة من طرف إلى طرف. لا يولّده <code>ng new</code>. وتشغيل <code>ng e2e</code> دون هذا الهدف يعرض عليك إضافة حزمة للاختبار الشامل.</td>
+</tr>
+<tr>
+<td align="left"><code>test</code></td>
+<td align="left">يضبط القيم الافتراضية لخيارات الأمر <code>ng test</code>. تستخدم أداة بناء اختبارات الوحدة هدف البناء المحدد في خيارها <code>buildTarget</code> لبناء الاختبارات.</td>
+</tr>
+<tr>
+<td align="left"><code>lint</code></td>
+<td align="left">يضبط القيم الافتراضية لخيارات الأمر <code>ng lint</code> الذي يجري تحليلًا ثابتًا للشيفرة في الملفات المصدرية للمشروع. لا يولّده <code>ng new</code>. وتشغيل <code>ng lint</code> دون هذا الهدف يعرض عليك إضافة <code>angular-eslint</code>.</td>
+</tr>
+<tr>
+<td align="left"><code>extract-i18n</code></td>
+<td align="left">يضبط القيم الافتراضية لخيارات الأمر <code>ng extract-i18n</code> الذي يستخرج نصوص الرسائل المطلوب توطينها (localization) من الشيفرة المصدرية ويُخرج ملفات الترجمة للتدويل.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> يجب أن تستخدم جميع الخيارات في ملف الإعداد صياغة <code>camelCase</code>، لا صيغة <code>dash-case</code> المستخدمة في سطر الأوامر.</p>
+      </div>
+      
+  <h2 id="build-target">
+    <a href="#build-target" class="docs-anchor" tabindex="-1" aria-label="رابط إلى هدف البناء">هدف البناء</a>
+  </h2>
+  <p>لكل هدف تحت <code>architect</code> الخصائص التالية:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الخاصية</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>builder</code></td>
+<td align="left">أداة البناء في CLI المستخدمة لإنشاء هذا الهدف، بالصياغة <code>&lt;package-name&gt;:&lt;builder-name&gt;</code>.</td>
+</tr>
+<tr>
+<td align="left"><code>options</code></td>
+<td align="left">الخيارات الافتراضية لهدف البناء.</td>
+</tr>
+<tr>
+<td align="left"><code>configurations</code></td>
+<td align="left">إعدادات بديلة لتنفيذ الهدف. يضبط كل إعداد الخيارات الافتراضية للبيئة المقصودة، متجاوزًا القيمة المقابلة تحت <code>options</code>. انظر <a href="#alternate-build-configurations">إعدادات البناء البديلة</a> أدناه.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>على سبيل المثال، لضبط بناء تكون التحسينات فيه معطّلة:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "projects"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "my-app"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "architect"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        "build"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "builder"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"@angular/build:application"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "options"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">            "optimization"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h3 id="alternate-build-configurations">
+    <a href="#alternate-build-configurations" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعدادات البناء البديلة">إعدادات البناء البديلة</a>
+  </h3>
+  <p>يأتي Angular CLI بإعدادَي بناء: <code>production</code> و<code>development</code>.
+افتراضيًا، يستخدم الأمر <code>ng build</code> الإعداد <code>production</code>، الذي يطبّق عدة تحسينات على البناء، منها:</p>
+
+  <ul class="docs-list">
+    <li>تجميع الملفات في حزم</li>
+<li>تقليل المسافات البيضاء الزائدة</li>
+<li>إزالة التعليقات والشيفرة الميتة</li>
+<li>تصغير الشيفرة لاستخدام أسماء قصيرة ومحوَّرة (mangled)</li>
+
+  </ul>
+  <p>يمكنك تعريف إعدادات بديلة إضافية وتسميتها (مثل <code>staging</code>) بما يناسب عملية التطوير لديك.
+ويمكنك اختيار إعداد بديل بتمرير اسمه إلى خيار سطر الأوامر <code>--configuration</code>.</p>
+<p>على سبيل المثال، لضبط بناء يكون التحسين فيه مفعّلًا لعمليات بناء الإنتاج فقط (<code>ng build --configuration production</code>):</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "projects"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "my-app"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "architect"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        "build"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "builder"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"@angular/build:application"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "options"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">            "optimization"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          },</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "configurations"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">            "production"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">              "optimization"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">            }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>يمكنك أيضًا تمرير أكثر من اسم إعداد على شكل قائمة مفصولة بفواصل.
+مثلًا، لتطبيق إعدادَي البناء <code>staging</code> و<code>french</code> معًا، استخدم الأمر <code>ng build --configuration staging,french</code>.
+في هذه الحالة، يقرأ الأمر الإعدادات المسمّاة من اليسار إلى اليمين.
+وإذا غيّرت عدة إعدادات القيمة نفسها، تكون القيمة المضبوطة أخيرًا هي المعتمدة.
+ففي هذا المثال، إذا ضبط كل من الإعدادين <code>staging</code> و<code>french</code> مسار المخرجات، تُستخدم القيمة الموجودة في <code>french</code>.</p>
+
+  <h3 id="extra-build-and-test-options">
+    <a href="#extra-build-and-test-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خيارات إضافية للبناء والاختبار">خيارات إضافية للبناء والاختبار</a>
+  </h3>
+  <p>تتوافق الخيارات القابلة للضبط لهدف البناء الافتراضي أو المحدد عمومًا مع الخيارات المتاحة لأمرَي <a href="cli/build"><code>ng build</code></a> و<a href="cli/test"><code>ng test</code></a>.
+لمعرفة تفاصيل هذه الخيارات وقيمها الممكنة، انظر <a href="cli">مرجع Angular CLI</a>.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">خصائص الخيارات</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>assets</code></td>
+<td align="left">كائن يحتوي على مسارات الأصول الثابتة المطلوب تقديمها مع التطبيق. تشير المسارات الافتراضية إلى مجلد <code>public</code> في المشروع. انظر المزيد في قسم <a href="#assets-configuration">إعداد الأصول</a>.</td>
+</tr>
+<tr>
+<td align="left"><code>styles</code></td>
+<td align="left">مصفوفة من ملفات CSS لإضافتها إلى السياق العام للمشروع. يدعم Angular CLI استيرادات CSS وجميع معالجات CSS المسبقة الرئيسية. انظر المزيد في قسم <a href="#styles-and-scripts-configuration">إعداد الأنماط والنصوص البرمجية</a>.</td>
+</tr>
+<tr>
+<td align="left"><code>stylePreprocessorOptions</code></td>
+<td align="left">كائن يحتوي على أزواج من الخيارات وقيمها لتمريرها إلى معالجات الأنماط المسبقة. انظر المزيد في قسم <a href="#styles-and-scripts-configuration">إعداد الأنماط والنصوص البرمجية</a>.</td>
+</tr>
+<tr>
+<td align="left"><code>inlineStyleLanguage</code></td>
+<td align="left">لغة ملف الأنماط المستخدمة للأنماط المضمّنة في مكوّنات التطبيق. تقبل <code>css</code> أو <code>less</code> أو <code>sass</code> أو <code>scss</code>، وقيمتها الافتراضية <code>css</code>.</td>
+</tr>
+<tr>
+<td align="left"><code>scripts</code></td>
+<td align="left">كائن يحتوي على ملفات JavaScript لإضافتها إلى التطبيق. تُحمَّل النصوص البرمجية كما لو أنك أضفتها تمامًا في وسم <code>&lt;script&gt;</code> داخل <code>index.html</code>. انظر المزيد في قسم <a href="#styles-and-scripts-configuration">إعداد الأنماط والنصوص البرمجية</a>.</td>
+</tr>
+<tr>
+<td align="left"><code>budgets</code></td>
+<td align="left">نوع ميزانية الحجم الافتراضية وعتباتها لتطبيقك كله أو لأجزاء منه. يمكنك ضبط أداة البناء لتعرض تحذيرًا أو خطأ عندما يبلغ حجم المخرجات عتبة معينة أو يتجاوزها. انظر <a href="tools/cli/build#configuring-size-budgets">ضبط ميزانيات الحجم</a>.</td>
+</tr>
+<tr>
+<td align="left"><code>fileReplacements</code></td>
+<td align="left">كائن يحتوي على ملفات وبدائلها في وقت التصريف. انظر المزيد في <a href="tools/cli/environments#configure-environment-specific-defaults">ضبط استبدال الملفات الخاص بكل هدف</a>.</td>
+</tr>
+<tr>
+<td align="left"><code>index</code></td>
+<td align="left">مستند HTML أساسي يحمّل التطبيق. انظر المزيد في <a href="#index-configuration">إعداد index</a>.</td>
+</tr>
+<tr>
+<td align="left"><code>security</code></td>
+<td align="left">كائن يضبط ميزات الأمان. انظر المزيد في قسم <a href="#security-configuration">إعداد الأمان</a>.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h3 id="extra-serve-options">
+    <a href="#extra-serve-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خيارات إضافية للتقديم">خيارات إضافية للتقديم</a>
+  </h3>
+  <p>لخادم التطوير مجموعة خياراته الخاصة التي تتوافق عمومًا مع الخيارات المتاحة للأمر <a href="cli/serve"><code>ng serve</code></a>.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">خصائص الخيارات</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>allowedHosts</code></td>
+<td align="left">مصفوفة من المضيفين الذين سيستجيب لهم خادم التطوير. يضبط هذا الخيار خيار Vite الذي يحمل الاسم نفسه. لمزيد من التفاصيل <a href="https://vite.dev/config/server-options.html#server-allowedhosts" target="_blank">انظر توثيق vite</a></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h2 id="complex-configuration-values">
+    <a href="#complex-configuration-values" class="docs-anchor" tabindex="-1" aria-label="رابط إلى قيم الإعداد المعقدة">قيم الإعداد المعقدة</a>
+  </h2>
+  <p>يمكن أن تكون قيم الخيارات <code>assets</code> و<code>index</code> و<code>outputPath</code> و<code>styles</code> و<code>scripts</code> إما سلاسل مسارات بسيطة، أو كائنات ذات حقول محددة.
+ويمكن ضبط الخيارين <code>sourceMap</code> و<code>optimization</code> على قيمة منطقية بسيطة. ويمكن أيضًا إعطاؤهما قيمة معقدة باستخدام ملف الإعداد.</p>
+<p>توفّر الأقسام التالية مزيدًا من التفاصيل عن كيفية استخدام هذه القيم المعقدة في كل حالة.</p>
+
+  <h3 id="assets-configuration">
+    <a href="#assets-configuration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعداد الأصول">إعداد الأصول</a>
+  </h3>
+  <p>يمكن أن يتضمن كل إعداد لهدف <code>build</code> مصفوفة <code>assets</code> تسرد الملفات أو المجلدات التي تريد نسخها كما هي عند بناء مشروعك.
+افتراضيًا، تُنسخ محتويات المجلد <code>public/</code>.</p>
+<p>لاستبعاد أصل ما، يمكنك إزالته من إعداد الأصول.</p>
+<p>ويمكنك ضبط الأصول المطلوب نسخها بمزيد من التفصيل بتحديدها ككائنات، بدلًا من مسارات بسيطة نسبية إلى جذر مساحة العمل.
+يمكن أن يحتوي كائن مواصفة الأصل على الحقول التالية.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الحقول</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>glob</code></td>
+<td align="left">نمط <a href="https://github.com/isaacs/node-glob/blob/main/README.md" target="_blank">node-glob</a> يستخدم <code>input</code> مجلدًا أساسيًا.</td>
+</tr>
+<tr>
+<td align="left"><code>input</code></td>
+<td align="left">مسار نسبي إلى جذر مساحة العمل.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/core/output"><code>output</code></a></td>
+<td align="left">مسار نسبي إلى <code>outDir</code>. بسبب الآثار الأمنية، لا يكتب Angular CLI أبدًا ملفات خارج مسار مخرجات المشروع.</td>
+</tr>
+<tr>
+<td align="left"><code>ignore</code></td>
+<td align="left">قائمة بأنماط glob المطلوب استبعادها.</td>
+</tr>
+<tr>
+<td align="left"><code>followSymlinks</code></td>
+<td align="left">السماح لأنماط glob بتتبّع مجلدات الروابط الرمزية. يتيح هذا البحث في المجلدات الفرعية للرابط الرمزي. القيمة الافتراضية <code>false</code>.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>على سبيل المثال، تنسخ كائنات الأصول التالية محتويات <code>src/assets/</code> إلى <code>/assets/</code>، وتنسخ <code>src/favicon.ico</code> إلى جذر المخرجات.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "projects"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "my-app"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "architect"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        "build"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "builder"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"@angular/build:application"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "options"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">            "assets"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">              {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">                "glob"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"**/*"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">                "input"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"src/assets/"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">                "<a href="api/core/output">output</a>"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"/assets/"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">              },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">              {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">                "glob"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"favicon.ico"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">                "input"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"src/"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">                "<a href="api/core/output">output</a>"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"/"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">              }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">            ]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>يستخدم المثال التالي الحقل <code>ignore</code> لمنع نسخ ملفات معينة من مجلد الأصول إلى ناتج البناء:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "projects"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "my-app"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "architect"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        "build"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "builder"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"@angular/build:application"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "options"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">            "assets"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">              {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">                "glob"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"**/*"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">                "input"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"src/assets/"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">                "ignore"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"**/*.svg"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">                "<a href="api/core/output">output</a>"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"/assets/"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">              }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">            ]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h3 id="styles-and-scripts-configuration">
+    <a href="#styles-and-scripts-configuration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعداد الأنماط والنصوص البرمجية">إعداد الأنماط والنصوص البرمجية</a>
+  </h3>
+  <p>يمكن أن يكون كل عنصر في مصفوفة الخيارين <code>styles</code> و<code>scripts</code> سلسلة مسار بسيطة، أو كائنًا يشير إلى ملف نقطة دخول إضافية.
+تحمّل أداة البناء المعنية ذلك الملف وتبعياته (dependencies) على شكل حزمة (bundle) منفصلة أثناء البناء.
+وباستخدام كائن إعداد، يمكنك تسمية الحزمة الخاصة بنقطة الدخول عبر الحقل <code>bundleName</code>.</p>
+<p>تُحقن الحزمة افتراضيًا، لكن يمكنك ضبط <code>inject</code> على <code>false</code> لاستبعادها من الحقن.
+على سبيل المثال، تُنشئ قيم الكائنات التالية حزمة تحتوي على أنماط وسكربتات وتسمّيها، وتستبعدها من الحقن:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "projects"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "my-app"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "architect"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        "build"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "builder"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"@angular/build:application"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "options"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">            "styles"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">              {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">                "input"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"src/external-module/styles.scss"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">                "inject"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">                "bundleName"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"external-module"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">              }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">            ],</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">            "scripts"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">              {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">                "input"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"src/external-module/main.js"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">                "inject"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">                "bundleName"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"external-module"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">              }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">            ]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h4 id="style-preprocessor-options">
+    <a href="#style-preprocessor-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خيارات معالج الأنماط المسبق">خيارات معالج الأنماط المسبق</a>
+  </h4>
+  <p>في Sass، يمكنك الاستفادة من ميزة <code>includePaths</code> لأنماط المكوّنات والأنماط العامة معًا. تتيح لك هذه الميزة إضافة مسارات أساسية إضافية يُبحث فيها عن الاستيرادات.</p>
+<p>لإضافة مسارات، استخدم الخيار <code>stylePreprocessorOptions</code>:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "projects"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "my-app"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "architect"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        "build"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "builder"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"@angular/build:application"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "options"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">            "stylePreprocessorOptions"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">              "includePaths"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"src/style-paths"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">            }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>يمكن استيراد الملفات الموجودة في ذلك المجلد، مثل <code>src/style-paths/_variables.scss</code>، من أي مكان في مشروعك دون الحاجة إلى مسار نسبي:</p>
+<div class="docs-code" header="src/app/app.scss">
+    <div class="docs-code-header"><h3>src/app/app.scss</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// A relative path works</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@import</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '../style-paths/variables'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// But now this works as well</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@import</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'variables'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
+  </div>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> لا تملك أداة البناء الافتراضية <code>@angular/build:unit-test</code> خيارَي <code>styles</code> أو <code>scripts</code>. فهي ترث <code>styles</code> و<code>stylePreprocessorOptions</code> من هدف البناء المحدد في خيارها <code>buildTarget</code>، لكنها لا ترث <code>scripts</code>.
+لتشغيل سكربت قبل اختبارات الوحدة، أضفه إلى الخيار <code>setupFiles</code> في الهدف <code>test</code>.
+وإذا كان مشروعك يستخدم أداة البناء <code>@angular/build:karma</code>، فأضف إلى الهدف <code>test</code> أي أنماط أو سكربتات تحتاجها اختبارات الوحدة.
+انظر أيضًا <a href="tools/libraries/using-libraries#using-runtime-global-libraries-inside-your-app">استخدام المكتبات العامة وقت التشغيل داخل تطبيقك</a>.</p>
+      </div>
+      
+  <h3 id="optimization-configuration">
+    <a href="#optimization-configuration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعداد التحسين">إعداد التحسين</a>
+  </h3>
+  <p>يمكن أن يكون الخيار <code>optimization</code> قيمة منطقية أو كائنًا لإعداد أدق.
+يفعّل هذا الخيار تحسينات متنوعة على مخرجات البناء، منها:</p>
+
+  <ul class="docs-list">
+    <li>تصغير النصوص البرمجية والأنماط</li>
+<li>إزالة الشيفرة غير المستخدمة (tree shaking)</li>
+<li>التخلص من الشيفرة الميتة</li>
+<li><a href="tools/cli/build#critical-css-inlining">تضمين CSS الحرج</a></li>
+<li>تضمين الخطوط</li>
+
+  </ul>
+  <p>يمكن استخدام عدة خيارات لضبط تحسين التطبيق بدقة.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الخيارات</th>
+<th align="left">التفاصيل</th>
+<th align="left">نوع القيمة</th>
+<th align="left">القيمة الافتراضية</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>scripts</code></td>
+<td align="left">يفعّل تحسين مخرجات النصوص البرمجية.</td>
+<td align="left"><code>boolean</code></td>
+<td align="left"><code>true</code></td>
+</tr>
+<tr>
+<td align="left"><code>styles</code></td>
+<td align="left">يفعّل تحسين مخرجات الأنماط.</td>
+<td align="left"><code>boolean</code> | <a href="#styles-optimization-options">خيارات تحسين الأنماط</a></td>
+<td align="left"><code>true</code></td>
+</tr>
+<tr>
+<td align="left"><code>fonts</code></td>
+<td align="left">يفعّل تحسين الخطوط. يتطلب هذا اتصالًا بالإنترنت.</td>
+<td align="left"><code>boolean</code> | <a href="#fonts-optimization-options">خيارات تحسين الخطوط</a></td>
+<td align="left"><code>true</code></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h4 id="styles-optimization-options">
+    <a href="#styles-optimization-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خيارات تحسين الأنماط">خيارات تحسين الأنماط</a>
+  </h4>
+  
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الخيارات</th>
+<th align="left">التفاصيل</th>
+<th align="left">نوع القيمة</th>
+<th align="left">القيمة الافتراضية</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>minify</code></td>
+<td align="left">تصغير تعريفات CSS بإزالة المسافات البيضاء والتعليقات الزائدة، ودمج المعرّفات، وتقليص القيم.</td>
+<td align="left"><code>boolean</code></td>
+<td align="left"><code>true</code></td>
+</tr>
+<tr>
+<td align="left"><code>inlineCritical</code></td>
+<td align="left">استخراج تعريفات CSS الحرجة وتضمينها لتحسين <a href="https://web.dev/first-contentful-paint" target="_blank">First Contentful Paint</a>.</td>
+<td align="left"><code>boolean</code></td>
+<td align="left"><code>true</code></td>
+</tr>
+<tr>
+<td align="left"><code>removeSpecialComments</code></td>
+<td align="left">إزالة التعليقات في CSS العام التي تحتوي على <code>@license</code> أو <code>@preserve</code> أو التي تبدأ بـ <code>//!</code> أو <code>/*!</code>.</td>
+<td align="left"><code>boolean</code></td>
+<td align="left"><code>true</code></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h4 id="fonts-optimization-options">
+    <a href="#fonts-optimization-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خيارات تحسين الخطوط">خيارات تحسين الخطوط</a>
+  </h4>
+  
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الخيارات</th>
+<th align="left">التفاصيل</th>
+<th align="left">نوع القيمة</th>
+<th align="left">القيمة الافتراضية</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>inline</code></td>
+<td align="left">تقليل <a href="https://web.dev/render-blocking-resources" target="_blank">الطلبات المعيقة للعرض</a> بتضمين تعريفات CSS الخارجية الخاصة بـ Google Fonts وAdobe Fonts في ملف HTML الرئيسي (index) للتطبيق. يتطلب هذا اتصالًا بالإنترنت.</td>
+<td align="left"><code>boolean</code></td>
+<td align="left"><code>true</code></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>يمكنك تقديم قيمة مثل التالية لتطبيق التحسين على أحدهما دون الآخر:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "projects"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "my-app"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "architect"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        "build"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "builder"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"@angular/build:application"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "options"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">            "optimization"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">              "scripts"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">              "styles"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">                "minify"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">                "inlineCritical"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">              },</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">              "fonts"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">            }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h3 id="source-map-configuration">
+    <a href="#source-map-configuration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعداد خرائط المصدر">إعداد خرائط المصدر</a>
+  </h3>
+  <p>يمكن أن يكون خيار أداة البناء <code>sourceMap</code> قيمة منطقية أو كائنًا لإعداد أدق للتحكم في خرائط المصدر (source maps) للتطبيق.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الخيارات</th>
+<th align="left">التفاصيل</th>
+<th align="left">نوع القيمة</th>
+<th align="left">القيمة الافتراضية</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>scripts</code></td>
+<td align="left">إخراج خرائط المصدر لجميع النصوص البرمجية.</td>
+<td align="left"><code>boolean</code></td>
+<td align="left"><code>true</code></td>
+</tr>
+<tr>
+<td align="left"><code>styles</code></td>
+<td align="left">إخراج خرائط المصدر لجميع الأنماط.</td>
+<td align="left"><code>boolean</code></td>
+<td align="left"><code>true</code></td>
+</tr>
+<tr>
+<td align="left"><code>vendor</code></td>
+<td align="left">حلّ خرائط المصدر لحزم الموردين الخارجيين.</td>
+<td align="left"><code>boolean</code></td>
+<td align="left"><code>false</code></td>
+</tr>
+<tr>
+<td align="left"><code>hidden</code></td>
+<td align="left">حذف الرابط المؤدي إلى خرائط المصدر من مخرجات JavaScript.</td>
+<td align="left"><code>boolean</code></td>
+<td align="left"><code>false</code></td>
+</tr>
+<tr>
+<td align="left"><code>sourcesContent</code></td>
+<td align="left">إخراج محتوى المصدر الأصلي للملفات ضمن خرائط المصدر.</td>
+<td align="left"><code>boolean</code></td>
+<td align="left"><code>true</code></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>يوضّح المثال أدناه كيفية تبديل قيمة واحدة أو أكثر لضبط مخرجات خرائط المصدر:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "projects"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "my-app"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "architect"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        "build"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "builder"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"@angular/build:application"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "options"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">            "sourceMap"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">              "scripts"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">              "styles"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">              "hidden"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">              "vendor"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">            }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> عند استخدام خرائط المصدر المخفية، لا يُشار إلى خرائط المصدر في الحزمة.
+وهي مفيدة إذا كنت لا تريد من خرائط المصدر إلا ربط تتبّعات المكدّس (stack traces) في أدوات تقارير الأخطاء، دون أن تظهر في أدوات المطورين في المتصفح.
+لاحظ أنه مع أن <code>hidden</code> يمنع ربط خريطة المصدر في حزمة المخرجات، فيجب أن تحرص عملية النشر لديك على عدم تقديم خرائط المصدر المولَّدة في بيئة الإنتاج، وإلا فستتسرّب المعلومات رغم ذلك.</p>
+      </div>
+      
+  <h4 id="source-maps-without-sources-content">
+    <a href="#source-maps-without-sources-content" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خرائط المصدر دون محتوى المصادر">خرائط المصدر دون محتوى المصادر</a>
+  </h4>
+  <p>يمكنك توليد خرائط مصدر دون الحقل <code>sourcesContent</code>، الذي يحتوي على الشيفرة المصدرية الأصلية.
+يتيح لك ذلك نشر خرائط المصدر في بيئة الإنتاج للحصول على تقارير أخطاء أفضل بأسماء المصدر الأصلية، مع حماية شيفرتك المصدرية من الانكشاف.</p>
+<p>لاستبعاد محتوى المصادر من خرائط المصدر، اضبط الخيار <code>sourcesContent</code> على <code>false</code>:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "projects"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "my-app"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "architect"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">        "build"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "builder"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"@angular/build:application"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">          "options"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">            "sourceMap"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">              "scripts"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">              "styles"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">              "sourcesContent"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">            }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h3 id="index-configuration">
+    <a href="#index-configuration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعداد index">إعداد index</a>
+  </h3>
+  <p>يضبط توليد ملف HTML الرئيسي (index) للتطبيق.</p>
+<p>يمكن أن يكون الخيار <code>index</code> سلسلة نصية أو كائنًا لإعداد أدق.
+اضبطه على <code>false</code> لعدم توليد ملف HTML رئيسي.</p>
+<p>عند تقديم القيمة على شكل سلسلة نصية، يُستخدم اسم الملف في المسار المحدد للملف المولَّد، ويُنشأ في جذر مسار المخرجات المضبوط للتطبيق.</p>
+
+  <h4 id="index-options">
+    <a href="#index-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خيارات index">خيارات index</a>
+  </h4>
+  
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الخيارات</th>
+<th align="left">التفاصيل</th>
+<th align="left">نوع القيمة</th>
+<th align="left">القيمة الافتراضية</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>input</code></td>
+<td align="left">مسار الملف المستخدم لتوليد ملف HTML الرئيسي للتطبيق.</td>
+<td align="left"><code>string</code></td>
+<td align="left">لا يوجد (مطلوب)</td>
+</tr>
+<tr>
+<td align="left"><a href="api/core/output"><code>output</code></a></td>
+<td align="left">مسار إخراج ملف HTML الرئيسي المولَّد للتطبيق. يُستخدم المسار المقدَّم كاملًا، ويُعدّ نسبيًا إلى مسار المخرجات المضبوط للتطبيق.</td>
+<td align="left"><code>string</code></td>
+<td align="left"><code>index.html</code></td>
+</tr>
+<tr>
+<td align="left"><code>preloadInitial</code></td>
+<td align="left">يولّد عناصر الروابط <code>preload</code> و<code>modulepreload</code> و<code>preconnect</code> لملفات التطبيق وموارده الأولية.</td>
+<td align="left"><code>boolean</code></td>
+<td align="left"><code>false</code> عند تفعيل service worker، وإلا <code>true</code></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h3 id="security-configuration">
+    <a href="#security-configuration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعداد الأمان">إعداد الأمان</a>
+  </h3>
+  <p>الخيار <code>security</code> كائن يفعّل ميزات أمان منفردة.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الخيارات</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>autoCsp</code></td>
+<td align="left">يولّد سياسة أمان محتوى (Content Security Policy) تعتمد على التجزئة (hash) عند ضبطه على <code>true</code>، أو على <code>{&quot;unsafeEval&quot;: true}</code> للسماح أيضًا بـ <code>eval</code>. انظر <a href="best-practices/security#hash-inline-scripts-with-autocsp">تجزئة النصوص البرمجية المضمّنة باستخدام <code>autoCsp</code></a>.</td>
+</tr>
+<tr>
+<td align="left"><code>allowedHosts</code></td>
+<td align="left">أسماء المضيفين (والمنافذ الاختيارية، مثل <code>example.com:443</code> أو <code>*.example.com:8443</code>) المسموح لها بالوصول إلى التطبيق الذي يعمل على الخادم. يؤدي حذف المنفذ إلى السماح بأي منفذ لذلك المضيف. انظر <a href="best-practices/security#preventing-server-side-request-forgery-ssrf">منع تزوير الطلبات من جهة الخادم (SSRF)</a>.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h3 id="output-path-configuration">
+    <a href="#output-path-configuration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعداد مسار المخرجات">إعداد مسار المخرجات</a>
+  </h3>
+  <p>يمكن أن يكون الخيار <code>outputPath</code> إما String يُستخدم قيمةً لـ <code>base</code>، أو Object لإعداد أدق.</p>
+<p>يمكن استخدام عدة خيارات لضبط بنية مخرجات التطبيق بدقة.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الخيارات</th>
+<th align="left">التفاصيل</th>
+<th align="left">نوع القيمة</th>
+<th align="left">القيمة الافتراضية</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>base</code></td>
+<td align="left">تحديد مسار المخرجات نسبيًا إلى جذر مساحة العمل.</td>
+<td align="left"><code>string</code></td>
+<td align="left"></td>
+</tr>
+<tr>
+<td align="left"><code>browser</code></td>
+<td align="left">اسم مجلد مخرجات بناء المتصفح داخل مسار المخرجات الأساسي. يمكن تقديم هذا المجلد للمستخدمين بأمان.</td>
+<td align="left"><code>string</code></td>
+<td align="left"><code>browser</code></td>
+</tr>
+<tr>
+<td align="left"><code>server</code></td>
+<td align="left">اسم مجلد مخرجات بناء الخادم داخل مسار المخرجات الأساسي.</td>
+<td align="left"><code>string</code></td>
+<td align="left"><code>server</code></td>
+</tr>
+<tr>
+<td align="left"><code>media</code></td>
+<td align="left">اسم مجلد مخرجات ملفات الوسائط داخل مجلد مخرجات المتصفح. يشار عادةً إلى ملفات الوسائط هذه باسم الموارد في ملفات CSS.</td>
+<td align="left"><code>string</code></td>
+<td align="left"><code>media</code></td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  

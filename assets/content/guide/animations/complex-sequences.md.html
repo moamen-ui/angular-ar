@@ -1,0 +1,379 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">تسلسلات الرسوم المتحركة المعقدة</h1>
+  </div>
+    </header>
+    
+      <div class="docs-alert docs-alert-important">
+        <p><strong>مهم:</strong> حزمة <code>@angular/animations</code> أصبحت الآن مهملة (deprecated). يوصي فريق Angular باستخدام CSS الأصلية مع <code>animate.enter</code> و<code>animate.leave</code> للرسوم المتحركة في كل الشيفرة الجديدة. تعرّف على المزيد في <a href="guide/animations">دليل الرسوم المتحركة</a> الجديد الخاص بالدخول والخروج. راجع أيضًا <a href="guide/animations/migration">الترحيل من حزمة الرسوم المتحركة في Angular</a> لتعرف كيف تبدأ الترحيل إلى رسوم CSS المتحركة الخالصة في تطبيقاتك.</p>
+      </div>
+      <p>تعلّمنا حتى الآن رسومًا متحركة بسيطة لعناصر HTML منفردة.
+ويتيح لك Angular أيضًا تحريك تسلسلات منسّقة، مثل شبكة كاملة أو قائمة من العناصر أثناء دخولها إلى صفحة ومغادرتها.
+ويمكنك اختيار تشغيل عدة رسوم متحركة بالتوازي، أو تشغيل رسوم متحركة منفصلة بالتتابع، واحدة تلو الأخرى.</p>
+<p>الدوال التي تتحكم في تسلسلات الرسوم المتحركة المعقدة هي:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الدوال</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><a href="api/animations/query"><code>query()</code></a></td>
+<td align="left">تعثر على عنصر HTML داخلي واحد أو أكثر.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/animations/stagger"><code>stagger()</code></a></td>
+<td align="left">تطبّق تأخيرًا متتاليًا على الرسوم المتحركة لعدة عناصر.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/animations/group"><code>group()</code></a></td>
+<td align="left">تشغّل عدة خطوات تحريك بالتوازي.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/animations/sequence"><code>sequence()</code></a></td>
+<td align="left">تشغّل خطوات التحريك واحدة تلو الأخرى.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h2 id="the-query-function">
+    <a href="#the-query-function" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الدالة query()">الدالة query()</a>
+  </h2>
+  <p>تعتمد معظم الرسوم المتحركة المعقدة على الدالة <a href="api/animations/query"><code>query()</code></a> للعثور على العناصر الأبناء وتطبيق الرسوم المتحركة عليها. ومن الأمثلة الأساسية:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الأمثلة</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><a href="api/animations/query"><code>query()</code></a> متبوعة بـ <a href="api/animations/animate"><code>animate()</code></a></td>
+<td align="left">تُستخدم للاستعلام عن عناصر HTML بسيطة وتطبيق الرسوم المتحركة عليها مباشرةً.</td>
+</tr>
+<tr>
+<td align="left"><a href="api/animations/query"><code>query()</code></a> متبوعة بـ <a href="api/animations/animateChild"><code>animateChild()</code></a></td>
+<td align="left">تُستخدم للاستعلام عن العناصر الأبناء التي طُبّقت عليها هي نفسها بيانات وصفية للرسوم المتحركة، وتشغيل تلك الرسوم (التي كانت ستحجبها رسوم العنصر الحالي/الأب لولا ذلك).</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>الوسيطة الأولى للدالة <a href="api/animations/query"><code>query()</code></a> هي سلسلة نصية لـ <a href="https://developer.mozilla.org/docs/Web/CSS/CSS_Selectors" target="_blank">محدِّد css</a>، ويمكن أن تحتوي أيضًا على الرموز التالية الخاصة بـ Angular:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الرموز</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>:enter</code> <br /> <code>:leave</code></td>
+<td align="left">للعناصر التي تدخل/تغادر.</td>
+</tr>
+<tr>
+<td align="left"><code>:animating</code></td>
+<td align="left">للعناصر التي تتحرك حاليًا.</td>
+</tr>
+<tr>
+<td align="left"><code>@*</code> <br /> <code>@triggerName</code></td>
+<td align="left">للعناصر التي لها أي مشغّل، أو مشغّل محدد.</td>
+</tr>
+<tr>
+<td align="left"><code>:self</code></td>
+<td align="left">العنصر المتحرك نفسه.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+    <div class="docs-callout docs-callout-helpful">
+      <h3>العناصر الداخلة والمغادرة</h3>
+      <p>لا يُعدّ كل عنصر ابن داخلًا/مغادرًا فعليًا؛ وقد يكون ذلك أحيانًا مخالفًا للبديهة ومربكًا. يُرجى الاطلاع على <a href="api/animations/query#entering-and-leaving-elements">توثيق واجهة query</a> لمزيد من المعلومات.</p>
+<p>يمكنك أيضًا رؤية توضيح لهذا في مثال الرسوم المتحركة (المقدَّم في <a href="guide/legacy-animations#about-this-guide">قسم المقدمة</a> للرسوم المتحركة) ضمن علامة التبويب Querying.</p>
+
+    </div>
+    
+  <h2 id="animate-multiple-elements-using-query-and-stagger-functions">
+    <a href="#animate-multiple-elements-using-query-and-stagger-functions" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تحريك عدة عناصر باستخدام الدالتين query() وstagger()">تحريك عدة عناصر باستخدام الدالتين query() وstagger()</a>
+  </h2>
+  <p>بعد الاستعلام عن العناصر الأبناء عبر <a href="api/animations/query"><code>query()</code></a>، تتيح لك الدالة <a href="api/animations/stagger"><code>stagger()</code></a> تعريف فاصل زمني بين كل عنصر وآخر، فتتحرك العناصر بتأخير بينها.</p>
+<p>يوضح المثال التالي كيفية استخدام الدالتين <a href="api/animations/query"><code>query()</code></a> و<a href="api/animations/stagger"><code>stagger()</code></a> لتحريك قائمة (من الأبطال) بإضافة أبطالها واحدًا تلو الآخر، مع تأخير بسيط، من الأعلى إلى الأسفل.</p>
+
+  <ul class="docs-list">
+    <li><p>استخدم <a href="api/animations/query"><code>query()</code></a> للبحث عن عنصر يدخل الصفحة ويستوفي معايير معينة</p>
+</li>
+<li><p>لكل عنصر من هذه العناصر، استخدم <a href="api/animations/style"><code>style()</code></a> لتعيين النمط الأولي نفسه للعنصر.
+اجعله شفافًا واستخدم <code>transform</code> لإزاحته عن موضعه كي ينزلق إلى مكانه.</p>
+</li>
+<li><p>استخدم <a href="api/animations/stagger"><code>stagger()</code></a> لتأخير كل رسم متحرك بمقدار 30 ميلي ثانية</p>
+</li>
+<li><p>حرّك كل عنصر على الشاشة لمدة 0.5 ثانية باستخدام منحنى تسارع (easing) مخصص، مع إظهاره تدريجيًا وإلغاء تحويله في الوقت نفسه</p>
+</li>
+
+  </ul>
+  <div class="docs-code" path="adev/src/content/examples/animations/src/app/hero-list-page.ts" header="hero-list-page.ts">
+    <div class="docs-code-header"><h3>hero-list-page.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animations</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  trigger</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'pageAnimations'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">':enter'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      query</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'.hero'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">        style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({opacity: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, transform: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'translateY(-100px)'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">        </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/animations/stagger">stagger</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">30</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">          animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'500ms cubic-bezier(0.35, 0, 0.25, 1)'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({opacity: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, transform: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'none'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        ]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      ]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ]),</span></span></code></pre>
+  </div>
+  <h2 id="parallel-animation-using-group-function">
+    <a href="#parallel-animation-using-group-function" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحريك المتوازي باستخدام الدالة group()">التحريك المتوازي باستخدام الدالة group()</a>
+  </h2>
+  <p>رأيت كيف تضيف تأخيرًا بين كل رسم متحرك والذي يليه.
+لكنك قد ترغب أيضًا في إعداد رسوم متحركة تحدث بالتوازي.
+على سبيل المثال، قد ترغب في تحريك خاصيتين من خصائص CSS للعنصر نفسه مع استخدام دالة <code>easing</code> مختلفة لكل منهما.
+ولهذا يمكنك استخدام دالة الرسوم المتحركة <a href="api/animations/group"><code>group()</code></a>.</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> تُستخدم الدالة <a href="api/animations/group"><code>group()</code></a> لتجميع <em>خطوات</em> التحريك، وليس العناصر المتحركة.</p>
+      </div>
+      <p>يستخدم المثال التالي دوال <a href="api/animations/group"><code>group()</code></a> على كل من <code>:enter</code> و<code>:leave</code> لإعدادَي توقيت مختلفين، فيطبّق بذلك رسمين متحركين مستقلين على العنصر نفسه بالتوازي.</p>
+<div class="docs-code" path="adev/src/content/examples/animations/src/app/hero-list-groups.ts" header="hero-list-groups.ts (excerpt)">
+    <div class="docs-code-header"><h3>hero-list-groups.ts (excerpt)</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animations</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  trigger</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'flyInOut'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    state</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">      'in'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        width: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'*'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        transform: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'translateX(0)'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        opacity: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">':enter'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({width: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">10</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, transform: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'translateX(50px)'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, opacity: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      group</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">([</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">        animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">          '0.3s 0.1s ease'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">          style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">            transform: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'translateX(0)'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">            width: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'*'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          }),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        ),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">        animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">          '0.3s ease'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">          style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">            opacity: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          }),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        ),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      ]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ]),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">':leave'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      group</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">([</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">        animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">          '0.3s ease'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">          style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">            transform: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'translateX(50px)'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">            width: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">10</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          }),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        ),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">        animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">          '0.3s 0.2s ease'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">          style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">            opacity: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          }),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        ),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      ]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span></code></pre>
+  </div>
+  <h2 id="sequential-vs-parallel-animations">
+    <a href="#sequential-vs-parallel-animations" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الرسوم المتحركة المتتابعة مقابل المتوازية">الرسوم المتحركة المتتابعة مقابل المتوازية</a>
+  </h2>
+  <p>قد تحدث في الرسوم المتحركة المعقدة أشياء كثيرة في الوقت نفسه.
+ولكن ماذا لو أردت إنشاء رسم متحرك يتضمن عدة رسوم تحدث واحدة تلو الأخرى؟ استخدمت سابقًا <a href="api/animations/group"><code>group()</code></a> لتشغيل عدة رسوم متحركة كلها في الوقت نفسه، بالتوازي.</p>
+<p>وهناك دالة ثانية تسمى <a href="api/animations/sequence"><code>sequence()</code></a> تتيح لك تشغيل تلك الرسوم نفسها واحدة تلو الأخرى.
+داخل <a href="api/animations/sequence"><code>sequence()</code></a>، تتكون خطوات التحريك من استدعاءات الدالتين <a href="api/animations/style"><code>style()</code></a> أو <a href="api/animations/animate"><code>animate()</code></a>.</p>
+
+  <ul class="docs-list">
+    <li>استخدم <a href="api/animations/style"><code>style()</code></a> لتطبيق بيانات النمط المقدَّمة فورًا.</li>
+<li>استخدم <a href="api/animations/animate"><code>animate()</code></a> لتطبيق بيانات النمط على مدى فترة زمنية معينة.</li>
+
+  </ul>
+  
+  <h2 id="filter-animation-example">
+    <a href="#filter-animation-example" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مثال رسوم التصفية المتحركة">مثال رسوم التصفية المتحركة</a>
+  </h2>
+  <p>ألقِ نظرة على رسم متحرك آخر في صفحة المثال.
+ضمن علامة التبويب Filter/Stagger، أدخل نصًا في مربع النص <strong>Search Heroes</strong>، مثل <code>Magnet</code> أو <code>tornado</code>.</p>
+<p>تعمل التصفية في الوقت الفعلي أثناء كتابتك.
+تغادر العناصر الصفحة كلما كتبت حرفًا جديدًا وتزداد التصفية صرامة تدريجيًا.
+وتعود قائمة الأبطال إلى الصفحة تدريجيًا كلما حذفت حرفًا في مربع التصفية.</p>
+<p>يحتوي قالب (template) HTML على مشغّل اسمه <code>filterAnimation</code>.</p>
+<div class="docs-code" path="adev/src/content/examples/animations/src/app/hero-list-page.html" header="hero-list-page.html">
+    <div class="docs-code-header"><h3>hero-list-page.html</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"search"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Search heroes: &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"text"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  id</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"search"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  #criteria</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  (input)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"updateCriteria(criteria.value)"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  placeholder</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"Search heroes"</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">ul</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"heroes"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [@filterAnimation]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"heroesTotal"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  @for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">hero</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> of</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> heroes; </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">track</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hero) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">li</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"hero"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"inner"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">span</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"badge"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;{{ hero.id }}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">span</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">span</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"name"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;{{ hero.name }}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">span</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">li</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">ul</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>يحتوي <code>filterAnimation</code> في مزخرِف (decorator) المكوّن على ثلاثة انتقالات.</p>
+<div class="docs-code" path="adev/src/content/examples/animations/src/app/hero-list-page.ts" header="hero-list-page.ts">
+    <div class="docs-code-header"><h3>hero-list-page.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  animations: [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    trigger</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'filterAnimation'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">':enter, * =&gt; 0, * =&gt; -1'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, []),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">':increment'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">        query</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
+<span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">          ':enter'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">            style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({opacity: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, width: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">            </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/animations/stagger">stagger</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">50</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'300ms ease-out'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({opacity: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, width: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'*'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}))]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          ],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          {optional: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">},</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        ),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      ]),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">      transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">':decrement'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">        query</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">':leave'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/animations/stagger">stagger</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">50</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, [</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">animate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'300ms ease-out'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">style</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({opacity: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, width: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}))])]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      ]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ]),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> HeroListPage</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> implements</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/OnInit">OnInit</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  heroesTotal</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> -</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  get</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> heroes</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">._heroes;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> _heroes</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Hero</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[] </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [];</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  ngOnInit</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">._heroes </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> HEROES</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  updateCriteria</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">criteria</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    criteria </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> criteria </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> criteria.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">trim</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">._heroes </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> HEROES</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">filter</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">((</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">hero</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      hero.name.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toLowerCase</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">includes</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(criteria.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toLowerCase</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    );</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> newTotal</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.heroes.</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">length</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.heroesTotal </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!==</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> newTotal) {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.heroesTotal </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> newTotal;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">else</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">criteria) {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.heroesTotal </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> -</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>تنفّذ الشيفرة في هذا المثال المهام التالية:</p>
+
+  <ul class="docs-list">
+    <li>تتخطى الرسوم المتحركة عندما يفتح المستخدم هذه الصفحة أو ينتقل إليها لأول مرة (رسوم التصفية المتحركة تضيّق ما هو موجود فعلًا، لذا لا تعمل إلا على العناصر الموجودة بالفعل في DOM)</li>
+<li>تصفّي الأبطال بناءً على قيمة مُدخل البحث</li>
+
+  </ul>
+  <p>عند كل تغيير:</p>
+
+  <ul class="docs-list">
+    <li><p>تخفي العنصر الذي يغادر DOM بضبط عتامته (opacity) وعرضه (width) على 0</p>
+</li>
+<li><p>تحرّك العنصر الداخل إلى DOM خلال 300 ميلي ثانية.
+وأثناء الرسوم المتحركة، يأخذ العنصر عرضه وعتامته الافتراضيين.</p>
+</li>
+<li><p>إذا كانت هناك عدة عناصر تدخل DOM أو تغادره، تطبّق التحريك المتتالي على كل رسم متحرك بدءًا من أعلى الصفحة، بتأخير قدره 50 ميلي ثانية بين كل عنصر وآخر</p>
+</li>
+
+  </ul>
+  
+  <h2 id="animating-the-items-of-a-reordering-list">
+    <a href="#animating-the-items-of-a-reordering-list" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تحريك عناصر قائمة يُعاد ترتيبها">تحريك عناصر قائمة يُعاد ترتيبها</a>
+  </h2>
+  <p>على الرغم من أن Angular يحرّك عناصر قائمة <code>*ngFor</code> بشكل صحيح دون إعداد إضافي، فإنه لن يستطيع ذلك إذا تغير ترتيبها.
+وذلك لأنه لن يتمكن من تمييز كل عنصر من غيره، مما يؤدي إلى رسوم متحركة معطوبة.
+والطريقة الوحيدة لمساعدة Angular على تتبع هذه العناصر هي إسناد <a href="api/core/TrackByFunction"><code>TrackByFunction</code></a> إلى الموجّه <a href="api/common/NgForOf"><code>NgForOf</code></a>.
+يضمن ذلك أن يميّز Angular دائمًا كل عنصر من غيره، فيتمكن من تطبيق الرسوم المتحركة الصحيحة على العناصر الصحيحة طوال الوقت.</p>
+
+      <div class="docs-alert docs-alert-important">
+        <p><strong>مهم:</strong> إذا كنت بحاجة إلى تحريك عناصر قائمة <code>*ngFor</code> وكان من المحتمل أن يتغير ترتيبها أثناء وقت التشغيل، فاستخدم <a href="api/core/TrackByFunction"><code>TrackByFunction</code></a> دائمًا.</p>
+      </div>
+      
+  <h2 id="animations-and-component-view-encapsulation">
+    <a href="#animations-and-component-view-encapsulation" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الرسوم المتحركة وتغليف عرض المكوّن">الرسوم المتحركة وتغليف عرض المكوّن</a>
+  </h2>
+  <p>تعتمد رسوم Angular المتحركة على بنية DOM للمكوّنات ولا تأخذ <a href="guide/components/styling#style-scoping">تغليف العرض</a> (View Encapsulation) في الحسبان مباشرةً، وهذا يعني أن المكوّنات التي تستخدم <a href="api/core/ViewEncapsulation#Emulated"><code>ViewEncapsulation.Emulated</code></a> تتصرف تمامًا كما لو كانت تستخدم <a href="api/core/ViewEncapsulation#None"><code>ViewEncapsulation.None</code></a> (أما <a href="api/core/ViewEncapsulation#ShadowDom"><code>ViewEncapsulation.ShadowDom</code></a> و<a href="api/core/ViewEncapsulation#ExperimentalIsolatedShadowDom"><code>ViewEncapsulation.ExperimentalIsolatedShadowDom</code></a> فيتصرفان بشكل مختلف كما سنناقش بعد قليل).</p>
+<p>على سبيل المثال، إذا طُبّقت الدالة <a href="api/animations/query"><code>query()</code></a> (التي سترى المزيد عنها في بقية دليل الرسوم المتحركة) في أعلى شجرة من المكوّنات التي تستخدم تغليف العرض المحاكى، فسيتمكن هذا الاستعلام من تحديد (وبالتالي تحريك) عناصر DOM في أي عمق من الشجرة.</p>
+<p>في المقابل، يغير <a href="api/core/ViewEncapsulation#ShadowDom"><code>ViewEncapsulation.ShadowDom</code></a> و<a href="api/core/ViewEncapsulation#ExperimentalIsolatedShadowDom"><code>ViewEncapsulation.ExperimentalIsolatedShadowDom</code></a> بنية DOM للمكوّن بـ "إخفاء" عناصر DOM داخل عناصر <a href="https://developer.mozilla.org/docs/Web/API/ShadowRoot" target="_blank"><code>ShadowRoot</code></a>. وتمنع هذه التغييرات في DOM فعلًا جزءًا من تنفيذ الرسوم المتحركة من العمل بشكل صحيح، لأنه يعتمد على بنى DOM بسيطة ولا يأخذ عناصر <code>ShadowRoot</code> في الحسبان. لذلك يُنصح بتجنب تطبيق الرسوم المتحركة على العروض التي تتضمن مكوّنات تستخدم تغليف العرض ShadowDom.</p>
+
+  <h2 id="animation-sequence-summary">
+    <a href="#animation-sequence-summary" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ملخص تسلسل الرسوم المتحركة">ملخص تسلسل الرسوم المتحركة</a>
+  </h2>
+  <p>تبدأ دوال Angular لتحريك عدة عناصر بالدالة <a href="api/animations/query"><code>query()</code></a> للعثور على العناصر الداخلية؛ مثل جمع كل الصور داخل <code>&lt;div&gt;</code>.
+أما الدوال المتبقية، <a href="api/animations/stagger"><code>stagger()</code></a> و<a href="api/animations/group"><code>group()</code></a> و<a href="api/animations/sequence"><code>sequence()</code></a>، فتطبّق التحريك المتتالي أو تتيح لك التحكم في كيفية تطبيق خطوات التحريك المتعددة.</p>
+
+  <h2 id="more-on-angular-animations">
+    <a href="#more-on-angular-animations" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المزيد عن رسوم Angular المتحركة">المزيد عن رسوم Angular المتحركة</a>
+  </h2>
+  <p>قد يهمك أيضًا ما يلي:</p>
+
+    <nav class="docs-pill-row">
+      
+    <a class="docs-pill" href="guide/legacy-animations">
+      مقدمة إلى رسوم Angular المتحركة
+    </a>
+    
+    <a class="docs-pill" href="guide/legacy-animations/transition-and-triggers">
+      الانتقالات والمشغّلات
+    </a>
+    
+    <a class="docs-pill" href="guide/legacy-animations/reusable-animations">
+      رسوم متحركة قابلة لإعادة الاستخدام
+    </a>
+    
+    <a class="docs-pill" href="guide/routing/route-transition-animations">
+      رسوم انتقال المسارات المتحركة
+    </a>
+    
+    <a class="docs-pill" href="guide/animations/migration">
+      الترحيل إلى رسوم CSS المتحركة الأصلية
+    </a>
+    
+
+    </nav>
+    

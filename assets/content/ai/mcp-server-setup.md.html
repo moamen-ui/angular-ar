@@ -1,0 +1,182 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">خادم MCP لـ Angular CLI</h1>
+  </div>
+    </header>
+    <p>يتضمن Angular CLI خادم Model Context Protocol (MCP) يمكّن مساعِدي الذكاء الاصطناعي (مثل Cursor و Antigravity و JetBrains AI وغيرها) من التفاعل مباشرة مع Angular CLI. وهو يوفر أدوات لتوليد الشيفرة، وتحليل مساحة العمل (workspace)، وتشغيل عمليات البناء والاختبارات.</p>
+
+    <div class="docs-callout docs-callout-helpful">
+      <h3>التكامل مع مهارات وكلاء الذكاء الاصطناعي لـ Angular</h3>
+      <p>إذا كانت بيئتك المضيفة تدعم مهارات الوكلاء (Agent Skills) المخصصة (مثل Antigravity)، فيمكنك الجمع بين خادم MCP لـ Angular CLI و<a href="https://angular.dev/ai/agent-skills" target="_blank">مهارات Angular للذكاء الاصطناعي</a> الرسمية. فبينما تزوّد المهارات الوكيل بإرشادات معمّقة على مستوى التعليمات ومعايير لكتابة الشيفرة، يوفر خادم MCP أدوات التنفيذ (مثل التصريف وتشغيل الاختبارات وتحليل مساحات العمل) لتطبيق تلك الإرشادات، مما ينتج وكيل تطوير متكاملًا وقويًا.</p>
+
+    </div>
+    
+  <h2 id="get-started">
+    <a href="#get-started" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ابدأ">ابدأ</a>
+  </h2>
+  <p>لاستخدام خادم MCP، اضبط بيئتك المضيفة (بيئة التطوير المتكاملة IDE أو CLI) لتشغيل <code>npx @angular/cli mcp</code>.</p>
+<div class="docs-tab-group" style="display: none;">
+      <div class="docs-tab" label="Antigravity IDE">
+      <p>أنشئ ملفًا باسم <code>.antigravity/mcp.json</code> في جذر مشروعك:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "mcpServers"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "angular-cli"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "command"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"npx"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "args"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"-y"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"@angular/cli"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"mcp"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+    </div><div class="docs-tab" label="Cursor">
+      <p>أنشئ <code>.cursor/mcp.json</code> في جذر المشروع (أو على المستوى العام في <code>~/.cursor/mcp.json</code>):</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "mcpServers"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "angular-cli"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "command"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"npx"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "args"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"-y"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"@angular/cli"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"mcp"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+    </div><div class="docs-tab" label="VS Code">
+      <p>أنشئ <code>.vscode/mcp.json</code>:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "servers"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "angular-cli"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "command"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"npx"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">      "args"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"-y"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"@angular/cli"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"mcp"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+    </div>
+    </div>
+  <h2 id="available-tools-default">
+    <a href="#available-tools-default" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الأدوات المتاحة (الافتراضية)">الأدوات المتاحة (الافتراضية)</a>
+  </h2>
+  <p>عند تفعيل خادم MCP، يتاح لوكلاء الذكاء الاصطناعي استخدام الأدوات التالية:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الاسم</th>
+<th align="left">الوصف</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>ai_tutor</code></td>
+<td align="left">تشغّل معلّم Angular تفاعليًا مدعومًا بالذكاء الاصطناعي.</td>
+</tr>
+<tr>
+<td align="left"><code>devserver_start</code></td>
+<td align="left">تشغّل خادم تطوير (<code>ng serve</code>) بشكل غير متزامن. وتعود فورًا.</td>
+</tr>
+<tr>
+<td align="left"><code>devserver_stop</code></td>
+<td align="left">توقف خادم التطوير.</td>
+</tr>
+<tr>
+<td align="left"><code>devserver_wait_for_build</code></td>
+<td align="left">تُرجع سجلات أحدث عملية بناء في خادم تطوير قيد التشغيل.</td>
+</tr>
+<tr>
+<td align="left"><code>get_best_practices</code></td>
+<td align="left">تسترجع دليل أفضل ممارسات Angular (وهو ضروري للمكوّنات المستقلة والنماذج محددة الأنواع وغيرها).</td>
+</tr>
+<tr>
+<td align="left"><code>list_projects</code></td>
+<td align="left">تسرد جميع التطبيقات والمكتبات في مساحة العمل بقراءة <code>angular.json</code>.</td>
+</tr>
+<tr>
+<td align="left"><code>onpush_zoneless_migration</code></td>
+<td align="left">تحلّل الشيفرة وتقدّم خطة لترحيلها إلى كشف التغييرات <code>OnPush</code> (وهو شرط مسبق للعمل بدون Zone (zoneless)).</td>
+</tr>
+<tr>
+<td align="left"><code>run_target</code></td>
+<td align="left">تنفّذ هدفًا مُهيّأً (مثل البناء أو الاختبار أو الفحص أو e2e أو النشر).</td>
+</tr>
+<tr>
+<td align="left"><code>search_documentation</code></td>
+<td align="left">تبحث في التوثيق الرسمي على <code>https://angular.dev</code>.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h2 id="common-workflows">
+    <a href="#common-workflows" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مسارات العمل الشائعة">مسارات العمل الشائعة</a>
+  </h2>
+  <p>توضّح مسارات العمل هذه كيف ينسّق مساعدو الذكاء الاصطناعي بين أدوات MCP المختلفة لإنجاز مهام التطوير المعقدة تلقائيًا.</p>
+
+  <h3 id="1-performance-tuning-zoneless--onpush-migration">
+    <a href="#1-performance-tuning-zoneless--onpush-migration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى 1. ضبط الأداء: الترحيل إلى العمل بدون Zone و OnPush">1. ضبط الأداء: الترحيل إلى العمل بدون Zone و OnPush</a>
+  </h3>
+  <p>يحسّن وكيل الذكاء الاصطناعي أداء كشف التغييرات (change detection) ويرحّل المكوّنات (components) إلى حالة جاهزة للعمل بدون Zone.</p>
+
+    <ol class="docs-ordered-list">
+      <li><strong>استكشاف مساحة العمل</strong>: يستدعي الوكيل <code>list_projects</code> لتحديد موقع المكوّنات والمشاريع وإعدادات الأنماط والاختبارات في مساحة العمل.</li>
+<li><strong>التحديث بمخططات التوليد (شرط مسبق)</strong>: يشغّل الوكيل أي عمليات ترحيل (migration) مسبقة للإشارات باستخدام أوامر <code>ng generate</code> القياسية (مثل مُدخلات الإشارات واستعلامات الإشارات).</li>
+<li><strong>تخطيط الترحيل</strong>: يستدعي الوكيل <code>onpush_zoneless_migration</code> بالمسار المطلق للمجلد أو ملف المكوّن.</li>
+<li><strong>تطبيق التغييرات</strong>: يطبّق الوكيل تلقائيًا على قاعدة الشيفرة التغيير الوحيد القابل للتنفيذ الذي تُرجعه الأداة.</li>
+<li><strong>التحقق من التغييرات</strong>: يشغّل الوكيل اختبارات الوحدة باستدعاء <code>run_target</code> مع ضبط معامل الهدف على <code>&quot;test&quot;</code>.</li>
+<li><strong>التكرار</strong>: يستدعي الوكيل <code>onpush_zoneless_migration</code> مجددًا للحصول على الخطوة التالية، ويكرر ذلك حتى تشير الأداة إلى اكتمال الترحيل.</li>
+
+    </ol>
+    
+  <h3 id="2-feature-development--tdd-loop">
+    <a href="#2-feature-development--tdd-loop" class="docs-anchor" tabindex="-1" aria-label="رابط إلى 2. تطوير الميزات وحلقة TDD">2. تطوير الميزات وحلقة TDD</a>
+  </h3>
+  <p>يؤتمت وكيل الذكاء الاصطناعي البحث والتنفيذ والتحقق عند تطوير ميزات جديدة.</p>
+
+    <ol class="docs-ordered-list">
+      <li><strong>البحث في الواجهات والصيغ</strong>: يستخدم الوكيل <code>search_documentation</code> للبحث عن واجهات Angular أو قواعد الصياغة (مثل خيارات كتلة <code>@defer</code>).</li>
+<li><strong>تحميل معايير كتابة الشيفرة</strong>: يستدعي الوكيل <code>get_best_practices</code> بمسار مساحة العمل لتحميل قواعد كتابة الشيفرة المتوافقة مع إصدار Angular.</li>
+<li><strong>تشغيل خادم التطوير المحلي</strong>: يشغّل الوكيل خادمًا في الخلفية باستدعاء <code>devserver_start</code>.</li>
+<li><strong>مراقبة البناء</strong>: يستخدم الوكيل <code>devserver_wait_for_build</code> لمتابعة سجلات البناء والتأكد من نجاح التصريف أثناء تعديله الشيفرة.</li>
+<li><strong>كتابة الاختبارات وتنفيذها</strong>: يحدد الوكيل إطار الاختبار في المشروع (مثل Jasmine أو Jest أو Vitest) عبر <code>list_projects</code>، ثم يكتب ملف الاختبار المقابل، ويشغّل الاختبارات باستخدام <code>run_target</code> مع <code>&quot;test&quot;</code>.</li>
+<li><strong>إيقاف خادم التطوير</strong>: عند الانتهاء، يوقف الوكيل خادم التطوير النشط باستدعاء <code>devserver_stop</code>.</li>
+
+    </ol>
+    
+  <h3 id="3-developer-onboarding-and-learning">
+    <a href="#3-developer-onboarding-and-learning" class="docs-anchor" tabindex="-1" aria-label="رابط إلى 3. تهيئة المطورين الجدد وتعلّمهم">3. تهيئة المطورين الجدد وتعلّمهم</a>
+  </h3>
+  <p>يرشد وكيل الذكاء الاصطناعي المطوّر خلال مفاهيم Angular في بيئة تجريبية تفاعلية.</p>
+
+    <ol class="docs-ordered-list">
+      <li><strong>استكشاف المشاريع</strong>: يستدعي الوكيل <code>list_projects</code> لفحص مساحة العمل وتحديد بنية قاعدة الشيفرة.</li>
+<li><strong>تشغيل المعلّم</strong>: يشغّل الوكيل <code>ai_tutor</code> لتحميل تعليمات المنهج والشخصية وإرشادات التعليم.</li>
+<li><strong>اتباع المنهج</strong>: يرشد الوكيل المستخدم خلال المنهج، شارحًا المفاهيم وموجّهًا إياه إلى المكوّنات التي عليه بناؤها أو تعديلها.</li>
+<li><strong>التنفيذ والتحقق</strong>: يساعد الوكيل في كتابة شيفرة البيئة التجريبية ويتحقق من التغييرات باستخدام <code>run_target</code> مع <code>&quot;test&quot;</code> أو <code>&quot;build&quot;</code>.</li>
+
+    </ol>
+    
+  <h2 id="command-options">
+    <a href="#command-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خيارات الأمر">خيارات الأمر</a>
+  </h2>
+  <p>يمكنك تمرير وسائط إلى خادم MCP في مصفوفة <code>args</code> ضمن إعداداتك:</p>
+
+  <ul class="docs-list">
+    <li><code>--read-only</code>: لا يسجّل إلا الأدوات التي لا تعدّل المشروع.</li>
+<li><code>--local-only</code>: لا يسجّل إلا الأدوات التي لا تتطلب اتصالًا بالإنترنت.</li>
+
+  </ul>
+  <p>مثال على وضع القراءة فقط:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"args"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"-y"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"@angular/cli"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"mcp"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"--read-only"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]</span></span></code></pre>
+  </div>

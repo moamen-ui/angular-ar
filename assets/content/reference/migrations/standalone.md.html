@@ -1,0 +1,271 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">ترحيل مشروع Angular قائم إلى النمط المستقل</h1>
+  </div>
+    </header>
+    <p>توفّر <strong>المكوّنات المستقلة (standalone components)</strong> طريقة مبسّطة لبناء تطبيقات Angular. وتهدف المكوّنات والموجّهات (directives) والأنابيب (pipes) المستقلة إلى تسهيل تجربة الكتابة بتقليل الحاجة إلى <a href="api/core/NgModule"><code>NgModule</code></a>. ويمكن للتطبيقات القائمة تبنّي النمط المستقل الجديد اختياريًا وتدريجيًا دون أي تغييرات غير متوافقة.</p>
+
+    <div class="docs-video-container">
+      <a
+        class="docs-video-facade"
+        href="https://www.youtube.com/watch?v=x5PZwb4XurU&autoplay=1"
+        target="_blank"
+        rel="noopener"
+        aria-label="تشغيل الفيديو: بدء استخدام المكوّنات المستقلة"
+        data-video-src="https://www.youtube.com/embed/x5PZwb4XurU"
+        data-video-title="بدء استخدام المكوّنات المستقلة"
+      >
+        <img class="docs-video-thumbnail" src="https://i.ytimg.com/vi/x5PZwb4XurU/maxresdefault.jpg" alt="" loading="lazy" />
+        <span class="docs-video-play-button" aria-hidden="true">
+          <svg viewBox="0 0 68 48" width="68" height="48">
+            <path
+              class="docs-video-play-button-bg"
+              d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z"
+            />
+            <path d="M45 24 27 14v20z" fill="#fff" />
+          </svg>
+        </span>
+      </a>
+    </div>
+    <p>يساعد مخطط التوليد (schematic) هذا على تحويل المكوّنات والموجّهات والأنابيب في المشاريع القائمة إلى مستقلة. ويهدف إلى تحويل أكبر قدر ممكن من الشيفرة تلقائيًا، لكنه قد يتطلب بعض الإصلاحات اليدوية من صاحب المشروع.</p>
+<p>شغّل المخطط بالأمر التالي:</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @angular/core:standalone</span></span></code></pre>
+  </div>
+  <h2 id="before-updating">
+    <a href="#before-updating" class="docs-anchor" tabindex="-1" aria-label="رابط إلى قبل التحديث">قبل التحديث</a>
+  </h2>
+  <p>قبل استخدام المخطط، تأكد من أن المشروع:</p>
+
+    <ol class="docs-ordered-list">
+      <li>يستخدم Angular 15.2.0 أو أحدث.</li>
+<li>يُبنى دون أي أخطاء ترجمة برمجية (compile).</li>
+<li>على فرع Git نظيف وقد حُفظ كل العمل.</li>
+
+    </ol>
+    
+  <h2 id="schematic-options">
+    <a href="#schematic-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خيارات المخطط">خيارات المخطط</a>
+  </h2>
+  
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الخيار</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left"><code>mode</code></td>
+<td align="left">التحويل المراد تنفيذه. انظر <a href="#migration-modes">أوضاع الترحيل</a> أدناه للاطلاع على تفاصيل الخيارات المتاحة.</td>
+</tr>
+<tr>
+<td align="left"><code>path</code></td>
+<td align="left">المسار المراد ترحيله، نسبةً إلى جذر المشروع. يمكنك استخدام هذا الخيار لترحيل أقسام من مشروعك على نحو تدريجي.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h2 id="migrations-steps">
+    <a href="#migrations-steps" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خطوات الترحيل">خطوات الترحيل</a>
+  </h2>
+  <p>تتكون عملية الترحيل (migration) من ثلاث خطوات. وسيتعين عليك تشغيلها عدة مرات والتحقق يدويًا من أن المشروع يُبنى ويعمل كما هو متوقع.</p>
+
+      <div class="docs-alert docs-alert-note">
+        <p><strong>ملاحظة:</strong> مع أن المخطط يستطيع تحديث معظم الشيفرة تلقائيًا، فإن بعض الحالات الخاصة تتطلب تدخّل المطوّر.
+لذا ينبغي أن تخطط لإجراء إصلاحات يدوية بعد كل خطوة من الترحيل. كما أن الشيفرة الجديدة التي يولّدها المخطط قد لا تطابق قواعد تنسيق شيفرتك.</p>
+      </div>
+      <p>شغّل الترحيل بالترتيب المذكور أدناه، مع التحقق من أن شيفرتك تُبنى وتعمل بين كل خطوة وأخرى:</p>
+
+    <ol class="docs-ordered-list">
+      <li>شغّل <code>ng g @angular/core:standalone</code> واختر "Convert all components, directives and pipes to standalone"</li>
+<li>شغّل <code>ng g @angular/core:standalone</code> واختر "Remove unnecessary NgModule classes"</li>
+<li>شغّل <code>ng g @angular/core:standalone</code> واختر "Bootstrap the application using standalone APIs"</li>
+<li>شغّل فحوصات التدقيق والتنسيق، وأصلح أي إخفاقات، ثم أودع النتيجة (commit)</li>
+
+    </ol>
+    
+  <h2 id="after-the-migration">
+    <a href="#after-the-migration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى بعد الترحيل">بعد الترحيل</a>
+  </h2>
+  <p><span class="docs-emoji">تهانينا، لقد حُوّل تطبيقك إلى النمط المستقل 🎉. وهذه بعض خطوات المتابعة الاختيارية التي قد ترغب في تنفيذها الآن:</span></p>
+
+  <ul class="docs-list">
+    <li>ابحث عن أي تصريحات <a href="api/core/NgModule"><code>NgModule</code></a> متبقية وأزلها: بما أن <a href="#remove-unnecessary-ngmodules">خطوة "Remove unnecessary NgModules"</a> لا تستطيع إزالة جميع الوحدات تلقائيًا، فقد تضطر إلى إزالة التصريحات المتبقية يدويًا.</li>
+<li>شغّل اختبارات الوحدة في المشروع وأصلح أي إخفاقات.</li>
+<li>شغّل أي أدوات تنسيق للشيفرة، إذا كان المشروع يستخدم التنسيق التلقائي.</li>
+<li>شغّل أي أدوات تدقيق في مشروعك وأصلح التحذيرات الجديدة. تدعم بعض أدوات التدقيق الخيار <code>--fix</code> الذي قد يعالج بعض تحذيراتك تلقائيًا.</li>
+
+  </ul>
+  
+  <h2 id="migration-modes">
+    <a href="#migration-modes" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أوضاع الترحيل">أوضاع الترحيل</a>
+  </h2>
+  <p>للترحيل الأوضاع التالية:</p>
+
+    <ol class="docs-ordered-list">
+      <li>تحويل التصريحات إلى مستقلة.</li>
+<li>إزالة NgModules غير الضرورية.</li>
+<li>التبديل إلى واجهة الإقلاع (bootstrapping) المستقلة.
+وينبغي أن تشغّل عمليات الترحيل هذه بالترتيب المذكور.</li>
+
+    </ol>
+    
+  <h3 id="convert-declarations-to-standalone">
+    <a href="#convert-declarations-to-standalone" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تحويل التصريحات إلى مستقلة">تحويل التصريحات إلى مستقلة</a>
+  </h3>
+  <p>في هذا الوضع، يحوّل الترحيل جميع المكوّنات والموجّهات والأنابيب إلى مستقلة، وذلك بإزالة <code>standalone: false</code> وإضافة التبعيات (dependencies) إلى مصفوفة <code>imports</code> الخاصة بها.</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> يتجاهل المخطط في هذه الخطوة وحدات NgModules التي تُقلع مكوّنًا، لأنها على الأرجح وحدات جذرية يستخدمها <code>bootstrapModule</code> لا <a href="api/platform-browser/bootstrapApplication"><code>bootstrapApplication</code></a> المتوافق مع النمط المستقل. ويحوّل المخطط هذه التصريحات تلقائيًا ضمن خطوة <a href="#switch-to-standalone-bootstrapping-api">"التبديل إلى واجهة الإقلاع المستقلة"</a>.</p>
+      </div>
+      <p><strong>قبل:</strong></p>
+<div class="docs-code" header="shared.module.ts">
+    <div class="docs-code-header"><h3>shared.module.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/NgModule">NgModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  imports: [</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/common/CommonModule">CommonModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  declarations: [Greeter],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  exports: [Greeter],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> SharedModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div><div class="docs-code" header="greeter.ts">
+    <div class="docs-code-header"><h3>greeter.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'greeter'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> *<a href="api/common/NgIf">ngIf</a></span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"showGreeting"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Hello&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  standalone: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Greeter</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  showGreeting</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p><strong>بعد:</strong></p>
+<div class="docs-code" header="shared.module.ts">
+    <div class="docs-code-header"><h3>shared.module.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/NgModule">NgModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  imports: [</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/common/CommonModule">CommonModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, Greeter],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  exports: [Greeter],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> SharedModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div><div class="docs-code" header="greeter.ts">
+    <div class="docs-code-header"><h3>greeter.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'greeter'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> *<a href="api/common/NgIf">ngIf</a></span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"showGreeting"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Hello&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  imports: [</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/common/NgIf">NgIf</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Greeter</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  showGreeting</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h3 id="remove-unnecessary-ngmodules">
+    <a href="#remove-unnecessary-ngmodules" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إزالة NgModules غير الضرورية">إزالة NgModules غير الضرورية</a>
+  </h3>
+  <p>بعد تحويل جميع التصريحات إلى مستقلة، يمكن إزالة كثير من NgModules بأمان. وتحذف هذه الخطوة تصريحات تلك الوحدات وأكبر عدد ممكن من المراجع المقابلة لها. وإذا تعذّر على الترحيل حذف مرجع تلقائيًا، فإنه يترك تعليق TODO التالي لتتمكن من حذف NgModule يدويًا:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* TODO(standalone-migration): clean up removed NgModule reference manually */</span></span></code></pre>
+  </div><p>يَعدّ الترحيل الوحدة آمنة للإزالة إذا كانت:</p>
+
+  <ul class="docs-list">
+    <li>لا تحتوي على <code>declarations</code>.</li>
+<li>لا تحتوي على <code>providers</code>.</li>
+<li>لا تحتوي على مكوّنات <code>bootstrap</code>.</li>
+<li>لا تحتوي على <code>imports</code> تشير إلى رمز <a href="api/core/ModuleWithProviders"><code>ModuleWithProviders</code></a> أو إلى وحدة لا يمكن إزالتها.</li>
+<li>لا تحتوي على أعضاء صنف. وتُتجاهل الدوال البانية الفارغة.</li>
+
+  </ul>
+  <p><strong>قبل:</strong></p>
+<div class="docs-code" header="importer.module.ts">
+    <div class="docs-code-header"><h3>importer.module.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/NgModule">NgModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  imports: [FooComponent, BarPipe],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  exports: [FooComponent, BarPipe],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ImporterModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div><p><strong>بعد:</strong></p>
+<div class="docs-code" header="importer.module.ts">
+    <div class="docs-code-header"><h3>importer.module.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Does not exist!</span></span></code></pre>
+  </div>
+  <h3 id="switch-to-standalone-bootstrapping-api">
+    <a href="#switch-to-standalone-bootstrapping-api" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التبديل إلى واجهة الإقلاع المستقلة">التبديل إلى واجهة الإقلاع المستقلة</a>
+  </h3>
+  <p>تحوّل هذه الخطوة أي استخدامات لـ <code>bootstrapModule</code> إلى <a href="api/platform-browser/bootstrapApplication"><code>bootstrapApplication</code></a> الجديدة القائمة على النمط المستقل. كما تزيل <code>standalone: false</code> من المكوّن الجذر وتحذف NgModule الجذرية. وإذا كانت للوحدة الجذرية أي <code>providers</code> أو <code>imports</code>، يحاول الترحيل نسخ أكبر قدر ممكن من هذا الإعداد إلى استدعاء الإقلاع الجديد.</p>
+<p><strong>قبل:</strong></p>
+<div class="docs-code" header="./app/app.module.ts">
+    <div class="docs-code-header"><h3>./app/app.module.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/NgModule">NgModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {App} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> './app'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/NgModule">NgModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  declarations: [App],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  bootstrap: [App],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AppModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div><div class="docs-code" header="./app/app.ts">
+    <div class="docs-code-header"><h3>./app/app.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'hello'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  standalone: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> App</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div><div class="docs-code" header="./main.ts">
+    <div class="docs-code-header"><h3>./main.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/platform-browser/platformBrowser">platformBrowser</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/platform-browser'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {AppModule} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> './app/app.module'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/platform-browser/platformBrowser">platformBrowser</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  .</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">bootstrapModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(AppModule)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  .</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">catch</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">((</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">e</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">error</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(e));</span></span></code></pre>
+  </div><p><strong>بعد:</strong></p>
+<div class="docs-code" header="./app/app.module.ts">
+    <div class="docs-code-header"><h3>./app/app.module.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Does not exist!</span></span></code></pre>
+  </div><div class="docs-code" header="./app/app.ts">
+    <div class="docs-code-header"><h3>./app/app.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'hello'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> App</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div><div class="docs-code" header="./main.ts">
+    <div class="docs-code-header"><h3>./main.ts</h3></div>
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/platform-browser'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {App} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> './app/app'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(App).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">catch</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">((</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">e</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">error</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(e));</span></span></code></pre>
+  </div>
+  <h2 id="common-problems">
+    <a href="#common-problems" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مشكلات شائعة">مشكلات شائعة</a>
+  </h2>
+  <p>من المشكلات الشائعة التي قد تمنع المخطط من العمل على نحو صحيح:</p>
+
+  <ul class="docs-list">
+    <li>أخطاء الترجمة البرمجية - إذا كان المشروع يحوي أخطاء ترجمة، فلن يتمكن Angular من تحليله وترحيله على نحو صحيح.</li>
+<li>ملفات غير مضمّنة في tsconfig - يحدد المخطط الملفات المراد ترحيلها بتحليل ملفات <code>tsconfig.json</code> في مشروعك. ويستبعد أي ملفات لا يشملها tsconfig.</li>
+<li>شيفرة لا يمكن تحليلها ثابتًا - يستخدم المخطط التحليل الثابت لفهم شيفرتك وتحديد مواضع التغيير. وقد يتخطى الترحيل أي أصناف ذات بيانات وصفية (metadata) لا يمكن تحليلها ثابتًا وقت البناء.</li>
+
+  </ul>
+  
+  <h2 id="limitations">
+    <a href="#limitations" class="docs-anchor" tabindex="-1" aria-label="رابط إلى القيود">القيود</a>
+  </h2>
+  <p>نظرًا إلى حجم الترحيل وتعقيده، توجد بعض الحالات التي لا يستطيع المخطط التعامل معها:</p>
+
+  <ul class="docs-list">
+    <li>لأن اختبارات الوحدة لا تُترجم مسبقًا (ahead-of-time أو AoT)، فقد لا تكون <code>imports</code> المضافة إلى المكوّنات في اختبارات الوحدة صحيحة تمامًا.</li>
+<li>يعتمد المخطط على الاستدعاءات المباشرة لواجهات Angular البرمجية. ولا يستطيع التعرّف على الأغلفة المخصصة حول واجهات Angular. فمثلًا، إذا عرّفت دالة مخصصة <code>customConfigureTestModule</code> تغلّف <a href="api/core/testing/TestBed#configureTestingModule"><code>TestBed.configureTestingModule</code></a>، فقد لا يُتعرَّف على المكوّنات التي تصرّح عنها.</li>
+
+  </ul>
+  

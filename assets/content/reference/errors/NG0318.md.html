@@ -1,0 +1,30 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">قيمة غير صالحة في ربط خاصية تنسيق</h1>
+  </div>
+    </header>
+    <p>اكتشف Angular قيمة من نوع غير مدعوم في ربط (binding) خاصية تنسيق. يمكن أن يحدث هذا في
+ربط منفرد مثل <code>[style.width]</code> أو في خاصية ضمن خريطة <code>[style]</code>.</p>
+<p>تقبل قيم خصائص التنسيق السلاسل النصية، والأرقام، وكائنات <a href="api/platform-browser/SafeValue"><code>SafeValue</code></a> الخاصة بالتنسيق، و<code>null</code>، و<code>undefined</code>.
+أما القيم الأخرى، بما فيها كائنات <a href="api/platform-browser/SafeValue"><code>SafeValue</code></a> المنشأة لسياق أمني لا يخص التنسيق، فتُنتج هذا
+التحذير في وضع التطوير.</p>
+<p>على سبيل المثال، يمرّر الربط التالي قيمة منطقية بدلًا من قيمة CSS:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [style.display]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"isVisible"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div>
+  <h2 id="debugging-the-error">
+    <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تصحيح الخطأ">تصحيح الخطأ</a>
+  </h2>
+  <p>استخدم اسم الخاصية (property) وقيمتها الواردين في رسالة الخطأ لتحديد موضع الربط. حوّل القيمة إلى
+سلسلة CSS صالحة أو رقم، أو استخدم <code>null</code> أو <code>undefined</code> لإزالة التنسيق.</p>
+<p>عند استخدام لاحقة وحدة مثل <code>[style.width.px]</code>، اربط الجزء العددي من القيمة:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [style.width.px]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"width"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
+  </div><p>لا تمرّر <a href="api/platform-browser/SafeValue"><code>SafeValue</code></a> منشأة لسياق أمني آخر، مثل HTML الموثوق، إلى ربط خاصية
+تنسيق.</p>

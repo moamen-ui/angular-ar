@@ -1,0 +1,72 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">لا يستطيع NgModel في المكوّن الابن الوصول إلى نموذج الأب</h1>
+  </div>
+    </header>
+    <p>يصدر هذا التحذير عندما يوضع <a href="api/forms/NgModel"><code>ngModel</code></a> (أو أي عنصر تحكم (control) في النماذج المعتمدة على القالب (template-driven forms)) داخل
+مكوّن (component) ابن يستضيف مكوّنه الأب موجّه نموذج (<a href="api/forms/NgForm"><code>NgForm</code></a> أو
+<a href="api/forms/FormGroupDirective"><code>FormGroupDirective</code></a>)، لكن عنصر التحكم لا يستطيع التسجيل في ذلك النموذج (form).</p>
+<p>السبب الجذري أن <a href="api/forms/NgModel"><code>NgModel</code></a> يحقن (inject) <a href="api/forms/ControlContainer"><code>ControlContainer</code></a> باستخدام <a href="api/core/Host"><code>@Host()</code></a>، مما يمنع
+الحاقن (injector) من تجاوز حدود المكوّن. فموجّه (directive) النموذج في قالب (template) المكوّن الأب
+غير مرئي لـ <a href="api/forms/NgModel"><code>NgModel</code></a> في قالب الابن.</p>
+<p>ونتيجةً لذلك، تعمل عناصر التحكم في الابن بصمت بوصفها مستقلة (standalone)، فلا تشارك في
+قيمة نموذج الأب أو صلاحيته أو حالة إرساله.</p>
+
+  <h2 id="fixing-the-warning">
+    <a href="#fixing-the-warning" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إصلاح التحذير">إصلاح التحذير</a>
+  </h2>
+  
+  <h3 id="option-1-bridge-the-controlcontainer-with-viewproviders">
+    <a href="#option-1-bridge-the-controlcontainer-with-viewproviders" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الخيار 1: ربط ControlContainer عبر viewProviders">الخيار 1: ربط <code>ControlContainer</code> عبر <code>viewProviders</code></a>
+  </h3>
+  <p>أضف <code>viewProviders</code> إلى المكوّن الابن كي يعيد تصدير نموذج الأب إلى عرضه (view) الخاص.
+استخدم الصنف (class) نفسه الذي يذكره التحذير: <a href="api/forms/NgForm"><code>NgForm</code></a> للنماذج المعتمدة على القالب (<code>&lt;form&gt;</code>)، أو
+<a href="api/forms/FormGroupDirective"><code>FormGroupDirective</code></a> للنماذج التفاعلية (reactive forms) (<code>[formGroup]</code>):</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Parent uses a template-driven form: &lt;form&gt; ... &lt;app-child&gt; &lt;/form&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/ControlContainer">ControlContainer</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/NgForm">NgForm</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-child'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"email"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [(<a href="api/forms/NgModel">ngModel</a>)]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"email"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  viewProviders: [{provide: </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/ControlContainer">ControlContainer</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, useExisting: </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/NgForm">NgForm</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  email</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Parent uses a reactive form: &lt;div [formGroup]="myGroup"&gt; ... &lt;app-child&gt; &lt;/div&gt;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/ControlContainer">ControlContainer</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/FormGroupDirective">FormGroupDirective</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app-child'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"email"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [(<a href="api/forms/NgModel">ngModel</a>)]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"email"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  viewProviders: [{provide: </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/ControlContainer">ControlContainer</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, useExisting: </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/FormGroupDirective">FormGroupDirective</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  email</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>وعندئذٍ يرى نموذج الأب عناصر التحكم في الابن ويتحقق منها بشكل طبيعي.</p>
+
+  <h3 id="option-2-mark-the-control-as-standalone">
+    <a href="#option-2-mark-the-control-as-standalone" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الخيار 2: تعليم عنصر التحكم بوصفه مستقلًا">الخيار 2: تعليم عنصر التحكم بوصفه مستقلًا</a>
+  </h3>
+  <p>إذا كانت عناصر التحكم في الابن يجب أن تكون فعلًا مستقلة عن نموذج الأب، فاستثنها منه صراحةً:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"email"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [(</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/NgModel">ngModel</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">)]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"email"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [ngModelOptions]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"{standalone: true}"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div>
+  <h2 id="debugging-the-warning">
+    <a href="#debugging-the-warning" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تصحيح التحذير">تصحيح التحذير</a>
+  </h2>
+  <p>تتضمن رسالة التحذير رمز الخطأ <code>NG01354</code>. استخدم مكدس الاستدعاءات لتحديد أي
+<a href="api/forms/NgModel"><code>ngModel</code></a> أطلقه. تحقق مما إذا كان المكوّن الذي يملك وسم <code>&lt;form&gt;</code> هو المكوّن
+نفسه الذي يملك مُدخل <a href="api/forms/NgModel"><code>ngModel</code></a>، فإن اختلفا فطبّق أحد الخيارين أعلاه.</p>

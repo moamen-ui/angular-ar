@@ -1,0 +1,103 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">استراتيجيات تحميل المسارات</h1>
+  </div>
+    </header>
+    <p>فهم كيفية تحميل المسارات والمكوّنات ومتى يحدث ذلك في توجيه Angular أمر أساسي لبناء تطبيقات ويب سريعة الاستجابة. يقدم Angular استراتيجيتين رئيسيتين للتحكم في سلوك التحميل:</p>
+
+    <ol class="docs-ordered-list">
+      <li><strong>التحميل المباشر (Eagerly loaded)</strong>: المسارات والمكوّنات التي تُحمَّل فورًا</li>
+<li><strong>التحميل الكسول (Lazily loaded)</strong>: المسارات والمكوّنات التي لا تُحمَّل إلا عند الحاجة</li>
+
+    </ol>
+    <p>ولكل منهما مزايا مميزة تناسب سيناريوهات مختلفة.</p>
+
+  <h2 id="eagerly-loaded-components">
+    <a href="#eagerly-loaded-components" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المكوّنات المحمَّلة مباشرةً">المكوّنات المحمَّلة مباشرةً</a>
+  </h2>
+  <p>عندما تعرّف مسارًا باستخدام الخاصية <a href="api/router/Route#component"><code>component</code></a>، يُحمَّل المكوّن المشار إليه مباشرةً ضمن حزمة JavaScript نفسها التي تضم إعداد المسارات.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/Routes">Routes</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/router'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {HomePage} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> './components/home/home-page'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {LoginPage} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> './components/auth/login-page'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> routes</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/Routes">Routes</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // HomePage and LoginPage are both directly referenced in this config,</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // so their code is eagerly included in the same JavaScript bundle as this file.</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    component: HomePage,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'login'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    component: LoginPage,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
+  </div><p>يعني تحميل مكوّنات المسارات مباشرةً بهذه الطريقة أن على المتصفح تنزيل كل شيفرة JavaScript لهذه المكوّنات وتحليلها ضمن التحميل الأولي للصفحة، لكن المكوّنات تكون متاحة لـ Angular فورًا.</p>
+<p>ومع أن تضمين مزيد من JavaScript في التحميل الأولي للصفحة يبطئ هذا التحميل، فإنه قد يؤدي إلى انتقالات أكثر سلاسة أثناء تنقل المستخدم داخل التطبيق.</p>
+
+  <h2 id="lazily-loaded-components-and-routes">
+    <a href="#lazily-loaded-components-and-routes" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المكوّنات والمسارات المحمَّلة تحميلًا كسولًا">المكوّنات والمسارات المحمَّلة تحميلًا كسولًا</a>
+  </h2>
+  <p>يمكنك استخدام الخاصية <a href="api/router/Route#loadComponent"><code>loadComponent</code></a> لتحميل JavaScript الخاص بمكوّن تحميلًا كسولًا في اللحظة التي يصبح فيها ذلك المسار نشطًا. أما الخاصية <a href="api/router/Route#loadChildren"><code>loadChildren</code></a> فتحمّل المسارات الفرعية تحميلًا كسولًا أثناء مطابقة المسارات.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/Routes">Routes</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/router'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> routes</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/Routes">Routes</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'login'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    loadComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./components/auth/login-page'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'admin'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    loadComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./admin/admin.component'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    loadChildren</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./admin/admin.routes'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
+  </div><p>تقبل الخاصيتان <a href="api/router/Route#loadComponent"><code>loadComponent</code></a> و<a href="api/router/Route#loadChildren"><code>loadChildren</code></a> دالة تحميل (loader) تُرجع <code>Promise</code> يُنجَز بمكوّن Angular أو بمجموعة من المسارات على الترتيب. وفي معظم الحالات، تستخدم هذه الدالة <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import" target="_blank">واجهة الاستيراد الديناميكي في JavaScript</a> القياسية. غير أنه يمكنك استخدام أي دالة تحميل غير متزامنة.</p>
+<p>إذا كان الملف المحمَّل تحميلًا كسولًا يستخدم تصديرًا من نوع <code>default</code>، فيمكنك إرجاع الوعد الناتج من <code>import()</code> مباشرةً دون استدعاء <code>.then</code> إضافي لاختيار الصنف المصدَّر.</p>
+<p>يمكن للتحميل الكسول للمسارات أن يحسّن سرعة تحميل تطبيق Angular الخاص بك تحسينًا كبيرًا بإزالة أجزاء كبيرة من JavaScript من الحزمة الأولية. وتُبنى هذه الأجزاء من شيفرتك في «قطع» (chunks) JavaScript منفصلة لا يطلبها الموجِّه إلا عندما يزور المستخدم المسار المقابل.</p>
+
+  <h2 id="injection-context-lazy-loading">
+    <a href="#injection-context-lazy-loading" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحميل الكسول ضمن سياق الحقن">التحميل الكسول ضمن سياق الحقن</a>
+  </h2>
+  <p>ينفّذ الموجِّه (Router) كلًا من <a href="api/router/Route#loadComponent"><code>loadComponent</code></a> و<a href="api/router/Route#loadChildren"><code>loadChildren</code></a> ضمن <strong>سياق الحقن (injection context) للمسار الحالي</strong>، مما يتيح لك استدعاء <a href="api/core/inject"><code>inject</code></a> داخل دوال التحميل هذه للوصول إلى المزوّدات المعلنة على ذلك المسار، أو الموروثة من المسارات الأب عبر حقن التبعيات الهرمي، أو المتاحة على مستوى التطبيق كله. ويتيح ذلك تحميلًا كسولًا يراعي السياق.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/Routes">Routes</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/router'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {FeatureFlags} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> './feature-flags'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> routes</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/Routes">Routes</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'dashboard'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // Runs inside the route's injection context</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    loadComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> flags</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(FeatureFlags);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> flags.isPremium</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        ?</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./dashboard/premium-dashboard'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        :</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./dashboard/basic-dashboard'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
+  </div>
+  <h2 id="should-i-use-an-eager-or-a-lazy-route">
+    <a href="#should-i-use-an-eager-or-a-lazy-route" class="docs-anchor" tabindex="-1" aria-label="رابط إلى هل أستخدم مسارًا بتحميل مباشر أم كسول؟">هل أستخدم مسارًا بتحميل مباشر أم كسول؟</a>
+  </h2>
+  <p>هناك عوامل كثيرة يجب مراعاتها عند تقرير ما إذا كان المسار سيُحمَّل مباشرةً أم تحميلًا كسولًا.</p>
+<p>وبشكل عام، يوصى بالتحميل المباشر لصفحة الهبوط الرئيسية (أو الصفحات الرئيسية)، بينما تُحمَّل الصفحات الأخرى تحميلًا كسولًا.</p>
+
+      <div class="docs-alert docs-alert-note">
+        <p><strong>ملاحظة:</strong> مع أن المسارات ذات التحميل الكسول تحقق ميزة أداء في البداية بتقليل كمية البيانات الأولية التي يطلبها المستخدم، فإنها تضيف طلبات بيانات لاحقة قد تكون غير مرغوبة. ويصدق هذا خصوصًا عند التعامل مع تحميل كسول متداخل على عدة مستويات، إذ يمكن أن يؤثر كثيرًا في الأداء.</p>
+      </div>
+      
+  <h2 id="next-steps">
+    <a href="#next-steps" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الخطوات التالية">الخطوات التالية</a>
+  </h2>
+  <p>تعلّم كيف <a href="guide/routing/show-routes-with-outlets">تعرض محتويات مساراتك باستخدام المنافذ</a>.</p>

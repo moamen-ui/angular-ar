@@ -1,0 +1,79 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">نمط هيكل التطبيق</h1>
+  </div>
+    </header>
+    <p><a href="https://developer.chrome.com/blog/app-shell" target="_blank">نمط هيكل التطبيق</a> (App shell pattern) طريقة لعرض جزء من تطبيقك باستخدام مسار في وقت البناء.
+ويمكنه تحسين تجربة المستخدم بالإطلاق السريع لصفحة ثابتة معروضة مسبقًا (هيكل أولي مشترك بين جميع الصفحات)، بينما ينزّل المتصفح نسخة العميل الكاملة ثم ينتقل إليها تلقائيًا بعد تحميل الشيفرة.</p>
+<p>يمنح هذا المستخدمين أول رسم ذي معنى (meaningful first paint) لتطبيقك، ويظهر بسرعة لأن المتصفح يستطيع عرض HTML وCSS دون الحاجة إلى تهيئة أي شيفرة JavaScript.</p>
+
+    <ol class="docs-steps">
+      
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="prepare-the-application">
+    <a href="#prepare-the-application" class="docs-anchor" tabindex="-1" aria-label="رابط إلى جهّز التطبيق">جهّز التطبيق</a>
+  </h3>
+  
+      <p>افعل ذلك باستخدام أمر Angular CLI التالي:</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> new</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> my-app</span></span></code></pre>
+  </div><p>في حالة تطبيق موجود بالفعل، عليك أن تضيف <a href="api/router/Router"><code>Router</code></a> يدويًا وأن تعرّف <code>&lt;router-outlet&gt;</code> داخل تطبيقك.</p>
+
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="create-the-application-shell">
+    <a href="#create-the-application-shell" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنشئ هيكل التطبيق">أنشئ هيكل التطبيق</a>
+  </h3>
+  
+      <p>استخدم Angular CLI لإنشاء هيكل التطبيق (application shell) تلقائيًا.</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> app-shell</span></span></code></pre>
+  </div><p>لمزيد من المعلومات عن هذا الأمر، راجع <a href="cli/generate/app-shell">أمر App shell</a>.</p>
+<p>يحدّث الأمر شيفرة التطبيق ويضيف ملفات أخرى إلى بنية المشروع.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>src</span></span>
+<span class="line"><span>├── app</span></span>
+<span class="line"><span>│ ├── app.config.server.ts # server application configuration</span></span>
+<span class="line"><span>│ ├── app.routes.server.ts # server routes configuration</span></span>
+<span class="line"><span>│ └── app-shell # app-shell component</span></span>
+<span class="line"><span>│   ├── app-shell.css</span></span>
+<span class="line"><span>│   ├── app-shell.html</span></span>
+<span class="line"><span>│   ├── app-shell.spec.ts</span></span>
+<span class="line"><span>│   └── app-shell.ts</span></span>
+<span class="line"><span>└── main.server.ts # main server application bootstrapping</span></span></code></pre>
+  </div>
+    </li>
+    
+    <li>
+      <span class="docs-step-number" aria-hidden="true"></span>
+      
+  <h3 id="verify-the-application-is-built-with-the-shell-content">
+    <a href="#verify-the-application-is-built-with-the-shell-content" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تأكد من أن التطبيق مبني مع محتوى الهيكل">تأكد من أن التطبيق مبني مع محتوى الهيكل</a>
+  </h3>
+  
+      <div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> build</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --configuration=development</span></span></code></pre>
+  </div><p>أو لاستخدام إعدادات الإنتاج.</p>
+<div class="docs-code shell">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> build</span></span></code></pre>
+  </div><p>للتحقق من ناتج البناء، افتح <code class="no-auto-link">dist/my-app/browser/index.html</code>.
+وابحث عن النص الافتراضي <code>app-shell works!</code> للتأكد من أن مسار هيكل التطبيق قد عُرض ضمن المخرجات.</p>
+
+    </li>
+    
+    </ol>
+    

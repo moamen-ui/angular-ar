@@ -1,0 +1,920 @@
+<!DOCTYPE html><!-- We set all theme classes to allow critters to inline the theme styles and prevent flickering --><html lang="ar" dir="rtl" class="docs-dark-mode docs-light-mode"><head>
+    <script>
+      // This logic must execute early, so that we set the necessary
+      // CSS classes to the document node and avoid unstyled content
+      // from appearing on the page.
+      const THEME_PREFERENCE_LOCAL_STORAGE_KEY = 'themePreference';
+      const DARK_MODE_CLASS_NAME = 'docs-dark-mode';
+      const LIGHT_MODE_CLASS_NAME = 'docs-light-mode';
+      const PREFERS_COLOR_SCHEME_DARK = '(prefers-color-scheme: dark)';
+
+      const theme = localStorage.getItem(THEME_PREFERENCE_LOCAL_STORAGE_KEY) ?? 'auto';
+      const prefersDark = window.matchMedia && window.matchMedia(PREFERS_COLOR_SCHEME_DARK).matches;
+      const documentClassList = this.document.documentElement.classList;
+
+      // clearing classes before setting them.
+      this.document.documentElement.className = '';
+      if (theme === 'dark' || (theme === 'auto' && prefersDark)) {
+        documentClassList.add(DARK_MODE_CLASS_NAME);
+      } else {
+        documentClassList.add(LIGHT_MODE_CLASS_NAME);
+      }
+
+      if (location.search.includes('uwu')) {
+        documentClassList.add('uwu');
+      }
+    </script>
+    <style>
+      .uwu-logo {
+        display: none;
+      }
+      html.uwu .angular-logo {
+        display: none;
+      }
+      html.uwu .uwu-logo {
+        display: block !important;
+      }
+    </style>
+
+    <meta charset="utf-8">
+    <title>الإصدارات والإطلاقات • Angular بالعربية</title>
+    <base href="/angular-ar/">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Primary Meta Tags -->
+    <meta name="description" content="ترجمة عربية غير رسمية من المجتمع لتوثيق إطار العمل Angular.">
+    <meta name="keywords" content="Angular framework, TypeScript, web development, hydration, Signals, standalone components, accessibility, performance">
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png">
+    <link rel="manifest" href="assets/icons/site.webmanifest">
+    <link rel="mask-icon" href="assets/icons/safari-pinned-tab.svg" color="#e90464">
+    <link rel="shortcut icon" href="assets/icons/favicon.ico">
+    <link rel="canonical" href="https://moamen-ui.github.io/angular-ar/reference/releases/">
+
+    <meta name="apple-mobile-web-app-title" content="توثيق Angular بالعربية">
+    <meta name="application-name" content="توثيق Angular بالعربية">
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://moamen-ui.github.io/angular-ar/">
+    <meta property="og:title" content="الإصدارات والإطلاقات • Angular بالعربية">
+    <meta property="og:description" content="ترجمة عربية غير رسمية من المجتمع لتوثيق إطار العمل Angular.">
+    <meta property="og:image" content="https://moamen-ui.github.io/angular-ar/assets/images/ng-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://moamen-ui.github.io/angular-ar/">
+    <meta property="twitter:title" content="الإصدارات والإطلاقات • Angular بالعربية">
+    <meta property="twitter:description" content="ترجمة عربية غير رسمية من المجتمع لتوثيق إطار العمل Angular.">
+    <meta property="twitter:image" content="https://moamen-ui.github.io/angular-ar/assets/images/ng-image.jpg">
+
+    <!-- Fonts -->
+    <!-- The addresses are relative to the base address above. -->
+    <link rel="preload" href="assets/fonts/thmanyah/thmanyahsans-Regular.woff2" as="font" type="font/woff2" crossorigin="">
+    <style>
+      @font-face {
+        font-family: 'Thmanyah Sans';
+        src: url('assets/fonts/thmanyah/thmanyahsans-Regular.woff2') format('woff2');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Thmanyah Sans';
+        src: url('assets/fonts/thmanyah/thmanyahsans-Medium.woff2') format('woff2');
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Thmanyah Sans';
+        src: url('assets/fonts/thmanyah/thmanyahsans-Bold.woff2') format('woff2');
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital@0;1&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  <style>@charset "UTF-8";html{--mat-snack-bar-container-shape:.25rem;--mat-snack-bar-container-color:var(--page-background);--mat-snack-bar-supporting-text-color:var(--primary-contrast)}html{--mat-chip-outline-color:var(--quinary-contrast);--mat-chip-disabled-outline-color:var(--quinary-contrast);--mat-chip-flat-selected-outline-width:1px;--mat-chip-label-text-color:var(--tertiary-contrast);--mat-chip-label-text-size:14px;--mat-chip-label-text-line-height:20px;--mat-chip-with-icon-icon-color:var(--french-violet);--mat-chip-with-icon-selected-icon-color:var(--french-violet);--mat-chip-selected-label-text-color:var(--french-violet);--mat-chip-focus-outline-color:var(--french-violet)}:root{--mat-button-toggle-text-color:var(--primary-contrast);--mat-button-toggle-background-color:var(--octonary-contrast);--mat-button-toggle-selected-state-text-color:var(--secondary-contrast);--mat-button-toggle-selected-state-background-color:var(--senary-contrast)}.docs-light-mode{background-color:#fff;color-scheme:light;--bright-blue:oklch(51.01% .274 263.83);--indigo-blue:oklch(51.64% .229 281.65);--electric-violet:oklch(53.18% .28 296.97);--electric-violet-header:oklch(53.18% .28 296.97);--french-violet:oklch(47.66% .246 305.88);--vivid-pink:oklch(69.02% .277 332.77);--always-pink:oklch(69.02% .277 332.77);--hot-pink:oklch(59.91% .239 8.14);--hot-pink-header:oklch(59.91% .239 8.14);--hot-red:oklch(61.42% .238 15.34);--orange-red:oklch(63.32% .24 31.68);--always-red:oklch(62.8% .2577 29.23);--super-green:oklch(79.12% .257 155.13);--deprecated-light:oklch(95% .02 304.04);--deprecated-docs-bg:var(--deprecated-light);--subtle-purple:color-mix(in srgb, var(--bright-blue) 5%, white 10%);--subtle-blue:color-mix(in srgb, var(--bright-blue) 5%, white 95%);--light-blue:color-mix(in srgb, var(--bright-blue), white 50%);--light-violet:color-mix(in srgb, var(--electric-violet), white 65%);--light-orange:color-mix(in srgb, var(--orange-red), white 50%);--light-pink:color-mix(in srgb, var(--vivid-pink) 10%, white 80%);--symbolic-purple:oklch(42.86% .29 266.4);--symbolic-gray:oklch(66.98% 0 0);--symbolic-blue:oklch(42.45% .223 263.38);--symbolic-pink:oklch(63.67% .254 13.47);--symbolic-orange:oklch(64.73% .23769984683784018 33.18328352127882);--symbolic-yellow:oklch(78.09% .163 65.69);--symbolic-green:oklch(48% .16 145);--symbolic-cyan:oklch(67.05% .1205924489987394 181.34025902203868);--symbolic-magenta:oklch(51.74% .25453048882711515 315.26261625862725);--symbolic-teal:oklch(57.59% .083 230.58);--symbolic-brown:oklch(49.06% .128 46.41);--symbolic-lime:oklch(70.33% .2078857836035299 135.66843631046476);--red-to-pink-horizontal-gradient:linear-gradient( 270deg, var(--hot-pink) 11.42%, var(--hot-red) 34.83%, var(--vivid-pink) 60.69% );--red-to-pink-to-purple-horizontal-gradient:linear-gradient( 270deg, var(--orange-red) 0%, var(--vivid-pink) 50%, var(--electric-violet) 100% );--pink-to-highlight-to-purple-to-blue-horizontal-gradient:linear-gradient( 220deg, var(--vivid-pink) 0%, var(--vivid-pink) 15%, color-mix(in srgb, var(--vivid-pink), var(--electric-violet) 50%) 25%, color-mix(in srgb, var(--vivid-pink), var(--electric-violet) 10%) 35%, color-mix(in srgb, var(--vivid-pink), var(--orange-red) 50%) 42%, color-mix(in srgb, var(--vivid-pink), var(--orange-red) 50%) 44%, color-mix(in srgb, var(--vivid-pink), var(--page-background) 70%) 47%, var(--electric-violet) 48%, var(--bright-blue) 60% );--purple-to-blue-horizontal-gradient:linear-gradient( 270deg, var(--electric-violet) 0%, var(--bright-blue) 100% );--purple-to-blue-vertical-gradient:linear-gradient( 0deg, var(--electric-violet) 0%, var(--bright-blue) 100% );--red-to-orange-horizontal-gradient:linear-gradient( 270deg, var(--hot-pink) 0%, var(--orange-red) 100% );--red-to-orange-vertical-gradient:linear-gradient( 0deg, var(--hot-pink) 0%, var(--orange-red) 100% );--pink-to-purple-horizontal-gradient:linear-gradient( 270deg, var(--vivid-pink) 0%, var(--electric-violet) 100% );--pink-to-purple-vertical-gradient:linear-gradient( 0deg, var(--electric-violet) 0%, var(--vivid-pink) 100% );--pink-to-white-horizontal-gradient:linear-gradient( 270deg, var(--vivid-pink) 0%, oklch(91.75% .004 301.42deg) 60% );--light-pink-to-light-purple-horizontal-gradient:linear-gradient( 270deg, var(--light-pink) 0%, var(--light-violet) 100% );--light-vivid-pink-to-light-electric-violet-horizontal-gradient:linear-gradient( 270deg, color-mix(in srgb, var(--vivid-pink), white 90%), color-mix(in srgb, var(--electric-violet), white 90%) );--purple-to-light-purple-vertical-gradient:linear-gradient( 0deg, var(--french-violet) 0%, var(--light-violet) 100% );--green-to-cyan-vertical-gradient:linear-gradient( 0deg, var(--symbolic-cyan) 0%, var(--super-green) 100% );--blue-to-teal-vertical-gradient:linear-gradient( 0deg, var(--bright-blue) 0%, var(--light-blue) 100% );--blue-to-cyan-vertical-gradient:linear-gradient( 0deg, var(--bright-blue) 0%, var(--symbolic-cyan) 100% );--black-to-gray-vertical-gradient:linear-gradient( 0deg, var(--primary-contrast) 0%, oklch(70.9% .015 304.04deg) 100% );--red-to-pink-vertical-gradient:linear-gradient(0deg, var(--hot-red) 0%, var(--vivid-pink) 100%);--orange-to-pink-vertical-gradient:linear-gradient( 0deg, var(--vivid-pink) 0%, var(--light-orange) 100% );--white-to-light-blue-diagonal-gradient:linear-gradient( 132.83deg, hsl(from color-mix(in srgb, var(--bright-blue), white 60%) h s l / 0) 45.38%, hsl(from color-mix(in srgb, var(--bright-blue), white 60%) h s l / .3) 159.03% );--white-to-light-pink-diagonal-gradient:linear-gradient( 135deg, white 30%, var(--light-pink) 100% );--page-bg-radial-gradient:radial-gradient(circle, white 0%, white 100%);--soft-pink-radial-gradient:radial-gradient( circle at center bottom, var(--light-pink) 0%, white 80% );--hot-pink-to-electric-violet-radial-gradient:radial-gradient( circle at 60% bottom, var(--hot-pink-header) 20%, var(--electric-violet-header) 100% );--full-contrast:black;--primary-contrast:oklch(19.37% .006 300.98deg);--secondary-contrast:oklch(25.16% .008 308.11deg);--tertiary-contrast:oklch(36.98% .014 302.71deg);--quaternary-contrast:oklch(54.84% .023 304.99deg);--quinary-contrast:oklch(84.01% .009 308.34deg);--senary-contrast:oklch(91.75% .004 301.42deg);--septenary-contrast:oklch(97.12% .002 325.59deg);--octonary-contrast:oklch(98.81% 0 0deg);--page-background:white;--gray-unfilled:oklch(70.9% .015 304.04deg);--webgl-page-background:var(--page-background);--webgl-gray-unfilled:oklch(70.9% .015 304.04deg)}.docs-dark-mode{background-color:#0f0f11;color-scheme:dark;--bright-blue:oklch(51.01% .274 263.83);--indigo-blue:oklch(51.64% .229 281.65);--electric-violet:oklch(53.18% .28 296.97);--electric-violet-header:oklch(53.18% .28 296.97);--french-violet:oklch(47.66% .246 305.88);--vivid-pink:oklch(69.02% .277 332.77);--always-pink:oklch(69.02% .277 332.77);--hot-pink:oklch(59.91% .239 8.14);--hot-pink-header:oklch(59.91% .239 8.14);--hot-red:oklch(61.42% .238 15.34);--orange-red:oklch(63.32% .24 31.68);--always-red:oklch(62.8% .2577 29.23);--super-green:oklch(79.12% .257 155.13);--deprecated-light:oklch(95% .02 304.04);--deprecated-docs-bg:var(--deprecated-light);--subtle-purple:color-mix(in srgb, var(--bright-blue) 5%, white 10%);--subtle-blue:color-mix(in srgb, var(--bright-blue) 5%, white 95%);--light-blue:color-mix(in srgb, var(--bright-blue), white 50%);--light-violet:color-mix(in srgb, var(--electric-violet), white 65%);--light-orange:color-mix(in srgb, var(--orange-red), white 50%);--light-pink:color-mix(in srgb, var(--vivid-pink) 10%, white 80%);--symbolic-purple:oklch(42.86% .29 266.4);--symbolic-gray:oklch(66.98% 0 0);--symbolic-blue:oklch(42.45% .223 263.38);--symbolic-pink:oklch(63.67% .254 13.47);--symbolic-orange:oklch(64.73% .23769984683784018 33.18328352127882);--symbolic-yellow:oklch(78.09% .163 65.69);--symbolic-green:oklch(48% .16 145);--symbolic-cyan:oklch(67.05% .1205924489987394 181.34025902203868);--symbolic-magenta:oklch(51.74% .25453048882711515 315.26261625862725);--symbolic-teal:oklch(57.59% .083 230.58);--symbolic-brown:oklch(49.06% .128 46.41);--symbolic-lime:oklch(70.33% .2078857836035299 135.66843631046476);--red-to-pink-horizontal-gradient:linear-gradient( 270deg, var(--hot-pink) 11.42%, var(--hot-red) 34.83%, var(--vivid-pink) 60.69% );--red-to-pink-to-purple-horizontal-gradient:linear-gradient( 270deg, var(--orange-red) 0%, var(--vivid-pink) 50%, var(--electric-violet) 100% );--pink-to-highlight-to-purple-to-blue-horizontal-gradient:linear-gradient( 220deg, var(--vivid-pink) 0%, var(--vivid-pink) 15%, color-mix(in srgb, var(--vivid-pink), var(--electric-violet) 50%) 25%, color-mix(in srgb, var(--vivid-pink), var(--electric-violet) 10%) 35%, color-mix(in srgb, var(--vivid-pink), var(--orange-red) 50%) 42%, color-mix(in srgb, var(--vivid-pink), var(--orange-red) 50%) 44%, color-mix(in srgb, var(--vivid-pink), var(--page-background) 70%) 47%, var(--electric-violet) 48%, var(--bright-blue) 60% );--purple-to-blue-horizontal-gradient:linear-gradient( 270deg, var(--electric-violet) 0%, var(--bright-blue) 100% );--purple-to-blue-vertical-gradient:linear-gradient( 0deg, var(--electric-violet) 0%, var(--bright-blue) 100% );--red-to-orange-horizontal-gradient:linear-gradient( 270deg, var(--hot-pink) 0%, var(--orange-red) 100% );--red-to-orange-vertical-gradient:linear-gradient( 0deg, var(--hot-pink) 0%, var(--orange-red) 100% );--pink-to-purple-horizontal-gradient:linear-gradient( 270deg, var(--vivid-pink) 0%, var(--electric-violet) 100% );--pink-to-purple-vertical-gradient:linear-gradient( 0deg, var(--electric-violet) 0%, var(--vivid-pink) 100% );--pink-to-white-horizontal-gradient:linear-gradient( 270deg, var(--vivid-pink) 0%, oklch(91.75% .004 301.42deg) 60% );--light-pink-to-light-purple-horizontal-gradient:linear-gradient( 270deg, var(--light-pink) 0%, var(--light-violet) 100% );--light-vivid-pink-to-light-electric-violet-horizontal-gradient:linear-gradient( 270deg, color-mix(in srgb, var(--vivid-pink), white 90%), color-mix(in srgb, var(--electric-violet), white 90%) );--purple-to-light-purple-vertical-gradient:linear-gradient( 0deg, var(--french-violet) 0%, var(--light-violet) 100% );--green-to-cyan-vertical-gradient:linear-gradient( 0deg, var(--symbolic-cyan) 0%, var(--super-green) 100% );--blue-to-teal-vertical-gradient:linear-gradient( 0deg, var(--bright-blue) 0%, var(--light-blue) 100% );--blue-to-cyan-vertical-gradient:linear-gradient( 0deg, var(--bright-blue) 0%, var(--symbolic-cyan) 100% );--black-to-gray-vertical-gradient:linear-gradient( 0deg, var(--primary-contrast) 0%, oklch(70.9% .015 304.04deg) 100% );--red-to-pink-vertical-gradient:linear-gradient(0deg, var(--hot-red) 0%, var(--vivid-pink) 100%);--orange-to-pink-vertical-gradient:linear-gradient( 0deg, var(--vivid-pink) 0%, var(--light-orange) 100% );--white-to-light-blue-diagonal-gradient:linear-gradient( 132.83deg, hsl(from color-mix(in srgb, var(--bright-blue), white 60%) h s l / 0) 45.38%, hsl(from color-mix(in srgb, var(--bright-blue), white 60%) h s l / .3) 159.03% );--white-to-light-pink-diagonal-gradient:linear-gradient( 135deg, white 30%, var(--light-pink) 100% );--page-bg-radial-gradient:radial-gradient(circle, white 0%, white 100%);--soft-pink-radial-gradient:radial-gradient( circle at center bottom, var(--light-pink) 0%, white 80% );--full-contrast:black;--primary-contrast:oklch(19.37% .006 300.98deg);--secondary-contrast:oklch(25.16% .008 308.11deg);--tertiary-contrast:oklch(36.98% .014 302.71deg);--quaternary-contrast:oklch(54.84% .023 304.99deg);--quinary-contrast:oklch(84.01% .009 308.34deg);--senary-contrast:oklch(91.75% .004 301.42deg);--septenary-contrast:oklch(97.12% .002 325.59deg);--octonary-contrast:oklch(98.81% 0 0deg);--page-background:white;--gray-unfilled:oklch(70.9% .015 304.04deg);--webgl-page-background:var(--page-background);--webgl-gray-unfilled:oklch(70.9% .015 304.04deg);--full-contrast:white;--primary-contrast:oklch(98.81% 0 0deg);--secondary-contrast:oklch(84.01% .009 308.34deg);--tertiary-contrast:oklch(84.01% .009 308.34deg);--quaternary-contrast:oklch(70.9% .015 304.04deg);--quinary-contrast:oklch(54.84% .023 304.99deg);--senary-contrast:oklch(36.98% .014 302.71deg);--septenary-contrast:oklch(25.16% .008 308.11deg);--octonary-contrast:oklch(19.37% .006 300.98deg);--page-background:oklch(16.93% .004 285.95deg);--bright-blue:color-mix(in srgb, oklch(51.01% .274 263.83), var(--full-contrast) 60%);--indigo-blue:color-mix(in srgb, oklch(51.64% .229 281.65), var(--full-contrast) 70%);--electric-violet:color-mix(in srgb, oklch(53.18% .28 296.97), var(--full-contrast) 70%);--electric-violet-header:color-mix(in srgb, oklch(53.18% .28 296.97), var(--full-contrast) 15%);--french-violet:color-mix(in srgb, oklch(47.66% .246 305.88), var(--full-contrast) 70%);--vivid-pink:color-mix(in srgb, oklch(69.02% .277 332.77), var(--full-contrast) 70%);--hot-pink:color-mix(in srgb, oklch(59.91% .239 8.14), var(--full-contrast) 70%);--hot-pink-header:color-mix(in srgb, oklch(59.91% .239 8.14), var(--full-contrast) 15%);--hot-red:color-mix(in srgb, oklch(61.42% .238 15.34), var(--full-contrast) 70%);--orange-red:color-mix(in srgb, oklch(63.32% .24 31.68), var(--full-contrast) 60%);--super-green:color-mix(in srgb, oklch(79.12% .257 155.13), var(--full-contrast) 70%);--light-vivid-pink-to-light-electric-violet-horizontal-gradient:linear-gradient(hsl(from oklch(16.93% .004 285.95deg) h s l / .9), hsl(from oklch(16.93% .004 285.95deg) h s l / .9)), linear-gradient( hsl(from var(--full-contrast) h s l / .2), hsl(from var(--full-contrast) h s l / .2) ), var(--pink-to-purple-horizontal-gradient);--white-to-light-pink-diagonal-gradient:color-mix( in srgb, var(--french-violet), var(--full-contrast) 60% );--deprecated-dark:oklch(30% .02 304.04);--deprecated-docs-bg:var(--deprecated-dark);--light-pink:color-mix(in srgb, var(--vivid-pink) 5%, var(--page-background) 75%);--subtle-blue:color-mix(in srgb, var(--bright-blue) 5%, var(--page-background) 90%);--symbolic-purple:color-mix(in srgb, oklch(42.86% .29 266.4), var(--full-contrast) 65%);--symbolic-gray:color-mix(in srgb, oklch(66.98% 0 0), var(--full-contrast) 65%);--symbolic-blue:color-mix(in srgb, oklch(42.45% .223 263.38), var(--full-contrast) 65%);--symbolic-pink:color-mix(in srgb, oklch(63.67% .254 13.47), var(--full-contrast) 65%);--symbolic-orange:color-mix( in srgb, oklch(64.73% .23769984683784018 33.18328352127882), var(--full-contrast) 65% );--symbolic-yellow:color-mix(in srgb, oklch(78.09% .163 65.69), var(--full-contrast) 65%);--symbolic-green:color-mix(in srgb, oklch(48% .16 145), var(--full-contrast) 65%);--symbolic-cyan:color-mix( in srgb, oklch(67.05% .1205924489987394 181.34025902203868), var(--full-contrast) 65% );--symbolic-magenta:color-mix( in srgb, oklch(51.74% .25453048882711515 315.26261625862725), var(--full-contrast) 65% );--symbolic-teal:color-mix(in srgb, oklch(57.59% .083 230.58), var(--full-contrast) 65%);--symbolic-brown:color-mix(in srgb, oklch(49.06% .128 46.41), var(--full-contrast) 65%);--symbolic-lime:color-mix( in srgb, oklch(70.33% .2078857836035299 135.66843631046476), var(--full-contrast) 65% );--page-bg-radial-gradient:radial-gradient(circle, black 0%, black 100%);--soft-pink-radial-gradient:var(--hot-pink-to-electric-violet-radial-gradient);--hot-pink-to-electric-violet-radial-gradient:radial-gradient( circle at 60% bottom, var(--hot-pink-header) 20%, var(--electric-violet-header) 100% );--gray-unfilled:oklch(36.98% .014 302.71deg);--webgl-page-background:oklch(16.93% .004 285.95deg);--webgl-gray-unfilled:oklch(36.98% .014 302.71deg)}:root{--z-index-mini-menu:200;--z-index-top-level-banner:150;--z-index-nav:100;--z-index-cookie-consent:200;--z-index-nav-tutorial:75;--z-index-content:50;--z-index-icon:10}:root{--fallback-font-stack:ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";--page-width:80ch;--layout-padding:3.12rem;--unofficial-bar-height:2rem;--primary-nav-width:6.875rem;--secondary-nav-width:16.25rem;--fixed-content-height:calc(100vh - var(--unofficial-bar-height) - var(--layout-padding) * 2)}@media(max-width:900px){:root{--layout-padding:2rem}}@media(max-width:700px){:root{--layout-padding:1rem}}html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-family:var(--inter-font);font-size:16px;background-color:var(--page-background);color:var(--primary-contrast);transition:color .3s ease,background-color .3s ease;scroll-behavior:smooth;scroll-padding-block-start:var(--unofficial-bar-height);scrollbar-gutter:stable}@media(prefers-reduced-motion){html{scroll-behavior:auto}}body{margin:0;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable}body:has(docs-search-dialog dialog[open]){overflow:hidden}html,body{height:100vh;min-height:100vh}@supports (height: 100svh){html,body{height:100svh}}button{cursor:pointer}.material-symbols-outlined{direction:inherit}:root{--code-font:"DM Mono", monospace;--inter-font:"Thmanyah Sans", var(--fallback-font-stack);--inter-tight-font:"Thmanyah Sans", var(--fallback-font-stack);--icons:"Material Symbols Outlined";--selection-background:var(--vivid-pink);--selection-color:var(--vivid-pink)}.docs-dark-mode ::selection{background:color-mix(in srgb,var(--selection-background) 30%,var(--octonary-contrast))}h1,h2,h3{font-family:var(--inter-tight-font);font-weight:500}p{font-size:.875rem;line-height:1.65rem;font-weight:400;letter-spacing:0}p~ul,p~ol{margin-block-start:0}ul,ol{font-size:.875rem;line-height:1.65rem;font-weight:400;letter-spacing:0}a{text-decoration:none;font-weight:500;transition:color .3s ease}p>a,td>a,li:not(.docs-faceted-list *) a{color:var(--bright-blue)}p>a:hover,td>a:hover,li:not(.docs-faceted-list *) a:hover{color:var(--vivid-pink)}p>a:active,td>a:active,li:not(.docs-faceted-list *) a:active{color:var(--hot-red)}p>a,.docs-list a{margin-block:0;text-decoration:underline}.docs-scroll-hide::-webkit-scrollbar-track{background:#0000}.docs-scroll-hide::-webkit-scrollbar{width:0}.docs-scroll-track-transparent-large::-webkit-scrollbar-track{background:#0000;cursor:pointer}.docs-scroll-track-transparent-large::-webkit-scrollbar{width:8px;height:8px}.docs-scroll-track-transparent-large::-webkit-scrollbar-thumb{background-color:var(--quinary-contrast);border-radius:10px;transition:background-color .3s ease}.docs-scroll-track-transparent-large::-webkit-scrollbar-thumb:hover{background-color:var(--quaternary-contrast)}.docs-scroll-track-transparent::-webkit-scrollbar-track{background:#0000;cursor:pointer}.docs-scroll-track-transparent::-webkit-scrollbar{width:6px;height:6px}.docs-scroll-track-transparent::-webkit-scrollbar-thumb{background-color:var(--senary-contrast);border-radius:10px;transition:background-color .3s ease}.docs-scroll-track-transparent::-webkit-scrollbar-thumb:hover{background-color:var(--quaternary-contrast)}button{font-family:var(--inter-font);background:transparent;-webkit-appearance:none;border:0;font-weight:600}button::-moz-focus-inner{border:0;padding:0}button:disabled{cursor:not-allowed}@property --angle{syntax:"<angle>";initial-value:90deg;inherits:false;}kbd:not(:has(kbd)){position:relative;color:var(--tertiary-contrast);border:1px solid var(--quinary-contrast);box-shadow:0 1px #0003,0 0 0 2px var(--octonary-contrast) inset;text-shadow:0 1px 0 var(--octonary-contrast);border-radius:3px;display:inline-block;font-family:sans-serif;line-height:1.5;margin:0 .1em;padding:1px .4em;min-width:14px;min-height:20px;vertical-align:middle;text-align:center}@media(prefers-reduced-motion:no-preference){*:hover>kbd:not(:has(kbd)){box-shadow:0 .5px #0003,0 0 0 2px var(--octonary-contrast) inset;top:1px}}.docs-faceted-list{--faceted-list-border-width:2px;list-style:none;padding:0;margin:0;border-inline-start:calc(var(--faceted-list-border-width) - 1px) solid var(--senary-contrast)}.docs-faceted-list-item a,.docs-faceted-list-item button:not(.docs-expanded-button){position:relative;background-color:var(--quaternary-contrast);background-clip:text;-webkit-background-clip:text;color:transparent;transition:background-color .3s ease}.docs-faceted-list-item a:before,.docs-faceted-list-item button:not(.docs-expanded-button):before{content:"";position:absolute;top:0;inset-inline-start:calc(var(--faceted-list-border-width) * -1);width:var(--faceted-list-border-width);height:100%;background:var(--primary-contrast);opacity:0;transform:scaleY(.7);transition:transform .3s ease,opacity .3s ease}.docs-faceted-list-item a:hover,.docs-faceted-list-item button:not(.docs-expanded-button):hover{background-color:var(--primary-contrast)}.docs-faceted-list-item a:hover:before,.docs-faceted-list-item button:not(.docs-expanded-button):hover:before{opacity:.3}.docs-faceted-list-item a.docs-faceted-list-item-active{background-image:var(--pink-to-purple-vertical-gradient)}.docs-faceted-list-item a.docs-faceted-list-item-active:before{opacity:1;transform:scaleY(1);background:var(--pink-to-purple-vertical-gradient)}.docs-faceted-list-item a.docs-faceted-list-item-active:hover:before{opacity:1;transform:scaleY(1.1)}:root{--screen-xs:700px;--screen-sm:775px;--screen-md:900px;--screen-lg:1200px;--screen-xl:1430px;--screen-xxl:1800px}.cdk-visually-hidden{border:0;clip:rect(0 0 0 0);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;width:1px;white-space:nowrap;outline:0;-webkit-appearance:none;-moz-appearance:none;left:0}[dir=rtl] .cdk-visually-hidden{left:auto;right:0}html{--mat-tab-container-height:48px;--mat-tab-divider-color:transparent;--mat-tab-divider-height:0;--mat-tab-active-indicator-height:2px;--mat-tab-active-indicator-shape:0}html{--mat-button-toggle-focus-state-layer-opacity:.12;--mat-button-toggle-hover-state-layer-opacity:.04;--mat-button-toggle-legacy-focus-state-layer-opacity:1;--mat-button-toggle-legacy-height:36px;--mat-button-toggle-legacy-shape:2px;--mat-button-toggle-shape:4px}html{--mat-button-toggle-background-color:white;--mat-button-toggle-disabled-selected-state-background-color:color-mix(in srgb, rgba(0, 0, 0, .87) 12%, transparent);--mat-button-toggle-disabled-selected-state-text-color:color-mix(in srgb, rgba(0, 0, 0, .87) 38%, transparent);--mat-button-toggle-disabled-state-background-color:white;--mat-button-toggle-disabled-state-text-color:color-mix(in srgb, rgba(0, 0, 0, .87) 38%, transparent);--mat-button-toggle-divider-color:rgba(0, 0, 0, .12);--mat-button-toggle-legacy-disabled-selected-state-background-color:color-mix(in srgb, rgba(0, 0, 0, .87) 12%, transparent);--mat-button-toggle-legacy-disabled-state-background-color:white;--mat-button-toggle-legacy-disabled-state-text-color:color-mix(in srgb, rgba(0, 0, 0, .87) 38%, transparent);--mat-button-toggle-legacy-selected-state-background-color:color-mix(in srgb, rgba(0, 0, 0, .87) 12%, transparent);--mat-button-toggle-legacy-selected-state-text-color:rgba(0, 0, 0, .87);--mat-button-toggle-legacy-state-layer-color:color-mix(in srgb, rgba(0, 0, 0, .87) 12%, transparent);--mat-button-toggle-legacy-text-color:rgba(0, 0, 0, .87);--mat-button-toggle-selected-state-background-color:color-mix(in srgb, rgba(0, 0, 0, .87) 12%, transparent);--mat-button-toggle-selected-state-text-color:rgba(0, 0, 0, .87);--mat-button-toggle-state-layer-color:rgba(0, 0, 0, .87);--mat-button-toggle-text-color:rgba(0, 0, 0, .87)}html{--mat-button-toggle-height:48px}html{--mat-button-toggle-label-text-font:"Thmanyah Sans", sans-serif;--mat-button-toggle-label-text-line-height:24px;--mat-button-toggle-label-text-size:16px;--mat-button-toggle-label-text-tracking:.03125em;--mat-button-toggle-label-text-weight:400;--mat-button-toggle-legacy-label-text-font:"Thmanyah Sans", sans-serif;--mat-button-toggle-legacy-label-text-line-height:24px;--mat-button-toggle-legacy-label-text-size:16px;--mat-button-toggle-legacy-label-text-tracking:.03125em;--mat-button-toggle-legacy-label-text-weight:400}html{--mat-tooltip-container-shape:4px;--mat-tooltip-supporting-text-line-height:16px}html{--mat-tooltip-container-color:#424242;--mat-tooltip-supporting-text-color:white}html{--mat-tooltip-supporting-text-font:"Thmanyah Sans", sans-serif;--mat-tooltip-supporting-text-size:12px;--mat-tooltip-supporting-text-weight:400;--mat-tooltip-supporting-text-tracking:.0333333333em}.docs-alert{--alert-gradient:var(--purple-to-blue-vertical-gradient);--alert-accent:var(--bright-blue);border-width:0;border-inline-start-width:3px;border-style:solid;background:color-mix(in srgb,var(--alert-accent) 5%,transparent);color:var(--primary-contrast);border-image:var(--alert-gradient) 1;padding:1.5rem;font-weight:400;transition:color .3s ease;margin-block:1rem;position:relative}.docs-alert:before{font-family:var(--icons);position:absolute;margin-top:-.05rem;color:var(--alert-accent);font-size:1.3rem}.docs-alert p{margin-inline-start:1.65rem}.docs-alert p:first-child{margin-block-start:0}.docs-alert p:last-child{margin-block-end:0}.docs-dark-mode .docs-alert{background:color-mix(in srgb,var(--alert-accent) 10%,transparent)}.docs-alert-important{--alert-gradient:var(--red-to-pink-vertical-gradient);--alert-accent:var(--hot-red)}.docs-alert-important:before{content:"priority_high"}.docs-alert-helpful{--alert-gradient:var(--orange-to-pink-vertical-gradient);--alert-accent:var(--vivid-pink)}.docs-alert-helpful:before{content:"check_circle"}code,kbd{direction:ltr}code:not(pre *),kbd{unicode-bidi:isolate}code{font-family:var(--code-font);border-radius:.25rem;font-weight:400;isolation:isolate}code:not(pre *){position:relative;padding:0 .3rem;background:var(--subtle-purple);color:var(--hot-pink);max-width:max-content;border-radius:.25rem;width:100%}.docs-viewer:has(.docs-decorative-gradient-header){padding:0 var(--layout-padding) var(--layout-padding)}.docs-table{overflow-x:auto}.docs-table table{width:100%;border-collapse:collapse;margin-block:1rem;font-size:.875rem;line-height:175%;letter-spacing:0}.docs-table th{text-align:start;padding-block:.4rem;padding-inline-end:1.5rem;border-block:1px solid var(--senary-contrast);font-weight:600}.docs-table tr td{padding-block:.85rem;vertical-align:top}.docs-table tr td:not(:last-child){padding-inline-end:1rem}.docs-table tr td:first-child{padding-inline-end:1.62rem;vertical-align:top;min-width:10ch}.docs-table tr td:has(code){min-width:8ch}.docs-table tr:not(:last-child){border-block-end:1px solid var(--senary-contrast)}@tailwind base;@tailwind components;@tailwind utilities;</style><link rel="stylesheet" href="styles-ISDF2BMI.css" media="print" data-beasties-media="all"><noscript><link rel="stylesheet" href="styles-ISDF2BMI.css"></noscript><style ng-app-id="ng">[_nghost-ng-c3514221250]{margin-inline:auto;display:flex;flex-direction:row;align-items:flex-start;min-height:calc(100vh - var(--unofficial-bar-height));padding-block-start:var(--unofficial-bar-height)}@media(max-width:900px){[_nghost-ng-c3514221250]{flex-direction:column}}[_nghost-ng-c3514221250]:has(.docs-nav-secondary--open)   .docs-app-main-content[_ngcontent-ng-c3514221250]:after, [_nghost-ng-c3514221250]:has(.adev-nav-primary--open)   .docs-app-main-content[_ngcontent-ng-c3514221250]:after{visibility:visible;opacity:1}@media(max-width:700px){[_nghost-ng-c3514221250]:has(.adev-nav-primary--open){overflow:clip}}[_nghost-ng-c3514221250]:has(.adev-home)   .adev-nav[_ngcontent-ng-c3514221250]{width:0;height:0}@media(max-width:900px){[_nghost-ng-c3514221250]:has(.adev-home)   .adev-nav[_ngcontent-ng-c3514221250]{width:100%}}@media(min-width:901px){[_nghost-ng-c3514221250]:has(.adev-home)   footer[_ngcontent-ng-c3514221250]{margin-inline-start:var(--primary-nav-width)}}.adev-unofficial-bar[_ngcontent-ng-c3514221250]{position:fixed;inset-block-start:0;inset-inline:0;z-index:1000;height:var(--unofficial-bar-height);box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding-inline:.5rem;background:var(--septenary-contrast);border-block-end:1px solid var(--senary-contrast);color:var(--secondary-contrast);font-size:clamp(.6875rem,3.2vw,.8125rem);line-height:1;white-space:nowrap}.adev-unofficial-bar[_ngcontent-ng-c3514221250]   a[_ngcontent-ng-c3514221250]{color:var(--bright-blue);text-decoration:underline}.adev-skip[_ngcontent-ng-c3514221250]{position:absolute;top:.5rem;inset-inline-start:.5rem;z-index:1001;background:var(--primary-contrast);color:var(--page-background);border:1px solid var(--vivid-pink);border-radius:.25rem;padding:.5rem;font-size:.875rem;transform:translateY(-150%);transition:transform .3s ease-out}.adev-skip[_ngcontent-ng-c3514221250]:focus-visible{transform:translateY(0)}.docs-app-main-content[_ngcontent-ng-c3514221250]{display:flex;flex-direction:column;min-height:calc(100vh - var(--unofficial-bar-height));width:100%}.docs-app-main-content[_ngcontent-ng-c3514221250]   [_ngcontent-ng-c3514221250]:after{content:"";position:fixed;top:0;left:0;width:100vw;height:100vh;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);background-color:color-mix(in srgb,var(--page-background) 5%,transparent);z-index:50;visibility:hidden;opacity:0;transition:opacity .3s ease}@media(min-width:701px)and (max-width:900px){.docs-app-main-content[_ngcontent-ng-c3514221250]{width:100%}}footer[_ngcontent-ng-c3514221250]{margin-top:auto}</style><style ng-app-id="ng">[_nghost-ng-c1543553251]{display:flex;position:sticky;top:var(--unofficial-bar-height);z-index:var(--z-index-nav)}[_nghost-ng-c1543553251]   .adev-mobile-nav-button[_ngcontent-ng-c1543553251]{display:flex;align-items:center;gap:.75rem}@media(min-width:701px)and (max-width:900px){[_nghost-ng-c1543553251]:has(.adev-nav-primary--open){z-index:50}}@media(max-width:900px){[_nghost-ng-c1543553251]{width:100%}[_nghost-ng-c1543553251]   .wrapper[_ngcontent-ng-c1543553251]{width:100%}}.adev-mobile-nav-bar[_ngcontent-ng-c1543553251]{display:none;gap:.75rem;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);background-color:color-mix(in srgb,var(--page-background) 70%,transparent);position:relative;width:100%;padding-block:.75rem;padding-inline:var(--layout-padding);border-block-end:1px solid var(--septenary-contrast);box-sizing:border-box;transform:translateY(0);transition:transform .3s ease-out .6s}@media(max-width:700px){.adev-mobile-nav-bar[_ngcontent-ng-c1543553251]{display:flex}}.adev-mobile-nav-bar[_ngcontent-ng-c1543553251]:has(+.adev-nav-primary--open){transform:translateY(-100%);transition:transform .3s ease-in}.adev-mobile-nav-bar[_ngcontent-ng-c1543553251]   docs-icon[_ngcontent-ng-c1543553251]{color:var(--primary-contrast)}.adev-nav-primary[_ngcontent-ng-c1543553251]{display:flex;flex-direction:column;justify-content:space-between;max-height:calc(100vh - var(--unofficial-bar-height));overflow:auto;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);background-color:color-mix(in srgb,var(--page-background) 70%,transparent);z-index:250;position:relative;transition:background-color .3s ease,border-color .3s ease;height:calc(100dvh - var(--unofficial-bar-height));padding-block-end:2rem;box-sizing:border-box;border-block-end:1px solid var(--septenary-contrast)}@media(min-width:901px){.adev-nav-primary[_ngcontent-ng-c1543553251]{border-inline-end:1px solid var(--septenary-contrast)}}@media(max-width:700px){.adev-nav-primary[_ngcontent-ng-c1543553251]{border-inline-end:1px solid var(--septenary-contrast)}}@media(min-width:701px)and (max-width:900px){.adev-nav-primary[_ngcontent-ng-c1543553251]{flex-direction:row;width:100%;padding-inline:calc(var(--layout-padding) - 1.25rem);height:auto;scrollbar-width:none;padding-block:0}}.adev-nav-primary.adev-nav-primary--next[_ngcontent-ng-c1543553251], .adev-nav-primary.adev-nav-primary--rc[_ngcontent-ng-c1543553251]{background:linear-gradient(220deg,color-mix(in srgb,var(--orange-red),transparent 60%),color-mix(in srgb,var(--vivid-pink),transparent 40%) 15%,color-mix(in srgb,var(--electric-violet),transparent 70%) 25%,color-mix(in srgb,var(--bright-blue),transparent 60%) 90%)}.adev-nav-primary.adev-nav-primary--next[_ngcontent-ng-c1543553251]:before, .adev-nav-primary.adev-nav-primary--rc[_ngcontent-ng-c1543553251]:before{content:"";position:absolute;opacity:.8;width:100%;height:100%;background-color:var(--octonary-contrast);z-index:-1}.adev-nav-primary.adev-nav-primary--next[_ngcontent-ng-c1543553251]   .adev-version-button[_ngcontent-ng-c1543553251], .adev-nav-primary.adev-nav-primary--rc[_ngcontent-ng-c1543553251]   .adev-version-button[_ngcontent-ng-c1543553251]{border:1px solid var(--quinary-contrast)}.adev-nav-primary.adev-nav-primary--deprecated[_ngcontent-ng-c1543553251]{background-color:var(--deprecated-docs-bg)}.adev-nav-primary[_ngcontent-ng-c1543553251] > div[_ngcontent-ng-c1543553251]{display:flex;flex-direction:column;align-items:center;justify-content:center}@media(max-width:700px){.adev-nav-primary[_ngcontent-ng-c1543553251]{position:absolute;top:0;background-color:var(--page-background);box-shadow:-2px 0 0 0 var(--page-background);transform:translate(100%);transition:transform .3s ease-in .38s}.adev-nav-primary.adev-nav-primary--open[_ngcontent-ng-c1543553251]{transform:translate(0);transition:transform .3s ease-out .1s}}@media(max-width:700px)and (prefers-reduced-motion:reduce-motion){.adev-nav-primary[_ngcontent-ng-c1543553251]{transition:none}}.adev-nav__top[_ngcontent-ng-c1543553251]{padding:0;margin:0;list-style:none;display:flex;flex-direction:column;padding-block-start:1rem}@media(min-width:701px)and (max-width:900px){.adev-nav__top[_ngcontent-ng-c1543553251]{flex-direction:row;padding-block-start:0}}.adev-nav__top[_ngcontent-ng-c1543553251]   .adev-version-button[_ngcontent-ng-c1543553251]{anchor-name:--version-trigger;border:1px solid var(--senary-contrast);border-radius:.25rem;width:fit-content;margin:0 auto;display:flex;justify-content:space-between;gap:.25rem;color:var(--quaternary-contrast);fill:var(--quaternary-contrast);transition:color .3s ease;font-size:.8rem;font-weight:500}.adev-nav__top[_ngcontent-ng-c1543553251]   .adev-version-button[_ngcontent-ng-c1543553251]:hover{color:var(--primary-contrast)}.adev-nav__top[_ngcontent-ng-c1543553251]   .adev-version-button[_ngcontent-ng-c1543553251]   docs-icon[_ngcontent-ng-c1543553251]{font-size:inherit;line-height:inherit;transition:transform .2s ease}@media(max-width:700px){.adev-nav__top[_ngcontent-ng-c1543553251]   .adev-version-button.adev-mini-menu-open[_ngcontent-ng-c1543553251]:after{transform:rotate(-90deg)}}@media(min-width:901px){.adev-nav__top[_ngcontent-ng-c1543553251]   .adev-version-button.adev-mini-menu-open[_ngcontent-ng-c1543553251]:after{transform:rotate(-90deg)}}@media(min-width:701px)and (max-width:900px){.adev-nav__top[_ngcontent-ng-c1543553251] > li[_ngcontent-ng-c1543553251]:first-of-type{padding-inline-start:1.25rem}.adev-nav__top[_ngcontent-ng-c1543553251]   li[_ngcontent-ng-c1543553251]{padding-inline:.875rem}}.adev-nav__bottom[_ngcontent-ng-c1543553251]{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:1rem}@media(min-width:701px)and (max-width:900px){.adev-nav__bottom[_ngcontent-ng-c1543553251]{flex-direction:row!important;align-items:center;margin-inline-end:1.25rem;margin-top:.25rem;gap:.75rem}}.adev-nav__bottom[_ngcontent-ng-c1543553251]   .adev-nav-item--active[_ngcontent-ng-c1543553251]   button[_ngcontent-ng-c1543553251]   docs-icon[_ngcontent-ng-c1543553251]{color:var(--primary-contrast)}.adev-nav__bottom[_ngcontent-ng-c1543553251]   button[_ngcontent-ng-c1543553251]{border:none;background-color:transparent;cursor:pointer;width:100%;padding-inline:1rem}@media(min-width:701px)and (max-width:900px){.adev-nav__bottom[_ngcontent-ng-c1543553251]   button[_ngcontent-ng-c1543553251]{padding-inline:.5rem}}.adev-nav__bottom[_ngcontent-ng-c1543553251]   button[aria-controls=social-mini-menu][_ngcontent-ng-c1543553251]{anchor-name:--social-trigger}.adev-nav__bottom[_ngcontent-ng-c1543553251]   button[aria-controls=theme-mini-menu][_ngcontent-ng-c1543553251]{anchor-name:--theme-trigger}.adev-nav__bottom[_ngcontent-ng-c1543553251]   button[_ngcontent-ng-c1543553251]   docs-icon[_ngcontent-ng-c1543553251]{color:var(--quaternary-contrast);font-size:1.5rem}@media(max-width:900px){.adev-nav__bottom[_ngcontent-ng-c1543553251]   button[_ngcontent-ng-c1543553251]   docs-icon[_ngcontent-ng-c1543553251]{font-size:1.25rem}}.adev-nav__bottom[_ngcontent-ng-c1543553251]   button[_ngcontent-ng-c1543553251]:hover   docs-icon[_ngcontent-ng-c1543553251]{color:var(--primary-contrast)}.adev-nav-item--logo[_ngcontent-ng-c1543553251]   a[_ngcontent-ng-c1543553251]{height:34px}@media(min-width:701px)and (max-width:900px){.adev-nav-item--logo[_ngcontent-ng-c1543553251]{gap:.75rem}}.adev-close-nav[_ngcontent-ng-c1543553251]{display:none;color:var(--primary-contrast)}@media(max-width:700px){.adev-close-nav[_ngcontent-ng-c1543553251]{display:block;position:relative;top:1rem}}.adev-search-desktop[_ngcontent-ng-c1543553251]{height:1.375rem;text-transform:capitalize}@media(max-width:900px){.adev-search-desktop[_ngcontent-ng-c1543553251]{display:none}}.adev-secondary-tablet-bar[_ngcontent-ng-c1543553251]{font-size:.875rem;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);background-color:color-mix(in srgb,var(--page-background) 70%,transparent);border-block-end:1px solid var(--septenary-contrast);padding-block:1rem;padding-inline:var(--layout-padding);transition:background-color .3s ease,border-color .3s ease}.adev-secondary-tablet-bar[_ngcontent-ng-c1543553251]   button[_ngcontent-ng-c1543553251]{display:flex;gap:.5rem;align-items:center;color:var(--primary-contrast);padding:0;font-weight:500}@media(min-width:901px){.adev-secondary-tablet-bar[_ngcontent-ng-c1543553251]{display:none}}@media(max-width:700px){.adev-secondary-tablet-bar[_ngcontent-ng-c1543553251]{display:none}}</style><style ng-app-id="ng">.adev-mini-menu[_ngcontent-ng-c1543553251]{padding:0;margin-block:0;color:var(--primary-contrast);background-color:var(--page-background);border:1px solid var(--senary-contrast);border-radius:.25rem;z-index:var(--z-index-mini-menu);box-shadow:-10px 4px 40px #00000013;max-height:70dvh;overflow-y:auto;overscroll-behavior:contain;animation:_ngcontent-ng-c1543553251_menuFadeIn .2s ease-out forwards;transform-origin:right center}@media(prefers-reduced-motion:reduce){.adev-mini-menu[_ngcontent-ng-c1543553251]{animation:none}}@media(min-width:701px)and (max-width:900px){.adev-mini-menu[_ngcontent-ng-c1543553251]{position:fixed;inset-block-start:calc(anchor(bottom) + 8px);justify-self:anchor-center}}@media(min-width:701px)and (max-width:900px){.adev-mini-menu--social[_ngcontent-ng-c1543553251]{position-anchor:--social-trigger}}@media(min-width:701px)and (max-width:900px){.adev-mini-menu--theme[_ngcontent-ng-c1543553251]{position-anchor:--theme-trigger}}@media(min-width:701px)and (max-width:900px){.adev-mini-menu--version[_ngcontent-ng-c1543553251]{position-anchor:--version-trigger}}.adev-mini-menu[_ngcontent-ng-c1543553251]   li[_ngcontent-ng-c1543553251]{list-style:none}.adev-mini-menu[_ngcontent-ng-c1543553251]   li[_ngcontent-ng-c1543553251]   button[_ngcontent-ng-c1543553251]{padding:1rem;min-width:75px;min-height:75px;width:100%;display:flex;flex-direction:column;justify-content:center;align-items:center}.adev-mini-menu[_ngcontent-ng-c1543553251]   li[_ngcontent-ng-c1543553251]   button[_ngcontent-ng-c1543553251]   docs-icon[_ngcontent-ng-c1543553251]{font-size:1.5rem;color:var(--quaternary-contrast);transition:color .3s ease}.adev-mini-menu[_ngcontent-ng-c1543553251]   li[_ngcontent-ng-c1543553251]   button[_ngcontent-ng-c1543553251]:hover{background-color:var(--senary-contrast)}.adev-mini-menu[_ngcontent-ng-c1543553251]   li[_ngcontent-ng-c1543553251]   button[_ngcontent-ng-c1543553251]:hover   span[_ngcontent-ng-c1543553251], .adev-mini-menu[_ngcontent-ng-c1543553251]   li[_ngcontent-ng-c1543553251]   button[_ngcontent-ng-c1543553251]:hover   docs-icon[_ngcontent-ng-c1543553251]{color:var(--primary-contrast)}.adev-mini-menu[_ngcontent-ng-c1543553251]   li[_ngcontent-ng-c1543553251]   a[_ngcontent-ng-c1543553251]{display:flex;justify-content:center;align-items:center;padding:1rem;min-width:50px}.adev-mini-menu[_ngcontent-ng-c1543553251]   li[_ngcontent-ng-c1543553251]   a[_ngcontent-ng-c1543553251]   svg[_ngcontent-ng-c1543553251]{fill:var(--quaternary-contrast);transition:fill .3s ease}.adev-mini-menu[_ngcontent-ng-c1543553251]   li[_ngcontent-ng-c1543553251]   a[_ngcontent-ng-c1543553251]:hover{background-color:var(--senary-contrast)}.adev-mini-menu[_ngcontent-ng-c1543553251]   li[_ngcontent-ng-c1543553251]   a[_ngcontent-ng-c1543553251]:hover   svg[_ngcontent-ng-c1543553251]{fill:var(--primary-contrast)}.adev-mini-menu[_ngcontent-ng-c1543553251]   li[_ngcontent-ng-c1543553251]   span[_ngcontent-ng-c1543553251]{color:var(--quaternary-contrast);transition:color .3s ease}.adev-mini-menu-open[_ngcontent-ng-c1543553251]{display:block}.adev-version-picker[_ngcontent-ng-c1543553251]{margin-inline-start:10px}.adev-version-picker[_ngcontent-ng-c1543553251]   li[_ngcontent-ng-c1543553251]{padding-inline:0}.adev-version-picker[_ngcontent-ng-c1543553251]   li[_ngcontent-ng-c1543553251]   a[_ngcontent-ng-c1543553251]{line-height:1em}@media(min-width:701px)and (max-width:900px){.adev-version-picker[_ngcontent-ng-c1543553251]{margin-inline-start:0}}.adev-theme-icon[_ngcontent-ng-c1543553251]{transition:transform .3s ease}.adev-theme-icon[_ngcontent-ng-c1543553251]:hover{transform:rotate(20deg) scale(1.1)}@media(prefers-reduced-motion:reduce){.adev-theme-icon[_ngcontent-ng-c1543553251]{transition:none}.adev-theme-icon[_ngcontent-ng-c1543553251]:hover{transform:none}}@keyframes _ngcontent-ng-c1543553251_menuFadeIn{0%{opacity:0;transform:translate(10px) scale(.95)}to{opacity:1;transform:translate(0) scale(1)}}</style><style ng-app-id="ng">.adev-nav-item[_ngcontent-ng-c1543553251]{color:var(--quaternary-contrast);position:relative;width:6.875rem}@media(max-width:700px){.adev-nav-item[_ngcontent-ng-c1543553251]{width:5.05rem}}@media(min-width:701px)and (max-width:900px){.adev-nav-item[_ngcontent-ng-c1543553251]{display:flex;align-items:center;justify-content:center;width:auto}}.adev-nav-item[_ngcontent-ng-c1543553251]:before{content:"";position:absolute;bottom:0;top:0;inset-inline-start:0;width:2px;background-color:var(--primary-contrast);opacity:0;transform:scale(.9);transform-origin:center;transition:opacity .3s ease,transform .3s ease}@media(min-width:701px)and (max-width:900px){.adev-nav-item[_ngcontent-ng-c1543553251]:before{width:auto;top:auto;inset-inline-end:0;height:2px}}@media(min-width:701px)and (max-width:900px){.adev-nav-item[_ngcontent-ng-c1543553251]:not(.adev-nav-item--logo)   a[_ngcontent-ng-c1543553251], .adev-nav-item[_ngcontent-ng-c1543553251]:not(.adev-nav-item--logo)   .adev-nav-button[_ngcontent-ng-c1543553251]{gap:.25rem}}.adev-nav-item[_ngcontent-ng-c1543553251]   .adev-nav-button[_ngcontent-ng-c1543553251]{width:100%;font-weight:500}.adev-nav-item[_ngcontent-ng-c1543553251]   a[_ngcontent-ng-c1543553251]{text-align:center}.adev-nav-item[_ngcontent-ng-c1543553251]   a[_ngcontent-ng-c1543553251], .adev-nav-item[_ngcontent-ng-c1543553251]   .adev-nav-button[_ngcontent-ng-c1543553251]{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.75rem;padding-block:1.25rem;text-decoration:none;fill:var(--quaternary-contrast);color:inherit;cursor:pointer;transition:fill .3s ease}@media(min-width:701px)and (max-width:900px){.adev-nav-item[_ngcontent-ng-c1543553251]   a[_ngcontent-ng-c1543553251], .adev-nav-item[_ngcontent-ng-c1543553251]   .adev-nav-button[_ngcontent-ng-c1543553251]{flex-direction:row}}.adev-nav-item__label[_ngcontent-ng-c1543553251]{margin:0;font-size:.813;color:inherit}.adev-nav-item__label[_ngcontent-ng-c1543553251]   abbr[_ngcontent-ng-c1543553251]{font-size:.688}.adev-nav-item[_ngcontent-ng-c1543553251]   i[_ngcontent-ng-c1543553251]{color:var(--quaternary-contrast);transition:color .3s ease}.adev-nav-item[_ngcontent-ng-c1543553251]   span[_ngcontent-ng-c1543553251], .adev-nav-item[_ngcontent-ng-c1543553251]   abbr[_ngcontent-ng-c1543553251]{transition:color .3s ease}.adev-nav-item[_ngcontent-ng-c1543553251]:hover   a[_ngcontent-ng-c1543553251], .adev-nav-item[_ngcontent-ng-c1543553251]:hover   .adev-nav-button[_ngcontent-ng-c1543553251]{fill:var(--primary-contrast)}.adev-nav-item[_ngcontent-ng-c1543553251]:hover   span[_ngcontent-ng-c1543553251], .adev-nav-item[_ngcontent-ng-c1543553251]:hover   abbr[_ngcontent-ng-c1543553251], .adev-nav-item[_ngcontent-ng-c1543553251]:hover   i[_ngcontent-ng-c1543553251]{color:var(--primary-contrast)}.adev-nav-item--active[_ngcontent-ng-c1543553251]:before{opacity:1;transform:scaleY(1)}.adev-nav-item--active[_ngcontent-ng-c1543553251]:not(.adev-nav-item--logo)   path[_ngcontent-ng-c1543553251]{fill:var(--primary-contrast)}.adev-nav-item--active[_ngcontent-ng-c1543553251]   span[_ngcontent-ng-c1543553251], .adev-nav-item--active[_ngcontent-ng-c1543553251]   abbr[_ngcontent-ng-c1543553251], .adev-nav-item--active[_ngcontent-ng-c1543553251]   i[_ngcontent-ng-c1543553251]{color:var(--primary-contrast)}</style><style ng-app-id="ng">.docs-icon_high-contrast[_ngcontent-ng-c4063253638] {
+  color: var(--primary-contrast);
+}
+
+/*# sourceMappingURL=icon.component.css.map */</style><style ng-app-id="ng">[_nghost-ng-c410845000]{z-index:100}@media(min-width:901px){[_nghost-ng-c410845000]{position:sticky;top:var(--unofficial-bar-height)}}@media(max-width:900px){[_nghost-ng-c410845000]{position:fixed;top:var(--unofficial-bar-height);inset-inline-start:0}}@media(max-width:700px){[_nghost-ng-c410845000]{transform:translate(0);transition:transform .3s ease}[_nghost-ng-c410845000]:has(.docs-nav-secondary--open){transform:translate(-82px);transition:transform .3s ease-in .3s}}.adev-secondary-nav-mask[_ngcontent-ng-c410845000]{position:sticky;top:0;overflow-x:hidden;min-width:var(--secondary-nav-width);border-inline-end:1px solid var(--septenary-contrast);background-color:var(--page-background);z-index:var(--z-index-nav);transition:transform .45s ease}@media(max-width:900px){.adev-secondary-nav-mask[_ngcontent-ng-c410845000]{position:absolute;height:calc(100dvh - var(--unofficial-bar-height))}}@media(prefers-reduced-motion:no-preference){.adev-secondary-nav-mask[_ngcontent-ng-c410845000]{transition:transform .45s ease,background-color .3s ease,border-color .3s ease}}@media(max-width:900px){.adev-secondary-nav-mask[_ngcontent-ng-c410845000]{transform:translate(100%)}.adev-secondary-nav-mask.docs-nav-secondary--open[_ngcontent-ng-c410845000]{transform:translate(0)}}@media(max-width:700px){.adev-secondary-nav-mask[_ngcontent-ng-c410845000]{transform:translate(100%);transition:transform .45s ease-in}.adev-secondary-nav-mask.docs-nav-secondary--open[_ngcontent-ng-c410845000]{transform:translate(0);transition:transform .45s ease-out .2s}}.docs-nav-secondary[_ngcontent-ng-c410845000]{display:flex;flex-direction:row;max-width:var(--secondary-nav-width)}</style><style ng-app-id="ng">.adev-footer-columns[_ngcontent-ng-c2157873615]{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}@container footer (max-width: 600px){.adev-footer-columns[_ngcontent-ng-c2157873615]{grid-template-columns:repeat(2,1fr)!important}}.adev-footer-container[_ngcontent-ng-c2157873615]{container:footer/inline-size;position:relative;justify-content:center;padding:var(--layout-padding);padding-inline-end:1rem;background-color:var(--page-background);transition:background-color .3s ease}@media(min-width:1431px){.adev-footer-container[_ngcontent-ng-c2157873615]{width:calc(100% - 16rem - var(--layout-padding) * 3)}}@media(min-width:1801px){.adev-footer-container[_ngcontent-ng-c2157873615]{width:calc(100% - 25rem - var(--layout-padding) * 3)}}.adev-footer-container[_ngcontent-ng-c2157873615]   h2[_ngcontent-ng-c2157873615]{font-size:.875rem;font-weight:600;margin-block-end:1.75rem;letter-spacing:0}@container footer (min-width: 601px){.adev-footer-container[_ngcontent-ng-c2157873615]   h2[_ngcontent-ng-c2157873615]{white-space:nowrap}}.adev-footer-container[_ngcontent-ng-c2157873615]   ul[_ngcontent-ng-c2157873615]{list-style:none;padding:0;display:flex;flex-direction:column;gap:.95rem}.adev-footer-container[_ngcontent-ng-c2157873615]   ul[_ngcontent-ng-c2157873615]   li[_ngcontent-ng-c2157873615]{font-size:.8125rem}.adev-footer-container[_ngcontent-ng-c2157873615]   a[_ngcontent-ng-c2157873615]{color:var(--quaternary-contrast);font-weight:300;transition:color .3s ease}.adev-footer-container[_ngcontent-ng-c2157873615]   a[_ngcontent-ng-c2157873615]:hover{color:var(--primary-contrast)}.adev-footer-container[_ngcontent-ng-c2157873615]   p.docs-license[_ngcontent-ng-c2157873615]{transition:color .3s ease;color:var(--quaternary-contrast);font-weight:300;grid-column:span 3;font-size:.75rem;margin-block-start:2rem}</style><style ng-app-id="ng">[_nghost-ng-c3327969491] {
+  display: flex;
+  min-width: var(--secondary-nav-width);
+  list-style: none;
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: calc(100dvh - var(--unofficial-bar-height));
+  padding: 0;
+  margin: 0;
+  padding-block: 1.5rem;
+  font-size: 0.875rem;
+  box-sizing: border-box;
+}
+[_nghost-ng-c3327969491]::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0);
+  cursor: pointer;
+}
+[_nghost-ng-c3327969491]::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+[_nghost-ng-c3327969491]::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  transition: background-color 0.3s ease;
+  background-color: var(--septenary-contrast);
+}
+@media (max-width: 900px) {
+  [_nghost-ng-c3327969491]::-webkit-scrollbar-thumb {
+    background-color: var(--quinary-contrast);
+  }
+}
+[_nghost-ng-c3327969491]::-webkit-scrollbar-thumb:hover {
+  background-color: var(--quinary-contrast);
+}
+.docs-nav-secondary   [_nghost-ng-c3327969491] {
+  padding-block: 2rem;
+}
+[_nghost-ng-c3327969491]    > .docs-faceted-list[_ngcontent-ng-c3327969491] {
+  border: 0;
+}
+[_nghost-ng-c3327969491]   .docs-faceted-list-item-text[_ngcontent-ng-c3327969491] {
+  max-width: calc(100% - 1rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-wrap: balance;
+}
+[_nghost-ng-c3327969491]   .docs-faceted-list-item-text[_ngcontent-ng-c3327969491]   docs-bidi-text[dir=ltr][_ngcontent-ng-c3327969491] {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: end;
+}
+[_nghost-ng-c3327969491]   .docs-nav-item-has-icon[_ngcontent-ng-c3327969491]::after {
+  content: "chevron_left";
+  font-size: 1.25rem;
+  font-family: var(--icons);
+}
+[_nghost-ng-c3327969491]   .tag[_ngcontent-ng-c3327969491] {
+  --label-theme: var(--symbolic-purple);
+  color: var(--label-theme);
+  background: color-mix(in srgb, var(--label-theme) 10%, white);
+  margin-inline-start: 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.7rem;
+  padding: 0.25rem 0.5rem;
+}
+.docs-dark-mode   [_nghost-ng-c3327969491]   .tag[_ngcontent-ng-c3327969491] {
+  background: color-mix(in srgb, var(--label-theme) 17%, #272727);
+}
+.docs-light-mode   [_nghost-ng-c3327969491]   .tag[_ngcontent-ng-c3327969491] {
+  background: color-mix(in srgb, var(--label-theme) 10%, white);
+}
+[_nghost-ng-c3327969491]   .tag.docs-new-item[_ngcontent-ng-c3327969491] {
+  --label-theme: var(--symbolic-green);
+}
+[_nghost-ng-c3327969491]   .tag.docs-updated-item[_ngcontent-ng-c3327969491] {
+  --label-theme: var(--symbolic-blue);
+}
+
+.docs-secondary-nav-header[_ngcontent-ng-c3327969491] {
+  padding-block: 1.25rem;
+  font-weight: 500;
+}
+
+.docs-secondary-nav-button[_ngcontent-ng-c3327969491] {
+  width: 15rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: none;
+  padding-block: 1.25rem;
+  padding-inline-start: 0;
+  color: var(--primary-contrast);
+  font-size: 0.875rem;
+  font-family: var(--inter-font);
+  line-height: 160%;
+  letter-spacing: 0;
+  transition: color 0.3s ease, background 0.3s ease;
+  text-align: start;
+}
+.docs-secondary-nav-button.docs-secondary-nav-button-active[_ngcontent-ng-c3327969491] {
+  background-image: var(--pink-to-purple-vertical-gradient);
+}
+.docs-secondary-nav-button.docs-secondary-nav-button-active[_ngcontent-ng-c3327969491]::before {
+  opacity: 1;
+  transform: scaleY(1);
+  background: var(--pink-to-purple-vertical-gradient);
+}
+.docs-secondary-nav-button.docs-secondary-nav-button-active[_ngcontent-ng-c3327969491]:hover::before {
+  opacity: 1;
+  transform: scaleY(1.1);
+}
+
+.docs-expanded-button[_ngcontent-ng-c3327969491] {
+  justify-content: start;
+  gap: 0.5rem;
+}
+
+a[_ngcontent-ng-c3327969491], 
+.docs-not-expanded-button[_ngcontent-ng-c3327969491] {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 500;
+  line-height: 1.6rem;
+  letter-spacing: 0;
+  padding: 0.5rem;
+  padding-inline-start: 1rem;
+  text-align: start;
+}
+
+.docs-navigation-list[_ngcontent-ng-c3327969491] {
+  width: 100%;
+}
+.docs-navigation-list[_ngcontent-ng-c3327969491]   li[_ngcontent-ng-c3327969491]:last-of-type   ul[_ngcontent-ng-c3327969491]:last-of-type   li[_ngcontent-ng-c3327969491]:last-of-type {
+  padding-block-end: 1rem;
+}
+.docs-navigation-list[_ngcontent-ng-c3327969491]:first-child {
+  margin-inline-start: 1rem;
+}
+
+.docs-external-link.docs-faceted-list-item-text[_ngcontent-ng-c3327969491] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 100%;
+  gap: 0.5rem;
+}
+.docs-external-link.docs-faceted-list-item-text[_ngcontent-ng-c3327969491]::after {
+  content: "open_in_new";
+  font-family: var(--icons);
+  font-size: 1.1rem;
+  color: var(--quinary-contrast);
+  transition: color 0.3s ease;
+  margin-inline-end: 0.2rem;
+}
+a[_ngcontent-ng-c3327969491]:hover   .docs-external-link.docs-faceted-list-item-text[_ngcontent-ng-c3327969491]::after {
+  color: var(--primary-contrast);
+}
+
+  .API-tooltip .mat-mdc-tooltip-surface {
+  max-width: unset;
+  width: auto;
+  word-break: keep-all;
+  white-space: pre;
+}
+
+.docs-navigation-group[_ngcontent-ng-c3327969491] {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block: 0.5rem;
+  padding-inline: 1rem 0.5rem;
+  background: var(--septenary-contrast);
+}
+.docs-navigation-group[_ngcontent-ng-c3327969491]:not(:first-child) {
+  margin-top: 2rem;
+}
+
+.single-entry[_ngcontent-ng-c3327969491]:not(:first-child) {
+  margin-top: 2rem;
+}
+
+/*# sourceMappingURL=navigation-list.component.css.map */</style><style ng-app-id="ng">.cdk-visually-hidden {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+  white-space: nowrap;
+  outline: 0;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  left: 0;
+}
+[dir=rtl] .cdk-visually-hidden {
+  left: auto;
+  right: 0;
+}
+</style><style ng-app-id="ng">[_nghost-ng-c2282839300]{display:block;padding-top:var(--layout-padding);padding-bottom:var(--layout-padding)}[_nghost-ng-c2282839300]   .docs-viewer.docs-animate-content[_ngcontent-ng-c2282839300]{animation:_ngcontent-ng-c2282839300_fade-in .5s}@media(min-width:1431px){[_nghost-ng-c2282839300]{display:flex;justify-content:center}}.overview[_nghost-ng-c2282839300]{padding-top:0}@keyframes _ngcontent-ng-c2282839300_fade-in{0%{opacity:0}to{opacity:1}}</style><style ng-app-id="ng">:host {
+  --translate-y: clamp(5px, 0.25em, 7px);
+}
+
+.docs-viewer {
+  display: flex;
+  flex-direction: column;
+  padding: 0px;
+  box-sizing: border-box;
+  padding-inline: var(--layout-padding);
+}
+@media (max-width: 1430px) {
+  .docs-viewer {
+    container: docs-content/inline-size;
+  }
+}
+@media (min-width: 1801px) {
+  .docs-viewer {
+    max-width: var(--page-width);
+  }
+}
+@media (min-width: 1431px) {
+  .docs-viewer {
+    margin-inline-start: -16rem;
+    width: calc(100% - 16rem);
+  }
+}
+.docs-viewer > *:not(docs-table-of-contents) {
+  max-width: calc(1430px - var(--secondary-nav-width) - var(--primary-nav-width) - var(--layout-padding) * 2);
+}
+.docs-viewer pre {
+  margin-block: 0;
+}
+.docs-viewer h1 .docs-anchor,
+.docs-viewer h2 .docs-anchor,
+.docs-viewer h3 .docs-anchor,
+.docs-viewer h4 .docs-anchor,
+.docs-viewer h5 .docs-anchor,
+.docs-viewer h6 .docs-anchor {
+  margin-block-start: 0.75rem;
+  display: inline-block;
+  color: inherit;
+  max-width: 100%;
+  text-wrap: pretty;
+}
+.docs-viewer h1 .docs-anchor code,
+.docs-viewer h2 .docs-anchor code,
+.docs-viewer h3 .docs-anchor code,
+.docs-viewer h4 .docs-anchor code,
+.docs-viewer h5 .docs-anchor code,
+.docs-viewer h6 .docs-anchor code {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+.docs-viewer h1:hover docs-copy-link-button,
+.docs-viewer h2:hover docs-copy-link-button,
+.docs-viewer h3:hover docs-copy-link-button,
+.docs-viewer h4:hover docs-copy-link-button,
+.docs-viewer h5:hover docs-copy-link-button,
+.docs-viewer h6:hover docs-copy-link-button {
+  opacity: 1;
+}
+.docs-viewer h1 {
+  font-size: 2.5rem;
+  margin-block-end: 0;
+}
+.docs-viewer h2 {
+  font-size: 2rem;
+  margin-block-end: 0.5rem;
+}
+.docs-viewer h3 {
+  font-size: 1.5rem;
+  margin-block-end: 0.5rem;
+}
+.docs-viewer h4 {
+  font-size: 1.25rem;
+  margin-block-end: 0.5rem;
+}
+.docs-viewer h5 {
+  font-size: 1rem;
+  margin-block-end: 0;
+}
+.docs-viewer h6 {
+  font-size: 0.875rem;
+  margin-block-end: 0;
+}
+.docs-viewer > :last-child {
+  margin-block-end: 0;
+}
+.docs-viewer a:not(.docs-github-links):not(.docs-card):not(.docs-pill):not(.docs-example-github-link)[href^="http:"]::after, .docs-viewer a:not(.docs-github-links):not(.docs-card):not(.docs-pill):not(.docs-example-github-link)[href^="https:"]::after {
+  display: inline-block;
+  content: "\e89e";
+  font-family: "Material Symbols Outlined";
+  margin-inline-start: 0.2rem;
+  vertical-align: middle;
+}
+.docs-viewer-scroll-margin-large h2,
+.docs-viewer-scroll-margin-large h3 {
+  scroll-margin: calc(5em + var(--unofficial-bar-height));
+}
+
+.docs-header {
+  margin-block-end: 1rem;
+}
+.docs-header > p:first-child {
+  color: var(--quaternary-contrast);
+  font-weight: 500;
+  margin: 0;
+}
+
+.docs-page-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.docs-page-title h1 {
+  margin-block: 0;
+  font-size: 2.25rem;
+}
+.docs-page-title a {
+  color: var(--primary-contrast);
+  height: fit-content;
+}
+.docs-page-title a docs-icon {
+  color: var(--quaternary-contrast);
+  transition: color 0.3s ease;
+}
+.docs-page-title a:hover docs-icon {
+  color: var(--primary-contrast);
+}
+
+/*# sourceMappingURL=docs-viewer.component.css.map */
+</style><style ng-app-id="ng">[_nghost-ng-c4058563259] {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  inset-inline-end: 1rem;
+  top: var(--unofficial-bar-height);
+  height: fit-content;
+  width: 14rem;
+  padding-inline-end: 1rem;
+  max-height: calc(100vh - var(--unofficial-bar-height));
+  overflow-y: scroll;
+  box-sizing: border-box;
+}
+@media (min-width: 1431px) {
+  [_nghost-ng-c4058563259] {
+    width: 16rem;
+  }
+}
+@media (min-width: 1801px) {
+  [_nghost-ng-c4058563259] {
+    width: 25rem;
+  }
+}
+[_nghost-ng-c4058563259]   aside[_ngcontent-ng-c4058563259] {
+  margin-bottom: 2rem;
+}
+[_nghost-ng-c4058563259]   [_ngcontent-ng-c4058563259]:has(ul li:only-child) {
+  display: none;
+}
+@media (max-width: 1430px) {
+  [_nghost-ng-c4058563259] {
+    position: relative;
+    inset-inline-end: 0;
+    top: 0;
+    max-height: min-content;
+    width: 100%;
+  }
+}
+[_nghost-ng-c4058563259]   .docs-title[_ngcontent-ng-c4058563259] {
+  font-size: 1.25rem;
+  margin-block-start: var(--layout-padding);
+}
+[_nghost-ng-c4058563259]::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0);
+  cursor: pointer;
+}
+[_nghost-ng-c4058563259]::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+[_nghost-ng-c4058563259]::-webkit-scrollbar-thumb {
+  background-color: var(--septenary-contrast);
+  border-radius: 10px;
+  transition: background-color 0.3s ease;
+}
+[_nghost-ng-c4058563259]::-webkit-scrollbar-thumb:hover {
+  background-color: var(--quinary-contrast);
+}
+[_nghost-ng-c4058563259]   .docs-faceted-list-item[_ngcontent-ng-c4058563259] {
+  font-size: 0.875rem;
+}
+[_nghost-ng-c4058563259]   .docs-faceted-list-item[_ngcontent-ng-c4058563259]   a[_ngcontent-ng-c4058563259] {
+  display: block;
+  padding-block: 0.5rem;
+  padding-inline: 1rem 0.5rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[_nghost-ng-c4058563259]   .docs-faceted-list-item[_ngcontent-ng-c4058563259]   docs-bidi-text[dir=ltr][_ngcontent-ng-c4058563259] {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: end;
+}
+[_nghost-ng-c4058563259]   .docs-faceted-list-item.docs-toc-item-h3[_ngcontent-ng-c4058563259]   a[_ngcontent-ng-c4058563259] {
+  padding-inline-start: 2rem;
+}
+
+button[_ngcontent-ng-c4058563259] {
+  background: transparent;
+  border: none;
+  font-size: 0.875rem;
+  font-family: var(--inter-font);
+  display: flex;
+  align-items: center;
+  margin: 0.5rem 0;
+  color: var(--tertiary-contrast);
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+button[_ngcontent-ng-c4058563259]   docs-icon[_ngcontent-ng-c4058563259] {
+  margin-inline-end: 0.35rem;
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+}
+button[_ngcontent-ng-c4058563259]:hover   docs-icon[_ngcontent-ng-c4058563259] {
+  opacity: 1;
+}
+@media (max-width: 1430px) {
+  button[_ngcontent-ng-c4058563259] {
+    display: none;
+  }
+}
+
+/*# sourceMappingURL=table-of-contents.component.css.map */</style></head>
+  <body class="mat-typography docs-scroll-track-transparent-large"><!--nghm--><script type="text/javascript" id="ng-event-dispatch-contract">(()=>{function p(t,n,r,o,e,i,f,m){return{eventType:t,event:n,targetElement:r,eic:o,timeStamp:e,eia:i,eirp:f,eiack:m}}function u(t){let n=[],r=e=>{n.push(e)};return{c:t,q:n,et:[],etc:[],d:r,h:e=>{r(p(e.type,e,e.target,t,Date.now()))}}}function s(t,n,r){for(let o=0;o<n.length;o++){let e=n[o];(r?t.etc:t.et).push(e),t.c.addEventListener(e,t.h,r)}}function c(t,n,r,o,e=window){let i=u(t);e._ejsas||(e._ejsas={}),e._ejsas[n]=i,s(i,r),s(i,o,!0)}window.__jsaction_bootstrap=c;})();
+</script><script>window.__jsaction_bootstrap(document.body,"ng",["click","focusin","focusout","keydown"],[]);</script>
+    <adev-root ng-version="0.0.0" _nghost-ng-c3514221250="" ngh="7" ng-server-context="ssg"><button _ngcontent-ng-c3514221250="" type="button" class="adev-skip" jsaction="click:;"> تخطي إلى المحتوى الرئيسي
+</button><div _ngcontent-ng-c3514221250="" role="note" class="adev-unofficial-bar"><span _ngcontent-ng-c3514221250="">ترجمة عربية غير رسمية من المجتمع، والأصل على <a _ngcontent-ng-c3514221250="" href="https://angular.dev" target="_blank" rel="noopener">angular.dev</a></span></div><!----><!----><div _ngcontent-ng-c3514221250="" class="adev-nav" _nghost-ng-c1543553251="" ngh="1"><div _ngcontent-ng-c1543553251="" class="wrapper" id="primaryNav"><div _ngcontent-ng-c1543553251="" class="adev-mobile-nav-bar"><button _ngcontent-ng-c1543553251="" type="button" aria-label="تبديل قائمة التنقل للجوال" class="adev-mobile-nav-button" jsaction="click:;"><svg _ngcontent-ng-c1543553251="" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 223 236" width="32"><g _ngcontent-ng-c1543553251="" clip-path="url(#2a)"><path _ngcontent-ng-c1543553251="" fill="url(#2b)" d="m222.077 39.192-8.019 125.923L137.387 0l84.69 39.192Zm-53.105 162.825-57.933 33.056-57.934-33.056 11.783-28.556h92.301l11.783 28.556ZM111.039 62.675l30.357 73.803H80.681l30.358-73.803ZM7.937 165.115 0 39.192 84.69 0 7.937 165.115Z"></path><path _ngcontent-ng-c1543553251="" fill="url(#2c)" d="m222.077 39.192-8.019 125.923L137.387 0l84.69 39.192Zm-53.105 162.825-57.933 33.056-57.934-33.056 11.783-28.556h92.301l11.783 28.556ZM111.039 62.675l30.357 73.803H80.681l30.358-73.803ZM7.937 165.115 0 39.192 84.69 0 7.937 165.115Z"></path></g><defs _ngcontent-ng-c1543553251=""><linearGradient _ngcontent-ng-c1543553251="" id="2b" x1="49.009" x2="225.829" y1="213.75" y2="129.722" gradientUnits="userSpaceOnUse"><stop _ngcontent-ng-c1543553251="" stop-color="#E40035"></stop><stop _ngcontent-ng-c1543553251="" offset=".24" stop-color="#F60A48"></stop><stop _ngcontent-ng-c1543553251="" offset=".352" stop-color="#F20755"></stop><stop _ngcontent-ng-c1543553251="" offset=".494" stop-color="#DC087D"></stop><stop _ngcontent-ng-c1543553251="" offset=".745" stop-color="#9717E7"></stop><stop _ngcontent-ng-c1543553251="" offset="1" stop-color="#6C00F5"></stop></linearGradient><linearGradient _ngcontent-ng-c1543553251="" id="2c" x1="41.025" x2="156.741" y1="28.344" y2="160.344" gradientUnits="userSpaceOnUse"><stop _ngcontent-ng-c1543553251="" stop-color="#FF31D9"></stop><stop _ngcontent-ng-c1543553251="" offset="1" stop-color="#FF5BE1" stop-opacity="0"></stop></linearGradient><clipPath _ngcontent-ng-c1543553251="" id="2a"><path _ngcontent-ng-c1543553251="" fill="#fff" d="M0 0h223v236H0z"></path></clipPath></defs></svg><docs-icon _ngcontent-ng-c1543553251="" aria-hidden="true" translate="no" data-pagefind-ignore="" role="presentation" class="material-symbols-outlined" _nghost-ng-c4063253638="" style="font-size: 0px;" ngh="0">menu</docs-icon></button></div><nav _ngcontent-ng-c1543553251="" class="adev-nav-primary docs-scroll-hide"><button _ngcontent-ng-c1543553251="" type="button" aria-label="إغلاق قائمة التنقل" class="adev-close-nav" jsaction="click:;"><docs-icon _ngcontent-ng-c1543553251="" aria-hidden="true" translate="no" data-pagefind-ignore="" role="presentation" class="material-symbols-outlined" _nghost-ng-c4063253638="" style="font-size: 0px;" ngh="0">close</docs-icon></button><ul _ngcontent-ng-c1543553251="" class="adev-nav__top"><li _ngcontent-ng-c1543553251="" class="adev-nav-item adev-nav-item--logo"><a _ngcontent-ng-c1543553251="" aria-label="الصفحة الرئيسية لـ Angular" routerlink="/" href="/angular-ar/" jsaction="click:;"><svg _ngcontent-ng-c1543553251="" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 223 236" width="32" class="angular-logo"><g _ngcontent-ng-c1543553251="" clip-path="url(#a)"><path _ngcontent-ng-c1543553251="" fill="url(#b)" d="m222.077 39.192-8.019 125.923L137.387 0l84.69 39.192Zm-53.105 162.825-57.933 33.056-57.934-33.056 11.783-28.556h92.301l11.783 28.556ZM111.039 62.675l30.357 73.803H80.681l30.358-73.803ZM7.937 165.115 0 39.192 84.69 0 7.937 165.115Z"></path><path _ngcontent-ng-c1543553251="" fill="url(#c)" d="m222.077 39.192-8.019 125.923L137.387 0l84.69 39.192Zm-53.105 162.825-57.933 33.056-57.934-33.056 11.783-28.556h92.301l11.783 28.556ZM111.039 62.675l30.357 73.803H80.681l30.358-73.803ZM7.937 165.115 0 39.192 84.69 0 7.937 165.115Z"></path></g><defs _ngcontent-ng-c1543553251=""><linearGradient _ngcontent-ng-c1543553251="" id="b" x1="49.009" x2="225.829" y1="213.75" y2="129.722" gradientUnits="userSpaceOnUse"><stop _ngcontent-ng-c1543553251="" stop-color="#E40035"></stop><stop _ngcontent-ng-c1543553251="" offset=".24" stop-color="#F60A48"></stop><stop _ngcontent-ng-c1543553251="" offset=".352" stop-color="#F20755"></stop><stop _ngcontent-ng-c1543553251="" offset=".494" stop-color="#DC087D"></stop><stop _ngcontent-ng-c1543553251="" offset=".745" stop-color="#9717E7"></stop><stop _ngcontent-ng-c1543553251="" offset="1" stop-color="#6C00F5"></stop></linearGradient><linearGradient _ngcontent-ng-c1543553251="" id="c" x1="41.025" x2="156.741" y1="28.344" y2="160.344" gradientUnits="userSpaceOnUse"><stop _ngcontent-ng-c1543553251="" stop-color="#FF31D9"></stop><stop _ngcontent-ng-c1543553251="" offset="1" stop-color="#FF5BE1" stop-opacity="0"></stop></linearGradient><clipPath _ngcontent-ng-c1543553251="" id="a"><path _ngcontent-ng-c1543553251="" fill="#fff" d="M0 0h223v236H0z"></path></clipPath></defs></svg><!----><!----></a><div _ngcontent-ng-c1543553251="" class="adev-nav-item"><button _ngcontent-ng-c1543553251="" type="button" role="button" class="cdk-menu-trigger adev-version-button" aria-label="next, اختر إصدار Angular" data-cdk-menu-stack-id="cdk-menu-stack-3" aria-haspopup="menu" aria-expanded="false" jsaction="focusin:;focusout:;keydown:;click:;"> next <svg _ngcontent-ng-c1543553251="" xmlns="http://www.w3.org/2000/svg" height="15" viewBox="0 -960 960 960" width="15" fill="inherit"><path _ngcontent-ng-c1543553251="" d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"></path></svg></button><!----><!----></div></li><li _ngcontent-ng-c1543553251="" class="adev-nav-item"><button _ngcontent-ng-c1543553251="" type="button" title="البحث في الوثائق" class="adev-nav-button" jsaction="click:;"><svg _ngcontent-ng-c1543553251="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="inherit"><path _ngcontent-ng-c1543553251="" d="M14.583 15.48 9.104 10a4.591 4.591 0 0 1-1.458.844 5.156 5.156 0 0 1-1.771.302c-1.5 0-2.77-.52-3.813-1.563C1.022 8.542.5 7.285.5 5.813c0-1.473.52-2.73 1.563-3.771C3.103 1 4.367.479 5.854.479 7.326.48 8.58 1 9.614 2.042c1.035 1.041 1.553 2.298 1.553 3.77 0 .598-.098 1.174-.292 1.73A5.287 5.287 0 0 1 10 9.104l5.5 5.459-.917.916ZM5.854 9.895c1.125 0 2.083-.4 2.875-1.198a3.95 3.95 0 0 0 1.188-2.885 3.95 3.95 0 0 0-1.188-2.886C7.938 2.13 6.98 1.73 5.854 1.73c-1.139 0-2.107.4-2.906 1.198-.799.799-1.198 1.76-1.198 2.886 0 1.125.4 2.086 1.198 2.885.799.799 1.767 1.198 2.906 1.198Z"></path></svg><span _ngcontent-ng-c1543553251="" class="cdk-visually-hidden">البحث في الوثائق</span><span _ngcontent-ng-c1543553251="" class="adev-nav-item__label adev-search-desktop"><kbd _ngcontent-ng-c1543553251=""><!--ngetn--><!--ngetn--></kbd><kbd _ngcontent-ng-c1543553251="">K</kbd></span></button></li><li _ngcontent-ng-c1543553251="" class="adev-nav-item"><a _ngcontent-ng-c1543553251="" href="/angular-ar/docs" jsaction="click:;"><svg _ngcontent-ng-c1543553251="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="18" fill="inherit"><path _ngcontent-ng-c1543553251="" d="M3.645 13.792h6.708v-1.25H3.645v1.25Zm0-3.542h6.708V9H3.645v1.25Zm-2.063 7.083a1.2 1.2 0 0 1-.875-.375 1.2 1.2 0 0 1-.375-.875V1.917a1.2 1.2 0 0 1 .375-.875 1.2 1.2 0 0 1 .875-.375h7.52l4.563 4.562v10.854a1.2 1.2 0 0 1-.375.875 1.2 1.2 0 0 1-.875.375H1.582ZM8.478 5.792V1.917H1.582v14.166h10.833V5.792H8.478Z"></path></svg><span _ngcontent-ng-c1543553251="" class="adev-nav-item__label">الوثائق</span></a></li><li _ngcontent-ng-c1543553251="" class="adev-nav-item"><a _ngcontent-ng-c1543553251="" href="/angular-ar/tutorials" jsaction="click:;"><svg _ngcontent-ng-c1543553251="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="10" fill="inherit"><path _ngcontent-ng-c1543553251="" d="m5.668 10-5-5 5-5 1.187 1.188L3.022 5.02l3.813 3.812L5.668 10Zm6.667 0-1.188-1.188L14.98 4.98l-3.812-3.812L12.335 0l5 5-5 5Z"></path></svg><span _ngcontent-ng-c1543553251="" class="adev-nav-item__label">الدروس التعليمية</span></a></li><li _ngcontent-ng-c1543553251="" class="adev-nav-item"><a _ngcontent-ng-c1543553251="" href="/angular-ar/playground" jsaction="click:;"><svg _ngcontent-ng-c1543553251="" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path _ngcontent-ng-c1543553251="" d="M450.001-611.691v-32.386q-39.385-9.923-64.692-41.897-25.308-31.975-25.308-74.025 0-49.922 35.038-84.96 35.039-35.038 84.961-35.038t84.961 35.038q35.038 35.038 35.038 84.96 0 42.05-25.308 74.025-25.307 31.974-64.692 41.897v32.386l273.846 157.538q17.173 9.912 26.663 26.582 9.491 16.671 9.491 36.495v62.152q0 19.824-9.491 36.495-9.49 16.67-26.663 26.582L516.154-111.771q-17.203 9.846-36.217 9.846t-36.091-9.846L176.155-265.847q-17.173-9.912-26.663-26.582-9.491-16.671-9.491-36.495v-62.152q0-19.824 9.491-36.495 9.49-16.67 26.663-26.582l273.846-157.538Zm-6.155 364.537L200-387.461v58.537q0 3.078 1.539 5.962 1.538 2.885 4.615 4.808l267.692 154.692q3.077 1.923 6.154 1.923t6.154-1.923l267.692-154.692q3.077-1.923 4.615-4.808 1.539-2.884 1.539-5.962v-58.537L516.154-247.154q-17.203 9.847-36.217 9.847t-36.091-9.847Zm6.155-162.847V-542.77L250.46-427.691l223.386 128.846q3.077 1.924 6.154 1.924t6.154-1.924l223.001-128.846L509.999-542.77v132.769h-59.998ZM480-699.999q25 0 42.5-17.5t17.5-42.5q0-25-17.5-42.5t-42.5-17.5q-25 0-42.5 17.5t-17.5 42.5q0 25 17.5 42.5t42.5 17.5Zm-2.308 538.46Z"></path></svg><span _ngcontent-ng-c1543553251="" class="adev-nav-item__label">الملعب</span></a></li><li _ngcontent-ng-c1543553251="" class="adev-nav-item adev-nav-item--active"><a _ngcontent-ng-c1543553251="" href="/angular-ar/reference" jsaction="click:;"><svg _ngcontent-ng-c1543553251="" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="14" height="18" fill="inherit"><path _ngcontent-ng-c1543553251="" d="M3.645 13.792h6.708v-1.25H3.645v1.25Zm0-3.542h6.708V9H3.645v1.25Zm-2.063 7.083a1.2 1.2 0 0 1-.875-.375 1.2 1.2 0 0 1-.375-.875V1.917a1.2 1.2 0 0 1 .375-.875 1.2 1.2 0 0 1 .875-.375h7.52l4.563 4.562v10.854a1.2 1.2 0 0 1-.375.875 1.2 1.2 0 0 1-.875.375H1.582ZM8.478 5.792V1.917H1.582v14.166h10.833V5.792H8.478Z"></path></svg><span _ngcontent-ng-c1543553251="" class="adev-nav-item__label">المرجع</span></a></li></ul><div _ngcontent-ng-c1543553251="" class="adev-nav__bottom"><div _ngcontent-ng-c1543553251="" class="adev-nav-item"><button _ngcontent-ng-c1543553251="" type="button" aria-label="فتح روابط وسائل التواصل الاجتماعي" class="cdk-menu-trigger" role="button" data-cdk-menu-stack-id="cdk-menu-stack-4" aria-haspopup="menu" aria-expanded="false" jsaction="focusin:;focusout:;keydown:;click:;"><docs-icon _ngcontent-ng-c1543553251="" aria-hidden="true" translate="no" data-pagefind-ignore="" role="presentation" class="material-symbols-outlined" _nghost-ng-c4063253638="" style="font-size: 0px;" ngh="0">more_horiz</docs-icon></button><!----><!----></div><div _ngcontent-ng-c1543553251="" class="adev-nav-item"><button _ngcontent-ng-c1543553251="" type="button" aria-haspopup="menu" class="cdk-menu-trigger" role="button" aria-label="تغيير السمة. السمة الحالية: النظام" aria-expanded="false" data-cdk-menu-stack-id="cdk-menu-stack-5" jsaction="focusin:;focusout:;keydown:;click:;"><docs-icon _ngcontent-ng-c1543553251="" aria-hidden="true" translate="no" data-pagefind-ignore="" role="presentation" class="material-symbols-outlined adev-theme-icon" _nghost-ng-c4063253638="" style="font-size: 0px;" ngh="0"><!----><!----><!----></docs-icon></button><!----><!----></div></div></nav><div _ngcontent-ng-c1543553251="" class="adev-secondary-tablet-bar"><button _ngcontent-ng-c1543553251="" type="button" jsaction="click:;"><docs-icon _ngcontent-ng-c1543553251="" aria-hidden="true" translate="no" data-pagefind-ignore="" class="material-symbols-outlined docs-icon_high-contrast" _nghost-ng-c4063253638="" style="font-size: 0px;" ngh="0">menu</docs-icon><!----><span _ngcontent-ng-c1543553251="">الواجهة البرمجية</span><!----></button></div><!----></div></div><adev-secondary-navigation _ngcontent-ng-c3514221250="" _nghost-ng-c410845000="" ngh="4"><div _ngcontent-ng-c410845000="" class="adev-secondary-nav-mask" id="secondaryNav"><div _ngcontent-ng-c410845000="" class="docs-nav-secondary docs-scroll-track-transparent" style="transform: translateX(0%); transition: 0ms;"><docs-navigation-list _ngcontent-ng-c410845000="" _nghost-ng-c3327969491="" ngh="3"><!----><ul _ngcontent-ng-c3327969491="" class="docs-navigation-list docs-faceted-list"><!----><li _ngcontent-ng-c3327969491="" class="docs-faceted-list-item"><!----><a _ngcontent-ng-c3327969491="" routerlinkactive="docs-faceted-list-item-active" mattooltipposition="after" class="mat-mdc-tooltip-trigger mat-mdc-tooltip-disabled" aria-label="خارطة الطريق" href="/angular-ar/roadmap" jsaction="click:;"><span _ngcontent-ng-c3327969491="" class="docs-faceted-list-item-text"><docs-bidi-text _ngcontent-ng-c3327969491="" ngh="2"><bdi dir="rtl">خارطة الطريق</bdi><!----></docs-bidi-text><!----><!----><!----></span><!----></a><!----><!----><!----><!----><!----></li><li _ngcontent-ng-c3327969491="" class="docs-faceted-list-item"><a _ngcontent-ng-c3327969491="" target="_blank" mattooltipposition="after" class="mat-mdc-tooltip-trigger mat-mdc-tooltip-disabled" href="https://github.com/angular/angular/blob/main/CONTRIBUTING.md" aria-label="شارك في المشروع"><span _ngcontent-ng-c3327969491="" class="docs-faceted-list-item-text docs-external-link"><docs-bidi-text _ngcontent-ng-c3327969491="" ngh="2"><bdi dir="rtl">شارك في المشروع</bdi><!----></docs-bidi-text></span><!----></a><!----><!----><!----><!----><!----><!----></li><li _ngcontent-ng-c3327969491="" class="docs-faceted-list-item"><!----><!----><button _ngcontent-ng-c3327969491="" type="button" mattooltipposition="after" class="mat-mdc-tooltip-trigger docs-secondary-nav-button docs-not-expanded-button docs-nav-item-has-icon mat-mdc-tooltip-disabled" aria-label="مرجع الواجهة البرمجية" aria-expanded="false" jsaction="click:;"><!----><span _ngcontent-ng-c3327969491="" class="docs-faceted-list-item-text"><docs-bidi-text _ngcontent-ng-c3327969491="" ngh="2"><bdi dir="rtl">مرجع الواجهة البرمجية</bdi><!----></docs-bidi-text><!----><!----><!----></span></button><!----><!----><!----><!----></li><li _ngcontent-ng-c3327969491="" class="docs-faceted-list-item"><!----><!----><button _ngcontent-ng-c3327969491="" type="button" mattooltipposition="after" class="mat-mdc-tooltip-trigger docs-secondary-nav-button docs-not-expanded-button docs-nav-item-has-icon mat-mdc-tooltip-disabled" aria-label="مرجع CLI" aria-expanded="false" jsaction="click:;"><!----><span _ngcontent-ng-c3327969491="" class="docs-faceted-list-item-text"><docs-bidi-text _ngcontent-ng-c3327969491="" ngh="2"><bdi dir="rtl">مرجع CLI</bdi><!----></docs-bidi-text><!----><!----><!----></span></button><!----><!----><!----><!----></li><li _ngcontent-ng-c3327969491="" class="docs-faceted-list-item"><!----><!----><button _ngcontent-ng-c3327969491="" type="button" mattooltipposition="after" class="mat-mdc-tooltip-trigger docs-secondary-nav-button docs-not-expanded-button docs-nav-item-has-icon mat-mdc-tooltip-disabled" aria-label="موسوعة الأخطاء" aria-expanded="false" jsaction="click:;"><!----><span _ngcontent-ng-c3327969491="" class="docs-faceted-list-item-text"><docs-bidi-text _ngcontent-ng-c3327969491="" ngh="2"><bdi dir="rtl">موسوعة الأخطاء</bdi><!----></docs-bidi-text><!----><!----><!----></span></button><!----><!----><!----><!----></li><li _ngcontent-ng-c3327969491="" class="docs-faceted-list-item"><!----><!----><button _ngcontent-ng-c3327969491="" type="button" mattooltipposition="after" class="mat-mdc-tooltip-trigger docs-secondary-nav-button docs-not-expanded-button docs-nav-item-has-icon mat-mdc-tooltip-disabled" aria-label="التشخيصات الموسَّعة" aria-expanded="false" jsaction="click:;"><!----><span _ngcontent-ng-c3327969491="" class="docs-faceted-list-item-text"><docs-bidi-text _ngcontent-ng-c3327969491="" ngh="2"><bdi dir="rtl">التشخيصات الموسَّعة</bdi><!----></docs-bidi-text><!----><!----><!----></span></button><!----><!----><!----><!----></li><li _ngcontent-ng-c3327969491="" class="docs-faceted-list-item"><!----><a _ngcontent-ng-c3327969491="" routerlinkactive="docs-faceted-list-item-active" mattooltipposition="after" class="mat-mdc-tooltip-trigger mat-mdc-tooltip-disabled docs-faceted-list-item-active" aria-label="الإصدارات والإطلاقات" href="/angular-ar/reference/releases" jsaction="click:;"><span _ngcontent-ng-c3327969491="" class="docs-faceted-list-item-text"><docs-bidi-text _ngcontent-ng-c3327969491="" ngh="2"><bdi dir="rtl">الإصدارات والإطلاقات</bdi><!----></docs-bidi-text><!----><!----><!----></span><!----></a><!----><!----><!----><!----><!----></li><li _ngcontent-ng-c3327969491="" class="docs-faceted-list-item"><!----><a _ngcontent-ng-c3327969491="" routerlinkactive="docs-faceted-list-item-active" mattooltipposition="after" class="mat-mdc-tooltip-trigger mat-mdc-tooltip-disabled" aria-label="توافق الإصدارات" href="/angular-ar/reference/versions" jsaction="click:;"><span _ngcontent-ng-c3327969491="" class="docs-faceted-list-item-text"><docs-bidi-text _ngcontent-ng-c3327969491="" ngh="2"><bdi dir="rtl">توافق الإصدارات</bdi><!----></docs-bidi-text><!----><!----><!----></span><!----></a><!----><!----><!----><!----><!----></li><li _ngcontent-ng-c3327969491="" class="docs-faceted-list-item"><!----><a _ngcontent-ng-c3327969491="" routerlinkactive="docs-faceted-list-item-active" mattooltipposition="after" class="mat-mdc-tooltip-trigger mat-mdc-tooltip-disabled" aria-label="دليل التحديث" href="/angular-ar/update-guide" jsaction="click:;"><span _ngcontent-ng-c3327969491="" class="docs-faceted-list-item-text"><docs-bidi-text _ngcontent-ng-c3327969491="" ngh="2"><bdi dir="rtl">دليل التحديث</bdi><!----></docs-bidi-text><!----><!----><!----></span><!----></a><!----><!----><!----><!----><!----></li><li _ngcontent-ng-c3327969491="" class="docs-faceted-list-item"><!----><!----><button _ngcontent-ng-c3327969491="" type="button" mattooltipposition="after" class="mat-mdc-tooltip-trigger docs-secondary-nav-button docs-not-expanded-button docs-nav-item-has-icon mat-mdc-tooltip-disabled" aria-label="الإعدادات" aria-expanded="false" jsaction="click:;"><!----><span _ngcontent-ng-c3327969491="" class="docs-faceted-list-item-text"><docs-bidi-text _ngcontent-ng-c3327969491="" ngh="2"><bdi dir="rtl">الإعدادات</bdi><!----></docs-bidi-text><!----><!----><!----></span></button><!----><!----><!----><!----></li><li _ngcontent-ng-c3327969491="" class="docs-faceted-list-item"><!----><!----><button _ngcontent-ng-c3327969491="" type="button" mattooltipposition="after" class="mat-mdc-tooltip-trigger docs-secondary-nav-button docs-not-expanded-button docs-nav-item-has-icon mat-mdc-tooltip-disabled" aria-label="الترحيل" aria-expanded="false" jsaction="click:;"><!----><span _ngcontent-ng-c3327969491="" class="docs-faceted-list-item-text"><docs-bidi-text _ngcontent-ng-c3327969491="" ngh="2"><bdi dir="rtl">الترحيل</bdi><!----></docs-bidi-text><!----><!----><!----></span></button><!----><!----><!----><!----></li><!----><!----></ul><!----><!----></docs-navigation-list><!----><!----></div></div></adev-secondary-navigation><!----><div _ngcontent-ng-c3514221250="" class="docs-app-main-content"><!----><!----><router-outlet _ngcontent-ng-c3514221250=""></router-outlet><adev-main ngh="6"><router-outlet></router-outlet><docs-docs _nghost-ng-c2282839300="" class="" ngh="5"><main _ngcontent-ng-c2282839300="" data-pagefind-body="" docsviewer="" class="docs-viewer docs-with-TOC" ngh="0">
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">ترقيم إصدارات Angular وإطلاقها</h1>
+  </div>
+    </header>
+    <p>ندرك أنك بحاجة إلى الاستقرار من إطار العمل Angular.
+فالاستقرار يضمن ألا تصبح المكوّنات (components) والمكتبات القابلة لإعادة الاستخدام والدروس التعليمية والأدوات والممارسات المكتسبة متقادمة بشكل مفاجئ.
+والاستقرار ضروري لازدهار المنظومة المحيطة بـ Angular.</p>
+<p>ونشاركك كذلك الحاجة إلى أن يواصل Angular التطور.
+ونسعى إلى أن يظل الأساس الذي تبني عليه في تحسن مستمر، وأن يمكّنك من مواكبة بقية منظومة الويب واحتياجات مستخدميك.</p>
+<p>يحتوي هذا المستند على الممارسات التي نتبعها لنقدم لك منصة رائدة لتطوير التطبيقات، مع الموازنة بين ذلك والاستقرار.
+ونسعى إلى أن تُقدَّم التغييرات المستقبلية دائمًا بطريقة يمكن التنبؤ بها.
+ونريد أن يعرف كل من يعتمد على Angular متى وكيف تُضاف الميزات الجديدة، وأن يكون مستعدًا جيدًا عند إزالة الميزات المتقادمة.</p>
+<p>أحيانًا تكون <em>التغييرات الكاسرة (breaking changes)</em>، مثل إزالة واجهات برمجية أو ميزات، ضرورية للابتكار ومواكبة أفضل الممارسات المتطورة، أو تغيّر التبعيات (dependencies)، أو التحولات في منصة الويب. تمر هذه التغييرات الكاسرة بعملية إهمال موضحة في <a href="#deprecation-policy">سياسة الإهمال</a> لدينا.</p>
+<p>لجعل هذه الانتقالات سلسة قدر الإمكان، يلتزم فريق Angular بما يلي:</p>
+
+  <ul class="docs-list">
+    <li>نعمل جاهدين على تقليل عدد التغييرات الكاسرة وتوفير أدوات الترحيل (migration) عندما يكون ذلك ممكنًا</li>
+<li>نتبع سياسة الإهمال الموضحة هنا، حتى يتوفر لك الوقت لتحديث تطبيقاتك إلى أحدث الواجهات البرمجية وأفضل الممارسات</li>
+
+  </ul>
+  
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> تنطبق الممارسات الموضحة في هذا المستند على Angular 2.0 وما بعده.
+إذا كنت تستخدم AngularJS حاليًا، فراجع <a href="https://angular.io/guide/upgrade" title="Upgrading from AngularJS" target="_blank">الترقية من AngularJS</a>.
+<em>AngularJS</em> هو الاسم الذي يُطلق على جميع إصدارات Angular من الفئة v1.x.</p>
+      </div>
+      
+  <docs-table-of-contents toc-skip-content="true" data-pagefind-ignore="" ng-version="0.0.0" _nghost-ng-c4058563259="" ngh="8"><aside _ngcontent-ng-c4058563259=""><nav _ngcontent-ng-c4058563259=""><header _ngcontent-ng-c4058563259=""><h2 _ngcontent-ng-c4058563259="" class="docs-title">في هذه الصفحة</h2></header><ul _ngcontent-ng-c4058563259="" class="docs-faceted-list"><!----></ul></nav><button _ngcontent-ng-c4058563259="" type="button" jsaction="click:;"><docs-icon _ngcontent-ng-c4058563259="" aria-hidden="true" translate="no" data-pagefind-ignore="" role="presentation" class="material-symbols-outlined" _nghost-ng-c4063253638="" style="font-size: 0px;" ngh="0">arrow_upward_alt</docs-icon> العودة إلى الأعلى </button></aside></docs-table-of-contents><h2 id="angular-versioning">
+    <a href="#angular-versioning" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ترقيم إصدارات Angular">ترقيم إصدارات Angular</a>
+  </h2>
+  <p>تشير أرقام إصدارات Angular إلى مستوى التغييرات التي يقدمها الإصدار.
+ويساعدك استخدام <a href="https://semver.org/" title="Semantic Versioning Specification" target="_blank">الترقيم الدلالي للإصدارات (semantic versioning)</a> على فهم الأثر المحتمل للتحديث إلى إصدار جديد.</p>
+<p>تتكون أرقام إصدارات Angular من ثلاثة أجزاء: <code>major.minor.patch</code>.
+على سبيل المثال، يشير الإصدار 7.2.11 إلى الإصدار الرئيسي 7، والإصدار الثانوي 2، ومستوى التصحيح 11.</p>
+<p>يُزاد رقم الإصدار بناءً على مستوى التغيير الذي يتضمنه الإصدار.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">مستوى التغيير</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left">إصدار رئيسي</td>
+<td align="left">يتضمن ميزات جديدة مهمة، ويُتوقع أن يلزم خلال التحديث قدر من تدخل المطور لكنه ضئيل. عند التحديث إلى إصدار رئيسي جديد، قد تحتاج إلى تشغيل السكربتات الخاصة بالتحديث، وإعادة هيكلة الشيفرة، وتشغيل اختبارات إضافية، وتعلم واجهات برمجية جديدة.</td>
+</tr>
+<tr>
+<td align="left">إصدار ثانوي</td>
+<td align="left">يتضمن ميزات جديدة أصغر. الإصدارات الثانوية متوافقة تمامًا مع ما سبقها؛ ولا يُتوقع أي تدخل من المطور أثناء التحديث، لكن يمكنك اختياريًا تعديل تطبيقاتك ومكتباتك للبدء باستخدام الواجهات البرمجية والميزات والإمكانات الجديدة المضافة في الإصدار. نحدّث تبعيات الأقران (peer dependencies) في الإصدارات الثانوية بتوسيع الإصدارات المدعومة، لكننا لا نشترط على المشاريع تحديث هذه التبعيات.</td>
+</tr>
+<tr>
+<td align="left">إصدار تصحيحي</td>
+<td align="left">إصدار منخفض المخاطر لإصلاح الأخطاء. لا يُتوقع أي تدخل من المطور أثناء التحديث.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> بدءًا من الإصدار 7 من Angular، صارت الإصدارات الرئيسية لنواة Angular وCLI متوائمة.
+وهذا يعني أنه لكي تستخدم CLI أثناء تطوير تطبيق Angular، يجب أن يكون إصدار <code>@angular/core</code> وإصدار CLI متطابقين.</p>
+      </div>
+      
+  <h3 id="preview-releases">
+    <a href="#preview-releases" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إصدارات المعاينة">إصدارات المعاينة</a>
+  </h3>
+  <p>نتيح لك معاينة ما هو قادم بتوفير إصدارات أولية من نوع "Next" ومرشحات الإصدار (<code>rc</code>) لكل إصدار رئيسي وثانوي:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">نوع الإصدار الأولي</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left">Next</td>
+<td align="left">الإصدار الذي يجري تطويره واختباره حاليًا. يُشار إلى الإصدار التالي بوسم إصدار يُلحق به المعرّف <code>-next</code>، مثل <code>8.1.0-next.0</code>.</td>
+</tr>
+<tr>
+<td align="left">مرشح الإصدار</td>
+<td align="left">إصدار اكتملت ميزاته وهو في مرحلة الاختبار النهائي. يُشار إلى مرشح الإصدار بوسم إصدار يُلحق به المعرّف <code>-rc</code>، مثل الإصدار <code>8.1.0-rc.0</code>.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>يتوفر توثيق أحدث إصدار أولي من <code>next</code> أو <code>rc</code> على <a href="https://next.angular.dev" target="_blank">next.angular.dev</a>.</p>
+
+  <h2 id="release-frequency">
+    <a href="#release-frequency" class="docs-anchor" tabindex="-1" aria-label="رابط إلى وتيرة الإصدارات">وتيرة الإصدارات</a>
+  </h2>
+  <p>نعمل على اتباع جدول منتظم للإصدارات، حتى تتمكن من تخطيط تحديثاتك وتنسيقها مع التطور المستمر لـ Angular.</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> التواريخ المذكورة إرشاد عام وهي قابلة للتغيير.</p>
+      </div>
+      <p>بشكل عام، توقّع دورة الإصدارات التالية:</p>
+
+  <ul class="docs-list">
+    <li>إصدار رئيسي كل 12 شهرًا</li>
+<li>من 4 إلى 6 إصدارات ثانوية لكل إصدار رئيسي</li>
+<li>إصدار تصحيحي وبناء إصدار أولي (<code>next</code> أو <code>rc</code>) كل أسبوع تقريبًا</li>
+
+  </ul>
+  <p>تتيح وتيرة الإصدارات هذه للمطورين المتحمسين الوصول إلى الميزات الجديدة بمجرد اكتمال تطويرها واجتيازها عمليات مراجعة الشيفرة واختبار التكامل لدينا، مع الحفاظ على استقرار المنصة وموثوقيتها لمستخدمي بيئة الإنتاج الذين يفضلون تلقي الميزات بعد أن تتحقق منها Google والمطورون الآخرون الذين يستخدمون الإصدارات الأولية.</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> حتى Angular v22، كانت دورة الإصدار الرئيسي في Angular كل 6 أشهر، مع 1 إلى 3 إصدارات ثانوية لكل إصدار رئيسي</p>
+      </div>
+      
+  <h2 id="support-policy-and-schedule">
+    <a href="#support-policy-and-schedule" class="docs-anchor" tabindex="-1" aria-label="رابط إلى سياسة الدعم وجدوله">سياسة الدعم وجدوله</a>
+  </h2>
+  
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> التواريخ التقريبية المذكورة إرشاد عام وهي قابلة للتغيير.</p>
+      </div>
+      
+  <h3 id="release-schedule">
+    <a href="#release-schedule" class="docs-anchor" tabindex="-1" aria-label="رابط إلى جدول الإصدارات">جدول الإصدارات</a>
+  </h3>
+  
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الإصدار</th>
+<th align="left">التاريخ</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left">v22.1</td>
+<td align="left">أسبوع 2026-07-27</td>
+</tr>
+<tr>
+<td align="left">v22.2</td>
+<td align="left">أسبوع 2026-09-21</td>
+</tr>
+<tr>
+<td align="left">v22.3</td>
+<td align="left">~ نوفمبر 2026</td>
+</tr>
+<tr>
+<td align="left">v22.4</td>
+<td align="left">~ يناير 2027</td>
+</tr>
+<tr>
+<td align="left">v22.5</td>
+<td align="left">~ مارس 2027</td>
+</tr>
+<tr>
+<td align="left">v23.0</td>
+<td align="left">~ يونيو 2027</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h3 id="support-window">
+    <a href="#support-window" class="docs-anchor" tabindex="-1" aria-label="رابط إلى نافذة الدعم">نافذة الدعم</a>
+  </h3>
+  <p>تُدعم جميع الإصدارات الرئيسية عادةً لمدة 24 شهرًا.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">مرحلة الدعم</th>
+<th align="left">مدة الدعم</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left">نشط</td>
+<td align="left">12 شهرًا</td>
+<td align="left">تُطلق تحديثات وتصحيحات مجدولة بانتظام</td>
+</tr>
+<tr>
+<td align="left">طويل الأمد (LTS)</td>
+<td align="left">12 شهرًا</td>
+<td align="left">تُطلق <a href="#lts-fixes">الإصلاحات الحرجة والتصحيحات الأمنية</a> فقط</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h3 id="actively-supported-versions">
+    <a href="#actively-supported-versions" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الإصدارات المدعومة حاليًا">الإصدارات المدعومة حاليًا</a>
+  </h3>
+  <p>يوضح الجدول التالي حالة إصدارات Angular المشمولة بالدعم.</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">الإصدار</th>
+<th align="left">الحالة</th>
+<th align="left">تاريخ الإطلاق</th>
+<th align="left">انتهاء الدعم النشط</th>
+<th align="left">انتهاء LTS</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left">^22.0.0</td>
+<td align="left">نشط</td>
+<td align="left">2026-06-03</td>
+<td align="left">2027-06</td>
+<td align="left">2028-06</td>
+</tr>
+<tr>
+<td align="left">^21.0.0</td>
+<td align="left">LTS</td>
+<td align="left">2025-11-19</td>
+<td align="left">2026-06-03</td>
+<td align="left">2027-06</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+      <div class="docs-alert docs-alert-important">
+        <p><strong>مهم:</strong> لم تعد إصدارات Angular من v2 إلى v20 مدعومة.</p>
+      </div>
+      
+  <h3 id="lts-fixes">
+    <a href="#lts-fixes" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إصلاحات LTS">إصلاحات LTS</a>
+  </h3>
+  <p>كقاعدة عامة، يُنظر في إضافة إصلاح إلى إصدار LTS إذا كان يعالج أحد ما يلي:</p>
+
+  <ul class="docs-list">
+    <li>ثغرة أمنية اكتُشفت حديثًا،</li>
+<li>تراجع (regression) حدث منذ بدء LTS وسببه تغيير من طرف ثالث، مثل إصدار جديد من متصفح.</li>
+
+  </ul>
+  
+  <h2 id="deprecation-policy">
+    <a href="#deprecation-policy" class="docs-anchor" tabindex="-1" aria-label="رابط إلى سياسة الإهمال">سياسة الإهمال</a>
+  </h2>
+  <p>عندما يعتزم فريق Angular إزالة واجهة برمجية أو ميزة، فإنها تُعلَّم على أنها <em>مهملة (deprecated)</em>. يحدث ذلك عندما تصبح الواجهة البرمجية متقادمة، أو تحل محلها واجهة برمجية أخرى، أو يتوقف العمل بها لسبب آخر. وتظل الواجهات البرمجية المهملة متاحة طوال مرحلة الإهمال، التي تستمر إصدارًا رئيسيًا واحدًا على الأقل (نحو سنة).</p>
+<p>وللمساعدة على ضمان حصولك على وقت كافٍ ومسار واضح للتحديث، إليك سياسة الإهمال لدينا:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th align="left">مراحل الإهمال</th>
+<th align="left">التفاصيل</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td align="left">الإعلان</td>
+<td align="left">نعلن عن الواجهات البرمجية والميزات المهملة في <a href="https://github.com/angular/angular/blob/main/CHANGELOG.md" title="Angular change log" target="_blank">سجل التغييرات</a>. تظهر الواجهات البرمجية المهملة في <a href="api?status=8">التوثيق</a> <del>مشطوبة</del>. وعندما نعلن عن إهمال، نعلن أيضًا عن مسار التحديث الموصى به. إضافة إلى ذلك، تُوسَم جميع الواجهات البرمجية المهملة بـ <code>@deprecated</code> في التوثيق المقابل لها، مما يمكّن محررات النصوص وبيئات التطوير المتكاملة (IDEs) من تقديم تلميحات إذا كان مشروعك يعتمد عليها.</td>
+</tr>
+<tr>
+<td align="left">فترة الإهمال</td>
+<td align="left">عند إهمال واجهة برمجية أو ميزة، فإنها تظل موجودة في الإصدار الرئيسي التالي على الأقل (مدة لا تقل عن 12 شهرًا). وبعد ذلك تصبح الواجهات البرمجية والميزات المهملة مرشحة للإزالة. يمكن الإعلان عن الإهمال في أي إصدار، لكن إزالة واجهة برمجية أو ميزة مهملة لا تحدث إلا في إصدار رئيسي. وإلى أن تُزال الواجهة البرمجية أو الميزة المهملة، تجري صيانتها وفق سياسة دعم LTS، مما يعني أنه لا تُصلَح إلا المشكلات الحرجة والأمنية.</td>
+</tr>
+<tr>
+<td align="left">تبعيات npm</td>
+<td align="left">لا نجري تحديثات لتبعيات npm تتطلب تغييرات في تطبيقاتك إلا في إصدار رئيسي. في الإصدارات الثانوية، نحدّث تبعيات الأقران بتوسيع الإصدارات المدعومة، لكننا لا نشترط على المشاريع تحديث هذه التبعيات حتى صدور إصدار رئيسي لاحق. وهذا يعني أنه خلال إصدارات Angular الثانوية، تكون تحديثات تبعيات npm في تطبيقات Angular ومكتباتها اختيارية.</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  
+  <h2 id="compatibility-policy">
+    <a href="#compatibility-policy" class="docs-anchor" tabindex="-1" aria-label="رابط إلى سياسة التوافق">سياسة التوافق</a>
+  </h2>
+  <p>يتألف Angular من مجموعة كبيرة من الحزم والمشاريع الفرعية والأدوات.
+ولمنع الاستخدام غير المقصود للواجهات البرمجية الخاصة، وحتى تفهم بوضوح ما تشمله الممارسات الموصوفة هنا — فإننا نوثّق ما يُعد وما لا يُعد جزءًا من سطح واجهتنا البرمجية العامة.
+للتفاصيل، راجع <a href="https://github.com/angular/angular/blob/main/contributing-docs/public-api-surface.md" title="Supported Public API Surface of Angular" target="_blank">سطح الواجهة البرمجية العامة المدعوم في Angular</a>.</p>
+<p>لضمان التوافق مع الإصدارات السابقة من Angular، نجري سلسلة من الفحوصات قبل دمج أي تغيير:</p>
+
+  <ul class="docs-list">
+    <li>اختبارات الوحدة واختبارات التكامل</li>
+<li>مقارنة تعريفات الأنواع (types) لسطح الواجهة البرمجية العامة قبل التغيير وبعده</li>
+<li>تشغيل اختبارات جميع التطبيقات في Google التي تعتمد على Angular</li>
+
+  </ul>
+  <p>تُجرى أي تغييرات على سطح الواجهة البرمجية العامة وفق سياسات ترقيم الإصدارات والدعم والإهمال الموصوفة سابقًا. وفي حالات استثنائية، مثل التصحيحات الأمنية الحرجة، قد تُدخل الإصلاحات تغييرات غير متوافقة مع ما سبق. وتكون هذه الحالات الاستثنائية مصحوبة بإشعار صريح على قنوات التواصل الرسمية لإطار العمل.</p>
+
+  <h3 id="compiler-abi-stability">
+    <a href="#compiler-abi-stability" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استقرار ABI الخاصة بالمصرِّف">استقرار ABI الخاصة بالمصرِّف</a>
+  </h3>
+  <p>إضافةً إلى استقرار الواجهة البرمجية العامة، يحافظ Angular على <strong>استقرار ABI (الواجهة الثنائية للتطبيقات) الخاصة بالمصرِّف</strong> عبر إصدارات التصحيح التابعة للإصدار الثانوي نفسه. وتشير ABI إلى مجموعة الواجهات البرمجية الداخلية لوقت التشغيل (مثل تلك المسبوقة بـ <code>ɵɵ</code>) التي تستخدمها الشيفرة التي يولّدها مصرِّف Angular. ويضمن هذا الاستقرار أن الشيفرة المصرِّفة بالإصدار <code>X.Y.A</code> من مصرِّف Angular متوافقة مع بيئة تشغيل Angular ذات الإصدار <code>X.Y.B</code>.</p>
+<p>يتيح هذا الاستقرار حالات استخدام مثل الواجهات الأمامية المصغرة (microfrontends)، حيث قد تتشارك تطبيقات متعددة بيئة تشغيل Angular واحدة مع بناء كل منها بشكل مستقل بإصدارات تصحيح مختلفة. لاحظ أن استقرار ABI غير مضمون عبر الإصدارات الثانوية، لأن الميزات الجديدة قد تتطلب تغييرات في الواجهات البرمجية الداخلية أو في تنسيق الشيفرة المولَّدة.</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> رغم أننا نسعى إلى الحفاظ على توافق ABI وسنتعامل مع أي كسر له على أنه تراجع (regression)، فإنه يصعب عمليًا التحقق من هذا التوافق عبر جميع تركيبات الإصدارات.</p>
+      </div>
+      
+  <h2 id="breaking-change-policy-and-update-paths">
+    <a href="#breaking-change-policy-and-update-paths" class="docs-anchor" tabindex="-1" aria-label="رابط إلى سياسة التغييرات الكاسرة ومسارات التحديث">سياسة التغييرات الكاسرة ومسارات التحديث</a>
+  </h2>
+  <p>يتطلب التغيير الكاسر منك القيام بعمل، لأن الحالة التي تليه لا تتوافق مع الحالة التي تسبقه. ويمكنك الاطلاع على الاستثناءات النادرة لهذه القاعدة في <a href="#compatibility-policy">سياسة التوافق</a>. ومن أمثلة التغييرات الكاسرة إزالة واجهات برمجية عامة أو تغييرات أخرى في تعريف الأنواع في Angular، أو تغيير توقيت الاستدعاءات، أو التحديث إلى إصدار جديد من إحدى تبعيات Angular يتضمن بدوره تغييرات كاسرة.</p>
+<p>لدعمك في حالة التغييرات الكاسرة في Angular:</p>
+
+  <ul class="docs-list">
+    <li>نتبع <a href="#deprecation-policy">سياسة الإهمال</a> لدينا قبل أن نزيل واجهة برمجية عامة</li>
+<li>ندعم أتمتة التحديث عبر الأمر <code>ng update</code>. فهو يوفر تحويلات للشيفرة كثيرًا ما نكون قد اختبرناها مسبقًا على مئات الآلاف من المشاريع في Google</li>
+<li>تعليمات خطوة بخطوة حول كيفية التحديث من إصدار رئيسي إلى آخر في <a href="update-guide">"دليل تحديث Angular"</a></li>
+
+  </ul>
+  <p>يمكنك استخدام <code>ng update</code> للتحديث إلى أي إصدار من Angular، بشرط استيفاء المعايير التالية:</p>
+
+  <ul class="docs-list">
+    <li>أن يكون الإصدار الذي تريد التحديث <em>إليه</em> مدعومًا.</li>
+<li>أن يكون الإصدار الذي تريد التحديث <em>منه</em> على بُعد إصدار رئيسي واحد على الأكثر من الإصدار الذي تريد
+الترقية إليه.</li>
+
+  </ul>
+  <p>على سبيل المثال، يمكنك التحديث من الإصدار 11 إلى الإصدار 12، بشرط أن يكون الإصدار 12 ما يزال مدعومًا.
+وإذا أردت التحديث عبر عدة إصدارات رئيسية، فنفّذ كل تحديث بمقدار إصدار رئيسي واحد في كل مرة.
+على سبيل المثال، للتحديث من الإصدار 10 إلى الإصدار 12:</p>
+
+    <ol class="docs-ordered-list">
+      <li>حدّث من الإصدار 10 إلى الإصدار 11.</li>
+<li>حدّث من الإصدار 11 إلى الإصدار 12.</li>
+
+    </ol>
+    
+  <h2 id="developer-preview">
+    <a href="#developer-preview" class="docs-anchor" tabindex="-1" aria-label="رابط إلى معاينة للمطورين">معاينة للمطورين</a>
+  </h2>
+  <p>نقدّم أحيانًا واجهات برمجية جديدة تحت تصنيف "معاينة للمطورين" (Developer Preview). وهي واجهات برمجية تعمل بكامل وظائفها ومصقولة، لكننا لسنا مستعدين بعد لتثبيتها وفق سياسة الإهمال المعتادة لدينا.</p>
+<p>وقد يكون ذلك لأننا نريد جمع الملاحظات من تطبيقات حقيقية قبل التثبيت، أو لأن التوثيق المرتبط بها أو أدوات الترحيل لم تكتمل تمامًا. يمكن تقديم الملاحظات عبر <a href="https://github.com/angular/angular/issues" target="_blank">بلاغ على GitHub (GitHub issue)</a>، حيث يمكن للمطورين مشاركة تجاربهم، أو الإبلاغ عن الأخطاء، أو اقتراح تحسينات تساعد على صقل الميزة.</p>
+<p>لا تنطبق السياسات والممارسات الموصوفة في هذا المستند على الواجهات البرمجية المعلَّمة بأنها معاينة للمطورين. ويمكن أن تتغير هذه الواجهات البرمجية في أي وقت، حتى في إصدارات التصحيح الجديدة من إطار العمل. وعلى الفرق أن تقرر بنفسها ما إذا كانت فوائد استخدام واجهات معاينة المطورين البرمجية تستحق المخاطرة بتغييرات كاسرة خارج استخدامنا المعتاد للترقيم الدلالي للإصدارات.</p>
+
+  <h2 id="experimental">
+    <a href="#experimental" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تجريبي">تجريبي</a>
+  </h2>
+  <p>قد لا تصبح هذه الواجهات البرمجية مستقرة على الإطلاق، أو قد تطرأ عليها تغييرات كبيرة قبل أن تستقر.</p>
+<p>لا تنطبق السياسات والممارسات الموصوفة في هذا المستند على الواجهات البرمجية المعلَّمة بأنها تجريبية. ويمكن أن تتغير هذه الواجهات البرمجية في أي وقت، حتى في إصدارات التصحيح الجديدة من إطار العمل. وعلى الفرق أن تقرر بنفسها ما إذا كانت فوائد استخدام الواجهات البرمجية التجريبية تستحق المخاطرة بتغييرات كاسرة خارج استخدامنا المعتاد للترقيم الدلالي للإصدارات.</p>
+</main><!----><!----></docs-docs><!----></adev-main><!----><footer _ngcontent-ng-c3514221250="" adev-footer="" _nghost-ng-c2157873615="" ngh="0"><div _ngcontent-ng-c2157873615="" class="adev-footer-container"><div _ngcontent-ng-c2157873615="" class="adev-footer-columns"><div _ngcontent-ng-c2157873615=""><h2 _ngcontent-ng-c2157873615="">وسائل التواصل الاجتماعي</h2><ul _ngcontent-ng-c2157873615=""><li _ngcontent-ng-c2157873615=""><a _ngcontent-ng-c2157873615="" title="مدونة Angular" href="https://blog.angular.dev">المدونة</a></li><li _ngcontent-ng-c2157873615=""><a _ngcontent-ng-c2157873615="" title="X (تويتر سابقًا)" href="https://x.com/angular">X (تويتر سابقًا)</a></li><li _ngcontent-ng-c2157873615=""><a _ngcontent-ng-c2157873615="" title="Bluesky" href="https://bsky.app/profile/angular.dev">Bluesky</a></li><li _ngcontent-ng-c2157873615=""><a _ngcontent-ng-c2157873615="" title="YouTube" href="https://www.youtube.com/angular">YouTube</a></li><li _ngcontent-ng-c2157873615=""><a _ngcontent-ng-c2157873615="" title="انضم إلى النقاشات في خادم Discord الخاص بمجتمع Angular." href="https://discord.gg/angular"> Discord </a></li><li _ngcontent-ng-c2157873615=""><a _ngcontent-ng-c2157873615="" title="GitHub" href="https://github.com/angular/angular">GitHub</a></li><li _ngcontent-ng-c2157873615=""><a _ngcontent-ng-c2157873615="" title="Stack Overflow: حيث يجيب المجتمع عن أسئلتك التقنية حول Angular." href="https://stackoverflow.com/questions/tagged/angular"> Stack Overflow </a></li></ul></div><div _ngcontent-ng-c2157873615=""><h2 _ngcontent-ng-c2157873615="">المجتمع</h2><ul _ngcontent-ng-c2157873615=""><li _ngcontent-ng-c2157873615=""><a _ngcontent-ng-c2157873615="" href="https://github.com/angular/angular/blob/main/CONTRIBUTING.md" title="المساهمة في Angular"> المساهمة </a></li><li _ngcontent-ng-c2157873615=""><a _ngcontent-ng-c2157873615="" href="https://github.com/angular/code-of-conduct/blob/main/CODE_OF_CONDUCT.md" title="معاملة بعضنا بعضًا باحترام."> مدونة قواعد السلوك </a></li><li _ngcontent-ng-c2157873615=""><a _ngcontent-ng-c2157873615="" href="https://github.com/angular/angular/issues" title="انشر المشكلات والاقتراحات على GitHub."> الإبلاغ عن المشكلات </a></li><li _ngcontent-ng-c2157873615=""><a _ngcontent-ng-c2157873615="" href="https://devlibrary.withgoogle.com/products/angular?sort=updated" title="مكتبة Google للمطورين (DevLibrary)"> مكتبة Google للمطورين (DevLibrary) </a></li><li _ngcontent-ng-c2157873615=""><a _ngcontent-ng-c2157873615="" href="https://developers.google.com/community/experts/directory?specialization=angular" title="خبراء Google للمطورين في Angular"> خبراء Google للمطورين في Angular </a></li></ul></div><div _ngcontent-ng-c2157873615=""><h2 _ngcontent-ng-c2157873615="">الموارد</h2><ul _ngcontent-ng-c2157873615=""><li _ngcontent-ng-c2157873615=""><a _ngcontent-ng-c2157873615="" routerlink="/press-kit" title="جهات الاتصال الصحفية والشعارات والهوية البصرية." href="/angular-ar/press-kit" jsaction="click:;">الحزمة الصحفية</a></li><li _ngcontent-ng-c2157873615=""><a _ngcontent-ng-c2157873615="" routerlink="/roadmap" title="خارطة الطريق" href="/angular-ar/roadmap" jsaction="click:;">خارطة الطريق</a></li></ul></div></div><p _ngcontent-ng-c2157873615="" class="docs-license"> هذا الموقع ترجمة عربية غير رسمية من المجتمع، وليس تابعًا لشركة Google ولا معتمدًا منها. الأصل على <a _ngcontent-ng-c2157873615="" href="https://angular.dev">angular.dev</a> من إعداد Google والمساهمين في Angular، <bdi _ngcontent-ng-c2157873615="" dir="ltr">©2010-2026</bdi>. الوثائق مرخّصة بموجب <a _ngcontent-ng-c2157873615="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> والشيفرة بموجب <a _ngcontent-ng-c2157873615="" routerlink="/license" title="نص الترخيص" href="/angular-ar/license" jsaction="click:;">رخصة MIT</a>. التغييرات: تُرجم المحتوى إلى العربية بمساعدة أدوات الذكاء الاصطناعي، وعُدّل الموقع ليناسب الكتابة من اليمين إلى اليسار. أُنجزت الترجمة بواسطة <a _ngcontent-ng-c2157873615="" href="https://github.com/moamen-ui/taareeb">Taareeb</a>. </p></div></footer><!----></div></adev-root>
+  <script src="main-VURD3Y3Y.js" type="module"></script>
+<link rel="modulepreload" href="chunk-C5_uiCzO.js">
+
+
+<div class="cdk-live-announcer-element cdk-visually-hidden" aria-atomic="true" aria-live="polite" id="cdk-live-announcer-1"></div><script id="ng-state" type="application/json">{"37202b5c3b201f92c2c3321ae77a3690322fe44f5266a041edfdb430180e9cf0":{"b":"\n    \u003Cheader class=\"docs-header\">\n      \u003Cdocs-breadcrumb>\u003C\u002Fdocs-breadcrumb>\n      \n  \u003C!-- Page title -->\n  \u003Cdiv class=\"docs-page-title\">\n    \u003Ch1 tabindex=\"-1\">ترقيم إصدارات Angular وإطلاقها\u003C\u002Fh1>\n  \u003C\u002Fdiv>\n    \u003C\u002Fheader>\n    \u003Cp>ندرك أنك بحاجة إلى الاستقرار من إطار العمل Angular.\nفالاستقرار يضمن ألا تصبح المكوّنات (components) والمكتبات القابلة لإعادة الاستخدام والدروس التعليمية والأدوات والممارسات المكتسبة متقادمة بشكل مفاجئ.\nوالاستقرار ضروري لازدهار المنظومة المحيطة بـ Angular.\u003C\u002Fp>\n\u003Cp>ونشاركك كذلك الحاجة إلى أن يواصل Angular التطور.\nونسعى إلى أن يظل الأساس الذي تبني عليه في تحسن مستمر، وأن يمكّنك من مواكبة بقية منظومة الويب واحتياجات مستخدميك.\u003C\u002Fp>\n\u003Cp>يحتوي هذا المستند على الممارسات التي نتبعها لنقدم لك منصة رائدة لتطوير التطبيقات، مع الموازنة بين ذلك والاستقرار.\nونسعى إلى أن تُقدَّم التغييرات المستقبلية دائمًا بطريقة يمكن التنبؤ بها.\nونريد أن يعرف كل من يعتمد على Angular متى وكيف تُضاف الميزات الجديدة، وأن يكون مستعدًا جيدًا عند إزالة الميزات المتقادمة.\u003C\u002Fp>\n\u003Cp>أحيانًا تكون \u003Cem>التغييرات الكاسرة (breaking changes)\u003C\u002Fem>، مثل إزالة واجهات برمجية أو ميزات، ضرورية للابتكار ومواكبة أفضل الممارسات المتطورة، أو تغيّر التبعيات (dependencies)، أو التحولات في منصة الويب. تمر هذه التغييرات الكاسرة بعملية إهمال موضحة في \u003Ca href=\"#deprecation-policy\">سياسة الإهمال\u003C\u002Fa> لدينا.\u003C\u002Fp>\n\u003Cp>لجعل هذه الانتقالات سلسة قدر الإمكان، يلتزم فريق Angular بما يلي:\u003C\u002Fp>\n\n  \u003Cul class=\"docs-list\">\n    \u003Cli>نعمل جاهدين على تقليل عدد التغييرات الكاسرة وتوفير أدوات الترحيل (migration) عندما يكون ذلك ممكنًا\u003C\u002Fli>\n\u003Cli>نتبع سياسة الإهمال الموضحة هنا، حتى يتوفر لك الوقت لتحديث تطبيقاتك إلى أحدث الواجهات البرمجية وأفضل الممارسات\u003C\u002Fli>\n\n  \u003C\u002Ful>\n  \n      \u003Cdiv class=\"docs-alert docs-alert-helpful\">\n        \u003Cp>\u003Cstrong>مفيد:\u003C\u002Fstrong> تنطبق الممارسات الموضحة في هذا المستند على Angular 2.0 وما بعده.\nإذا كنت تستخدم AngularJS حاليًا، فراجع \u003Ca href=\"https:\u002F\u002Fangular.io\u002Fguide\u002Fupgrade\" title=\"Upgrading from AngularJS\" target=\"_blank\">الترقية من AngularJS\u003C\u002Fa>.\n\u003Cem>AngularJS\u003C\u002Fem> هو الاسم الذي يُطلق على جميع إصدارات Angular من الفئة v1.x.\u003C\u002Fp>\n      \u003C\u002Fdiv>\n      \n  \u003Ch2 id=\"angular-versioning\">\n    \u003Ca href=\"#angular-versioning\" class=\"docs-anchor\" tabindex=\"-1\" aria-label=\"رابط إلى ترقيم إصدارات Angular\">ترقيم إصدارات Angular\u003C\u002Fa>\n  \u003C\u002Fh2>\n  \u003Cp>تشير أرقام إصدارات Angular إلى مستوى التغييرات التي يقدمها الإصدار.\nويساعدك استخدام \u003Ca href=\"https:\u002F\u002Fsemver.org\u002F\" title=\"Semantic Versioning Specification\" target=\"_blank\">الترقيم الدلالي للإصدارات (semantic versioning)\u003C\u002Fa> على فهم الأثر المحتمل للتحديث إلى إصدار جديد.\u003C\u002Fp>\n\u003Cp>تتكون أرقام إصدارات Angular من ثلاثة أجزاء: \u003Ccode>major.minor.patch\u003C\u002Fcode>.\nعلى سبيل المثال، يشير الإصدار 7.2.11 إلى الإصدار الرئيسي 7، والإصدار الثانوي 2، ومستوى التصحيح 11.\u003C\u002Fp>\n\u003Cp>يُزاد رقم الإصدار بناءً على مستوى التغيير الذي يتضمنه الإصدار.\u003C\u002Fp>\n\n  \u003Cdiv class=\"docs-table docs-scroll-track-transparent\">\n    \u003Ctable>\n      \u003Cthead>\n        \u003Ctr>\n\u003Cth align=\"left\">مستوى التغيير\u003C\u002Fth>\n\u003Cth align=\"left\">التفاصيل\u003C\u002Fth>\n\u003C\u002Ftr>\n\n      \u003C\u002Fthead>\n      \u003Ctbody>\n        \u003Ctr>\n\u003Ctd align=\"left\">إصدار رئيسي\u003C\u002Ftd>\n\u003Ctd align=\"left\">يتضمن ميزات جديدة مهمة، ويُتوقع أن يلزم خلال التحديث قدر من تدخل المطور لكنه ضئيل. عند التحديث إلى إصدار رئيسي جديد، قد تحتاج إلى تشغيل السكربتات الخاصة بالتحديث، وإعادة هيكلة الشيفرة، وتشغيل اختبارات إضافية، وتعلم واجهات برمجية جديدة.\u003C\u002Ftd>\n\u003C\u002Ftr>\n\u003Ctr>\n\u003Ctd align=\"left\">إصدار ثانوي\u003C\u002Ftd>\n\u003Ctd align=\"left\">يتضمن ميزات جديدة أصغر. الإصدارات الثانوية متوافقة تمامًا مع ما سبقها؛ ولا يُتوقع أي تدخل من المطور أثناء التحديث، لكن يمكنك اختياريًا تعديل تطبيقاتك ومكتباتك للبدء باستخدام الواجهات البرمجية والميزات والإمكانات الجديدة المضافة في الإصدار. نحدّث تبعيات الأقران (peer dependencies) في الإصدارات الثانوية بتوسيع الإصدارات المدعومة، لكننا لا نشترط على المشاريع تحديث هذه التبعيات.\u003C\u002Ftd>\n\u003C\u002Ftr>\n\u003Ctr>\n\u003Ctd align=\"left\">إصدار تصحيحي\u003C\u002Ftd>\n\u003Ctd align=\"left\">إصدار منخفض المخاطر لإصلاح الأخطاء. لا يُتوقع أي تدخل من المطور أثناء التحديث.\u003C\u002Ftd>\n\u003C\u002Ftr>\n\n      \u003C\u002Ftbody>\n    \u003C\u002Ftable>\n  \u003C\u002Fdiv>\n  \n      \u003Cdiv class=\"docs-alert docs-alert-helpful\">\n        \u003Cp>\u003Cstrong>مفيد:\u003C\u002Fstrong> بدءًا من الإصدار 7 من Angular، صارت الإصدارات الرئيسية لنواة Angular وCLI متوائمة.\nوهذا يعني أنه لكي تستخدم CLI أثناء تطوير تطبيق Angular، يجب أن يكون إصدار \u003Ccode>@angular\u002Fcore\u003C\u002Fcode> وإصدار CLI متطابقين.\u003C\u002Fp>\n      \u003C\u002Fdiv>\n      \n  \u003Ch3 id=\"preview-releases\">\n    \u003Ca href=\"#preview-releases\" class=\"docs-anchor\" tabindex=\"-1\" aria-label=\"رابط إلى إصدارات المعاينة\">إصدارات المعاينة\u003C\u002Fa>\n  \u003C\u002Fh3>\n  \u003Cp>نتيح لك معاينة ما هو قادم بتوفير إصدارات أولية من نوع \"Next\" ومرشحات الإصدار (\u003Ccode>rc\u003C\u002Fcode>) لكل إصدار رئيسي وثانوي:\u003C\u002Fp>\n\n  \u003Cdiv class=\"docs-table docs-scroll-track-transparent\">\n    \u003Ctable>\n      \u003Cthead>\n        \u003Ctr>\n\u003Cth align=\"left\">نوع الإصدار الأولي\u003C\u002Fth>\n\u003Cth align=\"left\">التفاصيل\u003C\u002Fth>\n\u003C\u002Ftr>\n\n      \u003C\u002Fthead>\n      \u003Ctbody>\n        \u003Ctr>\n\u003Ctd align=\"left\">Next\u003C\u002Ftd>\n\u003Ctd align=\"left\">الإصدار الذي يجري تطويره واختباره حاليًا. يُشار إلى الإصدار التالي بوسم إصدار يُلحق به المعرّف \u003Ccode>-next\u003C\u002Fcode>، مثل \u003Ccode>8.1.0-next.0\u003C\u002Fcode>.\u003C\u002Ftd>\n\u003C\u002Ftr>\n\u003Ctr>\n\u003Ctd align=\"left\">مرشح الإصدار\u003C\u002Ftd>\n\u003Ctd align=\"left\">إصدار اكتملت ميزاته وهو في مرحلة الاختبار النهائي. يُشار إلى مرشح الإصدار بوسم إصدار يُلحق به المعرّف \u003Ccode>-rc\u003C\u002Fcode>، مثل الإصدار \u003Ccode>8.1.0-rc.0\u003C\u002Fcode>.\u003C\u002Ftd>\n\u003C\u002Ftr>\n\n      \u003C\u002Ftbody>\n    \u003C\u002Ftable>\n  \u003C\u002Fdiv>\n  \u003Cp>يتوفر توثيق أحدث إصدار أولي من \u003Ccode>next\u003C\u002Fcode> أو \u003Ccode>rc\u003C\u002Fcode> على \u003Ca href=\"https:\u002F\u002Fnext.angular.dev\" target=\"_blank\">next.angular.dev\u003C\u002Fa>.\u003C\u002Fp>\n\n  \u003Ch2 id=\"release-frequency\">\n    \u003Ca href=\"#release-frequency\" class=\"docs-anchor\" tabindex=\"-1\" aria-label=\"رابط إلى وتيرة الإصدارات\">وتيرة الإصدارات\u003C\u002Fa>\n  \u003C\u002Fh2>\n  \u003Cp>نعمل على اتباع جدول منتظم للإصدارات، حتى تتمكن من تخطيط تحديثاتك وتنسيقها مع التطور المستمر لـ Angular.\u003C\u002Fp>\n\n      \u003Cdiv class=\"docs-alert docs-alert-helpful\">\n        \u003Cp>\u003Cstrong>مفيد:\u003C\u002Fstrong> التواريخ المذكورة إرشاد عام وهي قابلة للتغيير.\u003C\u002Fp>\n      \u003C\u002Fdiv>\n      \u003Cp>بشكل عام، توقّع دورة الإصدارات التالية:\u003C\u002Fp>\n\n  \u003Cul class=\"docs-list\">\n    \u003Cli>إصدار رئيسي كل 12 شهرًا\u003C\u002Fli>\n\u003Cli>من 4 إلى 6 إصدارات ثانوية لكل إصدار رئيسي\u003C\u002Fli>\n\u003Cli>إصدار تصحيحي وبناء إصدار أولي (\u003Ccode>next\u003C\u002Fcode> أو \u003Ccode>rc\u003C\u002Fcode>) كل أسبوع تقريبًا\u003C\u002Fli>\n\n  \u003C\u002Ful>\n  \u003Cp>تتيح وتيرة الإصدارات هذه للمطورين المتحمسين الوصول إلى الميزات الجديدة بمجرد اكتمال تطويرها واجتيازها عمليات مراجعة الشيفرة واختبار التكامل لدينا، مع الحفاظ على استقرار المنصة وموثوقيتها لمستخدمي بيئة الإنتاج الذين يفضلون تلقي الميزات بعد أن تتحقق منها Google والمطورون الآخرون الذين يستخدمون الإصدارات الأولية.\u003C\u002Fp>\n\n      \u003Cdiv class=\"docs-alert docs-alert-helpful\">\n        \u003Cp>\u003Cstrong>مفيد:\u003C\u002Fstrong> حتى Angular v22، كانت دورة الإصدار الرئيسي في Angular كل 6 أشهر، مع 1 إلى 3 إصدارات ثانوية لكل إصدار رئيسي\u003C\u002Fp>\n      \u003C\u002Fdiv>\n      \n  \u003Ch2 id=\"support-policy-and-schedule\">\n    \u003Ca href=\"#support-policy-and-schedule\" class=\"docs-anchor\" tabindex=\"-1\" aria-label=\"رابط إلى سياسة الدعم وجدوله\">سياسة الدعم وجدوله\u003C\u002Fa>\n  \u003C\u002Fh2>\n  \n      \u003Cdiv class=\"docs-alert docs-alert-helpful\">\n        \u003Cp>\u003Cstrong>مفيد:\u003C\u002Fstrong> التواريخ التقريبية المذكورة إرشاد عام وهي قابلة للتغيير.\u003C\u002Fp>\n      \u003C\u002Fdiv>\n      \n  \u003Ch3 id=\"release-schedule\">\n    \u003Ca href=\"#release-schedule\" class=\"docs-anchor\" tabindex=\"-1\" aria-label=\"رابط إلى جدول الإصدارات\">جدول الإصدارات\u003C\u002Fa>\n  \u003C\u002Fh3>\n  \n  \u003Cdiv class=\"docs-table docs-scroll-track-transparent\">\n    \u003Ctable>\n      \u003Cthead>\n        \u003Ctr>\n\u003Cth align=\"left\">الإصدار\u003C\u002Fth>\n\u003Cth align=\"left\">التاريخ\u003C\u002Fth>\n\u003C\u002Ftr>\n\n      \u003C\u002Fthead>\n      \u003Ctbody>\n        \u003Ctr>\n\u003Ctd align=\"left\">v22.1\u003C\u002Ftd>\n\u003Ctd align=\"left\">أسبوع 2026-07-27\u003C\u002Ftd>\n\u003C\u002Ftr>\n\u003Ctr>\n\u003Ctd align=\"left\">v22.2\u003C\u002Ftd>\n\u003Ctd align=\"left\">أسبوع 2026-09-21\u003C\u002Ftd>\n\u003C\u002Ftr>\n\u003Ctr>\n\u003Ctd align=\"left\">v22.3\u003C\u002Ftd>\n\u003Ctd align=\"left\">~ نوفمبر 2026\u003C\u002Ftd>\n\u003C\u002Ftr>\n\u003Ctr>\n\u003Ctd align=\"left\">v22.4\u003C\u002Ftd>\n\u003Ctd align=\"left\">~ يناير 2027\u003C\u002Ftd>\n\u003C\u002Ftr>\n\u003Ctr>\n\u003Ctd align=\"left\">v22.5\u003C\u002Ftd>\n\u003Ctd align=\"left\">~ مارس 2027\u003C\u002Ftd>\n\u003C\u002Ftr>\n\u003Ctr>\n\u003Ctd align=\"left\">v23.0\u003C\u002Ftd>\n\u003Ctd align=\"left\">~ يونيو 2027\u003C\u002Ftd>\n\u003C\u002Ftr>\n\n      \u003C\u002Ftbody>\n    \u003C\u002Ftable>\n  \u003C\u002Fdiv>\n  \n  \u003Ch3 id=\"support-window\">\n    \u003Ca href=\"#support-window\" class=\"docs-anchor\" tabindex=\"-1\" aria-label=\"رابط إلى نافذة الدعم\">نافذة الدعم\u003C\u002Fa>\n  \u003C\u002Fh3>\n  \u003Cp>تُدعم جميع الإصدارات الرئيسية عادةً لمدة 24 شهرًا.\u003C\u002Fp>\n\n  \u003Cdiv class=\"docs-table docs-scroll-track-transparent\">\n    \u003Ctable>\n      \u003Cthead>\n        \u003Ctr>\n\u003Cth align=\"left\">مرحلة الدعم\u003C\u002Fth>\n\u003Cth align=\"left\">مدة الدعم\u003C\u002Fth>\n\u003Cth align=\"left\">التفاصيل\u003C\u002Fth>\n\u003C\u002Ftr>\n\n      \u003C\u002Fthead>\n      \u003Ctbody>\n        \u003Ctr>\n\u003Ctd align=\"left\">نشط\u003C\u002Ftd>\n\u003Ctd align=\"left\">12 شهرًا\u003C\u002Ftd>\n\u003Ctd align=\"left\">تُطلق تحديثات وتصحيحات مجدولة بانتظام\u003C\u002Ftd>\n\u003C\u002Ftr>\n\u003Ctr>\n\u003Ctd align=\"left\">طويل الأمد (LTS)\u003C\u002Ftd>\n\u003Ctd align=\"left\">12 شهرًا\u003C\u002Ftd>\n\u003Ctd align=\"left\">تُطلق \u003Ca href=\"#lts-fixes\">الإصلاحات الحرجة والتصحيحات الأمنية\u003C\u002Fa> فقط\u003C\u002Ftd>\n\u003C\u002Ftr>\n\n      \u003C\u002Ftbody>\n    \u003C\u002Ftable>\n  \u003C\u002Fdiv>\n  \n  \u003Ch3 id=\"actively-supported-versions\">\n    \u003Ca href=\"#actively-supported-versions\" class=\"docs-anchor\" tabindex=\"-1\" aria-label=\"رابط إلى الإصدارات المدعومة حاليًا\">الإصدارات المدعومة حاليًا\u003C\u002Fa>\n  \u003C\u002Fh3>\n  \u003Cp>يوضح الجدول التالي حالة إصدارات Angular المشمولة بالدعم.\u003C\u002Fp>\n\n  \u003Cdiv class=\"docs-table docs-scroll-track-transparent\">\n    \u003Ctable>\n      \u003Cthead>\n        \u003Ctr>\n\u003Cth align=\"left\">الإصدار\u003C\u002Fth>\n\u003Cth align=\"left\">الحالة\u003C\u002Fth>\n\u003Cth align=\"left\">تاريخ الإطلاق\u003C\u002Fth>\n\u003Cth align=\"left\">انتهاء الدعم النشط\u003C\u002Fth>\n\u003Cth align=\"left\">انتهاء LTS\u003C\u002Fth>\n\u003C\u002Ftr>\n\n      \u003C\u002Fthead>\n      \u003Ctbody>\n        \u003Ctr>\n\u003Ctd align=\"left\">^22.0.0\u003C\u002Ftd>\n\u003Ctd align=\"left\">نشط\u003C\u002Ftd>\n\u003Ctd align=\"left\">2026-06-03\u003C\u002Ftd>\n\u003Ctd align=\"left\">2027-06\u003C\u002Ftd>\n\u003Ctd align=\"left\">2028-06\u003C\u002Ftd>\n\u003C\u002Ftr>\n\u003Ctr>\n\u003Ctd align=\"left\">^21.0.0\u003C\u002Ftd>\n\u003Ctd align=\"left\">LTS\u003C\u002Ftd>\n\u003Ctd align=\"left\">2025-11-19\u003C\u002Ftd>\n\u003Ctd align=\"left\">2026-06-03\u003C\u002Ftd>\n\u003Ctd align=\"left\">2027-06\u003C\u002Ftd>\n\u003C\u002Ftr>\n\n      \u003C\u002Ftbody>\n    \u003C\u002Ftable>\n  \u003C\u002Fdiv>\n  \n      \u003Cdiv class=\"docs-alert docs-alert-important\">\n        \u003Cp>\u003Cstrong>مهم:\u003C\u002Fstrong> لم تعد إصدارات Angular من v2 إلى v20 مدعومة.\u003C\u002Fp>\n      \u003C\u002Fdiv>\n      \n  \u003Ch3 id=\"lts-fixes\">\n    \u003Ca href=\"#lts-fixes\" class=\"docs-anchor\" tabindex=\"-1\" aria-label=\"رابط إلى إصلاحات LTS\">إصلاحات LTS\u003C\u002Fa>\n  \u003C\u002Fh3>\n  \u003Cp>كقاعدة عامة، يُنظر في إضافة إصلاح إلى إصدار LTS إذا كان يعالج أحد ما يلي:\u003C\u002Fp>\n\n  \u003Cul class=\"docs-list\">\n    \u003Cli>ثغرة أمنية اكتُشفت حديثًا،\u003C\u002Fli>\n\u003Cli>تراجع (regression) حدث منذ بدء LTS وسببه تغيير من طرف ثالث، مثل إصدار جديد من متصفح.\u003C\u002Fli>\n\n  \u003C\u002Ful>\n  \n  \u003Ch2 id=\"deprecation-policy\">\n    \u003Ca href=\"#deprecation-policy\" class=\"docs-anchor\" tabindex=\"-1\" aria-label=\"رابط إلى سياسة الإهمال\">سياسة الإهمال\u003C\u002Fa>\n  \u003C\u002Fh2>\n  \u003Cp>عندما يعتزم فريق Angular إزالة واجهة برمجية أو ميزة، فإنها تُعلَّم على أنها \u003Cem>مهملة (deprecated)\u003C\u002Fem>. يحدث ذلك عندما تصبح الواجهة البرمجية متقادمة، أو تحل محلها واجهة برمجية أخرى، أو يتوقف العمل بها لسبب آخر. وتظل الواجهات البرمجية المهملة متاحة طوال مرحلة الإهمال، التي تستمر إصدارًا رئيسيًا واحدًا على الأقل (نحو سنة).\u003C\u002Fp>\n\u003Cp>وللمساعدة على ضمان حصولك على وقت كافٍ ومسار واضح للتحديث، إليك سياسة الإهمال لدينا:\u003C\u002Fp>\n\n  \u003Cdiv class=\"docs-table docs-scroll-track-transparent\">\n    \u003Ctable>\n      \u003Cthead>\n        \u003Ctr>\n\u003Cth align=\"left\">مراحل الإهمال\u003C\u002Fth>\n\u003Cth align=\"left\">التفاصيل\u003C\u002Fth>\n\u003C\u002Ftr>\n\n      \u003C\u002Fthead>\n      \u003Ctbody>\n        \u003Ctr>\n\u003Ctd align=\"left\">الإعلان\u003C\u002Ftd>\n\u003Ctd align=\"left\">نعلن عن الواجهات البرمجية والميزات المهملة في \u003Ca href=\"https:\u002F\u002Fgithub.com\u002Fangular\u002Fangular\u002Fblob\u002Fmain\u002FCHANGELOG.md\" title=\"Angular change log\" target=\"_blank\">سجل التغييرات\u003C\u002Fa>. تظهر الواجهات البرمجية المهملة في \u003Ca href=\"api?status=8\">التوثيق\u003C\u002Fa> \u003Cdel>مشطوبة\u003C\u002Fdel>. وعندما نعلن عن إهمال، نعلن أيضًا عن مسار التحديث الموصى به. إضافة إلى ذلك، تُوسَم جميع الواجهات البرمجية المهملة بـ \u003Ccode>@deprecated\u003C\u002Fcode> في التوثيق المقابل لها، مما يمكّن محررات النصوص وبيئات التطوير المتكاملة (IDEs) من تقديم تلميحات إذا كان مشروعك يعتمد عليها.\u003C\u002Ftd>\n\u003C\u002Ftr>\n\u003Ctr>\n\u003Ctd align=\"left\">فترة الإهمال\u003C\u002Ftd>\n\u003Ctd align=\"left\">عند إهمال واجهة برمجية أو ميزة، فإنها تظل موجودة في الإصدار الرئيسي التالي على الأقل (مدة لا تقل عن 12 شهرًا). وبعد ذلك تصبح الواجهات البرمجية والميزات المهملة مرشحة للإزالة. يمكن الإعلان عن الإهمال في أي إصدار، لكن إزالة واجهة برمجية أو ميزة مهملة لا تحدث إلا في إصدار رئيسي. وإلى أن تُزال الواجهة البرمجية أو الميزة المهملة، تجري صيانتها وفق سياسة دعم LTS، مما يعني أنه لا تُصلَح إلا المشكلات الحرجة والأمنية.\u003C\u002Ftd>\n\u003C\u002Ftr>\n\u003Ctr>\n\u003Ctd align=\"left\">تبعيات npm\u003C\u002Ftd>\n\u003Ctd align=\"left\">لا نجري تحديثات لتبعيات npm تتطلب تغييرات في تطبيقاتك إلا في إصدار رئيسي. في الإصدارات الثانوية، نحدّث تبعيات الأقران بتوسيع الإصدارات المدعومة، لكننا لا نشترط على المشاريع تحديث هذه التبعيات حتى صدور إصدار رئيسي لاحق. وهذا يعني أنه خلال إصدارات Angular الثانوية، تكون تحديثات تبعيات npm في تطبيقات Angular ومكتباتها اختيارية.\u003C\u002Ftd>\n\u003C\u002Ftr>\n\n      \u003C\u002Ftbody>\n    \u003C\u002Ftable>\n  \u003C\u002Fdiv>\n  \n  \u003Ch2 id=\"compatibility-policy\">\n    \u003Ca href=\"#compatibility-policy\" class=\"docs-anchor\" tabindex=\"-1\" aria-label=\"رابط إلى سياسة التوافق\">سياسة التوافق\u003C\u002Fa>\n  \u003C\u002Fh2>\n  \u003Cp>يتألف Angular من مجموعة كبيرة من الحزم والمشاريع الفرعية والأدوات.\nولمنع الاستخدام غير المقصود للواجهات البرمجية الخاصة، وحتى تفهم بوضوح ما تشمله الممارسات الموصوفة هنا — فإننا نوثّق ما يُعد وما لا يُعد جزءًا من سطح واجهتنا البرمجية العامة.\nللتفاصيل، راجع \u003Ca href=\"https:\u002F\u002Fgithub.com\u002Fangular\u002Fangular\u002Fblob\u002Fmain\u002Fcontributing-docs\u002Fpublic-api-surface.md\" title=\"Supported Public API Surface of Angular\" target=\"_blank\">سطح الواجهة البرمجية العامة المدعوم في Angular\u003C\u002Fa>.\u003C\u002Fp>\n\u003Cp>لضمان التوافق مع الإصدارات السابقة من Angular، نجري سلسلة من الفحوصات قبل دمج أي تغيير:\u003C\u002Fp>\n\n  \u003Cul class=\"docs-list\">\n    \u003Cli>اختبارات الوحدة واختبارات التكامل\u003C\u002Fli>\n\u003Cli>مقارنة تعريفات الأنواع (types) لسطح الواجهة البرمجية العامة قبل التغيير وبعده\u003C\u002Fli>\n\u003Cli>تشغيل اختبارات جميع التطبيقات في Google التي تعتمد على Angular\u003C\u002Fli>\n\n  \u003C\u002Ful>\n  \u003Cp>تُجرى أي تغييرات على سطح الواجهة البرمجية العامة وفق سياسات ترقيم الإصدارات والدعم والإهمال الموصوفة سابقًا. وفي حالات استثنائية، مثل التصحيحات الأمنية الحرجة، قد تُدخل الإصلاحات تغييرات غير متوافقة مع ما سبق. وتكون هذه الحالات الاستثنائية مصحوبة بإشعار صريح على قنوات التواصل الرسمية لإطار العمل.\u003C\u002Fp>\n\n  \u003Ch3 id=\"compiler-abi-stability\">\n    \u003Ca href=\"#compiler-abi-stability\" class=\"docs-anchor\" tabindex=\"-1\" aria-label=\"رابط إلى استقرار ABI الخاصة بالمصرِّف\">استقرار ABI الخاصة بالمصرِّف\u003C\u002Fa>\n  \u003C\u002Fh3>\n  \u003Cp>إضافةً إلى استقرار الواجهة البرمجية العامة، يحافظ Angular على \u003Cstrong>استقرار ABI (الواجهة الثنائية للتطبيقات) الخاصة بالمصرِّف\u003C\u002Fstrong> عبر إصدارات التصحيح التابعة للإصدار الثانوي نفسه. وتشير ABI إلى مجموعة الواجهات البرمجية الداخلية لوقت التشغيل (مثل تلك المسبوقة بـ \u003Ccode>ɵɵ\u003C\u002Fcode>) التي تستخدمها الشيفرة التي يولّدها مصرِّف Angular. ويضمن هذا الاستقرار أن الشيفرة المصرِّفة بالإصدار \u003Ccode>X.Y.A\u003C\u002Fcode> من مصرِّف Angular متوافقة مع بيئة تشغيل Angular ذات الإصدار \u003Ccode>X.Y.B\u003C\u002Fcode>.\u003C\u002Fp>\n\u003Cp>يتيح هذا الاستقرار حالات استخدام مثل الواجهات الأمامية المصغرة (microfrontends)، حيث قد تتشارك تطبيقات متعددة بيئة تشغيل Angular واحدة مع بناء كل منها بشكل مستقل بإصدارات تصحيح مختلفة. لاحظ أن استقرار ABI غير مضمون عبر الإصدارات الثانوية، لأن الميزات الجديدة قد تتطلب تغييرات في الواجهات البرمجية الداخلية أو في تنسيق الشيفرة المولَّدة.\u003C\u002Fp>\n\n      \u003Cdiv class=\"docs-alert docs-alert-helpful\">\n        \u003Cp>\u003Cstrong>مفيد:\u003C\u002Fstrong> رغم أننا نسعى إلى الحفاظ على توافق ABI وسنتعامل مع أي كسر له على أنه تراجع (regression)، فإنه يصعب عمليًا التحقق من هذا التوافق عبر جميع تركيبات الإصدارات.\u003C\u002Fp>\n      \u003C\u002Fdiv>\n      \n  \u003Ch2 id=\"breaking-change-policy-and-update-paths\">\n    \u003Ca href=\"#breaking-change-policy-and-update-paths\" class=\"docs-anchor\" tabindex=\"-1\" aria-label=\"رابط إلى سياسة التغييرات الكاسرة ومسارات التحديث\">سياسة التغييرات الكاسرة ومسارات التحديث\u003C\u002Fa>\n  \u003C\u002Fh2>\n  \u003Cp>يتطلب التغيير الكاسر منك القيام بعمل، لأن الحالة التي تليه لا تتوافق مع الحالة التي تسبقه. ويمكنك الاطلاع على الاستثناءات النادرة لهذه القاعدة في \u003Ca href=\"#compatibility-policy\">سياسة التوافق\u003C\u002Fa>. ومن أمثلة التغييرات الكاسرة إزالة واجهات برمجية عامة أو تغييرات أخرى في تعريف الأنواع في Angular، أو تغيير توقيت الاستدعاءات، أو التحديث إلى إصدار جديد من إحدى تبعيات Angular يتضمن بدوره تغييرات كاسرة.\u003C\u002Fp>\n\u003Cp>لدعمك في حالة التغييرات الكاسرة في Angular:\u003C\u002Fp>\n\n  \u003Cul class=\"docs-list\">\n    \u003Cli>نتبع \u003Ca href=\"#deprecation-policy\">سياسة الإهمال\u003C\u002Fa> لدينا قبل أن نزيل واجهة برمجية عامة\u003C\u002Fli>\n\u003Cli>ندعم أتمتة التحديث عبر الأمر \u003Ccode>ng update\u003C\u002Fcode>. فهو يوفر تحويلات للشيفرة كثيرًا ما نكون قد اختبرناها مسبقًا على مئات الآلاف من المشاريع في Google\u003C\u002Fli>\n\u003Cli>تعليمات خطوة بخطوة حول كيفية التحديث من إصدار رئيسي إلى آخر في \u003Ca href=\"update-guide\">\"دليل تحديث Angular\"\u003C\u002Fa>\u003C\u002Fli>\n\n  \u003C\u002Ful>\n  \u003Cp>يمكنك استخدام \u003Ccode>ng update\u003C\u002Fcode> للتحديث إلى أي إصدار من Angular، بشرط استيفاء المعايير التالية:\u003C\u002Fp>\n\n  \u003Cul class=\"docs-list\">\n    \u003Cli>أن يكون الإصدار الذي تريد التحديث \u003Cem>إليه\u003C\u002Fem> مدعومًا.\u003C\u002Fli>\n\u003Cli>أن يكون الإصدار الذي تريد التحديث \u003Cem>منه\u003C\u002Fem> على بُعد إصدار رئيسي واحد على الأكثر من الإصدار الذي تريد\nالترقية إليه.\u003C\u002Fli>\n\n  \u003C\u002Ful>\n  \u003Cp>على سبيل المثال، يمكنك التحديث من الإصدار 11 إلى الإصدار 12، بشرط أن يكون الإصدار 12 ما يزال مدعومًا.\nوإذا أردت التحديث عبر عدة إصدارات رئيسية، فنفّذ كل تحديث بمقدار إصدار رئيسي واحد في كل مرة.\nعلى سبيل المثال، للتحديث من الإصدار 10 إلى الإصدار 12:\u003C\u002Fp>\n\n    \u003Col class=\"docs-ordered-list\">\n      \u003Cli>حدّث من الإصدار 10 إلى الإصدار 11.\u003C\u002Fli>\n\u003Cli>حدّث من الإصدار 11 إلى الإصدار 12.\u003C\u002Fli>\n\n    \u003C\u002Fol>\n    \n  \u003Ch2 id=\"developer-preview\">\n    \u003Ca href=\"#developer-preview\" class=\"docs-anchor\" tabindex=\"-1\" aria-label=\"رابط إلى معاينة للمطورين\">معاينة للمطورين\u003C\u002Fa>\n  \u003C\u002Fh2>\n  \u003Cp>نقدّم أحيانًا واجهات برمجية جديدة تحت تصنيف \"معاينة للمطورين\" (Developer Preview). وهي واجهات برمجية تعمل بكامل وظائفها ومصقولة، لكننا لسنا مستعدين بعد لتثبيتها وفق سياسة الإهمال المعتادة لدينا.\u003C\u002Fp>\n\u003Cp>وقد يكون ذلك لأننا نريد جمع الملاحظات من تطبيقات حقيقية قبل التثبيت، أو لأن التوثيق المرتبط بها أو أدوات الترحيل لم تكتمل تمامًا. يمكن تقديم الملاحظات عبر \u003Ca href=\"https:\u002F\u002Fgithub.com\u002Fangular\u002Fangular\u002Fissues\" target=\"_blank\">بلاغ على GitHub (GitHub issue)\u003C\u002Fa>، حيث يمكن للمطورين مشاركة تجاربهم، أو الإبلاغ عن الأخطاء، أو اقتراح تحسينات تساعد على صقل الميزة.\u003C\u002Fp>\n\u003Cp>لا تنطبق السياسات والممارسات الموصوفة في هذا المستند على الواجهات البرمجية المعلَّمة بأنها معاينة للمطورين. ويمكن أن تتغير هذه الواجهات البرمجية في أي وقت، حتى في إصدارات التصحيح الجديدة من إطار العمل. وعلى الفرق أن تقرر بنفسها ما إذا كانت فوائد استخدام واجهات معاينة المطورين البرمجية تستحق المخاطرة بتغييرات كاسرة خارج استخدامنا المعتاد للترقيم الدلالي للإصدارات.\u003C\u002Fp>\n\n  \u003Ch2 id=\"experimental\">\n    \u003Ca href=\"#experimental\" class=\"docs-anchor\" tabindex=\"-1\" aria-label=\"رابط إلى تجريبي\">تجريبي\u003C\u002Fa>\n  \u003C\u002Fh2>\n  \u003Cp>قد لا تصبح هذه الواجهات البرمجية مستقرة على الإطلاق، أو قد تطرأ عليها تغييرات كبيرة قبل أن تستقر.\u003C\u002Fp>\n\u003Cp>لا تنطبق السياسات والممارسات الموصوفة في هذا المستند على الواجهات البرمجية المعلَّمة بأنها تجريبية. ويمكن أن تتغير هذه الواجهات البرمجية في أي وقت، حتى في إصدارات التصحيح الجديدة من إطار العمل. وعلى الفرق أن تقرر بنفسها ما إذا كانت فوائد استخدام الواجهات البرمجية التجريبية تستحق المخاطرة بتغييرات كاسرة خارج استخدامنا المعتاد للترقيم الدلالي للإصدارات.\u003C\u002Fp>\n","h":{},"s":200,"st":"OK","u":"assets\u002Fcontent\u002Freference\u002Freleases.md.html","ru":"http:\u002F\u002Fng-localhost\u002Fangular-ar\u002Fassets\u002Fcontent\u002Freference\u002Freleases.md.html","rt":"text"},"__nghData__":[{},{"n":{"21":"20f","25":"24f","77":"76f","83":"82f"},"t":{"29":"t2","30":"t3","36":"t4","78":"t5","83":"t6","84":"t7","85":"t8","86":"t9","88":"t10"},"c":{"29":[{"i":"t2","r":1}],"30":[],"32":[],"36":[],"75":[],"78":[],"81":[],"83":[],"84":[],"85":[],"86":[],"88":[{"i":"t10","r":1,"n":{"3":"2f"},"t":{"4":"t25","5":"t26"},"c":{"4":[],"5":[{"i":"t26","r":1}]}}]}},{"t":{"1":"t36"},"c":{"1":[{"i":"t36","r":1}]}},{"t":{"0":"t28","2":"t29","3":"t38"},"c":{"0":[],"2":[{"i":"t28","r":1,"t":{"2":"t30"},"c":{"2":[{"i":"t30","r":13,"n":{"3":"hfnf"},"t":{"3":"t31","5":"t32"},"c":{"3":[],"5":[{"i":"t32","r":1,"n":{"2":"0f"},"t":{"2":"t33","3":"t42","4":"t43"},"c":{"2":[{"i":"t33","r":4,"t":{"0":"t34","1":"t35"},"c":{"0":[],"1":[{"i":"t35","r":2,"c":{"0":[],"3":[{"i":"t38","r":2,"t":{"0":"t39","1":"t40"},"c":{"0":[],"1":[]}}],"4":[]},"t":{"3":"t37","4":"t41"}}]}}],"3":[],"4":[]}},{"i":"t32","r":1,"n":{"2":"0f"},"t":{"2":"t33","3":"t42","4":"t43"},"c":{"2":[{"i":"t33","r":4,"t":{"0":"t34","1":"t35"},"c":{"0":[{"i":"t34","r":2,"c":{"0":[],"3":[]},"t":{"3":"t44"}}],"1":[]}}],"3":[],"4":[]}},{"i":"t32","r":1,"n":{"2":"0f"},"t":{"2":"t33","3":"t42","4":"t43"},"c":{"2":[],"3":[{"i":"t42","r":4,"t":{"0":"t45","1":"t46"},"c":{"0":[],"1":[{"i":"t46","r":2,"c":{"0":[],"2":[],"5":[{"i":"t38","r":2,"t":{"0":"t39","1":"t40"},"c":{"0":[],"1":[]}}]},"t":{"2":"t47","5":"t48"}}]}}],"4":[]},"x":4},{"i":"t32","r":1,"n":{"2":"0f"},"t":{"2":"t33","3":"t42","4":"t43"},"c":{"2":[{"i":"t33","r":4,"t":{"0":"t34","1":"t35"},"c":{"0":[],"1":[{"i":"t35","r":2,"c":{"0":[],"3":[{"i":"t38","r":2,"t":{"0":"t39","1":"t40"},"c":{"0":[],"1":[]}}],"4":[]},"t":{"3":"t37","4":"t41"}}]}}],"3":[],"4":[]},"x":3},{"i":"t32","r":1,"n":{"2":"0f"},"t":{"2":"t33","3":"t42","4":"t43"},"c":{"2":[],"3":[{"i":"t42","r":4,"t":{"0":"t45","1":"t46"},"c":{"0":[],"1":[{"i":"t46","r":2,"c":{"0":[],"2":[],"5":[{"i":"t38","r":2,"t":{"0":"t39","1":"t40"},"c":{"0":[],"1":[]}}]},"t":{"2":"t47","5":"t48"}}]}}],"4":[]},"x":2}]}}]}}],"3":[]}},{"t":{"2":"t27","4":"t49"},"c":{"2":[{"i":"t27","r":1}],"4":[]}},{"n":{"1":"hf"},"t":{"1":"t50"},"c":{"1":[{"i":"t50","r":2,"c":{"0":[]}}]}},{"c":{"0":[{"i":"c2282839300","r":1}]}},{"t":{"7":"t0","8":"t1","11":"t11","13":"t12","14":"t13","17":"t24"},"c":{"7":[],"8":[],"11":[{"i":"t11","r":1}],"13":[],"14":[],"16":[{"i":"c1712022829","r":1}],"17":[{"i":"t24","r":1}]}},{"t":{"7":"t51"},"c":{"7":[]},"n":{"10":"9f"}}]}</script><script>document.querySelectorAll('link[data-beasties-media]').forEach(function(l){l.media=l.getAttribute('data-beasties-media');l.removeAttribute('data-beasties-media')})</script></body></html>

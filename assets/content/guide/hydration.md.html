@@ -1,0 +1,276 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">الترطيب (hydration)</h1>
+  </div>
+    </header>
+    
+  <h2 id="what-is-hydration">
+    <a href="#what-is-hydration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ما هو الترطيب">ما هو الترطيب</a>
+  </h2>
+  <p>الترطيب (hydration) هو العملية التي تستعيد على جهة العميل التطبيق الذي جرى عرضه من جهة الخادم. ويشمل ذلك أمورًا مثل إعادة استخدام بنى DOM التي عرضها الخادم، والحفاظ على حالة التطبيق، ونقل بيانات التطبيق التي سبق أن جلبها الخادم، وعمليات أخرى.</p>
+
+  <h2 id="why-is-hydration-important">
+    <a href="#why-is-hydration-important" class="docs-anchor" tabindex="-1" aria-label="رابط إلى لماذا الترطيب مهم؟">لماذا الترطيب مهم؟</a>
+  </h2>
+  <p>يحسّن الترطيب أداء التطبيق لأنه يتجنب العمل الإضافي اللازم لإعادة إنشاء عقد DOM. وبدلًا من ذلك، يحاول Angular مطابقة عناصر DOM الموجودة مع بنية التطبيق في وقت التشغيل، ويعيد استخدام عقد DOM متى أمكن. ويؤدي هذا إلى تحسّن في الأداء يمكن قياسه باستخدام إحصاءات <a href="https://web.dev/learn-core-web-vitals/" target="_blank">Core Web Vitals (CWV)</a>، مثل تقليل First Input Delay (<a href="https://web.dev/fid/" target="_blank">FID</a>) وLargest Contentful Paint (<a href="https://web.dev/lcp/" target="_blank">LCP</a>)، وكذلك Cumulative Layout Shift (<a href="https://web.dev/cls/" target="_blank">CLS</a>). كما يؤثر تحسين هذه الأرقام في أمور مثل أداء SEO.</p>
+<p>بدون تفعيل الترطيب، ستدمّر تطبيقات Angular التي تُعرض من جهة الخادم DOM الخاص بالتطبيق وتعيد عرضه، وقد يؤدي ذلك إلى وميض مرئي في واجهة المستخدم. ويمكن أن تؤثر إعادة العرض هذه سلبًا في <a href="https://web.dev/learn-core-web-vitals/" target="_blank">Core Web Vitals</a> مثل <a href="https://web.dev/lcp/" target="_blank">LCP</a> وتسبب انزياحًا في التخطيط. أما تفعيل الترطيب فيسمح بإعادة استخدام DOM الموجود ويمنع الوميض.</p>
+
+  <h2 id="how-do-you-enable-hydration-in-angular">
+    <a href="#how-do-you-enable-hydration-in-angular" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كيف تفعّل الترطيب في Angular">كيف تفعّل الترطيب في Angular</a>
+  </h2>
+  <p>لا يمكن تفعيل الترطيب إلا للتطبيقات التي تُعرض من جهة الخادم (SSR). اتبع <a href="guide/ssr">دليل Angular SSR</a> لتفعيل العرض من جهة الخادم أولًا.</p>
+
+  <h3 id="using-angular-cli">
+    <a href="#using-angular-cli" class="docs-anchor" tabindex="-1" aria-label="رابط إلى باستخدام Angular CLI">باستخدام Angular CLI</a>
+  </h3>
+  <p>إذا كنت قد استخدمت Angular CLI لتفعيل SSR (إما بتفعيله أثناء إنشاء التطبيق أو لاحقًا عبر <code>ng add @angular/ssr</code>)، فمن المفترض أن تكون الشيفرة التي تفعّل الترطيب مضمَّنة بالفعل في تطبيقك.</p>
+
+  <h3 id="manual-setup">
+    <a href="#manual-setup" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الإعداد اليدوي">الإعداد اليدوي</a>
+  </h3>
+  <p>إذا كان لديك إعداد مخصص ولم تستخدم Angular CLI لتفعيل SSR، فيمكنك تفعيل الترطيب يدويًا بفتح المكوّن (component) الرئيسي لتطبيقك أو وحدته واستيراد <a href="api/platform-browser/provideClientHydration"><code>provideClientHydration</code></a> من <code>@angular/platform-browser</code>. ثم تضيف ذلك المزوّد (provider) إلى قائمة مزوّدي الإقلاع في تطبيقك.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/platform-browser/provideClientHydration">provideClientHydration</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/platform-browser'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">...</span></span>
+<span class="line"></span>
+<span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(App, {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/platform-browser/provideClientHydration">provideClientHydration</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div><p>وبدلًا من ذلك، إذا كنت تستخدم NgModules، فأضف <a href="api/platform-browser/provideClientHydration"><code>provideClientHydration</code></a> إلى قائمة المزوّدات في الوحدة الجذر لتطبيقك.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/platform-browser/provideClientHydration">provideClientHydration</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/platform-browser'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/NgModule">NgModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/NgModule">NgModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  declarations: [App],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  exports: [App],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  bootstrap: [App],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/platform-browser/provideClientHydration">provideClientHydration</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AppModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div>
+      <div class="docs-alert docs-alert-important">
+        <p><strong>مهم:</strong> تأكد من تضمين استدعاء <a href="api/platform-browser/provideClientHydration"><code>provideClientHydration()</code></a> أيضًا في مجموعة المزوّدات المستخدمة لإقلاع التطبيق على <strong>الخادم</strong>. في التطبيقات ذات بنية المشروع الافتراضية (التي ينشئها الأمر <code>ng new</code>)، يكفي إضافة الاستدعاء إلى الوحدة الجذر <code>AppModule</code>، لأن وحدة الخادم تستورد هذه الوحدة. وإذا كنت تستخدم إعدادًا مخصصًا، فأضف استدعاء <a href="api/platform-browser/provideClientHydration"><code>provideClientHydration()</code></a> إلى قائمة المزوّدات في إعداد إقلاع الخادم.</p>
+      </div>
+      
+  <h3 id="verify-that-hydration-is-enabled">
+    <a href="#verify-that-hydration-is-enabled" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحقق من تفعيل الترطيب">التحقق من تفعيل الترطيب</a>
+  </h3>
+  <p>بعد أن تضبط الترطيب وتشغّل خادمك، حمّل تطبيقك في المتصفح.</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> ستحتاج على الأرجح إلى إصلاح مواضع التلاعب المباشر بـ DOM قبل أن يعمل الترطيب بالكامل، إما بالانتقال إلى البنى التي يوفرها Angular أو باستخدام <code>ngSkipHydration</code>. راجع <a href="#constraints">القيود</a> و<a href="#direct-dom-manipulation">التلاعب المباشر بـ DOM</a> و<a href="#how-to-skip-hydration-for-particular-components">كيفية تخطي الترطيب لمكوّنات معينة</a> لمزيد من التفاصيل.</p>
+      </div>
+      <p>أثناء تشغيل التطبيق في وضع التطوير، يمكنك التأكد من تفعيل الترطيب بفتح أدوات المطور في متصفحك وعرض وحدة التحكم (console). من المفترض أن ترى رسالة تتضمن إحصاءات متعلقة بالترطيب، مثل عدد المكوّنات والعقد التي جرى ترطيبها. ويحسب Angular هذه الإحصاءات بناءً على جميع المكوّنات المعروضة في الصفحة، بما فيها المكوّنات القادمة من مكتبات الطرف الثالث.</p>
+<p>يمكنك أيضًا استخدام <a href="tools/devtools">إضافة المتصفح Angular DevTools</a> لمعرفة حالة ترطيب المكوّنات في الصفحة. وتتيح Angular DevTools كذلك تفعيل طبقة فوقية تبيّن أي أجزاء الصفحة جرى ترطيبها. وإذا وقع خطأ عدم تطابق في الترطيب، فستُبرز DevTools أيضًا المكوّن الذي سبّب الخطأ.</p>
+
+  <h2 id="capturing-and-replaying-events">
+    <a href="#capturing-and-replaying-events" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التقاط الأحداث وإعادة تشغيلها">التقاط الأحداث وإعادة تشغيلها</a>
+  </h2>
+  <p>عندما يُعرض التطبيق على الخادم، يصبح مرئيًا في المتصفح بمجرد تحميل HTML الناتج. وقد يفترض المستخدمون أن بإمكانهم التفاعل مع الصفحة، لكن مستمعي الأحداث لا يُربطون إلا بعد اكتمال الترطيب. تلتقط ميزة إعادة تشغيل الأحداث (Event Replay) جميع الأحداث (events) التي تقع قبل الترطيب، ثم تعيد تشغيلها بعد اكتمال الترطيب.</p>
+<p>تُفعَّل إعادة تشغيل الأحداث مع <a href="guide/incremental-hydration">الترطيب التدريجي</a>. وإذا ألغيت الترطيب التدريجي باستخدام <a href="api/platform-browser/withNoIncrementalHydration"><code>withNoIncrementalHydration()</code></a>، فلا يزال بإمكانك تفعيل إعادة تشغيل الأحداث باستخدام الدالة <a href="api/platform-browser/withEventReplay"><code>withEventReplay()</code></a>:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/platform-browser/provideClientHydration">provideClientHydration</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/platform-browser/withEventReplay">withEventReplay</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/platform-browser/withNoIncrementalHydration">withNoIncrementalHydration</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/platform-browser'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(App, {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/platform-browser/provideClientHydration">provideClientHydration</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/platform-browser/withNoIncrementalHydration">withNoIncrementalHydration</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(), </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/platform-browser/withEventReplay">withEventReplay</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">())],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div>
+  <h3 id="how-event-replay-works">
+    <a href="#how-event-replay-works" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كيف تعمل إعادة تشغيل الأحداث">كيف تعمل إعادة تشغيل الأحداث</a>
+  </h3>
+  <p>إعادة تشغيل الأحداث ميزة تحسّن تجربة المستخدم بالتقاط أحداث المستخدم التي وقعت قبل اكتمال عملية الترطيب. ثم يُعاد تشغيل تلك الأحداث، بما يضمن عدم ضياع أي من ذلك التفاعل.</p>
+<p>تنقسم إعادة تشغيل الأحداث إلى ثلاث مراحل رئيسية:</p>
+
+  <ul class="docs-list">
+    <li><p><strong>التقاط تفاعلات المستخدم</strong><br>
+قبل <strong>الترطيب</strong>، تلتقط ميزة إعادة تشغيل الأحداث جميع التفاعلات التي قد يجريها المستخدم وتخزّنها، مثل النقرات وغيرها من أحداث المتصفح الأصلية.</p>
+</li>
+<li><p><strong>تخزين الأحداث</strong><br>
+يحتفظ <strong>Event Contract</strong> في الذاكرة بجميع التفاعلات المسجَّلة في الخطوة السابقة، بما يضمن عدم ضياعها قبل إعادة تشغيلها لاحقًا.</p>
+</li>
+<li><p><strong>إعادة إطلاق الأحداث</strong><br>
+بمجرد اكتمال <strong>الترطيب</strong>، يعيد Angular استدعاء الأحداث الملتقطة.</p>
+</li>
+
+  </ul>
+  <p>تدعم إعادة تشغيل الأحداث <em>أحداث المتصفح الأصلية</em>، مثل <code>click</code> و<code>mouseover</code> و<code>focusin</code>. وإذا أردت معرفة المزيد عن JSAction، المكتبة التي تقوم عليها إعادة تشغيل الأحداث، فيمكنك قراءة المزيد <a href="https://github.com/angular/angular/tree/main/packages/core/primitives/event-dispatch#readme" target="_blank">في ملف readme</a>.</p>
+<p>تضمن هذه الميزة تجربة مستخدم متسقة، إذ تمنع تجاهل ما يقوم به المستخدم من إجراءات قبل الترطيب.</p>
+
+  <h2 id="constraints">
+    <a href="#constraints" class="docs-anchor" tabindex="-1" aria-label="رابط إلى القيود">القيود</a>
+  </h2>
+  <p>يفرض الترطيب على تطبيقك بعض القيود التي لا توجد عند عدم تفعيله. يجب أن تكون لتطبيقك بنية DOM المولَّدة نفسها على الخادم وعلى العميل. إذ تتوقع عملية الترطيب أن تكون لشجرة DOM البنية نفسها في الموضعين. ويشمل ذلك أيضًا المسافات البيضاء وعقد التعليقات التي ينتجها Angular أثناء العرض على الخادم. ويجب أن تكون تلك المسافات البيضاء والعقد موجودة في HTML الذي تولّده عملية العرض من جهة الخادم.</p>
+
+      <div class="docs-alert docs-alert-important">
+        <p><strong>مهم:</strong> <strong>يجب ألا</strong> يُعدَّل HTML الناتج عن عملية العرض من جهة الخادم أثناء انتقاله بين الخادم والعميل.</p>
+      </div>
+      <p>إذا لم تتطابق بنيتا شجرة DOM على الخادم والعميل، فستواجه عملية الترطيب مشكلات في محاولة مطابقة ما كان متوقعًا مع ما هو موجود فعلًا في DOM. وأكثر الأسباب شيوعًا هي المكوّنات التي تتلاعب بـ DOM مباشرة باستخدام واجهات DOM البرمجية الأصلية.</p>
+
+  <h3 id="direct-dom-manipulation">
+    <a href="#direct-dom-manipulation" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التلاعب المباشر بـ DOM">التلاعب المباشر بـ DOM</a>
+  </h3>
+  <p>إذا كانت لديك مكوّنات تتلاعب بـ DOM باستخدام واجهات DOM البرمجية الأصلية، أو تستخدم <code>innerHTML</code> أو <code>outerHTML</code>، فستواجه عملية الترطيب أخطاء. ومن الحالات المحددة التي يسبب فيها التلاعب بـ DOM مشكلة: الوصول إلى <code>document</code>، والاستعلام عن عناصر معينة، وحقن عقد إضافية باستخدام <code>appendChild</code>. كما يؤدي فصل عقد DOM ونقلها إلى مواضع أخرى إلى حدوث أخطاء.</p>
+<p>وسبب ذلك أن Angular لا يعلم بهذه التغييرات في DOM ولا يستطيع معالجتها أثناء عملية الترطيب. فسيتوقع Angular بنية معينة، لكنه سيجد بنية مختلفة عند محاولة الترطيب. وسيؤدي عدم التطابق هذا إلى فشل الترطيب وإطلاق خطأ عدم تطابق DOM (<a href="#errors">انظر أدناه</a>).</p>
+<p>من الأفضل أن تعيد هيكلة مكوّنك لتجنب هذا النوع من التلاعب بـ DOM. حاول استخدام واجهات Angular البرمجية لإنجاز هذا العمل، إن استطعت. وإذا لم تستطع إعادة هيكلة هذا السلوك، فاستخدم السمة <code>ngSkipHydration</code> (<a href="#how-to-skip-hydration-for-particular-components">الموصوفة أدناه</a>) إلى أن تتمكن من إعادة الهيكلة إلى حل متوافق مع الترطيب.</p>
+
+  <h3 id="valid-html-structure">
+    <a href="#valid-html-structure" class="docs-anchor" tabindex="-1" aria-label="رابط إلى بنية HTML صالحة">بنية HTML صالحة</a>
+  </h3>
+  <p>هناك حالات قليلة قد يؤدي فيها قالب مكوّن لا تكون بنية HTML فيه صالحة إلى خطأ عدم تطابق DOM أثناء الترطيب.</p>
+<p>فيما يلي بعض أكثر حالات هذه المشكلة شيوعًا.</p>
+
+  <ul class="docs-list">
+    <li><code>&lt;table&gt;</code> بدون <code>&lt;tbody&gt;</code></li>
+<li><code>&lt;div&gt;</code> داخل <code>&lt;p&gt;</code></li>
+<li><code>&lt;a&gt;</code> داخل <code>&lt;a&gt;</code> آخر</li>
+
+  </ul>
+  <p>إذا لم تكن متأكدًا من صلاحية HTML لديك، فيمكنك استخدام <a href="https://validator.w3.org/" target="_blank">مدقق صياغة</a> للتحقق منه.</p>
+
+      <div class="docs-alert docs-alert-note">
+        <p><strong>ملاحظة:</strong> مع أن معيار HTML لا يشترط وجود العنصر <code>&lt;tbody&gt;</code> داخل الجداول، فإن المتصفحات الحديثة تنشئ تلقائيًا عنصر <code>&lt;tbody&gt;</code> في الجداول التي لا تصرّح به. وبسبب هذا التباين، صرّح دائمًا بعنصر <code>&lt;tbody&gt;</code> صراحةً في الجداول لتجنب أخطاء الترطيب.</p>
+      </div>
+      
+  <h3 id="preserve-whitespaces-configuration">
+    <a href="#preserve-whitespaces-configuration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعداد الحفاظ على المسافات البيضاء">إعداد الحفاظ على المسافات البيضاء</a>
+  </h3>
+  <p>عند استخدام ميزة الترطيب، نوصي باستخدام القيمة الافتراضية <code>false</code> للخيار <code>preserveWhitespaces</code>. وإذا لم يكن هذا الإعداد موجودًا في tsconfig لديك، فستكون قيمته <code>false</code> ولا يلزم أي تغيير. أما إذا اخترت تفعيل الحفاظ على المسافات البيضاء بإضافة <code>preserveWhitespaces: true</code> إلى tsconfig، فمن المحتمل أن تواجه مشكلات في الترطيب. وهذا الإعداد غير مدعوم دعمًا كاملًا بعد.</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> تأكد من ضبط هذا الإعداد <strong>بشكل متسق</strong> في <code>tsconfig.server.json</code> لبناء الخادم وفي <code>tsconfig.app.json</code> لبناء المتصفح. فاختلاف القيمة سيؤدي إلى تعطّل الترطيب.</p>
+      </div>
+      <p>إذا اخترت ضبط هذا الإعداد في tsconfig، فنوصي بضبطه في <code>tsconfig.app.json</code> فقط، إذ يرثه منه <code>tsconfig.server.json</code> افتراضيًا.</p>
+
+  <h3 id="custom-or-noop-zonejs-are-not-yet-supported">
+    <a href="#custom-or-noop-zonejs-are-not-yet-supported" class="docs-anchor" tabindex="-1" aria-label="رابط إلى لا تزال تنفيذات Zone.js المخصصة أو الخاملة (Noop) غير مدعومة">لا تزال تنفيذات Zone.js المخصصة أو الخاملة (Noop) غير مدعومة</a>
+  </h3>
+  <p>يعتمد الترطيب على إشارة من Zone.js عندما يصبح مستقرًا داخل التطبيق، ليتمكن Angular من بدء عملية التسلسل (serialization) على الخادم، أو عملية التنظيف بعد الترطيب على العميل لإزالة عقد DOM التي بقيت دون استخدام (unclaimed).</p>
+<p>قد يؤدي توفير تنفيذ مخصص أو «خامل» (noop) لـ Zone.js إلى اختلاف توقيت حدث الاستقرار «stable»، فيُطلق التسلسل أو التنظيف في وقت أبكر أو أبعد مما ينبغي. وهذا الإعداد غير مدعوم دعمًا كاملًا بعد، وقد تحتاج إلى ضبط توقيت حدث <code>onStable</code> في تنفيذ Zone.js المخصص.</p>
+
+  <h2 id="errors">
+    <a href="#errors" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الأخطاء">الأخطاء</a>
+  </h2>
+  <p>هناك عدة أخطاء متعلقة بالترطيب قد تواجهها، تتراوح بين عدم تطابق العقد وحالات استخدام <code>ngSkipHydration</code> على عقدة مضيفة غير صالحة. وأكثر حالات الأخطاء شيوعًا ناتجة عن التلاعب المباشر بـ DOM باستخدام الواجهات البرمجية الأصلية، مما يجعل الترطيب عاجزًا عن العثور على بنية شجرة DOM المتوقعة التي عرضها الخادم أو مطابقتها على العميل. أما الحالة الأخرى التي قد تواجه فيها هذا النوع من الأخطاء فقد ذُكرت سابقًا في قسم <a href="#valid-html-structure">بنية HTML صالحة</a>. لذا تأكد من أن HTML في قوالبك يستخدم بنية صالحة، وستتجنب حالة الخطأ هذه.</p>
+<p>للاطلاع على مرجع كامل للأخطاء المتعلقة بالترطيب، زر <a href="errors">دليل مرجع الأخطاء</a>.</p>
+
+  <h2 id="how-to-skip-hydration-for-particular-components">
+    <a href="#how-to-skip-hydration-for-particular-components" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كيفية تخطي الترطيب لمكوّنات معينة">كيفية تخطي الترطيب لمكوّنات معينة</a>
+  </h2>
+  <p>قد لا تعمل بعض المكوّنات كما ينبغي مع تفعيل الترطيب بسبب بعض المشكلات المذكورة آنفًا، مثل <a href="#direct-dom-manipulation">التلاعب المباشر بـ DOM</a>. وكحل التفافي، يمكنك إضافة السمة <code>ngSkipHydration</code> إلى وسم المكوّن لتخطي ترطيب المكوّن بأكمله.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-example</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ngSkipHydration</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
+  </div><p>وبدلًا من ذلك، يمكنك ضبط <code>ngSkipHydration</code> كربط على العنصر المضيف.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  ...</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  host: {ngSkipHydration: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'true'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">},</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ExampleComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
+  </div><p>ستجبر السمة <code>ngSkipHydration</code> Angular على تخطي ترطيب المكوّن بأكمله وأبنائه. ويعني استخدام هذه السمة أن المكوّن سيتصرف كما لو أن الترطيب غير مفعّل، أي أنه سيدمّر نفسه ويعيد عرض نفسه.</p>
+
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> سيعالج هذا مشكلات العرض، لكنه يعني أنك لن تحصل على فوائد الترطيب في هذا المكوّن (وأبنائه). وستحتاج إلى تعديل تنفيذ مكوّنك لتجنب الأنماط التي تعطّل الترطيب (أي التلاعب المباشر بـ DOM) حتى تتمكن من إزالة توصيف تخطي الترطيب.</p>
+      </div>
+      <p>لا يمكن استخدام السمة <code>ngSkipHydration</code> إلا على العقد المضيفة للمكوّنات. ويرمي Angular خطأً إذا أُضيفت هذه السمة إلى عقد أخرى.</p>
+<p>ضع في اعتبارك أن إضافة السمة <code>ngSkipHydration</code> إلى المكوّن الجذر لتطبيقك ستعطّل عمليًا الترطيب في تطبيقك كله. توخَّ الحذر والتروي عند استخدام هذه السمة. فهي مقصودة لتكون حلًا التفافيًا أخيرًا. وينبغي اعتبار المكوّنات التي تعطّل الترطيب أخطاءً برمجية يجب إصلاحها.</p>
+
+  <h2 id="hydration-timing-and-application-stability">
+    <a href="#hydration-timing-and-application-stability" class="docs-anchor" tabindex="-1" aria-label="رابط إلى توقيت الترطيب واستقرار التطبيق">توقيت الترطيب واستقرار التطبيق</a>
+  </h2>
+  <p>استقرار التطبيق جزء مهم من عملية الترطيب. فالترطيب وأي عمليات تليه لا تحدث إلا بعد أن يُبلّغ التطبيق عن استقراره. وهناك عدة طرق قد يتأخر بها الاستقرار. ومن أمثلتها ضبط المؤقتات (timeouts وintervals)، والوعود (promises) التي لم تُحسم، والمهام الدقيقة (microtasks) المعلّقة. وفي تلك الحالات، قد تواجه خطأ <a href="errors/NG0506">التطبيق يظل غير مستقر</a>، الذي يشير إلى أن تطبيقك لم يبلغ بعد حالة الاستقرار بعد مرور 10 ثوانٍ. وإذا وجدت أن ترطيب تطبيقك لا يحدث فورًا، فانظر فيما يؤثر في استقرار التطبيق وأعد الهيكلة لتجنب التسبب في هذا التأخير.</p>
+
+  <h3 id="debugging-application-stability">
+    <a href="#debugging-application-stability" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تصحيح أخطاء استقرار التطبيق">تصحيح أخطاء استقرار التطبيق</a>
+  </h3>
+  <p>تساعد الأداة <a href="api/core/provideStabilityDebugging"><code>provideStabilityDebugging</code></a> على تحديد سبب عجز تطبيقك عن الاستقرار. وتتوفر هذه الأداة افتراضيًا في وضع التطوير عند استخدام <a href="api/platform-browser/provideClientHydration"><code>provideClientHydration</code></a>. ويمكنك أيضًا إضافتها يدويًا إلى مزوّدي التطبيق لاستخدامها في حزم الإنتاج أو عند استخدام SSR بدون ترطيب، على سبيل المثال. وتسجّل هذه الميزة معلومات في وحدة التحكم إذا استغرق استقرار التطبيق وقتًا أطول من المتوقع.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/provideStabilityDebugging">provideStabilityDebugging</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/platform-browser'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'zone.js/plugins/task-tracking'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Use if you have Zone.js with `provideZoneChangeDetection`</span></span>
+<span class="line"></span>
+<span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(App, {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/provideStabilityDebugging">provideStabilityDebugging</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div><p>عند تفعيلها، تسجّل الأداة المهام المعلّقة (<a href="api/core/PendingTasks"><code>PendingTasks</code></a>) في وحدة التحكم. وإذا كان تطبيقك يستخدم Zone.js، فيمكنك أيضًا استيراد <code>zone.js/plugins/task-tracking</code> لمعرفة المهام الكبيرة (macrotasks) التي تمنع Angular Zone من الاستقرار. وتوفر هذه الإضافة تتبع المكدس (stack trace) لإنشاء المهمة الكبيرة، مما يساعدك فعليًا على تحديد مصدر التأخير.</p>
+
+      <div class="docs-alert docs-alert-important">
+        <p><strong>مهم:</strong> لا يزيل Angular إضافة تتبع المهام في zone.js ولا هذه الأداة من حزم الإنتاج. لا تستخدمهما إلا لتصحيح الأخطاء المؤقت المتعلق بمشكلات الاستقرار أثناء التطوير، بما في ذلك تصحيح أخطاء نسخ الإنتاج المحسَّنة.</p>
+      </div>
+      
+  <h2 id="i18n">
+    <a href="#i18n" class="docs-anchor" tabindex="-1" aria-label="رابط إلى I18N">I18N</a>
+  </h2>
+  
+      <div class="docs-alert docs-alert-helpful">
+        <p><strong>مفيد:</strong> افتراضيًا، يتخطى Angular ترطيب المكوّنات التي تستخدم كتل i18n، أي أنه يعيد عرض تلك المكوّنات من الصفر.</p>
+      </div>
+      <p>لتفعيل الترطيب لكتل i18n، يمكنك إضافة <a href="api/platform-browser/withI18nSupport"><code>withI18nSupport</code></a> إلى استدعاء <a href="api/platform-browser/provideClientHydration"><code>provideClientHydration</code></a>.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/platform-browser/provideClientHydration">provideClientHydration</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/platform-browser/withI18nSupport">withI18nSupport</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/platform-browser'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">...</span></span>
+<span class="line"></span>
+<span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(App, {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/platform-browser/provideClientHydration">provideClientHydration</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/platform-browser/withI18nSupport">withI18nSupport</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">())]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+  </div>
+  <h2 id="consistent-rendering-across-server-side-and-client-side">
+    <a href="#consistent-rendering-across-server-side-and-client-side" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اتساق العرض بين جهة الخادم وجهة العميل">اتساق العرض بين جهة الخادم وجهة العميل</a>
+  </h2>
+  <p>تجنب إدخال كتل <code>@if</code> وغيرها من العبارات الشرطية التي تعرض محتوى مختلفًا أثناء العرض من جهة الخادم عنه أثناء العرض من جهة العميل، مثل استخدام كتلة <code>@if</code> مع دالة Angular <a href="api/common/isPlatformBrowser"><code>isPlatformBrowser</code></a>. فهذه الاختلافات في العرض تسبب انزياحات في التخطيط، مما يؤثر سلبًا في تجربة المستخدم النهائي وفي Core Web Vitals.</p>
+
+  <h2 id="third-party-libraries-with-dom-manipulation">
+    <a href="#third-party-libraries-with-dom-manipulation" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مكتبات الطرف الثالث التي تتلاعب بـ DOM">مكتبات الطرف الثالث التي تتلاعب بـ DOM</a>
+  </h2>
+  <p>هناك عدد من مكتبات الطرف الثالث التي تعتمد على التلاعب بـ DOM لتتمكن من العرض. ومخططات D3 مثال بارز على ذلك. كانت هذه المكتبات تعمل بدون ترطيب، لكنها قد تسبب أخطاء عدم تطابق DOM عند تفعيل الترطيب. وفي الوقت الحالي، إذا واجهت أخطاء عدم تطابق DOM عند استخدام إحدى هذه المكتبات، فيمكنك إضافة السمة <code>ngSkipHydration</code> إلى المكوّن الذي يعرض باستخدام تلك المكتبة.</p>
+
+  <h2 id="third-party-scripts-with-dom-manipulation">
+    <a href="#third-party-scripts-with-dom-manipulation" class="docs-anchor" tabindex="-1" aria-label="رابط إلى سكربتات الطرف الثالث التي تتلاعب بـ DOM">سكربتات الطرف الثالث التي تتلاعب بـ DOM</a>
+  </h2>
+  <p>كثير من سكربتات الطرف الثالث، مثل أدوات تتبع الإعلانات والتحليلات، تعدّل DOM قبل أن يحدث الترطيب. وقد تسبب هذه السكربتات أخطاء ترطيب لأن الصفحة لم تعد تطابق البنية التي يتوقعها Angular. فضّل تأجيل هذا النوع من السكربتات إلى ما بعد الترطيب متى أمكن. وفكّر في استخدام <a href="api/core/afterNextRender"><code>AfterNextRender</code></a> لتأخير السكربت حتى تنتهي العمليات التالية للترطيب.</p>
+
+  <h3 id="cdns-and-browser-extensions">
+    <a href="#cdns-and-browser-extensions" class="docs-anchor" tabindex="-1" aria-label="رابط إلى شبكات توصيل المحتوى (CDN) وإضافات المتصفح">شبكات توصيل المحتوى (CDN) وإضافات المتصفح</a>
+  </h3>
+  <p>يمكن للشيفرة الواقعة خارج تطبيقك أن تغيّر HTML القادم من الخادم قبل أن يبدأ الترطيب. وغالبًا لا يمكنك رؤية هذه الأخطاء على حاسوبك، لأنها لا تحدث على خادمك المحلي.</p>
+<p><strong>شبكات CDN التي تغيّر HTML.</strong> تغيّر بعض ميزات CDN صفحة HTML وهي في طريقها إلى المتصفح. فمثلًا، تزيل بعض الميزات عقد التعليقات والمسافات البيضاء، لكن الترطيب يحتاج إليها. ومثال آخر هو ميزة Email Address Obfuscation من Cloudflare، وهي مفعّلة افتراضيًا. تحوّل هذه الميزة عناوين البريد الإلكتروني إلى عناصر مثل <code>&lt;span class=&quot;__cf_email__&quot; data-cfemail=&quot;...&quot;&gt;</code>. كما تغيّر روابط <code>mailto:</code> وتضيف سكربتًا يعيد المحتوى إلى ما كان عليه. وإذا لم يعمل هذا السكربت قبل بدء الترطيب، وجد Angular عنصرًا حيث يتوقع نصًا. وخادمك المحلي لا يستخدم CDN، لذا يعمل تطبيقك على حاسوبك ولا يفشل إلا في بيئة الإنتاج.</p>
+<p><strong>إضافات المتصفح.</strong> تغيّر بعض إضافات المتصفح الصفحة قبل أن يبدأ الترطيب. ومن أمثلتها أدوات النقر للاتصال، وأدوات الترجمة، ومديرو كلمات المرور. ولا يمكنك التحكم في هذه الإضافات. ولا تظهر المشكلة إلا لمن ثبّتها من المستخدمين، لذا قد ترى أخطاءً من بعض المستخدمين فقط.</p>
+<p>لإصلاح هذه الأخطاء:</p>
+
+  <ul class="docs-list">
+    <li>أضف <code>ngSkipHydration</code> إلى العنصر المضيف للمكوّن المحيط بالمحتوى المتغيّر. أضفه في القالب الذي تكتب فيه ذلك المحتوى، هكذا: <code>&lt;app-contact ngSkipHydration&gt;&lt;a href=&quot;tel:...&quot;&gt;...&lt;/a&gt;&lt;/app-contact&gt;</code>. وعندئذٍ يعرض Angular هذا المحتوى من جديد في المتصفح، فتزول التغييرات. ولا يمكنك استخدام هذه السمة إلا على العناصر المضيفة للمكوّنات، لذا لا يمكنك إضافتها إلى العنصر <code>&lt;a&gt;</code>. اقرأ المزيد في <a href="#how-to-skip-hydration-for-particular-components">كيفية تخطي الترطيب</a>.</li>
+<li>أوقف ميزة CDN لتطبيقك. في Cloudflare، أوقف <a href="https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/" target="_blank">Email Address Obfuscation</a> من إعدادات الأمان، أو استخدم <a href="https://developers.cloudflare.com/rules/configuration-rules/settings/" target="_blank">Configuration Rule</a> لإيقافها لأسماء المضيفين الخاصة بتطبيقك.</li>
+
+  </ul>
+  
+      <div class="docs-alert docs-alert-note">
+        <p><strong>ملاحظة:</strong> لا تفيد تعليقات <code>&lt;!--email_off--&gt;</code> من Cloudflare في قوالب Angular، لأن المصرِّف (compiler) يزيل التعليقات من القوالب.</p>
+      </div>
+      
+  <h2 id="incremental-hydration">
+    <a href="#incremental-hydration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الترطيب التدريجي">الترطيب التدريجي</a>
+  </h2>
+  <p>الترطيب التدريجي شكل متقدم من الترطيب يتيح تحكمًا أدق في وقت حدوث الترطيب. راجع <a href="guide/incremental-hydration">دليل الترطيب التدريجي</a> لمزيد من المعلومات.</p>

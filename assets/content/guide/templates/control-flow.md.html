@@ -1,0 +1,208 @@
+
+    <header class="docs-header">
+      <docs-breadcrumb></docs-breadcrumb>
+      
+  <!-- Page title -->
+  <div class="docs-page-title">
+    <h1 tabindex="-1">التحكم في التدفق</h1>
+  </div>
+    </header>
+    <p>تدعم قوالب Angular كتل التحكم في التدفق التي تتيح لك إظهار العناصر وإخفاءها وتكرارها بشروط.</p>
+
+  <h2 id="conditionally-display-content-with-if-else-if-and-else">
+    <a href="#conditionally-display-content-with-if-else-if-and-else" class="docs-anchor" tabindex="-1" aria-label="رابط إلى عرض المحتوى بشروط باستخدام @if و@else if و@else">عرض المحتوى بشروط باستخدام <code>@if</code> و<code>@else if</code> و<code>@else</code></a>
+  </h2>
+  <p>تعرض كتلة <code>@if</code> محتواها بشرط أن تكون قيمة تعبير الشرط فيها صادقة (truthy):</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (a </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> b) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;{{ a }} is greater than {{ b }}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>إذا أردت عرض محتوى بديل، فيمكنك ذلك بإضافة أي عدد من كتل <code>@else if</code> وكتلة <code>@else</code> واحدة.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (a </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> b) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {{ a }} is greater than {{ b }}</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@else if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (b </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> a) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {{ a }} is less than {{ b }}</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@else</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {{ a }} is equal to {{ b }}</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h3 id="referencing-the-conditional-expressions-result">
+    <a href="#referencing-the-conditional-expressions-result" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الرجوع إلى نتيجة التعبير الشرطي">الرجوع إلى نتيجة التعبير الشرطي</a>
+  </h3>
+  <p>يدعم الشرط <code>@if</code> حفظ نتيجة التعبير الشرطي في متغير لإعادة استخدامها داخل الكتلة.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (user.profile.settings.startDate; </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">as</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> startDate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {{ startDate }}</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>يفيد ذلك في الرجوع إلى التعبيرات الطويلة، إذ تصبح قراءتها وصيانتها داخل القالب أسهل.</p>
+
+  <h2 id="repeat-content-with-the-for-block">
+    <a href="#repeat-content-with-the-for-block" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تكرار المحتوى باستخدام كتلة @for">تكرار المحتوى باستخدام كتلة <code>@for</code></a>
+  </h2>
+  <p>تمر كتلة <code>@for</code> على مجموعة وتعرض محتوى الكتلة بشكل متكرر. ويمكن أن تكون المجموعة أي <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Iteration_protocols" target="_blank">كائن قابل للتكرار</a> في JavaScript، لكن لدى Angular تحسينات أداء إضافية لقيم <code>Array</code>.</p>
+<p>تبدو حلقة <code>@for</code> النموذجية هكذا:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">item</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> of</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> items; </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">track</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> item.id) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {{ item.name }}</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>لا تدعم كتلة <code>@for</code> في Angular العبارات التي تغيّر مسار التنفيذ مثل <code>continue</code> أو <code>break</code> في JavaScript.</p>
+
+  <h3 id="why-is-track-in-for-blocks-important">
+    <a href="#why-is-track-in-for-blocks-important" class="docs-anchor" tabindex="-1" aria-label="رابط إلى لماذا يعد track مهمًا في كتل @for؟">لماذا يعد <code>track</code> مهمًا في كتل <code>@for</code>؟</a>
+  </h3>
+  <p>يتيح تعبير <code>track</code> لـ Angular الحفاظ على العلاقة بين بياناتك وعُقد DOM في الصفحة. وهذا يمكّن Angular من تحسين الأداء بتنفيذ الحد الأدنى الضروري من عمليات DOM عند تغير البيانات.</p>
+<p>يمكن للاستخدام الفعال لـ track أن يحسّن أداء العرض في تطبيقك تحسينًا ملحوظًا عند المرور على مجموعات البيانات.</p>
+<p>اختر في تعبير <code>track</code> خاصيةً تميّز كل عنصر بشكل فريد. فإذا كان نموذج بياناتك يتضمن خاصية مميِّزة فريدة، وغالبًا ما تكون <code>id</code> أو <code>uuid</code>، فاستخدم هذه القيمة. وإذا كانت بياناتك لا تتضمن حقلًا كهذا، فننصحك بشدة بإضافة واحد.</p>
+<p>في المجموعات الثابتة التي لا تتغير أبدًا، يمكنك استخدام <code>$index</code> لتطلب من Angular تتبع كل عنصر حسب فهرسه في المجموعة.</p>
+<p>وإذا لم يتوفر أي خيار آخر، فيمكنك استخدام العنصر نفسه مفتاحًا للتتبع. وهذا يطلب من Angular تتبع العنصر حسب هويته المرجعية باستخدام عامل المساواة الثلاثية (<code>===</code>). تجنب هذا الخيار ما أمكن، لأنه قد يؤدي إلى تحديثات عرض أبطأ بكثير، إذ لا يملك Angular طريقة لمعرفة أي عنصر بيانات يقابل أي عُقد DOM.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">item</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> of</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> items; </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">track</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> item) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {{ item.name }}</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+      <div class="docs-alert docs-alert-note">
+        <p><strong>ملاحظة:</strong> على خلاف <code>*ngFor</code>، تعطي كتلة <code>@for</code> الأولوية لإعادة استخدام العروض (views). فإذا تغيرت خاصية متتبَّعة وبقي مرجع الكائن كما هو، فإن Angular يحدّث عمليات ربط العرض (بما في ذلك مُدخلات (inputs) المكوّنات (components)) بدلًا من تدمير العنصر بالكامل وإعادة إنشائه.</p>
+      </div>
+      
+  <h3 id="contextual-variables-in-for-blocks">
+    <a href="#contextual-variables-in-for-blocks" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المتغيرات السياقية في كتل @for">المتغيرات السياقية في كتل <code>@for</code></a>
+  </h3>
+  <p>داخل كتل <code>@for</code>، تتوفر دائمًا عدة متغيرات ضمنية:</p>
+
+  <div class="docs-table docs-scroll-track-transparent">
+    <table>
+      <thead>
+        <tr>
+<th>المتغير</th>
+<th>المعنى</th>
+</tr>
+
+      </thead>
+      <tbody>
+        <tr>
+<td><code>$count</code></td>
+<td>عدد العناصر في المجموعة التي يجري المرور عليها</td>
+</tr>
+<tr>
+<td><code>$index</code></td>
+<td>فهرس الصف الحالي</td>
+</tr>
+<tr>
+<td><code>$first</code></td>
+<td>هل الصف الحالي هو الصف الأول</td>
+</tr>
+<tr>
+<td><code>$last</code></td>
+<td>هل الصف الحالي هو الصف الأخير</td>
+</tr>
+<tr>
+<td><code>$even</code></td>
+<td>هل فهرس الصف الحالي زوجي</td>
+</tr>
+<tr>
+<td><code>$odd</code></td>
+<td>هل فهرس الصف الحالي فردي</td>
+</tr>
+
+      </tbody>
+    </table>
+  </div>
+  <p>تتوفر هذه المتغيرات دائمًا بهذه الأسماء، لكن يمكن إعطاؤها أسماء بديلة عبر مقطع <code>let</code>:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">item</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> of</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> items; </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">track</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> item.id; </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">let</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> idx </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> $index, e </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> $even) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Item #{{ idx }}: {{ item.name }}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>تفيد الأسماء البديلة عند تداخل كتل <code>@for</code>، إذ تتيح لك قراءة متغيرات كتلة <code>@for</code> الخارجية من داخل كتلة <code>@for</code> داخلية.</p>
+
+  <h3 id="providing-a-fallback-for-for-blocks-with-the-empty-block">
+    <a href="#providing-a-fallback-for-for-blocks-with-the-empty-block" class="docs-anchor" tabindex="-1" aria-label="رابط إلى توفير محتوى احتياطي لكتل @for باستخدام كتلة @empty">توفير محتوى احتياطي لكتل <code>@for</code> باستخدام كتلة <code>@empty</code></a>
+  </h3>
+  <p>يمكنك اختياريًا إضافة قسم <code>@empty</code> مباشرةً بعد محتوى كتلة <code>@for</code>. ويُعرض محتوى كتلة <code>@empty</code> عندما لا توجد عناصر:</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">item</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> of</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> items; </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">track</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> item.name) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">li</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;{{ item.name }}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">li</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@empty</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">li</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;There are no items.&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">li</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
+  <h2 id="conditionally-display-content-with-the-switch-block">
+    <a href="#conditionally-display-content-with-the-switch-block" class="docs-anchor" tabindex="-1" aria-label="رابط إلى عرض المحتوى بشروط باستخدام كتلة @switch">عرض المحتوى بشروط باستخدام كتلة <code>@switch</code></a>
+  </h2>
+  <p>مع أن كتلة <code>@if</code> ممتازة لمعظم الحالات، توفر كتلة <code>@switch</code> صياغة بديلة لعرض البيانات بشروط. وتشبه صياغتها كثيرًا عبارة <code>switch</code> في JavaScript.</p>
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@switch</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (userPermissions) {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  @case</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'admin'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-admin-dashboard</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  @case</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'reviewer'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  @case</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'editor'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-editor-dashboard</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  @default</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-viewer-dashboard</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>تُقارَن قيمة التعبير الشرطي بتعبير الحالة (case) باستخدام عامل المساواة الثلاثية (<code>===</code>).</p>
+<p><strong>ليس في <code>@switch</code> سقوط إلى الحالة التالية (fallthrough)</strong>، لذا لا تحتاج إلى ما يعادل عبارة <code>break</code> أو <code>return</code> داخل الكتلة.</p>
+<p>يمكنك تحديد عدة شروط لكتلة واحدة بكتابة عبارات <code>@case</code> متتالية.</p>
+<p>يمكنك اختياريًا تضمين كتلة <code>@default</code>. ويُعرض محتوى كتلة <code>@default</code> إذا لم يطابق أي من تعبيرات الحالات السابقة قيمة switch.</p>
+<p>إذا لم تطابق أي <code>@case</code> التعبير ولم توجد كتلة <code>@default</code>، فلن يُعرض شيء.</p>
+
+  <h3 id="exhaustive-type-checking">
+    <a href="#exhaustive-type-checking" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحقق الشامل من الأنواع">التحقق الشامل من الأنواع</a>
+  </h3>
+  <p>تدعم <code>@switch</code> التحقق الشامل من الأنواع (exhaustive type checking)، مما يتيح لـ Angular التأكد وقت التصريف (compile) من معالجة كل القيم الممكنة لنوع اتحاد (union).</p>
+<p>باستخدام <code>@default never;</code>، تصرّح صراحةً بأنه لا ينبغي أن تبقى أي حالات أخرى. فإذا وُسّع نوع الاتحاد لاحقًا ولم تغطِّ @case الحالة الجديدة، فسيبلّغ مدقق الأنواع في قوالب Angular عن خطأ، مما يساعدك على اكتشاف الفروع المفقودة مبكرًا.</p>
+
+      <div class="docs-alert docs-alert-note">
+        <p><strong>ملاحظة:</strong> يعتمد التحقق من الشمول على تضييق الأنواع في TypeScript، وهو لا يعمل إلا على المتغيرات. ولن يعمل إذا كان شرط switch استدعاء دالة أو إشارة (signal) (مثل <code>@switch (state())</code>). وللالتفاف على ذلك، أسنِد الإشارة إلى متغير <code>@let</code>، مثلًا: <code>@let mySignal = this.mySignal()</code>.</p>
+      </div>
+      <div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    @switch</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (state) {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      @case</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'loggedOut'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Login&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      @case</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'loggedIn'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Welcome back!&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      @default</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> never;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      &lt;!-- throws because </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@case</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'loading'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) is missing --&gt;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  `,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">export class AppComponent {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  state: 'loggedOut' | 'loading' | 'loggedIn' = 'loggedOut';</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div><p>عندما يكون التعبير الممرَّر إلى switch متداخلًا داخل نوع اتحاد، يجب أن تحدد صراحةً التعبير المراد التحقق من شموله.</p>
+<!-- prettier-ignore -->
+<div class="docs-code">
+    
+    <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    @switch</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (state.mode) {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      @case</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'show'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        {{ state.menu }};</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      }</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      @case</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'hide'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {}</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      @default</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> never(state);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  `,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">export class App {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  state!: {mode: 'hide'} | {mode: 'show'; menu: number};</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+  </div>
