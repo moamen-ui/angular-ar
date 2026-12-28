@@ -1,0 +1,50 @@
+# ربط الخصائص في Angular
+
+يتيح لك ربط الخصائص (property binding) في Angular ضبط قيم خصائص عناصر HTML ومكوّنات Angular وغيرها.
+
+استخدم ربط الخصائص لضبط قيم الخصائص والسمات ديناميكيًا. يمكنك فعل أشياء مثل تفعيل ميزات الأزرار وتعطيلها، وضبط مسارات الصور برمجيًا، ومشاركة القيم بين المكوّنات (components).
+
+NOTE: تعرّف على المزيد حول [ضبط الخصائص والسمات الديناميكية في دليل الأساسيات](/essentials/templates#setting-dynamic-properties-and-attributes).
+
+في هذا النشاط، ستتعلم كيفية استخدام ربط الخصائص في القوالب (templates).
+
+<hr />
+
+للربط بسمة (attribute) أحد العناصر، ضع اسم السمة بين قوسين مربعين. إليك مثالًا:
+
+```angular-html
+<img alt="photo" [src]="imageURL" />
+```
+
+في هذا المثال، ستُربط قيمة السمة `src` بخاصية الصنف `imageURL`. وأي قيمة تحملها `imageURL` ستُسند إلى السمة `src` في الوسم `img`.
+
+<docs-workflow>
+
+<docs-step title="أضف خاصية باسم `isEditable`" header="app.ts" language="ts">
+حدّث الشيفرة في `app.ts` بإضافة خاصية إلى الصنف `App` باسم `isEditable` قيمتها الأولية `true`.
+
+```ts {highlight:[2]}
+export class App {
+  isEditable = true;
+}
+```
+
+</docs-step>
+
+<docs-step title="اربط `contentEditable`" header="app.ts" language="ts">
+بعد ذلك، اربط السمة `contentEditable` للعنصر `div` بالخاصية `isEditable` باستخدام الصياغة <code aria-label="الأقواس المربعة">[]</code>.
+
+```angular-ts {highlight:[3]}
+@Component({
+  ...
+  template: `<div [contentEditable]="isEditable"></div>`,
+})
+```
+
+</docs-step>
+
+</docs-workflow>
+
+أصبح العنصر div الآن قابلًا للتحرير. عمل رائع 👍
+
+ربط الخصائص إحدى ميزات Angular القوية العديدة. إذا أردت معرفة المزيد، فاطّلع على [توثيق Angular](guide/templates/binding#css-class-and-style-property-bindings).

@@ -1,0 +1,47 @@
+<div class="adev-embedded-editor-preview-container">
+  @if (loadingProgressValue() !== loadingEnum.ERROR) {
+    <iframe
+      class="adev-embedded-editor-preview"
+      allow="cross-origin-isolated"
+      title="معاينة المحرر"
+      [src]="previewUrlForIFrame()"
+    ></iframe>
+  } @else {
+    <docs-tutorial-preview-error />
+  }
+
+  @if (loadingProgressValue() < loadingEnum.READY && loadingProgressValue() !== loadingEnum.ERROR) {
+    <div class="adev-embedded-editor-preview-loading">
+      <img
+        class="adev-embedded-editor-preview-loading-angie"
+        [src]="bootPoseSrc()"
+        alt=""
+        aria-hidden="true"
+      />
+      @switch (loadingProgressValue()) {
+        @case (loadingEnum.NOT_STARTED) {
+          <span class="adev-embedded-editor-preview-loading-starting">جارٍ البدء</span>
+        }
+        @case (loadingEnum.BOOT) {
+          <span class="adev-embedded-editor-preview-loading-boot">جارٍ الإقلاع</span>
+        }
+        @case (loadingEnum.LOAD_FILES) {
+          <span class="adev-embedded-editor-preview-loading-load-files">جارٍ إنشاء المشروع</span>
+        }
+        @case (loadingEnum.INSTALL) {
+          <span class="adev-embedded-editor-preview-loading-install">جارٍ تثبيت الحزم</span>
+        }
+        @case (loadingEnum.START_DEV_SERVER) {
+          <span class="adev-embedded-editor-preview-loading-start-dev-server">
+            جارٍ تهيئة خادم التطوير
+          </span>
+        }
+      }
+      <progress
+        title="تقدم المعاينة"
+        [value]="loadingProgressValue()"
+        [max]="loadingEnum.READY"
+      ></progress>
+    </div>
+  }
+</div>

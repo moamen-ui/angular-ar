@@ -1,0 +1,256 @@
+# مربع التحرير والسرد (Combobox)
+
+<docs-pill-row>
+  <docs-pill href="https://www.w3.org/WAI/ARIA/apg/patterns/combobox/" title="نمط Combobox في ARIA"/>
+  <docs-pill href="/api?query=combobox#angular_aria_combobox" title="مرجع واجهة Combobox البرمجية"/>
+</docs-pill-row>
+
+## نظرة عامة
+
+موجّه (directive) ينسّق بين عنصر مشغِّل (مثل حقل إدخال نصي أو زر أو `div`) ونافذة منبثقة، ويمثل الموجّه الأولي لأنماط autocomplete وselect وmultiselect.
+
+<docs-tab-group>
+  <docs-tab label="أساسي">
+    <docs-code-multifile preview hideCode path="adev/src/content/examples/aria/autocomplete/src/manual/app/app.ts">
+      <docs-code header="app.ts" path="adev/src/content/examples/aria/autocomplete/src/manual/app/app.ts"/>
+      <docs-code header="app.html" path="adev/src/content/examples/aria/autocomplete/src/manual/app/app.html"/>
+      <docs-code header="app.css" path="adev/src/content/examples/aria/autocomplete/src/manual/app/app.css"/>
+    </docs-code-multifile>
+  </docs-tab>
+
+  <docs-tab label="Material">
+    <docs-code-multifile preview hideCode path="adev/src/content/examples/aria/autocomplete/src/manual/material/app/app.ts">
+      <docs-code header="app.ts" path="adev/src/content/examples/aria/autocomplete/src/manual/material/app/app.ts"/>
+      <docs-code header="app.html" path="adev/src/content/examples/aria/autocomplete/src/manual/material/app/app.html"/>
+      <docs-code header="app.css" path="adev/src/content/examples/aria/autocomplete/src/manual/material/app/app.css"/>
+    </docs-code-multifile>
+  </docs-tab>
+
+  <docs-tab label="ريترو">
+    <docs-code-multifile preview hideCode path="adev/src/content/examples/aria/autocomplete/src/manual/retro/app/app.ts">
+      <docs-code header="app.ts" path="adev/src/content/examples/aria/autocomplete/src/manual/retro/app/app.ts"/>
+      <docs-code header="app.html" path="adev/src/content/examples/aria/autocomplete/src/manual/retro/app/app.html"/>
+      <docs-code header="app.css" path="adev/src/content/examples/aria/autocomplete/src/manual/retro/app/app.css"/>
+    </docs-code-multifile>
+  </docs-tab>
+</docs-tab-group>
+
+## الاستخدام
+
+Combobox هو الموجّه الأولي الذي ينسّق بين عنصر مشغِّل تفاعلي (مثل حقل إدخال نصي أو زر أو `div`) ونافذة منبثقة. ويوفر الأساس لأنماط autocomplete وselect وmultiselect. فكّر في استخدام combobox مباشرة عند:
+
+- **بناء أنماط إكمال تلقائي مخصصة** - إنشاء سلوك متخصص للتصفية أو الاقتراحات
+- **إنشاء مكوّنات (components) اختيار مخصصة** - تطوير قوائم منسدلة ذات متطلبات فريدة
+- **التنسيق بين حقل الإدخال والنافذة المنبثقة** - إقران الإدخال النصي بمحتوى listbox أو شجرة أو مربع حوار
+- **تنفيذ تصفية مخصصة** - تصفية الخيارات المطابقة وتنسيقها في شيفرتك الخاصة
+
+استخدم الأنماط الموثقة بدلًا منه عندما:
+
+- تكون هناك حاجة إلى إكمال تلقائي قياسي مع تصفية - راجع [نمط Autocomplete](guide/aria/autocomplete) للاطلاع على أمثلة جاهزة للاستخدام
+- تكون هناك حاجة إلى قوائم منسدلة ذات اختيار واحد - راجع [نمط Select](guide/aria/select) للاطلاع على تنفيذ كامل للقائمة المنسدلة
+- تكون هناك حاجة إلى قوائم منسدلة ذات اختيار متعدد - راجع [نمط Multiselect](guide/aria/multiselect) للاختيار المتعدد بعرض موجز
+
+NOTE: تعرض أدلة [Autocomplete](guide/aria/autocomplete) و[Select](guide/aria/select) و[Multiselect](guide/aria/multiselect) أنماطًا موثقة تجمع هذا الموجّه مع [Listbox](guide/aria/listbox) لحالات استخدام محددة.
+
+## الميزات
+
+يوفر combobox في Angular نظام تنسيق بين حقل الإدخال والنافذة المنبثقة يراعي إمكانية الوصول (accessibility) بالكامل، مع:
+
+- **عنصر مشغِّل مع نافذة منبثقة** - ينسّق بين العنصر المشغِّل ومحتوى النافذة المنبثقة
+- **تنسيق مرن** - يتكامل بسلاسة مع التخطيطات القياسية (listbox أو شجرة أو شبكة أو مربع حوار)
+- **التنقل بلوحة المفاتيح** - معالجة مفاتيح الأسهم وEnter وEscape
+- **دعم قارئات الشاشة** - سمات ARIA مدمجة، ومنها role="combobox" وaria-expanded
+- **إدارة النافذة المنبثقة** - إظهار وإخفاء تلقائيان بناءً على تفاعل المستخدم
+- **تفاعلية قائمة على الإشارات** - إدارة حالة تفاعلية باستخدام إشارات (signals) Angular
+
+## أمثلة
+
+### الإكمال التلقائي
+
+حقل إدخال يراعي إمكانية الوصول يصفّي الخيارات ويقترحها أثناء كتابة المستخدمين، فيساعدهم على العثور على القيم في قائمة واختيارها.
+
+<docs-tab-group>
+  <docs-tab label="أساسي">
+    <docs-code-multifile preview hideCode path="adev/src/content/examples/aria/autocomplete/src/basic/app/app.ts">
+      <docs-code header="app.ts" path="adev/src/content/examples/aria/autocomplete/src/basic/app/app.ts"/>
+      <docs-code header="app.html" path="adev/src/content/examples/aria/autocomplete/src/basic/app/app.html"/>
+      <docs-code header="app.css" path="adev/src/content/examples/aria/autocomplete/src/basic/app/app.css"/>
+    </docs-code-multifile>
+  </docs-tab>
+
+  <docs-tab label="Material">
+    <docs-code-multifile preview hideCode path="adev/src/content/examples/aria/autocomplete/src/basic/material/app/app.ts">
+      <docs-code header="app.ts" path="adev/src/content/examples/aria/autocomplete/src/basic/material/app/app.ts"/>
+      <docs-code header="app.html" path="adev/src/content/examples/aria/autocomplete/src/basic/material/app/app.html"/>
+      <docs-code header="app.css" path="adev/src/content/examples/aria/autocomplete/src/basic/material/app/app.css"/>
+    </docs-code-multifile>
+  </docs-tab>
+
+  <docs-tab label="ريترو">
+    <docs-code-multifile preview hideCode path="adev/src/content/examples/aria/autocomplete/src/basic/retro/app/app.ts">
+      <docs-code header="app.ts" path="adev/src/content/examples/aria/autocomplete/src/basic/retro/app/app.ts"/>
+      <docs-code header="app.html" path="adev/src/content/examples/aria/autocomplete/src/basic/retro/app/app.html"/>
+      <docs-code header="app.css" path="adev/src/content/examples/aria/autocomplete/src/basic/retro/app/app.css"/>
+    </docs-code-multifile>
+  </docs-tab>
+</docs-tab-group>
+
+تُدار التصفية في شيفرتك الخاصة بتحديث إشارة تصفّي قائمة الخيارات بشكل تفاعلي. ويتنقل المستخدمون بمفاتيح الأسهم ويختارون بمفتاح Enter أو بالنقر. يمنحك ذلك تحكمًا كاملًا وأقصى قدر من المرونة لمنطق الاختيار المخصص. راجع [دليل Autocomplete](guide/aria/autocomplete) للاطلاع على أنماط التصفية وأمثلتها الكاملة.
+
+### وضع القراءة فقط
+
+نمط يجمع بين combobox للقراءة فقط وlistbox لإنشاء قوائم منسدلة ذات اختيار واحد مع التنقل بلوحة المفاتيح ودعم قارئات الشاشة.
+
+<docs-tab-group>
+  <docs-tab label="أساسي">
+    <docs-code-multifile preview hideCode path="adev/src/content/examples/aria/select/src/icons/app/app.ts">
+      <docs-code header="app.ts" path="adev/src/content/examples/aria/select/src/icons/app/app.ts"/>
+      <docs-code header="app.html" path="adev/src/content/examples/aria/select/src/icons/app/app.html"/>
+      <docs-code header="app.css" path="adev/src/content/examples/aria/select/src/icons/app/app.css"/>
+    </docs-code-multifile>
+  </docs-tab>
+
+  <docs-tab label="Material">
+    <docs-code-multifile preview hideCode path="adev/src/content/examples/aria/select/src/icons/material/app/app.ts">
+      <docs-code header="app.ts" path="adev/src/content/examples/aria/select/src/icons/material/app/app.ts"/>
+      <docs-code header="app.html" path="adev/src/content/examples/aria/select/src/icons/material/app/app.html"/>
+      <docs-code header="app.css" path="adev/src/content/examples/aria/select/src/icons/material/app/app.css"/>
+    </docs-code-multifile>
+  </docs-tab>
+
+  <docs-tab label="ريترو">
+    <docs-code-multifile preview hideCode path="adev/src/content/examples/aria/select/src/icons/retro/app/app.ts">
+      <docs-code header="app.ts" path="adev/src/content/examples/aria/select/src/icons/retro/app/app.ts"/>
+      <docs-code header="app.html" path="adev/src/content/examples/aria/select/src/icons/retro/app/app.html"/>
+      <docs-code header="app.css" path="adev/src/content/examples/aria/select/src/icons/retro/app/app.css"/>
+    </docs-code-multifile>
+  </docs-tab>
+</docs-tab-group>
+
+يمكن فتح قائمة منسدلة دون إدخال نصي باستخدام زر بوصفه المشغِّل المضيف، أو بتطبيق سمة `readonly` الأصلية في HTML على حقل الإدخال المشغِّل. وتُفتح النافذة المنبثقة عند النقر أو بمفاتيح الأسهم.
+
+يوفر هذا الإعداد الأساس لنمطَي [Select](guide/aria/select) و[Multiselect](guide/aria/multiselect). راجع هذين الدليلين للاطلاع على تنفيذ كامل للقوائم المنسدلة مع المشغِّلات وتحديد موضع الطبقة المتراكبة (overlay).
+
+### شبكة منتقي التاريخ
+
+يمكن لـ combobox أن ينسّق مع شبكة ثنائية الأبعاد لإنشاء منتقيات تاريخ تراعي إمكانية الوصول. ويتنقل المستخدمون بين التواريخ داخل جدول شبكة التقويم بمفاتيح الأسهم الاتجاهية، ويؤكدون الاختيار بالنقر أو بمفتاح Enter أو Spacebar.
+
+<docs-tab-group>
+  <docs-tab label="أساسي">
+    <docs-code-multifile preview hideCode path="adev/src/content/examples/aria/combobox/src/datepicker/basic/app/app.ts">
+      <docs-code header="app.ts" path="adev/src/content/examples/aria/combobox/src/datepicker/basic/app/app.ts"/>
+      <docs-code header="app.html" path="adev/src/content/examples/aria/combobox/src/datepicker/basic/app/app.html"/>
+      <docs-code header="app.css" path="adev/src/content/examples/aria/combobox/src/datepicker/basic/app/app.css"/>
+    </docs-code-multifile>
+  </docs-tab>
+
+  <docs-tab label="Material">
+    <docs-code-multifile preview hideCode path="adev/src/content/examples/aria/combobox/src/datepicker/material/app/app.ts">
+      <docs-code header="app.ts" path="adev/src/content/examples/aria/combobox/src/datepicker/material/app/app.ts"/>
+      <docs-code header="app.html" path="adev/src/content/examples/aria/combobox/src/datepicker/material/app/app.html"/>
+      <docs-code header="app.css" path="adev/src/content/examples/aria/combobox/src/datepicker/material/app/app.css"/>
+    </docs-code-multifile>
+  </docs-tab>
+
+  <docs-tab label="ريترو">
+    <docs-code-multifile preview hideCode path="adev/src/content/examples/aria/combobox/src/datepicker/retro/app/app.ts">
+      <docs-code header="app.ts" path="adev/src/content/examples/aria/combobox/src/datepicker/retro/app/app.ts"/>
+      <docs-code header="app.html" path="adev/src/content/examples/aria/combobox/src/datepicker/retro/app/app.html"/>
+      <docs-code header="app.css" path="adev/src/content/examples/aria/combobox/src/datepicker/retro/app/app.css"/>
+    </docs-code-multifile>
+  </docs-tab>
+</docs-tab-group>
+
+### نافذة منبثقة على شكل مربع حوار
+
+تجمع النوافذ المنبثقة من نوع مربع الحوار بين مشغِّل combobox وتخطيطات مربعات الحوار القياسية ومصائد التركيز (focus traps) (مثل `cdkTrapFocus` من CDK). استخدم النوافذ المنبثقة من نوع مربع الحوار عندما تتطلب الطبقة المتراكبة سلوك النافذة الحاجبة (modal) أو تفاعلًا مع الخلفية.
+
+<docs-tab-group>
+  <docs-tab label="أساسي">
+    <docs-code-multifile preview hideCode path="adev/src/content/examples/aria/combobox/src/dialog/app/app.ts">
+      <docs-code header="app.ts" path="adev/src/content/examples/aria/combobox/src/dialog/app/app.ts"/>
+      <docs-code header="app.html" path="adev/src/content/examples/aria/combobox/src/dialog/app/app.html"/>
+      <docs-code header="app.css" path="adev/src/content/examples/aria/combobox/src/dialog/app/app.css"/>
+    </docs-code-multifile>
+  </docs-tab>
+
+  <docs-tab label="Material">
+    <docs-code-multifile preview hideCode path="adev/src/content/examples/aria/combobox/src/dialog/material/app/app.ts">
+      <docs-code header="app.ts" path="adev/src/content/examples/aria/combobox/src/dialog/material/app/app.ts"/>
+      <docs-code header="app.html" path="adev/src/content/examples/aria/combobox/src/dialog/material/app/app.html"/>
+      <docs-code header="app.css" path="adev/src/content/examples/aria/combobox/src/dialog/material/app/app.css"/>
+    </docs-code-multifile>
+  </docs-tab>
+
+  <docs-tab label="ريترو">
+    <docs-code-multifile preview hideCode path="adev/src/content/examples/aria/combobox/src/dialog/retro/app/app.ts">
+      <docs-code header="app.ts" path="adev/src/content/examples/aria/combobox/src/dialog/retro/app/app.ts"/>
+      <docs-code header="app.html" path="adev/src/content/examples/aria/combobox/src/dialog/retro/app/app.html"/>
+      <docs-code header="app.css" path="adev/src/content/examples/aria/combobox/src/dialog/retro/app/app.css"/>
+    </docs-code-multifile>
+  </docs-tab>
+</docs-tab-group>
+
+## الاختبار
+
+يوفر Angular Aria أداة `ComboboxHarness` لاختبار مكوّنات combobox.
+إليك مثالًا على كيفية استخدام أداة تسخير الاختبار (harness) في اختبار مكوّن:
+
+```typescript
+import {ComponentFixture, TestBed} from '@angular/core/testing';
+import {HarnessLoader} from '@angular/cdk/testing';
+import {TestbedHarnessEnvironment} from '@angular/cdk/testing/testbed';
+import {ComboboxHarness} from '@angular/aria/combobox/testing';
+import {MyComboboxComponent} from './my-combobox'; // Your component
+
+describe('MyComboboxComponent', () => {
+  let fixture: ComponentFixture<MyComboboxComponent>;
+  let loader: HarnessLoader;
+
+  beforeEach(async () => {
+    TestBed.configureTestingModule({
+      imports: [MyComboboxComponent],
+    });
+
+    fixture = TestBed.createComponent(MyComboboxComponent);
+    await fixture.whenStable();
+    loader = TestbedHarnessEnvironment.loader(fixture);
+  });
+
+  it('should allow opening and closing the popup', async () => {
+    const combobox = await loader.getHarness(ComboboxHarness);
+
+    // Verify initial state
+    expect(await combobox.isOpen()).toBe(false);
+
+    // Open the popup
+    await combobox.open();
+    expect(await combobox.isOpen()).toBe(true);
+
+    // Close the popup
+    await combobox.close();
+    expect(await combobox.isOpen()).toBe(false);
+  });
+});
+```
+
+## مرجع الواجهة البرمجية
+
+للاطلاع على توثيق الواجهة البرمجية بالتفصيل، راجع المراجع التالية:
+
+- [`Combobox`](/api/aria/combobox/Combobox)
+- [`ComboboxPopup`](/api/aria/combobox/ComboboxPopup)
+- [`ComboboxWidget`](/api/aria/combobox/ComboboxWidget)
+
+### أنماط وموجّهات ذات صلة
+
+Combobox هو الموجّه الأولي للأنماط الموثقة التالية:
+
+- [Autocomplete](guide/aria/autocomplete) - نمط التصفية والاقتراحات (ينسّق بين الكتابة في حقل الإدخال وقائمة الخيارات)
+- [Select](guide/aria/select) - نمط القائمة المنسدلة ذات الاختيار الواحد (يُطبَّق مباشرة على أزرار مشغِّلة غير قابلة للتحرير)
+- [Multiselect](guide/aria/multiselect) - نمط الاختيار المتعدد (يُطبَّق على مشغِّلات غير قابلة للتحرير مع Listbox مفعّل فيه الاختيار المتعدد)
+
+يقترن Combobox عادةً بما يلي:
+
+- [Listbox](guide/aria/listbox) - أكثر محتويات النافذة المنبثقة شيوعًا
+- [Tree](guide/aria/tree) - محتوى هرمي للنافذة المنبثقة (راجع دليل Tree للاطلاع على أمثلة)
