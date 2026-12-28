@@ -1,0 +1,33 @@
+<button type="button" (click)="focusFirstHeading()" class="adev-skip">
+  تخطي إلى المحتوى الرئيسي
+</button>
+
+<div class="adev-unofficial-bar" role="note">
+  <span
+    >ترجمة عربية غير رسمية من المجتمع، والأصل على
+    <a href="https://angular.dev" target="_blank" rel="noopener">angular.dev</a></span
+  >
+</div>
+
+@defer (when isBrowser) {
+  <adev-progress-bar />
+}
+
+<div class="adev-nav"></div>
+@if (displaySecondaryNav()) {
+  <adev-secondary-navigation />
+}
+<div class="docs-app-main-content">
+  @defer (when isBrowser) {
+    @defer (when displaySearchDialog(); prefetch on idle) {
+      @if (displaySearchDialog()) {
+        <docs-search-dialog (onClose)="displaySearchDialog.set(false)" />
+      }
+    }
+  }
+  <router-outlet />
+
+  @if (displayFooter()) {
+    <footer adev-footer></footer>
+  }
+</div>

@@ -1,0 +1,118 @@
+# إنشاء إشارتك الأولى وتحديثها
+
+أهلًا بك في درس إشارات Angular! [الإشارات (signals)](/essentials/signals) هي اللبنة التفاعلية الأولية في Angular، وتوفّر طريقة لإدارة الحالة وتحديث واجهة المستخدم تلقائيًا عند تغيّر تلك الحالة.
+
+في هذا النشاط، ستتعلم كيف:
+
+- تنشئ إشارتك الأولى باستخدام الدالة `signal()`
+- تعرض قيمتها في قالب (template)
+- تحدّث قيمة الإشارة باستخدام الدالتين `set()` و`update()`
+
+لنبنِ نظامًا تفاعليًا لحالة المستخدم باستخدام الإشارات!
+
+<hr />
+
+<docs-workflow>
+
+<docs-step title="استورد الدالة signal {#import-the-signal-function}">
+استورد الدالة `signal` من `@angular/core` في أعلى ملف المكوّن (component).
+
+```ts
+import {Component, signal, ChangeDetectionStrategy} from '@angular/core';
+```
+
+</docs-step>
+
+<docs-step title="أنشئ إشارة في مكوّنك {#create-a-signal-in-your-component}">
+أضف إشارة `userStatus` إلى صنف المكوّن، وهيّئها بالقيمة `'offline'`.
+
+```ts
+@Component({
+  /* Config omitted */
+})
+export class App {
+  userStatus = signal<'online' | 'offline'>('offline');
+}
+```
+
+</docs-step>
+
+<docs-step title="اعرض قيمة الإشارة في القالب {#display-the-signal-value-in-the-template}">
+حدّث مؤشر الحالة ليعرض حالة المستخدم الحالية عبر:
+1. ربط الإشارة بسمة class باستخدام `[class]="userStatus()"`
+2. عرض نص الحالة باستبدال `???` بـ `{{ userStatus() }}`
+
+```angular-html
+<!-- Update from: -->
+<div class="status-indicator offline">
+  <span class="status-dot"></span>
+  Status: ???
+</div>
+
+<!-- To: -->
+<div class="status-indicator" [class]="userStatus()">
+  <span class="status-dot"></span>
+  Status: {{ userStatus() }}
+</div>
+```
+
+لاحظ كيف نستدعي الإشارة `userStatus()` بالأقواس لقراءة قيمتها.
+</docs-step>
+
+<docs-step title="أضف دوال لتحديث الإشارة {#add-methods-to-update-the-signal}">
+أضف إلى مكوّنك دوال تغيّر حالة المستخدم باستخدام الدالة `set()`.
+
+```ts
+goOnline() {
+  this.userStatus.set('online');
+}
+
+goOffline() {
+  this.userStatus.set('offline');
+}
+```
+
+تستبدل الدالة `set()` قيمة الإشارة بالكامل بقيمة جديدة.
+
+</docs-step>
+
+<docs-step title="اربط أزرار التحكم {#wire-up-the-control-buttons}">
+الأزرار موجودة في القالب مسبقًا. اربطها الآن بدوالّك بإضافة:
+1. معالجات النقر باستخدام `(click)`
+2. حالات التعطيل باستخدام `[disabled]` عندما يكون المستخدم في تلك الحالة بالفعل
+
+```html
+<!-- Add bindings to the existing buttons: -->
+<button (click)="goOnline()" [disabled]="userStatus() === 'online'">Go Online</button>
+<button (click)="goOffline()" [disabled]="userStatus() === 'offline'">Go Offline</button>
+```
+
+</docs-step>
+
+<docs-step title="أضف دالة تبديل باستخدام update() {#add-a-toggle-method-using-update}">
+أضف دالة `toggleStatus()` تبدّل بين online وoffline باستخدام الدالة `update()`.
+
+```ts
+toggleStatus() {
+  this.userStatus.update(current => current === 'online' ? 'offline' : 'online');
+}
+```
+
+تأخذ الدالة `update()` دالة تستقبل القيمة الحالية وتُرجع القيمة الجديدة. وهذا مفيد عندما تحتاج إلى تعديل القيمة الموجودة بناءً على حالتها الحالية.
+
+</docs-step>
+
+<docs-step title="أضف معالج زر التبديل {#add-the-toggle-button-handler}">
+زر التبديل موجود في القالب مسبقًا. اربطه بدالتك `toggleStatus()`:
+
+```html
+<button (click)="toggleStatus()" class="toggle-btn">Toggle Status</button>
+```
+
+</docs-step>
+
+</docs-workflow>
+
+تهانينا! لقد أنشأت إشارتك الأولى وتعلّمت كيف تحدّثها باستخدام الدالتين `set()` و`update()`. تنشئ الدالة `signal()` قيمة تفاعلية يتتبّعها Angular، وعندما تحدّثها تعكس واجهة المستخدم التغييرات تلقائيًا.
+
+في الدرس التالي، ستتعلم [كيفية اشتقاق الحالة من الإشارات باستخدام computed](/tutorials/signals/2-deriving-state-with-computed-signals)!

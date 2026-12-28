@@ -1,28 +1,84 @@
-# توثيق Angular بالعربية (غير رسمي)
+<div dir="rtl">
 
-ترجمة عربية من المجتمع لتوثيق [Angular](https://angular.dev)، وليست تابعة لفريق Angular ولا لشركة Google.
+# Angular بالعربية
+
+ترجمة عربية **غير رسمية** لتوثيق Angular المنشور على [angular.dev](https://angular.dev/).
 
 **الموقع:** https://moamen-ui.github.io/angular-ar/
 
-تُرجمت النصوص بأدوات الذكاء الاصطناعي ورُوجعت بها أيضًا، ولم يقرأها كلها متحدث أصلي بعد، فقد تجد فيها أخطاء. المرجع الصحيح دائمًا هو التوثيق الإنجليزي.
+هذا المشروع مستقل، ولا يتبع Google ولا فريق Angular، ولم يعتمده أي منهما.
 
-## كيف تساعد
+## عن الترجمة
 
-وجدت خطأً أو صياغة ثقيلة؟ افتح issue أو عدّل الملف مباشرةً في `content/` وأرسل pull request. اقرأ `TERMS.md` أولًا، ففيه المصطلحات وقواعد الترجمة.
+- تُرجم المحتوى إلى العربية ورُوجع **بأدوات الذكاء الاصطناعي**، فقد تجد فيه أخطاء. عند الشك، ارجع إلى الأصل الإنجليزي.
+- النص الأصلي والموقع من إعداد Google والمساهمين في Angular، والترجمة مبنية على الإصدار [`70ea353a`](https://github.com/angular/angular/commit/70ea353a47673476d46724308220a7db1747e77d) من مستودع Angular.
+- ما زالت بالإنجليزية: أوصاف مرجع API وأوامر CLI، لأنها تُستخرج من شيفرة Angular نفسها، وخطوات دليل التحديث.
+- المصطلحات المعتمدة في [TERMS.md](TERMS.md).
 
-## الملفات
+## وجدت خطأ؟
 
-- `content/`: الصفحات العربية، و`origin/`: أصلها الإنجليزي من النسخة المذكورة في `UPSTREAM_COMMIT`
-- `app/`: نصوص قوائم الموقع وواجهته بالعربية، و`origin-app/`: أصلها
-- `site/`: أداة تحوّل الصفحات إلى موقع ثابت
-- `check.py`: يقارن كل صفحة بأصلها (الشيفرة والروابط والعناوين والوسوم)
+افتح [بلاغًا في هذا المستودع](https://github.com/moamen-ui/angular-ar/issues)، واذكر رابط الصفحة والجملة، والصياغة التي تقترحها إن وُجدت.
 
-## الرخصة
+أما أخطاء النص الإنجليزي الأصلي فمكانها [مستودع Angular](https://github.com/angular/angular/issues).
 
-المحتوى الأصلي © Google LLC برخصة MIT (انظر `LICENSE`)، والترجمة بالرخصة نفسها. Angular علامة تجارية لشركة Google.
+## بناء الموقع
 
-جزء من مشروع [تعريب](https://github.com/moamen-ui/taareeb).
+يحتوي هذا المستودع على ملفات موقع التوثيق (المجلد `adev`) بعد ترجمتها وتعديلها، لا على مستودع Angular كاملًا. لبناء الموقع:
+
+1. انسخ مستودع Angular عند الإصدار المذكور أعلاه.
+2. استبدل المجلد `adev` فيه بالمجلد `adev` من هذا المستودع.
+3. ابنِ الموقع بأداة Bazel.
+4. أنشئ فهرس البحث بأداة [Pagefind](https://pagefind.app/).
+
+نفّذ الخطوات كلها، ومنها نسخ الناتج، على **قرص يفرّق بين الأحرف الكبيرة والصغيرة** (مثل Linux). في المرجع صفحات لا تختلف إلا في حالة الأحرف، مثل `Input` و`input`، والقرص المعتاد في macOS وWindows يُبقي واحدة من كل اثنتين.
+
+</div>
+
+```bash
+git clone https://github.com/angular/angular.git
+git clone https://github.com/moamen-ui/angular-ar.git
+cd angular
+git checkout 70ea353a47673476d46724308220a7db1747e77d
+rm -rf adev
+cp -R ../angular-ar/adev adev
+
+pnpm install --frozen-lockfile
+pnpm bazel build //adev:build.production
+
+# The build output is read-only and contains links: copy the real files.
+cp -RL dist/bin/adev/dist/browser ../site
+chmod -R u+w ../site
+cp ../site/404/index.html ../site/404.html
+touch ../site/.nojekyll
+
+npx pagefind@1.6.0 --site ../site
+```
+
+<div dir="rtl">
+
+الناتج في المجلد `site`، وهو مبني ليعمل من المسار `/angular-ar/`.
+
+## الترخيص
+
+- **التوثيق وترجمته:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). المحتوى الأصلي من Google والمساهمين، والتغيير هو ترجمته إلى العربية.
+- **الشيفرة:** [رخصة MIT](LICENSE)، وأصلها من مستودع Angular، مع تعديلات للعربية والاتجاه من اليمين إلى اليسار والبحث.
+- **خط ثمانية (Thmanyah Sans):** ملك لـ[ثمانية](https://font.thmanyah.com/) وله ترخيصه الخاص، ونستخدمه هنا بإذن. **لا يشمله ترخيص هذا المستودع**، فلا تأخذ ملفاته من هنا، بل من موقعه الرسمي.
+- اسم Angular وشعاره ملك لشركة Google، ويُستخدمان هنا للدلالة على موضوع التوثيق فقط.
+
+من إعداد مشروع [تعريب](https://github.com/moamen-ui/taareeb).
+
+</div>
 
 ---
 
-**English:** Unofficial Arabic translation of the Angular documentation, made and reviewed with AI tools; a full human review is still missing. Not affiliated with Google or the Angular team. Original content © Google LLC, MIT license.
+## In English
+
+An **unofficial** Arabic translation of the Angular documentation ([angular.dev](https://angular.dev/)), published at https://moamen-ui.github.io/angular-ar/. It is not affiliated with or endorsed by Google or the Angular team.
+
+- **Translation:** made and checked with AI tools, from upstream commit [`70ea353a`](https://github.com/angular/angular/commit/70ea353a47673476d46724308220a7db1747e77d). API and CLI descriptions and the update guide's steps are still in English.
+- **Licence:** the original is by Google and contributors. The documentation and its translation are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the code is under the [MIT licence](LICENSE).
+- **Typeface:** Thmanyah Sans belongs to [Thmanyah](https://font.thmanyah.com/) and has its own licence. It is used here with permission and is **not** covered by this repository's licence. Do not take the font files from here.
+- **Build:** the Angular repository at that commit, with its `adev` folder replaced by the one here, then `//adev:build.production` and Pagefind, on a case-sensitive disk (commands above).
+- **Mistakes:** please [open an issue](https://github.com/moamen-ui/angular-ar/issues).
+
+Made by [Taareeb](https://github.com/moamen-ui/taareeb).

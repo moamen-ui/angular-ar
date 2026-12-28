@@ -1,0 +1,122 @@
+@use '@angular/docs/styles/media-queries' as mq;
+
+:host {
+  margin-inline: auto;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  min-height: calc(100vh - var(--unofficial-bar-height));
+  // room for the fixed line at the top
+  padding-block-start: var(--unofficial-bar-height);
+
+  @include mq.for-tablet-landscape-down {
+    flex-direction: column;
+  }
+  // If navs are open, render a blurry background over content
+  &:has(.docs-nav-secondary--open),
+  &:has(.adev-nav-primary--open) {
+    .docs-app-main-content {
+      &::after {
+        visibility: visible;
+        opacity: 1;
+      }
+    }
+  }
+
+  // Lock the page behind the mobile primary-nav drawer. `clip` preserves the primary nav's sticky context.
+  @include mq.for-phone-only {
+    &:has(.adev-nav-primary--open) {
+      overflow: clip;
+    }
+  }
+
+  &:has(.adev-home) {
+    .adev-nav {
+      width: 0;
+      height: 0;
+
+      @include mq.for-tablet-landscape-down {
+        width: 100%;
+      }
+    }
+
+    @include mq.for-tablet-landscape-up {
+      footer {
+        margin-inline-start: var(--primary-nav-width);
+      }
+    }
+  }
+}
+
+.adev-unofficial-bar {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 1000;
+  height: var(--unofficial-bar-height);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 0.5rem;
+  background: var(--septenary-contrast);
+  border-block-end: 1px solid var(--senary-contrast);
+  color: var(--secondary-contrast);
+  font-size: clamp(0.6875rem, 3.2vw, 0.8125rem);
+  line-height: 1;
+  white-space: nowrap;
+
+  a {
+    color: var(--bright-blue);
+    text-decoration: underline;
+  }
+}
+
+.adev-skip {
+  position: absolute;
+  top: 0.5rem;
+  inset-inline-start: 0.5rem;
+  z-index: 1001;
+  background: var(--primary-contrast);
+  color: var(--page-background);
+  border: 1px solid var(--vivid-pink);
+  border-radius: 0.25rem;
+  padding: 0.5rem;
+  font-size: 0.875rem;
+  transform: translateY(-150%);
+  transition: transform 0.3s ease-out;
+  &:focus-visible {
+    transform: translateY(0);
+  }
+}
+
+.docs-app-main-content {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--unofficial-bar-height));
+  width: 100%;
+
+  // If navs are open, render a blurry background over content
+  ::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    backdrop-filter: blur(2px);
+    background-color: color-mix(in srgb, var(--page-background) 5%, transparent);
+    z-index: 50;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  @include mq.for-tablet {
+    width: 100%;
+  }
+}
+
+footer {
+  margin-top: auto;
+}

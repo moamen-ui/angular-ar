@@ -1,0 +1,199 @@
+# صندوق القائمة (Listbox)
+
+<docs-pill-row>
+  <docs-pill href="https://www.w3.org/WAI/ARIA/apg/patterns/listbox/" title="نمط صندوق القائمة"/>
+  <docs-pill href="/api?query=listbox#angular_aria_listbox" title="مرجع واجهة Listbox البرمجية"/>
+</docs-pill-row>
+
+## نظرة عامة {#overview}
+
+موجّه (directive) يعرض قائمة خيارات يختار منها المستخدمون، ويدعم التنقل بلوحة المفاتيح والاختيار الفردي أو المتعدد وقارئات الشاشة.
+
+<docs-tab-group>
+  <docs-tab label="أساسي">
+    <docs-code-multifile preview hideCode path="adev/src/content/examples/aria/listbox/src/basic/app/app.ts">
+      <docs-code header="app.ts" path="adev/src/content/examples/aria/listbox/src/basic/app/app.ts"/>
+      <docs-code header="app.html" path="adev/src/content/examples/aria/listbox/src/basic/app/app.html"/>
+      <docs-code header="app.css" path="adev/src/content/examples/aria/listbox/src/basic/app/app.css"/>
+    </docs-code-multifile>
+  </docs-tab>
+
+  <docs-tab label="Material">
+    <docs-code-multifile preview hideCode path="adev/src/content/examples/aria/listbox/src/basic/material/app/app.ts">
+      <docs-code header="app.ts" path="adev/src/content/examples/aria/listbox/src/basic/material/app/app.ts"/>
+      <docs-code header="app.html" path="adev/src/content/examples/aria/listbox/src/basic/material/app/app.html"/>
+      <docs-code header="app.css" path="adev/src/content/examples/aria/listbox/src/basic/material/app/app.css"/>
+    </docs-code-multifile>
+  </docs-tab>
+
+  <docs-tab label="ريترو">
+    <docs-code-multifile preview hideCode path="adev/src/content/examples/aria/listbox/src/basic/retro/app/app.ts">
+      <docs-code header="app.ts" path="adev/src/content/examples/aria/listbox/src/basic/retro/app/app.ts"/>
+      <docs-code header="app.html" path="adev/src/content/examples/aria/listbox/src/basic/retro/app/app.html"/>
+      <docs-code header="app.css" path="adev/src/content/examples/aria/listbox/src/basic/retro/app/app.css"/>
+    </docs-code-multifile>
+  </docs-tab>
+</docs-tab-group>
+
+## الاستخدام {#usage}
+
+صندوق القائمة (listbox) موجّه أساسي تستخدمه أنماط [Select](guide/aria/select) و[Multiselect](guide/aria/multiselect) و[Autocomplete](guide/aria/autocomplete). لمعظم احتياجات القوائم المنسدلة، استخدم تلك الأنماط الموثقة بدلًا منه.
+
+فكّر في استخدام صندوق القائمة مباشرة عند:
+
+- **بناء مكوّنات اختيار مخصصة** - إنشاء واجهات متخصصة بسلوك محدد
+- **قوائم الاختيار الظاهرة** - عرض العناصر القابلة للتحديد مباشرة على الصفحة (لا في قوائم منسدلة)
+- **أنماط التكامل المخصصة** - التكامل مع متطلبات فريدة للنوافذ المنبثقة أو التخطيط
+
+تجنب صندوق القائمة عندما:
+
+- **تكون هناك حاجة إلى قوائم تنقل** - استخدم موجّه [Menu](guide/aria/menu) للإجراءات والأوامر
+
+## الميزات {#features}
+
+يوفر صندوق القائمة في Angular تنفيذًا للقائمة يراعي إمكانية الوصول بالكامل، ويشمل:
+
+- **التنقل بلوحة المفاتيح** - تنقل بين الخيارات بمفاتيح الأسهم، واختر بمفتاح Enter أو Space
+- **دعم قارئات الشاشة** - سمات ARIA مدمجة، ومنها role="listbox"
+- **الاختيار الفردي أو المتعدد** - تتحكم السمة `multi` في وضع الاختيار
+- **أفقي أو عمودي** - السمة `orientation` لتحديد اتجاه التخطيط
+- **البحث أثناء الكتابة** - اكتب أحرفًا للانتقال إلى الخيارات المطابقة
+- **تفاعلية قائمة على الإشارات** - إدارة حالة تفاعلية باستخدام إشارات Angular (signals)
+
+## أمثلة {#examples}
+
+### صندوق قائمة أساسي {#basic-listbox}
+
+تحتاج التطبيقات أحيانًا إلى قوائم قابلة للتحديد تظهر مباشرة على الصفحة بدلًا من أن تكون مخفية في قائمة منسدلة. يوفر صندوق القائمة المستقل التنقل بلوحة المفاتيح والتحديد لواجهات القوائم الظاهرة هذه.
+
+<docs-code-multifile preview hideCode path="adev/src/content/examples/aria/listbox/src/basic/app/app.ts">
+  <docs-code header="app.ts" path="adev/src/content/examples/aria/listbox/src/basic/app/app.ts" />
+  <docs-code header="app.html" path="adev/src/content/examples/aria/listbox/src/basic/app/app.html" />
+</docs-code-multifile>
+
+توفر إشارة model (model signal) المسماة `value` ربطًا ثنائي الاتجاه مع العناصر المحددة. مع `selectionMode="explicit"`، يضغط المستخدمون على Space أو Enter لاختيار الخيارات. لأنماط القوائم المنسدلة التي تجمع صندوق القائمة مع combobox وتموضع التراكب، راجع نمط [Select](guide/aria/select).
+
+### صندوق قائمة أفقي {#horizontal-listbox}
+
+يكون العرض الأفقي أنسب للقوائم أحيانًا، كما في الواجهات الشبيهة بأشرطة الأدوات أو الاختيارات على نمط ألسنة التبويب. تغيّر السمة `orientation` كلًا من التخطيط واتجاه التنقل بلوحة المفاتيح.
+
+<docs-tab-group>
+  <docs-tab label="أساسي">
+    <docs-code-multifile preview hideCode path="adev/src/content/examples/aria/listbox/src/horizontal/app/app.ts">
+      <docs-code header="app.ts" path="adev/src/content/examples/aria/listbox/src/horizontal/app/app.ts"/>
+      <docs-code header="app.html" path="adev/src/content/examples/aria/listbox/src/horizontal/app/app.html"/>
+      <docs-code header="app.css" path="adev/src/content/examples/aria/listbox/src/horizontal/app/app.css"/>
+    </docs-code-multifile>
+  </docs-tab>
+
+  <docs-tab label="Material">
+    <docs-code-multifile preview hideCode path="adev/src/content/examples/aria/listbox/src/horizontal/material/app/app.ts">
+      <docs-code header="app.ts" path="adev/src/content/examples/aria/listbox/src/horizontal/material/app/app.ts"/>
+      <docs-code header="app.html" path="adev/src/content/examples/aria/listbox/src/horizontal/material/app/app.html"/>
+      <docs-code header="app.css" path="adev/src/content/examples/aria/listbox/src/horizontal/material/app/app.css"/>
+    </docs-code-multifile>
+  </docs-tab>
+
+  <docs-tab label="ريترو">
+    <docs-code-multifile preview hideCode path="adev/src/content/examples/aria/listbox/src/horizontal/retro/app/app.ts">
+      <docs-code header="app.ts" path="adev/src/content/examples/aria/listbox/src/horizontal/retro/app/app.ts"/>
+      <docs-code header="app.html" path="adev/src/content/examples/aria/listbox/src/horizontal/retro/app/app.html"/>
+      <docs-code header="app.css" path="adev/src/content/examples/aria/listbox/src/horizontal/retro/app/app.css"/>
+    </docs-code-multifile>
+  </docs-tab>
+</docs-tab-group>
+
+مع `orientation="horizontal"`، يُستخدم مفتاحا السهمين الأيسر والأيمن للتنقل بين الخيارات بدلًا من مفتاحي السهمين لأعلى ولأسفل. يتعامل صندوق القائمة تلقائيًا مع اللغات المكتوبة من اليمين إلى اليسار (RTL) بعكس اتجاه التنقل.
+
+### أوضاع التحديد {#selection-modes}
+
+يدعم صندوق القائمة وضعين للتحديد يتحكمان في توقيت تحديد العناصر.
+
+يحدد الوضع `'follow'` العنصر الذي عليه التركيز تلقائيًا، مما يوفر تفاعلًا أسرع عندما يتغير التحديد كثيرًا. أما الوضع `'explicit'` فيتطلب الضغط على Space أو Enter لتأكيد التحديد، مما يمنع التغييرات غير المقصودة أثناء التنقل. تستخدم أنماط القوائم المنسدلة عادةً الوضع `'follow'` للاختيار الفردي.
+
+#### الصريح (Explicit) {#explicit}
+
+<docs-code-multifile preview hideCode path="adev/src/content/examples/aria/listbox/src/modes/app/explicit/app.ts">
+  <docs-code header="app.ts" path="adev/src/content/examples/aria/listbox/src/modes/app/explicit/app.ts" />
+  <docs-code header="app.html" path="adev/src/content/examples/aria/listbox/src/modes/app/explicit/app.html" />
+</docs-code-multifile>
+
+#### التابع (Follow) {#follow}
+
+<docs-code-multifile preview hideCode path="adev/src/content/examples/aria/listbox/src/modes/app/follow/app.ts">
+  <docs-code header="app.ts" path="adev/src/content/examples/aria/listbox/src/modes/app/follow/app.ts" />
+  <docs-code header="app.html" path="adev/src/content/examples/aria/listbox/src/modes/app/follow/app.html" />
+</docs-code-multifile>
+
+| الوضع        | الوصف                                                                                   |
+| ------------ | --------------------------------------------------------------------------------------- |
+| `'follow'`   | يحدد العنصر الذي عليه التركيز تلقائيًا، مما يوفر تفاعلًا أسرع عندما يتغير التحديد كثيرًا |
+| `'explicit'` | يتطلب الضغط على Space أو Enter لتأكيد التحديد، مما يمنع التغييرات غير المقصودة أثناء التنقل |
+
+TIP: تستخدم أنماط القوائم المنسدلة عادةً الوضع `'follow'` للاختيار الفردي.
+
+## الاختبار {#testing}
+
+يوفر Angular Aria أدوات تسخير الاختبار (component harnesses) لاختبار مكوّنات صندوق القائمة.
+إليك مثالًا على كيفية استخدام أدوات التسخير في اختبار مكوّن:
+
+```typescript
+import {ComponentFixture, TestBed} from '@angular/core/testing';
+import {HarnessLoader} from '@angular/cdk/testing';
+import {TestbedHarnessEnvironment} from '@angular/cdk/testing/testbed';
+import {ListboxHarness} from '@angular/aria/listbox/testing';
+import {MyListboxComponent} from './my-listbox'; // Your component
+
+describe('MyListboxComponent', () => {
+  let fixture: ComponentFixture<MyListboxComponent>;
+  let loader: HarnessLoader;
+
+  beforeEach(async () => {
+    TestBed.configureTestingModule({
+      imports: [MyListboxComponent],
+    });
+
+    fixture = TestBed.createComponent(MyListboxComponent);
+    await fixture.whenStable();
+    loader = TestbedHarnessEnvironment.loader(fixture);
+  });
+
+  it('should allow selecting options', async () => {
+    const listbox = await loader.getHarness(ListboxHarness);
+
+    // Verify listbox properties
+    expect(await listbox.isMulti()).toBe(true);
+
+    // Get all options
+    const options = await listbox.getOptions();
+    expect(options.length).toBe(2);
+
+    // Click an option
+    await options[0].click();
+
+    // Verify option is selected
+    expect(await options[0].isSelected()).toBe(true);
+
+    // Filter options by text
+    const bananaOption = await listbox.getOptions({text: 'Banana'});
+    expect(bananaOption.length).toBe(1);
+  });
+});
+```
+
+## مرجع الواجهة البرمجية {#api-reference}
+
+للاطلاع على توثيق الواجهة البرمجية بالتفصيل، راجع المراجع التالية:
+
+- [`Listbox`](/api/aria/listbox/Listbox)
+- [`Option`](/api/aria/listbox/Option)
+
+### أنماط ذات صلة {#related-patterns}
+
+تستخدم أنماط القوائم المنسدلة الموثقة التالية صندوق القائمة:
+
+- [Select](guide/aria/select) - نمط قائمة منسدلة ذات اختيار فردي يستخدم combobox للقراءة فقط + listbox
+- [Multiselect](guide/aria/multiselect) - نمط قائمة منسدلة ذات اختيار متعدد يستخدم combobox للقراءة فقط + listbox مع `multi`
+- [Autocomplete](guide/aria/autocomplete) - نمط قائمة منسدلة قابلة للتصفية يستخدم combobox + listbox
+
+للاطلاع على أنماط القوائم المنسدلة الكاملة مع الزر المشغِّل والنافذة المنبثقة وتموضع التراكب، راجع أدلة تلك الأنماط بدلًا من استخدام صندوق القائمة وحده.
