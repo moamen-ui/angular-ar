@@ -90,7 +90,11 @@ export class AppComponent {
   }
 
   protected setSearchDialogVisibilityOnKeyPress(event: KeyboardEvent): void {
-    if (event.key === SEARCH_TRIGGER_KEY && (event.metaKey || event.ctrlKey)) {
+    // On an Arabic keyboard layout the K key gives another letter, so check its place too.
+    if (
+      (event.key === SEARCH_TRIGGER_KEY || (event.code === 'KeyK' && event.key > '~')) &&
+      (event.metaKey || event.ctrlKey)
+    ) {
       event.preventDefault();
       this.displaySearchDialog.update((display) => !display);
     }
