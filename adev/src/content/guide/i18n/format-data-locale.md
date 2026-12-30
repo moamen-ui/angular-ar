@@ -1,12 +1,12 @@
 # تنسيق البيانات حسب اللغة المحلية
 
-يوفر Angular [أنابيب (pipes)](guide/templates/pipes) مدمجة لتحويل البيانات، وهي التالية.
-تستخدم أنابيب تحويل البيانات الرمز [`LOCALE_ID`][ApiCoreLocaleId] لتنسيق البيانات وفق قواعد كل لغة محلية (locale).
+يوفر Angular الـ [pipes](guide/templates/pipes) المدمجة لتحويل البيانات، وهي التالية.
+تستخدم الـ pipes الخاصة بتحويل البيانات الـ token [`LOCALE_ID`][ApiCoreLocaleId] لتنسيق البيانات وفق قواعد كل لغة محلية (locale).
 
-| أنبوب تحويل البيانات                    | التفاصيل                                  |
+| الـ pipe لتحويل البيانات                | التفاصيل                                  |
 | :-------------------------------------- | :---------------------------------------- |
 | [`DatePipe`][ApiCommonDatepipe]         | ينسّق قيمة تاريخ.                         |
-| [`CurrencyPipe`][ApiCommonCurrencypipe] | يحوّل عددًا إلى سلسلة نصية لمبلغ بعملة.   |
+| [`CurrencyPipe`][ApiCommonCurrencypipe] | يحوّل عددًا إلى سلسلة نصية (string) لمبلغ بعملة. |
 | [`DecimalPipe`][ApiCommonDecimalpipe]   | يحوّل عددًا إلى سلسلة نصية لعدد عشري.     |
 | [`PercentPipe`][ApiCommonPercentpipe]   | يحوّل عددًا إلى سلسلة نصية لنسبة مئوية.   |
 
@@ -20,7 +20,7 @@
 
 ## تجاوز اللغة المحلية الحالية في CurrencyPipe {#override-current-locale-for-currencypipe}
 
-أضف المعامل `locale` إلى الأنبوب لتجاوز القيمة الحالية للرمز `LOCALE_ID`.
+أضف المعامل `locale` إلى الـ pipe لتجاوز القيمة الحالية للـ token `LOCALE_ID`.
 
 لإجبار العملة على استخدام الإنجليزية الأمريكية \(`en-US`\)، استخدم الصياغة التالية لـ `CurrencyPipe`
 
@@ -28,12 +28,12 @@
 {{ amount | currency: 'USD' : 'symbol' : '1.2-2' : 'en-US' }}
 ```
 
-HELPFUL: اللغة المحلية المحددة لـ `CurrencyPipe` تتجاوز الرمز `LOCALE_ID` العام في تطبيقك.
+HELPFUL: اللغة المحلية المحددة لـ `CurrencyPipe` تتجاوز الـ token `LOCALE_ID` العام في تطبيقك.
 
 ## ما التالي {#whats-next}
 
 <docs-pill-row>
-  <docs-pill href="guide/i18n/prepare" title="إعداد المكوّن للترجمة"/>
+  <docs-pill href="guide/i18n/prepare" title="إعداد الـ component للترجمة"/>
 </docs-pill-row>
 
 [ApiCommonCurrencypipe]: api/common/CurrencyPipe 'CurrencyPipe | Common - API | Angular'

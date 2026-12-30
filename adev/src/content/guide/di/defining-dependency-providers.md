@@ -1,19 +1,19 @@
-# تعريف مزوّدات التبعيات
+# تعريف الـ providers الخاصة بالـ dependencies
 
-يوفر Angular طريقتين لإتاحة الخدمات (services) للحقن:
+يوفر Angular طريقتين لإتاحة الـ services للحقن:
 
-1. **التوفير التلقائي** - باستخدام `providedIn` في المزخرِف (decorator) `@Injectable`، أو المزخرِف [`@Service`](guide/di/creating-and-using-services#using-the-service-vs-injectable-decorator)، أو بتمرير دالة مصنع (factory) في إعدادات `InjectionToken`
-2. **التوفير اليدوي** - باستخدام مصفوفة `providers` في المكوّنات (components) أو الموجّهات (directives) أو المسارات (routes) أو إعدادات التطبيق
+1. **التوفير التلقائي** - باستخدام `providedIn` في الـ decorator `@Injectable`، أو الـ decorator [`@Service`](guide/di/creating-and-using-services#using-the-service-vs-injectable-decorator)، أو بتمرير factory في إعدادات `InjectionToken`
+2. **التوفير اليدوي** - باستخدام مصفوفة `providers` في الـ components أو الـ directives أو الـ routes أو إعدادات التطبيق
 
-تعلمت في [الدليل السابق](/guide/di/creating-and-using-services) كيفية إنشاء الخدمات باستخدام `providedIn: 'root'`، وهو ما يغطي معظم حالات الاستخدام الشائعة. ويستكشف هذا الدليل أنماطًا إضافية لإعداد المزوّدات (providers) تلقائيًا ويدويًا.
+تعلمت في [الدليل السابق](/guide/di/creating-and-using-services) كيفية إنشاء الـ services باستخدام `providedIn: 'root'`، وهو ما يغطي معظم حالات الاستخدام الشائعة. ويستكشف هذا الدليل أنماطًا إضافية لإعداد الـ providers تلقائيًا ويدويًا.
 
-## التوفير التلقائي للتبعيات التي ليست أصنافًا {#automatic-provision-for-non-class-dependencies}
+## التوفير التلقائي للـ dependencies التي ليست أصنافًا {#automatic-provision-for-non-class-dependencies}
 
-مع أن المزخرِف `@Injectable` مع `providedIn: 'root'` يعمل بشكل ممتاز للخدمات (الأصناف)، قد تحتاج إلى توفير أنواع أخرى من القيم على المستوى العام، مثل كائنات الإعدادات أو الدوال أو القيم الأولية. يوفر Angular لهذا الغرض `InjectionToken`.
+مع أن الـ decorator `@Injectable` مع `providedIn: 'root'` يعمل بشكل ممتاز للـ services (الأصناف)، قد تحتاج إلى توفير أنواع (type) أخرى من القيم على المستوى العام، مثل كائنات (object) الإعدادات أو الدوال (function) أو القيم الأولية. يوفر Angular لهذا الغرض `InjectionToken`.
 
 ### ما هو InjectionToken؟ {#what-is-an-injectiontoken}
 
-`InjectionToken` هو كائن يستخدمه نظام حقن التبعيات (dependency injection) في Angular لتعريف القيم المراد حقنها تعريفًا فريدًا. اعتبره مفتاحًا خاصًا يتيح لك تخزين أي نوع من القيم واسترجاعه في نظام حقن التبعيات في Angular:
+يُعد `InjectionToken` كائنًا (object) يستخدمه نظام الـ dependency injection في Angular لتعريف القيم المراد حقنها تعريفًا فريدًا. اعتبره مفتاحًا خاصًا يتيح لك تخزين أي نوع (type) من القيم واسترجاعه في نظام الـ dependency injection في Angular:
 
 ```ts
 import {InjectionToken} from '@angular/core';
@@ -32,7 +32,7 @@ export interface Config {
 export const CONFIG_TOKEN = new InjectionToken<Config>('app.config');
 ```
 
-NOTE: المعامل النصي (مثل `'api.url'`) مجرد وصف لأغراض تصحيح الأخطاء، إذ يتعرف Angular على الرموز (tokens) من خلال مرجع الكائن، لا من خلال هذا النص.
+NOTE: معامل (parameter) السلسلة النصية (string)، مثل `'api.url'`، مجرد وصف لأغراض تصحيح الأخطاء، إذ يتعرف Angular على الـ tokens من خلال مرجع الكائن، لا من خلال هذه السلسلة النصية.
 
 ### InjectionToken مع `providedIn: 'root'` {#injectiontoken-with-providedin-root}
 
@@ -70,9 +70,9 @@ export class Header {
 }
 ```
 
-### متى تستخدم InjectionToken مع دوال المصنع {#when-to-use-injectiontoken-with-factory-functions}
+### متى تستخدم InjectionToken مع دوال الـ factory {#when-to-use-injectiontoken-with-factory-functions}
 
-يُعد InjectionToken مع دوال المصنع مثاليًا عندما لا يمكنك استخدام صنف لكنك تحتاج إلى توفير التبعيات على المستوى العام:
+يُعد InjectionToken مع دوال (function) الـ factory مثاليًا عندما لا يمكنك استخدام صنف (class) لكنك تحتاج إلى توفير الـ dependencies على المستوى العام:
 
 ```ts {header: "/app/logger.token.ts"}
 import {InjectionToken, inject} from '@angular/core';
@@ -131,21 +131,21 @@ export const FEATURE_FLAGS = new InjectionToken<Map<string, boolean>>('feature.f
 
 يقدم هذا النهج عدة مزايا:
 
-- **لا حاجة إلى إعداد مزوّد يدويًا** - يعمل تمامًا مثل `providedIn: 'root'` للخدمات
-- **قابل لإزالة الشيفرة غير المستخدمة (tree shaking)** - لا يُضمَّن إلا إذا استُخدم فعلًا
-- **آمن الأنواع** - دعم كامل من TypeScript للقيم التي ليست أصنافًا
-- **يمكنه حقن تبعيات أخرى** - يمكن لدوال المصنع استخدام `inject()` للوصول إلى خدمات أخرى
+- **لا حاجة إلى إعداد provider يدويًا** - يعمل تمامًا مثل `providedIn: 'root'` للـ services
+- **قابل للإزالة بواسطة tree shaking** - لا يُضمَّن إلا إذا استُخدم فعلًا
+- **آمن الأنواع (type-safe)** - دعم كامل من TypeScript للقيم التي ليست أصنافًا
+- **يمكنه حقن dependencies أخرى** - يمكن لدوال الـ factory استخدام `inject()` للوصول إلى services أخرى
 
-## فهم الإعداد اليدوي للمزوّدات {#understanding-manual-provider-configuration}
+## فهم الإعداد اليدوي للـ providers {#understanding-manual-provider-configuration}
 
-عندما تحتاج إلى تحكم أكبر مما يوفره `providedIn: 'root'`، يمكنك إعداد المزوّدات يدويًا. يفيد الإعداد اليدوي عبر مصفوفة `providers` في الحالات التالية:
+عندما تحتاج إلى تحكم أكبر مما يوفره `providedIn: 'root'`، يمكنك إعداد الـ providers يدويًا. يفيد الإعداد اليدوي عبر مصفوفة `providers` في الحالات التالية:
 
-1. **الخدمة لا تحتوي على `providedIn`** - الخدمات التي لا تُوفَّر تلقائيًا يجب توفيرها يدويًا
-2. **تريد نسخة جديدة** - لإنشاء نسخة (instance) منفصلة على مستوى المكوّن أو الموجّه بدلًا من استخدام النسخة المشتركة
-3. **تحتاج إلى إعداد في وقت التشغيل** - عندما يعتمد سلوك الخدمة على قيم وقت التشغيل
-4. **توفّر قيمًا ليست أصنافًا** - كائنات إعدادات أو دوال أو قيم أولية
+1. **الـ service لا يحتوي على `providedIn`** - الـ services التي لا تُوفَّر تلقائيًا يجب توفيرها يدويًا
+2. **تريد نسخة جديدة** - لإنشاء نسخة منفصلة على مستوى الـ component أو الـ directive بدلًا من استخدام النسخة المشتركة
+3. **تحتاج إلى إعداد في وقت التشغيل (runtime)** - عندما يعتمد سلوك الـ service على قيم وقت التشغيل
+4. **توفّر قيمًا ليست أصنافًا (class)** - كائنات (object) إعدادات أو دوال (function) أو قيم أولية
 
-### مثال: خدمة بلا `providedIn` {#example-service-without-providedin}
+### مثال: service بلا `providedIn` {#example-service-without-providedin}
 
 ```ts
 import {Injectable, Component, inject} from '@angular/core';
@@ -172,9 +172,9 @@ export class Example {
 }
 ```
 
-### مثال: إنشاء نسخ خاصة بالمكوّن {#example-creating-component-specific-instances}
+### مثال: إنشاء نسخ خاصة بالـ component {#example-creating-component-specific-instances}
 
-يمكن تجاوز الخدمات التي تحمل `providedIn: 'root'` على مستوى المكوّن. وهذا يربط نسخة الخدمة بعمر المكوّن. ونتيجة لذلك، عندما يُدمَّر المكوّن تُدمَّر الخدمة الموفَّرة أيضًا.
+يمكن تجاوز الـ services التي تحمل `providedIn: 'root'` على مستوى الـ component. وهذا يربط نسخة الـ service بعمر الـ component. ونتيجة لذلك، عندما يُدمَّر الـ component يُدمَّر الـ service الموفَّر أيضًا.
 
 ```ts
 import {Injectable, Component, inject} from '@angular/core';
@@ -196,17 +196,17 @@ export class Isolated {
 }
 ```
 
-## التسلسل الهرمي للحاقنات في Angular {#injector-hierarchy-in-angular}
+## التسلسل الهرمي للـ injectors في Angular {#injector-hierarchy-in-angular}
 
-نظام حقن التبعيات في Angular هرمي. فعندما يطلب مكوّن تبعية، يبدأ Angular بحاقن (injector) ذلك المكوّن ويصعد في الشجرة حتى يجد مزوّدًا لتلك التبعية. يمكن أن يكون لكل مكوّن في شجرة تطبيقك حاقنه الخاص، وتشكل هذه الحاقنات تسلسلًا هرميًا يعكس شجرة المكوّنات.
+نظام الـ dependency injection في Angular هرمي. فعندما يطلب component dependency، يبدأ Angular بالـ injector الخاص بذلك الـ component ويصعد في الشجرة (tree) حتى يجد provider لتلك الـ dependency. يمكن أن يكون لكل component في شجرة تطبيقك injector خاص به، وتشكل هذه الـ injectors تسلسلًا هرميًا يعكس شجرة الـ components.
 
 يتيح هذا التسلسل الهرمي:
 
-- **نسخًا محدودة النطاق**: يمكن أن تمتلك أجزاء مختلفة من تطبيقك نسخًا مختلفة من الخدمة نفسها
-- **سلوك التجاوز**: يمكن للمكوّنات الأبناء تجاوز مزوّدات المكوّنات الآباء
-- **كفاءة الذاكرة**: لا تُنشأ الخدمات إلا حيث تُحتاج
+- **نسخًا محدودة النطاق**: يمكن أن تمتلك أجزاء مختلفة من تطبيقك نسخًا مختلفة من الـ service نفسه
+- **سلوك التجاوز**: يمكن للـ components الأبناء (child) تجاوز الـ providers الخاصة بالـ components الآباء (parent)
+- **كفاءة الذاكرة**: لا تُنشأ الـ services إلا حيث تُحتاج
 
-في Angular، يمكن لأي عنصر يحمل مكوّنًا أو موجّهًا أن يوفر القيم لجميع العناصر المتفرعة منه.
+في Angular، يمكن لأي عنصر (element) يحمل component أو directive أن يوفر القيم لجميع العناصر المتفرعة منه.
 
 ```mermaid
 graph TD
@@ -225,14 +225,14 @@ graph TD
 1. يمكن لـ `SocialApp` توفير القيم لكل من `UserProfile` و`FriendList`
 2. يمكن لـ `FriendList` توفير قيم للحقن إلى `FriendEntry`، لكنه لا يستطيع توفير قيم للحقن في `UserProfile` لأنه ليس جزءًا من فرعه في الشجرة
 
-## التصريح عن مزوّد {#declaring-a-provider}
+## التصريح عن provider {#declaring-a-provider}
 
-تخيل نظام حقن التبعيات في Angular على أنه جدول تجزئة (hash map) أو قاموس. كل كائن إعداد مزوّد يعرّف زوجًا من مفتاح وقيمة:
+تخيل نظام الـ dependency injection في Angular على أنه جدول تجزئة (hash map) أو قاموس. كل كائن (object) إعداد provider يعرّف زوجًا من مفتاح وقيمة:
 
-- **المفتاح (معرّف المزوّد)**: المعرّف الفريد الذي تستخدمه لطلب التبعية
-- **القيمة**: ما ينبغي لـ Angular إرجاعه عند طلب ذلك الرمز
+- **المفتاح (معرّف الـ provider)**: المعرّف الفريد الذي تستخدمه لطلب (request) الـ dependency
+- **القيمة**: ما ينبغي لـ Angular إرجاعه عند طلب ذلك الـ token
 
-عند توفير التبعيات يدويًا، ترى عادةً هذه الصياغة المختصرة:
+عند توفير الـ dependencies يدويًا، ترى عادةً هذه الصياغة (syntax) المختصرة:
 
 ```angular-ts
 import {Component} from '@angular/core';
@@ -245,7 +245,7 @@ import {LocalService} from './local-service';
 export class Example {}
 ```
 
-وهي في الحقيقة اختصار لإعداد مزوّد أكثر تفصيلًا:
+وهي في الحقيقة اختصار لإعداد provider أكثر تفصيلًا:
 
 ```ts
 {
@@ -259,27 +259,27 @@ export class Example {}
 }
 ```
 
-### كائن إعداد المزوّد {#provider-configuration-object}
+### كائن إعداد الـ provider {#provider-configuration-object}
 
-يتكون كل كائن إعداد مزوّد من جزأين أساسيين:
+يتكون كل كائن (object) إعداد provider من جزأين أساسيين:
 
-1. **معرّف المزوّد**: المفتاح الفريد الذي يستخدمه Angular للحصول على التبعية (يُضبط عبر الخاصية `provide`)
-2. **القيمة**: التبعية الفعلية التي تريد من Angular جلبها، وتُضبط بمفاتيح مختلفة بحسب النوع المطلوب:
-   - `useClass` - توفر صنف JavaScript
+1. **معرّف الـ provider**: المفتاح الفريد الذي يستخدمه Angular للحصول على الـ dependency (يُضبط عبر الخاصية `provide`)
+2. **القيمة**: الـ dependency الفعلي الذي تريد من Angular جلبه، ويُضبط بمفاتيح مختلفة بحسب النوع (type) المطلوب:
+   - `useClass` - توفر صنف (class) JavaScript
    - `useValue` - توفر قيمة ثابتة
-   - `useFactory` - توفر دالة مصنع تُرجع القيمة
-   - `useExisting` - توفر اسمًا بديلًا لمزوّد موجود
+   - `useFactory` - توفر دالة (function) factory تُرجع القيمة
+   - `useExisting` - توفر اسمًا بديلًا لـ provider موجود
 
-### معرّفات المزوّدات {#provider-identifiers}
+### معرّفات الـ providers {#provider-identifiers}
 
-تتيح معرّفات المزوّدات لنظام حقن التبعيات (DI) في Angular استرجاع تبعية عبر معرّف فريد. ويمكنك إنشاء معرّفات المزوّدات بطريقتين:
+تتيح معرّفات الـ providers لنظام الـ dependency injection (DI) في Angular استرجاع dependency عبر معرّف فريد. ويمكنك إنشاء معرّفات الـ providers بطريقتين:
 
-1. [أسماء الأصناف](#class-names)
-2. [رموز الحقن](#injection-tokens)
+1. [أسماء الأصناف (class)](#class-names)
+2. [الـ injection tokens](#injection-tokens)
 
 #### أسماء الأصناف {#class-names}
 
-تستخدم أسماء الأصناف الصنف المستورد مباشرةً بوصفه المعرّف:
+تستخدم أسماء الأصناف الصنف (class) المستورد مباشرةً بوصفه المعرّف:
 
 ```angular-ts
 import {Component} from '@angular/core';
@@ -296,9 +296,9 @@ export class Example {
 
 يعمل الصنف بوصفه المعرّف والتنفيذ معًا، ولهذا يوفر Angular الصياغة المختصرة `providers: [LocalService]`.
 
-#### رموز الحقن {#injection-tokens}
+#### الـ injection tokens {#injection-tokens}
 
-يوفر Angular صنف [`InjectionToken`](api/core/InjectionToken) المدمج الذي ينشئ مرجع كائن فريدًا للقيم القابلة للحقن، أو عندما تريد توفير تنفيذات متعددة للواجهة (interface) نفسها.
+يوفر Angular صنف [`InjectionToken`](api/core/InjectionToken) المدمج الذي ينشئ مرجع كائن (object) فريدًا للقيم القابلة للحقن، أو عندما تريد توفير تنفيذات متعددة للواجهة (interface) نفسها.
 
 ```ts {header: "/app/tokens.ts"}
 import {InjectionToken} from '@angular/core';
@@ -307,9 +307,9 @@ import {DataService} from './data-service.interface';
 export const DATA_SERVICE_TOKEN = new InjectionToken<DataService>('DataService');
 ```
 
-NOTE: النص `'DataService'` وصف يُستخدم فقط لأغراض تصحيح الأخطاء. يتعرف Angular على الرمز من خلال مرجع الكائن، لا من خلال هذا النص.
+NOTE: السلسلة النصية `'DataService'` وصف يُستخدم فقط لأغراض تصحيح الأخطاء. يتعرف Angular على الـ token من خلال مرجع الكائن، لا من خلال هذه السلسلة النصية.
 
-استخدم الرمز في إعداد المزوّد:
+استخدم الـ token في إعداد الـ provider:
 
 ```angular-ts
 import {Component, inject} from '@angular/core';
@@ -327,7 +327,7 @@ export class Example {
 
 #### هل يمكن أن تكون واجهات TypeScript معرّفات للحقن؟ {#can-typescript-interfaces-be-identifiers-for-injection}
 
-لا يمكن استخدام واجهات TypeScript للحقن لأنها لا توجد وقت التشغيل:
+لا يمكن استخدام واجهات (interface) TypeScript للحقن لأنها لا توجد وقت التشغيل (runtime):
 
 ```ts
 // ❌ This won't work!
@@ -356,13 +356,13 @@ export class Example {
 }
 ```
 
-يوفر InjectionToken قيمة موجودة وقت التشغيل يمكن لنظام حقن التبعيات في Angular استخدامها، مع الحفاظ على أمان الأنواع عبر معامل النوع العام (generic) في TypeScript.
+يوفر InjectionToken قيمة موجودة وقت التشغيل يمكن لنظام الـ DI في Angular استخدامها، مع الحفاظ على أمان الأنواع (type safety) عبر معامل النوع (type parameter) الـ generic في TypeScript.
 
-### أنواع قيم المزوّد {#provider-value-types}
+### أنواع قيم الـ provider {#provider-value-types}
 
 #### useClass
 
-توفر `useClass` صنف JavaScript بوصفه تبعية. وهذا هو الافتراضي عند استخدام الصياغة المختصرة:
+توفر `useClass` صنف (class) JavaScript بوصفه dependency. وهذا هو الافتراضي عند استخدام الصياغة (syntax) المختصرة:
 
 ```ts
 // Shorthand
@@ -432,7 +432,7 @@ export class Example {
 
 #### useValue
 
-توفر `useValue` أي نوع من بيانات JavaScript بوصفه قيمة ثابتة:
+توفر `useValue` أي نوع (type) من بيانات JavaScript بوصفه قيمة ثابتة:
 
 ```ts
 providers: [
@@ -442,7 +442,7 @@ providers: [
 ];
 ```
 
-IMPORTANT: لا يمكن أن تكون أنواع TypeScript وواجهاتها قيمًا للتبعيات. فهي لا توجد إلا وقت التصريف (compile).
+IMPORTANT: لا يمكن أن تكون أنواع TypeScript وواجهاتها (interface) قيمًا للـ dependencies. فهي لا توجد إلا وقت التصريف (compile time).
 
 #### مثال عملي: إعدادات التطبيق {#practical-example-application-configuration}
 
@@ -490,7 +490,7 @@ export class Header {
 
 #### useFactory
 
-توفر `useFactory` دالة تولّد قيمة جديدة للحقن:
+توفر `useFactory` دالة (function) تولّد قيمة جديدة للحقن:
 
 ```ts
 export const loggerFactory = (config: AppConfig) => {
@@ -506,7 +506,7 @@ providers: [
 ];
 ```
 
-يمكنك تحديد تبعيات دالة المصنع على أنها اختيارية:
+يمكنك تحديد الـ dependencies الخاصة بالـ factory على أنها اختيارية:
 
 ```ts
 import {Optional} from '@angular/core';
@@ -522,9 +522,9 @@ providers: [
 ];
 ```
 
-#### مثال عملي: عميل API قائم على الإعدادات {#practical-example-configuration-based-api-client}
+#### مثال عملي: عميل الـ API قائم على الإعدادات {#practical-example-configuration-based-api-client}
 
-إليك مثالًا كاملًا يوضح كيفية استخدام دالة مصنع لإنشاء خدمة بإعدادات وقت التشغيل:
+إليك مثالًا كاملًا يوضح كيفية استخدام factory لإنشاء service بإعدادات وقت التشغيل (runtime):
 
 ```ts
 // Service that needs runtime configuration
@@ -579,7 +579,7 @@ export class Dashboard {
 
 #### useExisting
 
-تنشئ `useExisting` اسمًا بديلًا لمزوّد سبق تعريفه. ويُرجع الرمزان النسخة نفسها:
+تنشئ `useExisting` اسمًا بديلًا لـ provider سبق تعريفه. ويُرجع كلا الـ tokens النسخة نفسها:
 
 ```ts
 providers: [
@@ -590,9 +590,9 @@ providers: [
 
 IMPORTANT: لا تخلط بين `useExisting` و`useClass`. تنشئ `useClass` نسخًا منفصلة، بينما تضمن `useExisting` حصولك على النسخة الوحيدة (singleton) نفسها.
 
-### المزوّدات المتعددة {#multiple-providers}
+### الـ providers المتعددة {#multiple-providers}
 
-استخدم العلم `multi: true` عندما تساهم عدة مزوّدات بقيم في الرمز نفسه:
+استخدم الخيار `multi: true` عندما تساهم عدة providers بقيم في الـ token نفسه:
 
 ```ts
 export const INTERCEPTOR_TOKEN = new InjectionToken<Interceptor[]>('interceptors');
@@ -604,24 +604,24 @@ providers: [
 ];
 ```
 
-عندما تحقن `INTERCEPTOR_TOKEN`، ستحصل على مصفوفة تحتوي على نسخ المعترِضات (interceptors) الثلاثة كلها.
+عندما تحقن `INTERCEPTOR_TOKEN`، ستحصل على مصفوفة (array) تحتوي على نسخ الـ interceptors الثلاثة كلها.
 
-## أين يمكنك تحديد المزوّدات؟ {#where-can-you-specify-providers}
+## أين يمكنك تحديد الـ providers؟ {#where-can-you-specify-providers}
 
-يقدم Angular عدة مستويات يمكنك تسجيل المزوّدات فيها، ولكل منها آثار مختلفة على النطاق ودورة الحياة والأداء:
+يقدم Angular عدة مستويات يمكنك تسجيل الـ providers فيها، ولكل منها آثار مختلفة على النطاق ودورة الحياة (lifecycle) والأداء:
 
-- [**إقلاع التطبيق (bootstrap)**](#application-bootstrap) - نسخ وحيدة عامة متاحة في كل مكان
-- [**على عنصر (مكوّن أو موجّه)**](#component-or-directive-providers) - نسخ معزولة لأشجار مكوّنات محددة
-- [**المسار**](#route-providers) - خدمات خاصة بالميزات للوحدات المحمَّلة كسولًا
+- [**الـ bootstrap للتطبيق**](#application-bootstrap) - نسخ وحيدة عامة متاحة في كل مكان
+- [**على عنصر (element) (component أو directive)**](#component-or-directive-providers) - نسخ معزولة لأشجار components محددة
+- [**الـ route**](#route-providers) - services خاصة بالميزات للـ modules التي تُحمَّل بأسلوب lazy
 
-### إقلاع التطبيق {#application-bootstrap}
+### الـ bootstrap للتطبيق {#application-bootstrap}
 
-استخدم مزوّدات مستوى التطبيق في `bootstrapApplication` عندما:
+استخدم الـ providers على مستوى التطبيق في `bootstrapApplication` عندما:
 
-- **تُستخدم الخدمة في عدة أقسام من الميزات** - خدمات مثل عملاء HTTP أو التسجيل أو المصادقة التي تحتاجها أجزاء كثيرة من تطبيقك
+- **يُستخدم الـ service في عدة أقسام من الميزات** - services مثل الـ HTTP clients أو التسجيل أو المصادقة التي تحتاجها أجزاء كثيرة من تطبيقك
 - **تريد نسخة وحيدة حقيقية** - نسخة واحدة يشترك فيها التطبيق كله
-- **لا تملك الخدمة إعدادات خاصة بمكوّن** - أدوات عامة الغرض تعمل بالطريقة نفسها في كل مكان
-- **توفر إعدادات عامة** - نقاط نهاية API أو أعلام الميزات أو إعدادات البيئة
+- **لا يملك الـ service إعدادات خاصة بالـ component** - أدوات عامة الغرض تعمل بالطريقة نفسها في كل مكان
+- **توفر إعدادات عامة** - نقاط نهاية الـ API أو feature flags أو إعدادات البيئة
 
 ```ts {header: "main.ts"}
 bootstrapApplication(App, {
@@ -638,30 +638,30 @@ bootstrapApplication(App, {
 
 - النسخة الواحدة تقلل استهلاك الذاكرة
 - متاحة في كل مكان دون إعداد إضافي
-- إدارة الحالة العامة أسهل
+- إدارة الحالة (state) العامة أسهل
 
 **العيوب:**
 
-- تُضمَّن دائمًا في حزمة JavaScript، حتى لو لم تُحقن القيمة قط
+- تُضمَّن دائمًا في الـ JavaScript bundle، حتى لو لم تُحقن القيمة قط
 - لا يمكن تخصيصها بسهولة لكل ميزة
-- يصبح اختبار كل مكوّن بمعزل عن غيره أصعب
+- يصبح اختبار كل component بمعزل عن غيره أصعب
 
-#### لماذا التوفير أثناء الإقلاع بدلًا من استخدام `providedIn: 'root'`؟ {#why-provide-during-bootstrap-instead-of-using-providedin-root}
+#### لماذا التوفير أثناء الـ bootstrap بدلًا من استخدام `providedIn: 'root'`؟ {#why-provide-during-bootstrap-instead-of-using-providedin-root}
 
-قد ترغب في توفير مزوّد أثناء الإقلاع عندما:
+قد ترغب في توفير provider أثناء الـ bootstrap عندما:
 
-- يكون للمزوّد آثار جانبية (مثل تثبيت الموجِّه (Router) من جهة العميل)
-- يتطلب المزوّد إعدادات (مثل المسارات)
+- يكون للـ provider side effects (مثل تثبيت الـ router من جهة العميل (client))
+- يتطلب الـ provider إعدادات (مثل الـ routes)
 - تستخدم نمط `provideSomething` في Angular (مثل `provideRouter` و`provideHttpClient`)
 
-### مزوّدات المكوّن أو الموجّه {#component-or-directive-providers}
+### الـ providers الخاصة بالـ component أو الـ directive {#component-or-directive-providers}
 
-استخدم مزوّدات المكوّن أو الموجّه عندما:
+استخدم الـ providers الخاصة بالـ component أو الـ directive عندما:
 
-- **تملك الخدمة حالة خاصة بالمكوّن** - مدقِّقات النماذج، أو ذاكرة تخزين مؤقت خاصة بالمكوّن، أو مديرو حالة الواجهة
-- **تحتاج إلى نسخ معزولة** - يحتاج كل مكوّن إلى نسخته الخاصة من الخدمة
-- **لا تستخدم الخدمة إلا شجرة مكوّنات واحدة** - خدمات متخصصة لا تحتاج إلى وصول عام
-- **تنشئ مكوّنات قابلة لإعادة الاستخدام** - مكوّنات ينبغي أن تعمل باستقلالية مع خدماتها الخاصة
+- **يملك الـ service حالة (state) خاصة بالـ component** - validators الخاصة بالنماذج، أو caches خاصة بالـ component، أو مديرو حالة الواجهة
+- **تحتاج إلى نسخ معزولة** - يحتاج كل component إلى نسخته الخاصة من الـ service
+- **لا يستخدم الـ service إلا شجرة (tree) components واحدة** - services متخصصة لا تحتاج إلى وصول عام
+- **تنشئ components قابلة لإعادة الاستخدام** - components ينبغي أن تعمل باستقلالية مع الـ services الخاصة بها
 
 ```angular-ts
 // Specialized form component with its own validation service
@@ -687,25 +687,25 @@ export class Modal {}
 **الفوائد:**
 
 - تغليف وعزل أفضل
-- اختبار المكوّنات منفردة أسهل
+- اختبار الـ components منفردة أسهل
 - يمكن أن تتعايش نسخ متعددة بإعدادات مختلفة
 
 **العيوب:**
 
-- تُنشأ نسخة جديدة لكل مكوّن (استهلاك أعلى للذاكرة)
-- لا توجد حالة مشتركة بين المكوّنات
+- تُنشأ نسخة جديدة لكل component (استهلاك أعلى للذاكرة)
+- لا توجد حالة مشتركة بين الـ components
 - يجب توفيرها حيثما تُحتاج
-- تُضمَّن دائمًا في حزمة JavaScript نفسها التي تضم المكوّن أو الموجّه، حتى لو لم تُحقن القيمة قط
+- تُضمَّن دائمًا في الـ JavaScript bundle نفسه الذي يضم الـ component أو الـ directive، حتى لو لم تُحقن القيمة قط
 
-NOTE: إذا وفرت عدة موجّهات على العنصر نفسه الرمز نفسه، فسيفوز أحدها، لكن أيها يفوز أمر غير محدد.
+NOTE: إذا وفرت عدة directives على العنصر (element) نفسه الـ token نفسه، فسيفوز أحدها، لكن أيها يفوز أمر غير محدد.
 
-### مزوّدات المسار {#route-providers}
+### الـ providers الخاصة بالـ route {#route-providers}
 
-استخدم مزوّدات مستوى المسار من أجل:
+استخدم الـ providers على مستوى الـ route من أجل:
 
-- **الخدمات الخاصة بالميزات** - خدمات لا تحتاجها إلا مسارات أو وحدات ميزات معينة
-- **تبعيات الوحدات المحمَّلة كسولًا** - خدمات ينبغي ألا تُحمَّل إلا مع ميزات معينة
-- **الإعدادات الخاصة بالمسار** - إعدادات تختلف بحسب منطقة التطبيق
+- **الـ services الخاصة بالميزات** - services لا تحتاجها إلا routes أو feature modules معينة
+- **الـ dependencies الخاصة بالـ modules التي تُحمَّل بأسلوب lazy** - services ينبغي ألا تُحمَّل إلا مع ميزات معينة
+- **الإعدادات الخاصة بالـ route** - إعدادات تختلف بحسب منطقة التطبيق
 
 ```ts {header: "routes.ts"}
 export const routes: Routes = [
@@ -728,17 +728,17 @@ export const routes: Routes = [
 ];
 ```
 
-الخدمات الموفَّرة على مستوى المسار متاحة لجميع المكوّنات والموجّهات ضمن ذلك المسار، وكذلك لحرّاسه (guards) ومحلِّلاته (resolvers).
+الـ services الموفَّرة على مستوى الـ route متاحة لجميع الـ components والـ directives ضمن ذلك الـ route، وكذلك للـ guards والـ resolvers الخاصة به.
 
-ولأن هذه الخدمات تُنشأ بصورة مستقلة عن مكوّنات المسار، فليس لها وصول مباشر إلى المعلومات الخاصة بالمسار.
+ولأن هذه الـ services تُنشأ بصورة مستقلة عن الـ components الخاصة بالـ route، فليس لها وصول مباشر إلى المعلومات الخاصة بالـ route.
 
 ## أنماط مؤلفي المكتبات {#library-author-patterns}
 
-عند إنشاء مكتبات Angular، تحتاج غالبًا إلى توفير خيارات إعداد مرنة للمستخدمين مع الحفاظ على واجهات API نظيفة. وتوضح مكتبات Angular نفسها أنماطًا قوية لتحقيق ذلك.
+عند إنشاء مكتبات Angular، تحتاج غالبًا إلى توفير خيارات إعداد مرنة للمستخدمين مع الحفاظ على الـ APIs نظيفة. وتوضح مكتبات Angular نفسها أنماطًا قوية لتحقيق ذلك.
 
 ### نمط `provide` {#the-provide-pattern}
 
-بدلًا من مطالبة المستخدمين بإعداد مزوّدات معقدة يدويًا، يمكن لمؤلفي المكتبات تصدير دوال تُرجع إعدادات المزوّدات:
+بدلًا من مطالبة المستخدمين بإعداد providers معقدة يدويًا، يمكن لمؤلفي المكتبات تصدير دوال (function) تُرجع إعدادات الـ providers:
 
 ```ts {header: "/libs/analytics/src/providers.ts"}
 import {InjectionToken, Provider, inject} from '@angular/core';
@@ -780,7 +780,7 @@ bootstrapApplication(App, {
 });
 ```
 
-### أنماط مزوّدات متقدمة مع خيارات {#advanced-provider-patterns-with-options}
+### أنماط providers متقدمة مع خيارات {#advanced-provider-patterns-with-options}
 
 في السيناريوهات الأكثر تعقيدًا، يمكنك الجمع بين عدة أساليب للإعداد:
 
@@ -892,14 +892,14 @@ bootstrapApplication(App, {
 });
 ```
 
-### لماذا تستخدم دوال المزوّدات بدلًا من الإعداد المباشر؟ {#why-use-provider-functions-instead-of-direct-configuration}
+### لماذا تستخدم دوال الـ providers بدلًا من الإعداد المباشر؟ {#why-use-provider-functions-instead-of-direct-configuration}
 
-توفر دوال المزوّدات عدة مزايا لمؤلفي المكتبات:
+توفر دوال (function) الـ providers عدة مزايا لمؤلفي المكتبات:
 
-1. **التغليف** - تبقى الرموز الداخلية وتفاصيل التنفيذ خاصة
-2. **أمان الأنواع** - يضمن TypeScript صحة الإعداد وقت التصريف
+1. **التغليف** - تبقى الـ tokens الداخلية وتفاصيل التنفيذ خاصة
+2. **أمان الأنواع (type safety)** - يضمن TypeScript صحة الإعداد وقت التصريف (compile time)
 3. **المرونة** - تركيب الميزات بسهولة باستخدام نمط `with*`
 4. **الجاهزية للمستقبل** - يمكن تغيير التنفيذ الداخلي دون كسر شيفرة المستخدمين
 5. **الاتساق** - يتوافق مع أنماط Angular نفسها (`provideRouter` و`provideHttpClient` وغيرها)
 
-يُستخدم هذا النمط على نطاق واسع في مكتبات Angular نفسها، ويُعد من أفضل الممارسات لمؤلفي المكتبات الذين يحتاجون إلى توفير خدمات قابلة للإعداد.
+يُستخدم هذا النمط على نطاق واسع في مكتبات Angular نفسها، ويُعد من أفضل الممارسات لمؤلفي المكتبات الذين يحتاجون إلى توفير services قابلة للإعداد.

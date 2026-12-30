@@ -22,16 +22,16 @@ _التوطين (localization)_ هو عملية بناء نسخ من مشروع�
 ## تعرّف على التدويل في Angular {#learn-about-angular-internationalization}
 
 <docs-card-container>
-  <docs-card title="إضافة حزمة localize" href="guide/i18n/add-package">
-    تعرّف على كيفية إضافة حزمة Angular Localize إلى مشروعك
+  <docs-card title="إضافة الـ package localize" href="guide/i18n/add-package">
+    تعرّف على كيفية إضافة الـ package Angular Localize إلى مشروعك
   </docs-card>
   <docs-card title="الإشارة إلى اللغات المحلية بالمعرّف" href="guide/i18n/locale-id">
     تعرّف على كيفية تحديد معرّف اللغة المحلية لمشروعك وتعيينه
   </docs-card>
   <docs-card title="تنسيق البيانات حسب اللغة المحلية" href="guide/i18n/format-data-locale">
-    تعرّف على كيفية تطبيق أنابيب البيانات الموطَّنة وتجاوز اللغة المحلية لمشروعك
+    تعرّف على كيفية تطبيق الـ pipes الموطَّنة للبيانات وتجاوز اللغة المحلية لمشروعك
   </docs-card>
-  <docs-card title="إعداد المكوّن للترجمة" href="guide/i18n/prepare">
+  <docs-card title="إعداد الـ component للترجمة" href="guide/i18n/prepare">
     تعرّف على كيفية تحديد النص المصدر المراد ترجمته
   </docs-card>
   <docs-card title="العمل مع ملفات الترجمة" href="guide/i18n/translation-files">

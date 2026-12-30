@@ -18,7 +18,7 @@ HELPFUL: هل تفضّل الفيديو؟ لدينا أيضًا [دورة كام
 
 1. إنشاء صفحات ويب بلغة HTML بتحرير HTML مباشرة.
 1. برمجة محتوى مواقع الويب بلغة JavaScript.
-1. قراءة محتوى أوراق الأنماط المتتالية (CSS) وفهم كيفية استخدام المحدِّدات (selectors).
+1. قراءة محتوى أوراق الأنماط المتتالية (CSS) وفهم كيفية استخدام الـ selectors.
 1. استخدام تعليمات سطر الأوامر لتنفيذ المهام على حاسوبك.
 
 ### تجهيزاتك {#your-equipment}
@@ -43,7 +43,7 @@ NOTE: هذه الخطوة تخص بيئتك المحلية فقط!
 <docs-workflow>
 
 <docs-step title="حدّد إصدار `node.js` الذي يتطلبه Angular {#identify-the-version-of-nodejs-that-angular-requires}">
-يتطلب Angular إصدارًا من Node ذا دعم طويل الأمد (LTS) نشطًا أو في مرحلة الصيانة. لنتحقق من إصدار `node.js` لديك. للحصول على معلومات عن متطلبات الإصدارات المحددة، انظر خاصية engines في [ملف package.json](https://unpkg.com/browse/@angular/core@15.1.5/package.json).
+يتطلب Angular إصدارًا من Node ذا دعم طويل الأمد (LTS) نشطًا أو في مرحلة الصيانة. لنتحقق من إصدار `node.js` لديك. للحصول على معلومات عن متطلبات الإصدارات المحددة، انظر خاصية (property) engines في [ملف package.json](https://unpkg.com/browse/@angular/core@15.1.5/package.json).
 
 من نافذة **الطرفية**:
 
@@ -81,6 +81,6 @@ NOTE: هذه الخطوة تخص بيئتك المحلية فقط!
 
 <docs-pill-row>
   <docs-pill href="/overview" title="ما هو Angular"/>
-  <docs-pill href="/tools/cli/setup-local" title="إعداد البيئة المحلية ومساحة العمل"/>
+  <docs-pill href="/tools/cli/setup-local" title="إعداد البيئة المحلية والـ workspace"/>
   <docs-pill href="/cli" title="مرجع Angular CLI"/>
 </docs-pill-row>

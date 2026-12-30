@@ -2,8 +2,8 @@
 
 يولّد مستخرِج Angular ملفًا يحتوي على قيد لوحدة ترجمة (translation unit) لكل حالة من الحالات التالية.
 
-- كل سمة `i18n` في قالب (template) مكوّن (component)
-- كل سلسلة رسالة موسومة بـ [`$localize`][ApiLocalizeInitLocalize] في شيفرة المكوّن
+- كل سمة `i18n` في الـ template الخاص بالـ component
+- كل سلسلة نصية (string) لرسالة موسومة بـ [`$localize`][ApiLocalizeInitLocalize] في شيفرة الـ component
 
 كما هو موضّح في [كيف تتحكّم المعاني في استخراج النص ودمجه][GuideI18nCommonPrepareHowMeaningsControlTextExtractionAndMerges]، يعيّن Angular لكل وحدة ترجمة معرّفًا (ID) فريدًا.
 
@@ -15,18 +15,18 @@
 في معظم الحالات، تتطلّب التغييرات في النص المصدر تغييرًا في الترجمة أيضًا.
 ولذلك، فإن استخدام معرّف جديد يُبقي تغيير النص متزامنًا مع الترجمات.
 
-لكن بعض أنظمة الترجمة تتطلّب صياغة أو بنية محددة للمعرّف.
+لكن بعض أنظمة الترجمة تتطلّب شكلًا أو صياغة (syntax) محددة للمعرّف.
 لتلبية هذا المتطلّب، استخدم معرّفًا مخصصًا (custom ID) لتعليم النص.
 لا يحتاج معظم المطوّرين إلى استخدام معرّف مخصص.
-إذا أردت استخدام بنية فريدة لنقل بيانات وصفية (metadata) إضافية، فاستخدم معرّفًا مخصصًا.
-قد تتضمّن البيانات الوصفية الإضافية المكتبة أو المكوّن أو الجزء من التطبيق الذي يظهر فيه النص.
+إذا أردت استخدام صياغة فريدة لنقل metadata إضافي، فاستخدم معرّفًا مخصصًا.
+قد يتضمّن الـ metadata الإضافي المكتبة أو الـ component أو الجزء من التطبيق الذي يظهر فيه النص.
 
 لتحديد معرّف مخصص في سمة `i18n` أو في سلسلة رسالة موسومة بـ [`$localize`][ApiLocalizeInitLocalize]، استخدم البادئة `@@`.
-يعرّف المثال التالي المعرّف المخصص `introductionHeader` في عنصر عنوان.
+يعرّف المثال التالي المعرّف المخصص `introductionHeader` في عنصر (element) عنوان.
 
 <docs-code header="app.component.html" path="adev/src/content/examples/i18n/doc-files/app.component.html" region="i18n-attribute-solo-id"/>
 
-يعرّف المثال التالي المعرّف المخصص `introductionHeader` لمتغيّر.
+يعرّف المثال التالي المعرّف المخصص `introductionHeader` لمتغيّر (variable).
 
 ```ts
 variableText1 = $localize`:@@introductionHeader:Hello i18n!`;
@@ -48,7 +48,7 @@ variableText1 = $localize`:@@introductionHeader:Hello i18n!`;
 
 <docs-code header="app.component.html" path="adev/src/content/examples/i18n/doc-files/app.component.html" region="i18n-attribute-id"/>
 
-يعرّف المثال التالي المعرّف المخصص `introductionHeader` والوصف لمتغيّر.
+يعرّف المثال التالي المعرّف المخصص `introductionHeader` والوصف لمتغيّر (variable).
 
 ```ts
 variableText2 = $localize`:An introduction header for this sample@@introductionHeader:Hello i18n!`;
@@ -67,7 +67,7 @@ variableText3 = $localize`:site header|An introduction header for this sample@@i
 ### تعريف معرّفات مخصصة فريدة {#define-unique-custom-ids}
 
 احرص على تعريف معرّفات مخصصة فريدة.
-إذا استخدمت المعرّف نفسه لعنصرَي نص مختلفين، فستستخرج أداة الاستخراج الأول فقط، وسيستخدم Angular الترجمة مكان كلا عنصرَي النص الأصليين.
+إذا استخدمت المعرّف نفسه لعنصرَي (element) نص مختلفين، فستستخرج أداة الاستخراج الأول فقط، وسيستخدم Angular الترجمة مكان كلا عنصرَي النص الأصليين.
 
 على سبيل المثال، في مقتطف الشيفرة التالي، عُرّف المعرّف المخصص `myId` نفسه لعنصرَي نص مختلفين.
 

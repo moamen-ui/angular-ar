@@ -1,10 +1,10 @@
-# قراءة حالة المسار
+# قراءة حالة الـ route
 
-يتيح لك موجِّه Angular (Angular Router) قراءة المعلومات المرتبطة بمسار (route) واستخدامها لإنشاء مكوّنات (components) متجاوبة ومدركة للسياق.
+يتيح لك الـ router في Angular قراءة المعلومات المرتبطة بـ route واستخدامها لإنشاء components متجاوبة ومدركة للسياق.
 
-## الحصول على معلومات عن المسار الحالي باستخدام ActivatedRoute {#get-information-about-the-current-route-with-activatedroute}
+## الحصول على معلومات عن الـ route الحالي باستخدام ActivatedRoute {#get-information-about-the-current-route-with-activatedroute}
 
-`ActivatedRoute` خدمة (service) من `@angular/router` توفر جميع المعلومات المرتبطة بالمسار الحالي.
+يوفر الـ service `ActivatedRoute` من `@angular/router` جميع المعلومات المرتبطة بالـ route الحالي.
 
 ```angular-ts
 import {Component, inject} from '@angular/core';
@@ -22,25 +22,25 @@ export class Product {
 }
 ```
 
-يمكن لـ `ActivatedRoute` أن يوفر معلومات متنوعة عن المسار. ومن الخصائص الشائعة:
+يمكن لـ `ActivatedRoute` أن يوفر معلومات متنوعة عن الـ route. ومن الخصائص (property) الشائعة:
 
 | الخاصية       | التفاصيل                                                                                                                          |
 | :------------ | :-------------------------------------------------------------------------------------------------------------------------------- |
-| `url`         | كائن قابل للمراقبة (observable) من النوع `Observable` للمسارات النصية الخاصة بالمسار، ممثَّلة على شكل مصفوفة من كائنات `UrlSegment` لكل جزء من المسار النصي. |
-| `data`        | كائن `Observable` يحتوي على الكائن `data` المقدَّم للمسار. ويحتوي أيضًا على أي قيم محلولة من حارس حلّ البيانات (resolve guard).          |
-| `params`      | كائن `Observable` يحتوي على المعاملات المطلوبة والاختيارية الخاصة بالمسار.                                                        |
-| `queryParams` | كائن `Observable` يحتوي على معاملات الاستعلام المتاحة لجميع المسارات.                                                             |
-| `resources`   | سجل اختياري من نسخ (instances) `Resource` المخصصة للقراءة فقط، المعرَّفة على المسار أو التي يرثها المسار (يتطلب `withRouterResources()`). |
+| `url`         | `Observable` للمسارات النصية الخاصة بالـ route، ممثَّلة على شكل مصفوفة (array) من كائنات (object) `UrlSegment` لكل جزء من المسار النصي. |
+| `data`        | `Observable` يحتوي على الكائن `data` المقدَّم للـ route. ويحتوي أيضًا على أي قيم محلولة من الـ resolve guard.          |
+| `params`      | `Observable` يحتوي على المعاملات المطلوبة والاختيارية الخاصة بالـ route.                                                        |
+| `queryParams` | `Observable` يحتوي على الـ query parameters المتاحة لجميع الـ routes.                                                             |
+| `resources`   | سجل اختياري من نسخ `Resource` المخصصة للقراءة فقط، المعرَّفة على الـ route أو التي يرثها الـ route (يتطلب `withRouterResources()`). |
 
-اطّلع على [توثيق API الخاص بـ `ActivatedRoute`](/api/router/ActivatedRoute) للحصول على قائمة كاملة بما يمكنك الوصول إليه داخل المسار.
+اطّلع على [توثيق الـ API الخاص بـ `ActivatedRoute`](/api/router/ActivatedRoute) للحصول على قائمة كاملة بما يمكنك الوصول إليه داخل الـ route.
 
-## فهم لقطات المسار {#understanding-route-snapshots}
+## فهم لقطات الـ route {#understanding-route-snapshots}
 
-التنقلات بين الصفحات أحداث تقع عبر الزمن، ويمكنك الوصول إلى حالة الموجِّه (Router) في وقت معين بالحصول على لقطة للمسار (route snapshot).
+التنقلات بين الصفحات أحداث (event) تقع عبر الزمن، ويمكنك الوصول إلى حالة (state) الـ router في وقت معين بالحصول على لقطة للـ route (route snapshot).
 
-تحتوي لقطات المسار على معلومات أساسية عن المسار، تشمل معاملاته وبياناته ومساراته الفرعية. كما أن اللقطات ثابتة ولا تعكس التغييرات المستقبلية.
+تحتوي لقطات الـ route على معلومات أساسية عن الـ route، تشمل معاملاته (parameter) وبياناته والـ routes الأبناء (child) الخاصة به. كما أن اللقطات ثابتة (static) ولا تعكس التغييرات المستقبلية.
 
-إليك مثالًا على كيفية الوصول إلى لقطة المسار:
+إليك مثالًا على كيفية الوصول إلى لقطة الـ route:
 
 ```angular-ts
 import {Component, inject} from '@angular/core';
@@ -70,17 +70,17 @@ export class UserProfile {
 }
 ```
 
-اطّلع على [توثيق API الخاص بـ `ActivatedRoute`](/api/router/ActivatedRoute) و[توثيق API الخاص بـ `ActivatedRouteSnapshot`](/api/router/ActivatedRouteSnapshot) للحصول على قائمة كاملة بجميع الخصائص التي يمكنك الوصول إليها.
+اطّلع على [توثيق الـ API الخاص بـ `ActivatedRoute`](/api/router/ActivatedRoute) و[توثيق الـ API الخاص بـ `ActivatedRouteSnapshot`](/api/router/ActivatedRouteSnapshot) للحصول على قائمة كاملة بجميع الخصائص (property) التي يمكنك الوصول إليها.
 
-## قراءة المعاملات في المسار {#reading-parameters-on-a-route}
+## قراءة المعاملات في الـ route {#reading-parameters-on-a-route}
 
-يوجد نوعان من المعاملات يمكن للمطورين الاستفادة منهما في المسار: معاملات المسار ومعاملات الاستعلام.
+يوجد نوعان من المعاملات (parameter) يمكن للمطورين الاستفادة منهما في الـ route: الـ route parameters والـ query parameters.
 
-### معاملات المسار {#route-parameters}
+### الـ route parameters {#route-parameters}
 
-تتيح لك معاملات المسار (route parameters) تمرير البيانات إلى مكوّن عبر عنوان URL. ويفيد ذلك عندما تريد عرض محتوى محدد استنادًا إلى معرّف في عنوان URL، مثل معرّف المستخدم أو معرّف المنتج.
+تتيح لك الـ route parameters تمرير البيانات إلى component عبر عنوان URL. ويفيد ذلك عندما تريد عرض محتوى محدد استنادًا إلى معرّف في عنوان URL، مثل معرّف المستخدم أو معرّف المنتج.
 
-يمكنك [تعريف معاملات المسار](/guide/routing/define-routes#define-url-paths-with-route-parameters) بوضع نقطتين رأسيتين (`:`) قبل اسم المعامل.
+يمكنك [تعريف الـ route parameters](/guide/routing/define-routes#define-url-paths-with-route-parameters) بوضع نقطتين رأسيتين (`:`) قبل اسم المعامل (parameter).
 
 ```angular-ts
 import {Routes} from '@angular/router';
@@ -89,7 +89,7 @@ import {Product} from './product';
 const routes: Routes = [{path: 'product/:id', component: Product}];
 ```
 
-يمكنك الوصول إلى المعاملات بالاشتراك (subscribe) في `route.params`.
+يمكنك الوصول إلى المعاملات بعمل subscribe في `route.params`.
 
 ```angular-ts
 import {Component, inject, signal} from '@angular/core';
@@ -112,9 +112,9 @@ export class ProductDetail {
 }
 ```
 
-### معاملات الاستعلام {#query-parameters}
+### الـ query parameters {#query-parameters}
 
-توفر [معاملات الاستعلام](https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams) (query parameters) طريقة مرنة لتمرير بيانات اختيارية عبر عناوين URL دون التأثير في بنية المسار. وعلى خلاف معاملات المسار، يمكن لمعاملات الاستعلام أن تستمر عبر أحداث التنقل، وهي مثالية للتعامل مع التصفية والترتيب وتقسيم الصفحات وعناصر واجهة المستخدم الأخرى التي تحتفظ بحالة.
+توفر [الـ query parameters](https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams) طريقة مرنة لتمرير بيانات اختيارية عبر عناوين URL دون التأثير في بنية الـ route. وعلى خلاف الـ route parameters، يمكن للـ query parameters أن تستمر عبر أحداث (event) التنقل، وهي مثالية للتعامل مع التصفية والترتيب وتقسيم الصفحات وعناصر (element) واجهة المستخدم الأخرى التي تحتفظ بحالة (state).
 
 ```angular-ts
 // Single parameter structure
@@ -134,9 +134,9 @@ router.navigate(['/products'], {
 });
 ```
 
-يمكنك الوصول إلى معاملات الاستعلام باستخدام `route.queryParams`.
+يمكنك الوصول إلى الـ query parameters باستخدام `route.queryParams`.
 
-إليك مثالًا على `ProductList` يحدّث معاملات الاستعلام التي تؤثر في طريقة عرضه لقائمة المنتجات:
+إليك مثالًا على `ProductList` يحدّث الـ query parameters التي تؤثر في طريقة عرضه لقائمة المنتجات:
 
 ```angular-ts
 import {Component, inject} from '@angular/core';
@@ -178,15 +178,15 @@ export class ProductList {
 }
 ```
 
-في هذا المثال، يمكن للمستخدمين استخدام عنصر select لترتيب قائمة المنتجات حسب الاسم أو السعر. يحدّث معالج التغيير المرتبط معاملات الاستعلام في عنوان URL، مما يطلق بدوره حدث تغيير يمكنه قراءة معاملات الاستعلام المحدَّثة وتحديث قائمة المنتجات.
+في هذا المثال، يمكن للمستخدمين استخدام عنصر select لترتيب قائمة المنتجات حسب الاسم أو السعر. يحدّث معالج (handler) التغيير المرتبط الـ query parameters في عنوان URL، مما يطلق بدوره حدث تغيير يمكنه قراءة الـ query parameters المحدَّثة وتحديث قائمة المنتجات.
 
 لمزيد من المعلومات، اطّلع على [التوثيق الرسمي الخاص بـ QueryParamsHandling](/api/router/QueryParamsHandling).
 
-### معاملات المصفوفة {#matrix-parameters}
+### الـ matrix parameters {#matrix-parameters}
 
-معاملات المصفوفة (matrix parameters) معاملات اختيارية تنتمي إلى مقطع محدد من عنوان URL، بدلًا من أن تنطبق على المسار كله. وعلى خلاف معاملات الاستعلام التي تظهر بعد `?` وتنطبق على نحو عام، تستخدم معاملات المصفوفة الفاصلة المنقوطة (`;`) ويقتصر نطاقها على مقاطع المسار الفردية.
+تُعد الـ matrix parameters معاملات (parameter) اختيارية تنتمي إلى مقطع محدد من عنوان URL، بدلًا من أن تنطبق على الـ route كله. وعلى خلاف الـ query parameters التي تظهر بعد `?` وتنطبق على نحو عام، تستخدم الـ matrix parameters الفاصلة المنقوطة (`;`) ويقتصر نطاقها على مقاطع المسار الفردية.
 
-تفيد معاملات المصفوفة عندما تحتاج إلى تمرير بيانات مساعدة إلى مقطع محدد من المسار دون التأثير في تعريف المسار أو سلوك المطابقة. وكمعاملات الاستعلام، لا تحتاج إلى تعريفها في إعداد المسارات.
+تفيد الـ matrix parameters عندما تحتاج إلى تمرير بيانات مساعدة إلى مقطع محدد من الـ route دون التأثير في تعريف الـ route أو سلوك المطابقة. وكالـ query parameters، لا تحتاج إلى تعريفها في إعداد الـ routes.
 
 ```ts
 // URL format: /path;key=value
@@ -217,11 +217,11 @@ export class AwesomeProducts {
 }
 ```
 
-NOTE: بديلًا عن استخدام `ActivatedRoute`، تُربَط معاملات المصفوفة أيضًا بمُدخلات المكوّن (component inputs) عند استخدام `withComponentInputBinding`.
+NOTE: بديلًا عن استخدام `ActivatedRoute`، تُربَط الـ matrix parameters أيضًا بالـ component inputs عند استخدام `withComponentInputBinding`.
 
-## اكتشاف المسار النشط الحالي باستخدام RouterLinkActive {#detect-active-current-route-with-routerlinkactive}
+## اكتشاف الـ route النشط الحالي باستخدام RouterLinkActive {#detect-active-current-route-with-routerlinkactive}
 
-يمكنك استخدام الموجّه (directive) `RouterLinkActive` لتنسيق عناصر التنقل ديناميكيًا استنادًا إلى المسار النشط الحالي. وهذا شائع في عناصر التنقل لإعلام المستخدمين بالمسار النشط.
+يمكنك استخدام الـ directive `RouterLinkActive` لتنسيق عناصر (element) التنقل ديناميكيًا استنادًا إلى الـ route النشط الحالي. وهذا شائع في عناصر التنقل لإعلام المستخدمين بالـ route النشط.
 
 ```angular-html
 <nav>
@@ -245,9 +245,9 @@ NOTE: بديلًا عن استخدام `ActivatedRoute`، تُربَط معام�
 </nav>
 ```
 
-في هذا المثال، سيطبّق موجِّه Angular صنف CSS `active-button` على الرابط الصحيح، ويضبط `ariaCurrentWhenActive` على `page` عندما يطابق عنوان URL قيمة `routerLink` المقابلة.
+في هذا المثال، سيطبّق الـ router في Angular صنف CSS (CSS class) `active-button` على الرابط الصحيح، ويضبط `ariaCurrentWhenActive` على `page` عندما يطابق عنوان URL قيمة `routerLink` المقابلة.
 
-إذا احتجت إلى إضافة أصناف CSS متعددة إلى العنصر، فيمكنك استخدام سلسلة نصية مفصولة بمسافات أو مصفوفة:
+إذا احتجت إلى إضافة أصناف CSS متعددة إلى العنصر، فيمكنك استخدام سلسلة نصية (string) مفصولة بمسافات أو مصفوفة (array):
 
 ```angular-html
 <!-- Space-separated string syntax -->
@@ -257,22 +257,22 @@ NOTE: بديلًا عن استخدام `ActivatedRoute`، تُربَط معام�
 <a routerLink="/user/bob" [routerLinkActive]="['class1', 'class2']">Bob</a>
 ```
 
-لا يؤدي ضبط `routerLinkActive` وحده إلى ضبط `aria-current`. اضبط المُدخل `ariaCurrentWhenActive`، كما في المثال أعلاه، حتى يتمكن المستخدمون ضعاف البصر (الذين قد لا يدركون التنسيق المختلف المطبَّق) من تمييز الرابط النشط أيضًا.
+لا يؤدي ضبط `routerLinkActive` وحده إلى ضبط `aria-current`. اضبط الـ input `ariaCurrentWhenActive`، كما في المثال أعلاه، حتى يتمكن المستخدمون ضعاف البصر (الذين قد لا يدركون التنسيق المختلف المطبَّق) من تمييز الرابط النشط أيضًا.
 
-### استراتيجية مطابقة المسارات {#route-matching-strategy}
+### استراتيجية مطابقة الـ routes {#route-matching-strategy}
 
-افتراضيًا، يعدّ `RouterLinkActive` أي سلف في المسار تطابقًا.
+افتراضيًا، يعدّ `RouterLinkActive` أي سلف في الـ route تطابقًا.
 
 ```angular-html
 <a [routerLink]="['/user/jane']" routerLinkActive="active-link"> User </a>
 <a [routerLink]="['/user/jane/role/admin']" routerLinkActive="active-link"> Role </a>
 ```
 
-عندما يزور المستخدم `/user/jane/role/admin`، سيحمل كلا الرابطين صنف CSS `active-link`.
+عندما يزور المستخدم `/user/jane/role/admin`، سيحمل كلا الرابطين صنف CSS (CSS class) `active-link`.
 
-### تطبيق RouterLinkActive على التطابق التام للمسار فقط {#only-apply-routerlinkactive-on-exact-route-matches}
+### تطبيق RouterLinkActive على التطابق التام للـ route فقط {#only-apply-routerlinkactive-on-exact-route-matches}
 
-إذا أردت تطبيق صنف CSS عند التطابق التام فقط، فعليك أن تزوّد الموجّه `routerLinkActiveOptions` بكائن إعداد يحتوي على القيمة `exact: true`.
+إذا أردت تطبيق صنف CSS (CSS class) عند التطابق التام فقط، فعليك أن تزوّد الـ directive `routerLinkActiveOptions` بكائن (object) إعداد يحتوي على القيمة `exact: true`.
 
 ```angular-html
 <a
@@ -291,7 +291,7 @@ NOTE: بديلًا عن استخدام `ActivatedRoute`، تُربَط معام�
 </a>
 ```
 
-إذا أردت دقة أكبر في كيفية مطابقة المسار، فمن الجدير بالذكر أن `exact: true` هي في الواقع صياغة مختصرة (syntactic sugar) للمجموعة الكاملة من خيارات المطابقة:
+إذا أردت دقة أكبر في كيفية مطابقة الـ route، فمن الجدير بالذكر أن `exact: true` هي في الواقع صياغة مختصرة (syntactic sugar) للمجموعة الكاملة من خيارات المطابقة:
 
 ```angular-ts
 // `exact: true` is equivalent to
@@ -315,7 +315,7 @@ NOTE: بديلًا عن استخدام `ActivatedRoute`، تُربَط معام�
 
 ### تطبيق RouterLinkActive على عنصر سلف {#apply-routerlinkactive-to-an-ancestor}
 
-يمكن أيضًا تطبيق الموجّه RouterLinkActive على عنصر سلف، ليتمكن المطورون من تنسيق العناصر كما يريدون.
+يمكن أيضًا تطبيق الـ directive RouterLinkActive على عنصر (element) سلف، ليتمكن المطورون من تنسيق العناصر كما يريدون.
 
 ```angular-html
 <div routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}">
@@ -324,11 +324,11 @@ NOTE: بديلًا عن استخدام `ActivatedRoute`، تُربَط معام�
 </div>
 ```
 
-لمزيد من المعلومات، اطّلع على [توثيق API الخاص بـ RouterLinkActive](/api/router/RouterLinkActive).
+لمزيد من المعلومات، اطّلع على [توثيق الـ API الخاص بـ RouterLinkActive](/api/router/RouterLinkActive).
 
 ## التحقق مما إذا كان عنوان URL نشطًا {#check-if-a-url-is-active}
 
-تُرجع الدالة `isActive` إشارة محسوبة (computed signal) تتتبّع ما إذا كان عنوان URL معين نشطًا حاليًا في الموجِّه. وتتحدّث الإشارة تلقائيًا مع تغيّر حالة الموجِّه.
+تُرجع الدالة `isActive` الـ computed signal الذي يتتبّع ما إذا كان عنوان URL معين نشطًا حاليًا في الـ router. ويتحدّث الـ signal تلقائيًا مع تغيّر حالة (state) الـ router.
 
 ```angular-ts
 import {Component, inject} from '@angular/core';

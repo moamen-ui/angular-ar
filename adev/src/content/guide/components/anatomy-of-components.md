@@ -1,15 +1,15 @@
-<docs-decorative-header title="بنية المكوّن" imgSrc="adev/src/assets/images/components.svg"> <!-- markdownlint-disable-line -->
+<docs-decorative-header title="بنية الـ component" imgSrc="adev/src/assets/images/components.svg"> <!-- markdownlint-disable-line -->
 </docs-decorative-header>
 
 TIP: يفترض هذا الدليل أنك قرأت [دليل الأساسيات](essentials). اقرأه أولًا إن كنت جديدًا على Angular.
 
-يجب أن يحتوي كل مكوّن (component) على:
+يجب أن يحتوي كل component على:
 
-- صنف TypeScript يتضمن _السلوكيات_ مثل معالجة مُدخلات المستخدم وجلب البيانات من الخادم
-- قالب (template) HTML يتحكم فيما يُعرض داخل DOM
-- [محدِّد CSS](https://developer.mozilla.org/docs/Learn/CSS/Building_blocks/Selectors) (selector) يحدد كيفية استخدام المكوّن في HTML
+- صنف (class) TypeScript يتضمن _السلوكيات_ مثل معالجة مُدخلات المستخدم وجلب البيانات من الخادم (server)
+- template بصيغة HTML يتحكم فيما يُعرض داخل الـ DOM
+- [CSS selector](https://developer.mozilla.org/docs/Learn/CSS/Building_blocks/Selectors) يحدد كيفية استخدام الـ component في HTML
 
-تقدّم المعلومات الخاصة بـ Angular لمكوّن ما بإضافة [المزخرِف](https://www.typescriptlang.org/docs/handbook/decorators.html) (decorator) `@Component` فوق صنف TypeScript:
+تقدّم المعلومات الخاصة بـ Angular لـ component ما بإضافة الـ [decorator](https://www.typescriptlang.org/docs/handbook/decorators.html) `@Component` فوق صنف TypeScript:
 
 ```angular-ts {highlight: [1, 2, 3, 4]}
 @Component({
@@ -19,11 +19,11 @@ TIP: يفترض هذا الدليل أنك قرأت [دليل الأساسيات
 export class ProfilePhoto {}
 ```
 
-للاطلاع على التفاصيل الكاملة حول كتابة قوالب Angular، بما فيها ربط البيانات ومعالجة الأحداث والتحكم في التدفق، راجع [دليل القوالب](guide/templates).
+للاطلاع على التفاصيل الكاملة حول كتابة الـ templates في Angular، بما فيها الـ data binding ومعالجة الأحداث (event) والـ control flow، راجع [دليل الـ templates](guide/templates).
 
-يُسمى الكائن المُمرَّر إلى المزخرِف `@Component` **البيانات الوصفية** (metadata) للمكوّن. وتشمل `selector` و`template` وخصائص أخرى موصوفة في هذا الدليل.
+يُسمى الكائن (object) المُمرَّر إلى الـ decorator `@Component` **الـ metadata** الخاص بالـ component. ويشمل `selector` و`template` وخصائص (property) أخرى موصوفة في هذا الدليل.
 
-يمكن للمكوّن أن يتضمن اختياريًا قائمة بأنماط CSS تنطبق على DOM الخاص به:
+يمكن للـ component أن يتضمن اختياريًا قائمة بأنماط CSS تنطبق على الـ DOM الخاص به:
 
 ```angular-ts {highlight: [4]}
 @Component({
@@ -38,9 +38,9 @@ export class ProfilePhoto {}
 export class ProfilePhoto {}
 ```
 
-افتراضيًا، لا تؤثر أنماط المكوّن إلا في العناصر المعرَّفة في قالب ذلك المكوّن. راجع [تنسيق المكوّنات](guide/components/styling) للتفاصيل حول أسلوب Angular في التنسيق.
+افتراضيًا، لا تؤثر أنماط الـ component إلا في العناصر (element) المعرَّفة في الـ template الخاص بذلك الـ component. راجع [تنسيق الـ components](guide/components/styling) للتفاصيل حول أسلوب Angular في التنسيق.
 
-يمكنك بدلًا من ذلك كتابة القالب والأنماط في ملفات منفصلة:
+يمكنك بدلًا من ذلك كتابة الـ template والأنماط في ملفات منفصلة:
 
 ```ts {highlight: [3,4]}
 @Component({
@@ -51,16 +51,16 @@ export class ProfilePhoto {}
 export class ProfilePhoto {}
 ```
 
-يساعد ذلك على فصل اهتمامات _المظهر_ عن _السلوك_ في مشروعك. يمكنك اختيار أسلوب واحد لمشروعك كله، أو تحديد ما تستخدمه لكل مكوّن على حدة.
+يساعد ذلك على فصل اهتمامات _المظهر_ عن _السلوك_ في مشروعك. يمكنك اختيار أسلوب واحد لمشروعك كله، أو تحديد ما تستخدمه لكل component على حدة.
 
-كلٌّ من `templateUrl` و`styleUrl` مسار نسبي إلى المجلد الذي يوجد فيه المكوّن.
+كلٌّ من `templateUrl` و`styleUrl` مسار نسبي إلى المجلد الذي يوجد فيه الـ component.
 
-## استخدام المكوّنات {#using-components}
+## استخدام الـ components {#using-components}
 
-### الاستيرادات في المزخرِف `@Component` {#imports-in-the-component-decorator}
+### الاستيرادات في الـ decorator `@Component` {#imports-in-the-component-decorator}
 
-لاستخدام مكوّن أو [موجّه](guide/directives) (directive) أو [أنبوب](guide/templates/pipes) (pipe)، يجب
-أن تضيفه إلى مصفوفة `imports` في المزخرِف `@Component`:
+لاستخدام component أو [directive](guide/directives) أو [pipe](guide/templates/pipes)، يجب
+أن تضيفه إلى مصفوفة (array) `imports` في الـ decorator `@Component`:
 
 ```ts
 import {Component} from '@angular/core';
@@ -75,13 +75,13 @@ import {ProfilePhoto} from './profile-photo';
 export class UserProfile {}
 ```
 
-افتراضيًا، مكوّنات Angular _مستقلة_ (standalone)، أي يمكنك إضافتها مباشرةً إلى مصفوفة `imports` في مكوّنات أخرى. أما المكوّنات المنشأة بإصدار أقدم من Angular فقد تحدد `standalone: false` في المزخرِف `@Component` الخاص بها. في هذه الحالة، تستورد بدلًا منها الـ `NgModule` الذي عُرِّف فيه المكوّن. راجع [دليل `NgModule`](guide/ngmodules/overview) الكامل للتفاصيل.
+افتراضيًا، الـ components في Angular من نوع _standalone_، أي يمكنك إضافتها مباشرةً إلى مصفوفة `imports` في components أخرى. أما الـ components المنشأة بإصدار أقدم من Angular فقد تحدد `standalone: false` في الـ decorator `@Component` الخاص بها. في هذه الحالة، تستورد بدلًا منها الـ `NgModule` الذي عُرِّف فيه الـ component. راجع [دليل `NgModule`](guide/ngmodules/overview) الكامل للتفاصيل.
 
 IMPORTANT: في إصدارات Angular السابقة للإصدار 19.0.0، تكون القيمة الافتراضية للخيار `standalone` هي `false`.
 
-### إظهار المكوّنات في القالب {#showing-components-in-a-template}
+### إظهار الـ components في الـ template {#showing-components-in-a-template}
 
-يعرّف كل مكوّن [محدِّد CSS](https://developer.mozilla.org/docs/Learn/CSS/Building_blocks/Selectors):
+يعرّف كل component [CSS selector](https://developer.mozilla.org/docs/Learn/CSS/Building_blocks/Selectors):
 
 ```angular-ts {highlight: [2]}
 @Component({
@@ -91,9 +91,9 @@ IMPORTANT: في إصدارات Angular السابقة للإصدار 19.0.0، ت
 export class ProfilePhoto { }
 ```
 
-راجع [محدِّدات المكوّنات](guide/components/selectors) للتفاصيل حول أنواع المحدِّدات التي يدعمها Angular وإرشادات اختيار المحدِّد.
+راجع [الـ selectors في الـ components](guide/components/selectors) للتفاصيل حول أنواع الـ selectors التي يدعمها Angular وإرشادات اختيار الـ selector.
 
-تُظهر مكوّنًا بإنشاء عنصر HTML مطابق له في قالب مكوّنات _أخرى_:
+تُظهر component بإنشاء عنصر (element) HTML مطابق له في الـ template الخاص بـ components _أخرى_:
 
 ```angular-ts {highlight: [8]}
 @Component({
@@ -108,12 +108,12 @@ export class ProfilePhoto {}
 export class UserProfile {}
 ```
 
-ينشئ Angular نسخة (instance) من المكوّن لكل عنصر HTML مطابق يصادفه. ويُسمى عنصر DOM الذي يطابق محدِّد المكوّن **العنصر المضيف** (host element) لذلك المكوّن. تُعرض محتويات قالب المكوّن داخل عنصره المضيف.
+ينشئ Angular نسخة من الـ component لكل عنصر HTML مطابق يصادفه. ويُسمى عنصر DOM الذي يطابق الـ selector الخاص بالـ component **الـ host element** لذلك الـ component. تُعرض محتويات الـ template الخاص بالـ component داخل الـ host element الخاص به.
 
-ويُسمى DOM الذي يعرضه المكوّن، والمقابل لقالب ذلك المكوّن،
-**عرض** (view) ذلك المكوّن.
+ويُسمى الـ DOM الذي يعرضه الـ component، والمقابل للـ template الخاص بذلك الـ component،
+**الـ view** الخاص بذلك الـ component.
 
-بتركيب المكوّنات بهذه الطريقة، **يمكنك النظر إلى تطبيق Angular الخاص بك على أنه شجرة من المكوّنات**.
+بتركيب الـ components بهذه الطريقة، **يمكنك النظر إلى تطبيق Angular على أنه شجرة (tree) من الـ components**.
 
 ```mermaid
 flowchart TD
@@ -126,4 +126,4 @@ flowchart TD
     E[UserBio]
 ```
 
-بنية الشجرة هذه مهمة لفهم عدة مفاهيم أخرى في Angular، منها [حقن التبعيات](guide/di) (dependency injection) و[استعلامات العناصر الأبناء](guide/components/queries).
+بنية الشجرة هذه مهمة لفهم عدة مفاهيم أخرى في Angular، منها [الـ dependency injection](guide/di) و[الـ queries الأبناء (child)](guide/components/queries).

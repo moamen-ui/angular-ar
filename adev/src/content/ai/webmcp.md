@@ -1,18 +1,18 @@
 # WebMCP
 
-WebMCP هو [معيار ويب مقترح](https://github.com/webmachinelearning/webmcp/) يمكّن تطبيقات الويب من إتاحة أدوات منظَّمة مباشرةً لوكلاء الذكاء الاصطناعي (AI agents) الذين يعملون بشكل أصيل داخل المتصفح. تتيح الأدوات التي يعرّفها التطبيق لمساعدي الذكاء الاصطناعي التفاعل معه مباشرةً، مما يمنح الوكيل قدرات إضافية ويقلل الحاجة إلى التفاعل مع DOM.
+WebMCP هو [معيار ويب مقترح](https://github.com/webmachinelearning/webmcp/) يمكّن تطبيقات الويب من إتاحة أدوات منظَّمة مباشرةً لوكلاء الذكاء الاصطناعي (AI agents) الذين يعملون بشكل أصيل داخل المتصفح. تتيح الأدوات التي يعرّفها التطبيق لمساعدي الذكاء الاصطناعي التفاعل معه مباشرةً، مما يمنح الوكيل قدرات إضافية ويقلل الحاجة إلى التفاعل مع الـ DOM.
 
-فمثلًا، قد يوفر تطبيق لتسجيل مستخدم جديد أداة WebMCP لوكيل الذكاء الاصطناعي في المتصفح ليُنشئ المستخدم مباشرةً، بدلًا من أن يُضطر الوكيل إلى المرور بواجهة معالج (wizard) معقدة عبر التفاعل مع DOM.
+فمثلًا، قد يوفر تطبيق لتسجيل مستخدم جديد أداة WebMCP لوكيل الذكاء الاصطناعي في المتصفح ليُنشئ المستخدم مباشرةً، بدلًا من أن يُضطر الوكيل إلى المرور بواجهة معالج (wizard) معقدة عبر التفاعل مع الـ DOM.
 
-يوفر Angular دعمًا تجريبيًا لـ WebMCP، مما يتيح لك بسهولة تسجيل أدوات مرتبطة بدورة حياة حقن التبعيات (dependency injection) في تطبيقك، وتحويل نماذج الإشارات (Signal Forms) لديك تلقائيًا إلى أدوات جاهزة للذكاء الاصطناعي.
+يوفر Angular دعمًا تجريبيًا (experimental) لـ WebMCP، مما يتيح لك بسهولة تسجيل أدوات مرتبطة بدورة حياة (lifecycle) الـ dependency injection في تطبيقك، وتحويل Signal Forms لديك تلقائيًا إلى أدوات جاهزة للذكاء الاصطناعي.
 
-IMPORTANT: مواصفة WebMCP في مرحلة مبكرة جدًا من دورة حياتها وتخضع لتغييرات متكررة. ولذلك فإن دعم WebMCP في Angular حاليًا [**تجريبي**](reference/releases#experimental). وواجهات برمجية عرضة للتغيير حتى خارج الإصدارات الرئيسية.
+IMPORTANT: مواصفة WebMCP في مرحلة مبكرة جدًا من دورة حياتها وتخضع لتغييرات متكررة. ولذلك فإن دعم WebMCP في Angular حاليًا [**تجريبي**](reference/releases#experimental). والـ APIs عرضة للتغيير حتى خارج الإصدارات الرئيسية.
 
 ## توفير الأدوات للتطبيق {#provide-tools-for-the-application}
 
-استخدم [`provideExperimentalWebMcpTools`](api/core/provideExperimentalWebMcpTools) في إعدادات تطبيقك لتسجيل أدوات طوال دورة حياة التطبيق. تُسجَّل الأدوات الموفَّرة بهذه الطريقة تلقائيًا عند تهيئة التطبيق، ويُلغى تسجيلها عند تدمير التطبيق.
+استخدم [`provideExperimentalWebMcpTools`](api/core/provideExperimentalWebMcpTools) في إعدادات تطبيقك لتسجيل أدوات طوال دورة حياة (lifecycle) التطبيق. تُسجَّل الأدوات الموفَّرة بهذه الطريقة تلقائيًا عند تهيئة التطبيق، ويُلغى تسجيلها عند تدمير التطبيق.
 
-تُستدعى دالة رد النداء (callback) `execute` في سياق الحقن الخاص بـ `Injector` المرتبط، مما يعني أنه يمكنك استخدام [`inject`](api/core/inject) لحقن الخدمات (services) مباشرةً.
+يُستدعى الـ callback `execute` في الـ injection context الخاص بـ `Injector` المرتبط، مما يعني أنه يمكنك استخدام [`inject`](api/core/inject) لحقن الـ services مباشرةً.
 
 ```ts {header:"main.ts"}
 import {Service, inject, provideExperimentalWebMcpTools} from '@angular/core';
@@ -45,7 +45,7 @@ bootstrapApplication(AppRoot, {
 
 ### تعريف معاملات الأداة {#define-tool-parameters}
 
-عندما تتطلب الأداة مدخلات من مساعد الذكاء الاصطناعي، عرّف الوسائط المتوقعة داخل `inputSchema` باستخدام صياغة [JSON Schema](https://json-schema.org/). يستنتج Angular تلقائيًا أنواع المعاملات الممررة إلى دالة رد النداء `execute` لديك بناءً على تعريف المخطط.
+عندما تتطلب الأداة مدخلات من مساعد الذكاء الاصطناعي، عرّف الوسائط (argument) المتوقعة داخل `inputSchema` باستخدام صياغة (syntax) [JSON Schema](https://json-schema.org/). يستنتج Angular تلقائيًا أنواع (type) المعاملات (parameter) الممررة إلى الـ callback `execute` لديك بناءً على تعريف المخطط.
 
 ```ts {header:"main.ts"}
 import {provideExperimentalWebMcpTools} from '@angular/core';
@@ -109,11 +109,11 @@ bootstrapApplication(AppRoot, {
 });
 ```
 
-TIP: استخدم `required: ['param1', 'param2', ...]` لإزالة `undefined` من أنواع تلك المعاملات، واستخدم `additionalProperties: false` لقصر نوع كائن الوسائط على هذه المعاملات فقط.
+TIP: استخدم `required: ['param1', 'param2', ...]` لإزالة `undefined` من أنواع تلك المعاملات، واستخدم `additionalProperties: false` لقصر نوع كائن (object) الوسائط على هذه المعاملات فقط.
 
-## توفير الأدوات لمسار {#provide-tools-for-a-route}
+## توفير الأدوات للـ route {#provide-tools-for-a-route}
 
-عند بناء تطبيقات معقدة، قد تريد إتاحة أدوات معينة فقط عندما يعرض المستخدم مسارات (routes) محددة. ويمكنك تحقيق ذلك بتوفير الأدوات مباشرةً في تعريفات المسارات.
+عند بناء تطبيقات معقدة، قد تريد إتاحة أدوات معينة فقط عندما يعرض المستخدم routes محددة. ويمكنك تحقيق ذلك بتوفير الأدوات مباشرةً في تعريفات الـ routes.
 
 ```ts {header:"routes.ts"}
 import {provideExperimentalWebMcpTools} from '@angular/core';
@@ -138,7 +138,7 @@ export const routes: Routes = [
 ];
 ```
 
-NOTE: عند تسجيل أدوات لمسار معين، فكّر في إعداد الموجِّه (Router) لاستخدام [`withAutoCleanupInjectors`](api/router/withAutoCleanupInjectors) لضمان _إلغاء تسجيل_ الأدوات تلقائيًا عندما ينتقل المستخدم بعيدًا عن المسار. ومن دون هذا الخيار، ستظل أدوات WebMCP المصرَّح عنها في المسارات متاحة لوكلاء الذكاء الاصطناعي حتى بعد انتقال المستخدم إلى مسار مختلف.
+NOTE: عند تسجيل أدوات لـ route معين، فكّر في إعداد الـ router لاستخدام [`withAutoCleanupInjectors`](api/router/withAutoCleanupInjectors) لضمان _إلغاء تسجيل_ الأدوات تلقائيًا عندما ينتقل المستخدم بعيدًا عن الـ route. ومن دون هذا الخيار، ستظل أدوات WebMCP المصرَّح عنها في الـ routes متاحة لوكلاء الذكاء الاصطناعي حتى بعد انتقال المستخدم إلى route مختلف.
 
 ```ts {header:"app.config.ts"}
 import {ApplicationConfig} from '@angular/core';
@@ -150,9 +150,9 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
-## توفير الأدوات داخل الخدمات {#provide-tools-within-services}
+## توفير الأدوات داخل الـ services {#provide-tools-within-services}
 
-في حالات الاستخدام الديناميكية، تسجّل الدالة [`declareExperimentalWebMcpTool`](api/core/declareExperimentalWebMcpTool) أداةً مباشرةً داخل سياق حقن، وتلغي تسجيلها تلقائيًا عند تدمير ذلك السياق.
+في حالات الاستخدام الديناميكية، تسجّل الدالة [`declareExperimentalWebMcpTool`](api/core/declareExperimentalWebMcpTool) أداةً مباشرةً داخل injection context، وتلغي تسجيلها تلقائيًا عند تدمير ذلك الـ injection context.
 
 ```ts {header:"counter.ts"}
 import {Service, declareExperimentalWebMcpTool, signal, inject} from '@angular/core';
@@ -173,15 +173,15 @@ export class Counter {
 }
 ```
 
-مع أن `declareExperimentalWebMcpTool` تعمل في أي سياق حقن، احذر من [تعارض الأسماء](#name-collisions) ويُفضَّل استخدامها في الخدمات الجذرية.
+مع أن `declareExperimentalWebMcpTool` تعمل في أي injection context، احذر من [تعارض الأسماء](#name-collisions) ويُفضَّل استخدامها في الـ root services.
 
-## الأدوات الضمنية في نماذج الإشارات {#implicit-tools-in-signal-forms}
+## الأدوات الضمنية في Signal Forms {#implicit-tools-in-signal-forms}
 
-يمكنك إنشاء أداة WebMCP ضمنيًا من [نموذج إشارات](essentials/signal-forms) (Signal Form) موجود في Angular بأقل قدر من الإعداد. يحوّل Angular نماذج البيانات في نماذجك إلى أدوات WebMCP غنية، ويدعم بذلك عمليًا النماذج شديدة الديناميكية دون أن تحتاج إلى كتابة مخططات JSON أو معالجات أحداث يدويًا.
+يمكنك إنشاء أداة WebMCP ضمنيًا من [Signal Form](essentials/signal-forms) موجود في Angular بأقل قدر من الإعداد. يحوّل Angular الـ form models لديك إلى أدوات WebMCP غنية، ويدعم بذلك عمليًا النماذج شديدة الديناميكية دون أن تحتاج إلى كتابة مخططات JSON أو معالجات أحداث (event handler) يدويًا.
 
 ### تفعيل ميزة نماذج WebMCP {#enable-the-webmcp-forms-feature}
 
-أولًا، أضف [`provideExperimentalWebMcpForms`](api/forms/signals/provideExperimentalWebMcpForms) إلى مزوّدات (providers) تطبيقك الجذري:
+أولًا، أضف [`provideExperimentalWebMcpForms`](api/forms/signals/provideExperimentalWebMcpForms) إلى الـ providers الجذرية لتطبيقك:
 
 ```ts {header:"main.ts"}
 import {bootstrapApplication} from '@angular/platform-browser';
@@ -193,9 +193,9 @@ bootstrapApplication(AppRoot, {
 });
 ```
 
-### تفعيل الأداة في نموذج إشارات {#opt-in-a-signal-form}
+### تفعيل الأداة في الـ Signal Form {#opt-in-a-signal-form}
 
-ثانيًا، عند تعريف نموذج إشارات باستخدام [`form`](api/forms/signals/form)، مرّر خيار الإعداد `experimentalWebMcpTool` لتفعيل أداة WebMCP ضمنية. سيفحص Angular نموذج البيانات الخاص بنموذجك ويولّد تلقائيًا مخطط JSON لوكلاء الذكاء الاصطناعي المتصلين.
+ثانيًا، عند تعريف Signal Form باستخدام [`form`](api/forms/signals/form)، مرّر خيار الإعداد `experimentalWebMcpTool` لتفعيل أداة WebMCP ضمنية. سيفحص Angular نموذج البيانات الخاص بنموذجك ويولّد تلقائيًا مخطط JSON لوكلاء الذكاء الاصطناعي المتصلين.
 
 ```ts {header:"user-registration.ts"}
 import {Component, signal} from '@angular/core';
@@ -238,20 +238,20 @@ export class UserRegistration {
 
 في هذا المثال، يولّد Angular أداة WebMCP بمخطط JSON:
 
-1. يتضمن `firstName` و`lastName` و`age` و`hobbies` بوصفها معاملات مستنتجة من القيمة الأولية للإشارة `model`.
-2. يعرّف `firstName` و`lastName` حقلين _مطلوبين_ كما يُستنتج من المدقِّق (validator) [`required`](api/forms/signals/required).
-3. يعرّف `hobbies` مصفوفةً من السلاسل النصية، مما يتيح للوكيل تقديم أي عدد من الهوايات.
+1. يتضمن `firstName` و`lastName` و`age` و`hobbies` بوصفها معاملات (parameter) مستنتجة من القيمة الأولية للـ signal `model`.
+2. يعرّف `firstName` و`lastName` حقلين _مطلوبين_ كما يُستنتج من الـ validator [`required`](api/forms/signals/required).
+3. يعرّف `hobbies` مصفوفةً (array) من السلاسل النصية، مما يتيح للوكيل تقديم أي عدد من الهوايات.
 
-إضافةً إلى استنتاج مخطط المدخلات، يربط Angular أداة WebMCP أيضًا بمنطق التحقق في النموذج ومعالج الإرسال. وهذا يعني أن الوكيل سيلاحظ أي أخطاء تحقق تنتج عن مدخلاته، أو أي إخفاقات تحدث أثناء الإرسال، مما يتيح له تصحيح نفسه وربما إعادة المحاولة.
+إضافةً إلى استنتاج مخطط المدخلات، يربط Angular أداة WebMCP أيضًا بمنطق التحقق (validation) في النموذج ومعالج (handler) الإرسال. وهذا يعني أن الوكيل سيلاحظ أي أخطاء تحقق تنتج عن مدخلاته، أو أي إخفاقات تحدث أثناء الإرسال، مما يتيح له تصحيح نفسه وربما إعادة المحاولة.
 
-NOTE: افتراضيًا، لا تمنع المدقِّقات غير المتزامنة الإرسال: إذ يُنفَّذ إجراء الإرسال قبل أن تنتهي، فلا تُبلَّغ أخطاؤها إلى الوكيل. عالج عمليات التحقق هذه داخل إجراء الإرسال بدلًا من ذلك.
+NOTE: افتراضيًا، لا تمنع الـ validators غير المتزامنة (asynchronous) الإرسال: إذ يُنفَّذ إجراء الإرسال قبل أن تنتهي، فلا تُبلَّغ أخطاؤها إلى الوكيل. عالج عمليات التحقق هذه داخل إجراء الإرسال بدلًا من ذلك.
 
 #### القيود {#constraints}
 
-يستنتج Angular مخطط WebMCP من القيمة الأولية لنموذج البيانات الخاص بنموذجك. ويتطلب ذلك:
+يستنتج Angular مخطط WebMCP من القيمة الأولية للـ form model لديك. ويتطلب ذلك:
 
 - قيمًا أولية محددة (`''` و`0` و`false`): لا يستطيع Angular استنتاج أنواع البيانات من `null` أو `undefined`.
-- مصفوفات غير فارغة (`['Hello!']`): لا يستطيع Angular استنتاج أنواع البيانات من مصفوفة فارغة، ويتطلب قيمة أولية واحدة على الأقل.
+- مصفوفات (array) غير فارغة (`['Hello!']`): لا يستطيع Angular استنتاج أنواع البيانات من مصفوفة فارغة، ويتطلب قيمة أولية واحدة على الأقل.
 
 ## أفضل الممارسات {#best-practices}
 
@@ -259,18 +259,18 @@ NOTE: افتراضيًا، لا تمنع المدقِّقات غير المتز�
 
 ### تعارض الأسماء {#name-collisions}
 
-يتطلب WebMCP أن يكون لكل أداة اسم فريد، وسيرمي خطأً إذا سُجِّل اسم الأداة نفسه عدة مرات. وهذا يعني أن استدعاء `declareExperimentalWebMcpTool` أو `provideExperimentalWebMcpTools` في سياق قد تُسجَّل فيه عدة مرات (مثل الدالة البانية لمكوّن (component)) قد يؤدي إلى أخطاء وقت التشغيل.
+يتطلب WebMCP أن يكون لكل أداة اسم فريد، وسيرمي خطأً إذا سُجِّل اسم الأداة نفسه عدة مرات. وهذا يعني أن استدعاء `declareExperimentalWebMcpTool` أو `provideExperimentalWebMcpTools` في سياق قد تُسجَّل فيه عدة مرات (مثل الـ constructor في الـ component) قد يؤدي إلى أخطاء وقت التشغيل (runtime).
 
-يُفضَّل وضع الأدوات في مزوّدات التطبيق أو مزوّدات المسارات أو الخدمات الجذرية حيثما أمكن. وعند وضع الأدوات على مكوّن، بما في ذلك [الأدوات الضمنية في نماذج الإشارات](#implicit-tools-in-signal-forms)، تأكد من أن ذلك المكوّن لا يُعرض على الصفحة إلا _مرة واحدة_ على الأكثر في أي وقت.
+يُفضَّل وضع الأدوات في الـ providers الخاصة بالتطبيق أو بالـ routes، أو في الـ services الموجودة في الـ root حيثما أمكن. وعند وضع الأدوات على component، بما في ذلك [الأدوات الضمنية في Signal Forms](#implicit-tools-in-signal-forms)، تأكد من أن ذلك الـ component لا يُعرض على الصفحة إلا _مرة واحدة_ على الأكثر في أي وقت.
 
 ### التحقق من مدخلات الأداة {#validate-tool-inputs}
 
-لا يوفر Angular أي تحقق ضمني من أن المدخلات التي يقدمها الوكيل تطابق فعلًا مخطط JSON المعرَّف. فكّر في التحقق صراحةً من وسائط الدالة `execute` قبل استخدامها لضمان الموثوقية.
+لا يوفر Angular أي تحقق (validation) ضمني من أن المدخلات التي يقدمها الوكيل تطابق فعلًا مخطط JSON المعرَّف. فكّر في التحقق صراحةً من وسائط (argument) الدالة `execute` قبل استخدامها لضمان الموثوقية.
 
 ### تعريف مخططات مخرجات صريحة {#define-explicit-output-schemas}
 
-لجعل تنفيذ الأداة قابلًا للتنبؤ قدر الإمكان بالنسبة إلى وكيل الذكاء الاصطناعي، عرّف `outputSchema` صراحةً وتأكد من أن دالة `execute` لديك تُرجع كائنًا يطابقه بدقة. لا يتحقق Angular تلقائيًا من أن المحتوى المُرجَع يطابق `outputSchema` المعرَّف. تأكد من أن بياناتك تطابق `outputSchema`، أو فكّر في التحقق منها وقت التشغيل لتجنب إرباك الوكيل بمعلومات غير متسقة.
+لجعل تنفيذ الأداة قابلًا للتنبؤ قدر الإمكان بالنسبة إلى وكيل الذكاء الاصطناعي، عرّف `outputSchema` صراحةً وتأكد من أن دالة `execute` لديك تُرجع كائنًا (object) يطابقه بدقة. لا يتحقق Angular تلقائيًا من أن المحتوى المُرجَع يطابق `outputSchema` المعرَّف. تأكد من أن بياناتك تطابق `outputSchema`، أو فكّر في التحقق (validation) منها وقت التشغيل (runtime) لتجنب إرباك الوكيل بمعلومات غير متسقة.
 
 ### الاختبار {#testing}
 
-فكّر في استخدام تنفيذ محاكٍ لـ WebMCP مثل [`@mcp-b/webmcp-polyfill`](https://www.npmjs.com/package/@mcp-b/webmcp-polyfill) لكتابة اختبارات وحدة فعّالة لأدواتك.
+فكّر في استخدام تنفيذ mock لـ WebMCP مثل [`@mcp-b/webmcp-polyfill`](https://www.npmjs.com/package/@mcp-b/webmcp-polyfill) لكتابة اختبارات وحدة (unit test) فعّالة لأدواتك.

@@ -1,39 +1,39 @@
-<docs-decorative-header title="النماذج باستخدام إشارات Angular" imgSrc="adev/src/assets/images/signals.svg"> <!-- markdownlint-disable-line -->
+<docs-decorative-header title="النماذج باستخدام الـ signals في Angular" imgSrc="adev/src/assets/images/signals.svg"> <!-- markdownlint-disable-line -->
 </docs-decorative-header>
 
-نماذج الإشارات (Signal Forms) مكتبة تتيح لك إدارة حالة النماذج في تطبيقات Angular بالبناء على الأساس التفاعلي للإشارات (signals). وبفضل الربط ثنائي الاتجاه التلقائي، والوصول إلى الحقول بشكل آمن الأنواع، والتحقق القائم على المخططات (schemas)، تساعدك نماذج الإشارات على إنشاء نماذج متينة.
+يُعد Signal Forms مكتبة تتيح لك إدارة حالة (state) النماذج في تطبيقات Angular بالبناء على الأساس التفاعلي (reactive) للـ signals. وبفضل الـ two-way binding التلقائي، والوصول إلى الحقول بشكل آمن الأنواع (type-safe)، والتحقق (validation) القائم على الـ schemas، يساعدك Signal Forms على إنشاء نماذج متينة.
 
-TIP: للحصول على مقدمة سريعة عن نماذج الإشارات، راجع [دليل أساسيات نماذج الإشارات](essentials/signal-forms).
+TIP: للحصول على مقدمة سريعة عن Signal Forms، راجع [دليل أساسيات Signal Forms](essentials/signal-forms).
 
-## لماذا نماذج الإشارات؟ {#why-signal-forms}
+## لماذا Signal Forms؟ {#why-signal-forms}
 
-يتضمن بناء النماذج (forms) في تطبيقات الويب إدارة عدة جوانب مترابطة: تتبع قيم الحقول، والتحقق من مدخلات المستخدم، ومعالجة حالات الأخطاء، وإبقاء واجهة المستخدم متزامنة مع نموذج البيانات. وتؤدي إدارة هذه الجوانب كلٌّ على حدة إلى شيفرة متكررة وتعقيد.
+يتضمن بناء النماذج في تطبيقات الويب إدارة عدة جوانب مترابطة: تتبع قيم الحقول، والتحقق (validation) من مدخلات المستخدم، ومعالجة حالة الخطأ (error state)، وإبقاء واجهة المستخدم متزامنة مع نموذج البيانات. وتؤدي إدارة هذه الجوانب كلٌّ على حدة إلى شيفرة متكررة وتعقيد.
 
-تعالج نماذج الإشارات هذه التحديات من خلال:
+يعالج Signal Forms هذه التحديات من خلال:
 
 - **مزامنة الحالة تلقائيًا** - تزامن نموذج بيانات النموذج تلقائيًا مع حقول النموذج المرتبطة به
-- **توفير أمان الأنواع** - تدعم مخططات وربطًا آمنة الأنواع بالكامل بين عناصر تحكم واجهة المستخدم ونموذج البيانات
-- **تجميع منطق التحقق في مكان واحد** - عرّف جميع قواعد التحقق في مكان واحد باستخدام مخطط تحقق
+- **توفير أمان الأنواع (type safety)** - يدعم schemas آمنة الأنواع بالكامل، وكذلك الـ bindings بين الـ controls في واجهة المستخدم ونموذج البيانات
+- **تجميع منطق التحقق في مكان واحد** - عرّف جميع قواعد التحقق في مكان واحد باستخدام schema تحقق
 
-تعمل نماذج الإشارات على أفضل وجه في التطبيقات الجديدة المبنية بالإشارات. أما إذا كنت تعمل على تطبيق قائم يستخدم النماذج التفاعلية، فتظل النماذج التفاعلية خيارًا موثوقًا.
+يعمل Signal Forms على أفضل وجه في التطبيقات الجديدة المبنية بالـ signals. أما إذا كنت تعمل على تطبيق قائم يستخدم الـ reactive forms، فتظل الـ reactive forms خيارًا موثوقًا.
 
-NOTE: إذا كنت قادمًا من النماذج المعتمدة على القالب أو النماذج التفاعلية، فقد يهمك [دليل المقارنة](guide/forms/signals/comparison).
+NOTE: إذا كنت قادمًا من الـ template-driven forms أو الـ reactive forms، فقد يهمك [دليل المقارنة](guide/forms/signals/comparison).
 
 ## المتطلبات الأساسية {#prerequisites}
 
-تتطلب نماذج الإشارات:
+يتطلب Signal Forms:
 
 - Angular v21 أو أحدث
 
 ## الإعداد {#setup}
 
-نماذج الإشارات مضمَّنة بالفعل في حزمة `@angular/forms`. استورد الدوال والموجّهات (directives) اللازمة من `@angular/forms/signals`:
+Signal Forms مضمَّن بالفعل في الـ package `@angular/forms`. استورد الدوال (function) والـ directives اللازمة من `@angular/forms/signals`:
 
 ```ts
 import {form, FormField, required, email} from '@angular/forms/signals';
 ```
 
-يجب استيراد الموجّه `FormField` في أي مكوّن (component) يربط حقول النموذج بعناصر الإدخال في HTML:
+يجب استيراد الـ directive `FormField` في أي component يربط حقول النموذج بعناصر الإدخال في HTML:
 
 ```ts
 @Component({
@@ -44,14 +44,14 @@ import {form, FormField, required, email} from '@angular/forms/signals';
 
 ## الخطوات التالية {#next-steps}
 
-لمعرفة المزيد عن طريقة عمل نماذج الإشارات، اطّلع على الأدلة التالية:
+لمعرفة المزيد عن طريقة عمل Signal Forms، اطّلع على الأدلة التالية:
 
 <docs-pill-row>
-  <docs-pill href="essentials/signal-forms" title="أساسيات نماذج الإشارات" />
-  <docs-pill href="guide/forms/signals/models" title="نماذج البيانات" />
-  <docs-pill href="guide/forms/signals/model-design" title="تصميم نموذج البيانات" />
+  <docs-pill href="essentials/signal-forms" title="أساسيات Signal Forms" />
+  <docs-pill href="guide/forms/signals/models" title="الـ form models" />
+  <docs-pill href="guide/forms/signals/model-design" title="تصميم الـ form model" />
   <docs-pill href="guide/forms/signals/field-state-management" title="إدارة حالة الحقول" />
   <docs-pill href="guide/forms/signals/validation" title="التحقق" />
-  <docs-pill href="guide/forms/signals/custom-controls" title="عناصر التحكم المخصصة" />
+  <docs-pill href="guide/forms/signals/custom-controls" title="الـ controls المخصصة" />
   <docs-pill href="guide/forms/signals/comparison" title="المقارنة مع أنظمة النماذج الأخرى" />
 </docs-pill-row>

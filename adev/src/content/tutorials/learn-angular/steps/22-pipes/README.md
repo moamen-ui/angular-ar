@@ -1,14 +1,14 @@
-# الأنابيب
+# الـ pipes
 
-الأنابيب (pipes) دوال تُستخدم لتحويل البيانات في القوالب (templates). وعمومًا، الأنابيب دوال "نقية" (pure) لا تسبب آثارًا جانبية. يوفّر Angular عددًا من الأنابيب المدمجة المفيدة التي يمكنك استيرادها واستخدامها في مكوّناتك (components). ويمكنك أيضًا إنشاء أنبوب مخصص.
+الـ pipes دوال (function) تُستخدم لتحويل البيانات في الـ templates. وعمومًا، الـ pipes دوال نقية (pure function) لا تسبب side effects. يوفّر Angular عددًا من الـ pipes المدمجة المفيدة التي يمكنك استيرادها واستخدامها في الـ components. ويمكنك أيضًا إنشاء pipe مخصص.
 
-NOTE: تعرّف على المزيد حول [الأنابيب في الدليل المفصّل](/guide/templates/pipes).
+NOTE: تعرّف على المزيد حول [الـ pipes في الدليل المفصّل](/guide/templates/pipes).
 
-في هذا النشاط، ستستورد أنبوبًا وتستخدمه في القالب.
+في هذا النشاط، ستستورد pipe وتستخدمه في الـ template.
 
 <hr>
 
-لاستخدام أنبوب في قالب، ضمّنه في تعبير استيفاء نصي (interpolation). اطّلع على هذا المثال:
+لاستخدام pipe في template، ضمّنه في تعبير (expression) داخل الـ interpolation. اطّلع على هذا المثال:
 
 ```angular-ts {highlight:[1,5,6]}
 import {UpperCasePipe} from '@angular/common';
@@ -27,7 +27,7 @@ export class App {
 
 <docs-workflow>
 
-<docs-step title="استورد الأنبوب `LowerCase` {#import-the-lowercase-pipe}">
+<docs-step title="استورد الـ pipe `LowerCase` {#import-the-lowercase-pipe}">
 أولًا، حدّث `app.ts` بإضافة استيراد `LowerCasePipe` من `@angular/common` على مستوى الملف.
 
 ```ts
@@ -36,8 +36,8 @@ import {LowerCasePipe} from '@angular/common';
 
 </docs-step>
 
-<docs-step title="أضف الأنبوب إلى استيرادات القالب {#add-the-pipe-to-the-template-imports}">
-بعد ذلك، حدّث `imports` في المزخرِف (decorator) `@Component()` ليتضمن إشارةً إلى `LowerCasePipe`
+<docs-step title="أضف الـ pipe إلى استيرادات الـ template {#add-the-pipe-to-the-template-imports}">
+بعد ذلك، حدّث `imports` في الـ decorator `@Component()` ليتضمن إشارةً إلى `LowerCasePipe`
 
 ```ts {highlight:[3]}
 @Component({
@@ -48,8 +48,8 @@ import {LowerCasePipe} from '@angular/common';
 
 </docs-step>
 
-<docs-step title="أضف الأنبوب إلى القالب {#add-the-pipe-to-the-template}">
-أخيرًا، حدّث القالب في `app.ts` ليتضمن الأنبوب `lowercase`:
+<docs-step title="أضف الـ pipe إلى الـ template {#add-the-pipe-to-the-template}">
+أخيرًا، حدّث الـ template في `app.ts` ليتضمن الـ pipe `lowercase`:
 
 ```angular-html
 template: `{{ username | lowercase }}`
@@ -59,6 +59,6 @@ template: `{{ username | lowercase }}`
 
 </docs-workflow>
 
-يمكن للأنابيب أيضًا أن تقبل معاملات تُستخدم لضبط مخرجاتها. اكتشف المزيد في النشاط التالي.
+يمكن للـ pipes أيضًا أن تقبل معاملات (parameter) تُستخدم لضبط مخرجاتها. اكتشف المزيد في النشاط التالي.
 
 ملاحظة: أداؤك رائع ⭐️

@@ -1,31 +1,31 @@
-# محلِّلات البيانات
+# الـ data resolvers
 
-تتيح لك محلِّلات البيانات (data resolvers) جلب البيانات قبل الانتقال إلى مسار (route)، مما يضمن حصول مكوّناتك (components) على البيانات التي تحتاجها قبل العرض. ويمكن أن يساعد ذلك على تجنّب الحاجة إلى حالات التحميل، ويحسّن تجربة المستخدم بالتحميل المسبق للبيانات الأساسية.
+تتيح لك الـ data resolvers جلب البيانات قبل الانتقال إلى الـ route، مما يضمن حصول الـ components على البيانات التي تحتاجها قبل العرض. ويمكن أن يساعد ذلك على تجنّب الحاجة إلى حالات التحميل (loading state)، ويحسّن تجربة المستخدم بالتحميل المسبق للبيانات الأساسية.
 
-TIP: إذا كان تطبيقك يستخدم إشارات Angular (Angular Signals)، ففكّر في استخدام [موارد المسارات](/guide/routing/data-fetching-with-resources) لجلب البيانات تفاعليًا عبر واجهات `Resource` مع دعم مدمج لتحميل البيانات دون حجب التنقل.
+TIP: إذا كان تطبيقك يستخدم الـ signals في Angular، ففكّر في استخدام [الـ route resources](/guide/routing/data-fetching-with-resources) لجلب البيانات تفاعليًا (reactive) عبر الـ APIs الخاصة بـ `Resource` مع دعم مدمج لتحميل البيانات دون حجب التنقل.
 
-## ما محلِّلات البيانات؟ {#what-are-data-resolvers}
+## ما الـ data resolvers؟ {#what-are-data-resolvers}
 
-محلِّل البيانات خدمة (service) تنفّذ الدالة `ResolveFn`. يعمل قبل تفعيل المسار، ويمكنه جلب البيانات من واجهات برمجية أو قواعد البيانات أو مصادر أخرى. وتصبح البيانات المحلولة متاحة للمكوّن عبر `ActivatedRoute`.
+الـ data resolver هو service ينفّذ الدالة `ResolveFn`. يعمل قبل تفعيل الـ route، ويمكنه جلب البيانات من الـ APIs أو قواعد البيانات أو مصادر أخرى. وتصبح البيانات المحلولة متاحة للـ component عبر `ActivatedRoute`.
 
-تستطيع محلِّلات البيانات الوصول إلى [الخدمات المقدَّمة على مستوى المسار](guide/di/defining-dependency-providers#route-providers)، وكذلك إلى المعلومات الخاصة بالمسار عبر الوسيط `route`.
+تستطيع الـ data resolvers الوصول إلى [الـ services المتوفّرة على مستوى الـ route](guide/di/defining-dependency-providers#route-providers)، وكذلك إلى المعلومات الخاصة بالـ route عبر الوسيط `route`.
 
-## لماذا تستخدم محلِّلات البيانات؟ {#why-use-data-resolvers}
+## لماذا تستخدم الـ data resolvers؟ {#why-use-data-resolvers}
 
-تحل محلِّلات البيانات تحديات توجيه شائعة:
+تحل الـ data resolvers تحديات الـ routing الشائعة:
 
-- **منع الحالات الفارغة**: تتلقى المكوّنات البيانات فور تحميلها
+- **منع الحالات الفارغة (empty state)**: تتلقى الـ components البيانات فور تحميلها
 - **تجربة مستخدم أفضل**: لا مؤشرات تحميل دوّارة للبيانات المهمة
 - **معالجة الأخطاء**: عالج أخطاء جلب البيانات قبل التنقل
-- **اتساق البيانات**: تأكد من توفر البيانات المطلوبة قبل العرض، وهو أمر مهم للعرض من جهة الخادم (SSR)
+- **اتساق البيانات**: تأكد من توفر البيانات المطلوبة قبل العرض، وهو أمر مهم للـ SSR
 
-## إنشاء محلِّل {#creating-a-resolver}
+## إنشاء resolver {#creating-a-resolver}
 
-تنشئ محلِّلًا بكتابة دالة من النوع `ResolveFn`.
+تنشئ resolver بكتابة دالة (function) من النوع `ResolveFn`.
 
-وهي تتلقى `ActivatedRouteSnapshot` و`RouterStateSnapshot` معاملَين لها.
+وهي تتلقى `ActivatedRouteSnapshot` و`RouterStateSnapshot` معاملَين (parameters) لها.
 
-إليك محلِّلًا يحصل على معلومات المستخدم قبل عرض المسار باستخدام الدالة [`inject`](api/core/inject):
+إليك resolver يحصل على معلومات المستخدم قبل عرض الـ route باستخدام الدالة [`inject`](api/core/inject):
 
 ```ts
 import {inject} from '@angular/core';
@@ -52,9 +52,9 @@ export const settingsResolver: ResolveFn<Settings> = (
 };
 ```
 
-## إعداد المسارات باستخدام المحلِّلات {#configuring-routes-with-resolvers}
+## إعداد الـ routes باستخدام الـ resolvers {#configuring-routes-with-resolvers}
 
-عندما تريد إضافة محلِّل بيانات واحد أو أكثر إلى مسار، يمكنك إضافته تحت المفتاح `resolve` في إعداد المسار. ويعرّف النوع `Routes` بنية إعداد المسارات:
+عندما تريد إضافة data resolver واحد أو أكثر إلى route، يمكنك إضافته تحت المفتاح `resolve` في إعداد الـ route. ويعرّف النوع `Routes` بنية إعداد الـ routes:
 
 ```ts
 import {Routes} from '@angular/router';
@@ -73,11 +73,11 @@ export const routes: Routes = [
 
 يمكنك معرفة المزيد عن [إعداد `resolve` في توثيق API](api/router/Route#resolve).
 
-## الوصول إلى البيانات المحلولة في المكوّنات {#accessing-resolved-data-in-components}
+## الوصول إلى البيانات المحلولة في الـ components {#accessing-resolved-data-in-components}
 
 ### استخدام ActivatedRoute {#using-activatedroute}
 
-يمكنك الوصول إلى البيانات المحلولة في مكوّن بتحويل الكائن القابل للمراقبة (observable) `data` من `ActivatedRoute` إلى إشارة (signal) باستخدام الدالة `toSignal`:
+يمكنك الوصول إلى البيانات المحلولة في component بتحويل الـ observable `data` من `ActivatedRoute` إلى signal باستخدام الدالة `toSignal`:
 
 ```angular-ts
 import {Component, inject, computed} from '@angular/core';
@@ -102,7 +102,7 @@ export class UserDetail {
 
 ### استخدام withComponentInputBinding {#using-withcomponentinputbinding}
 
-ثمة طريقة مختلفة للوصول إلى البيانات المحلولة، وهي استخدام `withComponentInputBinding()` عند إعداد الموجِّه (Router) باستخدام `provideRouter`. ويتيح ذلك تمرير البيانات المحلولة مباشرةً بوصفها مُدخلات للمكوّن:
+ثمة طريقة مختلفة للوصول إلى البيانات المحلولة، وهي استخدام `withComponentInputBinding()` عند إعداد الـ router باستخدام `provideRouter`. ويتيح ذلك تمرير البيانات المحلولة مباشرةً بوصفها inputs للـ component:
 
 ```ts
 import {bootstrapApplication} from '@angular/platform-browser';
@@ -114,7 +114,7 @@ bootstrapApplication(App, {
 });
 ```
 
-بهذا الإعداد، يمكنك أن تعرّف في مكوّنك مُدخلات تطابق مفاتيح المحلِّلات باستخدام الدالة `input`، و`input.required` للمُدخلات المطلوبة:
+بهذا الإعداد، يمكنك أن تعرّف في الـ component الـ inputs التي تطابق مفاتيح الـ resolvers باستخدام الدالة `input`، و`input.required` للـ inputs المطلوبة:
 
 ```angular-ts
 import {Component, input} from '@angular/core';
@@ -133,21 +133,21 @@ export class UserDetail {
 }
 ```
 
-توفر هذه الطريقة أمانًا أفضل للأنواع، وتلغي الحاجة إلى حقن `ActivatedRoute` لمجرد الوصول إلى البيانات المحلولة.
+توفر هذه الطريقة أمانًا أفضل للأنواع (type safety)، وتلغي الحاجة إلى حقن `ActivatedRoute` لمجرد الوصول إلى البيانات المحلولة.
 
-## معالجة الأخطاء في المحلِّلات {#error-handling-in-resolvers}
+## معالجة الأخطاء في الـ resolvers {#error-handling-in-resolvers}
 
-من المهم، في حال فشل التنقل، أن تعالج الأخطاء معالجة سليمة في محلِّلات البيانات. وإلا فسيقع `NavigationError` ويفشل الانتقال إلى المسار الحالي، مما يؤدي إلى تجربة سيئة لمستخدميك.
+من المهم، في حال فشل التنقل، أن تعالج الأخطاء معالجة سليمة في الـ data resolvers. وإلا فسيقع `NavigationError` ويفشل الانتقال إلى الـ route الحالي، مما يؤدي إلى تجربة سيئة لمستخدميك.
 
-توجد ثلاث طرق رئيسية لمعالجة الأخطاء مع محلِّلات البيانات:
+توجد ثلاث طرق رئيسية لمعالجة الأخطاء مع الـ data resolvers:
 
 1. توحيد معالجة الأخطاء في `withNavigationErrorHandler`
-2. إدارة الأخطاء بالاشتراك في أحداث الموجِّه
-3. معالجة الأخطاء مباشرةً في المحلِّل
+2. إدارة الأخطاء بالـ subscription في أحداث (event) الـ router
+3. معالجة الأخطاء مباشرةً في الـ resolver
 
 ### توحيد معالجة الأخطاء في `withNavigationErrorHandler` {#centralize-error-handling-in-withnavigationerrorhandler}
 
-توفر الميزة [`withNavigationErrorHandler`](api/router/withNavigationErrorHandler) طريقة موحّدة لمعالجة جميع أخطاء التنقل، بما فيها الناتجة عن فشل محلِّلات البيانات. تُبقي هذه الطريقة منطق معالجة الأخطاء في مكان واحد، وتمنع تكرار شيفرة معالجة الأخطاء في المحلِّلات.
+توفر الميزة [`withNavigationErrorHandler`](api/router/withNavigationErrorHandler) طريقة موحّدة لمعالجة جميع أخطاء التنقل، بما فيها الناتجة عن فشل الـ data resolvers. تُبقي هذه الطريقة منطق معالجة الأخطاء في مكان واحد، وتمنع تكرار شيفرة معالجة الأخطاء في الـ resolvers.
 
 ```ts
 import {bootstrapApplication} from '@angular/platform-browser';
@@ -173,7 +173,7 @@ bootstrapApplication(App, {
 });
 ```
 
-بهذا الإعداد، يمكن لمحلِّلاتك التركيز على جلب البيانات، وترك إدارة حالات الأخطاء للمعالج الموحّد:
+بهذا الإعداد، يمكن للـ resolvers التركيز على جلب البيانات، وترك إدارة حالات الأخطاء للمعالج (handler) الموحّد:
 
 ```ts
 export const userResolver: ResolveFn<User> = (route) => {
@@ -184,9 +184,9 @@ export const userResolver: ResolveFn<User> = (route) => {
 };
 ```
 
-### إدارة الأخطاء بالاشتراك في أحداث الموجِّه {#managing-errors-through-a-subscription-to-router-events}
+### إدارة الأخطاء بالـ subscription في أحداث الـ router {#managing-errors-through-a-subscription-to-router-events}
 
-يمكنك أيضًا معالجة أخطاء المحلِّلات بالاشتراك (subscribe) في أحداث الموجِّه والاستماع إلى أحداث `NavigationError`. تمنحك هذه الطريقة تحكمًا أدق في معالجة الأخطاء، وتتيح لك تنفيذ منطق مخصص للتعافي منها.
+يمكنك أيضًا معالجة أخطاء الـ resolvers بعمل subscribe في أحداث (event) الـ router والاستماع إلى أحداث `NavigationError`. تمنحك هذه الطريقة تحكمًا أدق في معالجة الأخطاء، وتتيح لك تنفيذ منطق مخصص للتعافي منها.
 
 ```angular-ts
 import {Component, inject, signal} from '@angular/core';
@@ -245,9 +245,9 @@ export class App {
 - عرض رسائل خطأ محددة بحسب نوع الفشل
 - تتبّع حالات فشل التنقل لأغراض التحليلات
 
-### معالجة الأخطاء مباشرةً في المحلِّل {#handling-errors-directly-in-the-resolver}
+### معالجة الأخطاء مباشرةً في الـ resolver {#handling-errors-directly-in-the-resolver}
 
-إليك مثالًا محدَّثًا على `userResolver` يسجّل الخطأ ويعود إلى الصفحة العامة `/users` باستخدام خدمة `Router`:
+إليك مثالًا محدَّثًا على `userResolver` يسجّل الخطأ ويعود إلى الصفحة العامة `/users` باستخدام الـ service `Router`:
 
 ```ts
 import {inject} from '@angular/core';
@@ -272,13 +272,13 @@ export const userResolver: ResolveFn<User | RedirectCommand> = (route) => {
 
 ## اعتبارات التحميل أثناء التنقل {#navigation-loading-considerations}
 
-مع أن محلِّلات البيانات تمنع ظهور حالات التحميل داخل المكوّنات، فإنها تطرح اعتبارًا آخر في تجربة المستخدم: التنقل محجوب ما دامت المحلِّلات تعمل. وقد يلاحظ المستخدمون تأخرًا بين النقر على رابط ورؤية المسار الجديد، خصوصًا مع طلبات الشبكة البطيئة.
+مع أن الـ data resolvers تمنع ظهور حالات التحميل (state) داخل الـ components، فإنها تطرح اعتبارًا آخر في تجربة المستخدم: التنقل محجوب ما دامت الـ resolvers تعمل. وقد يلاحظ المستخدمون تأخرًا بين النقر على رابط ورؤية الـ route الجديد، خصوصًا مع طلبات (request) الشبكة البطيئة.
 
-TIP: لتجنّب حجب التنقل وعرض المكوّنات فورًا مع هياكل تحميل (skeleton) أو مؤشرات تحميل، استخدم [موارد المسارات غير الحاجبة](/guide/routing/data-fetching-with-resources#blocking-and-non-blocking-resources).
+TIP: لتجنّب حجب التنقل وعرض الـ components فورًا مع هياكل تحميل (skeleton) أو مؤشرات تحميل، استخدم [الـ route resources غير الحاجبة](/guide/routing/data-fetching-with-resources#blocking-and-non-blocking-resources).
 
 ### تقديم إشعار بحالة التنقل {#providing-navigation-feedback}
 
-لتحسين تجربة المستخدم أثناء تنفيذ المحلِّلات، يمكنك الاستماع إلى أحداث الموجِّه وعرض مؤشرات تحميل:
+لتحسين تجربة المستخدم أثناء تنفيذ الـ resolvers، يمكنك الاستماع إلى أحداث (event) الـ router وعرض مؤشرات تحميل:
 
 ```angular-ts
 import {Component, computed, inject} from '@angular/core';
@@ -300,22 +300,22 @@ export class App {
 }
 ```
 
-تضمن هذه الطريقة أن يتلقى المستخدمون إشعارًا مرئيًا بأن التنقل جارٍ بينما تجلب المحلِّلات البيانات.
+تضمن هذه الطريقة أن يتلقى المستخدمون إشعارًا مرئيًا بأن التنقل جارٍ بينما تجلب الـ resolvers البيانات.
 
 ## أفضل الممارسات {#best-practices}
 
-- **أبقِ المحلِّلات خفيفة**: يجب أن تجلب المحلِّلات البيانات الأساسية فقط، لا كل ما قد تحتاجه الصفحة
+- **أبقِ الـ resolvers خفيفة**: يجب أن تجلب الـ resolvers البيانات الأساسية فقط، لا كل ما قد تحتاجه الصفحة
 - **عالج الأخطاء**: تذكّر دائمًا معالجة الأخطاء معالجة سليمة لتقديم أفضل تجربة ممكنة للمستخدمين
-- **استخدم التخزين المؤقت**: فكّر في تخزين البيانات المحلولة مؤقتًا لتحسين الأداء
-- **راعِ تجربة التنقل**: أضف مؤشرات تحميل لتنفيذ المحلِّلات، لأن التنقل محجوب أثناء جلب البيانات
-- **ضع مهلًا زمنية معقولة**: تجنّب المحلِّلات التي قد تبقى معلّقة بلا نهاية وتحجب التنقل
-- **أمان الأنواع**: استخدم واجهات TypeScript للبيانات المحلولة
+- **استخدم الـ caching**: فكّر في حفظ البيانات المحلولة في الـ cache لتحسين الأداء
+- **راعِ تجربة التنقل**: أضف مؤشرات تحميل لتنفيذ الـ resolvers، لأن التنقل محجوب أثناء جلب البيانات
+- **ضع مهلًا زمنية معقولة**: تجنّب الـ resolvers التي قد تبقى معلّقة بلا نهاية وتحجب التنقل
+- **أمان الأنواع (type safety)**: استخدم واجهات (interface) TypeScript للبيانات المحلولة
 
-## قراءة البيانات المحلولة في المسار الأب داخل محلِّلات الأبناء {#reading-parent-resolved-data-in-child-resolvers}
+## قراءة البيانات المحلولة في الـ route الأب داخل الـ resolvers الأبناء {#reading-parent-resolved-data-in-child-resolvers}
 
-تُنفَّذ المحلِّلات بالتتابع من الأب إلى الابن. فعندما يعرّف المسار الأب محلِّلًا، تكون بياناته المحلولة متاحة لمحلِّلات الأبناء التي تعمل بعده.
+تُنفَّذ الـ resolvers بالتتابع من الأب (parent) إلى الابن (child). فعندما يعرّف الـ route الأب resolver، تكون بياناته المحلولة متاحة للـ resolvers الأبناء التي تعمل بعده.
 
-NOTE: لأن المحلِّلات تُنفَّذ بالتتابع من الأب إلى الابن، يضيف كل مستوى متداخل إلى إجمالي وقت انتظار التنقل (تعاقب طلبات الشبكة، network waterfall). إذا كانت مساراتك الفرعية لا تعتمد على بيانات الأب، ففكّر في [موارد المسارات](/guide/routing/data-fetching-with-resources)، التي تُنفَّذ بالتزامن عبر جميع المسارات.
+NOTE: لأن الـ resolvers تُنفَّذ بالتتابع من الأب إلى الابن، يضيف كل مستوى متداخل (nested) إلى إجمالي وقت انتظار التنقل (الـ network waterfall). إذا كانت الـ routes الأبناء لا تعتمد على بيانات الأب، ففكّر في [الـ route resources](/guide/routing/data-fetching-with-resources)، التي تُنفَّذ في الوقت نفسه (concurrent) عبر جميع الـ routes.
 
 ```ts
 import {inject} from '@angular/core';
@@ -351,6 +351,6 @@ provideRouter([
 ## الخطوات التالية {#next-steps}
 
 <docs-pill-row>
-  <docs-pill href="/guide/routing/data-fetching-with-resources" title="جلب البيانات باستخدام الموارد"/>
-  <docs-pill href="/guide/routing/route-guards" title="التحكم في الوصول إلى المسارات باستخدام الحرّاس"/>
+  <docs-pill href="/guide/routing/data-fetching-with-resources" title="جلب البيانات باستخدام الـ resources"/>
+  <docs-pill href="/guide/routing/route-guards" title="التحكم في الوصول إلى الـ routes باستخدام الـ guards"/>
 </docs-pill-row>

@@ -9,7 +9,7 @@
 
 <docs-card-container>
   <docs-card title="ما هو Angular؟" href="overview">
-  Angular هو إطار عمل تطوير الويب لبناء التطبيقات الحديثة!
+  Angular هو إطار عمل (framework) تطوير الويب لبناء التطبيقات الحديثة!
   </docs-card>
   <docs-card title="خارطة طريق Angular" href="roadmap">
   اقرأ عن خارطة طريق Angular مفتوحة المصدر، بما فيها المشاريع الحالية والمستقبلية والمنجزة.

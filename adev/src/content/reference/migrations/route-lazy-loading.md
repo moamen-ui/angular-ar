@@ -1,8 +1,8 @@
-# الترحيل إلى المسارات ذات التحميل الكسول
+# الـ migration إلى الـ routes التي تُحمَّل بأسلوب lazy
 
-يساعد مخطط التوليد (schematic) هذا المطوّرين على تحويل مسارات (routes) المكوّنات ذات التحميل الفوري إلى مسارات ذات تحميل كسول (lazy loading). ويتيح ذلك لعملية البناء تقسيم حزمة (bundle) الإنتاج إلى أجزاء أصغر، لتفادي حزمة JS كبيرة تضم كل المسارات وتؤثر سلبًا في التحميل الأولي لصفحة التطبيق.
+يساعد الـ schematic هذا المطوّرين على تحويل الـ routes الخاصة بالـ components التي تُحمَّل بأسلوب eager إلى routes تُحمَّل بأسلوب lazy. ويتيح ذلك لعملية البناء تقسيم الـ bundle الخاص بالإنتاج إلى أجزاء أصغر، لتفادي bundle كبير من JS يضم كل الـ routes ويؤثر سلبًا في التحميل الأولي لصفحة التطبيق.
 
-شغّل المخطط بالأمر التالي:
+شغّل الـ schematic بالأمر التالي:
 
 ```shell
 ng generate @angular/core:route-lazy-loading
@@ -10,24 +10,24 @@ ng generate @angular/core:route-lazy-loading
 
 ### خيار الإعداد `path` {#path-config-option}
 
-افتراضيًا، يمرّ الترحيل (migration) على التطبيق بأكمله. وإذا أردت تطبيقه على جزء من الملفات، فيمكنك تمرير الوسيط path كما يلي:
+افتراضيًا، يمرّ الـ migration على التطبيق بأكمله. وإذا أردت تطبيقه على جزء من الملفات، فيمكنك تمرير الوسيط (argument) path كما يلي:
 
 ```shell
 ng generate @angular/core:route-lazy-loading --path src/app/sub-component
 ```
 
-قيمة الوسيط path مسار نسبي داخل المشروع.
+قيمة المعامل (parameter) path مسار نسبي داخل المشروع.
 
 ### كيف يعمل؟ {#how-does-it-work}
 
-سيحاول المخطط العثور على جميع المواضع التي تُعرَّف فيها مسارات التطبيق:
+سيحاول الـ schematic العثور على جميع المواضع التي تُعرَّف فيها الـ routes في التطبيق:
 
 - `RouterModule.forRoot` و`RouterModule.forChild`
 - `Router.resetConfig`
 - `provideRouter`
-- المتغيرات من النوع `Routes` أو `Route[]` (مثل `const routes: Routes = [{...}]`)
+- المتغيرات (variables) من النوع `Routes` أو `Route[]` (مثل `const routes: Routes = [{...}]`)
 
-سيفحص الترحيل جميع المكوّنات في المسارات، ويتحقق مما إذا كانت مستقلة (standalone) وتُحمَّل فورًا، فإن كانت كذلك، حوّلها إلى مسارات ذات تحميل كسول.
+سيفحص الـ migration جميع الـ components في الـ routes، ويتحقق مما إذا كانت من نوع standalone وتُحمَّل بأسلوب eager، فإن كانت كذلك، فسيحوّلها إلى routes تُحمَّل بأسلوب lazy.
 
 #### قبل {#before}
 
@@ -67,4 +67,4 @@ export class AppModule {}
 export class AppModule {}
 ```
 
-سيجمع هذا الترحيل أيضًا معلومات عن جميع المكوّنات المصرَّح عنها في NgModules، ويخرج قائمة بالمسارات التي تستخدمها (مع موقع الملف المقابل). فكّر في جعل تلك المكوّنات مستقلة ثم شغّل هذا الترحيل مرة أخرى. ويمكنك استخدام ترحيل موجود ([انظر](reference/migrations/standalone)) لتحويل تلك المكوّنات إلى مكوّنات مستقلة.
+سيجمع هذا الـ migration أيضًا معلومات عن جميع الـ components المصرَّح عنها في NgModules، ويخرج قائمة بالـ routes التي تستخدمها (مع موقع الملف المقابل). فكّر في جعل تلك الـ components من نوع standalone ثم شغّل هذا الـ migration مرة أخرى. ويمكنك استخدام migration موجود ([انظر](reference/migrations/standalone)) لتحويل تلك الـ components إلى components من نوع standalone.

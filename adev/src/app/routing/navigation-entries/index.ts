@@ -49,28 +49,28 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             contentPath: 'introduction/essentials/overview',
           },
           {
-            label: 'التركيب باستخدام المكوّنات',
+            label: 'الـ components',
             path: 'essentials/components',
             contentPath: 'introduction/essentials/components',
           },
           {
-            label: 'التفاعلية باستخدام الإشارات',
+            label: 'الـ signals',
             path: 'essentials/signals',
             contentPath: 'introduction/essentials/signals',
           },
           {
-            label: 'الواجهات الديناميكية باستخدام القوالب',
+            label: 'الـ templates',
             path: 'essentials/templates',
             contentPath: 'introduction/essentials/templates',
           },
           {
-            label: 'النماذج باستخدام الإشارات',
+            label: 'النماذج باستخدام الـ signals',
             path: 'essentials/signal-forms',
             contentPath: 'introduction/essentials/signal-forms',
             status: 'new',
           },
           {
-            label: 'التصميم المعياري باستخدام حقن التبعيات',
+            label: 'الـ dependency injection',
             path: 'essentials/dependency-injection',
             contentPath: 'introduction/essentials/dependency-injection',
           },
@@ -91,7 +91,7 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
     label: 'أدلة متعمقة',
     children: [
       {
-        label: 'الإشارات',
+        label: 'الـ signals',
         status: 'updated',
         children: [
           {
@@ -105,18 +105,18 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             contentPath: 'guide/signals/linked-signal',
           },
           {
-            label: 'التفاعلية غير المتزامنة باستخدام الموارد',
+            label: 'التفاعلية غير المتزامنة باستخدام الـ resources',
             path: 'guide/signals/resource',
             contentPath: 'guide/signals/resource',
           },
           {
-            label: 'الإشارات المؤخَّرة باستخدام debounced',
+            label: 'تأخير تحديثات الـ signals باستخدام debounced',
             path: 'guide/signals/debounced',
             contentPath: 'guide/signals/debounced',
             status: 'new',
           },
           {
-            label: 'التأثيرات للواجهات غير التفاعلية',
+            label: 'الـ effects',
             path: 'guide/signals/effect',
             contentPath: 'guide/signals/effect',
             status: 'new',
@@ -124,15 +124,15 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
         ],
       },
       {
-        label: 'المكوّنات',
+        label: 'الـ components',
         children: [
           {
-            label: 'بنية المكوّن',
+            label: 'بنية الـ component',
             path: 'guide/components',
             contentPath: 'guide/components/anatomy-of-components',
           },
           {
-            label: 'المحدِّدات',
+            label: 'الـ selectors',
             path: 'guide/components/selectors',
             contentPath: 'guide/components/selectors',
           },
@@ -142,22 +142,22 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             contentPath: 'guide/components/styling',
           },
           {
-            label: 'استقبال البيانات بخصائص المُدخلات',
+            label: 'استقبال البيانات بخصائص الـ input',
             path: 'guide/components/inputs',
             contentPath: 'guide/components/inputs',
           },
           {
-            label: 'الأحداث المخصصة باستخدام المُخرجات',
+            label: 'الأحداث المخصصة باستخدام الـ outputs',
             path: 'guide/components/outputs',
             contentPath: 'guide/components/outputs',
           },
           {
-            label: 'إسقاط المحتوى باستخدام ng-content',
+            label: 'الـ content projection باستخدام ng-content',
             path: 'guide/components/content-projection',
             contentPath: 'guide/components/content-projection',
           },
           {
-            label: 'العناصر المضيفة',
+            label: 'الـ host elements',
             path: 'guide/components/host-elements',
             contentPath: 'guide/components/host-elements',
           },
@@ -167,12 +167,12 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             contentPath: 'guide/components/lifecycle',
           },
           {
-            label: 'الرجوع إلى أبناء المكوّن باستخدام الاستعلامات',
+            label: 'الرجوع إلى الـ components الأبناء باستخدام الـ queries',
             path: 'guide/components/queries',
             contentPath: 'guide/components/queries',
           },
           {
-            label: 'استخدام واجهات DOM البرمجية',
+            label: 'استخدام الـ DOM APIs',
             path: 'guide/components/dom-apis',
             contentPath: 'guide/components/dom-apis',
           },
@@ -182,7 +182,7 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             contentPath: 'guide/components/inheritance',
           },
           {
-            label: 'عرض المكوّنات برمجيًا',
+            label: 'عرض الـ components برمجيًا',
             path: 'guide/components/programmatic-rendering',
             contentPath: 'guide/components/programmatic-rendering',
           },
@@ -192,14 +192,14 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             contentPath: 'guide/components/advanced-configuration',
           },
           {
-            label: 'عناصر مخصصة (Custom Elements)',
+            label: 'نظرة عامة على عناصر Angular',
             path: 'guide/elements',
             contentPath: 'guide/elements',
           },
         ],
       },
       {
-        label: 'القوالب',
+        label: 'الـ templates',
         children: [
           {
             label: 'نظرة عامة',
@@ -217,27 +217,27 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             contentPath: 'guide/templates/event-listeners',
           },
           {
-            label: 'الربط ثنائي الاتجاه',
+            label: 'الـ two-way binding',
             path: 'guide/templates/two-way-binding',
             contentPath: 'guide/templates/two-way-binding',
           },
           {
-            label: 'التحكم في التدفق',
+            label: 'الـ control flow',
             path: 'guide/templates/control-flow',
             contentPath: 'guide/templates/control-flow',
           },
           {
-            label: 'الأنابيب',
+            label: 'الـ pipes',
             path: 'guide/templates/pipes',
             contentPath: 'guide/templates/pipes',
           },
           {
-            label: 'إسقاط المحتوى الفرعي باستخدام ng-content',
+            label: 'عرض الـ templates القادمة من الـ component الأب باستخدام ng-content',
             path: 'guide/templates/ng-content',
             contentPath: 'guide/templates/ng-content',
           },
           {
-            label: 'إنشاء مقاطع القوالب باستخدام ng-template',
+            label: 'إنشاء مقاطع الـ template باستخدام ng-template',
             path: 'guide/templates/ng-template',
             contentPath: 'guide/templates/ng-template',
           },
@@ -247,7 +247,7 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             contentPath: 'guide/templates/ng-container',
           },
           {
-            label: 'المتغيّرات في القوالب',
+            label: 'المتغيّرات في الـ templates',
             path: 'guide/templates/variables',
             contentPath: 'guide/templates/variables',
           },
@@ -268,14 +268,14 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             contentPath: 'guide/templates/expression-syntax',
           },
           {
-            label: 'المسافات البيضاء في القوالب',
+            label: 'المسافات البيضاء في الـ templates',
             path: 'guide/templates/whitespace',
             contentPath: 'guide/templates/whitespace',
           },
         ],
       },
       {
-        label: 'الموجّهات',
+        label: 'الـ directives',
         children: [
           {
             label: 'نظرة عامة',
@@ -283,17 +283,17 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             contentPath: 'guide/directives/overview',
           },
           {
-            label: 'موجّهات السمة',
+            label: 'الـ attribute directives',
             path: 'guide/directives/attribute-directives',
             contentPath: 'guide/directives/attribute-directives',
           },
           {
-            label: 'الموجّهات البنيوية',
+            label: 'الـ structural directives',
             path: 'guide/directives/structural-directives',
             contentPath: 'guide/directives/structural-directives',
           },
           {
-            label: 'واجهة تركيب الموجّهات البرمجية',
+            label: 'الـ directive composition API',
             path: 'guide/directives/directive-composition-api',
             contentPath: 'guide/directives/directive-composition-api',
           },
@@ -305,7 +305,7 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
         ],
       },
       {
-        label: 'حقن التبعيات',
+        label: 'الـ dependency injection',
         status: 'updated',
         children: [
           {
@@ -314,43 +314,43 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             contentPath: 'guide/di/overview',
           },
           {
-            label: 'إنشاء الخدمات واستخدامها',
+            label: 'إنشاء الـ services واستخدامها',
             path: 'guide/di/creating-and-using-services',
             contentPath: 'guide/di/creating-and-using-services',
           },
           {
-            label: 'التحميل الكسول للخدمات',
+            label: 'الـ lazy loading للـ services',
             path: 'guide/di/lazy-loading-services',
             contentPath: 'guide/di/lazy-loading-services',
             status: 'new',
           },
           {
-            label: 'تعريف مزوّدات التبعيات',
+            label: 'تعريف الـ providers الخاصة بالـ dependencies',
             path: 'guide/di/defining-dependency-providers',
             contentPath: 'guide/di/defining-dependency-providers',
           },
           {
-            label: 'سياق الحقن',
+            label: 'الـ injection context',
             path: 'guide/di/dependency-injection-context',
             contentPath: 'guide/di/dependency-injection-context',
           },
           {
-            label: 'الحاقنات الهرمية',
+            label: 'الـ injectors الهرمية',
             path: 'guide/di/hierarchical-dependency-injection',
             contentPath: 'guide/di/hierarchical-dependency-injection',
           },
           {
-            label: 'تحسين رموز الحقن',
+            label: 'تحسين حجم تطبيق العميل باستخدام الـ lightweight injection tokens',
             path: 'guide/di/lightweight-injection-tokens',
             contentPath: 'guide/di/lightweight-injection-tokens',
           },
           {
-            label: 'حقن التبعيات عمليًا',
+            label: 'الـ dependency injection عمليًا',
             path: 'guide/di/di-in-action',
             contentPath: 'guide/di/di-in-action',
           },
           {
-            label: 'تصحيح أخطاء حقن التبعيات واستكشافها',
+            label: 'تصحيح أخطاء الـ dependency injection واستكشاف أخطائه وإصلاحها',
             path: 'guide/di/debugging-and-troubleshooting-di',
             contentPath: 'guide/di/debugging-and-troubleshooting-di',
             status: 'new',
@@ -358,7 +358,7 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
         ],
       },
       {
-        label: 'التوجيه',
+        label: 'الـ routing',
         status: 'updated',
         children: [
           {
@@ -367,47 +367,47 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             contentPath: 'guide/routing/overview',
           },
           {
-            label: 'تعريف المسارات',
+            label: 'تعريف الـ routes',
             path: 'guide/routing/define-routes',
             contentPath: 'guide/routing/define-routes',
           },
           {
-            label: 'استراتيجيات تحميل المسارات',
+            label: 'استراتيجيات تحميل الـ routes',
             path: 'guide/routing/loading-strategies',
             contentPath: 'guide/routing/loading-strategies',
           },
           {
-            label: 'عرض المسارات باستخدام المنافذ',
+            label: 'عرض الـ routes باستخدام الـ outlets',
             path: 'guide/routing/show-routes-with-outlets',
             contentPath: 'guide/routing/show-routes-with-outlets',
           },
           {
-            label: 'الانتقال إلى المسارات',
+            label: 'الانتقال إلى الـ routes',
             path: 'guide/routing/navigate-to-routes',
             contentPath: 'guide/routing/navigate-to-routes',
           },
           {
-            label: 'قراءة حالة المسار',
+            label: 'قراءة حالة الـ route',
             path: 'guide/routing/read-route-state',
             contentPath: 'guide/routing/read-route-state',
           },
           {
-            label: 'إعادة توجيه المسارات',
+            label: 'عمل redirect للـ routes',
             path: 'guide/routing/redirecting-routes',
             contentPath: 'guide/routing/redirecting-routes',
           },
           {
-            label: 'التحكم في الوصول إلى المسارات باستخدام الحرّاس',
+            label: 'التحكم في الوصول إلى الـ routes باستخدام الـ guards',
             path: 'guide/routing/route-guards',
             contentPath: 'guide/routing/route-guards',
           },
           {
-            label: 'محلِّلات بيانات المسارات',
+            label: 'الـ data resolvers',
             path: 'guide/routing/data-resolvers',
             contentPath: 'guide/routing/data-resolvers',
           },
           {
-            label: 'جلب البيانات باستخدام الموارد',
+            label: 'جلب البيانات باستخدام الـ resources',
             path: 'guide/routing/data-fetching-with-resources',
             contentPath: 'guide/routing/data-fetching-with-resources',
             status: 'new',
@@ -424,17 +424,17 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             contentPath: 'guide/routing/lifecycle-and-events',
           },
           {
-            label: 'اختبار التوجيه والتنقل',
+            label: 'اختبار الـ routing والتنقل',
             path: 'guide/routing/testing',
             contentPath: 'guide/routing/testing',
           },
           {
-            label: 'مهام توجيه أخرى',
+            label: 'مهام الـ routing الشائعة الأخرى',
             path: 'guide/routing/common-router-tasks',
             contentPath: 'guide/routing/common-router-tasks',
           },
           {
-            label: 'إنشاء مطابقات مسارات مخصصة',
+            label: 'إنشاء مطابقات مخصصة للـ routes',
             path: 'guide/routing/routing-with-urlmatcher',
             contentPath: 'guide/routing/routing-with-urlmatcher',
           },
@@ -444,17 +444,17 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             contentPath: 'guide/routing/rendering-strategies',
           },
           {
-            label: 'تخصيص سلوك المسارات',
+            label: 'تخصيص سلوك الـ routes',
             path: 'guide/routing/customizing-route-behavior',
             contentPath: 'guide/routing/customizing-route-behavior',
           },
           {
-            label: 'مرجع الموجِّه',
+            label: 'مرجع الـ router',
             path: 'guide/routing/router-reference',
             contentPath: 'guide/routing/router-reference',
           },
           {
-            label: 'حركات الانتقال بين المسارات',
+            label: 'الرسوم المتحركة للانتقال بين الـ routes',
             path: 'guide/routing/route-transition-animations',
             contentPath: 'guide/routing/route-transition-animations',
           },
@@ -466,7 +466,7 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
         preserveOtherCategoryOrder: true,
         categoriesStatus: [
           {
-            'نماذج الإشارات': 'new',
+            'النماذج باستخدام الـ signals': 'new',
           },
         ],
         children: [
@@ -480,138 +480,138 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             label: 'نظرة عامة',
             path: 'guide/forms/signals/overview',
             contentPath: 'guide/forms/signals/overview',
-            category: 'نماذج الإشارات',
+            category: 'النماذج باستخدام الـ signals',
           },
           {
-            label: 'نماذج البيانات',
+            label: 'الـ form models',
             path: 'guide/forms/signals/models',
             contentPath: 'guide/forms/signals/models',
-            category: 'نماذج الإشارات',
+            category: 'النماذج باستخدام الـ signals',
           },
           {
-            label: 'تصميم نموذج البيانات',
+            label: 'تصميم الـ form model',
             path: 'guide/forms/signals/model-design',
             contentPath: 'guide/forms/signals/designing-your-form-model',
-            category: 'نماذج الإشارات',
+            category: 'النماذج باستخدام الـ signals',
           },
           {
             label: 'إدارة حالة الحقل',
             path: 'guide/forms/signals/field-state-management',
             contentPath: 'guide/forms/signals/field-state-management',
-            category: 'نماذج الإشارات',
+            category: 'النماذج باستخدام الـ signals',
           },
           {
             label: 'التحقق',
             path: 'guide/forms/signals/validation',
             contentPath: 'guide/forms/signals/validation',
-            category: 'نماذج الإشارات',
+            category: 'النماذج باستخدام الـ signals',
           },
           {
             label: 'منطق النموذج',
             path: 'guide/forms/signals/form-logic',
             contentPath: 'guide/forms/signals/form-logic',
-            category: 'نماذج الإشارات',
+            category: 'النماذج باستخدام الـ signals',
           },
           {
             label: 'المنطق عبر الحقول',
             path: 'guide/forms/signals/cross-field-logic',
             contentPath: 'guide/forms/signals/cross-field-logic',
-            category: 'نماذج الإشارات',
+            category: 'النماذج باستخدام الـ signals',
           },
           {
             label: 'إرسال النموذج',
             path: 'guide/forms/signals/form-submission',
             contentPath: 'guide/forms/signals/form-submission',
-            category: 'نماذج الإشارات',
+            category: 'النماذج باستخدام الـ signals',
           },
           {
-            label: 'المخططات',
+            label: 'الـ schemas',
             path: 'guide/forms/signals/schemas',
             contentPath: 'guide/forms/signals/schemas',
-            category: 'نماذج الإشارات',
+            category: 'النماذج باستخدام الـ signals',
           },
           {
-            label: 'البيانات الوصفية للحقل',
+            label: 'الـ metadata للحقل',
             path: 'guide/forms/signals/field-metadata',
             contentPath: 'guide/forms/signals/field-metadata',
-            category: 'نماذج الإشارات',
+            category: 'النماذج باستخدام الـ signals',
           },
           {
             label: 'العمليات غير المتزامنة',
             path: 'guide/forms/signals/async-operations',
             contentPath: 'guide/forms/signals/async-operations',
-            category: 'نماذج الإشارات',
+            category: 'النماذج باستخدام الـ signals',
           },
           {
             label: 'النماذج الديناميكية باستخدام JSON',
             path: 'guide/forms/signals/dynamic-forms-with-json',
             contentPath: 'guide/forms/signals/dynamic-forms-with-json',
-            category: 'نماذج الإشارات',
+            category: 'النماذج باستخدام الـ signals',
           },
           {
-            label: 'عناصر التحكم المخصصة',
+            label: 'الـ controls المخصصة',
             path: 'guide/forms/signals/custom-controls',
             contentPath: 'guide/forms/signals/custom-controls',
-            category: 'نماذج الإشارات',
+            category: 'النماذج باستخدام الـ signals',
           },
           {
             label: 'الاختبار',
             path: 'guide/forms/signals/testing',
             contentPath: 'guide/forms/signals/testing',
-            category: 'نماذج الإشارات',
+            category: 'النماذج باستخدام الـ signals',
           },
           {
             label: 'المقارنة مع أساليب النماذج الأخرى',
             path: 'guide/forms/signals/comparison',
             contentPath: 'guide/forms/signals/comparison',
-            category: 'نماذج الإشارات',
+            category: 'النماذج باستخدام الـ signals',
           },
           {
-            label: 'الترحيل من النماذج التفاعلية',
+            label: 'الانتقال بالنماذج الحالية إلى Signal Forms',
             path: 'guide/forms/signals/migration',
             contentPath: 'guide/forms/signals/migration',
-            category: 'نماذج الإشارات',
+            category: 'النماذج باستخدام الـ signals',
           },
           {
-            label: 'النماذج التفاعلية',
+            label: 'الـ reactive forms',
             path: 'guide/forms/reactive-forms',
             contentPath: 'guide/forms/reactive-forms',
-            category: 'النماذج التفاعلية',
+            category: 'الـ reactive forms',
           },
           {
-            label: 'النماذج التفاعلية محددة الأنواع',
+            label: 'النماذج محددة الأنواع',
             path: 'guide/forms/typed-forms',
             contentPath: 'guide/forms/typed-forms',
-            category: 'النماذج التفاعلية',
+            category: 'الـ reactive forms',
           },
           {
-            label: 'النماذج المعتمدة على القالب',
+            label: 'بناء template-driven form',
             path: 'guide/forms/template-driven-forms',
             contentPath: 'guide/forms/template-driven-forms',
-            category: 'النماذج المعتمدة على القالب',
+            category: 'الـ template-driven forms',
           },
           {
             label: 'التحقق من مدخلات النماذج',
             path: 'guide/forms/form-validation',
             contentPath: 'guide/forms/form-validation',
-            category: 'النماذج التفاعلية',
+            category: 'الـ reactive forms',
           },
           {
             label: 'التحقق من مدخلات النماذج',
             path: 'guide/forms/form-validation',
             contentPath: 'guide/forms/form-validation',
-            category: 'النماذج المعتمدة على القالب',
+            category: 'الـ template-driven forms',
           },
           {
             label: 'بناء النماذج الديناميكية',
             path: 'guide/forms/dynamic-forms',
             contentPath: 'guide/forms/dynamic-forms',
-            category: 'النماذج التفاعلية',
+            category: 'الـ reactive forms',
           },
         ],
       },
       {
-        label: 'عميل HTTP',
+        label: 'الـ HTTP client',
         children: [
           {
             label: 'نظرة عامة',
@@ -634,7 +634,7 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             contentPath: 'guide/http/http-resource',
           },
           {
-            label: 'اعتراض الطلبات والاستجابات',
+            label: 'الـ interceptors',
             path: 'guide/http/interceptors',
             contentPath: 'guide/http/interceptors',
           },
@@ -646,7 +646,7 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
         ],
       },
       {
-        label: 'العرض من جهة الخادم والعرض الهجين',
+        label: 'الـ server-side rendering والـ hybrid rendering',
         children: [
           {
             label: 'نظرة عامة',
@@ -654,17 +654,17 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             contentPath: 'guide/performance/overview',
           },
           {
-            label: 'العرض من جهة الخادم والعرض الهجين',
+            label: 'الـ server-side rendering والـ hybrid rendering',
             path: 'guide/ssr',
             contentPath: 'guide/ssr',
           },
           {
-            label: 'الترطيب (hydration)',
+            label: 'الـ hydration',
             path: 'guide/hydration',
             contentPath: 'guide/hydration',
           },
           {
-            label: 'الترطيب التدريجي',
+            label: 'الـ incremental hydration',
             path: 'guide/incremental-hydration',
             contentPath: 'guide/incremental-hydration',
           },
@@ -679,32 +679,32 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             contentPath: 'guide/testing/overview',
           },
           {
-            label: 'أساسيات اختبار المكوّنات',
+            label: 'أساسيات اختبار الـ components',
             path: 'guide/testing/components-basics',
             contentPath: 'guide/testing/components-basics',
           },
           {
-            label: 'سيناريوهات اختبار المكوّنات',
+            label: 'سيناريوهات اختبار الـ components',
             path: 'guide/testing/components-scenarios',
             contentPath: 'guide/testing/components-scenarios',
           },
           {
-            label: 'اختبار الخدمات',
+            label: 'اختبار الـ services',
             path: 'guide/testing/services',
             contentPath: 'guide/testing/services',
           },
           {
-            label: 'اختبار موجّهات السمة',
+            label: 'اختبار الـ attribute directives',
             path: 'guide/testing/attribute-directives',
             contentPath: 'guide/testing/attribute-directives',
           },
           {
-            label: 'اختبار الأنابيب',
+            label: 'اختبار الـ pipes',
             path: 'guide/testing/pipes',
             contentPath: 'guide/testing/pipes',
           },
           {
-            label: 'اختبار التوجيه والتنقل',
+            label: 'اختبار الـ routing والتنقل',
             path: 'guide/routing/testing',
             contentPath: 'guide/routing/testing',
             status: 'new',
@@ -721,32 +721,32 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             contentPath: 'guide/testing/code-coverage',
           },
           {
-            label: 'واجهات الاختبار البرمجية المساعدة',
+            label: 'الـ APIs المساعدة للاختبار',
             path: 'guide/testing/utility-apis',
             contentPath: 'guide/testing/utility-apis',
           },
           {
-            label: 'نظرة عامة على أدوات تسخير المكوّنات',
+            label: 'نظرة عامة على الـ component harnesses',
             path: 'guide/testing/component-harnesses-overview',
             contentPath: 'guide/testing/component-harnesses-overview',
           },
           {
-            label: 'استخدام أدوات تسخير المكوّنات في الاختبارات',
+            label: 'استخدام الـ component harnesses في الاختبارات',
             path: 'guide/testing/using-component-harnesses',
             contentPath: 'guide/testing/using-component-harnesses',
           },
           {
-            label: 'إنشاء أدوات تسخير الاختبار لمكوّناتك',
+            label: 'إنشاء harnesses للـ components',
             path: 'guide/testing/creating-component-harnesses',
             contentPath: 'guide/testing/creating-component-harnesses',
           },
           {
-            label: 'إضافة دعم أدوات التسخير لبيئات اختبار إضافية',
+            label: 'إضافة دعم الـ harnesses لبيئات اختبار إضافية',
             path: 'guide/testing/component-harnesses-testing-environments',
             contentPath: 'guide/testing/component-harnesses-testing-environments',
           },
           {
-            label: 'الترحيل من Karma إلى Vitest',
+            label: 'الانتقال من Karma إلى Vitest',
             path: 'guide/testing/migrating-to-vitest',
             contentPath: 'guide/testing/migrating-to-vitest',
           },
@@ -772,62 +772,62 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             contentPath: 'guide/aria/overview',
           },
           {
-            label: 'الأكورديون',
+            label: 'الـ accordion',
             path: 'guide/aria/accordion',
             contentPath: 'guide/aria/accordion',
           },
           {
-            label: 'الإكمال التلقائي (Autocomplete)',
+            label: 'الـ autocomplete',
             path: 'guide/aria/autocomplete',
             contentPath: 'guide/aria/autocomplete',
           },
           {
-            label: 'مربع التحرير والسرد (Combobox)',
+            label: 'الـ combobox',
             path: 'guide/aria/combobox',
             contentPath: 'guide/aria/combobox',
           },
           {
-            label: 'الشبكة (Grid)',
+            label: 'الـ grid',
             path: 'guide/aria/grid',
             contentPath: 'guide/aria/grid',
           },
           {
-            label: 'صندوق القائمة (Listbox)',
+            label: 'الـ listbox',
             path: 'guide/aria/listbox',
             contentPath: 'guide/aria/listbox',
           },
           {
-            label: 'القائمة',
+            label: 'الـ menu',
             path: 'guide/aria/menu',
             contentPath: 'guide/aria/menu',
           },
           {
-            label: 'شريط القوائم',
+            label: 'الـ menubar',
             path: 'guide/aria/menubar',
             contentPath: 'guide/aria/menubar',
           },
           {
-            label: 'الاختيار المتعدد (Multiselect)',
+            label: 'الـ multiselect',
             path: 'guide/aria/multiselect',
             contentPath: 'guide/aria/multiselect',
           },
           {
-            label: 'قائمة الاختيار',
+            label: 'الـ select',
             path: 'guide/aria/select',
             contentPath: 'guide/aria/select',
           },
           {
-            label: 'علامات التبويب (Tabs)',
+            label: 'الـ tabs',
             path: 'guide/aria/tabs',
             contentPath: 'guide/aria/tabs',
           },
           {
-            label: 'شريط الأدوات (Toolbar)',
+            label: 'الـ toolbar',
             path: 'guide/aria/toolbar',
             contentPath: 'guide/aria/toolbar',
           },
           {
-            label: 'الشجرة (Tree)',
+            label: 'الـ tree',
             path: 'guide/aria/tree',
             contentPath: 'guide/aria/tree',
           },
@@ -842,7 +842,7 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             contentPath: 'guide/i18n/overview',
           },
           {
-            label: 'إضافة حزمة localize',
+            label: 'إضافة الـ localize package',
             path: 'guide/i18n/add-package',
             contentPath: 'guide/i18n/add-package',
           },
@@ -857,7 +857,7 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             contentPath: 'guide/i18n/format-data-locale',
           },
           {
-            label: 'إعداد المكوّن للترجمة',
+            label: 'إعداد الـ component للترجمة',
             path: 'guide/i18n/prepare',
             contentPath: 'guide/i18n/prepare',
           },
@@ -907,7 +907,7 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             contentPath: 'guide/animations/css',
           },
           {
-            label: 'حركات الانتقال بين المسارات',
+            label: 'الرسوم المتحركة للانتقال بين الـ routes',
             path: 'guide/routing/route-transition-animations',
             contentPath: 'guide/routing/route-transition-animations',
             isCrossReferenced: true,
@@ -995,12 +995,12 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             contentPath: 'tools/cli/deployment',
           },
           {
-            label: 'الاختبار من طرف إلى طرف',
+            label: 'الاختبار الشامل',
             path: 'tools/cli/end-to-end',
             contentPath: 'tools/cli/end-to-end',
           },
           {
-            label: 'الترحيل إلى نظام البناء الجديد',
+            label: 'نظام بناء تطبيقات Angular',
             path: 'tools/cli/build-system-migration',
             contentPath: 'tools/cli/build-system-migration',
           },
@@ -1015,32 +1015,32 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             contentPath: 'tools/cli/cli-builder',
           },
           {
-            label: 'توليد الشيفرة باستخدام مخططات التوليد',
+            label: 'توليد الشيفرة باستخدام الـ schematics',
             path: 'tools/cli/schematics',
             contentPath: 'tools/cli/schematics',
           },
           {
-            label: 'تأليف مخططات التوليد',
+            label: 'تأليف الـ schematics',
             path: 'tools/cli/schematics-authoring',
             contentPath: 'tools/cli/schematics-authoring',
           },
           {
-            label: 'مخططات التوليد للمكتبات',
+            label: 'الـ schematics للمكتبات',
             path: 'tools/cli/schematics-for-libraries',
             contentPath: 'tools/cli/schematics-for-libraries',
           },
           {
-            label: 'فحص أنواع القوالب',
+            label: 'فحص أنواع الـ templates',
             path: 'tools/cli/template-typecheck',
             contentPath: 'tools/cli/template-typecheck',
           },
           {
-            label: 'الترجمة المسبقة (AOT)',
+            label: 'الترجمة البرمجية المسبقة AOT',
             path: 'tools/cli/aot-compiler',
             contentPath: 'tools/cli/aot-compiler',
           },
           {
-            label: 'أخطاء البيانات الوصفية في AOT',
+            label: 'أخطاء الـ metadata في AOT',
             path: 'tools/cli/aot-metadata-errors',
             contentPath: 'tools/cli/aot-metadata-errors',
           },
@@ -1065,7 +1065,7 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             contentPath: 'tools/libraries/using-libraries',
           },
           {
-            label: 'صيغة حزم Angular',
+            label: 'صيغة الـ package في Angular',
             path: 'tools/libraries/angular-package-format',
             contentPath: 'tools/libraries/angular-package-format',
           },
@@ -1080,34 +1080,34 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             contentPath: 'tools/devtools/overview',
           },
           {
-            label: 'المكوّنات',
+            label: 'الـ components',
             path: 'tools/devtools/component',
             contentPath: 'tools/devtools/component',
           },
           {
-            label: 'المحلِّل (Profiler)',
+            label: 'الـ Profiler',
             path: 'tools/devtools/profiler',
             contentPath: 'tools/devtools/profiler',
           },
           {
-            label: 'الحاقنات',
+            label: 'الـ injectors',
             path: 'tools/devtools/injectors',
             contentPath: 'tools/devtools/injectors',
           },
           {
-            label: 'الإشارات',
+            label: 'الـ signals',
             path: 'tools/devtools/signals',
             contentPath: 'tools/devtools/signals',
           },
           {
-            label: 'شجرة الموجِّه',
+            label: 'شجرة الـ router',
             path: 'tools/devtools/router',
             contentPath: 'tools/devtools/router',
           },
         ],
       },
       {
-        label: 'خدمة اللغة',
+        label: 'Angular Language Service',
         path: 'tools/language-service',
         contentPath: 'tools/language-service',
       },
@@ -1148,7 +1148,7 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
 
           // Loading Performance
           {
-            label: 'المسارات ذات التحميل الكسول',
+            label: 'استراتيجيات تحميل الـ routes',
             path: 'best-practices/performance/lazy-loaded-routes',
             contentPath: 'guide/routing/loading-strategies',
             category: 'أداء التحميل',
@@ -1160,7 +1160,7 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             category: 'أداء التحميل',
           },
           {
-            label: 'التحميل الكسول للخدمات',
+            label: 'الـ lazy loading للـ services',
             path: 'best-practices/performance/lazy-loading-services',
             contentPath: 'guide/di/lazy-loading-services',
             category: 'أداء التحميل',
@@ -1172,7 +1172,7 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             category: 'أداء التحميل',
           },
           {
-            label: 'العرض من جهة الخادم',
+            label: 'الـ server-side rendering والـ hybrid rendering',
             path: 'best-practices/performance/ssr',
             contentPath: 'guide/ssr',
             category: 'أداء التحميل',
@@ -1186,7 +1186,7 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             category: 'الأداء وقت التشغيل',
           },
           {
-            label: 'من دون Zone.js (Zoneless)',
+            label: 'الـ zoneless من دون Zone.js',
             path: 'guide/zoneless',
             contentPath: 'guide/zoneless',
             category: 'الأداء وقت التشغيل',
@@ -1198,13 +1198,13 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             category: 'الأداء وقت التشغيل',
           },
           {
-            label: 'تخطي الأشجار الفرعية للمكوّنات',
+            label: 'تخطي الأشجار الفرعية للـ components',
             path: 'best-practices/skipping-subtrees',
             contentPath: 'best-practices/runtime-performance/skipping-subtrees',
             category: 'الأداء وقت التشغيل',
           },
           {
-            label: 'تلوّث المنطقة (Zone)',
+            label: 'معالجة تلوّث المنطقة',
             path: 'best-practices/zone-pollution',
             contentPath: 'best-practices/runtime-performance/zone-pollution',
             category: 'الأداء وقت التشغيل',
@@ -1258,7 +1258,7 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             contentPath: 'guide/animations/overview',
           },
           {
-            label: 'الانتقالات والمشغِّلات',
+            label: 'انتقالات الرسوم المتحركة والـ triggers',
             path: 'guide/legacy-animations/transition-and-triggers',
             contentPath: 'guide/animations/transition-and-triggers',
           },
@@ -1273,7 +1273,7 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             contentPath: 'guide/animations/reusable-animations',
           },
           {
-            label: 'الترحيل إلى رسوم CSS الأصلية',
+            label: 'الانتقال من الـ package الخاص بالرسوم المتحركة في Angular',
             path: 'guide/animations/migration',
             contentPath: 'guide/animations/migration',
           },
@@ -1283,24 +1283,24 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
         label: 'استخدام RxJS مع Angular',
         children: [
           {
-            label: 'التوافق مع الإشارات',
+            label: 'التكامل بين RxJS والـ signals في Angular',
             path: 'ecosystem/rxjs-interop',
             contentPath: 'ecosystem/rxjs-interop/signals-interop',
           },
           {
-            label: 'التوافق مع مُخرجات المكوّنات',
+            label: 'التكامل بين RxJS والـ outputs الخاصة بالـ components والـ directives',
             path: 'ecosystem/rxjs-interop/output-interop',
             contentPath: 'ecosystem/rxjs-interop/output-interop',
           },
           {
-            label: 'إلغاء الاشتراك باستخدام takeUntilDestroyed',
+            label: 'إلغاء الـ subscription باستخدام takeUntilDestroyed',
             path: 'ecosystem/rxjs-interop/take-until-destroyed',
             contentPath: 'ecosystem/rxjs-interop/take-until-destroyed',
           },
         ],
       },
       {
-        label: 'عمّال الخدمة وتطبيقات PWA',
+        label: 'الـ service workers وتطبيقات PWA',
         children: [
           {
             label: 'نظرة عامة',
@@ -1313,17 +1313,17 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             contentPath: 'ecosystem/service-workers/getting-started',
           },
           {
-            label: 'سكربتات عامل الخدمة المخصصة',
+            label: 'سكربتات الـ service worker المخصصة',
             path: 'ecosystem/service-workers/custom-service-worker-scripts',
             contentPath: 'ecosystem/service-workers/custom-service-worker-scripts',
           },
           {
-            label: 'ملف الإعداد',
+            label: 'ملف إعداد الـ service worker',
             path: 'ecosystem/service-workers/config',
             contentPath: 'ecosystem/service-workers/config',
           },
           {
-            label: 'التواصل مع عامل الخدمة',
+            label: 'التواصل مع الـ service worker',
             path: 'ecosystem/service-workers/communications',
             contentPath: 'ecosystem/service-workers/communications',
           },
@@ -1333,7 +1333,7 @@ export const DOCS_SUB_NAVIGATION_DATA: NavigationItem[] = [
             contentPath: 'ecosystem/service-workers/push-notifications',
           },
           {
-            label: 'عمليات التطوير (DevOps) لعامل الخدمة',
+            label: 'عمليات DevOps للـ service worker',
             path: 'ecosystem/service-workers/devops',
             contentPath: 'ecosystem/service-workers/devops',
           },
@@ -1421,11 +1421,16 @@ export const REFERENCE_SUB_NAVIGATION_DATA: NavigationItem[] = [
     contentPath: 'reference/roadmap',
   },
   {
+    label: 'المصطلحات',
+    path: 'reference/glossary',
+    contentPath: 'reference/glossary',
+  },
+  {
     label: 'شارك في المشروع',
     path: 'https://github.com/angular/angular/blob/main/CONTRIBUTING.md',
   },
   {
-    label: 'مرجع الواجهة البرمجية',
+    label: 'مرجع الـ API',
     preserveOtherCategoryOrder: true,
     children: [
       {
@@ -1436,7 +1441,7 @@ export const REFERENCE_SUB_NAVIGATION_DATA: NavigationItem[] = [
     ],
   },
   {
-    label: 'مرجع CLI',
+    label: 'مرجع الـ CLI',
     children: [
       {
         label: 'نظرة عامة',
@@ -1694,7 +1699,7 @@ export const REFERENCE_SUB_NAVIGATION_DATA: NavigationItem[] = [
         contentPath: 'reference/configs/file-structure',
       },
       {
-        label: 'إعداد مساحة العمل',
+        label: 'إعداد الـ workspace',
         path: 'reference/configs/workspace-config',
         contentPath: 'reference/configs/workspace-config',
       },
@@ -1704,14 +1709,14 @@ export const REFERENCE_SUB_NAVIGATION_DATA: NavigationItem[] = [
         contentPath: 'reference/configs/angular-compiler-options',
       },
       {
-        label: 'تبعيات npm',
+        label: 'الـ dependencies الخاصة بـ npm',
         path: 'reference/configs/npm-packages',
         contentPath: 'reference/configs/npm-packages',
       },
     ],
   },
   {
-    label: 'الترحيل',
+    label: 'الـ migrations',
     children: [
       {
         label: 'نظرة عامة',
@@ -1719,12 +1724,12 @@ export const REFERENCE_SUB_NAVIGATION_DATA: NavigationItem[] = [
         contentPath: 'reference/migrations/overview',
       },
       {
-        label: 'المستقل (Standalone)',
+        label: 'الانتقال بمشروع Angular قائم إلى الـ standalone',
         path: 'reference/migrations/standalone',
         contentPath: 'reference/migrations/standalone',
       },
       {
-        label: 'صيغة التحكم في التدفق',
+        label: 'صياغة الـ control flow',
         path: 'reference/migrations/control-flow',
         contentPath: 'reference/migrations/control-flow',
       },
@@ -1734,22 +1739,22 @@ export const REFERENCE_SUB_NAVIGATION_DATA: NavigationItem[] = [
         contentPath: 'reference/migrations/inject-function',
       },
       {
-        label: 'المسارات ذات التحميل الكسول',
+        label: 'الـ routes التي تُحمَّل بأسلوب lazy',
         path: 'reference/migrations/route-lazy-loading',
         contentPath: 'reference/migrations/route-lazy-loading',
       },
       {
-        label: 'مُدخلات الإشارات',
+        label: 'الـ signal inputs',
         path: 'reference/migrations/signal-inputs',
         contentPath: 'reference/migrations/signal-inputs',
       },
       {
-        label: 'المُخرجات',
+        label: 'الدالة output()',
         path: 'reference/migrations/outputs',
         contentPath: 'reference/migrations/outputs',
       },
       {
-        label: 'استعلامات الإشارات',
+        label: 'الـ signal queries',
         path: 'reference/migrations/signal-queries',
         contentPath: 'reference/migrations/signal-queries',
       },
@@ -1764,22 +1769,22 @@ export const REFERENCE_SUB_NAVIGATION_DATA: NavigationItem[] = [
         contentPath: 'reference/migrations/self-closing-tags',
       },
       {
-        label: 'من NgClass إلى ربط الأصناف',
+        label: 'من NgClass إلى الـ class bindings',
         path: 'reference/migrations/ngclass-to-class',
         contentPath: 'reference/migrations/ngclass-to-class',
       },
       {
-        label: 'من NgStyle إلى ربط الأنماط',
+        label: 'من NgStyle إلى الـ style bindings',
         path: 'reference/migrations/ngstyle-to-style',
         contentPath: 'reference/migrations/ngstyle-to-style',
       },
       {
-        label: 'ترحيل RouterTestingModule',
+        label: 'الـ migration الخاص بـ RouterTestingModule',
         path: 'reference/migrations/router-testing-module-migration',
         contentPath: 'reference/migrations/router-testing-module-migration',
       },
       {
-        label: 'من CommonModule إلى المستقل',
+        label: 'تحويل استخدام CommonModule إلى standalone imports',
         path: 'reference/migrations/common-to-standalone',
         contentPath: 'reference/migrations/common-to-standalone',
       },

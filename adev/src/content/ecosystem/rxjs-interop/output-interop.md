@@ -1,12 +1,12 @@
-# التكامل بين RxJS ومُخرجات المكوّنات والموجّهات
+# التكامل بين RxJS والـ outputs الخاصة بالـ components والـ directives
 
-TIP: يفترض هذا الدليل أنك على دراية بـ[مخرجات المكوّنات والموجّهات](guide/components/outputs).
+TIP: يفترض هذا الدليل أنك على دراية بـ[الـ outputs الخاصة بالـ components والـ directives](guide/components/outputs).
 
-توفر الحزمة `@angular/core/rxjs-interop` واجهتين برمجيتين تتعلقان بمخرجات (outputs) المكوّنات (components) والموجّهات (directives).
+توفر الحزمة `@angular/core/rxjs-interop` اثنين من الـ APIs المتعلقة بالـ outputs الخاصة بالـ components والـ directives.
 
-## إنشاء مُخرج مبني على RxJS Observable {#creating-an-output-based-on-an-rxjs-observable}
+## إنشاء output مبني على RxJS Observable {#creating-an-output-based-on-an-rxjs-observable}
 
-تتيح لك `outputFromObservable` إنشاء مُخرج لمكوّن أو موجّه يطلق قيمًا بناءً على كائن قابل للمراقبة (observable) من RxJS:
+تتيح لك `outputFromObservable` إنشاء output لـ component أو directive يُصدر قيمًا بناءً على observable من RxJS:
 
 ```ts {highlight:[9]}
 import {Directive} from '@angular/core';
@@ -22,15 +22,15 @@ class Draggable {
 }
 ```
 
-للدالة `outputFromObservable` معنى خاص لدى المصرِّف (compiler) في Angular. **لا يجوز لك استدعاء `outputFromObservable` إلا في مهيِّئات خصائص المكوّنات والموجّهات.**
+للدالة `outputFromObservable` معنى خاص لدى المصرِّف (compiler) في Angular. **لا يجوز لك استدعاء `outputFromObservable` إلا في مهيِّئات خصائص (property) الـ components والـ directives.**
 
-عندما تستخدم `subscribe` للاشتراك في المُخرج، يمرّر Angular الاشتراك تلقائيًا إلى الكائن القابل للمراقبة الأساسي. ويتوقف Angular عن تمرير القيم عند تدمير المكوّن أو الموجّه.
+عندما تعمل `subscribe` في الـ output، يمرّر Angular الـ subscription تلقائيًا إلى الـ observable الأساسي. ويتوقف Angular عن تمرير القيم عند تدمير الـ component أو الـ directive.
 
-HELPFUL: فكّر في استخدام `output()` مباشرةً إذا كان بإمكانك إطلاق القيم بأسلوب أمري (imperative).
+HELPFUL: فكّر في استخدام `output()` مباشرةً إذا كان بإمكانك إصدار القيم بأسلوب أمري (imperative).
 
-## إنشاء RxJS Observable من مُخرج مكوّن أو موجّه {#creating-an-rxjs-observable-from-a-component-or-directive-output}
+## إنشاء RxJS Observable من output لـ component أو directive {#creating-an-rxjs-observable-from-a-component-or-directive-output}
 
-تتيح لك الدالة `outputToObservable` إنشاء كائن قابل للمراقبة من RxJS انطلاقًا من مُخرج مكوّن.
+تتيح لك الدالة `outputToObservable` إنشاء observable من RxJS انطلاقًا من output لـ component.
 
 ```ts {highlight:[11]}
 import {outputToObservable} from '@angular/core/rxjs-interop';

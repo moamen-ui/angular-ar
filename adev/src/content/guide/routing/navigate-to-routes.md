@@ -1,10 +1,10 @@
-# الانتقال إلى المسارات
+# الانتقال إلى الـ routes
 
-الموجّه (directive) RouterLink هو أسلوب Angular التصريحي للتنقل. ويتيح لك استخدام عناصر الروابط القياسية (`<a>`) التي تتكامل بسلاسة مع نظام التوجيه في Angular.
+الـ directive RouterLink هو أسلوب Angular التصريحي (declarative) للتنقل. ويتيح لك استخدام عناصر (element) الروابط القياسية (`<a>`) التي تتكامل بسلاسة مع نظام الـ routing في Angular.
 
 ## كيفية استخدام RouterLink {#how-to-use-routerlink}
 
-بدلًا من استخدام عناصر الروابط العادية `<a>` مع السمة `href`، تضيف الموجّه RouterLink مع المسار المناسب للاستفادة من التوجيه في Angular.
+بدلًا من استخدام عناصر (element) الروابط العادية `<a>` مع السمة `href`، تضيف الـ directive RouterLink مع المسار المناسب للاستفادة من الـ routing في Angular.
 
 ```angular-ts
 import {RouterLink} from '@angular/router';
@@ -25,7 +25,7 @@ export class App {}
 
 ### استخدام الروابط المطلقة أو النسبية {#using-absolute-or-relative-links}
 
-تتيح لك **عناوين URL النسبية** في التوجيه في Angular تعريف مسارات تنقل نسبة إلى موقع المسار الحالي. وهذا على النقيض من **عناوين URL المطلقة** التي تحتوي على المسار الكامل مع البروتوكول (مثل `http://`) و**النطاق الجذري** (مثل `google.com`).
+تتيح لك **عناوين URL النسبية** في الـ routing في Angular تعريف مسارات تنقل نسبة إلى موقع الـ route الحالي. وهذا على النقيض من **عناوين URL المطلقة** التي تحتوي على المسار الكامل مع البروتوكول (مثل `http://`) و**النطاق الجذري** (مثل `google.com`).
 
 ```angular-html
 <!-- Absolute URL -->
@@ -37,11 +37,11 @@ export class App {}
 
 في هذا المثال، يحتوي المثال الأول على المسار الكامل مع تعريف البروتوكول (أي `https://`) والنطاق الجذري (أي `angular.dev`) صراحةً لصفحة الأساسيات. أما المثال الثاني فيفترض أن المستخدم موجود أصلًا على النطاق الجذري الصحيح للمسار `/essentials`.
 
-بوجه عام، تُفضَّل عناوين URL النسبية لأنها أسهل في الصيانة عبر التطبيقات، إذ لا تحتاج إلى معرفة موقعها المطلق ضمن التسلسل الهرمي للتوجيه.
+بوجه عام، تُفضَّل عناوين URL النسبية لأنها أسهل في الصيانة عبر التطبيقات، إذ لا تحتاج إلى معرفة موقعها المطلق ضمن التسلسل الهرمي للـ routing.
 
 ### كيف تعمل عناوين URL النسبية {#how-relative-urls-work}
 
-للتوجيه في Angular صيغتان لتعريف عناوين URL النسبية: السلاسل النصية والمصفوفات.
+للـ routing في Angular صياغتان (syntax) لتعريف عناوين URL النسبية: السلاسل النصية (string) والمصفوفات (array).
 
 ```angular-html
 <!-- Navigates user to /dashboard -->
@@ -51,13 +51,13 @@ export class App {}
 
 HELPFUL: تمرير سلسلة نصية هو الطريقة الأكثر شيوعًا لتعريف عناوين URL النسبية.
 
-عندما تحتاج إلى تعريف معاملات ديناميكية في عنوان URL نسبي، استخدم صياغة المصفوفة:
+عندما تحتاج إلى تعريف معاملات (parameter) ديناميكية في عنوان URL نسبي، استخدم صياغة المصفوفة:
 
 ```angular-html
 <a [routerLink]="['user', currentUserId]">Current User</a>
 ```
 
-بالإضافة إلى ذلك، يتيح لك التوجيه في Angular تحديد ما إذا كنت تريد أن يكون المسار نسبيًا إلى عنوان URL الحالي أو إلى النطاق الجذري، بناءً على ما إذا كان المسار النسبي مسبوقًا بشرطة مائلة (`/`) أم لا.
+بالإضافة إلى ذلك، يتيح لك الـ routing في Angular تحديد ما إذا كنت تريد أن يكون المسار نسبيًا إلى عنوان URL الحالي أو إلى النطاق الجذري، بناءً على ما إذا كان المسار النسبي مسبوقًا بشرطة مائلة (`/`) أم لا.
 
 على سبيل المثال، إذا كان المستخدم في `example.com/settings`، فإليك كيف يمكن تعريف مسارات نسبية مختلفة لسيناريوهات متنوعة:
 
@@ -71,13 +71,13 @@ HELPFUL: تمرير سلسلة نصية هو الطريقة الأكثر شيو�
 <a [routerLink]="['/team', teamId, 'user', userId]">Current User</a>
 ```
 
-## التنقل البرمجي إلى المسارات {#programmatic-navigation-to-routes}
+## التنقل البرمجي إلى الـ routes {#programmatic-navigation-to-routes}
 
-بينما يتولى `RouterLink` التنقل التصريحي في القوالب (templates)، يوفر Angular التنقل البرمجي للسيناريوهات التي تحتاج فيها إلى التنقل بناءً على منطق أو إجراءات المستخدم أو حالة التطبيق. وبحقن `Router`، يمكنك الانتقال ديناميكيًا إلى المسارات وتمرير المعاملات والتحكم في سلوك التنقل من شيفرة TypeScript.
+بينما يتولى `RouterLink` التنقل التصريحي (declarative) في الـ templates، يوفر Angular التنقل البرمجي للسيناريوهات التي تحتاج فيها إلى التنقل بناءً على منطق أو إجراءات المستخدم أو حالة (state) التطبيق. وبحقن `Router`، يمكنك الانتقال ديناميكيًا إلى الـ routes وتمرير المعاملات (parameter) والتحكم في سلوك التنقل من شيفرة TypeScript.
 
 ### `router.navigate()`
 
-يمكنك استخدام الدالة `router.navigate()` للتنقل برمجيًا بين المسارات بتحديد مصفوفة مسار URL.
+يمكنك استخدام الدالة `router.navigate()` للتنقل برمجيًا بين الـ routes بتحديد مصفوفة (array) مسار URL.
 
 ```angular-ts
 import {Router} from '@angular/router';
@@ -108,9 +108,9 @@ export class AppDashboard {
 }
 ```
 
-تدعم `router.navigate()` سيناريوهات التوجيه البسيطة والمعقدة على السواء، مما يتيح لك تمرير معاملات المسار و[معاملات الاستعلام](/guide/routing/read-route-state#query-parameters) والتحكم في سلوك التنقل.
+تدعم `router.navigate()` سيناريوهات الـ routing البسيطة والمعقدة على السواء، مما يتيح لك تمرير الـ route parameters والـ [query parameters](/guide/routing/read-route-state#query-parameters) والتحكم في سلوك التنقل.
 
-يمكنك أيضًا بناء مسارات تنقل ديناميكية نسبة إلى موقع مكوّنك (component) في شجرة التوجيه باستخدام الخيار `relativeTo`.
+يمكنك أيضًا بناء مسارات تنقل ديناميكية نسبة إلى موقع الـ component في شجرة الـ routing باستخدام الخيار `relativeTo`.
 
 ```angular-ts
 import {Router, ActivatedRoute} from '@angular/router';
@@ -150,7 +150,7 @@ export class UserDetail {
 }
 ```
 
-عند الصعود عدة مستويات، يجب أن تكون جميع مقاطع `..` في **العنصر الأول** من مصفوفة الأوامر. فالموجِّه (Router) لا يحلل `..` إلا من سلسلة الأمر الأولى، أما عناصر المصفوفة اللاحقة فتُعامَل على أنها مقاطع مسار حرفية.
+عند الصعود عدة مستويات، يجب أن تكون جميع مقاطع `..` في **العنصر (element) الأول** من مصفوفة الأوامر. فالـ router لا يحلل `..` إلا من سلسلة الأمر الأولى، أما عناصر المصفوفة اللاحقة فتُعامَل على أنها مقاطع مسار حرفية.
 
 ```angular-ts {prefer}
 // From: /team/123/users/456
@@ -175,7 +175,7 @@ this.router.navigate(['/edit'], {relativeTo: this.route});
 
 ### `router.navigateByUrl()`
 
-توفر الدالة `router.navigateByUrl()` طريقة مباشرة للتنقل برمجيًا باستخدام سلاسل مسارات URL بدلًا من مقاطع المصفوفة. وهذه الدالة مثالية عندما يكون لديك مسار URL كامل وتحتاج إلى تنقل مطلق، خاصةً عند التعامل مع عناوين URL مقدَّمة من الخارج أو مع سيناريوهات الروابط العميقة (deep linking).
+توفر الدالة `router.navigateByUrl()` طريقة مباشرة للتنقل برمجيًا باستخدام سلاسل مسارات URL بدلًا من مقاطع المصفوفة (array). وهذه الدالة مثالية عندما يكون لديك مسار URL كامل وتحتاج إلى تنقل مطلق، خاصةً عند التعامل مع عناوين URL مقدَّمة من الخارج أو مع سيناريوهات الروابط العميقة (deep linking).
 
 ```ts
 // Standard route navigation
@@ -194,7 +194,7 @@ router.navigateByUrl('/search?category=books&sortBy=price');
 router.navigateByUrl('/sales-awesome;isOffer=true;showModal=false');
 ```
 
-إذا احتجت إلى استبدال عنوان URL الحالي في سجل التصفح، فإن `navigateByUrl` تقبل أيضًا كائن إعداد يحتوي على الخيار `replaceUrl`.
+إذا احتجت إلى استبدال عنوان URL الحالي في سجل التصفح، فإن `navigateByUrl` تقبل أيضًا كائن (object) إعداد يحتوي على الخيار `replaceUrl`.
 
 ```ts
 // Replace current URL in history
@@ -205,21 +205,21 @@ router.navigateByUrl('/checkout', {
 
 ### عرض عنوان URL مختلف في شريط العنوان {#display-a-different-url-in-the-address-bar}
 
-يمكنك تمرير الخيار browserUrl إلى navigateByUrl لعرض عنوان URL في شريط عنوان المتصفح مختلف عن العنوان المستخدم في مطابقة المسار.
+يمكنك تمرير الخيار browserUrl إلى navigateByUrl لعرض عنوان URL في شريط عنوان المتصفح مختلف عن العنوان المستخدم في مطابقة الـ route.
 
-يفيد هذا عندما تريد إعادة توجيه المستخدم إلى مسار مختلف، كصفحة خطأ، دون تغيير عنوان URL الذي حاول المستخدم زيارته في الأصل.
+يفيد هذا عندما تريد عمل redirect للمستخدم إلى route مختلف، كصفحة خطأ، دون تغيير عنوان URL الذي حاول المستخدم زيارته في الأصل.
 
 ```ts
 router.navigateByUrl('/not-found', {browserUrl: '/products/missing-item'});
 ```
 
-ينتقل Angular إلى المسار `/not-found` ويعرضه، لكن شريط عنوان المتصفح يُظهر `/products/missing-item`.
+ينتقل Angular إلى الـ route `/not-found` ويعرضه، لكن شريط عنوان المتصفح يُظهر `/products/missing-item`.
 
 NOTE: لا يؤثر `browserUrl` إلا على ما يظهر في شريط عنوان المتصفح.
 
 ## تخصيص عنوان URL في المتصفح باستخدام RouterLink {#customizing-the-browser-url-with-routerlink}
 
-يدعم الموجّه `RouterLink` أيضًا المُدخل (input) `browserUrl`، الذي يتيح لك التحكم في عنوان URL المعروض في شريط عنوان المتصفح عند النقر على رابط، بصرف النظر عن المسار الذي ينتقل إليه Angular.
+يدعم الـ directive `RouterLink` أيضًا الـ input `browserUrl`، الذي يتيح لك التحكم في عنوان URL المعروض في شريط عنوان المتصفح عند النقر على رابط، بصرف النظر عن الـ route الذي ينتقل إليه Angular.
 
 ```angular-html
 <!-- Navigates to /dashboard, but the address bar shows /home -->
@@ -252,14 +252,14 @@ export class ProductList {
 
 ## التحكم في التمرير باستخدام RouterLink {#controlling-scrolling-with-routerlink}
 
-عند تفعيل التمرير داخل الذاكرة (in-memory scrolling) باستخدام `withInMemoryScrolling({scrollPositionRestoration: 'enabled'})` (أو `'top'`)، يمرّر الموجِّه الصفحة إلى أعلاها بعد النقر على رابط، حتى عندما لا يغيّر الرابط سوى معامل استعلام. ويدعم الموجّه `RouterLink` المُدخل `scroll` الذي يتيح استثناء رابط بعينه من هذا السلوك:
+عند تفعيل التمرير داخل الذاكرة (in-memory scrolling) باستخدام `withInMemoryScrolling({scrollPositionRestoration: 'enabled'})` (أو `'top'`)، يمرّر الـ router الصفحة إلى أعلاها بعد النقر على رابط، حتى عندما لا يغيّر الرابط سوى query parameter. ويدعم الـ directive `RouterLink` الـ input `scroll` الذي يتيح استثناء رابط بعينه من هذا السلوك:
 
 ```angular-html
 <!-- Switches tabs without scrolling back to the top of the page -->
 <a routerLink="/products/42" [queryParams]="{tab: 'reviews'}" scroll="manual">Reviews</a>
 ```
 
-مع `scroll="manual"`، لا يمرّر الموجِّه الصفحة في عملية التنقل تلك. أما القيمة الافتراضية `'after-transition'` فتمرّر وفقًا لإعداد التمرير في الموجِّه.
+مع `scroll="manual"`، لا يمرّر الـ router الصفحة في عملية التنقل تلك. أما القيمة الافتراضية `'after-transition'` فتمرّر وفقًا لإعداد التمرير في الـ router.
 
 الخيار نفسه متاح للتنقل البرمجي:
 
@@ -269,4 +269,4 @@ router.navigateByUrl('/products/42?tab=reviews', {scroll: 'manual'});
 
 ## الخطوات التالية {#next-steps}
 
-تعرّف على كيفية [قراءة حالة المسار](/guide/routing/read-route-state) لإنشاء مكوّنات متجاوبة ومدركة للسياق.
+تعرّف على كيفية [قراءة حالة (state) الـ route](/guide/routing/read-route-state) لإنشاء components متجاوبة ومدركة للسياق.

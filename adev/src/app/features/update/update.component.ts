@@ -292,7 +292,7 @@ export default class UpdateComponent {
 
     // Provide npm/yarn instructions for versions before 6
     if (this.to().number < 600) {
-      const actionMessage = `حدّث جميع التبعيات إلى أحدث إصدار من Angular وإلى الإصدار المناسب من TypeScript.`;
+      const actionMessage = `حدّث جميع الـ dependencies إلى أحدث إصدار من Angular وإلى الإصدار المناسب من TypeScript.`;
 
       if (isWindows) {
         const packages =

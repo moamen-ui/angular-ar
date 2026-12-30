@@ -1,9 +1,9 @@
-# استقبال البيانات بخصائص المُدخلات
+# استقبال البيانات بخصائص الـ input
 
-TIP: يفترض هذا الدليل أنك قرأت بالفعل [دليل الأساسيات](essentials). اقرأه أولًا إن كنت جديدًا على Angular. وإن كنت معتادًا على أطر عمل ويب أخرى، فإن خصائص المُدخلات (input) تشبه _props_.
+TIP: يفترض هذا الدليل أنك قرأت بالفعل [دليل الأساسيات](essentials). اقرأه أولًا إن كنت جديدًا على Angular. وإن كنت معتادًا على أطر عمل (framework) ويب أخرى، فإن خصائص الـ input تشبه _props_.
 
-عند استخدامك مكوّنًا (component)، غالبًا ما تريد تمرير بعض البيانات إليه. يحدد المكوّن البيانات التي يقبلها بالتصريح عن
-**المُدخلات**:
+عند استخدامك component، غالبًا ما تريد تمرير بعض البيانات إليه. يحدد الـ component البيانات التي يقبلها بالتصريح عن
+**الـ inputs**:
 
 ```ts {highlight:[6]}
 import {Component, input} from '@angular/core';
@@ -15,13 +15,13 @@ export class CustomSlider {
 }
 ```
 
-يتيح لك ذلك إجراء الربط (binding) بالخاصية في القالب (template):
+يتيح لك ذلك إجراء الربط بالخاصية (property) في الـ template:
 
 ```angular-html
 <custom-slider [value]="50" />
 ```
 
-إذا كان للمُدخل قيمة افتراضية، فإن TypeScript يستنتج النوع من القيمة الافتراضية:
+إذا كان للـ input قيمة افتراضية، فإن TypeScript يستنتج النوع (type) من القيمة الافتراضية:
 
 ```ts
 @Component(/* ... */)
@@ -31,9 +31,9 @@ export class CustomSlider {
 }
 ```
 
-يمكنك التصريح صراحةً بنوع المُدخل بتحديد معامل نوع عام (generic) للدالة.
+يمكنك التصريح صراحةً بنوع الـ input بتحديد معامل (parameter) من نوع generic للدالة (function).
 
-إذا لم يُعيَّن مُدخل ليست له قيمة افتراضية، فإن قيمته تكون `undefined`:
+إذا لم يُعيَّن input ليست له قيمة افتراضية، فإن قيمته تكون `undefined`:
 
 ```ts
 @Component(/* ... */)
@@ -43,17 +43,17 @@ export class CustomSlider {
 }
 ```
 
-**يسجّل Angular المُدخلات بشكل ثابت في وقت التصريف (compile)**. لا يمكن إضافة المُدخلات أو إزالتها في وقت التشغيل.
+**يسجّل Angular الـ inputs بشكل ثابت (static) في وقت التصريف (compile time)**. لا يمكن إضافة الـ inputs أو إزالتها في وقت التشغيل (runtime).
 
-للدالة `input` معنى خاص لدى مصرِّف Angular. **لا يمكنك استدعاء `input` إلا في مُهيِّئات خصائص المكوّنات والموجّهات.**
+للدالة `input` معنى خاص لدى المصرِّف (compiler) في Angular. **لا يمكنك استدعاء `input` إلا في مُهيِّئات خصائص الـ components والـ directives.**
 
-عند توسيع صنف مكوّن، **يرث الصنف الابن المُدخلات.**
+عند توسيع صنف (class) الـ component، **يرث الصنف الابن (child) الـ inputs.**
 
-**أسماء المُدخلات حساسة لحالة الأحرف.**
+**أسماء الـ inputs حساسة لحالة الأحرف.**
 
-## قراءة المُدخلات {#reading-inputs}
+## قراءة الـ inputs {#reading-inputs}
 
-تُرجع الدالة `input` كائنًا من نوع `InputSignal`. يمكنك قراءة القيمة باستدعاء الإشارة (signal):
+تُرجع الدالة `input` كائنًا (object) من نوع `InputSignal`. يمكنك قراءة القيمة باستدعاء الـ signal:
 
 ```ts {highlight:[9]}
 import {Component, input, computed} from '@angular/core';
@@ -68,11 +68,11 @@ export class CustomSlider {
 }
 ```
 
-الإشارات التي تنشئها الدالة `input` للقراءة فقط.
+الـ signals التي تنشئها الدالة `input` للقراءة فقط.
 
-## المُدخلات المطلوبة {#required-inputs}
+## الـ inputs المطلوبة {#required-inputs}
 
-يمكنك التصريح بأن المُدخل `required` باستدعاء `input.required` بدلًا من `input`:
+يمكنك التصريح بأن الـ input `required` باستدعاء `input.required` بدلًا من `input`:
 
 ```ts {highlight:[4]}
 @Component(/* ... */)
@@ -82,17 +82,17 @@ export class CustomSlider {
 }
 ```
 
-يفرض Angular أنه _يجب_ تعيين المُدخلات المطلوبة عند استخدام المكوّن في قالب. فإذا حاولت استخدام مكوّن دون تحديد جميع مُدخلاته المطلوبة، يُبلغ Angular عن خطأ في وقت البناء.
+يفرض Angular أنه _يجب_ تعيين الـ inputs المطلوبة عند استخدام الـ component في الـ template. فإذا حاولت استخدام component دون تحديد جميع الـ inputs المطلوبة له، يُبلغ Angular عن خطأ في وقت البناء (build time).
 
-لا تتضمن المُدخلات المطلوبة `undefined` تلقائيًا في المعامل العام للكائن `InputSignal` المُرجَع.
+لا تتضمن الـ inputs المطلوبة `undefined` تلقائيًا في الـ generic parameter الخاص بالكائن `InputSignal` المُرجَع.
 
-## إعداد المُدخلات {#configuring-inputs}
+## إعداد الـ inputs {#configuring-inputs}
 
-تقبل الدالة `input` كائن إعدادات كمعامل ثانٍ يتيح لك تغيير طريقة عمل ذلك المُدخل.
+تقبل الدالة `input` كائن (object) إعدادات كمعامل (parameter) ثانٍ يتيح لك تغيير طريقة عمل ذلك الـ input.
 
-### تحويلات المُدخلات {#input-transforms}
+### تحويلات الـ inputs {#input-transforms}
 
-يمكنك تحديد دالة `transform` لتغيير قيمة المُدخل عندما يعيّنها Angular.
+يمكنك تحديد دالة (function) `transform` لتغيير قيمة الـ input عندما يعيّنها Angular.
 
 ```ts {highlight:[6]}
 @Component({
@@ -114,15 +114,15 @@ function trimString(value: string | undefined): string {
 
 في المثال أعلاه، كلما تغيرت قيمة `systemVolume`، يشغّل Angular الدالة `trimString` ويعيّن النتيجة إلى `label`.
 
-أكثر حالات استخدام تحويلات المُدخلات شيوعًا هي قبول نطاق أوسع من أنواع القيم في القوالب، وغالبًا ما يشمل ذلك `null` و`undefined`.
+أكثر حالات استخدام تحويلات الـ inputs شيوعًا هي قبول نطاق أوسع من أنواع القيم في الـ templates، وغالبًا ما يشمل ذلك `null` و`undefined`.
 
-**يجب أن تكون دالة تحويل المُدخل قابلة للتحليل الثابت في وقت البناء.** لا يمكنك تعيين دوال التحويل بشكل شرطي أو نتيجةً لتقييم تعبير.
+**يجب أن تكون دالة تحويل الـ input قابلة للتحليل الثابت (static) في وقت البناء (build time).** لا يمكنك تعيين دوال التحويل بشكل شرطي أو نتيجةً لتقييم تعبير (expression).
 
-**يجب أن تكون دوال تحويل المُدخلات دائمًا [دوال نقية](https://en.wikipedia.org/wiki/Pure_function).** فالاعتماد على حالة من خارج دالة التحويل قد يؤدي إلى سلوك غير متوقع.
+**يجب أن تكون دوال تحويل الـ inputs دائمًا [دوال نقية](https://en.wikipedia.org/wiki/Pure_function) (pure function).** فالاعتماد على حالة (state) من خارج دالة التحويل قد يؤدي إلى سلوك غير متوقع.
 
 #### التحقق من الأنواع {#type-checking}
 
-عندما تحدد تحويلًا لمُدخل، فإن نوع معامل دالة التحويل يحدد أنواع القيم التي يمكن تعيينها للمُدخل في القالب.
+عندما تحدد تحويلًا لـ input، فإن نوع (type) معامل (parameter) دالة (function) التحويل يحدد أنواع القيم التي يمكن تعيينها للـ input في الـ template.
 
 ```ts
 @Component(/* ... */)
@@ -135,11 +135,11 @@ function appendPx(value: number): string {
 }
 ```
 
-في المثال أعلاه، يقبل المُدخل `widthPx` قيمة من نوع `number` بينما تُرجع خاصية `InputSignal` قيمة من نوع `string`.
+في المثال أعلاه، يقبل الـ input `widthPx` قيمة من نوع `number` بينما تُرجع خاصية (property) `InputSignal` قيمة من نوع `string`.
 
 #### التحويلات المدمجة {#built-in-transformations}
 
-يتضمن Angular دالتي تحويل مدمجتين لأكثر حالتين شيوعًا: تحويل القيم إلى قيم منطقية وإلى أرقام.
+يتضمن Angular دالتي تحويل مدمجتين لأكثر حالتين شيوعًا: تحويل القيم إلى قيم منطقية (boolean) وإلى أرقام.
 
 ```ts
 import {Component, input, booleanAttribute, numberAttribute} from '@angular/core';
@@ -151,14 +151,14 @@ export class CustomSlider {
 }
 ```
 
-تحاكي `booleanAttribute` سلوك [السمات المنطقية](https://developer.mozilla.org/docs/Glossary/Boolean/HTML) القياسية في HTML، حيث يدل
+تحاكي `booleanAttribute` سلوك [السمات (attribute) المنطقية](https://developer.mozilla.org/docs/Glossary/Boolean/HTML) القياسية في HTML، حيث يدل
 _وجود_ السمة على القيمة "true". غير أن `booleanAttribute` في Angular تعامل السلسلة النصية الحرفية `"false"` على أنها القيمة المنطقية `false`.
 
 تحاول `numberAttribute` تحليل القيمة المعطاة إلى رقم، وتنتج `NaN` إذا فشل التحليل.
 
-### الأسماء المستعارة للمُدخلات {#input-aliases}
+### الأسماء المستعارة للـ inputs {#input-aliases}
 
-يمكنك تحديد الخيار `alias` لتغيير اسم المُدخل في القوالب.
+يمكنك تحديد الخيار `alias` لتغيير اسم الـ input في الـ templates.
 
 ```ts {highlight:[3]}
 @Component(/* ... */)
@@ -171,17 +171,17 @@ export class CustomSlider {
 <custom-slider [sliderValue]="50" />
 ```
 
-لا يؤثر هذا الاسم المستعار على استخدام الخاصية في شيفرة TypeScript.
+لا يؤثر هذا الاسم المستعار على استخدام الخاصية (property) في شيفرة TypeScript.
 
-ورغم أنه ينبغي عمومًا تجنب استخدام الأسماء البديلة لمُدخلات المكوّنات، فقد تكون هذه الميزة مفيدة لإعادة تسمية الخصائص مع الإبقاء على اسم بديل للاسم الأصلي، أو لتجنب التعارض مع أسماء خصائص عناصر DOM الأصلية.
+ورغم أنه ينبغي عمومًا تجنب استخدام الأسماء البديلة للـ inputs في الـ components، فقد تكون هذه الميزة مفيدة لإعادة تسمية الخصائص مع الإبقاء على اسم بديل للاسم الأصلي، أو لتجنب التعارض مع أسماء خصائص عناصر (element) DOM الأصلية.
 
-## مُدخلات النموذج {#model-inputs}
+## الـ model inputs {#model-inputs}
 
-**مُدخلات النموذج (model inputs)** نوع خاص من المُدخلات يتيح للمكوّن نشر القيم الجديدة إلى مكوّنه الأب.
+**الـ model inputs** نوع خاص من الـ inputs يتيح للـ component نشر القيم الجديدة إلى الـ component الأب (parent).
 
-عند إنشاء مكوّن، يمكنك تعريف مُدخل نموذج بطريقة مشابهة لإنشاء مُدخل عادي.
+عند إنشاء component، يمكنك تعريف model input بطريقة مشابهة لإنشاء input عادي.
 
-كلا نوعي المُدخلات يسمحان لمن يستخدمهما بربط قيمة بالخاصية. غير أن **مُدخلات النموذج تسمح لمؤلف المكوّن بكتابة القيم في الخاصية**. وإذا كانت الخاصية مربوطة بربط ثنائي الاتجاه، تنتشر القيمة الجديدة إلى ذلك الربط.
+كلا نوعي الـ inputs يسمحان لمن يستخدمهما بربط قيمة بالخاصية (property). غير أن **الـ model inputs تسمح لمؤلف الـ component بكتابة القيم في الخاصية**. وإذا كانت الخاصية مربوطة بـ two-way binding، تنتشر القيمة الجديدة إلى ذلك الـ binding.
 
 ```ts
 @Component(/* ... */)
@@ -208,15 +208,15 @@ export class MediaControls {
 }
 ```
 
-في المثال أعلاه، يستطيع `CustomSlider` كتابة القيم في مُدخل النموذج `value` الخاص به، فينشر هذه القيم بعدها إلى الإشارة `volume` في `MediaControls`. يُبقي هذا الربط قيمتي `value` و`volume` متزامنتين. لاحظ أن الربط يمرر نسخة (instance) الإشارة `volume`، لا _قيمة_ الإشارة.
+في المثال أعلاه، يستطيع `CustomSlider` كتابة القيم في الـ model input `value` الخاص به، فينشر هذه القيم بعدها إلى الـ signal `volume` في `MediaControls`. يُبقي هذا الـ binding قيمتي `value` و`volume` متزامنتين. لاحظ أن الـ binding يمرر نسخة الـ signal `volume`، لا _قيمة_ الـ signal.
 
-أما في الجوانب الأخرى، فتعمل مُدخلات النموذج بطريقة مشابهة للمُدخلات العادية. يمكنك قراءة القيمة باستدعاء دالة الإشارة، بما في ذلك داخل [السياقات التفاعلية](guide/signals#reactive-contexts) مثل `computed` و`effect`.
+أما في الجوانب الأخرى، فتعمل الـ model inputs بطريقة مشابهة للـ inputs العادية. يمكنك قراءة القيمة باستدعاء دالة (function) الـ signal، بما في ذلك داخل [السياقات التفاعلية](guide/signals#reactive-contexts) (reactive context) مثل `computed` و`effect`.
 
-راجع [الربط ثنائي الاتجاه](guide/templates/two-way-binding) لمزيد من التفاصيل حول الربط ثنائي الاتجاه في القوالب.
+راجع [الـ two-way binding](guide/templates/two-way-binding) لمزيد من التفاصيل حول الـ two-way binding في الـ templates.
 
-### الربط ثنائي الاتجاه مع الخصائص العادية {#two-way-binding-with-plain-properties}
+### الـ two-way binding مع الخصائص العادية {#two-way-binding-with-plain-properties}
 
-يمكنك ربط خاصية JavaScript عادية بمُدخل نموذج.
+يمكنك ربط خاصية (property) JavaScript عادية بـ model input.
 
 ```angular-ts
 @Component({
@@ -230,11 +230,11 @@ export class MediaControls {
 }
 ```
 
-في المثال أعلاه، يستطيع `CustomSlider` كتابة القيم في مُدخل النموذج `value` الخاص به، فينشر هذه القيم بعدها إلى الخاصية `volume` في `MediaControls`. يُبقي هذا الربط قيمتي `value` و`volume` متزامنتين.
+في المثال أعلاه، يستطيع `CustomSlider` كتابة القيم في الـ model input `value` الخاص به، فينشر هذه القيم بعدها إلى الخاصية `volume` في `MediaControls`. يُبقي هذا الـ binding قيمتي `value` و`volume` متزامنتين.
 
 ### أحداث `change` الضمنية {#implicit-change-events}
 
-عندما تصرّح عن مُدخل نموذج في مكوّن أو موجّه (directive)، ينشئ Angular تلقائيًا [مُخرجًا](guide/components/outputs) (output) مقابلًا لذلك النموذج. اسم المُخرج هو اسم مُدخل النموذج مع إلحاق "Change" به.
+عندما تصرّح عن model input في component أو directive، ينشئ Angular تلقائيًا [output](guide/components/outputs) مقابلًا لذلك الـ model. اسم الـ output هو اسم الـ model input مع إلحاق "Change" به.
 
 ```ts
 @Directive(/* ... */)
@@ -245,31 +245,31 @@ export class CustomCheckbox {
 }
 ```
 
-يُصدر Angular حدث التغيير هذا كلما كتبت قيمة جديدة في مُدخل النموذج باستدعاء الدالة `set` أو `update` الخاصة به.
+يُصدر Angular حدث (event) التغيير هذا كلما كتبت قيمة جديدة في الـ model input باستدعاء الدالة `set` أو `update` الخاصة به.
 
-راجع [الأحداث المخصصة باستخدام المُخرجات](guide/components/outputs) لمزيد من التفاصيل حول المُخرجات.
+راجع [الأحداث المخصصة باستخدام الـ outputs](guide/components/outputs) لمزيد من التفاصيل حول الـ outputs.
 
-### تخصيص مُدخلات النموذج {#customizing-model-inputs}
+### تخصيص الـ model inputs {#customizing-model-inputs}
 
-يمكنك تعليم مُدخل النموذج على أنه [مطلوب](#required-inputs) أو منحه [اسمًا مستعارًا](#input-aliases) بالطريقة نفسها المتبعة مع المُدخل العادي.
+يمكنك تعليم model input على أنه [مطلوب](#required-inputs) أو منحه [اسمًا مستعارًا](#input-aliases) بالطريقة نفسها المتبعة مع الـ input العادي.
 
-لا تدعم مُدخلات النموذج تحويلات المُدخلات.
+لا تدعم الـ model inputs تحويلات الـ inputs.
 
-### متى تستخدم مُدخلات النموذج {#when-to-use-model-inputs}
+### متى تستخدم الـ model inputs {#when-to-use-model-inputs}
 
-استخدم مُدخلات النموذج عندما تريد أن يدعم المكوّن الربط ثنائي الاتجاه. ويكون ذلك مناسبًا عادةً عندما يكون الغرض من المكوّن تعديل قيمة بناءً على تفاعل المستخدم. وفي الأغلب، ينبغي لعناصر التحكم المخصصة في النماذج، مثل منتقي التاريخ أو مربع التحرير والسرد (combobox)، أن تستخدم مُدخلات النموذج لقيمتها الأساسية.
+استخدم الـ model inputs عندما تريد أن يدعم الـ component الـ two-way binding. ويكون ذلك مناسبًا عادةً عندما يكون الغرض من الـ component تعديل قيمة بناءً على تفاعل المستخدم. وفي الأغلب، ينبغي للـ form controls المخصصة، مثل منتقي التاريخ أو مربع التحرير والسرد (combobox)، أن تستخدم الـ model inputs لقيمتها الأساسية.
 
-## اختيار أسماء المُدخلات {#choosing-input-names}
+## اختيار أسماء الـ inputs {#choosing-input-names}
 
-تجنب اختيار أسماء مُدخلات تتعارض مع خصائص عناصر DOM مثل HTMLElement. فتعارض الأسماء يسبب التباسًا حول ما إذا كانت الخاصية المربوطة تنتمي إلى المكوّن أم إلى عنصر DOM.
+تجنب اختيار أسماء inputs تتعارض مع خصائص (property) عناصر (element) DOM مثل HTMLElement. فتعارض الأسماء يسبب التباسًا حول ما إذا كانت الخاصية المربوطة تنتمي إلى الـ component أم إلى عنصر DOM.
 
-تجنب إضافة بادئات لمُدخلات المكوّنات كما تفعل مع محدِّدات (selectors) المكوّنات. فبما أن العنصر الواحد لا يستضيف إلا مكوّنًا واحدًا، يمكن افتراض أن أي خصائص مخصصة تنتمي إلى المكوّن.
+تجنب إضافة بادئات للـ inputs في الـ components كما تفعل مع الـ selectors الخاصة بالـ components. فبما أن العنصر الواحد لا يستضيف إلا component واحدًا، يمكن افتراض أن أي خصائص مخصصة تنتمي إلى الـ component.
 
-## التصريح عن المُدخلات بالمزخرِف `@Input` {#declaring-inputs-with-the-input-decorator}
+## التصريح عن الـ inputs بالـ decorator `@Input` {#declaring-inputs-with-the-input-decorator}
 
-TIP: رغم أن فريق Angular يوصي باستخدام الدالة `input` المعتمدة على الإشارات في المشاريع الجديدة، فإن واجهة `@Input` الأصلية المعتمدة على المزخرِفات تظل مدعومة بالكامل.
+TIP: رغم أن فريق Angular يوصي باستخدام الدالة `input` المعتمدة على الـ signals في المشاريع الجديدة، فإن الـ API الأصلي `@Input` المعتمد على الـ decorators يظل مدعومًا بالكامل.
 
-يمكنك بدلًا من ذلك التصريح عن مُدخلات المكوّن بإضافة المزخرِف (decorator) `@Input` إلى خاصية:
+يمكنك بدلًا من ذلك التصريح عن الـ inputs الخاصة بالـ component بإضافة الـ decorator `@Input` إلى خاصية (property):
 
 ```ts {highlight:[3]}
 @Component(/* ... */)
@@ -278,19 +278,19 @@ export class CustomSlider {
 }
 ```
 
-الربط بالمُدخل متطابق في المُدخلات المعتمدة على الإشارات والمعتمدة على المزخرِفات:
+الربط بالـ input متطابق في الـ inputs المعتمدة على الـ signals والمعتمدة على الـ decorators:
 
 ```angular-html
 <custom-slider [value]="50" />
 ```
 
-### تخصيص المُدخلات المعتمدة على المزخرِفات {#customizing-decorator-based-inputs}
+### تخصيص الـ inputs المعتمدة على الـ decorators {#customizing-decorator-based-inputs}
 
-يقبل المزخرِف `@Input` كائن إعدادات يتيح لك تغيير طريقة عمل ذلك المُدخل.
+يقبل الـ decorator `@Input` كائن (object) إعدادات يتيح لك تغيير طريقة عمل ذلك الـ input.
 
-#### المُدخلات المطلوبة {#required-inputs-decorator}
+#### الـ inputs المطلوبة {#required-inputs-decorator}
 
-يمكنك تحديد الخيار `required` لفرض أن يكون لمُدخل معين قيمة دائمًا.
+يمكنك تحديد الخيار `required` لفرض أن يكون لـ input معين قيمة دائمًا.
 
 ```ts {highlight:[3]}
 @Component(/* ... */)
@@ -299,11 +299,11 @@ export class CustomSlider {
 }
 ```
 
-إذا حاولت استخدام مكوّن دون تحديد جميع مُدخلاته المطلوبة، يُبلغ Angular عن خطأ في وقت البناء.
+إذا حاولت استخدام component دون تحديد جميع الـ inputs المطلوبة له، يُبلغ Angular عن خطأ في وقت البناء (build time).
 
-#### تحويلات المُدخلات {#input-transforms-decorator}
+#### تحويلات الـ inputs {#input-transforms-decorator}
 
-يمكنك تحديد دالة `transform` لتغيير قيمة المُدخل عندما يعيّنها Angular. تعمل دالة التحويل هذه بطريقة مطابقة لدوال التحويل الخاصة بالمُدخلات المعتمدة على الإشارات الموضحة أعلاه.
+يمكنك تحديد دالة (function) `transform` لتغيير قيمة الـ input عندما يعيّنها Angular. تعمل دالة التحويل هذه بطريقة مطابقة لدوال التحويل الخاصة بالـ inputs المعتمدة على الـ signals الموضحة أعلاه.
 
 ```ts {highlight:[6]}
 @Component({
@@ -319,9 +319,9 @@ function trimString(value: string | undefined) {
 }
 ```
 
-#### الأسماء المستعارة للمُدخلات {#input-aliases-decorator}
+#### الأسماء المستعارة للـ inputs {#input-aliases-decorator}
 
-يمكنك تحديد الخيار `alias` لتغيير اسم المُدخل في القوالب.
+يمكنك تحديد الخيار `alias` لتغيير اسم الـ input في الـ templates.
 
 ```ts {highlight:[3]}
 @Component(/* ... */)
@@ -334,13 +334,13 @@ export class CustomSlider {
 <custom-slider [sliderValue]="50" />
 ```
 
-يقبل المزخرِف `@Input` أيضًا الاسم المستعار كمعامل أول له بدلًا من كائن الإعدادات.
+يقبل الـ decorator `@Input` أيضًا الاسم المستعار كمعامل (parameter) أول له بدلًا من كائن (object) الإعدادات.
 
-تعمل الأسماء المستعارة للمُدخلات بالطريقة نفسها المتبعة مع المُدخلات المعتمدة على الإشارات الموضحة أعلاه.
+تعمل الأسماء المستعارة للـ inputs بالطريقة نفسها المتبعة مع الـ inputs المعتمدة على الـ signals الموضحة أعلاه.
 
-### المُدخلات ذات دوال الجلب والتعيين {#inputs-with-getters-and-setters}
+### الـ inputs ذات الـ getters والـ setters {#inputs-with-getters-and-setters}
 
-عند استخدام المُدخلات المعتمدة على المزخرِفات، يمكن لخاصية مُنفَّذة بدالة جلب (getter) ودالة تعيين (setter) أن تكون مُدخلًا:
+عند استخدام الـ inputs المعتمدة على الـ decorators، يمكن لخاصية (property) مُنفَّذة بـ getter وsetter أن تكون input:
 
 ```ts
 export class CustomSlider {
@@ -357,7 +357,7 @@ export class CustomSlider {
 }
 ```
 
-بل يمكنك إنشاء مُدخل _للكتابة فقط_ بتعريف دالة تعيين عامة وحدها:
+بل يمكنك إنشاء input _للكتابة فقط_ بتعريف setter عام وحده:
 
 ```ts
 export class CustomSlider {
@@ -370,13 +370,13 @@ export class CustomSlider {
 }
 ```
 
-**فضّل استخدام تحويلات المُدخلات على دوال الجلب والتعيين** إن أمكن.
+**فضّل استخدام تحويلات الـ inputs على الـ getters والـ setters** إن أمكن.
 
-تجنب دوال الجلب والتعيين المعقدة أو المكلفة. فقد يستدعي Angular دالة تعيين المُدخل عدة مرات، مما قد يؤثر سلبًا على أداء التطبيق إذا كانت دالة التعيين تنفذ أي سلوك مكلف، مثل التلاعب بـ DOM.
+تجنب الـ getters والـ setters المعقدة أو المكلفة. فقد يستدعي Angular الـ setter الخاص بالـ input عدة مرات، مما قد يؤثر سلبًا على أداء التطبيق إذا كان الـ setter ينفذ أي سلوك مكلف، مثل التلاعب بالـ DOM.
 
-## تحديد المُدخلات في المزخرِف `@Component` {#specify-inputs-in-the-component-decorator}
+## تحديد الـ inputs في الـ decorator `@Component` {#specify-inputs-in-the-component-decorator}
 
-بالإضافة إلى المزخرِف `@Input`، يمكنك أيضًا تحديد مُدخلات المكوّن باستخدام الخاصية `inputs` في المزخرِف `@Component`. قد يكون هذا مفيدًا عندما يرث المكوّن خاصية من صنف أساسي:
+بالإضافة إلى الـ decorator `@Input`، يمكنك أيضًا تحديد الـ inputs الخاصة بالـ component باستخدام الخاصية (property) `inputs` في الـ decorator `@Component`. قد يكون هذا مفيدًا عندما يرث الـ component خاصية من صنف (class) أساسي:
 
 ```ts {highlight:[4]}
 // `CustomSlider` inherits the `disabled` property from `BaseSlider`.
@@ -387,7 +387,7 @@ export class CustomSlider {
 export class CustomSlider extends BaseSlider { }
 ```
 
-ويمكنك كذلك تحديد اسم بديل لمُدخل في قائمة `inputs` بوضع الاسم البديل بعد نقطتين رأسيتين في السلسلة النصية:
+ويمكنك كذلك تحديد اسم بديل لـ input في قائمة `inputs` بوضع الاسم البديل بعد نقطتين رأسيتين في السلسلة النصية (string):
 
 ```ts {highlight:[4]}
 // `CustomSlider` inherits the `disabled` property from `BaseSlider`.

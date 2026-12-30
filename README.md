@@ -13,7 +13,8 @@
 - تُرجم المحتوى إلى العربية ورُوجع **بأدوات الذكاء الاصطناعي**، فقد تجد فيه أخطاء. عند الشك، ارجع إلى الأصل الإنجليزي.
 - النص الأصلي والموقع من إعداد Google والمساهمين في Angular، والترجمة مبنية على الإصدار [`70ea353a`](https://github.com/angular/angular/commit/70ea353a47673476d46724308220a7db1747e77d) من مستودع Angular.
 - ما زالت بالإنجليزية: أوصاف مرجع API وأوامر CLI، لأنها تُستخرج من شيفرة Angular نفسها، وخطوات دليل التحديث.
-- المصطلحات المعتمدة في [TERMS.md](TERMS.md).
+- المصطلحات التقنية مكتوبة بالإنجليزية داخل النص، وكلمات البرمجة العامة بالعربية ومعها الأصل الإنجليزي بين قوسين عند أول ورود في كل قسم. القاعدة كاملة في [TERMS.md](TERMS.md)، ومقابل كل مصطلح ومعناه في صفحة [المصطلحات](https://moamen-ui.github.io/angular-ar/reference/glossary)، وهي من إضافتنا وليست في الأصل.
+- طُبّقت هذه القاعدة على كل الصفحات في 30 ديسمبر 2026 بأدوات الذكاء الاصطناعي. فُحصت كل الصفحات آليًا (الشيفرة والروابط والمصطلحات)، وأُعيدت قراءة 97 صفحة كاملةً من أصل 393 في جولة منفصلة بالأدوات نفسها. لم يراجعها إنسان صفحةً صفحة.
 
 ## وجدت خطأ؟
 
@@ -52,6 +53,7 @@ cp -RL dist/bin/adev/dist/browser ../site
 chmod -R u+w ../site
 cp ../site/404/index.html ../site/404.html
 touch ../site/.nojekyll
+cp ../angular-ar/adev/src/assets/stats.js ../site/assets/stats.js
 
 npx pagefind@1.6.0 --site ../site
 ```
@@ -78,6 +80,7 @@ npx pagefind@1.6.0 --site ../site
 An **unofficial** Arabic translation of the Angular documentation ([angular.dev](https://angular.dev/)), published at https://moamen-ui.github.io/angular-ar/. It is not affiliated with or endorsed by Google or the Angular team.
 
 - **Translation:** made and checked with AI tools, from upstream commit [`70ea353a`](https://github.com/angular/angular/commit/70ea353a47673476d46724308220a7db1747e77d). API and CLI descriptions and the update guide's steps are still in English.
+- **Terms:** technical terms stay in English in the text; general programming words are Arabic with the English in brackets at the first use in each section ([TERMS.md](TERMS.md)). The [glossary page](https://moamen-ui.github.io/angular-ar/reference/glossary) gives the Arabic equivalent of each; it is our addition. The rule was applied to all pages with AI tools on 30 December 2026: every page was checked by script (code, links, terms), and 97 of the 393 changed pages were read again in full by a separate AI run. No person has reviewed them page by page.
 - **Licence:** the original is by Google and contributors. The documentation and its translation are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the code is under the [MIT licence](LICENSE).
 - **Typeface:** Thmanyah Sans belongs to [Thmanyah](https://font.thmanyah.com/) and has its own licence. It is used here with permission and is **not** covered by this repository's licence. Do not take the font files from here.
 - **Build:** the Angular repository at that commit, with its `adev` folder replaced by the one here, then `//adev:build.production` and Pagefind, on a case-sensitive disk (commands above).

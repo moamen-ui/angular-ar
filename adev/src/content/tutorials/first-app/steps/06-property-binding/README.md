@@ -1,34 +1,34 @@
-# إضافة ربط الخصائص إلى قالب المكوّن
+# إضافة property binding إلى template الـ component
 
-يوضّح هذا الدرس كيفية إضافة ربط الخصائص (property binding) إلى قالب (template) واستخدامه لتمرير بيانات ديناميكية إلى المكوّنات (components).
+يوضّح هذا الدرس كيفية إضافة property binding إلى template واستخدامه لتمرير بيانات ديناميكية إلى الـ components.
 
 <docs-video src="https://www.youtube.com/embed/eM3zi_n7lNs?si=AsiczpWnMz5HhJqB&amp;start=599"/>
 
 ## ما الذي ستتعلمه {#what-youll-learn}
 
-- سيحتوي تطبيقك على عمليات ربط البيانات في قالب `Home`.
+- سيحتوي تطبيقك على bindings للبيانات في الـ template `Home`.
 - سيرسل تطبيقك البيانات من `Home` إلى `HousingLocation`.
 
-## نظرة مفاهيمية على المُدخلات {#conceptual-preview-of-inputs}
+## نظرة مفاهيمية على الـ inputs {#conceptual-preview-of-inputs}
 
-في هذا الدرس، ستتابع عملية مشاركة البيانات من المكوّن الأب إلى المكوّن الابن بربط البيانات بتلك الخصائص في القالب باستخدام ربط الخصائص.
+في هذا الدرس، ستتابع عملية مشاركة البيانات من الـ component الأب (parent) إلى الـ component الابن (child) بربط البيانات بتلك الخصائص (property) في الـ template باستخدام الـ property binding.
 
-يتيح لك ربط الخصائص وصل متغيّر بمُدخل `Input` في قالب Angular. ثم تُربط البيانات ديناميكيًا بالمُدخل `Input`.
+يتيح لك الـ property binding وصل متغيّر (variable) بـ `Input` في template الخاص بـ Angular. ثم تُربط البيانات ديناميكيًا بالـ `Input`.
 
-للحصول على شرح أكثر تفصيلًا، راجع دليل [ربط الخصائص](/guide/templates/binding#binding-dynamic-properties-and-attributes).
+للحصول على شرح أكثر تفصيلًا، راجع دليل [الـ property binding](/guide/templates/binding#binding-dynamic-properties-and-attributes).
 
 <docs-workflow>
 
-<docs-step title="حدّث قالب `Home` {#update-the-home-template}">
-تضيف هذه الخطوة ربط الخصائص إلى الوسم `<app-housing-location>`.
+<docs-step title="حدّث الـ template `Home` {#update-the-home-template}">
+تضيف هذه الخطوة property binding إلى الوسم `<app-housing-location>`.
 
 في محرر الشيفرة:
 
 1.  انتقل إلى `src/app/home/home.ts`
-1.  في الخاصية template للمزخرِف (decorator) `@Component`، حدّث الشيفرة لتطابق الشيفرة أدناه:
-    <docs-code language="angular-ts" header="أضف ربط الخاصية housingLocation" path="adev/src/content/tutorials/first-app/steps/07-dynamic-template-values/src/app/home/home.ts" visibleLines="[15,17]"/>
+1.  في الخاصية template للـ decorator `@Component`، حدّث الشيفرة لتطابق الشيفرة أدناه:
+    <docs-code language="angular-ts" header="أضف property binding لـ housingLocation" path="adev/src/content/tutorials/first-app/steps/07-dynamic-template-values/src/app/home/home.ts" visibleLines="[15,17]"/>
 
-    عند إضافة ربط خاصية إلى وسم مكوّن، نستخدم الصياغة `[attribute] = "value"` لإعلام Angular بأن القيمة المسندة يجب أن تُعامل على أنها خاصية من صنف (class) المكوّن لا قيمة نصية.
+    عند إضافة property binding إلى وسم component، نستخدم الصياغة `[attribute] = "value"` لإعلام Angular بأن القيمة المسندة يجب أن تُعامل على أنها خاصية من صنف (class) الـ component لا سلسلة نصية (string).
 
     القيمة في الطرف الأيمن هي اسم الخاصية من `Home`.
 
@@ -41,10 +41,10 @@
 
 </docs-workflow>
 
-SUMMARY: في هذا الدرس، أضفت ربط خاصية جديدًا ومرّرت مرجعًا إلى خاصية في الصنف. والآن، أصبح بإمكان `HousingLocation` الوصول إلى بيانات يستطيع استخدامها لتخصيص ما يعرضه المكوّن.
+SUMMARY: في هذا الدرس، أضفت property binding جديدًا ومرّرت مرجعًا إلى خاصية في الصنف. والآن، أصبح بإمكان `HousingLocation` الوصول إلى بيانات يستطيع استخدامها لتخصيص ما يعرضه الـ component.
 
 لمزيد من المعلومات عن المواضيع التي يتناولها هذا الدرس، زر:
 
 <docs-pill-row>
-  <docs-pill href="/guide/templates/binding#binding-dynamic-properties-and-attributes" title="ربط الخصائص"/>
+  <docs-pill href="/guide/templates/binding#binding-dynamic-properties-and-attributes" title="property binding"/>
 </docs-pill-row>

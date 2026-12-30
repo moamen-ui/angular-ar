@@ -1,23 +1,23 @@
-# عرض المكوّنات برمجيًا
+# عرض الـ components برمجيًا
 
 TIP: يفترض هذا الدليل أنك قرأت بالفعل [دليل الأساسيات](essentials). اقرأه أولًا إن كنت جديدًا على Angular.
 
-بالإضافة إلى استخدام المكوّن (component) مباشرةً في القالب (template)، يمكنك أيضًا عرض المكوّنات ديناميكيًا
-بطريقة برمجية. يفيد هذا في الحالات التي يكون فيها المكوّن غير معروف في البداية (ومن ثم لا يمكن
-الإشارة إليه في القالب مباشرةً) ويعتمد على بعض الشروط.
+بالإضافة إلى استخدام الـ component مباشرةً في الـ template، يمكنك أيضًا عرض الـ components ديناميكيًا
+بطريقة برمجية. يفيد هذا في الحالات التي يكون فيها الـ component غير معروف في البداية (ومن ثم لا يمكن
+الإحالة إليه في الـ template مباشرةً) ويعتمد على بعض الشروط.
 
-هناك طريقتان رئيسيتان لعرض مكوّن برمجيًا: في القالب باستخدام `NgComponentOutlet`،
+هناك طريقتان رئيسيتان لعرض component برمجيًا: في الـ template باستخدام `NgComponentOutlet`،
 أو في شيفرة TypeScript باستخدام `ViewContainerRef`.
 
-HELPFUL: في حالات التحميل الكسول (lazy loading) (مثلًا إن أردت تأخير تحميل مكوّن ثقيل)، فكّر
+HELPFUL: في حالات الـ lazy loading (مثلًا إن أردت تأخير تحميل component ثقيل)، فكّر
 في استخدام [ميزة `@defer`](/guide/templates/defer) المدمجة بدلًا من ذلك. تتيح ميزة `@defer`
-استخراج شيفرة أي مكوّنات وموجّهات (directives) وأنابيب (pipes) داخل كتلة `@defer` تلقائيًا إلى أجزاء
-JavaScript منفصلة، وتحميلها فقط عند الحاجة، بناءً على المشغّلات المُهيَّأة.
+استخراج شيفرة أي components وdirectives وpipes داخل كتلة `@defer` تلقائيًا إلى أجزاء
+JavaScript منفصلة، وتحميلها فقط عند الحاجة، بناءً على الـ triggers المُهيَّأة.
 
 ## استخدام NgComponentOutlet {#using-ngcomponentoutlet}
 
-`NgComponentOutlet` موجّه بنيوي يعرض ديناميكيًا مكوّنًا معينًا في
-القالب.
+`NgComponentOutlet` هو structural directive يعرض ديناميكيًا component معينًا في
+الـ template.
 
 ```angular-ts
 import {NgComponentOutlet} from '@angular/common';
@@ -49,9 +49,9 @@ export class CustomDialog {
 }
 ```
 
-### تمرير المُدخلات إلى المكوّنات المعروضة ديناميكيًا {#passing-inputs-to-dynamically-rendered-components}
+### تمرير الـ inputs إلى الـ components المعروضة ديناميكيًا {#passing-inputs-to-dynamically-rendered-components}
 
-يمكنك تمرير المُدخلات (inputs) إلى المكوّن المعروض ديناميكيًا باستخدام الخاصية `ngComponentOutletInputs`. تقبل هذه الخاصية كائنًا مفاتيحه أسماء المُدخلات وقيمه هي قيم المُدخلات.
+يمكنك تمرير الـ inputs إلى الـ component المعروض ديناميكيًا باستخدام الخاصية `ngComponentOutletInputs`. تقبل هذه الخاصية (property) كائنًا (object) مفاتيحه أسماء الـ inputs وقيمه هي قيم الـ inputs.
 
 ```angular-ts
 @Component({
@@ -79,11 +79,11 @@ export class ProfileView {
 }
 ```
 
-تُحدَّث المُدخلات كلما تغيرت الإشارة (signal) `greetingInputs`، مما يبقي المكوّن الديناميكي متزامنًا مع حالة المكوّن الأب.
+تُحدَّث الـ inputs كلما تغير الـ signal `greetingInputs`، مما يبقي الـ component الديناميكي متزامنًا مع حالة (state) الـ component الأب (parent).
 
-### توفير إسقاط المحتوى {#providing-content-projection}
+### توفير الـ content projection {#providing-content-projection}
 
-استخدم `ngComponentOutletContent` لتمرير محتوى مُسقط (projected content) إلى المكوّن المعروض ديناميكيًا. يفيد هذا عندما يستخدم المكوّن الديناميكي `<ng-content>` لعرض المحتوى.
+استخدم `ngComponentOutletContent` لتمرير محتوى مُسقط (projected content) إلى الـ component المعروض ديناميكيًا. يفيد هذا عندما يستخدم الـ component الديناميكي `<ng-content>` لعرض المحتوى.
 
 ```angular-ts
 @Component({
@@ -123,11 +123,11 @@ export class DynamicCard {
 }
 ```
 
-NOTE: لا يدعم الترطيب (hydration) إسقاط عقد DOM المنشأة بواجهات DOM الأصلية. يتسبب هذا في [الخطأ NG0503](/errors/NG0503). استخدم واجهات Angular البرمجية لإنشاء المحتوى المُسقط أو أضف `ngSkipHydration` إلى المكوّن.
+NOTE: لا يدعم الـ hydration إسقاط عقدة (node) DOM المنشأة بالـ DOM APIs الأصلية. يتسبب هذا في [الخطأ NG0503](/errors/NG0503). استخدم الـ APIs في Angular لإنشاء المحتوى المُسقط أو أضف `ngSkipHydration` إلى الـ component.
 
-### توفير الحاقنات {#providing-injectors}
+### توفير الـ injectors {#providing-injectors}
 
-يمكنك توفير حاقن (injector) مخصص للمكوّن المنشأ ديناميكيًا باستخدام `ngComponentOutletInjector`. يفيد هذا في توفير خدمات (services) أو إعدادات خاصة بالمكوّن.
+يمكنك توفير injector مخصص للـ component المنشأ ديناميكيًا باستخدام `ngComponentOutletInjector`. يفيد هذا في توفير services أو إعدادات خاصة بالـ component.
 
 ```angular-ts
 export const THEME_DATA = new InjectionToken<string>('THEME_DATA', {
@@ -156,9 +156,9 @@ export class DynamicPanel {
 }
 ```
 
-### الوصول إلى نسخة المكوّن {#accessing-the-component-instance}
+### الوصول إلى نسخة الـ component {#accessing-the-component-instance}
 
-يمكنك الوصول إلى نسخة (instance) المكوّن المنشأ ديناميكيًا باستخدام ميزة `exportAs` في الموجّه:
+يمكنك الوصول إلى نسخة الـ component المنشأ ديناميكيًا باستخدام ميزة `exportAs` في الـ directive:
 
 ```angular-ts
 @Component({
@@ -185,20 +185,20 @@ export class CounterHost {
 }
 ```
 
-NOTE: تكون قيمة الخاصية `componentInstance` هي `null` قبل عرض المكوّن.
+NOTE: تكون قيمة الخاصية `componentInstance` هي `null` قبل عرض الـ component.
 
-راجع [مرجع واجهة NgComponentOutlet البرمجية](api/common/NgComponentOutlet) لمزيد من المعلومات عن
-إمكانيات الموجّه.
+راجع [مرجع الـ API الخاص بـ NgComponentOutlet](api/common/NgComponentOutlet) لمزيد من المعلومات عن
+إمكانيات الـ directive.
 
 ## استخدام ViewContainerRef {#using-viewcontainerref}
 
-**حاوية العرض (view container)** عقدة في شجرة مكوّنات Angular يمكن أن تحتوي على محتوى. ويمكن لأي مكوّن
-أو موجّه أن يحقن (inject) `ViewContainerRef` للحصول على مرجع إلى حاوية عرض تقابل
-موقع ذلك المكوّن أو الموجّه في DOM.
+**الـ view container** عقدة (node) في شجرة (tree) الـ components في Angular يمكن أن تحتوي على محتوى. ويمكن لأي component
+أو directive أن يحقن (inject) `ViewContainerRef` للحصول على مرجع إلى view container يقابل
+موقع ذلك الـ component أو الـ directive في الـ DOM.
 
-يمكنك استخدام الدالة `createComponent` على `ViewContainerRef` لإنشاء مكوّن وعرضه
-ديناميكيًا. عندما تنشئ مكوّنًا جديدًا باستخدام `ViewContainerRef`، يُلحقه Angular في
-DOM باعتباره العنصر الشقيق التالي للمكوّن أو الموجّه الذي حقن `ViewContainerRef`.
+يمكنك استخدام الدالة `createComponent` على `ViewContainerRef` لإنشاء component وعرضه
+ديناميكيًا. عندما تنشئ component جديدًا باستخدام `ViewContainerRef`، يُلحقه Angular في
+الـ DOM باعتباره العنصر (element) الشقيق التالي للـ component أو الـ directive الذي حقن `ViewContainerRef`.
 
 ```angular-ts
 @Component({
@@ -243,9 +243,9 @@ export class InnerItem {
 </outer-container>
 ```
 
-## التحميل الكسول للمكوّنات {#lazy-loading-components}
+## الـ lazy loading للـ components {#lazy-loading-components}
 
-HELPFUL: إن أردت تحميل بعض المكوّنات تحميلًا كسولًا، فيمكنك التفكير في استخدام [ميزة `@defer`](/guide/templates/defer)
+HELPFUL: إن أردت تحميل بعض الـ components بأسلوب lazy، فيمكنك التفكير في استخدام [ميزة `@defer`](/guide/templates/defer)
 المدمجة بدلًا من ذلك.
 
 إذا لم تكن ميزة `@defer` تغطي حالة استخدامك، فيمكنك استخدام `NgComponentOutlet` أو
@@ -282,17 +282,17 @@ export class AdminSettings {
 
 يحمّل المثال أعلاه `AdvancedSettings` ويعرضه عند النقر على الزر.
 
-## ربط المُدخلات والمُخرجات وتعيين موجّهات المضيف عند الإنشاء {#binding-inputs-outputs-and-setting-host-directives-at-creation}
+## ربط الـ inputs والـ outputs وتعيين الـ host directives عند الإنشاء {#binding-inputs-outputs-and-setting-host-directives-at-creation}
 
-عند إنشاء المكوّنات ديناميكيًا، قد يكون تعيين المُدخلات والاشتراك في المُخرجات (outputs) يدويًا عرضةً للأخطاء. فكثيرًا ما تحتاج إلى كتابة شيفرة إضافية لمجرد توصيل عمليات الربط (bindings) بعد إنشاء نسخة المكوّن.
+عند إنشاء الـ components ديناميكيًا، قد يكون تعيين الـ inputs وعمل subscribe في الـ outputs يدويًا عرضةً للأخطاء. فكثيرًا ما تحتاج إلى كتابة شيفرة إضافية لمجرد توصيل الـ bindings بعد إنشاء نسخة الـ component.
 
-لتبسيط ذلك، يدعم كل من `createComponent` و`ViewContainerRef.createComponent` تمرير مصفوفة `bindings` مع دوال مساعدة مثل `inputBinding()` و`outputBinding()` و`twoWayBinding()` لإعداد المُدخلات والمُخرجات مسبقًا. ويمكنك أيضًا تحديد مصفوفة `directives` لتطبيق أي موجّهات مضيف. يتيح هذا إنشاء المكوّنات برمجيًا مع عمليات ربط شبيهة بتلك التي في القوالب في استدعاء تصريحي واحد.
+لتبسيط ذلك، يدعم كل من `createComponent` و`ViewContainerRef.createComponent` تمرير مصفوفة (array) `bindings` مع دوال مساعدة مثل `inputBinding()` و`outputBinding()` و`twoWayBinding()` لإعداد الـ inputs والـ outputs مسبقًا. ويمكنك أيضًا تحديد مصفوفة `directives` لتطبيق أي host directives. يتيح هذا إنشاء الـ components برمجيًا مع bindings شبيهة بتلك التي في الـ templates في استدعاء تصريحي (declarative) واحد.
 
-### العرض المضيف باستخدام `ViewContainerRef.createComponent` {#host-view-using-viewcontainerrefcreatecomponent}
+### الـ host view باستخدام `ViewContainerRef.createComponent` {#host-view-using-viewcontainerrefcreatecomponent}
 
-تنشئ `ViewContainerRef.createComponent` مكوّنًا وتُدرج تلقائيًا عرضه المضيف (host view) وعنصره المضيف في التسلسل الهرمي لعروض الحاوية عند موقع الحاوية. استخدم هذا عندما ينبغي أن يصبح المكوّن الديناميكي جزءًا من البنية المنطقية والمرئية للحاوية (مثل إضافة عناصر قائمة أو واجهة مضمنة).
+تنشئ `ViewContainerRef.createComponent` component وتُدرج تلقائيًا الـ host view الخاص به والـ host element في التسلسل الهرمي للـ views الخاصة بالحاوية عند موقع الحاوية. استخدم هذا عندما ينبغي أن يصبح الـ component الديناميكي جزءًا من البنية المنطقية والمرئية للحاوية (مثل إضافة عناصر (element) قائمة أو واجهة مضمنة).
 
-وفي المقابل، لا تُلحق واجهة `createComponent` المستقلة المكوّن الجديد بأي عرض قائم أو موقع في DOM، بل تُرجع `ComponentRef` وتمنحك تحكمًا صريحًا في مكان وضع العنصر المضيف للمكوّن.
+وفي المقابل، لا يُلحق الـ API `createComponent` من نوع standalone الـ component الجديد بأي view قائم أو موقع في الـ DOM، بل يُرجع `ComponentRef` ويمنحك تحكمًا صريحًا في مكان وضع الـ host element الخاص بالـ component.
 
 ```angular-ts
 import {Component, input, model, output} from '@angular/core';
@@ -354,11 +354,11 @@ export class Host {
 }
 ```
 
-في المثال أعلاه، يُنشأ المكوّن الديناميكي **AppWarning** مع ربط مُدخله `canClose` بإشارة تفاعلية، وربط ثنائي الاتجاه على حالة `isExpanded` الخاصة به، ومستمع للمُخرج `close`. ويُلحَق `FocusTrap` و`ThemeDirective` بالعنصر المضيف عبر `directives`.
+في المثال أعلاه، يُنشأ الـ component الديناميكي **AppWarning** مع ربط الـ input `canClose` بـ signal تفاعلي (reactive)، والـ two-way binding على حالة (state) `isExpanded` الخاصة به، ومستمع (listener) للـ output `close`. ويُلحَق `FocusTrap` و`ThemeDirective` بالـ host element عبر `directives`.
 
 ### نافذة منبثقة ملحقة بـ `document.body` باستخدام `createComponent` و`hostElement` {#popup-attached-to-documentbody-with-createcomponent--hostelement}
 
-استخدم هذا عند العرض خارج التسلسل الهرمي للعروض الحالي (مثل الطبقات المتراكبة (overlays)). يصبح `hostElement` المقدَّم هو مضيف المكوّن في DOM، لذا لا ينشئ Angular عنصرًا جديدًا يطابق المحدِّد. ويتيح لك إعداد **عمليات الربط** مباشرةً.
+استخدم هذا عند العرض خارج التسلسل الهرمي للـ views الحالية (مثل الـ overlays). يصبح `hostElement` المقدَّم هو مضيف الـ component في الـ DOM، لذا لا ينشئ Angular عنصرًا (element) جديدًا يطابق الـ selector. ويتيح لك إعداد **الـ bindings** مباشرةً.
 
 ```ts
 import {
@@ -407,9 +407,9 @@ export class PopupService {
 
 ## معالجة أخطاء العرض {#handling-rendering-errors}
 
-IMPORTANT: الخيار `onError` ومعامله `ErrorDetails` في مرحلة [المعاينة للمطورين](reference/releases#developer-preview).
+IMPORTANT: الخيار `onError` ومعامله (parameter) `ErrorDetails` في مرحلة [المعاينة للمطورين (developer preview)](reference/releases#developer-preview).
 
-عند إنشاء المكوّنات ديناميكيًا باستخدام `ViewContainerRef.createComponent` أو الدالة المستقلة `createComponent`، يمكنك تقديم دالة رد نداء (callback) `onError` في كائن الخيارات لمعالجة الأخطاء التي تحدث خلال مرحلتي العرض أو كشف التغييرات (change detection). وهذا هو المكافئ البرمجي لاستخدام كتلة `@error` في القوالب.
+عند إنشاء الـ components ديناميكيًا باستخدام `ViewContainerRef.createComponent` أو الدالة `createComponent` من نوع standalone، يمكنك تقديم callback `onError` في كائن (object) الخيارات لمعالجة الأخطاء التي تحدث خلال مرحلتي العرض أو الـ change detection. وهذا هو المكافئ البرمجي لاستخدام كتلة `@error` في الـ templates.
 
 ```ts
 viewContainerRef.createComponent(DynamicComponent, {
@@ -420,4 +420,4 @@ viewContainerRef.createComponent(DynamicComponent, {
 });
 ```
 
-NOTE: لا تلتقط دالة رد النداء `onError` إلا الأخطاء التي تحدث خلال مرحلتي العرض أو كشف التغييرات. ولا تلتقط الأخطاء التي تحدث أثناء إنشاء نسخة المكوّن (مثلًا، في دالة البناء). يرمي Angular أخطاء الإنشاء بشكل متزامن عند استدعائك الواجهة البرمجية.
+NOTE: لا يلتقط الـ callback `onError` إلا الأخطاء التي تحدث خلال مرحلتي العرض أو الـ change detection. ولا يلتقط الأخطاء التي تحدث أثناء إنشاء نسخة الـ component (مثلًا، في الـ constructor). يرمي Angular أخطاء الإنشاء بشكل متزامن (synchronous) عند استدعائك الـ API.

@@ -1,10 +1,10 @@
-# العناصر المضيفة للمكوّنات
+# الـ host elements الخاصة بالـ components
 
 TIP: يفترض هذا الدليل أنك قرأت [دليل الأساسيات](essentials). اقرأه أولًا إن كنت جديدًا على Angular.
 
-ينشئ Angular نسخة (instance) من المكوّن (component) لكل عنصر HTML يطابق محدِّد (selector)
-المكوّن. ويُسمى عنصر DOM الذي يطابق محدِّد المكوّن **العنصر المضيف** (host element) لذلك المكوّن.
-تُعرض محتويات قالب (template) المكوّن داخل عنصره المضيف.
+ينشئ Angular نسخة من الـ component لكل عنصر (element) HTML يطابق الـ selector
+الخاص بالـ component. ويُسمى عنصر DOM الذي يطابق الـ selector الخاص بالـ component **الـ host element** لذلك الـ component.
+تُعرض محتويات الـ template الخاص بالـ component داخل الـ host element الخاص به.
 
 ```angular-ts
 // Component source
@@ -31,13 +31,13 @@ export class ProfilePhoto {}
 <button>Upload a new profile photo</button>
 ```
 
-في المثال أعلاه، `<profile-photo>` هو العنصر المضيف للمكوّن `ProfilePhoto`.
+في المثال أعلاه، `<profile-photo>` هو الـ host element للـ component `ProfilePhoto`.
 
-## الربط بالعنصر المضيف {#binding-to-the-host-element}
+## الربط بالـ host element {#binding-to-the-host-element}
 
-يمكن للمكوّن أن يربط (binding) الخصائص والسمات والأنماط والأحداث بعنصره المضيف. ويتصرف هذا
-تمامًا كالربط على العناصر داخل قالب المكوّن، لكنه يُعرَّف بدلًا من ذلك
-بالخاصية `host` في المزخرِف (decorator) `@Component`:
+يمكن للـ component أن يربط الخصائص (property) والسمات (attribute) والأنماط والأحداث (event) بالـ host element الخاص به. ويتصرف هذا
+تمامًا مثل الـ bindings على العناصر (element) داخل الـ template الخاص بالـ component، لكنه يُعرَّف بدلًا من ذلك
+بالخاصية `host` في الـ decorator `@Component`:
 
 ```angular-ts
 @Component({
@@ -69,12 +69,12 @@ NOTE: تُطابَق أسماء المفاتيح مثل `'(keydown.enter)'` مع
 المُعدِّل `code` بدلًا من ذلك، مثل `'(keydown.code.Enter)'`. راجع
 [استخدام مُعدِّلات المفاتيح](guide/templates/event-listeners#using-key-modifiers) للتفاصيل.
 
-## المزخرِفان `@HostBinding` و`@HostListener` {#the-hostbinding-and-hostlistener-decorators}
+## الـ decorators `@HostBinding` و`@HostListener` {#the-hostbinding-and-hostlistener-decorators}
 
-يمكنك بدلًا من ذلك الربط بالعنصر المضيف بتطبيق المزخرِفين `@HostBinding` و`@HostListener`
-على أعضاء الصنف.
+يمكنك بدلًا من ذلك الربط بالـ host element بتطبيق الـ decorators `@HostBinding` و`@HostListener`
+على أعضاء الصنف (class).
 
-يتيح لك `@HostBinding` ربط خصائص العنصر المضيف وسماته بخصائص الصنف ودوال الجلب (getters):
+يتيح لك `@HostBinding` ربط خصائص (property) الـ host element وسماته (attribute) بخصائص الصنف والـ getters:
 
 ```ts
 @Component({/* ... */})
@@ -91,8 +91,8 @@ export class CustomSlider {
 }
 ```
 
-يتيح لك `@HostListener` ربط مستمعي الأحداث (event listeners) بالعنصر المضيف. يقبل المزخرِف اسم
-حدث ومصفوفة اختيارية من الوسائط:
+يتيح لك `@HostListener` ربط مستمعي الأحداث (event listener) بالـ host element. يقبل الـ decorator اسم
+حدث ومصفوفة (array) اختيارية من الوسائط (argument):
 
 ```ts
 export class CustomSlider {
@@ -103,41 +103,41 @@ export class CustomSlider {
 }
 ```
 
-<docs-callout critical title="فضّل استخدام الخاصية `host` على المزخرِفات">
-  **فضّل دائمًا استخدام الخاصية `host` على `@HostBinding` و`@HostListener`.** هذان
-المزخرِفان موجودان حصرًا للتوافق مع الإصدارات السابقة.
+<docs-callout critical title="فضّل استخدام الخاصية `host` على الـ decorators">
+  **فضّل دائمًا استخدام الخاصية `host` على `@HostBinding` و`@HostListener`.** هذه
+الـ decorators موجودة حصرًا للتوافق مع الإصدارات السابقة.
 </docs-callout>
 
-## تعارضات الربط {#binding-collisions}
+## تعارضات الـ bindings {#binding-collisions}
 
-عند استخدام مكوّن في قالب، يمكنك تطبيق الربط على عنصر ذلك المكوّن. وقد يعرّف المكوّن (أو الموجّهات (directives) المطبَّقة عليه) أيضًا ربطًا على العنصر المضيف (host bindings) للخصائص أو السمات أو أصناف CSS أو الأنماط نفسها.
+عند استخدام component في template، يمكنك تطبيق الـ bindings على عنصر (element) ذلك الـ component. وقد يعرّف الـ component (أو directives مطبَّقة عليه) أيضًا host bindings للخصائص (property) أو السمات (attribute) أو أصناف CSS (CSS class) أو الأنماط نفسها.
 
-تعتمد كيفية معالجة Angular لهذه التعارضات على نوع الربط:
+تعتمد كيفية معالجة Angular لهذه التعارضات على نوع الـ binding:
 
-### ربط أصناف CSS والأنماط {#class-and-style-bindings}
+### الـ bindings الخاصة بأصناف CSS والأنماط {#class-and-style-bindings}
 
-لربط أصناف CSS والأنماط ترتيب أسبقية محدد. فالربط المعرَّف في القالب له الأولوية على ربط العنصر المضيف المعرَّف في الموجّهات أو المكوّنات:
+للـ bindings الخاصة بأصناف CSS (CSS class) والأنماط ترتيب أسبقية محدد. فالـ bindings المعرَّفة في الـ template لها الأولوية على الـ host bindings المعرَّفة في الـ directives أو الـ components:
 
-1. **ربط القالب** (مثل `[class.active]` أو `[style.color]`)
-2. **قيم القالب الثابتة** (مثل `class="..."` أو `style="..."` في القالب)
-3. **ربط العنصر المضيف في الموجّهات**
-4. **ربط العنصر المضيف في المكوّن**
-5. **القيم الثابتة للعنصر المضيف** (مثل `host: {class: '...'}`)
+1. **الـ template bindings** (مثل `[class.active]` أو `[style.color]`)
+2. **القيم الثابتة في الـ template** (مثل `class="..."` أو `style="..."` في الـ template)
+3. **الـ host bindings في الـ directives**
+4. **الـ host bindings في الـ component**
+5. **القيم الثابتة للـ host element** (مثل `host: {class: '...'}`)
 
-إذا كانت قيمة الربط `undefined`، ينتقل Angular إلى المستوى التالي. أما القيمة `null` فتزيل صنف CSS أو النمط دون الانتقال إلى ما بعده.
+إذا كانت قيمة الـ binding `undefined`، ينتقل Angular إلى المستوى التالي. أما القيمة `null` فتزيل صنف CSS أو النمط دون الانتقال إلى ما بعده.
 
 ### تعارضات الخصائص والسمات {#property-and-attribute-collisions}
 
-بالنسبة إلى الخصائص (properties) والسمات (attributes) غير المتعلقة بالتنسيق (مثل `id` أو `role` أو `[attr.aria-*]`):
+بالنسبة إلى الخصائص (property) والسمات (attribute) غير المتعلقة بالتنسيق (مثل `id` أو `role` أو `[attr.aria-*]`):
 
-- **السمات الثابتة:** إذا أعلن كل من القالب والمكوّن سمة ثابتة (مثل `<my-cmp id="parent">` و`host: {id: 'child'}`)، تغلب السمة المحددة في القالب.
+- **السمات الثابتة:** إذا صرّح كل من الـ template والـ component عن سمة ثابتة (مثل `<my-cmp id="parent">` و`host: {id: 'child'}`)، تغلب السمة المحددة في الـ template.
 - **الثابتة والديناميكية:** إذا كانت إحدى القيمتين ثابتة والأخرى ديناميكية، تغلب القيمة الديناميكية.
-- **الربط الديناميكي:** تجنب ربط خاصية DOM أو سمته نفسها في القالب وعبر ربط العنصر المضيف معًا. لا يوفّق Angular بين عمليات ربط الخصائص المكررة، وقد يؤدي تداخل عمليات الربط الديناميكية إلى استبدال غير متوقع للقيم بحسب ترتيب تنفيذ كشف التغييرات (change detection).
+- **الـ binding الديناميكي:** تجنب ربط خاصية DOM أو سمته نفسها في الـ template وعبر الـ host bindings معًا. لا يوفّق Angular بين الـ property bindings المكررة، وقد يؤدي تداخل الـ bindings الديناميكية إلى استبدال غير متوقع للقيم بحسب ترتيب تنفيذ الـ change detection.
 
 ## التنسيق باستخدام خصائص CSS المخصصة {#styling-with-css-custom-properties}
 
-كثيرًا ما يعتمد المطورون على [خصائص CSS المخصصة](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascading_variables/Using_CSS_custom_properties) لإتاحة إعداد مرن لأنماط مكوّناتهم.
-يمكنك ضبط مثل هذه الخصائص المخصصة على العنصر المضيف باستخدام [ربط الأنماط](guide/templates/binding#css-style-properties).
+كثيرًا ما يعتمد المطورون على [خصائص (property) CSS المخصصة](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascading_variables/Using_CSS_custom_properties) لإتاحة إعداد مرن لأنماط الـ components الخاصة بهم.
+يمكنك ضبط مثل هذه الخصائص المخصصة على الـ host element باستخدام الـ [style binding](guide/templates/binding#css-style-properties).
 
 ```angular-ts
 @Component({
@@ -151,11 +151,11 @@ export class MyComponent {
 }
 ```
 
-في هذا المثال، ترتبط خاصية CSS المخصصة `--my-background` بالإشارة (signal) `color`. تُحدَّث قيمة الخاصية المخصصة تلقائيًا كلما تغيرت الإشارة `color`. وسيؤثر ذلك في المكوّن الحالي وجميع مكوّناته الأبناء التي تعتمد على هذه الخاصية المخصصة.
+في هذا المثال، ترتبط خاصية CSS المخصصة `--my-background` بالـ signal `color`. تُحدَّث قيمة الخاصية المخصصة تلقائيًا كلما تغيّر الـ signal `color`. وسيؤثر ذلك في الـ component الحالي وجميع الـ components الأبناء (child) له التي تعتمد على هذه الخاصية المخصصة.
 
-### ضبط الخصائص المخصصة على المكوّنات الأبناء {#setting-custom-properties-on-children-components}
+### ضبط الخصائص المخصصة على الـ components الأبناء {#setting-custom-properties-on-children-components}
 
-يمكنك أيضًا ضبط خصائص CSS المخصصة على العنصر المضيف للمكوّنات الأبناء باستخدام [ربط الأنماط](guide/templates/binding#css-style-properties).
+يمكنك أيضًا ضبط خصائص (property) CSS المخصصة على الـ host element للـ components الأبناء (child) باستخدام الـ [style binding](guide/templates/binding#css-style-properties).
 
 ```angular-ts
 @Component({
@@ -167,9 +167,9 @@ export class MyComponent {
 }
 ```
 
-## حقن سمات العنصر المضيف {#injecting-host-element-attributes}
+## حقن سمات الـ host element {#injecting-host-element-attributes}
 
-يمكن للمكوّنات والموجّهات قراءة السمات الثابتة من العنصر المضيف لها باستخدام `HostAttributeToken` مع الدالة [`inject`](api/core/inject).
+يمكن للـ components والـ directives قراءة السمات (attribute) الثابتة من الـ host element الخاص بها باستخدام `HostAttributeToken` مع الدالة [`inject`](api/core/inject).
 
 ```ts
 import { Component, HostAttributeToken, inject } from '@angular/core';

@@ -1,10 +1,10 @@
-# محدِّدات المكوّنات
+# الـ selectors في الـ components
 
 TIP: يفترض هذا الدليل أنك قرأت [دليل الأساسيات](essentials). اقرأه أولًا إن كنت جديدًا على Angular.
 
-يعرّف كل مكوّن (component)
-[محدِّد CSS](https://developer.mozilla.org/docs/Web/CSS/CSS_selectors) (selector) يحدد
-كيفية استخدام المكوّن:
+يعرّف كل component
+[CSS selector](https://developer.mozilla.org/docs/Web/CSS/CSS_selectors) يحدد
+كيفية استخدام الـ component:
 
 ```angular-ts {highlight: [2]}
 @Component({
@@ -14,7 +14,7 @@ TIP: يفترض هذا الدليل أنك قرأت [دليل الأساسيات
 export class ProfilePhoto { }
 ```
 
-تستخدم المكوّن بإنشاء عنصر HTML مطابق له في قوالب (templates) مكوّنات _أخرى_:
+تستخدم الـ component بإنشاء عنصر (element) HTML مطابق له في الـ templates الخاصة بـ components _أخرى_:
 
 ```angular-ts {highlight: [3]}
 @Component({
@@ -26,41 +26,41 @@ export class ProfilePhoto { }
 export class UserProfile { }
 ```
 
-**يطابق Angular المحدِّدات بشكل ثابت في وقت التصريف (compile)**. تغيير DOM في وقت التشغيل، سواء عبر
-عمليات الربط (bindings) في Angular أو عبر واجهات DOM البرمجية، لا يؤثر في المكوّنات المعروضة.
+**يطابق Angular الـ selectors بشكل ثابت (static) في وقت التصريف (compile time)**. تغيير الـ DOM في وقت التشغيل (runtime)، سواء عبر
+الـ bindings في Angular أو عبر الـ DOM APIs، لا يؤثر في الـ components المعروضة.
 
-**لا يمكن للعنصر أن يطابق إلا محدِّد مكوّن واحدًا بالضبط.** إذا طابقت محدِّدات مكوّنات متعددة
+**لا يمكن للعنصر أن يطابق إلا component selector واحدًا بالضبط.** إذا طابقت component selectors متعددة
 عنصرًا واحدًا، يُبلغ Angular عن خطأ.
 
-**محدِّدات المكوّنات حساسة لحالة الأحرف.**
+**الـ component selectors حساسة لحالة الأحرف.**
 
-## أنواع المحدِّدات {#types-of-selectors}
+## أنواع الـ selectors {#types-of-selectors}
 
 يدعم Angular مجموعة فرعية محدودة
-من [أنواع محدِّدات CSS الأساسية](https://developer.mozilla.org/docs/Web/CSS/CSS_Selectors) في
-محدِّدات المكوّنات:
+من [أنواع الـ CSS selectors الأساسية](https://developer.mozilla.org/docs/Web/CSS/CSS_Selectors) في
+الـ component selectors:
 
-| **نوع المحدِّد**  | **الوصف**                                                                                                 | **أمثلة**                  |
+| **نوع الـ selector**  | **الوصف**                                                                                                 | **أمثلة**                  |
 | ------------------ | --------------------------------------------------------------------------------------------------------------- | ----------------------------- |
-| محدِّد النوع      | يطابق العناصر بناءً على اسم وسم HTML أو اسم العقدة.                                                    | `profile-photo`               |
-| محدِّد السمة | يطابق العناصر بناءً على وجود سمة (attribute) HTML، واختياريًا على قيمة محددة تمامًا لتلك السمة. | `[dropzone]` `[type="reset"]` |
-| محدِّد الصنف     | يطابق العناصر بناءً على وجود صنف CSS.                                                          | `.menu-item`                  |
+| الـ type selector      | يطابق العناصر بناءً على اسم وسم HTML أو اسم العقدة.                                                    | `profile-photo`               |
+| الـ attribute selector | يطابق العناصر بناءً على وجود سمة (attribute) HTML، واختياريًا على قيمة محددة تمامًا لتلك السمة. | `[dropzone]` `[type="reset"]` |
+| الـ class selector     | يطابق العناصر بناءً على وجود صنف CSS (CSS class).                                                          | `.menu-item`                  |
 
-بالنسبة إلى قيم السمات، يدعم Angular مطابقة قيمة سمة محددة تمامًا بعامل المساواة (`=`).
-ولا يدعم Angular عوامل قيم السمات الأخرى.
+بالنسبة إلى قيم السمات، يدعم Angular مطابقة قيمة سمة محددة تمامًا بالـ operator الخاص بالمساواة (`=`).
+ولا يدعم Angular الـ operators الأخرى الخاصة بقيم السمات.
 
-لا تدعم محدِّدات مكوّنات Angular المُركِّبات (combinators)، ومنها
+لا تدعم الـ component selectors في Angular المُركِّبات (combinators)، ومنها
 [مُركِّب السليل](https://developer.mozilla.org/docs/Web/CSS/Descendant_combinator)
-أو [مُركِّب الابن](https://developer.mozilla.org/docs/Web/CSS/Child_combinator).
+أو [مُركِّب الابن (child)](https://developer.mozilla.org/docs/Web/CSS/Child_combinator).
 
-لا تدعم محدِّدات مكوّنات Angular
+لا تدعم الـ component selectors في Angular
 تحديد [فضاءات الأسماء](https://developer.mozilla.org/docs/Web/SVG/Namespaces_Crash_Course).
 
 ### الصنف الزائف `:not` {#the-not-pseudo-class}
 
 يدعم Angular [الصنف الزائف `:not`](https://developer.mozilla.org/docs/Web/CSS/:not).
-يمكنك إلحاق هذا الصنف الزائف بأي محدِّد آخر لتضييق العناصر التي يطابقها محدِّد
-المكوّن. على سبيل المثال، يمكنك تعريف محدِّد سمة `[dropzone]` ومنع
+يمكنك إلحاق هذا الصنف الزائف (pseudo-class) بأي selector آخر لتضييق العناصر (element) التي يطابقها الـ selector
+الخاص بالـ component. على سبيل المثال، يمكنك تعريف attribute selector `[dropzone]` ومنع
 مطابقة عناصر `textarea`:
 
 ```angular-ts {highlight: [2]}
@@ -71,11 +71,11 @@ export class UserProfile { }
 export class DropZone { }
 ```
 
-لا يدعم Angular أي أصناف زائفة أو عناصر زائفة أخرى في محدِّدات المكوّنات.
+لا يدعم Angular أي أصناف زائفة أو عناصر زائفة أخرى في الـ component selectors.
 
-### دمج المحدِّدات {#combining-selectors}
+### دمج الـ selectors {#combining-selectors}
 
-يمكنك دمج عدة محدِّدات بلصقها معًا. على سبيل المثال، يمكنك مطابقة عناصر `<button>`
+يمكنك دمج عدة selectors بلصقها معًا. على سبيل المثال، يمكنك مطابقة عناصر `<button>`
 التي تحدد `type="reset"`:
 
 ```angular-ts {highlight: [2]}
@@ -86,7 +86,7 @@ export class DropZone { }
 export class ResetButton { }
 ```
 
-يمكنك أيضًا تعريف محدِّدات متعددة بقائمة مفصولة بفواصل:
+يمكنك أيضًا تعريف selectors متعددة بقائمة مفصولة بفواصل:
 
 ```angular-ts {highlight: [2]}
 @Component({
@@ -96,35 +96,35 @@ export class ResetButton { }
 export class DropZone { }
 ```
 
-ينشئ Angular مكوّنًا لكل عنصر يطابق _أيًّا_ من المحدِّدات في القائمة.
+ينشئ Angular component لكل عنصر (element) يطابق _أيًّا_ من الـ selectors في القائمة.
 
-## اختيار المحدِّد {#choosing-a-selector}
+## اختيار الـ selector {#choosing-a-selector}
 
-ينبغي للغالبية العظمى من المكوّنات أن تستخدم اسم عنصر مخصص محدِّدًا لها. وينبغي أن تتضمن جميع أسماء
+ينبغي للغالبية العظمى من الـ components أن تستخدم اسم عنصر (element) مخصص كـ selector لها. وينبغي أن تتضمن جميع أسماء
 العناصر المخصصة شَرطة كما تنص
 [مواصفة HTML](https://html.spec.whatwg.org/multipage/custom-elements.html#valid-custom-element-name).
 افتراضيًا، يُبلغ Angular عن خطأ إذا صادف اسم وسم مخصص لا يطابق أيًّا من
-المكوّنات المتاحة، مما يمنع الأخطاء الناتجة عن كتابة أسماء المكوّنات خطأً.
+الـ components المتاحة، مما يمنع الأخطاء الناتجة عن كتابة أسماء الـ components خطأً.
 
-راجع [الإعداد المتقدم للمكوّنات](guide/components/advanced-configuration) للتفاصيل حول
+راجع [الإعداد المتقدم للـ components](guide/components/advanced-configuration) للتفاصيل حول
 استخدام [العناصر المخصصة الأصلية](https://developer.mozilla.org/docs/Web/Web_Components) في
-قوالب Angular.
+الـ templates في Angular.
 
-### بادئات المحدِّدات {#selector-prefixes}
+### بادئات الـ selectors {#selector-prefixes}
 
-يوصي فريق Angular باستخدام بادئة قصيرة ومتسقة لجميع المكوّنات المخصصة
+يوصي فريق Angular باستخدام بادئة قصيرة ومتسقة لجميع الـ components المخصصة
 المعرَّفة داخل مشروعك. على سبيل المثال، لو كنت ستبني YouTube باستخدام Angular، فقد
-تبدأ أسماء مكوّناتك بالبادئة `yt-`، بمكوّنات مثل `yt-menu` و`yt-player` وغيرها. وضع
-محدِّداتك في فضاء أسماء بهذه الطريقة يوضّح فورًا مصدر كل مكوّن.
+تبدأ أسماء الـ components بالبادئة `yt-`، بـ components مثل `yt-menu` و`yt-player` وغيرها. وضع
+الـ selectors في فضاء أسماء بهذه الطريقة يوضّح فورًا مصدر كل component.
 وافتراضيًا، يستخدم Angular CLI البادئة `app-`.
 
-IMPORTANT: يستخدم Angular بادئة المحدِّد `ng` لواجهاته البرمجية الخاصة بإطار العمل. لا تستخدم `ng` أبدًا بادئةً لمحدِّدات مكوّناتك المخصصة.
+IMPORTANT: يستخدم Angular بادئة الـ selector `ng` للـ APIs الخاصة بإطار العمل (framework). لا تستخدم `ng` أبدًا بادئةً للـ selectors في الـ components المخصصة التي تكتبها.
 
-### متى تستخدم محدِّد السمة {#when-to-use-an-attribute-selector}
+### متى تستخدم الـ attribute selector {#when-to-use-an-attribute-selector}
 
-ينبغي أن تفكر في محدِّد السمة عندما تريد إنشاء مكوّن على عنصر أصلي
-قياسي. على سبيل المثال، إذا أردت إنشاء مكوّن زر مخصص، يمكنك الاستفادة من
-عنصر `<button>` القياسي باستخدام محدِّد سمة:
+ينبغي أن تفكر في الـ attribute selector عندما تريد إنشاء component على عنصر (element) أصلي
+قياسي. على سبيل المثال، إذا أردت إنشاء component زر مخصص، يمكنك الاستفادة من
+عنصر `<button>` القياسي باستخدام attribute selector:
 
 ```angular-ts {highlight: [2]}
 @Component({
@@ -134,13 +134,13 @@ IMPORTANT: يستخدم Angular بادئة المحدِّد `ng` لواجهات�
 export class YouTubeUploadButton { }
 ```
 
-يتيح هذا الأسلوب لمستخدمي المكوّن استخدام جميع الواجهات البرمجية القياسية للعنصر مباشرةً
-دون عمل إضافي. وهذا مفيد بشكل خاص لسمات ARIA مثل `aria-label`.
+يتيح هذا الأسلوب لمستخدمي الـ component استخدام جميع الـ APIs القياسية للعنصر مباشرةً
+دون عمل إضافي. وهذا مفيد بشكل خاص لسمات (attribute) ARIA مثل `aria-label`.
 
-لا يُبلغ Angular عن أخطاء عندما يصادف سمات مخصصة لا تطابق أي مكوّن
-متاح. عند استخدام مكوّنات ذات محدِّدات سمات، قد ينسى المستخدمون استيراد
-المكوّن أو الـ NgModule الخاص به، مما يؤدي إلى عدم عرض المكوّن.
-راجع [استيراد المكوّنات واستخدامها](guide/components#imports-in-the-component-decorator) لمزيد من المعلومات.
+لا يُبلغ Angular عن أخطاء عندما يصادف سمات مخصصة لا تطابق أي component
+متاح. عند استخدام components ذات attribute selectors، قد ينسى المستخدمون استيراد
+الـ component أو الـ NgModule الخاص به، مما يؤدي إلى عدم عرض الـ component.
+راجع [استيراد الـ components واستخدامها](guide/components#imports-in-the-component-decorator) لمزيد من المعلومات.
 
-ينبغي للمكوّنات التي تعرّف محدِّدات سمات أن تستخدم سمات بأحرف صغيرة مفصولة بشرطات. ويمكنك
+ينبغي للـ components التي تعرّف attribute selectors أن تستخدم سمات بأحرف صغيرة مفصولة بشرطات. ويمكنك
 اتباع توصية البادئات نفسها الموضحة أعلاه.

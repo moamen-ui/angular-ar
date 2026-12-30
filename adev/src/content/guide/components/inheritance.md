@@ -2,10 +2,10 @@
 
 TIP: يفترض هذا الدليل أنك قرأت [دليل الأساسيات](essentials). اقرأه أولًا إن كنت جديدًا على Angular.
 
-مكوّنات (components) Angular أصناف TypeScript، وتخضع لدلالات الوراثة القياسية في
+الـ components في Angular أصناف (class) TypeScript، وتخضع لدلالات الوراثة القياسية في
 JavaScript.
 
-يمكن للمكوّن أن يوسّع أي صنف أساسي:
+يمكن للـ component أن يوسّع أي صنف أساسي:
 
 ```ts
 export class ListboxBase {
@@ -18,11 +18,11 @@ export class CustomListbox extends ListboxBase {
 }
 ```
 
-## توسيع مكوّنات وموجّهات أخرى {#extending-other-components-and-directives}
+## توسيع الـ components والـ directives الأخرى {#extending-other-components-and-directives}
 
-عندما يوسّع مكوّن مكوّنًا آخر أو موجّهًا (directive)، فإنه يرث بعض البيانات الوصفية (metadata) المعرَّفة في
-مزخرِف (decorator) الصنف الأساسي وأعضاء الصنف الأساسي المزخرَفة. ويشمل ذلك
-ربط العنصر المضيف (host bindings) والمُدخلات (inputs) والمُخرجات (outputs) ودوال دورة الحياة (lifecycle).
+عندما يوسّع component ما الصنف (class) الخاص بـ component آخر أو بـ directive، فإنه يرث بعض الـ metadata المعرَّفة في
+الـ decorator الخاص بالصنف الأساسي وأعضاء الصنف الأساسي المزخرَفة. ويشمل ذلك
+الـ host bindings والـ inputs والـ outputs ودوال دورة الحياة (lifecycle).
 
 ```angular-ts
 @Component({
@@ -55,15 +55,15 @@ export class CustomListbox extends ListboxBase {
 ```
 
 في المثال أعلاه، يرث `CustomListbox` جميع المعلومات المرتبطة بـ `ListboxBase`،
-مع تجاوز المحدِّد (selector) والقالب (template) بقيمه الخاصة. لدى `CustomListbox` مُدخلان (`value`
-و`disabled`) ومستمعا أحداث (`keydown` و`click`).
+مع تجاوز الـ selector والـ template بقيمه الخاصة. لدى `CustomListbox` اثنان من الـ inputs هما `value`
+و`disabled`، واثنان من مستمعي الأحداث (event listener) هما `keydown` و`click`.
 
-تحصل الأصناف الأبناء في النهاية على _اتحاد_ جميع مُدخلات أسلافها ومُخرجاتها وعمليات ربط العنصر المضيف فيها
+تحصل الأصناف الأبناء (child) في النهاية على _اتحاد_ جميع الـ inputs والـ outputs والـ host bindings في أسلافها
 مع ما لديها هي.
 
-### تمرير التبعيات المحقونة {#forwarding-injected-dependencies}
+### تمرير الـ dependencies المحقونة {#forwarding-injected-dependencies}
 
-عندما يستخدم صنف أساسي `inject()` مُهيِّئًا لخاصية، يرث الصنف الابن الخاصية تلقائيًا. ولا حاجة إلى تمرير شيء عبر `super`.
+عندما يستخدم صنف (class) أساسي `inject()` مُهيِّئًا لخاصية (property)، يرث الصنف الابن (child) الخاصية تلقائيًا. ولا حاجة إلى تمرير شيء عبر `super`.
 
 ```ts
 @Component(/* ... */)
@@ -77,7 +77,7 @@ export class CustomListbox extends ListboxBase {
 }
 ```
 
-أما إذا كان الصنف الأساسي يحقن التبعيات (dependencies) كمعاملات لدالة البناء (constructor)، فيجب على الصنف الابن تمرير هذه التبعيات صراحةً إلى `super`.
+أما إذا كان الصنف الأساسي يحقن الـ dependencies كمعاملات (parameter) للـ constructor، فيجب على الصنف الابن تمرير هذه الـ dependencies صراحةً إلى `super`.
 
 ```ts
 @Component(/* ... */)
@@ -95,7 +95,7 @@ export class CustomListbox extends ListboxBase {
 
 ### تجاوز دوال دورة الحياة {#overriding-lifecycle-methods}
 
-إذا عرّف صنف أساسي دالةً من دوال دورة الحياة، مثل `ngOnInit`، فإن الصنف الابن الذي
+إذا عرّف صنف (class) أساسي دالةً من دوال دورة الحياة (lifecycle)، مثل `ngOnInit`، فإن الصنف الابن (child) الذي
 ينفّذ `ngOnInit` أيضًا _يتجاوز_ تنفيذ الصنف الأساسي. إذا أردت الإبقاء على دالة دورة
 الحياة الخاصة بالصنف الأساسي، فاستدعِ الدالة صراحةً عبر `super`:
 

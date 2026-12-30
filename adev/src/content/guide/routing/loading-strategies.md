@@ -1,15 +1,15 @@
-# استراتيجيات تحميل المسارات
+# استراتيجيات تحميل الـ routes
 
-فهم كيفية تحميل المسارات والمكوّنات ومتى يحدث ذلك في توجيه Angular أمر أساسي لبناء تطبيقات ويب سريعة الاستجابة. يقدم Angular استراتيجيتين رئيسيتين للتحكم في سلوك التحميل:
+فهم كيفية تحميل الـ routes والـ components ومتى يحدث ذلك في الـ routing في Angular أمر أساسي لبناء تطبيقات ويب سريعة الاستجابة. يقدم Angular استراتيجيتين رئيسيتين للتحكم في سلوك التحميل:
 
-1. **التحميل المباشر (Eagerly loaded)**: المسارات والمكوّنات التي تُحمَّل فورًا
-2. **التحميل الكسول (Lazily loaded)**: المسارات والمكوّنات التي لا تُحمَّل إلا عند الحاجة
+1. **التحميل بأسلوب eager**: الـ routes والـ components التي تُحمَّل فورًا
+2. **التحميل بأسلوب lazy**: الـ routes والـ components التي لا تُحمَّل إلا عند الحاجة
 
 ولكل منهما مزايا مميزة تناسب سيناريوهات مختلفة.
 
-## المكوّنات المحمَّلة مباشرةً {#eagerly-loaded-components}
+## الـ components المحمَّلة بأسلوب eager {#eagerly-loaded-components}
 
-عندما تعرّف مسارًا باستخدام الخاصية [`component`](api/router/Route#component)، يُحمَّل المكوّن المشار إليه مباشرةً ضمن حزمة JavaScript نفسها التي تضم إعداد المسارات.
+عندما تعرّف route باستخدام الخاصية [`component`](api/router/Route#component)، يُحمَّل الـ component المشار إليه بأسلوب eager ضمن الـ JavaScript bundle نفسه الذي يضم إعداد الـ routes.
 
 ```ts
 import {Routes} from '@angular/router';
@@ -30,13 +30,13 @@ export const routes: Routes = [
 ];
 ```
 
-يعني تحميل مكوّنات المسارات مباشرةً بهذه الطريقة أن على المتصفح تنزيل كل شيفرة JavaScript لهذه المكوّنات وتحليلها ضمن التحميل الأولي للصفحة، لكن المكوّنات تكون متاحة لـ Angular فورًا.
+يعني تحميل الـ components الخاصة بالـ routes بأسلوب eager بهذه الطريقة أن على المتصفح تنزيل كل شيفرة JavaScript لهذه الـ components وتحليلها ضمن التحميل الأولي للصفحة، لكن الـ components تكون متاحة لـ Angular فورًا.
 
 ومع أن تضمين مزيد من JavaScript في التحميل الأولي للصفحة يبطئ هذا التحميل، فإنه قد يؤدي إلى انتقالات أكثر سلاسة أثناء تنقل المستخدم داخل التطبيق.
 
-## المكوّنات والمسارات المحمَّلة تحميلًا كسولًا {#lazily-loaded-components-and-routes}
+## الـ components والـ routes المحمَّلة بأسلوب lazy {#lazily-loaded-components-and-routes}
 
-يمكنك استخدام الخاصية [`loadComponent`](api/router/Route#loadComponent) لتحميل JavaScript الخاص بمكوّن تحميلًا كسولًا في اللحظة التي يصبح فيها ذلك المسار نشطًا. أما الخاصية [`loadChildren`](api/router/Route#loadChildren) فتحمّل المسارات الفرعية تحميلًا كسولًا أثناء مطابقة المسارات.
+يمكنك استخدام الخاصية [`loadComponent`](api/router/Route#loadComponent) لتحميل JavaScript الخاص بالـ component بأسلوب lazy في اللحظة التي يصبح فيها ذلك الـ route نشطًا. أما الخاصية [`loadChildren`](api/router/Route#loadChildren) فتحمّل الـ routes الأبناء (child) بأسلوب lazy أثناء مطابقة الـ routes.
 
 ```ts
 import {Routes} from '@angular/router';
@@ -54,15 +54,15 @@ export const routes: Routes = [
 ];
 ```
 
-تقبل الخاصيتان [`loadComponent`](/api/router/Route#loadComponent) و[`loadChildren`](/api/router/Route#loadChildren) دالة تحميل (loader) تُرجع `Promise` يُنجَز بمكوّن Angular أو بمجموعة من المسارات على الترتيب. وفي معظم الحالات، تستخدم هذه الدالة [واجهة الاستيراد الديناميكي في JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import) القياسية. غير أنه يمكنك استخدام أي دالة تحميل غير متزامنة.
+تقبل الخاصيتان (property) [`loadComponent`](/api/router/Route#loadComponent) و[`loadChildren`](/api/router/Route#loadChildren) دالة (function) تحميل (loader) تُرجع `Promise` يُنجَز بـ component من Angular أو بمجموعة من الـ routes على الترتيب. وفي معظم الحالات، تستخدم هذه الدالة [الـ API القياسي للاستيراد الديناميكي في JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import). غير أنه يمكنك استخدام أي دالة تحميل غير متزامنة.
 
-إذا كان الملف المحمَّل تحميلًا كسولًا يستخدم تصديرًا من نوع `default`، فيمكنك إرجاع الوعد الناتج من `import()` مباشرةً دون استدعاء `.then` إضافي لاختيار الصنف المصدَّر.
+إذا كان الملف المحمَّل بأسلوب lazy يستخدم تصديرًا من نوع `default`، فيمكنك إرجاع الـ promise الناتج من `import()` مباشرةً دون استدعاء `.then` إضافي لاختيار الصنف (class) المصدَّر.
 
-يمكن للتحميل الكسول للمسارات أن يحسّن سرعة تحميل تطبيق Angular الخاص بك تحسينًا كبيرًا بإزالة أجزاء كبيرة من JavaScript من الحزمة الأولية. وتُبنى هذه الأجزاء من شيفرتك في «قطع» (chunks) JavaScript منفصلة لا يطلبها الموجِّه إلا عندما يزور المستخدم المسار المقابل.
+يمكن للـ lazy loading للـ routes أن يحسّن سرعة تحميل تطبيق Angular تحسينًا كبيرًا بإزالة أجزاء كبيرة من JavaScript من الـ bundle الأولي. وتُبنى هذه الأجزاء من شيفرتك في «قطع» (chunks) JavaScript منفصلة لا يطلبها الـ router إلا عندما يزور المستخدم الـ route المقابل.
 
-## التحميل الكسول ضمن سياق الحقن {#injection-context-lazy-loading}
+## الـ lazy loading ضمن الـ injection context {#injection-context-lazy-loading}
 
-ينفّذ الموجِّه (Router) كلًا من [`loadComponent`](/api/router/Route#loadComponent) و[`loadChildren`](/api/router/Route#loadChildren) ضمن **سياق الحقن (injection context) للمسار الحالي**، مما يتيح لك استدعاء [`inject`](/api/core/inject) داخل دوال التحميل هذه للوصول إلى المزوّدات المعلنة على ذلك المسار، أو الموروثة من المسارات الأب عبر حقن التبعيات الهرمي، أو المتاحة على مستوى التطبيق كله. ويتيح ذلك تحميلًا كسولًا يراعي السياق.
+ينفّذ الـ router كلًا من [`loadComponent`](/api/router/Route#loadComponent) و[`loadChildren`](/api/router/Route#loadChildren) ضمن **الـ injection context للـ route الحالي**، مما يتيح لك استدعاء [`inject`](/api/core/inject) داخل دوال (function) التحميل هذه للوصول إلى الـ providers المصرَّح عنها على ذلك الـ route، أو الموروثة من الـ routes الأب (parent) عبر الـ dependency injection الهرمي، أو المتاحة على مستوى التطبيق كله. ويتيح ذلك الـ lazy loading الذي يراعي السياق.
 
 ```ts
 import {Routes} from '@angular/router';
@@ -83,14 +83,14 @@ export const routes: Routes = [
 ];
 ```
 
-## هل أستخدم مسارًا بتحميل مباشر أم كسول؟ {#should-i-use-an-eager-or-a-lazy-route}
+## هل أستخدم route بأسلوب eager أم lazy؟ {#should-i-use-an-eager-or-a-lazy-route}
 
-هناك عوامل كثيرة يجب مراعاتها عند تقرير ما إذا كان المسار سيُحمَّل مباشرةً أم تحميلًا كسولًا.
+هناك عوامل كثيرة يجب مراعاتها عند تقرير ما إذا كان الـ route سيُحمَّل بأسلوب eager أم lazy.
 
-وبشكل عام، يوصى بالتحميل المباشر لصفحة الهبوط الرئيسية (أو الصفحات الرئيسية)، بينما تُحمَّل الصفحات الأخرى تحميلًا كسولًا.
+وبشكل عام، يوصى بالـ eager loading لصفحة الهبوط الرئيسية (أو الصفحات الرئيسية)، بينما تُحمَّل الصفحات الأخرى بأسلوب lazy.
 
-NOTE: مع أن المسارات ذات التحميل الكسول تحقق ميزة أداء في البداية بتقليل كمية البيانات الأولية التي يطلبها المستخدم، فإنها تضيف طلبات بيانات لاحقة قد تكون غير مرغوبة. ويصدق هذا خصوصًا عند التعامل مع تحميل كسول متداخل على عدة مستويات، إذ يمكن أن يؤثر كثيرًا في الأداء.
+NOTE: مع أن الـ routes التي تُحمَّل بأسلوب lazy تحقق ميزة أداء في البداية بتقليل كمية البيانات الأولية التي يطلبها المستخدم، فإنها تضيف طلبات (request) بيانات لاحقة قد تكون غير مرغوبة. ويصدق هذا خصوصًا عند التعامل مع lazy loading متداخل (nested) على عدة مستويات، إذ يمكن أن يؤثر كثيرًا في الأداء.
 
 ## الخطوات التالية {#next-steps}
 
-تعلّم كيف [تعرض محتويات مساراتك باستخدام المنافذ](/guide/routing/show-routes-with-outlets).
+تعلّم كيف [تعرض محتويات الـ routes باستخدام الـ outlets](/guide/routing/show-routes-with-outlets).

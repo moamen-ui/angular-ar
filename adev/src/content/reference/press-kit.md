@@ -7,7 +7,7 @@
     ![شعار Angular النصي المتدرّج](assets/images/press-kit/angular_wordmark_gradient.png "شعار Angular النصي المتدرّج")
     ![شعار Angular النصي الأبيض](assets/images/press-kit/angular_wordmark_white.png "شعار Angular النصي الأبيض")
     ![شعار Angular النصي الأسود](assets/images/press-kit/angular_wordmark_black.png "شعار Angular النصي الأسود")
-    الأسود والأبيض هما تنويعتا الألوان الافتراضيتان، وينبغي استخدامهما في معظم الحالات. وتتوفر نسخة متدرّجة من الأيقونة والشعار المركّب بصيغتين ثابتة ومتحركة، ويمكن استخدامها في الحالات التي تتطلب أيقونة ملونة.
+    الأسود والأبيض هما تنويعتا الألوان الافتراضيتان، وينبغي استخدامهما في معظم الحالات. وتتوفر نسخة متدرّجة من الأيقونة والشعار المركّب بصيغتين ثابتة (static) ومتحركة، ويمكن استخدامها في الحالات التي تتطلب أيقونة ملونة.
   </docs-card>
   <docs-card title="إرشادات العلامة التجارية" href="https://drive.google.com/drive/folders/1gD5-kamfribnib6TH4-aqVZxjYaDZlCg?usp=drive_link" link="نزّل من Google Drive">
     ![شعار Angular المتحرك المتدرّج](assets/images/press-kit/angular_icon_gradient.gif "شعار Angular المتحرك المتدرّج")
@@ -16,7 +16,7 @@
   </docs-card>
   <docs-card title="تميمة Angular" href="https://drive.google.com/drive/folders/1uX4H3exWWpwPqh52Bxig3GLS736gBEAf?usp=drive_link" link="نزّل من Google Drive">
     ![تميمة Angular المبتهجة](assets/images/press-kit/angular_mascot_cheerful.png "تميمة Angular المبتهجة")
-    Angie هي التميمة الرسمية لإطار العمل Angular. تحتوي مجلدات التميمة على صيغ ملفات مختلفة ووضعيات متنوعة لرفيقتنا الودودة، لاستخدامها في موادّ مجتمعك وعروضك التقديمية.
+    Angie هي التميمة الرسمية لإطار العمل (framework) Angular. تحتوي مجلدات التميمة على صيغ ملفات مختلفة ووضعيات متنوعة لرفيقتنا الودودة، لاستخدامها في موادّ مجتمعك وعروضك التقديمية.
   </docs-card>
 </docs-card-container>
 

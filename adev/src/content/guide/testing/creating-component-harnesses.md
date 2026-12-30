@@ -1,18 +1,18 @@
-# إنشاء أدوات تسخير الاختبار لمكوّناتك
+# إنشاء harnesses للـ components
 
 ## قبل أن تبدأ {#before-you-start}
 
-TIP: يفترض هذا الدليل أنك قرأت بالفعل [دليل النظرة العامة على أدوات تسخير المكوّنات](guide/testing/component-harnesses-overview). اقرأه أولًا إذا كنت حديث العهد باستخدام أدوات تسخير المكوّنات.
+TIP: يفترض هذا الدليل أنك قرأت بالفعل [دليل النظرة العامة على الـ component harnesses](guide/testing/component-harnesses-overview). اقرأه أولًا إذا كنت حديث العهد باستخدام الـ component harnesses.
 
-### متى يكون إنشاء أداة تسخير الاختبار منطقيًا؟ {#when-does-creating-a-test-harness-make-sense}
+### متى يكون إنشاء harness منطقيًا؟ {#when-does-creating-a-test-harness-make-sense}
 
-يوصي فريق Angular بإنشاء أدوات تسخير اختبار (harness) للمكوّنات (components) المشتركة المستخدمة في أماكن كثيرة والتي فيها قدر من تفاعل المستخدم. وينطبق هذا في الغالب على مكتبات عناصر الواجهة وما شابهها من المكوّنات القابلة لإعادة الاستخدام. وتكون أدوات التسخير مفيدة في هذه الحالات لأنها توفّر لمستهلكي هذه المكوّنات المشتركة واجهة برمجية مدعومة جيدًا للتفاعل مع المكوّن. ويمكن للاختبارات التي تستخدم أدوات التسخير أن تتجنب الاعتماد على تفاصيل التنفيذ غير الموثوقة في هذه المكوّنات المشتركة، مثل بنية DOM ومستمعي أحداث بعينهم.
+يوصي فريق Angular بإنشاء الـ harnesses للـ components المشتركة المستخدمة في أماكن كثيرة والتي فيها قدر من تفاعل المستخدم. وينطبق هذا في الغالب على مكتبات عناصر الواجهة وما شابهها من الـ components القابلة لإعادة الاستخدام. وتكون الـ harnesses مفيدة في هذه الحالات لأنها توفّر لمستهلكي هذه الـ components المشتركة API مدعومًا جيدًا للتفاعل مع الـ component. ويمكن للاختبارات التي تستخدم الـ harnesses أن تتجنب الاعتماد على تفاصيل التنفيذ غير الموثوقة في هذه الـ components المشتركة، مثل بنية الـ DOM ومستمعي الأحداث (event listener) بعينهم.
 
-أما المكوّنات التي تظهر في مكان واحد فقط، كصفحة في تطبيق، فلا تقدّم أدوات التسخير فيها فائدة كبيرة. ففي هذه الحالات، يمكن لاختبارات المكوّن أن تعتمد بشكل معقول على تفاصيل تنفيذ هذا المكوّن، لأن الاختبارات والمكوّنات تُحدَّث في الوقت نفسه. ومع ذلك، تظل لأدوات التسخير بعض القيمة إذا كنت ستستخدم أداة التسخير في اختبارات الوحدة والاختبارات من طرف إلى طرف معًا.
+أما الـ components التي تظهر في مكان واحد فقط، كصفحة في تطبيق، فلا تقدّم الـ harnesses فيها فائدة كبيرة. ففي هذه الحالات، يمكن لاختبارات الـ component أن تعتمد بشكل معقول على تفاصيل تنفيذ هذا الـ component، لأن الاختبارات والـ components تُحدَّث في الوقت نفسه. ومع ذلك، تظل للـ harnesses بعض القيمة إذا كنت ستستخدم الـ harness في اختبارات الوحدة (unit test) والاختبارات الشاملة (end-to-end test) معًا.
 
 ### تثبيت CDK {#cdk-installation}
 
-[مجموعة تطوير المكوّنات (CDK)](https://material.angular.dev/cdk/categories) هي مجموعة من اللبنات السلوكية الأساسية لبناء المكوّنات. ولاستخدام أدوات تسخير المكوّنات، ثبّت أولًا `@angular/cdk` من npm. يمكنك فعل ذلك من الطرفية باستخدام Angular CLI:
+[مجموعة تطوير الـ components (CDK)](https://material.angular.dev/cdk/categories) هي مجموعة من اللبنات السلوكية الأساسية لبناء الـ components. ولاستخدام الـ component harnesses، ثبّت أولًا `@angular/cdk` من npm. يمكنك فعل ذلك من الطرفية باستخدام Angular CLI:
 
 ```shell
 ng add @angular/cdk
@@ -20,9 +20,9 @@ ng add @angular/cdk
 
 ## توسيع `ComponentHarness` {#extending-componentharness}
 
-الصنف المجرّد `ComponentHarness` هو الصنف الأساسي لجميع أدوات تسخير المكوّنات. لإنشاء أداة تسخير مخصصة لمكوّن، وسّع `ComponentHarness` ونفّذ الخاصية الثابتة `hostSelector`.
+الصنف المجرّد `ComponentHarness` هو الصنف الأساسي (class) لجميع الـ component harnesses. لإنشاء harness مخصص لـ component، وسّع `ComponentHarness` ونفّذ الخاصية الثابتة `hostSelector`.
 
-تحدد الخاصية `hostSelector` العناصر في DOM التي تطابق هذا الصنف الفرعي من أداة التسخير. وفي معظم الحالات، ينبغي أن يكون `hostSelector` مطابقًا لمحدِّد (selector) الـ `Component` أو الـ `Directive` المقابل. تأمّل مثلًا هذا المكوّن البسيط للنافذة المنبثقة:
+تحدد الخاصية `hostSelector` العناصر (element) في الـ DOM التي تطابق هذا الصنف الفرعي من الـ harness. وفي معظم الحالات، ينبغي أن يكون `hostSelector` مطابقًا للـ selector الخاص بالـ `Component` أو الـ `Directive` المقابل. تأمّل مثلًا هذا الـ popup component البسيط:
 
 ```ts
 @Component({
@@ -45,7 +45,7 @@ class MyPopup {
 }
 ```
 
-في هذه الحالة، تبدو أبسط أداة تسخير للمكوّن على النحو التالي:
+في هذه الحالة، يبدو أبسط harness للـ component على النحو التالي:
 
 ```ts
 class MyPopupHarness extends ComponentHarness {
@@ -53,17 +53,17 @@ class MyPopupHarness extends ComponentHarness {
 }
 ```
 
-ومع أن الأصناف الفرعية من `ComponentHarness` لا تتطلب سوى الخاصية `hostSelector`، فإن معظم أدوات التسخير ينبغي أن تنفّذ أيضًا دالة ثابتة باسم `with` لتوليد نسخ (instance) من `HarnessPredicate`. يتناول [قسم ترشيح أدوات التسخير](guide/testing/using-component-harnesses#filtering-harnesses) هذا الأمر بمزيد من التفصيل.
+ومع أن الأصناف الفرعية من `ComponentHarness` لا تتطلب سوى الخاصية `hostSelector`، فإن معظم الـ harnesses ينبغي أن تنفّذ أيضًا دالة ثابتة باسم `with` لتوليد نسخ من `HarnessPredicate`. يتناول [قسم ترشيح الـ harnesses](guide/testing/using-component-harnesses#filtering-harnesses) هذا الأمر بمزيد من التفصيل.
 
-## العثور على العناصر في DOM الخاص بالمكوّن {#finding-elements-in-the-components-dom}
+## العثور على العناصر في الـ DOM الخاص بالـ component {#finding-elements-in-the-components-dom}
 
-تمثل كل نسخة من صنف فرعي من `ComponentHarness` نسخة معينة من المكوّن المقابل. يمكنك الوصول إلى العنصر المضيف (host element) للمكوّن عبر الدالة `host() ` من الصنف الأساسي `ComponentHarness`.
+تمثل كل نسخة من صنف (class) فرعي من `ComponentHarness` نسخة معينة من الـ component المقابل. يمكنك الوصول إلى الـ host element للـ component عبر الدالة `host() ` من الصنف الأساسي `ComponentHarness`.
 
-ويقدّم `ComponentHarness` أيضًا عدة دوال لتحديد مواقع العناصر داخل DOM الخاص بالمكوّن. وهذه الدوال هي `locatorFor()` و`locatorForOptional()` و`locatorForAll()`. تنشئ هذه الدوال دوالَّ تعثر على العناصر، ولا تعثر على العناصر مباشرةً. ويحمي هذا الأسلوب من الاحتفاظ بمراجع لعناصر لم تعد محدَّثة. فمثلًا، عندما تُخفي كتلة `@if` عنصرًا ثم تُظهره، تكون النتيجة عنصر DOM جديدًا؛ واستخدام الدوال يضمن أن تشير الاختبارات دائمًا إلى الحالة الحالية لـ DOM.
+ويقدّم `ComponentHarness` أيضًا عدة دوال (function) لتحديد مواقع العناصر (element) داخل الـ DOM الخاص بالـ component. وهذه الدوال هي `locatorFor()` و`locatorForOptional()` و`locatorForAll()`. تنشئ هذه الدوال دوالَّ تعثر على العناصر، ولا تعثر على العناصر مباشرةً. ويحمي هذا الأسلوب من الـ caching لمراجع عناصر لم تعد محدَّثة. فمثلًا، عندما تُخفي كتلة `@if` عنصرًا ثم تُظهره، تكون النتيجة عنصر DOM جديدًا؛ واستخدام الدوال يضمن أن تشير الاختبارات دائمًا إلى الحالة (state) الحالية للـ DOM.
 
-راجع [صفحة مرجع الواجهة البرمجية لـ ComponentHarness](/api/cdk/testing/ComponentHarness) للاطلاع على القائمة الكاملة وتفاصيل دوال `locatorFor` المختلفة.
+راجع [صفحة مرجع الـ API لـ ComponentHarness](/api/cdk/testing/ComponentHarness) للاطلاع على القائمة الكاملة وتفاصيل دوال `locatorFor` المختلفة.
 
-على سبيل المثال، يمكن لمثال `MyPopupHarness` المذكور أعلاه أن يوفّر دوالّ للحصول على عنصر المشغِّل وعنصر المحتوى على النحو التالي:
+على سبيل المثال، يمكن لمثال `MyPopupHarness` المذكور أعلاه أن يوفّر دوالّ للحصول على عنصر الـ trigger وعنصر المحتوى على النحو التالي:
 
 ```ts
 class MyPopupHarness extends ComponentHarness {
@@ -79,13 +79,13 @@ class MyPopupHarness extends ComponentHarness {
 
 ## التعامل مع نسخ `TestElement` {#working-with-testelement-instances}
 
-`TestElement` هو تجريد صُمِّم ليعمل عبر بيئات اختبار مختلفة (اختبارات الوحدة وWebDriver وغيرها). عند استخدام أدوات التسخير، ينبغي أن تُجري كل تفاعلات DOM عبر هذه الواجهة. أما الوسائل الأخرى للوصول إلى عناصر DOM، مثل `document.querySelector()`، فلا تعمل في جميع بيئات الاختبار.
+`TestElement` هو تجريد صُمِّم ليعمل عبر بيئات اختبار مختلفة، مثل اختبارات الوحدة (unit test) وWebDriver وغيرها. عند استخدام الـ harnesses، ينبغي أن تُجري كل تفاعلات الـ DOM عبر هذه الواجهة (interface). أما الوسائل الأخرى للوصول إلى عناصر (element) DOM، مثل `document.querySelector()`، فلا تعمل في جميع بيئات الاختبار.
 
-يحتوي `TestElement` على عدد من الدوال للتفاعل مع DOM الأساسي، مثل `blur()` و`click()` و`getAttribute()` وغيرها. راجع [صفحة مرجع الواجهة البرمجية لـ TestElement](/api/cdk/testing/TestElement) للاطلاع على القائمة الكاملة للدوال.
+يحتوي `TestElement` على عدد من الدوال للتفاعل مع الـ DOM الأساسي، مثل `blur()` و`click()` و`getAttribute()` وغيرها. راجع [صفحة مرجع الـ API لـ TestElement](/api/cdk/testing/TestElement) للاطلاع على القائمة الكاملة للدوال.
 
-لا تكشف نسخ `TestElement` لمستخدمي أداة التسخير إلا إذا كان العنصر مما يعرّفه مستهلك المكوّن مباشرةً، مثل العنصر المضيف للمكوّن. فكشف نسخ `TestElement` للعناصر الداخلية يدفع المستخدمين إلى الاعتماد على بنية DOM الداخلية للمكوّن.
+لا تكشف نسخ `TestElement` لمستخدمي الـ harness إلا إذا كان العنصر مما يعرّفه مستهلك الـ component مباشرةً، مثل الـ host element للـ component. فكشف نسخ `TestElement` للعناصر الداخلية يدفع المستخدمين إلى الاعتماد على بنية الـ DOM الداخلية للـ component.
 
-وبدلًا من ذلك، وفّر دوالّ أضيق تركيزًا للإجراءات المحددة التي قد يتخذها المستخدم النهائي أو للحالة المعينة التي قد يلاحظها. فمثلًا، يمكن لـ `MyPopupHarness` من الأقسام السابقة أن يوفّر دوالّ مثل `toggle` و`isOpen`:
+وبدلًا من ذلك، وفّر دوالّ أضيق تركيزًا للإجراءات المحددة التي قد يتخذها المستخدم النهائي أو للحالة (state) المعينة التي قد يلاحظها. فمثلًا، يمكن لـ `MyPopupHarness` من الأقسام السابقة أن يوفّر دوالّ مثل `toggle` و`isOpen`:
 
 ```ts
 class MyPopupHarness extends ComponentHarness {
@@ -108,13 +108,13 @@ class MyPopupHarness extends ComponentHarness {
 }
 ```
 
-## تحميل أدوات التسخير للمكوّنات الفرعية {#loading-harnesses-for-subcomponents}
+## تحميل الـ harnesses للـ components الفرعية {#loading-harnesses-for-subcomponents}
 
-كثيرًا ما تتألف المكوّنات الأكبر من مكوّنات فرعية. ويمكنك أن تعكس هذه البنية في أداة تسخير المكوّن أيضًا. فلكل دالة من دوال `locatorFor` في `ComponentHarness` توقيع بديل يمكن استخدامه لتحديد مواقع أدوات التسخير الفرعية بدلًا من العناصر.
+كثيرًا ما تتألف الـ components الأكبر من components فرعية. ويمكنك أن تعكس هذه البنية في الـ component harness أيضًا. فلكل دالة من دوال `locatorFor` في `ComponentHarness` توقيع بديل يمكن استخدامه لتحديد مواقع الـ harnesses الفرعية بدلًا من العناصر (element).
 
-راجع [صفحة مرجع الواجهة البرمجية لـ ComponentHarness](/api/cdk/testing/ComponentHarness) للاطلاع على القائمة الكاملة لدوال locatorFor المختلفة.
+راجع [صفحة مرجع الـ API لـ ComponentHarness](/api/cdk/testing/ComponentHarness) للاطلاع على القائمة الكاملة لدوال locatorFor المختلفة.
 
-تأمّل مثلًا قائمة مبنية باستخدام النافذة المنبثقة أعلاه:
+تأمّل مثلًا menu مبنيًا باستخدام الـ popup أعلاه:
 
 ```ts
 @Directive({
@@ -137,7 +137,7 @@ class MyMenu {
 }
 ```
 
-يمكن لأداة تسخير `MyMenu` حينئذٍ أن تستفيد من أدوات تسخير أخرى لـ `MyPopup` و`MyMenuItem`:
+يمكن للـ harness الخاص بـ `MyMenu` حينئذٍ أن يستفيد من harnesses أخرى لـ `MyPopup` و`MyMenuItem`:
 
 ```ts
 class MyMenuHarness extends ComponentHarness {
@@ -160,15 +160,15 @@ class MyMenuItemHarness extends ComponentHarness {
 }
 ```
 
-## ترشيح نسخ أداة التسخير باستخدام `HarnessPredicate` {#filtering-harness-instances-with-harnesspredicate}
+## ترشيح نسخ الـ harness باستخدام `HarnessPredicate` {#filtering-harness-instances-with-harnesspredicate}
 
-عندما تحتوي صفحة على نسخ متعددة من مكوّن معين، قد ترغب في الترشيح بناءً على خاصية ما في المكوّن للحصول على نسخة معينة منه. فمثلًا، قد تريد زرًا بنص محدد، أو قائمة بمعرّف (ID) معين. ويمكن للصنف `HarnessPredicate` أن يلتقط معايير كهذه لصنف فرعي من `ComponentHarness`. ومع أن كاتب الاختبار قادر على إنشاء نسخ `HarnessPredicate` يدويًا، فإن الأمر أسهل عندما يوفّر الصنف الفرعي من `ComponentHarness` دالة مساعدة لإنشاء المسندات (predicates) لعمليات الترشيح الشائعة.
+عندما تحتوي صفحة على نسخ متعددة من component معين، قد ترغب في الترشيح بناءً على خاصية (property) ما في الـ component للحصول على نسخة معينة منه. فمثلًا، قد تريد زرًا بنص محدد، أو menu بمعرّف (ID) معين. ويمكن للصنف `HarnessPredicate` أن يلتقط معايير كهذه لصنف (class) فرعي من `ComponentHarness`. ومع أن كاتب الاختبار قادر على إنشاء نسخ `HarnessPredicate` يدويًا، فإن الأمر أسهل عندما يوفّر الصنف الفرعي من `ComponentHarness` دالة مساعدة لإنشاء المسندات (predicates) لعمليات الترشيح الشائعة.
 
-ينبغي أن تنشئ دالة ثابتة `with()` في كل صنف فرعي من `ComponentHarness` تُرجع `HarnessPredicate` لذلك الصنف. ويتيح ذلك لكتّاب الاختبارات كتابة شيفرة سهلة الفهم، مثل `loader.getHarness(MyMenuHarness.with({selector: '#menu1'}))`. وإضافةً إلى خياري المحدِّد والسلف القياسيين، ينبغي أن تضيف الدالة `with` أي خيارات أخرى منطقية للصنف الفرعي المعني.
+ينبغي أن تنشئ دالة ثابتة `with()` في كل صنف فرعي من `ComponentHarness` تُرجع `HarnessPredicate` لذلك الصنف. ويتيح ذلك لكتّاب الاختبارات كتابة شيفرة سهلة الفهم، مثل `loader.getHarness(MyMenuHarness.with({selector: '#menu1'}))`. وإضافةً إلى خياري الـ selector والسلف القياسيين، ينبغي أن تضيف الدالة `with` أي خيارات أخرى منطقية للصنف الفرعي المعني.
 
-أما أدوات التسخير التي تحتاج إلى إضافة خيارات أخرى فينبغي أن توسّع الواجهة `BaseHarnessFilters` وتضيف خصائص اختيارية إضافية حسب الحاجة. ويوفّر `HarnessPredicate` عدة دوال مساعدة لإضافة الخيارات: `stringMatches()` و`addOption()` و`add()`. راجع [صفحة API لـ HarnessPredicate](/api/cdk/testing/HarnessPredicate) للاطلاع على الوصف الكامل.
+أما الـ harnesses التي تحتاج إلى إضافة خيارات أخرى فينبغي أن توسّع الواجهة `BaseHarnessFilters` وتضيف خصائص اختيارية إضافية حسب الحاجة. ويوفّر `HarnessPredicate` عدة دوال مساعدة لإضافة الخيارات: `stringMatches()` و`addOption()` و`add()`. راجع [صفحة الـ API لـ HarnessPredicate](/api/cdk/testing/HarnessPredicate) للاطلاع على الوصف الكامل.
 
-فعند التعامل مع قائمة مثلًا، من المفيد الترشيح بناءً على نص المشغِّل، وترشيح عناصر القائمة بناءً على نصها:
+فعند التعامل مع menu مثلًا، من المفيد الترشيح بناءً على نص الـ trigger، وترشيح عناصر الـ menu بناءً على نصها:
 
 ```ts
 interface MyMenuHarnessFilters extends BaseHarnessFilters {
@@ -222,7 +222,7 @@ class MyMenuItemHarness extends ComponentHarness {
 }
 ```
 
-يمكنك تمرير `HarnessPredicate` بدلًا من صنف `ComponentHarness` إلى أي من واجهات برمجية في `HarnessLoader` أو `LocatorFactory` أو `ComponentHarness`. ويتيح ذلك لكتّاب الاختبارات استهداف نسخة معينة من المكوّن بسهولة عند إنشاء نسخة من أداة التسخير. كما يتيح لمؤلف أداة التسخير الاستفادة من `HarnessPredicate` نفسه لتفعيل واجهات برمجية أقوى في صنف أداة التسخير الخاص به. تأمّل مثلًا الدالة `getItems` في `MyMenuHarness` المعروضة أعلاه. إن إضافة واجهة برمجية للترشيح تتيح لمستخدمي أداة التسخير البحث عن عناصر قائمة معينة:
+يمكنك تمرير `HarnessPredicate` بدلًا من صنف `ComponentHarness` إلى أي من الـ APIs في `HarnessLoader` أو `LocatorFactory` أو `ComponentHarness`. ويتيح ذلك لكتّاب الاختبارات استهداف نسخة معينة من الـ component بسهولة عند إنشاء نسخة من الـ harness. كما يتيح لمؤلف الـ harness الاستفادة من `HarnessPredicate` نفسه لتفعيل APIs أقوى في صنف الـ harness الخاص به. تأمّل مثلًا الدالة `getItems` في `MyMenuHarness` المعروضة أعلاه. إن إضافة API للترشيح تتيح لمستخدمي الـ harness البحث عن عناصر معينة في الـ menu:
 
 ```ts
 class MyMenuHarness extends ComponentHarness {
@@ -237,13 +237,13 @@ class MyMenuHarness extends ComponentHarness {
 }
 ```
 
-## إنشاء `HarnessLoader` للعناصر التي تستخدم إسقاط المحتوى {#creating-harnessloader-for-elements-that-use-content-projection}
+## إنشاء `HarnessLoader` للعناصر التي تستخدم الـ content projection {#creating-harnessloader-for-elements-that-use-content-projection}
 
-تُسقِط بعض المكوّنات محتوى إضافيًا داخل قالب المكوّن. راجع [دليل إسقاط المحتوى (content projection)](guide/components/content-projection) لمزيد من المعلومات.
+تستقبل بعض الـ components محتوى إضافيًا وتعرضه داخل الـ template الخاص بها. راجع [دليل الـ content projection](guide/components/content-projection) لمزيد من المعلومات.
 
-أضف نسخة من `HarnessLoader` محصورة النطاق في العنصر الذي يحتوي على `<ng-content>` عند إنشاء أداة تسخير لمكوّن يستخدم إسقاط المحتوى. ويتيح ذلك لمستخدم أداة التسخير تحميل أدوات تسخير إضافية لأي مكوّنات مُرِّرت بوصفها محتوى. ويحتوي `ComponentHarness` على عدة دوال يمكن استخدامها لإنشاء نسخ HarnessLoader لحالات كهذه: `harnessLoaderFor()` و`harnessLoaderForOptional()` و`harnessLoaderForAll()`. راجع [صفحة مرجع الواجهة البرمجية لواجهة HarnessLoader](/api/cdk/testing/HarnessLoader) لمزيد من التفاصيل.
+أضف نسخة من `HarnessLoader` محصورة النطاق في العنصر (element) الذي يحتوي على `<ng-content>` عند إنشاء harness لـ component يستخدم الـ content projection. ويتيح ذلك لمستخدم الـ harness تحميل harnesses إضافية لأي components مُرِّرت بوصفها محتوى. ويحتوي `ComponentHarness` على عدة دوال يمكن استخدامها لإنشاء نسخ HarnessLoader لحالات كهذه: `harnessLoaderFor()` و`harnessLoaderForOptional()` و`harnessLoaderForAll()`. راجع [صفحة مرجع الـ API لواجهة HarnessLoader](/api/cdk/testing/HarnessLoader) لمزيد من التفاصيل.
 
-فمثلًا، يمكن لمثال `MyPopupHarness` المذكور أعلاه أن يوسّع `ContentContainerComponentHarness` لإضافة دعم تحميل أدوات التسخير داخل `<ng-content>` الخاص بالمكوّن.
+فمثلًا، يمكن لمثال `MyPopupHarness` المذكور أعلاه أن يوسّع `ContentContainerComponentHarness` لإضافة دعم تحميل الـ harnesses داخل `<ng-content>` الخاص بالـ component.
 
 ```ts
 class MyPopupHarness extends ContentContainerComponentHarness<string> {
@@ -251,13 +251,13 @@ class MyPopupHarness extends ContentContainerComponentHarness<string> {
 }
 ```
 
-## الوصول إلى العناصر خارج العنصر المضيف للمكوّن {#accessing-elements-outside-of-the-components-host-element}
+## الوصول إلى العناصر خارج الـ host element للـ component {#accessing-elements-outside-of-the-components-host-element}
 
-قد تحتاج أداة تسخير المكوّن أحيانًا إلى الوصول إلى عناصر خارج العنصر المضيف للمكوّن المقابل لها. فمثلًا، كثيرًا ما تُلحِق الشيفرة التي تعرض عنصرًا عائمًا أو نافذة منبثقة عناصر DOM مباشرةً بجسم المستند، كما تفعل خدمة `Overlay` في Angular CDK.
+قد يحتاج الـ component harness أحيانًا إلى الوصول إلى عناصر (element) خارج الـ host element للـ component المقابل له. فمثلًا، كثيرًا ما تُلحِق الشيفرة التي تعرض عنصرًا عائمًا أو popup عناصر DOM مباشرةً بجسم المستند، كما يفعل الـ service `Overlay` في Angular CDK.
 
-وفي هذه الحالة، يوفّر `ComponentHarness` دالة يمكن استخدامها للحصول على `LocatorFactory` للعنصر الجذر في المستند. ويدعم `LocatorFactory` معظم واجهات برمجية نفسها التي يدعمها الصنف الأساسي `ComponentHarness`، ويمكن استخدامه بعدئذٍ للاستعلام بالنسبة إلى العنصر الجذر للمستند.
+وفي هذه الحالة، يوفّر `ComponentHarness` دالة يمكن استخدامها للحصول على `LocatorFactory` للـ root element في المستند. ويدعم `LocatorFactory` معظم الـ APIs نفسها التي يدعمها الصنف الأساسي `ComponentHarness`، ويمكن استخدامه بعدئذٍ للاستعلام بالنسبة إلى الـ root element للمستند.
 
-تأمّل ما لو كان المكوّن `MyPopup` أعلاه يستخدم تراكب CDK لمحتوى النافذة المنبثقة، بدلًا من عنصر في قالبه الخاص. في هذه الحالة، سيتعين على `MyPopupHarness` الوصول إلى عنصر المحتوى عبر الدالة `documentRootLocatorFactory()` التي تحصل على مصنع محدِّدات مواقع متجذّر في جذر المستند.
+تأمّل ما لو كان الـ component `MyPopup` أعلاه يستخدم الـ CDK overlay لمحتوى الـ popup، بدلًا من عنصر في الـ template الخاص به. في هذه الحالة، سيتعين على `MyPopupHarness` الوصول إلى عنصر المحتوى عبر الدالة `documentRootLocatorFactory()` التي تحصل على locator factory متجذّر في الـ root للمستند.
 
 ```ts
 class MyPopupHarness extends ComponentHarness {
@@ -273,8 +273,8 @@ class MyPopupHarness extends ComponentHarness {
 
 ## انتظار المهام غير المتزامنة {#waiting-for-asynchronous-tasks}
 
-تؤدي دوال `TestElement` تلقائيًا إلى تشغيل كشف التغييرات (change detection) في Angular وانتظار المهام داخل `NgZone`. وفي معظم الحالات، لا يحتاج مؤلفو أدوات التسخير إلى أي جهد خاص لانتظار المهام غير المتزامنة. ومع ذلك، هناك بعض الحالات الحدّية التي قد لا يكون فيها هذا كافيًا.
+تؤدي دوال `TestElement` تلقائيًا إلى تشغيل الـ change detection في Angular وانتظار المهام داخل `NgZone`. وفي معظم الحالات، لا يحتاج مؤلفو الـ harnesses إلى أي جهد خاص لانتظار المهام غير المتزامنة (asynchronous). ومع ذلك، هناك بعض الحالات الحدّية التي قد لا يكون فيها هذا كافيًا.
 
-ففي بعض الظروف، قد تتطلب رسوم Angular المتحركة دورة ثانية من كشف التغييرات ثم استقرار `NgZone` قبل أن تُفرَّغ أحداث الرسوم المتحركة بالكامل. وفي الحالات التي يلزم فيها ذلك، يوفّر `ComponentHarness` الدالة `forceStabilize()` التي يمكن استدعاؤها لإجراء الجولة الثانية.
+ففي بعض الظروف، قد تتطلب رسوم Angular المتحركة دورة ثانية من الـ change detection ثم استقرار `NgZone` قبل أن تُفرَّغ أحداث (event) الرسوم المتحركة بالكامل. وفي الحالات التي يلزم فيها ذلك، يوفّر `ComponentHarness` الدالة `forceStabilize()` التي يمكن استدعاؤها لإجراء الجولة الثانية.
 
-يمكنك استخدام `NgZone.runOutsideAngular()` لجدولة المهام خارج NgZone. استدعِ الدالة `waitForTasksOutsideAngular()` على أداة التسخير المقابلة إذا احتجت إلى انتظار المهام خارج `NgZone` صراحةً، لأن هذا لا يحدث تلقائيًا.
+يمكنك استخدام `NgZone.runOutsideAngular()` لجدولة المهام خارج NgZone. استدعِ الدالة `waitForTasksOutsideAngular()` على الـ harness المقابل إذا احتجت إلى انتظار المهام خارج `NgZone` صراحةً، لأن هذا لا يحدث تلقائيًا.

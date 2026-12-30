@@ -11,7 +11,7 @@ Angular DevTools هي إضافة للمتصفح توفر إمكانيات تصح
 
 HELPFUL: صفحة التبويب الجديد في Chrome لا تشغّل الإضافات المثبتة، لذا لن يظهر تبويب Angular في أدوات المطور. زر أي صفحة أخرى لرؤيته.
 
-<img src="assets/images/guide/devtools/devtools.png" alt="نظرة عامة على Angular DevTools تعرض شجرة المكوّنات لتطبيق.">
+<img src="assets/images/guide/devtools/devtools.png" alt="نظرة عامة على Angular DevTools تعرض شجرة الـ components لتطبيق.">
 
 ## افتح تطبيقك {#open-your-application}
 
@@ -19,12 +19,12 @@ HELPFUL: صفحة التبويب الجديد في Chrome لا تشغّل الإ
 
 | التبويبات                                 | التفاصيل                                                                                            |
 | :---------------------------------------- | :-------------------------------------------------------------------------------------------------- |
-| [Components](tools/devtools/component)    | يتيح لك استكشاف المكوّنات (components) والموجّهات (directives) في تطبيقك ومعاينة حالتها أو تعديلها. |
-| [Profiler](tools/devtools/profiler)       | يتيح لك تحليل أداء تطبيقك وفهم موضع عنق الزجاجة في الأداء أثناء تنفيذ كشف التغييرات.                |
-| [Injector Tree](tools/devtools/injectors) | يتيح لك عرض التسلسل الهرمي لحاقنات البيئة وحاقنات العناصر بصريًا                                    |
-| [Router Tree](tools/devtools/router)      | يتيح لك عرض شجرة التوجيه في تطبيقك بصريًا.                                                             |
+| [Components](tools/devtools/component)    | يتيح لك استكشاف الـ components والـ directives في تطبيقك ومعاينة حالتها (state) أو تعديلها. |
+| [Profiler](tools/devtools/profiler)       | يتيح لك تحليل أداء تطبيقك وفهم موضع عنق الزجاجة في الأداء أثناء تنفيذ الـ change detection.                |
+| [Injector Tree](tools/devtools/injectors) | يتيح لك عرض التسلسل الهرمي للـ environment injectors والـ element injectors بصريًا                                   |
+| [Router Tree](tools/devtools/router)      | يتيح لك عرض شجرة الـ routing في تطبيقك بصريًا.                                                             |
 
-يظهر أيضًا تبويب `Transfer State` عندما يستخدم التطبيق الترطيب (hydration).
+يظهر أيضًا تبويب `Transfer State` عندما يستخدم التطبيق الـ hydration.
 
 HELPFUL: إذا كنت تستخدم متصفحًا مبنيًا على Chromium، فقد يهمك [التكامل مع لوحة الأداء](/best-practices/profiling-with-chrome-devtools).
 
@@ -41,7 +41,7 @@ HELPFUL: إذا كنت تستخدم متصفحًا مبنيًا على Chromium�
 
 ### اكتشفنا تطبيقًا مبنيًا بإعداد الإنتاج {#we-detected-an-application-built-with-production-configuration}
 
-إذا رأيت رسالة الخطأ "We detected an application built with production configuration. Angular DevTools only supports development builds."، فهذا يعني أنه عُثر على تطبيق Angular في الصفحة، لكن تصريفه (compile) جرت مع تحسينات الإنتاج.
+إذا رأيت رسالة الخطأ "We detected an application built with production configuration. Angular DevTools only supports development builds."، فهذا يعني أنه عُثر على تطبيق Angular في الصفحة، لكن تصريفه (compile) جرى مع تحسينات الإنتاج.
 عند التصريف للإنتاج، يزيل Angular CLI ميزات تصحيح أخطاء متنوعة لتقليل حجم JavaScript في الصفحة وتحسين الأداء. ويشمل ذلك الميزات اللازمة للتواصل مع DevTools.
 
 لتشغيل DevTools، يلزمك تصريف تطبيقك مع تعطيل التحسينات. ويفعل `ng serve` ذلك افتراضيًا.

@@ -1,8 +1,8 @@
 # إضافة الاتصال عبر HTTP إلى تطبيقك
 
-يوضح هذا الدرس التعليمي كيفية دمج HTTP وواجهة برمجية (API) في تطبيقك.
+يوضح هذا الدرس التعليمي كيفية دمج HTTP والـ API في تطبيقك.
 
-حتى هذه النقطة كان تطبيقك يقرأ البيانات من مصفوفة ثابتة في خدمة (service) Angular. الخطوة التالية هي استخدام خادم JSON سيتصل به تطبيقك عبر HTTP. سيحاكي طلب HTTP تجربة العمل مع بيانات قادمة من خادم.
+حتى هذه النقطة كان تطبيقك يقرأ البيانات من مصفوفة (array) ثابتة في service من Angular. الخطوة التالية هي استخدام خادم (server) JSON سيتصل به تطبيقك عبر HTTP. سيحاكي طلب (request) HTTP تجربة العمل مع بيانات قادمة من خادم.
 
 <docs-video src="https://www.youtube.com/embed/5K10oYJ5Y-E?si=TiuNKx_teR9baO7k"/>
 
@@ -10,12 +10,12 @@ IMPORTANT: نوصي باستخدام بيئتك المحلية لهذه الخط
 
 ## ما ستتعلمه {#what-youll-learn}
 
-سيستخدم تطبيقك بيانات من خادم JSON
+سيستخدم تطبيقك بيانات من خادم (server) JSON
 
 <docs-workflow>
 
 <docs-step title="اضبط خادم JSON {#configure-the-json-server}">
-JSON Server أداة مفتوحة المصدر تُستخدم لإنشاء واجهات برمجية من نوع REST للمحاكاة (mock). ستستخدمها لتقديم بيانات المواقع السكنية المخزنة حاليًا في خدمة المساكن.
+JSON Server أداة مفتوحة المصدر تُستخدم لإنشاء REST APIs من نوع mock. ستستخدمها لتقديم بيانات المواقع السكنية المخزنة حاليًا في الـ housing service.
 
 1. ثبّت `json-server` من npm باستخدام الأمر التالي.
 
@@ -142,29 +142,29 @@ JSON Server أداة مفتوحة المصدر تُستخدم لإنشاء وا�
    json-server --watch db.json
    ```
 
-1. في متصفح الويب، انتقل إلى `http://localhost:3000/locations` وتأكد من أن الاستجابة تتضمن البيانات المخزنة في `db.json`.
+1. في متصفح الويب، انتقل إلى `http://localhost:3000/locations` وتأكد من أن الاستجابة (response) تتضمن البيانات المخزنة في `db.json`.
 
 إذا واجهت أي مشكلة في إعداداتك، فيمكنك العثور على مزيد من التفاصيل في [التوثيق الرسمي](https://www.npmjs.com/package/json-server).
 </docs-step>
 
-<docs-step title="حدّث الخدمة لاستخدام خادم الويب بدلًا من المصفوفة المحلية {#update-service-to-use-web-server-instead-of-local-array}">
+<docs-step title="حدّث الـ service لاستخدام خادم الويب بدلًا من المصفوفة المحلية {#update-service-to-use-web-server-instead-of-local-array}">
 ضُبط مصدر البيانات، والخطوة التالية هي تحديث تطبيق الويب ليتصل به ويستخدم البيانات.
 
 1.  في `src/app/housing-service.ts`، أجرِ التغييرات التالية:
 
-1.  حدّث الشيفرة لإزالة الخاصية `housingLocationList` والمصفوفة التي تحتوي على البيانات، وكذلك الخاصية `baseUrl`.
+1.  حدّث الشيفرة لإزالة الخاصية `housingLocationList` والمصفوفة (array) التي تحتوي على البيانات، وكذلك الخاصية `baseUrl`.
 
-1.  أضف خاصية نصية باسم `url` واضبط قيمتها على `'http://localhost:3000/locations'`
+1.  أضف خاصية (property) نصية باسم `url` واضبط قيمتها على `'http://localhost:3000/locations'`
 
     <docs-code header="إضافة الخاصية url إلى housing-service.ts" path="adev/src/content/tutorials/first-app/steps/14-http/src-final/app/housing-service.ts" visibleLines="[6]"/>
 
-    ستؤدي هذه الشيفرة إلى أخطاء في بقية الملف، لأن باقي الشيفرة يعتمد على الخاصية `housingLocationList`. سنحدّث دوال الخدمة بعد ذلك.
+    ستؤدي هذه الشيفرة إلى أخطاء في بقية الملف، لأن باقي الشيفرة يعتمد على الخاصية `housingLocationList`. سنحدّث دوال (function) الـ service بعد ذلك.
 
 1.  حدّث الدالة `getAllHousingLocations` لتستدعي خادم الويب الذي ضبطته.
 
      <docs-code header="تحديث الدالة getAllHousingLocations في housing-service.ts" path="adev/src/content/tutorials/first-app/steps/14-http/src-final/app/housing-service.ts" visibleLines="[8,11]"/>
 
-    تعتمد الشيفرة الآن على التنفيذ غير المتزامن (asynchronous) لإجراء طلب **GET** عبر HTTP.
+    تعتمد الشيفرة الآن على التنفيذ غير المتزامن (asynchronous) لإجراء طلب (request) **GET** عبر HTTP.
 
     HELPFUL: في هذا المثال، تستخدم الشيفرة `fetch`. لحالات الاستخدام الأكثر تقدمًا، فكّر في استخدام `HttpClient` الذي يوفره Angular.
 
@@ -174,16 +174,16 @@ JSON Server أداة مفتوحة المصدر تُستخدم لإنشاء وا�
 
      <docs-code header="تحديث الدالة getHousingLocationById في housing-service.ts" path="adev/src/content/tutorials/first-app/steps/14-http/src-final/app/housing-service.ts" visibleLines="[13,17]"/>
 
-1.  بعد اكتمال جميع التحديثات، يجب أن تطابق خدمتك المحدّثة الشيفرة التالية.
+1.  بعد اكتمال جميع التحديثات، يجب أن يطابق الـ service المحدّث الشيفرة التالية.
 
      <docs-code header="النسخة النهائية من housing-service.ts" path="adev/src/content/tutorials/first-app/steps/14-http/src-final/app/housing-service.ts" visibleLines="[1,23]" />
 
 </docs-step>
 
-<docs-step title="حدّث المكوّنات لتستخدم استدعاءات غير متزامنة لخدمة المساكن {#update-the-components-to-use-asynchronous-calls-to-the-housing-service}">
-أصبح الخادم الآن يقرأ البيانات من طلب HTTP، لكن المكوّنات (components) التي تعتمد على الخدمة أصبحت تحتوي على أخطاء لأنها بُرمجت لاستخدام النسخة المتزامنة من الخدمة.
+<docs-step title="حدّث الـ components لتستخدم استدعاءات غير متزامنة للـ housing service {#update-the-components-to-use-asynchronous-calls-to-the-housing-service}">
+أصبح الخادم الآن يقرأ البيانات من طلب HTTP، لكن الـ components التي تعتمد على الـ service أصبحت تحتوي على أخطاء لأنها بُرمجت لاستخدام النسخة المتزامنة من الـ service.
 
-1.  في `src/app/home/home.ts`، حدّث `constructor` ليستخدم النسخة غير المتزامنة الجديدة من الدالة `getAllHousingLocations`. ولأننا لم نستخدم الإشارات (signals) لحفظ الحالة، عليك إشعار Angular بحدوث تغيير يتطلب مزامنة. استدعِ `this.changeDetectorRef.markForCheck()` للقيام بذلك.
+1.  في `src/app/home/home.ts`، حدّث `constructor` ليستخدم النسخة غير المتزامنة الجديدة من الدالة `getAllHousingLocations`. ولأننا لم نستخدم الـ signals لحفظ الحالة (state)، عليك إشعار Angular بحدوث تغيير يتطلب مزامنة. استدعِ `this.changeDetectorRef.markForCheck()` للقيام بذلك.
 
       <docs-code header="تحديث constructor في home.ts" path="adev/src/content/tutorials/first-app/steps/14-http/src-final/app/home/home.ts" visibleLines="[30,38]"/>
 
@@ -198,9 +198,9 @@ JSON Server أداة مفتوحة المصدر تُستخدم لإنشاء وا�
 
 </docs-workflow>
 
-NOTE: يعتمد هذا الدرس على واجهة المتصفح البرمجية `fetch`. لدعم المعترِضات (interceptors)، يرجى الرجوع إلى [توثيق عميل HTTP](/guide/http)
+NOTE: يعتمد هذا الدرس على واجهة المتصفح البرمجية `fetch`. لدعم الـ interceptors، يرجى الرجوع إلى [توثيق الـ HTTP client](/guide/http)
 
-SUMMARY: في هذا الدرس، استخدمت خادم ويب محليًا (`json-server`) ودوال خدمة غير متزامنة لاسترجاع البيانات.
+SUMMARY: في هذا الدرس، استخدمت خادم ويب محليًا (`json-server`) ودوال service غير متزامنة لاسترجاع البيانات.
 
 تهانينا! لقد أتممت هذا الدرس التعليمي بنجاح، وأنت جاهز لمواصلة رحلتك في بناء تطبيقات Angular أكثر تعقيدًا.
 

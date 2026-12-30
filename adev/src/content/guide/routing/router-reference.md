@@ -1,64 +1,64 @@
-# مرجع الموجِّه
+# مرجع الـ router
 
-تسلّط الأقسام التالية الضوء على بعض مفاهيم الموجِّه (Router) ومصطلحاته الأساسية.
+تسلّط الأقسام التالية الضوء على بعض مفاهيم الـ router ومصطلحاته الأساسية.
 
-## أحداث الموجِّه {#router-events}
+## أحداث الـ router {#router-events}
 
-أثناء كل تنقل، يُصدر `Router` أحداث التنقل (navigation events) عبر الخاصية `Router.events`.
+أثناء كل تنقل، يُصدر `Router` أحداث التنقل (navigation event) عبر الخاصية `Router.events`.
 ويعرض الجدول التالي هذه الأحداث.
 
-| حدث الموجِّه                                              | التفاصيل                                                                                                                                                               |
+| حدث الـ router                                            | التفاصيل                                                                                                                                                               |
 | :-------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`NavigationStart`](api/router/NavigationStart)           | يُطلَق عند بدء التنقل.                                                                                                                                                 |
-| [`RouteConfigLoadStart`](api/router/RouteConfigLoadStart) | يُطلَق قبل أن يحمّل `Router` إعداد مسار تحميلًا كسولًا (lazy loading).                                                                                                 |
-| [`RouteConfigLoadEnd`](api/router/RouteConfigLoadEnd)     | يُطلَق بعد تحميل مسار تحميلًا كسولًا.                                                                                                                                  |
-| [`RoutesRecognized`](api/router/RoutesRecognized)         | يُطلَق عندما يحلّل الموجِّه عنوان URL ويجري التعرّف على المسارات.                                                                                                      |
-| [`GuardsCheckStart`](api/router/GuardsCheckStart)         | يُطلَق عندما يبدأ الموجِّه مرحلة الحرّاس (Guards) من التوجيه.                                                                                                           |
-| [`ChildActivationStart`](api/router/ChildActivationStart) | يُطلَق عندما يبدأ الموجِّه بتفعيل المسارات الفرعية لمسار ما.                                                                                                           |
-| [`ActivationStart`](api/router/ActivationStart)           | يُطلَق عندما يبدأ الموجِّه بتفعيل مسار.                                                                                                                                |
-| [`GuardsCheckEnd`](api/router/GuardsCheckEnd)             | يُطلَق عندما ينهي الموجِّه مرحلة الحرّاس من التوجيه بنجاح.                                                                                                              |
-| [`ResolveStart`](api/router/ResolveStart)                 | يُطلَق عندما يبدأ الموجِّه مرحلة الحلّ (Resolve) من التوجيه.                                                                                                           |
-| [`ResolveEnd`](api/router/ResolveEnd)                     | يُطلَق عندما ينهي الموجِّه مرحلة الحلّ من التوجيه بنجاح.                                                                                                               |
-| [`ActivationEnd`](api/router/ActivationEnd)               | يُطلَق عندما ينهي الموجِّه تفعيل مسار.                                                                                                                                 |
-| [`ChildActivationEnd`](api/router/ChildActivationEnd)     | يُطلَق عندما ينهي الموجِّه تفعيل المسارات الفرعية لمسار ما.                                                                                                            |
+| [`RouteConfigLoadStart`](api/router/RouteConfigLoadStart) | يُطلَق قبل أن يحمّل `Router` إعداد route بأسلوب lazy.                                                                                                 |
+| [`RouteConfigLoadEnd`](api/router/RouteConfigLoadEnd)     | يُطلَق بعد تحميل route بأسلوب lazy.                                                                                                                                  |
+| [`RoutesRecognized`](api/router/RoutesRecognized)         | يُطلَق عندما يحلّل الـ router عنوان URL ويجري التعرّف على الـ routes.                                                                                                      |
+| [`GuardsCheckStart`](api/router/GuardsCheckStart)         | يُطلَق عندما يبدأ الـ router مرحلة الـ guards من الـ routing.                                                                                                           |
+| [`ChildActivationStart`](api/router/ChildActivationStart) | يُطلَق عندما يبدأ الـ router بتفعيل الـ routes الأبناء (child) لـ route ما.                                                                                                           |
+| [`ActivationStart`](api/router/ActivationStart)           | يُطلَق عندما يبدأ الـ router بتفعيل route.                                                                                                                                |
+| [`GuardsCheckEnd`](api/router/GuardsCheckEnd)             | يُطلَق عندما ينهي الـ router مرحلة الـ guards من الـ routing بنجاح.                                                                                                              |
+| [`ResolveStart`](api/router/ResolveStart)                 | يُطلَق عندما يبدأ الـ router مرحلة الحلّ (Resolve) من الـ routing.                                                                                                           |
+| [`ResolveEnd`](api/router/ResolveEnd)                     | يُطلَق عندما ينهي الـ router مرحلة الحلّ من الـ routing بنجاح.                                                                                                               |
+| [`ActivationEnd`](api/router/ActivationEnd)               | يُطلَق عندما ينهي الـ router تفعيل route.                                                                                                                                 |
+| [`ChildActivationEnd`](api/router/ChildActivationEnd)     | يُطلَق عندما ينهي الـ router تفعيل الـ routes الأبناء لـ route ما.                                                                                                            |
 | [`NavigationEnd`](api/router/NavigationEnd)               | يُطلَق عند انتهاء التنقل بنجاح.                                                                                                                                        |
-| [`NavigationCancel`](api/router/NavigationCancel)         | يُطلَق عند إلغاء التنقل. يمكن أن يحدث ذلك عندما يُرجع حارس المسار (Route Guard) القيمة false أثناء التنقل، أو يعيد التوجيه بإرجاع `UrlTree` أو `RedirectCommand`.       |
+| [`NavigationCancel`](api/router/NavigationCancel)         | يُطلَق عند إلغاء التنقل. يمكن أن يحدث ذلك عندما يُرجع الـ route guard القيمة false أثناء التنقل، أو يعمل redirect بإرجاع `UrlTree` أو `RedirectCommand`.       |
 | [`NavigationError`](api/router/NavigationError)           | يُطلَق عند فشل التنقل بسبب خطأ غير متوقع.                                                                                                                              |
 | [`Scroll`](api/router/Scroll)                             | يمثّل حدث تمرير (scrolling).                                                                                                                                           |
 
 عند تفعيل الميزة `withDebugTracing`، يسجّل Angular هذه الأحداث في وحدة التحكم (console).
 
-## مصطلحات الموجِّه {#router-terminology}
+## مصطلحات الـ router {#router-terminology}
 
 إليك مصطلحات `Router` الأساسية ومعانيها:
 
-| جزء الموجِّه          | التفاصيل                                                                                                                                                                                                                                  |
+| جزء الـ router        | التفاصيل                                                                                                                                                                                                                                  |
 | :-------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Router`              | يعرض مكوّن (component) التطبيق الخاص بعنوان URL النشط. ويدير التنقل من مكوّن إلى التالي.                                                                                                                                                  |
-| `provideRouter`       | يوفّر مزوّدي الخدمات (service providers) اللازمين للتنقل بين عروض (views) التطبيق.                                                                                                                                                        |
-| `RouterModule`        | وحدة NgModule منفصلة توفّر مزوّدي الخدمات والموجّهات (directives) اللازمة للتنقل بين عروض التطبيق.                                                                                                                                        |
-| `Routes`              | يعرّف مصفوفة من المسارات، يربط كلٌّ منها مسار عنوان URL بمكوّن.                                                                                                                                                                           |
-| `Route`               | يعرّف كيف ينبغي للموجِّه الانتقال إلى مكوّن استنادًا إلى نمط عنوان URL. يمكن أن تتضمن المسارات مسارات URL ومكوّنات ومسارات فرعية وحرّاسًا ومحلِّلات (resolvers) وموارد.                                                                    |
-| `RouterOutlet`        | الموجّه \(`<router-outlet>`\) الذي يحدد الموضع الذي يعرض فيه الموجِّه العرض.                                                                                                                                                              |
-| `RouterLink`          | الموجّه الخاص بربط عنصر HTML قابل للنقر بمسار. يؤدي النقر على عنصر عليه الموجّه `routerLink` المربوط بـ _سلسلة نصية_ أو _مصفوفة معاملات الرابط_ إلى بدء تنقل.                                                                             |
-| `RouterLinkActive`    | الموجّه الخاص بإضافة أصناف CSS إلى عنصر HTML أو إزالتها منه عندما يصبح `routerLink` المرتبط الموجود على العنصر أو داخله نشطًا أو غير نشط. ويمكنه أيضًا ضبط `aria-current` للرابط النشط لتحسين إمكانية الوصول.                             |
-| `ActivatedRoute`      | خدمة تُقدَّم لكل مكوّن مسار، وتحتوي على معلومات خاصة بالمسار مثل معاملات المسار والبيانات الثابتة وبيانات الحلّ وموارد المسار ومعاملات الاستعلام العامة والجزء (fragment) العام.                                                          |
-| `RouterState`         | الحالة الحالية للموجِّه، وتشمل شجرة المسارات المفعّلة حاليًا إلى جانب دوال مساعدة لاجتياز شجرة المسارات.                                                                                                                                 |
-| مصفوفة معاملات الرابط | مصفوفة يفسّرها الموجِّه على أنها تعليمة توجيه. يمكنك ربط تلك المصفوفة بـ `RouterLink` أو تمريرها وسيطًا إلى الدالة `Router.navigate`.                                                                                                     |
-| مكوّن التوجيه         | مكوّن Angular يحتوي على `RouterOutlet` ويعرض العروض استنادًا إلى تنقلات الموجِّه.                                                                                                                                                         |
+| `Router`              | يعرض الـ component الخاص بالتطبيق لعنوان URL النشط. ويدير التنقل من component إلى التالي.                                                                                                                                                  |
+| `provideRouter`       | يوفّر الـ service providers اللازمة للتنقل بين الـ views الخاصة بالتطبيق.                                                                                                                                                        |
+| `RouterModule`        | NgModule منفصل يوفّر الـ service providers والـ directives اللازمة للتنقل بين الـ views الخاصة بالتطبيق.                                                                                                                                        |
+| `Routes`              | يعرّف مصفوفة (array) من الـ routes، يربط كلٌّ منها مسار عنوان URL بـ component.                                                                                                                                                                           |
+| `Route`               | يعرّف كيف ينبغي للـ router الانتقال إلى component استنادًا إلى نمط عنوان URL. يمكن أن تتضمن الـ routes مسارات URL والـ components والـ routes الأبناء والـ guards والـ resolvers والـ resources.                                                                    |
+| `RouterOutlet`        | الـ directive \(`<router-outlet>`\) الذي يحدد الموضع الذي يعرض فيه الـ router الـ view.                                                                                                                                                              |
+| `RouterLink`          | الـ directive الخاص بربط عنصر HTML قابل للنقر بـ route. يؤدي النقر على عنصر عليه الـ directive `routerLink` المربوط بـ _سلسلة نصية_ أو _مصفوفة معاملات الرابط_ إلى بدء تنقل.                                                                             |
+| `RouterLinkActive`    | الـ directive الخاص بإضافة أصناف CSS إلى عنصر HTML أو إزالتها منه عندما يصبح `routerLink` المرتبط الموجود على العنصر أو داخله نشطًا أو غير نشط. ويمكنه أيضًا ضبط `aria-current` للرابط النشط لتحسين إمكانية الوصول.                             |
+| `ActivatedRoute`      | الـ service الذي يُوفَّر لكل component خاص بالـ route، ويحتوي على معلومات خاصة بالـ route مثل الـ route parameters والبيانات الثابتة وبيانات الحلّ والـ resources الخاصة بالـ route والـ query parameters العامة والجزء (fragment) العام.                                                          |
+| `RouterState`         | الحالة (state) الحالية للـ router، وتشمل شجرة (tree) الـ routes المفعّلة حاليًا إلى جانب دوال مساعدة لاجتياز شجرة الـ routes.                                                                                                                                 |
+| مصفوفة معاملات الرابط | مصفوفة يفسّرها الـ router على أنها تعليمة routing. يمكنك ربط تلك المصفوفة بـ `RouterLink` أو تمريرها وسيطًا إلى الدالة `Router.navigate`.                                                                                                     |
+| الـ routing component | component من Angular يحتوي على `RouterOutlet` ويعرض الـ views استنادًا إلى تنقلات الـ router.                                                                                                                                                         |
 
 ## `<base href>`
 
-يستخدم الموجِّه [history.pushState](https://developer.mozilla.org/docs/Web/API/History_API/Working_with_the_History_API#adding_and_modifying_history_entries 'HTML5 browser history push-state') في المتصفح للتنقل.
+يستخدم الـ router [history.pushState](https://developer.mozilla.org/docs/Web/API/History_API/Working_with_the_History_API#adding_and_modifying_history_entries 'HTML5 browser history push-state') في المتصفح للتنقل.
 يتيح لك `pushState` تخصيص مسارات عناوين URL داخل التطبيق؛ مثل `localhost:4200/crisis-center`.
-ويمكن أن تكون عناوين URL داخل التطبيق غير قابلة للتمييز عن عناوين URL الخاصة بالخادم.
+ويمكن أن تكون عناوين URL داخل التطبيق غير قابلة للتمييز عن عناوين URL الخاصة بالخادم (server).
 
 كانت متصفحات HTML5 الحديثة أول من دعم `pushState`، ولهذا يشير كثيرون إلى هذه العناوين بوصفها عناوين URL «بأسلوب HTML5».
 
-HELPFUL: التنقل بأسلوب HTML5 هو الافتراضي في الموجِّه.
+HELPFUL: التنقل بأسلوب HTML5 هو الافتراضي في الـ router.
 في قسم [LocationStrategy وأنماط عناوين URL في المتصفح](guide/routing/common-router-tasks#locationstrategy-and-browser-url-styles)، تعرّف على سبب تفضيل أسلوب HTML5، وكيفية ضبط سلوكه، وكيفية التبديل إلى أسلوب hash الأقدم \(`#`\) عند الحاجة.
 
-يجب عليك إضافة [عنصر `<base href>`](https://developer.mozilla.org/docs/Web/HTML/Element/base 'base href') إلى ملف `index.html` الخاص بالتطبيق حتى يعمل التوجيه بـ `pushState`.
+يجب عليك إضافة [عنصر `<base href>`](https://developer.mozilla.org/docs/Web/HTML/Element/base 'base href') إلى ملف `index.html` الخاص بالتطبيق حتى يعمل الـ routing بـ `pushState`.
 يستخدم المتصفح قيمة `<base href>` بادئةً لعناوين URL النسبية عند الإشارة إلى ملفات CSS والسكربتات والصور.
 
 أضف العنصر `<base>` مباشرةً بعد الوسم `<head>`.
@@ -80,7 +80,7 @@ foo://example.com:8042/over/there?name=ferret#nose
 scheme    authority      path        query   fragment
 ```
 
-مع أن الموجِّه يستخدم أسلوب [HTML5 pushState](https://developer.mozilla.org/docs/Web/API/History_API#Adding_and_modifying_history_entries 'Browser history push-state') افتراضيًا، يجب عليك ضبط تلك الاستراتيجية باستخدام `<base href>`.
+مع أن الـ router يستخدم أسلوب [HTML5 pushState](https://developer.mozilla.org/docs/Web/API/History_API#Adding_and_modifying_history_entries 'Browser history push-state') افتراضيًا، يجب عليك ضبط تلك الاستراتيجية باستخدام `<base href>`.
 
 الطريقة المفضّلة لضبط الاستراتيجية هي إضافة وسم [عنصر `<base href>`](https://developer.mozilla.org/docs/Web/HTML/Element/base 'base href') داخل `<head>` في `index.html`.
 
@@ -94,8 +94,8 @@ scheme    authority      path        query   fragment
 
 لا يزال بإمكان هؤلاء المطورين استخدام عناوين URL بأسلوب HTML5 باتباع الخطوتين التاليتين:
 
-1. زوّد الموجِّه بقيمة مناسبة لـ `APP_BASE_HREF`.
-1. استخدم عناوين URL الجذرية \(عناوين URL ذات `authority`\) لجميع موارد الويب: CSS والصور والسكربتات وملفات HTML الخاصة بالقوالب.
+1. زوّد الـ router بقيمة مناسبة لـ `APP_BASE_HREF`.
+1. استخدم عناوين URL الجذرية \(عناوين URL ذات `authority`\) لجميع موارد الويب: CSS والصور والسكربتات وملفات HTML الخاصة بالـ templates.
    - ينبغي أن ينتهي `path` في `<base href>` بـ "/"، لأن المتصفحات تتجاهل المحارف في `path` التي تلي آخر "`/`"
    - إذا تضمّن `<base href>` جزء `query`، فلا يُستخدم `query` إلا إذا كان `path` الخاص برابط في الصفحة فارغًا ولا يحتوي على `query`.
      ويعني ذلك أن `query` في `<base href>` لا يُضمَّن إلا عند استخدام `HashLocationStrategy`.
@@ -109,7 +109,7 @@ scheme    authority      path        query   fragment
 
 ### `HashLocationStrategy`
 
-استخدم `HashLocationStrategy` بتوفير `useHash: true` في كائن بوصفه الوسيط الثاني لـ `RouterModule.forRoot()` في `AppModule`.
+استخدم `HashLocationStrategy` بتوفير `useHash: true` في كائن (object) بوصفه الوسيط (argument) الثاني لـ `RouterModule.forRoot()` في `AppModule`.
 
 ```ts
 providers: [provideRouter(appRoutes, withHashLocation())];

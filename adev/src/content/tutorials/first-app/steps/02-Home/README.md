@@ -1,37 +1,37 @@
-# إنشاء المكوّن Home
+# إنشاء الـ component Home
 
-يوضّح هذا الدرس كيفية إنشاء [مكوّن](guide/components) (component) جديد لتطبيق Angular الخاص بك.
+يوضّح هذا الدرس كيفية إنشاء [component](guide/components) جديد لتطبيق Angular.
 
 <docs-video src="https://www.youtube.com/embed/R0nRX8jD2D0?si=OMVaw71EIa44yIOJ"/>
 
 ## ما الذي ستتعلمه {#what-youll-learn}
 
-سيحتوي تطبيقك على مكوّن جديد: `Home`.
+سيحتوي تطبيقك على component جديد: `Home`.
 
-## نظرة مفاهيمية على مكوّنات Angular {#conceptual-preview-of-angular-components}
+## نظرة مفاهيمية على الـ components في Angular {#conceptual-preview-of-angular-components}
 
-تُبنى تطبيقات Angular حول المكوّنات، وهي اللبنات الأساسية في Angular.
-تحتوي المكوّنات على الشيفرة وتخطيط HTML ومعلومات أنماط CSS التي توفّر وظيفة عنصر في التطبيق ومظهره.
-في Angular، يمكن أن تحتوي المكوّنات على مكوّنات أخرى. ويمكن تقسيم وظائف التطبيق ومظهره وتوزيعها على المكوّنات.
+تُبنى تطبيقات Angular حول الـ components، وهي اللبنات الأساسية في Angular.
+تحتوي الـ components على الشيفرة وتخطيط HTML ومعلومات أنماط CSS التي توفّر وظيفة عنصر (element) في التطبيق ومظهره.
+في Angular، يمكن أن تحتوي الـ components على components أخرى. ويمكن تقسيم وظائف التطبيق ومظهره وتوزيعها على الـ components.
 
-في Angular، للمكوّنات بيانات وصفية (metadata) تحدّد خصائصها.
+في Angular، لدى الـ components الـ metadata الذي يحدّد خصائصها (property).
 عندما تنشئ `Home`، تستخدم هذه الخصائص:
 
-- `selector`: لوصف كيفية رجوع Angular إلى المكوّن في القوالب (templates).
-- `imports`: لوصف تبعيات (dependencies) المكوّن.
-- `template`: لوصف ترميز HTML الخاص بالمكوّن وتخطيطه.
-- `styleUrl`: لتحديد رابط ملف CSS الذي يستخدمه المكوّن.
+- `selector`: لوصف كيفية رجوع Angular إلى الـ component في الـ templates.
+- `imports`: لوصف الـ dependencies الخاصة بالـ component.
+- `template`: لوصف ترميز HTML الخاص بالـ component وتخطيطه.
+- `styleUrl`: لتحديد رابط ملف CSS الذي يستخدمه الـ component.
 
 <docs-pill-row>
-  <docs-pill href="api/core/Component" title="تعرّف أكثر على المكوّنات"/>
+  <docs-pill href="api/core/Component" title="تعرّف أكثر على الـ components"/>
 </docs-pill-row>
 
 <docs-workflow>
 
 <docs-step title="أنشئ `Home` {#create-the-home}">
-في هذه الخطوة، ستنشئ مكوّنًا جديدًا لتطبيقك.
+في هذه الخطوة، ستنشئ component جديدًا لتطبيقك.
 
-في لوحة **Terminal** في بيئة التطوير المتكاملة:
+في لوحة **Terminal** في الـ IDE:
 
 1. في مجلد مشروعك، انتقل إلى المجلد `first-app`.
 1. شغّل هذا الأمر لإنشاء `Home` جديد
@@ -52,15 +52,15 @@
 
 1. تأكد من أن التطبيق يُبنى دون أخطاء.
 
-   HELPFUL: يُفترض أن يُعرض كما كان في الدرس السابق، لأنك رغم إضافتك مكوّنًا جديدًا لم تضمّنه بعد في أي من قوالب التطبيق.
+   HELPFUL: يُفترض أن يُعرض كما كان في الدرس السابق، لأنك رغم إضافتك component جديدًا لم تضمّنه بعد في أي من الـ templates الخاصة بالتطبيق.
 
 1. اترك `ng serve` قيد التشغيل أثناء إكمال الخطوات التالية.
    </docs-step>
 
-<docs-step title="أضف المكوّن الجديد إلى تخطيط تطبيقك {#add-the-new-component-to-your-apps-layout}">
-في هذه الخطوة، ستضيف المكوّن الجديد `Home` إلى المكوّن الجذري لتطبيقك، `App`، ليظهر في تخطيط تطبيقك.
+<docs-step title="أضف الـ component الجديد إلى تخطيط تطبيقك {#add-the-new-component-to-your-apps-layout}">
+في هذه الخطوة، ستضيف الـ component الجديد `Home` إلى الـ root component الخاص بتطبيقك، `App`، ليظهر في تخطيط تطبيقك.
 
-في لوحة **Edit** في بيئة التطوير المتكاملة:
+في لوحة **Edit** في الـ IDE:
 
 1.  افتح `app.ts` في المحرر.
 1.  في `app.ts`، استورد `Home` بإضافة هذا السطر إلى الاستيرادات على مستوى الملف.
@@ -89,7 +89,7 @@
 
 في هذه الخطوة ستضيف ميزات إلى `Home`.
 
-في الخطوة السابقة، أضفت `Home` الافتراضي إلى قالب تطبيقك فظهر ترميز HTML الافتراضي الخاص به في التطبيق.
+في الخطوة السابقة، أضفت `Home` الافتراضي إلى الـ template الخاص بتطبيقك فظهر ترميز HTML الافتراضي الخاص به في التطبيق.
 في هذه الخطوة، ستضيف حقل تصفية للبحث وزرًا سيُستخدمان في درس لاحق.
 وهذا كل ما يحتويه `Home` في الوقت الحالي.
 لاحظ أن هذه الخطوة تضيف عناصر البحث إلى التخطيط فقط، دون أي وظيفة بعد.
@@ -114,7 +114,7 @@ button.primary {
 }
 ```
 
-في لوحة **Edit** في بيئة التطوير المتكاملة:
+في لوحة **Edit** في الـ IDE:
 
 1.  في المجلد `first-app`، افتح `home.ts` في المحرر.
 1.  في `home.ts`، ضمن `@Component`، حدّث الخاصية `template` بهذه الشيفرة.
@@ -134,12 +134,12 @@ button.primary {
 
 </docs-workflow>
 
-SUMMARY: في هذا الدرس، أنشأت مكوّنًا جديدًا لتطبيقك وزوّدته بعنصر إدخال للتصفية وزر.
+SUMMARY: في هذا الدرس، أنشأت component جديدًا لتطبيقك وزوّدته بعنصر إدخال للتصفية وزر.
 
 لمزيد من المعلومات عن المواضيع التي يتناولها هذا الدرس، زر:
 
 <docs-pill-row>
   <docs-pill href="cli/generate/component" title="`ng generate component`"/>
   <docs-pill href="api/core/Component" title="مرجع `Component`"/>
-  <docs-pill href="guide/components" title="نظرة عامة على مكوّنات Angular"/>
+  <docs-pill href="guide/components" title="نظرة عامة على الـ components في Angular"/>
 </docs-pill-row>

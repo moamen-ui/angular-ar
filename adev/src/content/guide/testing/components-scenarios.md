@@ -1,12 +1,12 @@
-# سيناريوهات اختبار المكوّنات
+# سيناريوهات اختبار الـ components
 
-يستعرض هذا الدليل حالات الاستخدام الشائعة في اختبار المكوّنات (components).
+يستعرض هذا الدليل حالات الاستخدام الشائعة في اختبار الـ components.
 
-## ربط المكوّن {#component-binding}
+## الـ component binding {#component-binding}
 
-في تطبيق المثال، يعرض المكوّن `Banner` نص عنوان ثابتًا في قالب HTML.
+في تطبيق المثال، يعرض الـ component `Banner` نص عنوان ثابتًا (static) في الـ HTML template.
 
-بعد بضعة تغييرات، يعرض المكوّن `Banner` عنوانًا ديناميكيًا عن طريق الربط بخاصية `title` في المكوّن كما يلي.
+بعد بضعة تغييرات، يعرض الـ component `Banner` عنوانًا ديناميكيًا عن طريق الـ binding بخاصية `title` في الـ component كما يلي.
 
 ```angular-ts {header: "banner.ts"}
 import {Component, signal} from '@angular/core';
@@ -21,13 +21,13 @@ export class Banner {
 }
 ```
 
-رغم بساطة هذا المثال، تقرر إضافة اختبار (test) للتأكد من أن المكوّن يعرض بالفعل المحتوى الصحيح في المكان الذي تتوقعه.
+رغم بساطة هذا المثال، تقرر إضافة اختبار للتأكد من أن الـ component يعرض بالفعل المحتوى الصحيح في المكان الذي تتوقعه.
 
 ### الاستعلام عن العنصر `<h1>` {#query-for-the-h1}
 
-ستكتب سلسلة من الاختبارات التي تفحص قيمة العنصر `<h1>` الذي يحيط بربط الاستيفاء النصي (interpolation) للخاصية _title_.
+ستكتب سلسلة من الاختبارات التي تفحص قيمة العنصر `<h1>` الذي يحيط بالـ interpolation binding للخاصية (property) _title_.
 
-تحدّث `beforeEach` ليعثر على ذلك العنصر باستخدام `querySelector` القياسية في HTML ويسنده إلى المتغير `h1`.
+تحدّث `beforeEach` ليعثر على ذلك العنصر (element) باستخدام `querySelector` القياسية في HTML ويسنده إلى المتغير `h1`.
 
 ```ts {header: "banner.component.spec.ts"}
 let component: Banner;
@@ -58,11 +58,11 @@ _يفشل هذا الاختبار_ وتظهر الرسالة:
 expected '' to contain 'Test Tour of Heroes'.
 ```
 
-يحدث الربط (binding) عندما ينفّذ Angular **كشف التغييرات** (change detection).
+يحدث الـ binding عندما ينفّذ Angular **الـ change detection**.
 
-في بيئة الإنتاج، يعمل كشف التغييرات تلقائيًا عندما ينشئ Angular مكوّنًا أو عندما يضغط المستخدم على مفتاح مثلًا.
+في بيئة الإنتاج، يعمل الـ change detection تلقائيًا عندما ينشئ Angular component أو عندما يضغط المستخدم على مفتاح مثلًا.
 
-لا تطلق `TestBed.createComponent` كشف التغييرات بشكل متزامن، وهي حقيقة يؤكدها الاختبار المعدّل:
+لا تطلق `TestBed.createComponent` الـ change detection بشكل متزامن (synchronous)، وهي حقيقة يؤكدها الاختبار المعدّل:
 
 ```ts
 it('no title in the DOM after createComponent()', () => {
@@ -72,7 +72,7 @@ it('no title in the DOM after createComponent()', () => {
 
 ### `whenStable()`
 
-يمكنك أن تطلب من `TestBed` انتظار تشغيل كشف التغييرات باستخدام `await fixture.whenStable()`.
+يمكنك أن تطلب من `TestBed` انتظار تشغيل الـ change detection باستخدام `await fixture.whenStable()`.
 عندها فقط يحتوي `<h1>` على العنوان المتوقع.
 
 ```ts
@@ -82,10 +82,10 @@ it('should display original title', async () => {
 });
 ```
 
-تأخير كشف التغييرات مقصود ومفيد.
-فهو يمنح المختبِر فرصة لفحص حالة المكوّن وتغييرها _قبل أن يبدأ Angular ربط البيانات ويستدعي [خطّافات دورة الحياة](guide/components/lifecycle)_.
+تأخير الـ change detection مقصود ومفيد.
+فهو يمنح المختبِر فرصة لفحص الحالة (state) في الـ component وتغييرها _قبل أن يبدأ Angular الـ data binding ويستدعي [الـ lifecycle hooks](guide/components/lifecycle)_.
 
-إليك اختبارًا آخر يغيّر خاصية `title` في المكوّن _قبل_ استدعاء `fixture.whenStable()`.
+إليك اختبارًا آخر يغيّر خاصية `title` في الـ component _قبل_ استدعاء `fixture.whenStable()`.
 
 ```ts
 it('should display a different test title', async () => {
@@ -95,9 +95,9 @@ it('should display a different test title', async () => {
 });
 ```
 
-### ربط الإشارات بالمُدخلات {#binding-signals-to-inputs}
+### ربط الـ signals بالـ inputs {#binding-signals-to-inputs}
 
-لكي تنعكس التغييرات على المُدخلات (inputs) وتستمع إلى المُخرجات (outputs)، يمكنك ربط الإشارات (signals) بالمُدخلات والدوال بالمُخرجات ديناميكيًا.
+لكي تنعكس التغييرات على الـ inputs وتستمع إلى الـ outputs، يمكنك ربط الـ signals بالـ inputs والدوال (function) بالـ outputs ديناميكيًا.
 
 ```ts
 import {inputBinding, outputBinding} from '@angular/core';
@@ -113,14 +113,14 @@ const fixture = TestBed.createComponent(ValueDisplay, {
 
 ### تغيير قيمة حقل إدخال باستخدام `dispatchEvent()` {#change-an-input-value-with-dispatchevent}
 
-لمحاكاة إدخال المستخدم، اعثر على عنصر الإدخال واضبط خاصيته `value`.
+لمحاكاة إدخال المستخدم، اعثر على عنصر (element) الإدخال واضبط خاصيته `value`.
 
 لكن توجد خطوة وسيطة أساسية.
 
 لا يعرف Angular أنك ضبطت الخاصية `value` لعنصر الإدخال.
-فلن يقرأ تلك الخاصية حتى تطلق حدث `input` للعنصر باستدعاء `dispatchEvent()`.
+فلن يقرأ تلك الخاصية (property) حتى تطلق حدث `input` للعنصر باستدعاء `dispatchEvent()`.
 
-يوضّح المثال التالي، لمكوّن يستخدم `TitleCasePipe`، التسلسل الصحيح.
+يوضّح المثال التالي، لـ component يستخدم `TitleCasePipe`، التسلسل الصحيح.
 
 ```ts
 it('should convert hero name to Title Case', async () => {
@@ -141,12 +141,12 @@ it('should convert hero name to Title Case', async () => {
 });
 ```
 
-## مكوّن له تبعية {#component-with-a-dependency}
+## الـ component الذي له dependency {#component-with-a-dependency}
 
-كثيرًا ما تكون للمكوّنات تبعيات (dependencies) من الخدمات (services).
+كثيرًا ما تكون للـ components dependencies من الـ services.
 
-يعرض المكوّن `Welcome` رسالة ترحيب للمستخدم المسجّل دخوله.
-وهو يعرف هوية المستخدم من خلال خاصية في `UserAuthentication` المحقون:
+يعرض الـ component `Welcome` رسالة ترحيب للمستخدم المسجّل دخوله.
+وهو يعرف هوية المستخدم من خلال خاصية (property) في `UserAuthentication` المحقون:
 
 ```angular-ts
 import {Component, computed, inject} from '@angular/core';
@@ -164,45 +164,45 @@ export class Welcome {
 }
 ```
 
-يحتوي المكوّن `Welcome` على منطق اتخاذ قرار يتفاعل مع الخدمة، وهو منطق يجعل هذا المكوّن جديرًا بالاختبار.
+يحتوي الـ component `Welcome` على منطق اتخاذ قرار يتفاعل مع الـ service، وهو منطق يجعل هذا الـ component جديرًا بالاختبار.
 
-### توفير بدائل اختبارية للخدمات {#provide-service-test-doubles}
+### توفير بدائل اختبارية للـ services {#provide-service-test-doubles}
 
-لا يلزم تزويد _المكوّن قيد الاختبار_ بخدمات حقيقية.
+لا يلزم تزويد _الـ component قيد الاختبار_ بـ services حقيقية.
 
 قد يكون حقن `UserAuthentication` الحقيقي صعبًا.
-فقد تطلب الخدمة الحقيقية من المستخدم بيانات تسجيل الدخول وتحاول الوصول إلى خادم مصادقة.
+فقد يطلب الـ service الحقيقي من المستخدم بيانات تسجيل الدخول ويحاول الوصول إلى خادم (server) مصادقة.
 ويمكن أن يصعب اعتراض هذه السلوكيات. انتبه إلى أن استخدام البدائل الاختبارية (test doubles) يجعل سلوك الاختبار مختلفًا عن بيئة الإنتاج، لذا استخدمها باعتدال.
 
-### الحصول على الخدمات المحقونة {#get-injected-services}
+### الحصول على الـ services المحقونة {#get-injected-services}
 
-تحتاج الاختبارات إلى الوصول إلى `UserAuthentication` المحقون في المكوّن `Welcome`.
+تحتاج الاختبارات إلى الوصول إلى `UserAuthentication` المحقون في الـ component `Welcome`.
 
 يمتلك Angular نظام حقن هرميًا.
-فقد توجد حاقنات (injectors) على عدة مستويات، من الحاقن الجذري الذي ينشئه `TestBed` نزولًا عبر شجرة المكوّنات.
+فقد توجد injectors على عدة مستويات، من الـ root injector الذي ينشئه `TestBed` نزولًا عبر شجرة (tree) الـ components.
 
-الطريقة الأكثر أمانًا للحصول على الخدمة المحقونة، وهي الطريقة التي **_تنجح دائمًا_**،
-هي **الحصول عليها من حاقن _المكوّن قيد الاختبار_**.
-وحاقن المكوّن هو خاصية في `DebugElement` التابع لتجهيزة الاختبار (fixture).
+الطريقة الأكثر أمانًا للحصول على الـ service المحقون، وهي الطريقة التي **_تنجح دائمًا_**،
+هي **الحصول عليه من الـ injector الخاص بـ _الـ component قيد الاختبار_**.
+والـ component injector هو خاصية (property) في `DebugElement` التابع للـ fixture.
 
 ```ts
 // UserAuthentication actually injected into the component
 userAuth = fixture.debugElement.injector.get(UserAuthentication);
 ```
 
-HELPFUL: هذا ليس ضروريًا _في العادة_. فكثيرًا ما تُوفَّر الخدمات في الجذر أو في تجاوزات TestBed، ويمكن استرجاعها بسهولة أكبر باستخدام `TestBed.inject()` (انظر أدناه).
+HELPFUL: هذا ليس ضروريًا _في العادة_. فكثيرًا ما تُوفَّر الـ services في الـ root أو في تجاوزات TestBed، ويمكن استرجاعها بسهولة أكبر باستخدام `TestBed.inject()` (انظر أدناه).
 
 ### `TestBed.inject()`
 
-هذه الطريقة أسهل تذكرًا وأقل إسهابًا من استرجاع الخدمة باستخدام `DebugElement` التابع لتجهيزة الاختبار.
+هذه الطريقة أسهل تذكرًا وأقل إسهابًا من استرجاع الـ service باستخدام `DebugElement` التابع للـ fixture.
 
-في مجموعة الاختبارات هذه، المزوّد (provider) _الوحيد_ لـ `UserAuthentication` هو وحدة الاختبار الجذرية، لذا من الآمن استدعاء `TestBed.inject()` كما يلي:
+في مجموعة الاختبارات هذه، الـ provider _الوحيد_ لـ `UserAuthentication` هو الـ root testing module، لذا من الآمن استدعاء `TestBed.inject()` كما يلي:
 
 ```ts
 userAuth = TestBed.inject(UserAuthentication);
 ```
 
-HELPFUL: للاطلاع على حالة استخدام لا تعمل فيها `TestBed.inject()`، راجع قسم [_تجاوز مزوّدي المكوّن_](#override-component-providers) الذي يشرح متى يجب عليك الحصول على الخدمة من حاقن المكوّن بدلًا من ذلك، ولماذا.
+HELPFUL: للاطلاع على حالة استخدام لا تعمل فيها `TestBed.inject()`، راجع قسم [_تجاوز providers الـ component_](#override-component-providers) الذي يشرح متى يجب عليك الحصول على الـ service من الـ component injector بدلًا من ذلك، ولماذا.
 
 ### الإعداد النهائي والاختبارات {#final-setup-and-tests}
 
@@ -256,18 +256,18 @@ it('should request login if not logged in', async () => {
 
 الاختبار الأول اختبار تحقق أساسي؛ فهو يؤكد أن `UserAuthentication` يُستدعى ويعمل.
 
-HELPFUL: الوسيط الثاني للدالة `expect` \(مثل `'expected name'`\) هو تسمية اختيارية تظهر عند الفشل.
+HELPFUL: الوسيط (argument) الثاني للدالة `expect` \(مثل `'expected name'`\) هو تسمية اختيارية تظهر عند الفشل.
 إذا لم يتحقق التوقع، يُلحق Vitest هذه التسمية برسالة فشل التوقع.
 وفي مواصفة اختبار (spec) تحتوي على عدة توقعات، يمكن أن تساعد على توضيح الخطأ الذي حدث وأي توقع قد فشل.
 
-تؤكد الاختبارات المتبقية منطق المكوّن عندما تُرجع الخدمة قيمًا مختلفة.
+تؤكد الاختبارات المتبقية منطق الـ component عندما يُرجع الـ service قيمًا مختلفة.
 يتحقق الاختبار الثاني من أثر تغيير اسم المستخدم.
-ويتحقق الاختبار الثالث من أن المكوّن يعرض الرسالة المناسبة عند عدم وجود مستخدم مسجّل الدخول.
+ويتحقق الاختبار الثالث من أن الـ component يعرض الرسالة المناسبة عند عدم وجود مستخدم مسجّل الدخول.
 
-## مكوّن له خدمة غير متزامنة {#component-with-async-service}
+## الـ component الذي له service غير متزامن {#component-with-async-service}
 
-في هذا المثال، يستضيف قالب المكوّن `About` المكوّن `Twain`.
-ويعرض المكوّن `Twain` اقتباسات Mark Twain.
+في هذا المثال، يستضيف الـ template الخاص بالـ component `About` الـ component `Twain`.
+ويعرض الـ component `Twain` اقتباسات Mark Twain.
 
 ```angular-html
 <p class="twain">
@@ -279,8 +279,8 @@ HELPFUL: الوسيط الثاني للدالة `expect` \(مثل `'expected nam
 }
 ```
 
-HELPFUL: تمر قيمة خاصية `quote` في المكوّن عبر `AsyncPipe`.
-ويعني ذلك أن الخاصية تُرجع إما `Promise` أو `Observable`.
+HELPFUL: تمر قيمة خاصية `quote` في الـ component عبر `AsyncPipe`.
+ويعني ذلك أن الخاصية (property) تُرجع إما `Promise` أو `Observable`.
 
 في هذا المثال، تخبرك الدالة `TwainQuotes.getQuote()` بأن الخاصية `quote` تُرجع `Observable`.
 
@@ -297,26 +297,26 @@ getQuote() {
 }
 ```
 
-يحصل المكوّن `Twain` على الاقتباسات من `TwainQuotes` المحقون.
-ويبدأ المكوّن الـ `Observable` المُرجَع بقيمة نائبة \(`'...'`\)، قبل أن تتمكن الخدمة من إرجاع أول اقتباس لها.
+يحصل الـ component `Twain` على الاقتباسات من `TwainQuotes` المحقون.
+ويبدأ الـ component الـ `Observable` المُرجَع بقيمة placeholder \(`'...'`\)، قبل أن يتمكن الـ service من إرجاع أول اقتباس له.
 
-يعترض `catchError` أخطاء الخدمة، ويجهّز رسالة خطأ، ويُرجع القيمة النائبة على قناة النجاح.
+يعترض `catchError` أخطاء الـ service، ويجهّز رسالة خطأ، ويُرجع قيمة الـ placeholder على قناة النجاح.
 
 هذه كلها ميزات ستحتاج إلى اختبارها.
 
-### الاختبار بمحاكاة طلبات http باستخدام `HttpTestingController`. {#testing-by-mocking-http-requests-with-the-httptestingcontroller}
+### الاختبار بعمل mock لطلبات http باستخدام `HttpTestingController`. {#testing-by-mocking-http-requests-with-the-httptestingcontroller}
 
-عند اختبار مكوّن، لا ينبغي أن يهم سوى الواجهة البرمجية العامة للخدمة.
-وبوجه عام، ينبغي ألا تُجري الاختبارات نفسها استدعاءات إلى خوادم بعيدة.
+عند اختبار component، لا ينبغي أن يهم سوى الـ API العام للـ service.
+وبوجه عام، ينبغي ألا تُجري الاختبارات نفسها استدعاءات إلى خوادم (server) بعيدة.
 بل ينبغي أن تحاكي مثل هذه الاستدعاءات.
 
-إذا كانت خدمتك غير المتزامنة تعتمد على `HttpClient` لتحميل بيانات بعيدة، فيُنصح بإرجاع استجابات محاكاة (mock) على مستوى HTTP باستخدام `HttpTestingController`.
+إذا كان الـ service غير المتزامن يعتمد على `HttpClient` لتحميل بيانات بعيدة، فيُنصح بإرجاع استجابات (response) mock على مستوى HTTP باستخدام `HttpTestingController`.
 
-لمزيد من التفاصيل عن محاكاة `HttpBackend`، راجع [الدليل المخصص](guide/http/testing).
+لمزيد من التفاصيل عن عمل mock لـ `HttpBackend`، راجع [الدليل المخصص](guide/http/testing).
 
-### الاختبار بتوفير تنفيذ بديل صوري للخدمة. {#testing-by-providing-a-stubbed-implementation-of-a-service}
+### الاختبار بتوفير تنفيذ stub للـ service. {#testing-by-providing-a-stubbed-implementation-of-a-service}
 
-عندما لا تكون محاكاة الطلب غير المتزامن على مستوى http ممكنة، يكون البديل الاستفادة من الجواسيس (spies).
+عندما لا يكون عمل mock للطلب (request) غير المتزامن (asynchronous) على مستوى http ممكنًا، يكون البديل الاستفادة من الـ spies.
 
 يعرض الإعداد في `app/twain/twain-quotes.spec.ts` إحدى طرق فعل ذلك:
 
@@ -343,7 +343,7 @@ beforeEach(async () => {
 });
 ```
 
-لاحظ كيف يحل التنفيذ البديل الصوري (stub) محل التنفيذ الأصلي.
+لاحظ كيف يحل الـ stub implementation محل التنفيذ الأصلي.
 
 ```ts
 TestBed.configureTestingModule({
@@ -351,14 +351,14 @@ TestBed.configureTestingModule({
 });
 ```
 
-صُمم البديل الصوري بحيث يتلقى أي مكوّن أو خدمة تحقنه التنفيذ البديل.
-ويعني ذلك أن أي استدعاء لـ `getQuote` يتلقى كائنًا قابلًا للمراقبة (observable) يحمل اقتباسًا اختباريًا.
+صُمم الـ stub بحيث يتلقى أي component أو service يحقنه الـ stub implementation.
+ويعني ذلك أن أي استدعاء لـ `getQuote` يتلقى observable يحمل اقتباسًا اختباريًا.
 
-وعلى خلاف الدالة `getQuote()` الحقيقية، يتجاوز هذا الجاسوس الخادم ويُرجع كائنًا قابلًا للمراقبة متزامنًا تتوفر قيمته فورًا.
+وعلى خلاف الدالة `getQuote()` الحقيقية، يتجاوز هذا الـ spy الخادم (server) ويُرجع observable متزامنًا تتوفر قيمته فورًا.
 
 ### اختبار غير متزامن باستخدام المؤقتات الوهمية في Vitest {#async-test-with-a-vitest-fake-timers}
 
-لمحاكاة الدوال غير المتزامنة مثل `setTimeout` أو كائنات `Promise`، يمكنك الاستفادة من المؤقتات الوهمية (fake timers) في Vitest للتحكم في وقت إطلاقها.
+لعمل mock للدوال (function) غير المتزامنة (asynchronous) مثل `setTimeout` أو كائنات `Promise`، يمكنك الاستفادة من المؤقتات الوهمية (fake timers) في Vitest للتحكم في وقت إطلاقها.
 
 ```ts
 it('should display error when TwainQuotes service fails', async () => {
@@ -393,7 +393,7 @@ it('should display error when TwainQuotes service fails', async () => {
 
 ### مزيد من الاختبارات غير المتزامنة {#more-async-tests}
 
-بما أن الخدمة البديلة الصورية تُرجع كائنات قابلة للمراقبة غير متزامنة، فيجب أن تكون معظم اختباراتك غير متزامنة أيضًا.
+بما أن الـ stubbed service يُرجع observables غير متزامنة (asynchronous)، فيجب أن تكون معظم اختباراتك غير متزامنة أيضًا.
 
 إليك اختبارًا يوضّح تدفق البيانات الذي تتوقعه في العالم الحقيقي.
 
@@ -434,32 +434,32 @@ it('should show quote after getQuote (success)', async () => {
 });
 ```
 
-لاحظ أن عنصر الاقتباس يعرض القيمة النائبة \(`'...'`\) في العرض الأول.
+لاحظ أن عنصر (element) الاقتباس يعرض قيمة الـ placeholder \(`'...'`\) في العرض الأول.
 فأول اقتباس لم يصل بعد.
 
 ثم يمكنك التأكيد على أن عنصر الاقتباس يعرض النص المتوقع.
 
 ### الاختبارات غير المتزامنة باستخدام `zone.js` و`fakeAsync` {#async-tests-with-zonejs-and-fakeasync}
 
-الدالة المساعدة `fakeAsync` هي ساعة وهمية (mock clock) أخرى تعتمد على ترقيع الواجهات البرمجية غير المتزامنة باستخدام `zone.js`. وقد كانت تُستخدم عادةً للاختبار في التطبيقات المبنية على `zone.js`. ولم يعد استخدام `fakeAsync` موصى به.
+الدالة (function) المساعدة `fakeAsync` هي mock clock أخرى تعتمد على ترقيع الـ APIs غير المتزامنة (asynchronous) باستخدام `zone.js`. وقد كانت تُستخدم عادةً للاختبار في التطبيقات المبنية على `zone.js`. ولم يعد استخدام `fakeAsync` موصى به.
 
-TIP: يُفضَّل استخدام استراتيجيات الاختبار غير المتزامن الأصلية أو المؤقتات الوهمية الأخرى (وتسمى أيضًا الساعات الوهمية) مثل تلك التي يوفرها Vitest أو Jasmine.
+TIP: يُفضَّل استخدام استراتيجيات الاختبار غير المتزامن الأصلية أو المؤقتات الوهمية الأخرى (وتسمى أيضًا الـ mock clocks) مثل تلك التي يوفرها Vitest أو Jasmine.
 
-IMPORTANT: تتطلب `fakeAsync` وجود `zone.js`. لاستخدامها مع مشغّل الاختبارات Vitest، أضف polyfill المسمى `zone.js/plugins/vitest-patch` كما هو موضّح في [دليل الترحيل إلى Vitest](guide/testing/migrating-to-vitest#zonejs-vitest-patch).
+IMPORTANT: تتطلب `fakeAsync` وجود `zone.js`. لاستخدامها مع مشغّل الاختبارات Vitest، أضف polyfill المسمى `zone.js/plugins/vitest-patch` كما هو موضّح في [دليل الـ migration إلى Vitest](guide/testing/migrating-to-vitest#zonejs-vitest-patch).
 
-## مكوّن له مُدخلات ومُخرجات {#component-with-inputs-and-outputs}
+## الـ component الذي له inputs وoutputs {#component-with-inputs-and-outputs}
 
-يظهر المكوّن الذي له مُدخلات ومُخرجات عادةً داخل قالب العرض (view) لمكوّن مضيف.
-ويستخدم المضيف ربط الخصائص لضبط خاصية الإدخال وربط الأحداث للاستماع إلى الأحداث التي تطلقها خاصية الإخراج.
+يظهر الـ component الذي له inputs وoutputs عادةً داخل الـ view template للـ host component.
+ويستخدم الـ host الـ property binding لضبط الـ input والـ event binding للاستماع إلى الأحداث (event) التي يطلقها الـ output.
 
-الهدف من الاختبار هو التحقق من أن هذه الروابط تعمل كما هو متوقع.
-ينبغي أن تضبط الاختبارات قيم المُدخلات وأن تستمع إلى أحداث المُخرجات.
+الهدف من الاختبار هو التحقق من أن هذه الـ bindings تعمل كما هو متوقع.
+ينبغي أن تضبط الاختبارات قيم الـ inputs وأن تستمع إلى أحداث الـ outputs.
 
-المكوّن `DashboardHero` مثال صغير جدًا لمكوّن يؤدي هذا الدور.
-فهو يعرض بطلًا واحدًا يوفره المكوّن `Dashboard`.
-والنقر على ذلك البطل يخبر المكوّن `Dashboard` بأن المستخدم قد اختار البطل.
+الـ component `DashboardHero` مثال صغير جدًا لـ component يؤدي هذا الدور.
+فهو يعرض بطلًا واحدًا يوفره الـ component `Dashboard`.
+والنقر على ذلك البطل يخبر الـ component `Dashboard` بأن المستخدم قد اختار البطل.
 
-يُضمَّن المكوّن `DashboardHero` في قالب المكوّن `Dashboard` هكذا:
+يُضمَّن الـ component `DashboardHero` في الـ template الخاص بالـ component `Dashboard` هكذا:
 
 ```angular-html
 @for (hero of heroes; track hero) {
@@ -467,9 +467,9 @@ IMPORTANT: تتطلب `fakeAsync` وجود `zone.js`. لاستخدامها مع 
 }
 ```
 
-يظهر المكوّن `DashboardHero` داخل كتلة `@for`، التي تضبط خاصية الإدخال `hero` لكل مكوّن على قيمة التكرار وتستمع إلى حدث `selected` في المكوّن.
+يظهر الـ component `DashboardHero` داخل كتلة `@for`، التي تضبط الـ input `hero` لكل component على قيمة التكرار وتستمع إلى حدث `selected` في الـ component.
 
-إليك التعريف الكامل للمكوّن:
+إليك التعريف الكامل للـ component:
 
 ```angular-ts
 @Component({
@@ -491,16 +491,16 @@ export class DashboardHero {
 }
 ```
 
-مع أن اختبار مكوّن بهذه البساطة ليست له قيمة ذاتية كبيرة، فمن المفيد معرفة طريقته.
+مع أن اختبار component بهذه البساطة ليست له قيمة ذاتية كبيرة، فمن المفيد معرفة طريقته.
 استخدم إحدى هذه الطرق:
 
-- اختبره كما يستخدمه المكوّن `Dashboard`
-- اختبره بوصفه مكوّنًا مستقلًا
-- اختبره كما يستخدمه بديل عن المكوّن `Dashboard`
+- اختبره كما يستخدمه الـ component `Dashboard`
+- اختبره بوصفه standalone component
+- اختبره كما يستخدمه بديل عن الـ component `Dashboard`
 
-الهدف المباشر هو اختبار المكوّن `DashboardHero`، لا المكوّن `Dashboard`، لذا جرّب الخيارين الثاني والثالث.
+الهدف المباشر هو اختبار الـ component `DashboardHero`، لا الـ component `Dashboard`، لذا جرّب الخيارين الثاني والثالث.
 
-### اختبار المكوّن `DashboardHero` بشكل مستقل {#test-the-dashboardhero-component-standalone}
+### اختبار الـ component `DashboardHero` بشكل standalone {#test-the-dashboardhero-component-standalone}
 
 إليك جوهر إعداد ملف المواصفات.
 
@@ -530,9 +530,9 @@ beforeEach(async () => {
 });
 ```
 
-لاحظ كيف تُسند شيفرة الإعداد بطلًا اختباريًا \(`expectedHero`\) إلى خاصية `hero` في المكوّن، محاكيةً الطريقة التي يضبطه بها `Dashboard` باستخدام ربط الخصائص في حلقة التكرار الخاصة به.
+لاحظ كيف تُسند شيفرة الإعداد بطلًا اختباريًا \(`expectedHero`\) إلى خاصية `hero` في الـ component، محاكيةً الطريقة التي يضبطه بها `Dashboard` باستخدام الـ property binding في حلقة التكرار الخاصة به.
 
-يتحقق الاختبار التالي من أن اسم البطل يصل إلى القالب باستخدام الربط.
+يتحقق الاختبار التالي من أن اسم البطل يصل إلى الـ template باستخدام الـ binding.
 
 ```ts
 it('should display hero name in uppercase', () => {
@@ -541,11 +541,11 @@ it('should display hero name in uppercase', () => {
 });
 ```
 
-ولأن القالب يمرر اسم البطل عبر `UpperCasePipe` في Angular، فيجب أن يطابق الاختبار قيمة العنصر مع الاسم بالأحرف الكبيرة.
+ولأن الـ template يمرر اسم البطل عبر `UpperCasePipe` في Angular، فيجب أن يطابق الاختبار قيمة العنصر (element) مع الاسم بالأحرف الكبيرة.
 
 ### النقر {#clicking}
 
-ينبغي أن يؤدي النقر على البطل إلى إطلاق حدث `selected` يمكن للمكوّن المضيف \(والمفترض أنه `Dashboard`\) سماعه:
+ينبغي أن يؤدي النقر على البطل إلى إطلاق حدث `selected` يمكن للـ host component \(والمفترض أنه `Dashboard`\) سماعه:
 
 ```ts
 it('should raise selected event when clicked (triggerEventHandler)', () => {
@@ -557,23 +557,23 @@ it('should raise selected event when clicked (triggerEventHandler)', () => {
 });
 ```
 
-خاصية `selected` في المكوّن هي `OutputEmitterRef`، وتُخطر دالتها `subscribe` المشتركين بشكل متزامن.
-يشترك الاختبار فيها _صراحةً_ تمامًا كما يفعل المكوّن المضيف _ضمنيًا_.
+خاصية `selected` في الـ component هي `OutputEmitterRef`، وتُخطر دالتها `subscribe` الـ subscribers بشكل متزامن (synchronous).
+يعمل الاختبار subscribe فيها _صراحةً_ تمامًا كما يفعل الـ host component _ضمنيًا_.
 
-إذا تصرف المكوّن كما هو متوقع، فينبغي أن يؤدي النقر على عنصر البطل إلى جعل خاصية `selected` في المكوّن تبعث الكائن `hero`.
+إذا تصرف الـ component كما هو متوقع، فينبغي أن يؤدي النقر على عنصر (element) البطل إلى جعل خاصية `selected` في الـ component تُصدر الكائن `hero`.
 
-يكتشف الاختبار ذلك الحدث من خلال اشتراكه في `selected`.
+يكتشف الاختبار ذلك الحدث (event) من خلال الـ subscription في `selected`.
 
 ### `triggerEventHandler`
 
 `heroDe` في الاختبار السابق هو `DebugElement` يمثل العنصر `<button>` الخاص بالبطل.
 
-وله خصائص ودوال من Angular تجرّد التعامل مع العنصر الأصلي.
-يستدعي هذا الاختبار `DebugElement.triggerEventHandler` باسم الحدث "click".
-ويستجيب ربط الحدث "click" باستدعاء `DashboardHero.click()`.
+وله خصائص (property) ودوال من Angular تجرّد التعامل مع العنصر (element) الأصلي.
+يستدعي هذا الاختبار `DebugElement.triggerEventHandler` باسم الحدث (event) "click".
+ويستجيب الـ event binding "click" باستدعاء `DashboardHero.click()`.
 
 يمكن للدالة `DebugElement.triggerEventHandler` في Angular أن تطلق _أي حدث مربوط بالبيانات_ من خلال _اسم الحدث_.
-والمعامل الثاني هو كائن الحدث الممرَّر إلى المعالج (handler).
+والمعامل (parameter) الثاني هو كائن (object) الحدث الممرَّر إلى المعالج (handler).
 
 أطلق الاختبار حدث "click".
 
@@ -581,15 +581,15 @@ it('should raise selected event when clicked (triggerEventHandler)', () => {
 heroDe.triggerEventHandler('click');
 ```
 
-في هذه الحالة، يفترض الاختبار افتراضًا صحيحًا أن معالج الحدث في وقت التشغيل، وهو دالة `click()` في المكوّن، لا يهتم بكائن الحدث.
+في هذه الحالة، يفترض الاختبار افتراضًا صحيحًا أن معالج الحدث في وقت التشغيل (runtime)، وهو دالة `click()` في الـ component، لا يهتم بكائن الحدث.
 
 HELPFUL: بعض المعالجات الأخرى أقل تسامحًا.
-فمثلًا، يتوقع الموجّه `RouterLink` كائنًا له خاصية `button` تحدد زر الفأرة، إن وُجد، الذي ضُغط أثناء النقر.
-ويرمي الموجّه `RouterLink` خطأً إذا كان كائن الحدث مفقودًا.
+فمثلًا، يتوقع الـ directive `RouterLink` كائنًا له خاصية `button` تحدد زر الفأرة، إن وُجد، الذي ضُغط أثناء النقر.
+ويرمي الـ directive `RouterLink` خطأً إذا كان كائن الحدث مفقودًا.
 
 ### النقر على العنصر {#click-the-element}
 
-يستدعي البديل التالي للاختبار دالة `click()` الخاصة بالعنصر الأصلي، وهذا مناسب تمامًا لـ _هذا المكوّن_.
+يستدعي البديل التالي للاختبار دالة `click()` الخاصة بالعنصر (element) الأصلي، وهذا مناسب تمامًا لـ _هذا الـ component_.
 
 ```ts
 it('should raise selected event when clicked (element.click)', () => {
@@ -603,9 +603,9 @@ it('should raise selected event when clicked (element.click)', () => {
 
 ### الدالة المساعدة `click()` {#click-helper}
 
-النقر على زر أو رابط أو أي عنصر HTML مهمة اختبار شائعة.
+النقر على زر أو رابط أو أي عنصر HTML (element) مهمة اختبار شائعة.
 
-اجعل ذلك متسقًا ومباشرًا بتغليف عملية _إطلاق النقر_ في دالة مساعدة مثل دالة `click()` التالية:
+اجعل ذلك متسقًا ومباشرًا بتغليف عملية _إطلاق النقر_ في دالة (function) مساعدة مثل دالة `click()` التالية:
 
 ```ts
 /** Button events to pass to `DebugElement.triggerEventHandler` for RouterLink event handler */
@@ -627,9 +627,9 @@ export function click(
 }
 ```
 
-المعامل الأول هو _العنصر المراد النقر عليه_.
-ويمكنك إن شئت تمرير كائن حدث مخصص بوصفه المعامل الثاني.
-والقيمة الافتراضية كائن جزئي لـ [حدث فأرة بالزر الأيسر](https://developer.mozilla.org/docs/Web/API/MouseEvent/button) تقبله معالجات كثيرة، ومنها الموجّه `RouterLink`.
+المعامل (parameter) الأول هو _العنصر المراد النقر عليه_.
+ويمكنك إن شئت تمرير كائن (object) حدث (event) مخصص بوصفه المعامل الثاني.
+والقيمة الافتراضية كائن جزئي لـ [حدث فأرة بالزر الأيسر](https://developer.mozilla.org/docs/Web/API/MouseEvent/button) تقبله معالجات (handler) كثيرة، ومنها الـ directive `RouterLink`.
 
 IMPORTANT: الدالة المساعدة `click()` **ليست** من أدوات الاختبار في Angular.
 بل هي دالة معرّفة في _شيفرة المثال الخاصة بهذا الدليل_.
@@ -649,10 +649,10 @@ it('should raise selected event when clicked (click helper with DebugElement)', 
 });
 ```
 
-## مكوّن داخل مضيف اختباري {#component-inside-a-test-host}
+## الـ component داخل الـ test host {#component-inside-a-test-host}
 
-أدّت الاختبارات السابقة دور المكوّن المضيف `Dashboard` بنفسها.
-لكن هل يعمل المكوّن `DashboardHero` بشكل صحيح عند ربطه بالبيانات على النحو المناسب مع مكوّن مضيف؟
+أدّت الاختبارات السابقة دور الـ host component `Dashboard` بنفسها.
+لكن هل يعمل الـ component `DashboardHero` بشكل صحيح عند ربطه بالبيانات على النحو المناسب مع host component؟
 
 ```angular-ts
 @Component({
@@ -669,12 +669,12 @@ class TestHost {
 }
 ```
 
-يضبط المضيف الاختباري (test host) خاصية الإدخال `hero` في المكوّن على البطل الاختباري الخاص به.
-ويربط حدث `selected` في المكوّن بمعالجه `onSelected`، الذي يسجّل البطل الذي بعثه الحدث في خاصيته `selectedHero`.
+يضبط الـ test host الـ input `hero` في الـ component على البطل الاختباري الخاص به.
+ويربط حدث `selected` في الـ component بمعالجه `onSelected`، الذي يسجّل البطل الذي أصدره الحدث (event) في خاصيته `selectedHero`.
 
-وفيما بعد، ستتمكن الاختبارات من فحص `selectedHero` للتحقق من أن حدث `DashboardHero.selected` بعث البطل المتوقع.
+وفيما بعد، ستتمكن الاختبارات من فحص `selectedHero` للتحقق من أن حدث `DashboardHero.selected` أصدر البطل المتوقع.
 
-يشبه إعداد اختبارات `test-host` إعداد الاختبارات المستقلة:
+يشبه إعداد اختبارات `test-host` إعداد اختبارات الـ standalone:
 
 ```ts
 beforeEach(async () => {
@@ -687,17 +687,17 @@ beforeEach(async () => {
 });
 ```
 
-يُظهر إعداد وحدة الاختبار هذا اختلافين مهمين:
+يُظهر إعداد الـ testing module هذا اختلافين مهمين:
 
-- أنه _ينشئ_ المكوّن `TestHost` بدلًا من `DashboardHero`
-- أن المكوّن `TestHost` يضبط `DashboardHero.hero` عن طريق ربط
+- أنه _ينشئ_ الـ component `TestHost` بدلًا من `DashboardHero`
+- أن الـ component `TestHost` يضبط `DashboardHero.hero` عن طريق binding
 
-تُرجع `createComponent` كائن `fixture` يحمل نسخة (instance) من `TestHost` بدلًا من نسخة من `DashboardHero`.
+تُرجع `createComponent` كائن `fixture` يحمل نسخة من `TestHost` بدلًا من نسخة من `DashboardHero`.
 
-ولإنشاء `TestHost` أثر جانبي هو إنشاء `DashboardHero`، لأن الأخير يظهر داخل قالب الأول.
-ولا يزال الاستعلام عن عنصر البطل \(`heroEl`\) يعثر عليه في DOM الاختبار، وإن كان على عمق أكبر في شجرة العناصر من السابق.
+ولإنشاء `TestHost` side effect هو إنشاء `DashboardHero`، لأن الأخير يظهر داخل الـ template الخاص بالأول.
+ولا يزال الاستعلام عن عنصر (element) البطل \(`heroEl`\) يعثر عليه في الـ DOM الاختباري، وإن كان على عمق أكبر في شجرة (tree) العناصر من السابق.
 
-والاختبارات نفسها تكاد تكون مطابقة للنسخة المستقلة:
+والاختبارات نفسها تكاد تكون مطابقة للنسخة الـ standalone:
 
 ```ts
 it('should display hero name', () => {
@@ -713,14 +713,14 @@ it('should raise selected event when clicked', () => {
 ```
 
 لا يختلف سوى اختبار حدث الاختيار.
-فهو يؤكد أن البطل المختار في `DashboardHero` يصل بالفعل صعودًا عبر ربط الحدث إلى المكوّن المضيف.
+فهو يؤكد أن البطل المختار في `DashboardHero` يصل بالفعل صعودًا عبر الـ event binding إلى الـ host component.
 
-## مكوّن التوجيه {#routing-component}
+## الـ routing component {#routing-component}
 
-_مكوّن التوجيه_ هو مكوّن يطلب من `Router` الانتقال إلى مكوّن آخر.
-والمكوّن `Dashboard` هو _مكوّن توجيه_ لأن المستخدم يستطيع الانتقال إلى المكوّن `HeroDetail` بالنقر على أحد _أزرار الأبطال_ في لوحة المعلومات.
+_الـ routing component_ هو component يطلب من `Router` الانتقال إلى component آخر.
+والـ component `Dashboard` هو _routing component_ لأن المستخدم يستطيع الانتقال إلى الـ component `HeroDetail` بالنقر على أحد _أزرار الأبطال_ في لوحة المعلومات.
 
-يوفر Angular أدوات اختبار مساعدة لتقليل الشيفرة المتكررة واختبار الشيفرة التي تعتمد على `HttpClient` بفعالية أكبر. ويمكن أيضًا استخدام الدالة `provideRouter` مباشرة في وحدة الاختبار.
+يوفر Angular أدوات اختبار مساعدة لتقليل الـ boilerplate واختبار الشيفرة التي تعتمد على `HttpClient` بفعالية أكبر. ويمكن أيضًا استخدام الدالة `provideRouter` مباشرة في الـ test module.
 
 ```ts
 beforeEach(async () => {
@@ -753,19 +753,19 @@ it('should tell navigate when hero clicked', async () => {
 });
 ```
 
-## المكوّنات الموجَّه إليها {#routed-components}
+## الـ routed components {#routed-components}
 
-_المكوّن الموجَّه إليه_ هو وجهة انتقال يقوم به `Router`.
-وقد يكون اختباره أصعب، خصوصًا عندما يتضمن المسار (route) إلى المكوّن _معاملات_.
-و`HeroDetail` _مكوّن موجَّه إليه_ وهو وجهة مسار من هذا النوع.
+_الـ routed component_ هو وجهة انتقال يقوم به `Router`.
+وقد يكون اختباره أصعب، خصوصًا عندما يتضمن الـ route إلى الـ component _معاملات_ (parameter).
+و`HeroDetail` _routed component_ وهو وجهة route من هذا النوع.
 
 عندما ينقر المستخدم على بطل في _Dashboard_، يطلب `Dashboard` من `Router` الانتقال إلى `heroes/:id`.
-و`:id` معامل مسار قيمته هي `id` البطل المراد تعديله.
+و`:id` هو route parameter قيمته هي `id` البطل المراد تعديله.
 
-يطابق `Router` عنوان URL ذاك مع مسار يؤدي إلى `HeroDetail`.
-وينشئ كائن `ActivatedRoute` يحمل معلومات التوجيه ويحقنه في نسخة جديدة من `HeroDetail`.
+يطابق `Router` عنوان URL ذاك مع route يؤدي إلى `HeroDetail`.
+وينشئ كائن `ActivatedRoute` يحمل معلومات الـ routing ويحقنه في نسخة جديدة من `HeroDetail`.
 
-إليك الخدمات المحقونة في `HeroDetail`:
+إليك الـ services المحقونة في `HeroDetail`:
 
 ```ts
 private heroDetailService = inject(HeroDetailService);
@@ -773,11 +773,11 @@ private route = inject(ActivatedRoute);
 private router = inject(Router);
 ```
 
-يحتاج المكوّن `HeroDetail` إلى المعامل `id` ليتمكن من جلب البطل المقابل باستخدام `HeroDetailService`.
-وعلى المكوّن أن يحصل على `id` من الخاصية `ActivatedRoute.paramMap` وهي `Observable`.
+يحتاج الـ component `HeroDetail` إلى المعامل `id` ليتمكن من جلب البطل المقابل باستخدام `HeroDetailService`.
+وعلى الـ component أن يحصل على `id` من الخاصية `ActivatedRoute.paramMap` وهي `Observable`.
 
 لا يمكنه ببساطة الإشارة إلى الخاصية `id` في `ActivatedRoute.paramMap`.
-بل على المكوّن أن _يشترك_ (subscribe) في الكائن القابل للمراقبة `ActivatedRoute.paramMap` وأن يكون مستعدًا لتغيّر `id` خلال دورة حياته.
+بل على الـ component أن _يعمل subscribe_ في الـ observable `ActivatedRoute.paramMap` وأن يكون مستعدًا لتغيّر `id` خلال دورة حياته.
 
 ```ts
 constructor() {
@@ -786,15 +786,15 @@ constructor() {
 }
 ```
 
-يمكن للاختبارات استكشاف كيفية استجابة `HeroDetail` لقيم مختلفة للمعامل `id` عن طريق الانتقال إلى مسارات مختلفة.
+يمكن للاختبارات استكشاف كيفية استجابة `HeroDetail` لقيم مختلفة للمعامل `id` عن طريق الانتقال إلى routes مختلفة.
 
-## اختبارات المكوّنات المتداخلة {#nested-component-tests}
+## اختبارات الـ components المتداخلة {#nested-component-tests}
 
-كثيرًا ما تحتوي قوالب المكوّنات على مكوّنات متداخلة، وقد تحتوي قوالب هذه على مزيد من المكوّنات.
+كثيرًا ما تحتوي templates الـ components على components متداخلة (nested)، وقد تحتوي الـ templates الخاصة بها على مزيد من الـ components.
 
-يمكن أن تكون شجرة المكوّنات عميقة جدًا، وأحيانًا لا يكون للمكوّنات المتداخلة دور في اختبار المكوّن الموجود في أعلى الشجرة.
+يمكن أن تكون شجرة (tree) الـ components عميقة جدًا، وأحيانًا لا يكون للـ components المتداخلة دور في اختبار الـ component الموجود في أعلى الشجرة.
 
-فالمكوّن `App` مثلًا يعرض شريط تنقل يحتوي على روابط وموجّهات `RouterLink` الخاصة بها.
+فالـ component `App` مثلًا يعرض شريط تنقل يحتوي على روابط والـ directives `RouterLink` الخاصة بها.
 
 ```angular-html
 <app-banner />
@@ -809,22 +809,22 @@ constructor() {
 <router-outlet />
 ```
 
-للتحقق من الروابط دون التنقل، لا تحتاج إلى أن ينتقل `Router`، ولا تحتاج إلى `<router-outlet>` لتحديد المكان الذي يُدرج فيه `Router` _المكوّنات الموجَّه إليها_.
+للتحقق (validation) من الروابط دون التنقل، لا تحتاج إلى أن ينتقل `Router`، ولا تحتاج إلى `<router-outlet>` لتحديد المكان الذي يُدرج فيه `Router` _الـ routed components_.
 
-كما أن المكوّنين `Banner` و`Welcome` \(المشار إليهما بـ `<app-banner>` و`<app-welcome>`\) لا صلة لهما بهذا الاختبار.
+كما أن الـ components `Banner` و`Welcome` \(المشار إليها بـ `<app-banner>` و`<app-welcome>`\) لا صلة لها بهذا الاختبار.
 
-ومع ذلك، فإن أي اختبار ينشئ المكوّن `App` في DOM ينشئ أيضًا نسخًا من هذه المكوّنات الثلاثة، وإذا سمحت بحدوث ذلك، فسيتعين عليك إعداد `TestBed` لإنشائها.
+ومع ذلك، فإن أي اختبار ينشئ الـ component `App` في الـ DOM ينشئ أيضًا نسخًا من هذه الـ components الثلاث، وإذا سمحت بحدوث ذلك، فسيتعين عليك إعداد `TestBed` لإنشائها.
 
-وإذا أهملت التصريح عنها، فلن يتعرف مصرِّف Angular على وسوم `<app-banner>` و`<app-welcome>` و`<router-outlet>` في قالب `App` وسيرمي خطأً.
+وإذا أهملت التصريح عنها، فلن يتعرف مصرِّف (compiler) Angular على وسوم `<app-banner>` و`<app-welcome>` و`<router-outlet>` في الـ template الخاص بـ `App` وسيرمي خطأً.
 
-وإذا صرّحت عن المكوّنات الحقيقية، فسيتعين عليك أيضًا التصريح عن المكوّنات المتداخلة _الخاصة بها_ وتوفير _جميع_ الخدمات المحقونة في _أي_ مكوّن في الشجرة.
+وإذا صرّحت عن الـ components الحقيقية، فسيتعين عليك أيضًا التصريح عن الـ components المتداخلة _الخاصة بها_ وتوفير _جميع_ الـ services المحقونة في _أي_ component في الشجرة.
 
 يصف هذا القسم أسلوبين لتقليل الإعداد إلى أدنى حد.
-استخدمهما، منفردين أو معًا، لتبقى مركّزًا على اختبار المكوّن الأساسي.
+استخدمهما، منفردين أو معًا، لتبقى مركّزًا على اختبار الـ component الأساسي.
 
-### استبدال المكوّنات غير المطلوبة ببدائل صورية {#stubbing-unneeded-components}
+### استبدال الـ components غير المطلوبة بـ stubs {#stubbing-unneeded-components}
 
-في الأسلوب الأول، تنشئ وتصرّح عن نسخ بديلة صورية من المكوّنات والموجّه التي يكون دورها في الاختبارات ضئيلًا أو معدومًا.
+في الأسلوب الأول، تنشئ وتصرّح عن نسخ stub من الـ components والـ directive التي يكون دورها في الاختبارات ضئيلًا أو معدومًا.
 
 ```ts
 @Component({selector: 'app-banner', template: ''})
@@ -837,10 +837,10 @@ class RouterOutletStub {}
 class WelcomeStub {}
 ```
 
-تطابق محدِّدات (selectors) البدائل الصورية محدِّدات المكوّنات الحقيقية المقابلة.
-لكن قوالبها وأصنافها فارغة.
+تطابق الـ selectors في الـ stubs الـ selectors في الـ components الحقيقية المقابلة.
+لكن الـ templates والأصناف (class) فيها فارغة.
 
-ثم صرّح عنها بتجاوز `imports` الخاصة بمكوّنك باستخدام `TestBed.overrideComponent`.
+ثم صرّح عنها بتجاوز `imports` الخاصة بالـ component باستخدام `TestBed.overrideComponent`.
 
 ```ts
 let comp: App;
@@ -860,11 +860,11 @@ beforeEach(() => {
 });
 ```
 
-HELPFUL: يستبدل المفتاح `set` في هذا المثال جميع عمليات الاستيراد الموجودة في مكوّنك، لذا تأكد من استيراد جميع التبعيات، لا البدائل الصورية فقط. أو يمكنك استخدام المفتاحين `remove`/`add` لإزالة عمليات الاستيراد وإضافتها بشكل انتقائي.
+HELPFUL: يستبدل المفتاح `set` في هذا المثال جميع عمليات الاستيراد الموجودة في الـ component، لذا تأكد من استيراد جميع الـ dependencies، لا الـ stubs فقط. أو يمكنك استخدام المفتاحين `remove`/`add` لإزالة عمليات الاستيراد وإضافتها بشكل انتقائي.
 
 ### `NO_ERRORS_SCHEMA`
 
-في النهج الثاني، أضف `NO_ERRORS_SCHEMA` إلى تجاوزات البيانات الوصفية (metadata) لمكوّنك.
+في النهج الثاني، أضف `NO_ERRORS_SCHEMA` إلى تجاوزات الـ metadata للـ component.
 
 ```ts
 beforeEach(() => {
@@ -879,26 +879,26 @@ beforeEach(() => {
 });
 ```
 
-يخبر `NO_ERRORS_SCHEMA` مصرِّف Angular بتجاهل العناصر والسمات غير المعروفة.
+يخبر `NO_ERRORS_SCHEMA` مصرِّف (compiler) Angular بتجاهل العناصر (element) والسمات (attribute) غير المعروفة.
 
-يتعرف المصرِّف على العنصر `<app-root>` والسمة `routerLink` لأنك صرّحت عن مكوّن `App` المقابل وعن `RouterLink` في إعداد `TestBed`.
+يتعرف المصرِّف على العنصر `<app-root>` والسمة `routerLink` لأنك صرّحت عن الـ component `App` المقابل وعن `RouterLink` في إعداد `TestBed`.
 
 لكن المصرِّف لن يرمي خطأً عندما يصادف `<app-banner>` أو `<app-welcome>` أو `<router-outlet>`.
 بل يعرضها ببساطة كوسوم فارغة ويتجاهلها المتصفح.
 
-ولم تعد بحاجة إلى المكوّنات البديلة الصورية.
+ولم تعد بحاجة إلى الـ stub components.
 
 ### استخدام الأسلوبين معًا {#use-both-techniques-together}
 
-هذه أساليب لـ _الاختبار السطحي للمكوّنات_ (Shallow Component Testing)، وسُمّيت كذلك لأنها تقلّص المساحة المرئية للمكوّن إلى العناصر في قالبه التي تهم الاختبارات فقط.
+هذه أساليب لـ _الاختبار السطحي للـ components_ (Shallow Component Testing)، وسُمّيت كذلك لأنها تقلّص المساحة المرئية للـ component إلى العناصر (element) في الـ template الخاص به التي تهم الاختبارات فقط.
 
 نهج `NO_ERRORS_SCHEMA` هو الأسهل بين الاثنين، لكن لا تفرط في استخدامه.
 
-فـ `NO_ERRORS_SCHEMA` يمنع المصرِّف أيضًا من إخبارك بالمكوّنات والسمات المفقودة التي حذفتها سهوًا أو أخطأت في كتابتها.
+فـ `NO_ERRORS_SCHEMA` يمنع المصرِّف (compiler) أيضًا من إخبارك بالـ components والسمات (attribute) المفقودة التي حذفتها سهوًا أو أخطأت في كتابتها.
 وقد تهدر ساعات في مطاردة أخطاء وهمية كان المصرِّف سيكتشفها في لحظة.
 
-ولنهج _المكوّن البديل الصوري_ ميزة أخرى.
-فمع أن البدائل الصورية في _هذا_ المثال كانت فارغة، يمكنك إعطاؤها قوالب وأصنافًا مختصرة إذا احتاجت اختباراتك إلى التفاعل معها بطريقة ما.
+ولنهج _الـ stub component_ ميزة أخرى.
+فمع أن الـ stubs في _هذا_ المثال كانت فارغة، يمكنك إعطاؤها templates وأصنافًا (class) مختصرة إذا احتاجت اختباراتك إلى التفاعل معها بطريقة ما.
 
 في الممارسة العملية، ستجمع بين الأسلوبين في الإعداد نفسه، كما يظهر في هذا المثال.
 
@@ -915,9 +915,9 @@ beforeEach(() => {
 
 ينشئ مصرِّف Angular الـ `BannerStub` للعنصر `<app-banner>` ويطبّق `RouterLink` على الروابط التي تحمل السمة `routerLink`، لكنه يتجاهل الوسمين `<app-welcome>` و`<router-outlet>`.
 
-### `By.directive` والموجّهات المحقونة {#bydirective-and-injected-directives}
+### `By.directive` والـ directives المحقونة {#bydirective-and-injected-directives}
 
-يؤدي قليل من الإعداد الإضافي إلى إطلاق ربط البيانات الأولي والحصول على مراجع إلى روابط التنقل:
+يؤدي قليل من الإعداد الإضافي إلى إطلاق الـ data binding الأولي والحصول على مراجع إلى روابط التنقل:
 
 ```ts
 beforeEach(async () => {
@@ -934,11 +934,11 @@ beforeEach(async () => {
 
 ثلاث نقاط جديرة باهتمام خاص:
 
-- حدّد موقع عناصر الروابط التي أُرفق بها موجّه باستخدام `By.directive`
+- حدّد موقع عناصر (element) الروابط التي أُرفق بها directive باستخدام `By.directive`
 - يُرجع الاستعلام أغلفة `DebugElement` حول العناصر المطابقة
-- يتيح كل `DebugElement` حاقن تبعيات يحمل النسخة المحددة من الموجّه المرفق بذلك العنصر
+- يتيح كل `DebugElement` dependency injector يحمل النسخة المحددة من الـ directive المرفق بذلك العنصر
 
-روابط المكوّن `App` المراد التحقق منها هي كما يلي:
+روابط الـ component `App` المراد التحقق (validation) منها هي كما يلي:
 
 ```angular-html
 <nav>
@@ -948,7 +948,7 @@ beforeEach(async () => {
 </nav>
 ```
 
-إليك بعض الاختبارات التي تؤكد أن هذه الروابط موصولة بموجّهات `routerLink` كما هو متوقع:
+إليك بعض الاختبارات التي تؤكد أن هذه الروابط موصولة بالـ directives `routerLink` كما هو متوقع:
 
 ```ts
 it('can get RouterLinks from template', () => {
@@ -972,9 +972,9 @@ it('can click Heroes link in template', async () => {
 
 ## استخدام كائن `page` {#use-a-page-object}
 
-المكوّن `HeroDetail` عرض بسيط يحتوي على عنوان وحقلين للبطل وزرين.
+الـ component `HeroDetail` هو view بسيط يحتوي على عنوان وحقلين للبطل وزرين.
 
-لكن هناك قدر كبير من تعقيد القالب حتى في هذا النموذج البسيط.
+لكن هناك قدر كبير من تعقيد الـ template حتى في هذا النموذج البسيط.
 
 ```angular-html
 @if (hero) {
@@ -993,16 +993,16 @@ it('can click Heroes link in template', async () => {
 }
 ```
 
-تحتاج الاختبارات التي تختبر المكوّن إلى …
+تحتاج الاختبارات التي تختبر الـ component إلى …
 
-- الانتظار حتى يصل بطل قبل أن تظهر العناصر في DOM
+- الانتظار حتى يصل بطل قبل أن تظهر العناصر (element) في الـ DOM
 - مرجع إلى نص العنوان
 - مرجع إلى مربع إدخال الاسم لفحصه وضبطه
 - مرجعان إلى الزرين حتى تتمكن من النقر عليهما
 
 حتى نموذج صغير كهذا يمكن أن ينتج فوضى من الإعداد الشرطي الملتوي واختيار العناصر بمحدِّدات CSS.
 
-روّض هذا التعقيد باستخدام صنف `Page` يتولى الوصول إلى خصائص المكوّن ويغلّف المنطق الذي يضبطها.
+روّض هذا التعقيد باستخدام صنف `Page` يتولى الوصول إلى خصائص (property) الـ component ويغلّف المنطق الذي يضبطها.
 
 إليك صنف `Page` من هذا النوع لملف `hero-detail.component.spec.ts`
 
@@ -1036,7 +1036,7 @@ class Page {
 }
 ```
 
-أصبحت الخطّافات المهمة للتعامل مع المكوّن وفحصه مرتبة بعناية ويمكن الوصول إليها من نسخة من `Page`.
+أصبحت الـ hooks المهمة للتعامل مع الـ component وفحصه مرتبة بعناية ويمكن الوصول إليها من نسخة من `Page`.
 
 تنشئ الدالة `createComponent` كائن `page` وتملأ الفراغات بمجرد وصول `hero`.
 
@@ -1053,7 +1053,7 @@ async function createComponent(id: number) {
 }
 ```
 
-إليك بعض اختبارات المكوّن `HeroDetail` الإضافية لتعزيز الفكرة.
+إليك بعض اختبارات الـ component `HeroDetail` الإضافية لتعزيز الفكرة.
 
 ```ts
 it("should display that hero's name", () => {
@@ -1096,9 +1096,9 @@ it('should convert hero name to Title Case', async () => {
 });
 ```
 
-## تجاوز مزوّدي المكوّن {#override-component-providers}
+## تجاوز providers الـ component {#override-component-providers}
 
-يوفر `HeroDetail` خدمة `HeroDetailService` خاصة به.
+يوفر `HeroDetail` الـ service `HeroDetailService` الخاص به.
 
 ```ts
 @Component({
@@ -1112,22 +1112,22 @@ export class HeroDetail {
 }
 ```
 
-لا يمكن استبدال `HeroDetailService` الخاصة بالمكوّن ببديل صوري في `providers` ضمن `TestBed.configureTestingModule`.
-فهؤلاء مزوّدون لـ _وحدة الاختبار_، لا للمكوّن.
-وهم يجهّزون حاقن التبعيات على _مستوى تجهيزة الاختبار_.
+لا يمكن استبدال `HeroDetailService` الخاص بالـ component بـ stub في `providers` ضمن `TestBed.configureTestingModule`.
+فهذه providers للـ _testing module_، لا للـ component.
+وهي تجهّز الـ dependency injector على _مستوى الـ fixture_.
 
-ينشئ Angular المكوّن بحاقن _خاص_ به، وهو _ابن_ لحاقن تجهيزة الاختبار.
-ويسجّل مزوّدي المكوّن \(وهو `HeroDetailService` في هذه الحالة\) لدى الحاقن الابن.
+ينشئ Angular الـ component بـ injector _خاص_ به، وهو _ابن_ (child) للـ fixture injector.
+ويسجّل providers الـ component \(وهو `HeroDetailService` في هذه الحالة\) لدى الـ injector الابن.
 
-لا يستطيع الاختبار الوصول إلى خدمات الحاقن الابن من حاقن تجهيزة الاختبار.
+لا يستطيع الاختبار الوصول إلى الـ services في الـ injector الابن من الـ fixture injector.
 ولا تستطيع `TestBed.configureTestingModule` إعدادها أيضًا.
 
-وكان Angular ينشئ طوال الوقت نسخًا جديدة من `HeroDetailService` الحقيقية!
+وكان Angular ينشئ طوال الوقت نسخًا جديدة من `HeroDetailService` الحقيقي!
 
-HELPFUL: يمكن أن تفشل هذه الاختبارات أو تنتهي مهلتها لو أجرت `HeroDetailService` استدعاءات XHR خاصة بها إلى خادم بعيد.
+HELPFUL: يمكن أن تفشل هذه الاختبارات أو تنتهي مهلتها لو أجرى `HeroDetailService` استدعاءات XHR خاصة به إلى خادم (server) بعيد.
 فقد لا يوجد خادم بعيد لاستدعائه.
 
-لحسن الحظ، تفوّض `HeroDetailService` مسؤولية الوصول إلى البيانات البعيدة إلى `HeroService` محقونة.
+لحسن الحظ، يفوّض `HeroDetailService` مسؤولية الوصول إلى البيانات البعيدة إلى `HeroService` محقون.
 
 ```ts
 @Service()
@@ -1136,13 +1136,13 @@ export class HeroDetailService {
 }
 ```
 
-يستبدل إعداد الاختبار السابق `HeroService` الحقيقية بـ `TestHeroService` التي تعترض طلبات الخادم وتزيّف استجاباتها.
+يستبدل إعداد الاختبار السابق `HeroService` الحقيقي بـ `TestHeroService` الذي يعترض طلبات (request) الخادم ويزيّف استجاباتها.
 
 ماذا لو لم تكن محظوظًا إلى هذا الحد.
 ماذا لو كان تزييف `HeroService` صعبًا؟
-ماذا لو أجرت `HeroDetailService` طلباتها الخاصة إلى الخادم؟
+ماذا لو أجرى `HeroDetailService` طلباته الخاصة إلى الخادم؟
 
-يمكن للدالة `TestBed.overrideComponent` استبدال `providers` الخاصة بالمكوّن بـ _بدائل اختبارية_ سهلة الإدارة كما يظهر في صيغة الإعداد التالية:
+يمكن للدالة `TestBed.overrideComponent` استبدال `providers` الخاصة بالـ component بـ _بدائل اختبارية_ (test doubles) سهلة الإدارة كما يظهر في صيغة الإعداد التالية:
 
 ```ts
 beforeEach(async () => {
@@ -1161,7 +1161,7 @@ beforeEach(async () => {
 });
 ```
 
-لاحظ أن `TestBed.configureTestingModule` لم تعد توفر `HeroService` مزيفة لأنها [غير مطلوبة](#provide-a-spy-stub-herodetailservicespy).
+لاحظ أن `TestBed.configureTestingModule` لم تعد توفر `HeroService` مزيفًا لأنه [غير مطلوب](#provide-a-spy-stub-herodetailservicespy).
 
 ### الدالة `overrideComponent` {#the-overridecomponent-method}
 
@@ -1173,8 +1173,8 @@ beforeEach(async () => {
 });
 ```
 
-تأخذ وسيطين: نوع المكوّن المراد تجاوزه \(`HeroDetail`\) وكائن بيانات وصفية للتجاوز.
-و[كائن البيانات الوصفية للتجاوز](/guide/testing/utility-apis#testbed-class-summary) نوع عام معرّف كما يلي:
+تأخذ وسيطين (argument): نوع (type) الـ component المراد تجاوزه \(`HeroDetail`\) وكائن (object) metadata للتجاوز.
+و[كائن الـ metadata للتجاوز](/guide/testing/utility-apis#testbed-class-summary) هو generic معرّف كما يلي:
 
 ```ts
 type MetadataOverride<T> = {
@@ -1184,10 +1184,10 @@ type MetadataOverride<T> = {
 };
 ```
 
-يمكن لكائن تجاوز البيانات الوصفية إما إضافة عناصر في خصائص البيانات الوصفية وإزالتها، أو إعادة ضبط تلك الخصائص بالكامل.
-ويعيد هذا المثال ضبط البيانات الوصفية `providers` للمكوّن.
+يمكن لكائن تجاوز الـ metadata إما إضافة عناصر (element) في خصائص (property) الـ metadata وإزالتها، أو إعادة ضبط تلك الخصائص بالكامل.
+ويعيد هذا المثال ضبط الـ metadata `providers` للـ component.
 
-معامل النوع `T` هو نوع البيانات الوصفية التي تمررها إلى المزخرِف (decorator) `@Component`:
+معامل (parameter) النوع `T` هو نوع الـ metadata الذي تمرّره إلى الـ decorator `@Component`:
 
 ```ts
 selector?: string;
@@ -1197,15 +1197,15 @@ providers?: any[];
 …
 ```
 
-### توفير _بديل صوري متجسس_ (`HeroDetailServiceSpy`) {#provide-a-spy-stub-herodetailservicespy}
+### توفير _spy stub_ (`HeroDetailServiceSpy`) {#provide-a-spy-stub-herodetailservicespy}
 
-يستبدل هذا المثال بالكامل مصفوفة `providers` الخاصة بالمكوّن بمصفوفة جديدة تحتوي على `HeroDetailServiceSpy`.
+يستبدل هذا المثال بالكامل مصفوفة `providers` الخاصة بالـ component بمصفوفة (array) جديدة تحتوي على `HeroDetailServiceSpy`.
 
-و`HeroDetailServiceSpy` نسخة بديلة صورية من `HeroDetailService` الحقيقية تزيّف جميع الميزات الضرورية لتلك الخدمة.
-وهي لا تحقن `HeroService` الأدنى مستوى ولا تفوّض إليها، لذا لا حاجة إلى توفير بديل اختباري لها.
+و`HeroDetailServiceSpy` نسخة stub من `HeroDetailService` الحقيقي تزيّف جميع الميزات الضرورية لتلك الـ service.
+وهي لا تحقن `HeroService` الأدنى مستوى ولا تفوّض إليه، لذا لا حاجة إلى توفير بديل اختباري (test double) له.
 
-ستتأكد اختبارات المكوّن `HeroDetail` المرتبطة من أن دوال `HeroDetailService` قد استُدعيت، وذلك بالتجسس على دوال الخدمة.
-ولذلك ينفّذ البديل الصوري دواله بوصفها جواسيس:
+ستتأكد اختبارات الـ component `HeroDetail` المرتبطة من أن دوال `HeroDetailService` قد استُدعيت، وذلك بعمل spy على دوال الـ service.
+ولذلك ينفّذ الـ stub دواله بوصفها spies:
 
 ```ts
 import {vi} from 'vitest';
@@ -1223,7 +1223,7 @@ class HeroDetailServiceSpy {
 
 ### اختبارات التجاوز {#the-override-tests}
 
-الآن يمكن للاختبارات التحكم في بطل المكوّن مباشرة بالتلاعب بـ `testHero` الخاص بالبديل الصوري المتجسس، والتأكد من استدعاء دوال الخدمة.
+الآن يمكن للاختبارات التحكم في بطل الـ component مباشرة بالتلاعب بـ `testHero` الخاص بالـ spy stub، والتأكد من استدعاء دوال الـ service.
 
 ```ts
 let hdsSpy: HeroDetailServiceSpy;
@@ -1268,7 +1268,7 @@ it('should save stub hero change', async () => {
 
 ### مزيد من التجاوزات {#more-overrides}
 
-يمكن استدعاء الدالة `TestBed.overrideComponent` عدة مرات للمكوّن نفسه أو لمكوّنات مختلفة.
-ويوفر `TestBed` دوال مشابهة هي `overrideDirective` و`overrideModule` و`overridePipe` للتعمق في أجزاء هذه الأصناف الأخرى واستبدالها.
+يمكن استدعاء الدالة `TestBed.overrideComponent` عدة مرات للـ component نفسه أو لـ components مختلفة.
+ويوفر `TestBed` دوال مشابهة هي `overrideDirective` و`overrideModule` و`overridePipe` للتعمق في أجزاء هذه الأصناف (class) الأخرى واستبدالها.
 
 استكشف الخيارات والتركيبات بنفسك.

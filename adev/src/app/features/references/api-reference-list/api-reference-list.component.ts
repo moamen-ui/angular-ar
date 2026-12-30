@@ -80,7 +80,7 @@ export default class ApiReferenceList {
   );
 
   protected packageOptions = computed<SelectOption[]>(() => [
-    {label: 'جميع الحزم', value: ALL_PACKAGES},
+    {label: 'جميع الـ packages', value: ALL_PACKAGES},
     ...this.apiReferenceManager.apiGroups().map((group) => ({
       label: group.title,
       value: group.id,

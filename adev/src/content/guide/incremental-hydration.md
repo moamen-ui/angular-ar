@@ -1,18 +1,18 @@
-# الترطيب التدريجي
+# الـ incremental hydration
 
-**الترطيب التدريجي (incremental hydration)** نوع متقدم من [الترطيب](guide/hydration) يمكنه ترك أجزاء من تطبيقك غير مرطَّبة، ثم تشغيل ترطيب تلك الأجزاء _تدريجيًا_ عند الحاجة إليها.
+**الـ incremental hydration** نوع متقدم من [الـ hydration](guide/hydration) يمكنه ترك أجزاء من تطبيقك dehydrated، ثم تشغيل الـ hydration لتلك الأجزاء _تدريجيًا_ عند الحاجة إليها.
 
-## لماذا تستخدم الترطيب التدريجي؟ {#why-use-incremental-hydration}
+## لماذا تستخدم الـ incremental hydration؟ {#why-use-incremental-hydration}
 
-الترطيب التدريجي تحسين للأداء يُبنى على ترطيب التطبيق الكامل. ويمكنه إنتاج حزم أولية أصغر مع الحفاظ على تجربة للمستخدم النهائي تضاهي تجربة ترطيب التطبيق الكامل. تحسّن الحزم الأصغر أوقات التحميل الأولي، ما يقلل [تأخير الإدخال الأول (FID)](https://web.dev/fid) و[إزاحة التخطيط التراكمية (CLS)](https://web.dev/cls).
+الـ incremental hydration تحسين للأداء يُبنى على الـ hydration للتطبيق الكامل. ويمكنه إنتاج bundles أولية أصغر مع الحفاظ على تجربة للمستخدم النهائي تضاهي تجربة الـ hydration للتطبيق الكامل. تحسّن الـ bundles الأصغر أوقات التحميل الأولي، ما يقلل [تأخير الإدخال الأول (FID)](https://web.dev/fid) و[إزاحة التخطيط التراكمية (CLS)](https://web.dev/cls).
 
-يتيح لك الترطيب التدريجي أيضًا استخدام العروض المؤجلة (`@defer`، deferrable views) لمحتوى ربما لم يكن تأجيله ممكنًا من قبل. وتحديدًا، يمكنك الآن استخدام العروض المؤجلة للمحتوى الظاهر في الجزء العلوي من الصفحة قبل التمرير. فقبل الترطيب التدريجي، كان وضع كتلة `@defer` في هذا الجزء يؤدي إلى عرض محتوى العنصر النائب (placeholder) ثم استبداله بمحتوى القالب (template) الرئيسي لكتلة `@defer`، ما يسبب إزاحة في التخطيط. أما مع الترطيب التدريجي، فيُعرض القالب الرئيسي لكتلة `@defer` دون أي إزاحة في التخطيط عند الترطيب.
+يتيح لك الـ incremental hydration أيضًا استخدام الـ deferrable views (`@defer`) لمحتوى ربما لم يكن تأجيله ممكنًا من قبل. وتحديدًا، يمكنك الآن استخدام الـ deferrable views للمحتوى الظاهر في الجزء العلوي من الصفحة قبل التمرير. فقبل الـ incremental hydration، كان وضع كتلة `@defer` في هذا الجزء يؤدي إلى عرض محتوى الـ placeholder ثم استبداله بمحتوى الـ template الرئيسي لكتلة `@defer`، ما يسبب إزاحة في التخطيط. أما مع الـ incremental hydration، فيُعرض الـ template الرئيسي لكتلة `@defer` دون أي إزاحة في التخطيط عند الـ hydration.
 
-## كيف تفعّل الترطيب التدريجي في Angular؟ {#how-do-you-enable-incremental-hydration-in-angular}
+## كيف تفعّل الـ incremental hydration في Angular؟ {#how-do-you-enable-incremental-hydration-in-angular}
 
-يمكنك تفعيل الترطيب التدريجي للتطبيقات التي تستخدم بالفعل العرض من جهة الخادم (SSR) مع الترطيب. اتبع أولًا [دليل SSR في Angular](guide/ssr) لتفعيل العرض من جهة الخادم، و[دليل الترطيب في Angular](guide/hydration) لتفعيل الترطيب.
+يمكنك تفعيل الـ incremental hydration للتطبيقات التي تستخدم بالفعل الـ server-side rendering (SSR) مع الـ hydration. اتبع أولًا [دليل الـ SSR في Angular](guide/ssr) لتفعيل الـ server-side rendering، و[دليل الـ hydration في Angular](guide/hydration) لتفعيل الـ hydration.
 
-يكون الترطيب التدريجي مفعّلًا افتراضيًا عند استخدام `provideClientHydration()`.
+يكون الـ incremental hydration مفعّلًا افتراضيًا عند استخدام `provideClientHydration()`.
 
 ```ts
 import {bootstrapApplication, provideClientHydration} from '@angular/platform-browser';
@@ -22,9 +22,9 @@ bootstrapApplication(App, {
 });
 ```
 
-NOTE: يعتمد الترطيب التدريجي على [إعادة تشغيل الأحداث](guide/hydration#capturing-and-replaying-events) ويفعّلها تلقائيًا. إذا كان `withEventReplay()` موجودًا بالفعل في قائمتك، فيمكنك إزالته بأمان.
+NOTE: يعتمد الـ incremental hydration على الـ [event replay](guide/hydration#capturing-and-replaying-events) ويفعّله تلقائيًا. إذا كان `withEventReplay()` موجودًا بالفعل في قائمتك، فيمكنك إزالته بأمان.
 
-لإلغاء تفعيل الترطيب التدريجي، استخدم `withNoIncrementalHydration()`:
+لإلغاء تفعيل الـ incremental hydration، استخدم `withNoIncrementalHydration()`:
 
 ```ts
 import {
@@ -38,28 +38,28 @@ bootstrapApplication(App, {
 });
 ```
 
-## كيف يعمل الترطيب التدريجي؟ {#how-does-incremental-hydration-work}
+## كيف يعمل الـ incremental hydration؟ {#how-does-incremental-hydration-work}
 
-يُبنى الترطيب التدريجي على [ترطيب](guide/hydration) التطبيق الكامل، و[العروض المؤجلة](/guide/templates/defer)، و[إعادة تشغيل الأحداث](guide/hydration#capturing-and-replaying-events). ومع الترطيب التدريجي، يمكنك إضافة مشغّلات (triggers) إضافية إلى كتل `@defer` تحدد حدود الترطيب التدريجي. تخبر إضافة مشغّل `hydrate` إلى كتلة defer إطار Angular بأن عليه تحميل تبعيات (dependencies) تلك الكتلة أثناء العرض من جهة الخادم، وعرض القالب الرئيسي بدلًا من `@placeholder`. أما عند العرض من جهة العميل، فتظل التبعيات مؤجلة، ويبقى محتوى كتلة defer غير مرطَّب إلى أن ينطلق مشغّل `hydrate` الخاص به. ويخبر ذلك المشغّل كتلة defer بأن تجلب تبعياتها وترطّب المحتوى. وأي أحداث متصفح يُطلقها المستخدم قبل الترطيب، وتحديدًا تلك التي تطابق المستمعين (listeners) المسجَّلين في مكوّنك (component)، توضع في قائمة انتظار، ثم يُعاد تشغيلها بمجرد اكتمال عملية الترطيب.
+يُبنى الـ incremental hydration على [الـ hydration](guide/hydration) للتطبيق الكامل، و[الـ deferrable views](/guide/templates/defer)، والـ [event replay](guide/hydration#capturing-and-replaying-events). ومع الـ incremental hydration، يمكنك إضافة triggers إضافية إلى كتل `@defer` تحدد حدود الـ incremental hydration. تخبر إضافة trigger `hydrate` إلى كتلة defer إطار Angular بأن عليه تحميل الـ dependencies الخاصة بتلك الكتلة أثناء الـ server-side rendering، وعرض الـ template الرئيسي بدلًا من `@placeholder`. أما عند الـ client-side rendering، فتظل الـ dependencies مؤجلة، ويبقى محتوى كتلة defer dehydrated إلى أن ينطلق الـ trigger `hydrate` الخاص بها. ويخبر ذلك الـ trigger كتلة defer بأن تجلب الـ dependencies الخاصة بها وتعمل hydrate للمحتوى. وأي أحداث (event) متصفح يُطلقها المستخدم قبل الـ hydration، وتحديدًا تلك التي تطابق مستمعي الأحداث (event listener) المسجَّلين في الـ component، توضع في قائمة انتظار، ثم يُعاد تشغيلها بمجرد اكتمال عملية الـ hydration.
 
-## التحكم في ترطيب المحتوى باستخدام المشغّلات {#controlling-hydration-of-content-with-triggers}
+## التحكم في الـ hydration للمحتوى باستخدام الـ triggers {#controlling-hydration-of-content-with-triggers}
 
-يمكنك تحديد **مشغّلات الترطيب** التي تتحكم في وقت تحميل Angular للمحتوى المؤجل وترطيبه. وهي مشغّلات إضافية يمكن استخدامها إلى جانب مشغّلات `@defer` العادية.
+يمكنك تحديد **hydrate triggers** التي تتحكم في وقت تحميل Angular للمحتوى المؤجل وعمل hydrate له. وهي triggers إضافية يمكن استخدامها إلى جانب الـ triggers العادية في `@defer`.
 
-يمكن أن يكون لكل كتلة `@defer` عدة مشغّلات أحداث للترطيب، تفصل بينها فاصلة منقوطة (`;`). ويشغّل Angular الترطيب عندما ينطلق _أي_ من هذه المشغّلات.
+يمكن أن يكون لكل كتلة `@defer` عدة hydrate event triggers، تفصل بينها فاصلة منقوطة (`;`). ويُطلق Angular الـ hydration عندما ينطلق _أي_ من هذه الـ triggers.
 
-هناك ثلاثة أنواع من مشغّلات الترطيب: `hydrate on` و`hydrate when` و`hydrate never`.
+هناك ثلاثة أنواع من الـ hydrate triggers: `hydrate on` و`hydrate when` و`hydrate never`.
 
 ### `hydrate on`
 
-يحدد `hydrate on` الشرط الذي يُشغَّل عنده ترطيب كتلة `@defer`.
+يحدد `hydrate on` الشرط الذي يُطلق عنده الـ hydration لكتلة `@defer`.
 
-المشغّلات المتاحة هي:
+الـ triggers المتاحة هي:
 
-| المشغّل                                             | الوصف                                                                  |
+| الـ trigger                                         | الوصف                                                                  |
 | --------------------------------------------------- | ---------------------------------------------------------------------- |
 | [`hydrate on idle`](#hydrate-on-idle)               | ينطلق عندما يكون المتصفح خاملًا. ويدعم مهلة اختيارية.                 |
-| [`hydrate on viewport`](#hydrate-on-viewport)       | ينطلق عندما يدخل المحتوى المحدد إلى نافذة العرض (viewport)            |
+| [`hydrate on viewport`](#hydrate-on-viewport)       | ينطلق عندما يدخل المحتوى المحدد إلى الـ viewport                      |
 | [`hydrate on interaction`](#hydrate-on-interaction) | ينطلق عندما يتفاعل المستخدم مع العنصر المحدد                          |
 | [`hydrate on hover`](#hydrate-on-hover)             | ينطلق عندما يمر مؤشر الفأرة فوق المنطقة المحددة                       |
 | [`hydrate on immediate`](#hydrate-on-immediate)     | ينطلق فور انتهاء عرض المحتوى غير المؤجل                               |
@@ -67,9 +67,9 @@ bootstrapApplication(App, {
 
 #### `hydrate on idle`
 
-يحمّل المشغّل `hydrate on idle` تبعيات العرض المؤجل ويرطّب المحتوى بمجرد وصول المتصفح إلى حالة الخمول، اعتمادًا على `requestIdleCallback`.
+يحمّل الـ trigger `hydrate on idle` الـ dependencies الخاصة بالـ deferrable view ويعمل hydrate للمحتوى بمجرد وصول المتصفح إلى حالة (state) الخمول، اعتمادًا على `requestIdleCallback`.
 
-يمكنك اختياريًا تحديد مهلة بالملّي ثانية تُمرَّر إلى [`requestIdleCallback`](https://developer.mozilla.org/docs/Web/API/Window/requestIdleCallback). إذا لم يجدول المتصفح دالة رد النداء (callback) في وقت قريب بما يكفي، فسيُنفَّذ العمل في موعد لا يتجاوز المهلة المحددة.
+يمكنك اختياريًا تحديد مهلة بالملّي ثانية تُمرَّر إلى [`requestIdleCallback`](https://developer.mozilla.org/docs/Web/API/Window/requestIdleCallback). إذا لم يجدول المتصفح الـ callback في وقت قريب بما يكفي، فسيُنفَّذ العمل في موعد لا يتجاوز المهلة المحددة.
 
 ```angular-html
 @defer (hydrate on idle) {
@@ -86,8 +86,8 @@ bootstrapApplication(App, {
 
 #### `hydrate on viewport`
 
-يحمّل المشغّل `hydrate on viewport` تبعيات العرض المؤجل ويرطّب الجزء المقابل من صفحة التطبيق عندما يدخل المحتوى المحدد إلى نافذة العرض، باستخدام
-[واجهة Intersection Observer البرمجية](https://developer.mozilla.org/docs/Web/API/Intersection_Observer_API).
+يحمّل الـ trigger `hydrate on viewport` الـ dependencies الخاصة بالـ deferrable view ويعمل hydrate للجزء المقابل من صفحة التطبيق عندما يدخل المحتوى المحدد إلى الـ viewport، باستخدام
+[الـ Intersection Observer API](https://developer.mozilla.org/docs/Web/API/Intersection_Observer_API).
 
 ```angular-html
 @defer (hydrate on viewport) {
@@ -99,7 +99,7 @@ bootstrapApplication(App, {
 
 #### `hydrate on interaction`
 
-يحمّل المشغّل `hydrate on interaction` تبعيات العرض المؤجل ويرطّب المحتوى عندما يتفاعل المستخدم مع العنصر المحدد عبر
+يحمّل الـ trigger `hydrate on interaction` الـ dependencies الخاصة بالـ deferrable view ويعمل hydrate للمحتوى عندما يتفاعل المستخدم مع العنصر (element) المحدد عبر
 الحدث `click` أو `keydown`.
 
 ```angular-html
@@ -112,7 +112,7 @@ bootstrapApplication(App, {
 
 #### `hydrate on hover`
 
-يحمّل المشغّل `hydrate on hover` تبعيات العرض المؤجل ويرطّب المحتوى عندما يمر مؤشر الفأرة فوق المنطقة المشغِّلة عبر
+يحمّل الـ trigger `hydrate on hover` الـ dependencies الخاصة بالـ deferrable view ويعمل hydrate للمحتوى عندما يمر مؤشر الفأرة فوق المنطقة المشغِّلة عبر
 حدثَي `mouseover` و`focusin`.
 
 ```angular-html
@@ -125,7 +125,7 @@ bootstrapApplication(App, {
 
 #### `hydrate on immediate`
 
-يحمّل المشغّل `hydrate on immediate` تبعيات العرض المؤجل ويرطّب المحتوى فورًا. وهذا يعني أن الكتلة المؤجلة تُحمَّل بمجرد
+يحمّل الـ trigger `hydrate on immediate` الـ dependencies الخاصة بالـ deferrable view ويعمل hydrate للمحتوى فورًا. وهذا يعني أن الكتلة المؤجلة تُحمَّل بمجرد
 انتهاء عرض كل المحتوى الآخر غير المؤجل.
 
 ```angular-html
@@ -138,7 +138,7 @@ bootstrapApplication(App, {
 
 #### `hydrate on timer`
 
-يحمّل المشغّل `hydrate on timer` تبعيات العرض المؤجل ويرطّب المحتوى بعد مدة محددة.
+يحمّل الـ trigger `hydrate on timer` الـ dependencies الخاصة بالـ deferrable view ويعمل hydrate للمحتوى بعد مدة محددة.
 
 ```angular-html
 @defer (hydrate on timer(500ms)) {
@@ -148,11 +148,11 @@ bootstrapApplication(App, {
 }
 ```
 
-يجب تحديد معامل المدة بالملّي ثانية (`ms`) أو بالثواني (`s`).
+يجب تحديد معامل (parameter) المدة بالملّي ثانية (`ms`) أو بالثواني (`s`).
 
 ### `hydrate when`
 
-يقبل المشغّل `hydrate when` تعبيرًا شرطيًا مخصصًا، ويحمّل تبعيات العرض المؤجل ويرطّب المحتوى عندما
+يقبل الـ trigger `hydrate when` تعبيرًا (expression) شرطيًا مخصصًا، ويحمّل الـ dependencies الخاصة بالـ deferrable view ويعمل hydrate للمحتوى عندما
 تصبح قيمة الشرط صحيحة (truthy).
 
 ```angular-html
@@ -163,16 +163,16 @@ bootstrapApplication(App, {
 }
 ```
 
-NOTE: لا تنطلق شروط `hydrate when` إلا عندما تكون كتلتها هي أعلى كتلة `@defer` غير مرطَّبة. فالشرط المقدَّم للمشغّل
-محدد في المكوّن الأب، الذي يجب أن يكون موجودًا قبل أن يمكن تشغيله. وإذا كانت الكتلة الأم غير مرطَّبة، فلن يتمكن Angular
+NOTE: لا تنطلق شروط `hydrate when` إلا عندما تكون كتلتها هي أعلى كتلة `@defer` dehydrated. فالشرط المقدَّم للـ trigger
+محدد في الـ component الأب (parent)، الذي يجب أن يكون موجودًا قبل أن يمكن إطلاقه. وإذا كانت الكتلة الأب dehydrated، فلن يتمكن Angular
 بعدُ من تقييم ذلك التعبير.
 
 ### `hydrate never`
 
-يتيح `hydrate never` للمستخدمين تحديد أن المحتوى في كتلة defer يجب أن يبقى غير مرطَّب إلى أجل غير مسمى، فيصبح عمليًا محتوى
-ثابتًا. لاحظ أن هذا ينطبق على العرض الأولي فقط. ففي أثناء أي عرض لاحق من جهة العميل، ستظل كتلة `@defer` التي تحمل `hydrate never`
-تجلب التبعيات، لأن الترطيب لا ينطبق إلا على التحميل الأولي للمحتوى المعروض من جهة الخادم. في المثال أدناه، ستحمّل عمليات العرض
-اللاحقة من جهة العميل تبعيات كتلة `@defer` عند دخولها نافذة العرض.
+يتيح `hydrate never` للمستخدمين تحديد أن المحتوى في كتلة defer يجب أن يبقى dehydrated إلى أجل غير مسمى، فيصبح عمليًا محتوى
+ثابتًا (static). لاحظ أن هذا ينطبق على العرض الأولي فقط. ففي أثناء أي client-side rendering لاحق، ستظل كتلة `@defer` التي تحمل `hydrate never`
+تجلب الـ dependencies، لأن الـ hydration لا ينطبق إلا على التحميل الأولي للمحتوى الذي عُرض عبر الـ server-side rendering. في المثال أدناه، ستحمّل عمليات الـ client-side rendering
+اللاحقة الـ dependencies الخاصة بكتلة `@defer` عند دخولها الـ viewport.
 
 ```angular-html
 @defer (on viewport; hydrate never) {
@@ -182,11 +182,11 @@ NOTE: لا تنطلق شروط `hydrate when` إلا عندما تكون كتل�
 }
 ```
 
-NOTE: يمنع استخدام `hydrate never` ترطيب الشجرة الفرعية المتداخلة بأكملها تحت كتلة `@defer` المعنية. ولا ينطلق أي مشغّل `hydrate` آخر للمحتوى المتداخل تحت تلك الكتلة.
+NOTE: يمنع استخدام `hydrate never` الـ hydration للشجرة الفرعية المتداخلة (nested) بأكملها تحت كتلة `@defer` المعنية. ولا ينطلق أي trigger `hydrate` آخر للمحتوى المتداخل تحت تلك الكتلة.
 
-## مشغّلات الترطيب إلى جانب المشغّلات العادية {#hydrate-triggers-alongside-regular-triggers}
+## الـ hydrate triggers إلى جانب الـ triggers العادية {#hydrate-triggers-alongside-regular-triggers}
 
-مشغّلات الترطيب مشغّلات إضافية تُستخدم إلى جانب المشغّلات العادية على كتلة `@defer`. والترطيب تحسين للتحميل الأولي، ما يعني أن مشغّلات الترطيب لا تنطبق إلا على ذلك التحميل الأولي. أما أي عرض لاحق من جهة العميل فسيظل يستخدم المشغّل العادي.
+الـ hydrate triggers هي triggers إضافية تُستخدم إلى جانب الـ triggers العادية على كتلة `@defer`. والـ hydration تحسين للتحميل الأولي، ما يعني أن الـ hydrate triggers لا تنطبق إلا على ذلك التحميل الأولي. أما أي client-side rendering لاحق فسيظل يستخدم الـ trigger العادي.
 
 ```angular-html
 @defer (on idle; hydrate on interaction) {
@@ -196,11 +196,11 @@ NOTE: يمنع استخدام `hydrate never` ترطيب الشجرة الفرع
 }
 ```
 
-في هذا المثال، ينطبق `hydrate on interaction` عند التحميل الأولي. وسيُشغَّل الترطيب عند التفاعل مع المكوّن `<example-cmp />`. أما في أي تحميل لاحق للصفحة يُعرض من جهة العميل، مثلًا عندما ينقر المستخدم على routerLink يحمّل صفحة تحتوي على هذا المكوّن، فسينطبق `on idle`.
+في هذا المثال، ينطبق `hydrate on interaction` عند التحميل الأولي. وسيُطلق الـ hydration عند التفاعل مع الـ component `<example-cmp />`. أما في أي تحميل لاحق للصفحة يعتمد على الـ client-side rendering، مثلًا عندما ينقر المستخدم على routerLink يحمّل صفحة تحتوي على هذا الـ component، فسينطبق `on idle`.
 
-## كيف يعمل الترطيب التدريجي مع كتل `@defer` المتداخلة؟ {#how-does-incremental-hydration-work-with-nested-defer-blocks}
+## كيف يعمل الـ incremental hydration مع كتل `@defer` المتداخلة؟ {#how-does-incremental-hydration-work-with-nested-defer-blocks}
 
-نظام المكوّنات والتبعيات في Angular هرمي، ما يعني أن ترطيب أي مكوّن يتطلب ترطيب جميع آبائه أيضًا. لذا إذا شُغّل الترطيب لكتلة `@defer` ابنة ضمن مجموعة متداخلة من كتل `@defer` غير المرطَّبة، فإن الترطيب يُشغَّل من أعلى كتلة `@defer` غير مرطَّبة نزولًا إلى الابنة التي شُغّلت، وينطلق بهذا الترتيب.
+نظام الـ components والـ dependencies في Angular هرمي، ما يعني أن عمل hydrate لأي component يتطلب أن يعمل Angular hydrate أيضًا لجميع الـ components الأب (parent) التي تحتويه. لذا إذا أُطلق الـ hydration لكتلة `@defer` الابن (child) ضمن مجموعة متداخلة (nested) من كتل `@defer` dehydrated، فإن الـ hydration يُطلق من أعلى كتلة `@defer` dehydrated نزولًا إلى الابن الذي أُطلق له، وينطلق بهذا الترتيب.
 
 ```angular-html
 @defer (hydrate on interaction) {
@@ -215,12 +215,12 @@ NOTE: يمنع استخدام `hydrate never` ترطيب الشجرة الفرع
 }
 ```
 
-في المثال أعلاه، يؤدي تمرير المؤشر فوق كتلة `@defer` المتداخلة إلى تشغيل الترطيب. تُرطَّب أولًا كتلة `@defer` الأم التي تحتوي على `<parent-block-cmp />`، ثم تُرطَّب بعدها كتلة `@defer` الابنة التي تحتوي على `<child-block-cmp />`.
+في المثال أعلاه، يؤدي تمرير المؤشر فوق كتلة `@defer` المتداخلة إلى إطلاق الـ hydration. يعمل Angular hydrate أولًا لكتلة `@defer` الأب التي تحتوي على `<parent-block-cmp />`، ثم لكتلة `@defer` الابن التي تحتوي على `<child-block-cmp />` بعدها.
 
 ## القيود {#constraints}
 
-للترطيب التدريجي القيود نفسها التي لترطيب التطبيق الكامل، ومنها القيود على التعامل المباشر مع DOM واشتراط بنية HTML صالحة. راجع قسم [قيود دليل الترطيب](guide/hydration#constraints) لمزيد من التفاصيل.
+للـ incremental hydration القيود نفسها التي للـ hydration للتطبيق الكامل، ومنها القيود على التعامل المباشر مع الـ DOM واشتراط بنية HTML صالحة. راجع قسم [قيود دليل الـ hydration](guide/hydration#constraints) لمزيد من التفاصيل.
 
 ## هل ما زلت بحاجة إلى تحديد كتل `@placeholder`؟ {#do-i-still-need-to-specify-placeholder-blocks}
 
-نعم. لا يُستخدم محتوى كتلة `@placeholder` في الترطيب التدريجي، لكن `@placeholder` ما زالت ضرورية لحالات العرض اللاحقة من جهة العميل. فإذا لم يكن محتواك في المسار (route) الذي كان جزءًا من التحميل الأولي، فإن أي انتقال إلى المسار الذي يحتوي على محتوى كتلة `@defer` يعرضه كأي كتلة `@defer` عادية. ولذلك تُعرض `@placeholder` في حالات العرض من جهة العميل هذه.
+نعم. لا يُستخدم محتوى كتلة `@placeholder` في الـ incremental hydration، لكن `@placeholder` ما زالت ضرورية لحالات الـ client-side rendering اللاحقة. فإذا لم يكن محتواك في الـ route الذي كان جزءًا من التحميل الأولي، فإن أي انتقال إلى الـ route الذي يحتوي على محتوى كتلة `@defer` يعرضه كأي كتلة `@defer` عادية. ولذلك تُعرض `@placeholder` في حالات الـ client-side rendering هذه.

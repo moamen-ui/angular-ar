@@ -1,16 +1,16 @@
-# الموجّهات البنيوية
+# الـ structural directives
 
-الموجّهات البنيوية (structural directives) هي موجّهات تُطبَّق على عنصر `<ng-template>` وتعرض محتوى ذلك العنصر `<ng-template>` بشكل مشروط أو متكرر.
+الـ structural directives هي directives تُطبَّق على عنصر (element) `<ng-template>` وتعرض محتوى ذلك العنصر `<ng-template>` بشكل مشروط أو متكرر.
 
-للعرض المشروط والمتكرر في الاستخدام اليومي، استخدم [كتل التحكم في التدفق](guide/templates/control-flow) المدمجة في Angular (`@if` و`@for` و`@switch`). اكتب موجّهًا بنيويًا عندما تحتاج إلى سلوك عرض قابل لإعادة الاستخدام لا يغطيه التحكم في التدفق، مثل حجب المحتوى خلف فحص للصلاحيات، أو تزويد قالب (template) ببيانات من مصدر خارجي.
+للعرض المشروط والمتكرر في الاستخدام اليومي، استخدم [كتل الـ control flow](guide/templates/control-flow) المدمجة في Angular (`@if` و`@for` و`@switch`). اكتب structural directive عندما تحتاج إلى سلوك عرض قابل لإعادة الاستخدام لا يغطيه الـ control flow، مثل حجب المحتوى خلف فحص للصلاحيات، أو تزويد template ببيانات من مصدر خارجي.
 
 ## مثال على حالة استخدام {#example-use-case}
 
-يستخدم هذا الدليل موجّهًا اسمه `SelectDirective` مثالًا يرافقنا طوال الشرح. يجلب الموجّه البيانات من مصدر بيانات محدد، ويعرض قالبه عندما تتوفر تلك البيانات. سُمّي على اسم الكلمة المفتاحية `SELECT` في SQL، ويُطابَق بمحدِّد سمة هو `[select]`.
+يستخدم هذا الدليل directive اسمه `SelectDirective` مثالًا يرافقنا طوال الشرح. يجلب الـ directive البيانات من مصدر بيانات محدد، ويعرض الـ template الخاص به عندما تتوفر تلك البيانات. سُمّي على اسم الكلمة المفتاحية `SELECT` في SQL، ويُطابَق بـ selector لسمة (attribute) هو `[select]`.
 
-لدى `SelectDirective` مُدخل يحدد اسم مصدر البيانات المطلوب استخدامه، واسمه `selectFrom`. البادئة `select` لهذا المُدخل مهمة من أجل [الصياغة المختصرة](#structural-directive-shorthand). يُنشئ الموجّه نسخة من `<ng-template>` الخاص به مع سياق قالب يوفر البيانات المختارة.
+لدى `SelectDirective` input يحدد اسم مصدر البيانات المطلوب استخدامه، واسمه `selectFrom`. البادئة `select` لهذا الـ input مهمة من أجل [الصياغة (syntax) المختصرة](#structural-directive-shorthand). يُنشئ الـ directive نسخة من `<ng-template>` الخاص به مع سياق الـ template يوفر البيانات المختارة.
 
-يبدو استخدام هذا الموجّه مباشرة على `<ng-template>` هكذا:
+يبدو استخدام هذا الـ directive مباشرة على `<ng-template>` هكذا:
 
 ```angular-html
 <ng-template select let-data [selectFrom]="source">
@@ -18,17 +18,17 @@
 </ng-template>
 ```
 
-يستطيع الموجّه البنيوي انتظار توفر البيانات ثم عرض `<ng-template>` الخاص به.
+يستطيع الـ structural directive انتظار توفر البيانات ثم عرض `<ng-template>` الخاص به.
 
-HELPFUL: يعرّف عنصر `<ng-template>` في Angular قالبًا لا يعرض شيئًا بشكل افتراضي. إذا غلّفت عناصر داخل `<ng-template>` دون تطبيق موجّه بنيوي، فلن تُعرض تلك العناصر.
+HELPFUL: يعرّف عنصر (element) `<ng-template>` في Angular template لا يعرض شيئًا بشكل افتراضي. إذا غلّفت عناصر داخل `<ng-template>` دون تطبيق structural directive، فلن تُعرض تلك العناصر.
 
-للمزيد من المعلومات، راجع توثيق [الواجهة البرمجية لـ ng-template](api/core/ng-template).
+للمزيد من المعلومات، راجع توثيق [الـ API الخاص بـ ng-template](api/core/ng-template).
 
-## الصياغة المختصرة للموجّهات البنيوية {#structural-directive-shorthand}
+## الصياغة المختصرة للـ structural directives {#structural-directive-shorthand}
 
-يدعم Angular صياغة مختصرة للموجّهات البنيوية تغنيك عن كتابة عنصر `<ng-template>` صراحةً.
+يدعم Angular صياغة (syntax) مختصرة للـ structural directives تغنيك عن كتابة عنصر (element) `<ng-template>` صراحةً.
 
-يمكن تطبيق الموجّهات البنيوية مباشرة على عنصر بإضافة علامة النجمة (`*`) قبل محدِّد سمة الموجّه، مثل `*select`. يحوّل Angular النجمة التي تسبق الموجّه البنيوي إلى `<ng-template>` يستضيف الموجّه ويحيط بالعنصر وعناصره المتفرعة.
+يمكن تطبيق الـ structural directives مباشرة على عنصر بإضافة علامة النجمة (`*`) قبل الـ selector الخاص بسمة (attribute) الـ directive، مثل `*select`. يحوّل Angular النجمة التي تسبق الـ structural directive إلى `<ng-template>` يستضيف الـ directive ويحيط بالعنصر وعناصره المتفرعة.
 
 يمكنك استخدام ذلك مع `SelectDirective` كما يلي:
 
@@ -36,9 +36,9 @@ HELPFUL: يعرّف عنصر `<ng-template>` في Angular قالبًا لا يع
 <p *select="let data; from: source">The data is: {{ data }}</p>
 ```
 
-يبيّن هذا المثال مرونة الصياغة المختصرة للموجّهات البنيوية، التي تسمى أحيانًا _الصياغة المصغرة_ (microsyntax).
+يبيّن هذا المثال مرونة الصياغة المختصرة للـ structural directives، التي تسمى أحيانًا _الصياغة المصغرة_ (microsyntax).
 
-عند استخدامها بهذه الطريقة، لا يُطبَّق على `<ng-template>` سوى الموجّه البنيوي وربطه. أما أي سمات أو ربط آخر على وسم `<p>` فتُترك كما هي. على سبيل المثال، هاتان الصيغتان متكافئتان:
+عند استخدامها بهذه الطريقة، لا يُطبَّق على `<ng-template>` سوى الـ structural directive والـ bindings الخاصة به. أما أي سمات أو bindings أخرى على وسم `<p>` فتُترك كما هي. على سبيل المثال، هاتان الصيغتان متكافئتان:
 
 ```angular-html
 <!-- Shorthand syntax: -->
@@ -52,22 +52,22 @@ HELPFUL: يعرّف عنصر `<ng-template>` في Angular قالبًا لا يع
 
 تُوسَّع الصياغة المختصرة عبر مجموعة من الأعراف. تجد أدناه [قواعد صياغة](#structural-directive-syntax-reference) أكثر تفصيلًا، لكن يمكن شرح هذا التحويل في المثال أعلاه كما يلي:
 
-الجزء الأول من التعبير `*select` هو `let data`، الذي يصرّح بمتغير قالب اسمه `data`. ولأنه لا يليه إسناد، يُربط متغير القالب بخاصية `$implicit` في سياق القالب.
+الجزء الأول من التعبير (expression) `*select` هو `let data`، الذي يصرّح عن متغير (variable) خاص بالـ template اسمه `data`. ولأنه لا يليه إسناد، يُربط متغير الـ template بخاصية (property) `$implicit` في سياق الـ template.
 
-الجزء الثاني من الصياغة هو زوج مفتاح وتعبير، `from source`. `from` هو مفتاح ربط، و`source` تعبير قالب عادي. تُحوَّل مفاتيح الربط إلى خصائص بتحويلها إلى صيغة PascalCase وإضافة محدِّد الموجّه البنيوي قبلها. يُحوَّل المفتاح `from` إلى `selectFrom`، ثم يُربط بالتعبير `source`. ولهذا تكون لكثير من الموجّهات البنيوية مُدخلات تبدأ جميعها بمحدِّد الموجّه البنيوي.
+الجزء الثاني من الصياغة هو زوج مفتاح وتعبير، `from source`. `from` هو مفتاح binding، و`source` تعبير عادي في الـ template. تُحوَّل مفاتيح الـ binding إلى خصائص بتحويلها إلى صيغة PascalCase وإضافة الـ selector الخاص بالـ structural directive قبلها. يُحوَّل المفتاح `from` إلى `selectFrom`، ثم يُربط بالتعبير `source`. ولهذا تكون لكثير من الـ structural directives inputs تبدأ جميعها بالـ selector الخاص بالـ structural directive.
 
-## موجّه بنيوي واحد لكل عنصر {#one-structural-directive-per-element}
+## استخدام structural directive واحد لكل عنصر {#one-structural-directive-per-element}
 
-لا يمكنك تطبيق أكثر من موجّه بنيوي واحد على العنصر عند استخدام الصياغة المختصرة. ذلك لأنه يوجد عنصر `<ng-template>` واحد فقط يُفرَد الموجّه عليه. تتطلب الموجّهات المتعددة عدة عناصر `<ng-template>` متداخلة، ولا يتضح أي الموجّهات يجب أن يأتي أولًا. يمكن استخدام `<ng-container>` لإنشاء طبقات تغليف عندما تحتاج إلى تطبيق عدة موجّهات بنيوية حول عنصر DOM الفعلي أو المكوّن نفسه، مما يسمح للمستخدم بتحديد البنية المتداخلة.
+لا يمكنك تطبيق أكثر من structural directive واحد على العنصر (element) عند استخدام الصياغة (syntax) المختصرة. ذلك لأنه يوجد عنصر `<ng-template>` واحد فقط يُفرَد الـ directive عليه. تتطلب الـ directives المتعددة عدة عناصر `<ng-template>` متداخلة (nested)، ولا يتضح أي الـ directives يجب أن تأتي أولًا. يمكن استخدام `<ng-container>` لإنشاء طبقات تغليف عندما تحتاج إلى تطبيق عدة structural directives حول عنصر DOM الفعلي أو الـ component نفسه، مما يسمح للمستخدم بتحديد البنية المتداخلة.
 
-## إنشاء موجّه بنيوي {#creating-a-structural-directive}
+## إنشاء structural directive {#creating-a-structural-directive}
 
-الموجّه البنيوي هو صنف موجّه يحقن تبعيتين (dependencies):
+الـ structural directive هو صنف (class) خاص بالـ directive يحقن اثنين من الـ dependencies:
 
-- [`TemplateRef`](api/core/TemplateRef) يمنح الموجّه الوصول إلى محتوى `<ng-template>` المطبَّق عليه.
-- [`ViewContainerRef`](api/core/ViewContainerRef) يمثل الموقع في DOM الذي يمكن للموجّه أن يعرض فيه ذلك القالب.
+- [`TemplateRef`](api/core/TemplateRef) يمنح الـ directive الوصول إلى محتوى `<ng-template>` المطبَّق عليه.
+- [`ViewContainerRef`](api/core/ViewContainerRef) يمثل الموقع في الـ DOM الذي يمكن للـ directive أن يعرض فيه ذلك الـ template.
 
-يتحكم الموجّه في العرض بإنشاء عروض (views) مضمّنة من القالب في حاوية العرض، أو عدم إنشائها. يبدو `SelectDirective` الكامل هكذا:
+يتحكم الـ directive في العرض بإنشاء الـ embedded views من الـ template في الـ view container، أو عدم إنشائها. يبدو `SelectDirective` الكامل هكذا:
 
 ```ts
 import {Directive, TemplateRef, ViewContainerRef, inject, input} from '@angular/core';
@@ -96,25 +96,25 @@ export class SelectDirective {
 }
 ```
 
-يحدد المُدخل `selectFrom` مصدر البيانات الذي يقرأ منه الموجّه. ويستخدم [`input.required()`](guide/components/inputs#required-inputs) لأن الموجّه لا يستطيع فعل شيء مفيد بدون مصدر بيانات.
+يحدد الـ input `selectFrom` مصدر البيانات الذي يقرأ منه الـ directive. ويستخدم [`input.required()`](guide/components/inputs#required-inputs) لأن الـ directive لا يستطيع فعل شيء مفيد بدون مصدر بيانات.
 
-عندما يهيئ Angular الموجّه، يحمّل الموجّه البيانات ثم يعرض القالب باستدعاء `createEmbeddedView()`. الوسيط الثاني هو _كائن السياق_ للقالب: وهي القيم التي يمكن للقالب الارتباط بها عبر تصريحات `let`. إسناد البيانات إلى المفتاح `$implicit` يجعلها القيمة الافتراضية التي تستقبلها `let-data` (أو `let data` في الصياغة المختصرة).
+عندما يهيئ Angular الـ directive، يحمّل الـ directive البيانات ثم يعرض الـ template باستدعاء `createEmbeddedView()`. الوسيط (argument) الثاني هو _كائن (object) السياق_ للـ template: وهي القيم التي يمكن للـ template الارتباط بها عبر تصريحات `let`. إسناد البيانات إلى المفتاح `$implicit` يجعلها القيمة الافتراضية التي تستقبلها `let-data` (أو `let data` في الصياغة المختصرة).
 
-NOTE: يعرض هذا المثال قالبه مرة واحدة، عند تهيئة الموجّه. ولا يعيد العرض عند تغير مصدر البيانات المربوط.
+NOTE: يعرض هذا المثال الـ template الخاص به مرة واحدة، عند تهيئة الـ directive. ولا يعيد العرض عند تغير مصدر البيانات المربوط.
 
-بعد أن يعمل الموجّه، فكّر في [إضافة دعم التحقق من أنواع القالب](#typing-the-directives-context).
+بعد أن يعمل الـ directive، فكّر في [إضافة دعم التحقق من الأنواع (type) في الـ template](#typing-the-directives-context).
 
-HELPFUL: يُنشئ أمر CLI [`ng generate directive`](tools/cli/schematics) هيكل موجّه مع ملف اختباره.
+HELPFUL: يُنشئ أمر الـ CLI [`ng generate directive`](tools/cli/schematics) هيكل directive مع ملف اختباره.
 
-## مرجع صياغة الموجّهات البنيوية {#structural-directive-syntax-reference}
+## مرجع صياغة الـ structural directives {#structural-directive-syntax-reference}
 
-عند كتابة موجّهاتك البنيوية الخاصة، استخدم الصياغة التالية:
+عند كتابة الـ structural directives الخاصة بك، استخدم الصياغة (syntax) التالية:
 
 ```ts {hideCopy}
 _: prefix = "( :let | :expression ) (';' | ',')? ( :let | :as | :keyExp )_";
 ```
 
-تصف الأنماط التالية كل جزء من قواعد صياغة الموجّهات البنيوية:
+تصف الأنماط التالية كل جزء من قواعد صياغة الـ structural directives:
 
 ```ts
 as = :export "as" :local ";"?
@@ -124,17 +124,17 @@ let = "let" :local "=" :export ";"?
 
 | الكلمة المفتاحية | التفاصيل                                   |
 | :--------------- | :----------------------------------------- |
-| `prefix`         | مفتاح سمة HTML                             |
+| `prefix`         | مفتاح سمة (attribute) HTML                 |
 | `key`            | مفتاح سمة HTML                             |
-| `local`          | اسم المتغير المحلي المستخدم في القالب      |
-| `export`         | قيمة يصدّرها الموجّه تحت اسم معين          |
-| `expression`     | تعبير Angular قياسي                        |
+| `local`          | اسم المتغير (variable) المحلي المستخدم في الـ template |
+| `export`         | قيمة يصدّرها الـ directive تحت اسم معين    |
+| `expression`     | تعبير (expression) Angular قياسي           |
 
 ### كيف يترجم Angular الصياغة المختصرة {#how-angular-translates-shorthand}
 
-يترجم Angular الصياغة المختصرة للموجّهات البنيوية إلى صياغة الربط العادية كما يلي:
+يترجم Angular الصياغة (syntax) المختصرة للـ structural directives إلى صياغة الـ binding العادية كما يلي:
 
-| الصيغة المختصرة                 | الترجمة                                                      |
+| الصياغة المختصرة                 | الترجمة                                                      |
 | :------------------------------ | :----------------------------------------------------------- |
 | `prefix` و`expression` مجرد     | `[prefix]="expression"`                                      |
 | `keyExp`                        | `[prefixKey]="expression"` (تُضاف `prefix` إلى `key`)        |
@@ -142,9 +142,9 @@ let = "let" :local "=" :export ";"?
 
 ### أمثلة على الصياغة المختصرة {#shorthand-examples}
 
-يقدم الجدول التالي أمثلة على الصياغة المختصرة:
+يقدم الجدول التالي أمثلة على الصياغة (syntax) المختصرة:
 
-| الصيغة المختصرة                                                       | كيف يفسر Angular الصياغة                                                                                      |
+| الصياغة المختصرة                                                       | كيف يفسر Angular الصياغة                                                                                      |
 | :-------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------ |
 | `*myDir="let item of [1,2,3]"`                                        | `<ng-template myDir let-item [myDirOf]="[1, 2, 3]">`                                                          |
 | `*myDir="let item of [1,2,3] as items; trackBy: myTrack; index as i"` | `<ng-template myDir let-item [myDirOf]="[1,2,3]" let-items="myDirOf" [myDirTrackBy]="myTrack" let-i="index">` |
@@ -152,28 +152,28 @@ let = "let" :local "=" :export ";"?
 | `*ngComponentOutlet="componentClass; inputs: myInputs"`               | `<ng-template [ngComponentOutlet]="componentClass" [ngComponentOutletInputs]="myInputs">`                     |
 | `*myDir="exp as value"`                                               | `<ng-template [myDir]="exp" let-value="myDir">`                                                               |
 
-## تحسين التحقق من أنواع القالب للموجّهات المخصصة {#improving-template-type-checking-for-custom-directives}
+## تحسين التحقق من الأنواع في الـ template للـ directives المخصصة {#improving-template-type-checking-for-custom-directives}
 
-يمكنك تحسين التحقق من أنواع القالب للموجّهات المخصصة بإضافة حراس القالب (template guards) إلى تعريف موجّهك.
-يساعد هذا النوع من الحراس مدقق أنواع القوالب في Angular على اكتشاف الأخطاء في القالب وقت التصريف (compile)، مما قد يجنبك أخطاء وقت التشغيل.
-يتوفر نوعان مختلفان من الحراس:
+يمكنك تحسين التحقق من الأنواع (type) في الـ template للـ directives المخصصة بإضافة الـ template guards إلى تعريف الـ directive.
+يساعد هذا النوع من الـ guards مدقق الأنواع في الـ template في Angular على اكتشاف الأخطاء في الـ template وقت التصريف (compile time)، مما قد يجنبك أخطاء وقت التشغيل (runtime).
+يتوفر نوعان مختلفان من الـ guards:
 
-- يتيح لك `ngTemplateGuard_(input)` التحكم في كيفية تضييق تعبير المُدخل بناءً على نوع مُدخل محدد.
-- يُستخدم `ngTemplateContextGuard` لتحديد نوع كائن السياق للقالب، بناءً على نوع الموجّه نفسه.
+- يتيح لك `ngTemplateGuard_(input)` التحكم في كيفية تضييق تعبير (expression) الـ input بناءً على نوع input محدد.
+- يُستخدم `ngTemplateContextGuard` لتحديد نوع كائن (object) السياق للـ template، بناءً على نوع الـ directive نفسه.
 
-يقدم هذا القسم أمثلة على النوعين من الحراس.
-للمزيد من المعلومات، راجع [التحقق من أنواع القوالب](tools/cli/template-typecheck 'دليل التحقق من أنواع القوالب').
+يقدم هذا القسم أمثلة على النوعين من الـ guards.
+للمزيد من المعلومات، راجع [التحقق من الأنواع في الـ templates](tools/cli/template-typecheck 'دليل التحقق من الأنواع في الـ template').
 
-### تضييق الأنواع باستخدام حراس القالب {#type-narrowing-with-template-guards}
+### تضييق الأنواع باستخدام الـ template guards {#type-narrowing-with-template-guards}
 
-يتحكم الموجّه البنيوي الموجود في القالب فيما إذا كان ذلك القالب سيُعرض وقت التشغيل. تحتاج بعض الموجّهات البنيوية إلى تضييق الأنواع (type narrowing) بناءً على نوع تعبير المُدخل.
+يتحكم الـ structural directive الموجود في الـ template فيما إذا كان ذلك الـ template سيُعرض وقت التشغيل (runtime). تحتاج بعض الـ structural directives إلى تضييق الأنواع (type narrowing) بناءً على نوع تعبير (expression) الـ input.
 
-هناك نوعان من التضييق الممكن باستخدام حراس المُدخلات:
+هناك نوعان من التضييق الممكن باستخدام الـ input guards:
 
-- تضييق تعبير المُدخل بناءً على دالة تأكيد نوع (type assertion function) في TypeScript.
-- تضييق تعبير المُدخل بناءً على صحته المنطقية (truthiness).
+- تضييق تعبير الـ input بناءً على دالة تأكيد نوع (type assertion function) في TypeScript.
+- تضييق تعبير الـ input بناءً على صحته المنطقية (truthiness).
 
-لتضييق تعبير المُدخل بتعريف دالة تأكيد نوع:
+لتضييق تعبير الـ input بتعريف دالة تأكيد نوع:
 
 ```ts
 // This directive only renders its template if the actor is a user.
@@ -191,9 +191,9 @@ class ActorIsUser {
 }
 ```
 
-سيتصرف التحقق من الأنواع داخل القالب كما لو أن التأكيد `ngTemplateGuard_actor` قد طُبِّق على التعبير المربوط بالمُدخل.
+سيتصرف التحقق من الأنواع داخل الـ template كما لو أن التأكيد `ngTemplateGuard_actor` قد طُبِّق على التعبير المربوط بالـ input.
 
-بعض الموجّهات لا تعرض قوالبها إلا عندما تكون قيمة المُدخل صحيحة منطقيًا. لا يمكن التعبير عن الدلالة الكاملة للصحة المنطقية في دالة تأكيد نوع، لذا يمكن بدلًا من ذلك استخدام النوع الحرفي `'binding'` لإعلام مدقق أنواع القوالب بأن تعبير الربط نفسه يجب أن يُستخدم حارسًا:
+بعض الـ directives لا تعرض الـ templates الخاصة بها إلا عندما تكون قيمة الـ input صحيحة منطقيًا. لا يمكن التعبير عن الدلالة الكاملة للصحة المنطقية في دالة تأكيد نوع، لذا يمكن بدلًا من ذلك استخدام النوع الحرفي `'binding'` لإعلام مدقق الأنواع في الـ template بأن تعبير الـ binding نفسه يجب أن يُستخدم بوصفه guard:
 
 ```ts
 @Directive(...)
@@ -204,13 +204,13 @@ class CustomIf {
 }
 ```
 
-سيتصرف مدقق أنواع القوالب كما لو أن التعبير المربوط بـ `condition` قد تأكد أنه صحيح منطقيًا داخل القالب.
+سيتصرف مدقق الأنواع في الـ template كما لو أن التعبير المربوط بـ `condition` قد تأكد أنه صحيح منطقيًا داخل الـ template.
 
-### تحديد نوع سياق الموجّه {#typing-the-directives-context}
+### تحديد نوع سياق الـ directive {#typing-the-directives-context}
 
-إذا كان موجّهك البنيوي يوفر سياقًا للقالب المنشأ، فيمكنك تحديد نوعه بشكل سليم داخل القالب بتوفير دالة تأكيد نوع ثابتة (static) باسم `ngTemplateContextGuard`. يمكن لهذه الدالة استخدام نوع الموجّه لاشتقاق نوع السياق، وهذا مفيد عندما يكون نوع الموجّه عامًّا (generic).
+إذا كان الـ structural directive يوفر سياقًا للـ template المنشأ، فيمكنك تحديد نوعه (type) بشكل سليم داخل الـ template بتوفير دالة (function) تأكيد نوع ثابتة (static) باسم `ngTemplateContextGuard`. يمكن لهذه الدالة استخدام نوع الـ directive لاشتقاق نوع السياق، وهذا مفيد عندما يكون نوع الـ directive generic.
 
-بالنسبة إلى `SelectDirective` الموصوف أعلاه، يمكنك تنفيذ `ngTemplateContextGuard` لتحديد نوع البيانات بشكل صحيح، حتى لو كان مصدر البيانات عامًّا.
+بالنسبة إلى `SelectDirective` الموصوف أعلاه، يمكنك تنفيذ `ngTemplateContextGuard` لتحديد نوع البيانات بشكل صحيح، حتى لو كان مصدر البيانات generic.
 
 ```ts
 // Declare an interface for the template context:
@@ -236,7 +236,7 @@ export class SelectDirective<T> {
 ## ما التالي {#whats-next}
 
 <docs-pill-row>
-  <docs-pill href="guide/directives/directive-composition-api" title="واجهة تركيب الموجّهات البرمجية"/>
+  <docs-pill href="guide/directives/directive-composition-api" title="الـ API لتركيب الـ directives"/>
   <docs-pill href="guide/templates/ng-template" title="ng-template"/>
-  <docs-pill href="guide/templates/control-flow" title="التحكم في التدفق"/>
+  <docs-pill href="guide/templates/control-flow" title="الـ control flow"/>
 </docs-pill-row>

@@ -1,18 +1,18 @@
-# النماذج التفاعلية
+# الـ reactive forms
 
-عندما تريد إدارة نماذجك برمجيًا بدلًا من الاعتماد على القالب وحده، فالنماذج التفاعلية (reactive forms) هي الحل.
+عندما تريد إدارة نماذجك برمجيًا بدلًا من الاعتماد على الـ template وحده، فالـ reactive forms هي الحل.
 
-NOTE: تعرّف على المزيد حول [النماذج التفاعلية في الدليل المفصّل](/guide/forms/reactive-forms).
+NOTE: تعرّف على المزيد حول [الـ reactive forms في الدليل المفصّل](/guide/forms/reactive-forms).
 
-في هذا النشاط، ستتعلم كيف تُعدّ النماذج التفاعلية.
+في هذا النشاط، ستتعلم كيف تُعدّ الـ reactive forms.
 
 <hr>
 
 <docs-workflow>
 
-<docs-step title="استورد وحدة `ReactiveForms` {#import-reactiveforms-module}">
+<docs-step title="استورد الـ module `ReactiveForms` {#import-reactiveforms-module}">
 
-في `app.ts`، استورد `ReactiveFormsModule` من `@angular/forms` وأضفها إلى المصفوفة `imports` في المكوّن (component).
+في `app.ts`، استورد `ReactiveFormsModule` من `@angular/forms` وأضفه إلى المصفوفة `imports` في الـ component.
 
 ```angular-ts
 import { ReactiveFormsModule } from '@angular/forms';
@@ -38,7 +38,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 
 <docs-step title="أنشئ كائن `FormGroup` مع FormControls {#create-the-formgroup-object-with-formcontrols}">
 
-تستخدم النماذج التفاعلية الصنف (class) `FormControl` لتمثيل عناصر تحكم النموذج (مثل حقول الإدخال). ويوفّر Angular الصنف `FormGroup` ليجمع عناصر تحكم النموذج في كائن مفيد يجعل التعامل مع النماذج الكبيرة أيسر على المطورين.
+تستخدم الـ reactive forms الصنف `FormControl` لتمثيل الـ form controls (مثل حقول الإدخال). ويوفّر Angular الصنف `FormGroup` ليجمع الـ form controls في كائن (object) مفيد يجعل التعامل مع النماذج الكبيرة أيسر على المطورين.
 
 أضف `FormControl` و`FormGroup` إلى الاستيراد من `@angular/forms` لتتمكن من إنشاء FormGroup لكل نموذج، مع الخاصيتين `name` و`email` بوصفهما FormControls.
 
@@ -57,9 +57,9 @@ export class App {
 
 <docs-step title="اربط FormGroup وFormControls بالنموذج {#link-the-formgroup-and-formcontrols-to-the-form}">
 
-ينبغي ربط كل `FormGroup` بنموذج باستخدام الموجّه (directive) `[formGroup]`.
+ينبغي ربط كل `FormGroup` بنموذج باستخدام الـ directive `[formGroup]`.
 
-إضافةً إلى ذلك، يمكن ربط كل `FormControl` بالموجّه `formControlName` وإسناده إلى الخاصية المقابلة. حدّث القالب (template) بشيفرة النموذج التالية:
+إضافةً إلى ذلك، يمكن ربط كل `FormControl` بالـ directive `formControlName` وإسناده إلى الخاصية (property) المقابلة. حدّث الـ template بشيفرة النموذج التالية:
 
 ```angular-html
 <form [formGroup]="profileForm">
@@ -91,10 +91,10 @@ export class App {
 </docs-step>
 
 <docs-step title="الوصول إلى قيم FormGroup {#access-formgroup-values}">
-أضف دالة جديدة إلى صنف المكوّن باسم `handleSubmit` ستستخدمها لاحقًا للتعامل مع إرسال النموذج.
+أضف دالة جديدة إلى صنف (class) الـ component باسم `handleSubmit` ستستخدمها لاحقًا للتعامل مع إرسال النموذج.
 ستعرض هذه الدالة القيم من النموذج، ويمكنك الوصول إلى القيم من FormGroup.
 
-في صنف المكوّن، أضف الدالة `handleSubmit()` للتعامل مع إرسال النموذج.
+في صنف الـ component، أضف الدالة `handleSubmit()` للتعامل مع إرسال النموذج.
 
 ```ts
 handleSubmit() {
@@ -108,7 +108,7 @@ handleSubmit() {
 
 <docs-step title="أضف `ngSubmit` إلى النموذج {#add-ngsubmit-to-the-form}">
 أصبح بإمكانك الوصول إلى قيم النموذج، وحان الآن وقت التعامل مع حدث (event) الإرسال واستخدام الدالة `handleSubmit`.
-لدى Angular معالج أحداث لهذا الغرض تحديدًا اسمه `ngSubmit`. حدّث عنصر النموذج ليستدعي الدالة `handleSubmit` عند إرسال النموذج.
+لدى Angular معالج أحداث (event handler) لهذا الغرض تحديدًا اسمه `ngSubmit`. حدّث عنصر (element) النموذج ليستدعي الدالة `handleSubmit` عند إرسال النموذج.
 
 ```angular-html {highlight:[1]}
 <form [formGroup]="profileForm" (ngSubmit)="handleSubmit()"></form>
@@ -118,6 +118,6 @@ handleSubmit() {
 
 </docs-workflow>
 
-وبهذه البساطة، صرت تعرف كيف تعمل مع النماذج التفاعلية في Angular.
+وبهذه البساطة، صرت تعرف كيف تعمل مع الـ reactive forms في Angular.
 
-عمل رائع في هذا النشاط. واصل لتتعرّف على التحقق من صحة النماذج.
+عمل رائع في هذا النشاط. واصل لتتعرّف على التحقق (validation) من صحة النماذج.

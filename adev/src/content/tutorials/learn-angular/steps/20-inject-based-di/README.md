@@ -1,14 +1,14 @@
-# حقن التبعيات المعتمد على inject
+# الـ dependency injection المعتمد على inject
 
-إنشاء خدمة (service) قابلة للحقن هو الجزء الأول من نظام حقن التبعيات (dependency injection أو DI) في Angular. فكيف تحقن خدمة في مكوّن (component)؟ لدى Angular دالة ملائمة اسمها `inject()` يمكن استخدامها في السياق المناسب.
+إنشاء service قابل للحقن هو الجزء الأول من نظام الـ dependency injection (DI) في Angular. فكيف تحقن service في component؟ لدى Angular دالة (function) ملائمة اسمها `inject()` يمكن استخدامها في السياق المناسب.
 
-NOTE: سياقات الحقن خارج نطاق هذا البرنامج التعليمي، لكن يمكنك معرفة المزيد في [دليل أساسيات حقن التبعيات (DI)](/essentials/dependency-injection) و[دليل سياق DI](guide/di/dependency-injection-context).
+NOTE: الـ injection contexts خارج نطاق هذا البرنامج التعليمي، لكن يمكنك معرفة المزيد في [دليل أساسيات الـ dependency injection (DI)](/essentials/dependency-injection) و[دليل الـ DI context](guide/di/dependency-injection-context).
 
-في هذا النشاط، ستتعلم كيف تحقن خدمة وتستخدمها في مكوّن.
+في هذا النشاط، ستتعلم كيف تحقن service وتستخدمه في component.
 
 <hr>
 
-كثيرًا ما يكون من المفيد تهيئة خصائص الصنف (class) بقيم يوفّرها نظام حقن التبعيات. إليك مثالًا:
+كثيرًا ما يكون من المفيد تهيئة خصائص (property) الصنف (class) بقيم يوفّرها نظام الـ DI. إليك مثالًا:
 
 ```ts {highlight:[3]}
 @Component({...})
@@ -39,9 +39,9 @@ display = this.carService.getCars().join(' ⭐️ ');
 
 </docs-step>
 
-<docs-step title="حدّث قالب `App` {#update-the-app-template}">
+<docs-step title="حدّث الـ template الخاص بـ `App` {#update-the-app-template}">
 
-حدّث قالب (template) المكوّن في `app.ts` بالشيفرة التالية:
+حدّث الـ template الخاص بالـ component في `app.ts` بالشيفرة التالية:
 
 ```ts
 template: `<p>Car Listing: {{ display }}</p>`,
@@ -51,4 +51,4 @@ template: `<p>Car Listing: {{ display }}</p>`,
 
 </docs-workflow>
 
-لقد حقنت للتوّ أول خدمة لك في مكوّن، مجهود رائع.
+لقد حقنت للتوّ أول service لك في component، مجهود رائع.

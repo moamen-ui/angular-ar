@@ -27,16 +27,16 @@ export function SectionHeading(props: {name: string}): h.JSX.Element {
 }
 
 const SECTION_LABELS: Record<string, string> = {
-  'API': 'الواجهة البرمجية',
+  'API': 'الـ API',
   'Description': 'الوصف',
   'Exported by': 'مُصدَّر بواسطة',
   'Usage Notes': 'ملاحظات الاستخدام',
-  'Pipe usage': 'استخدام الأنبوب',
+  'Pipe usage': 'استخدام الـ pipe',
   'Arguments': 'الوسائط',
   'Options': 'الخيارات',
 };
 
 function getSectionLabel(name: string): string {
   const builder = name.match(/^(.*) builder options$/)?.[1];
-  return builder ? `خيارات أداة البناء ${builder}` : (SECTION_LABELS[name] ?? name);
+  return builder ? `خيارات الـ builder ${builder}` : (SECTION_LABELS[name] ?? name);
 }

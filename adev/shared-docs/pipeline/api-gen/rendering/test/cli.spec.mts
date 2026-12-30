@@ -111,7 +111,7 @@ describe('CLI docs to html', () => {
     const h3Headings = Array.from(localFragment.querySelectorAll('h3')).map((h) =>
       h.textContent?.trim(),
     );
-    expect(h3Headings).toContain('أدوات البناء');
+    expect(h3Headings).toContain('الـ builders');
 
     const builderLinks = Array.from(
       localFragment.querySelectorAll('.docs-reference-cli-content ul a'),
@@ -132,8 +132,8 @@ describe('CLI docs to html', () => {
     expect(headings).toEqual([
       {id: 'arguments', text: 'الوسائط'},
       {id: 'options', text: 'الخيارات'},
-      {id: 'application-builder-options', text: 'خيارات أداة البناء Application'},
-      {id: 'library-builder-options', text: 'خيارات أداة البناء Library'},
+      {id: 'application-builder-options', text: 'خيارات الـ builder Application'},
+      {id: 'library-builder-options', text: 'خيارات الـ builder Library'},
     ]);
 
     const cards = localFragment.querySelectorAll('.docs-reference-member-card');

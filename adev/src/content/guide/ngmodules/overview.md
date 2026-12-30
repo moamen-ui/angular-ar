@@ -1,8 +1,8 @@
 # NgModules
 
-IMPORTANT: يوصي فريق Angular باستخدام [المكوّنات المستقلة](guide/components) (standalone components) بدلًا من `NgModule` في كل الشيفرة الجديدة. استخدم هذا الدليل لفهم الشيفرة القائمة المبنية باستخدام `@NgModule`.
+IMPORTANT: يوصي فريق Angular باستخدام [الـ standalone components](guide/components) بدلًا من `NgModule` في كل الشيفرة الجديدة. استخدم هذا الدليل لفهم الشيفرة القائمة المبنية باستخدام `@NgModule`.
 
-وحدة NgModule صنف مُعلَّم بالمزخرِف (decorator) `@NgModule`. يقبل هذا المزخرِف _بيانات وصفية (metadata)_ تُخبر Angular بكيفية ترجمة قوالب (templates) المكوّنات وإعداد حقن التبعيات (dependency injection).
+الـ NgModule صنف (class) مُعلَّم بالـ decorator `@NgModule`. يقبل هذا الـ decorator _metadata_ يُخبر Angular بكيفية ترجمة الـ templates الخاصة بالـ components وإعداد الـ dependency injection.
 
 ```typescript
 import {NgModule} from '@angular/core';
@@ -13,14 +13,14 @@ import {NgModule} from '@angular/core';
 export class CustomMenuModule {}
 ```
 
-تتولى NgModule مسؤوليتين رئيسيتين:
+يتولى الـ NgModule مسؤوليتين رئيسيتين:
 
-- التصريح عن المكوّنات والموجّهات (directives) والأنابيب (pipes) التابعة لـ NgModule
-- إضافة مزوّدات (providers) إلى الحاقن (injector) للمكوّنات والموجّهات والأنابيب التي تستورد NgModule
+- التصريح عن الـ components والـ directives والـ pipes التابعة لـ NgModule
+- إضافة الـ providers إلى الـ injector للـ components والـ directives والـ pipes التي تستورد NgModule
 
 ## التصريحات {#declarations}
 
-تصرّح خاصية `declarations` في البيانات الوصفية لـ `@NgModule` عن المكوّنات والموجّهات والأنابيب التابعة لـ NgModule.
+تصرّح خاصية `declarations` في الـ metadata الخاص بـ `@NgModule` عن الـ components والـ directives والـ pipes التابعة لـ NgModule.
 
 ```typescript
 @NgModule({
@@ -31,9 +31,9 @@ export class CustomMenuModule {}
 export class CustomMenuModule {}
 ```
 
-في المثال أعلاه، ينتمي المكوّنان `CustomMenu` و`CustomMenuItem` إلى `CustomMenuModule`.
+في المثال أعلاه، ينتمي كلا الـ components `CustomMenu` و`CustomMenuItem` إلى `CustomMenuModule`.
 
-تقبل خاصية `declarations` أيضًا _مصفوفات_ من المكوّنات والموجّهات والأنابيب. ويمكن لهذه المصفوفات بدورها أن تحتوي على مصفوفات أخرى.
+تقبل خاصية `declarations` أيضًا _مصفوفات_ (array) من الـ components والـ directives والـ pipes. ويمكن لهذه المصفوفات بدورها أن تحتوي على مصفوفات أخرى.
 
 ```typescript
 const MENU_COMPONENTS = [CustomMenu, CustomMenuItem];
@@ -48,9 +48,9 @@ const WIDGETS = [MENU_COMPONENTS, CustomSlider];
 export class CustomMenuModule {}
 ```
 
-إذا اكتشف Angular أن أي مكوّنات أو موجّهات أو أنابيب مصرَّح عنها في أكثر من NgModule واحدة، فإنه يُبلغ عن خطأ.
+إذا اكتشف Angular أن أي components أو directives أو pipes مصرَّح عنها في أكثر من NgModule واحد، فإنه يُبلغ عن خطأ.
 
-يجب تعليم أي مكوّنات أو موجّهات أو أنابيب صراحةً بـ `standalone: false` حتى يمكن التصريح عنها في NgModule.
+يجب تعليم أي components أو directives أو pipes صراحةً بـ `standalone: false` حتى يمكن التصريح عنها في NgModule.
 
 ```typescript
 @Component({
@@ -65,7 +65,7 @@ export class CustomMenu {
 
 ### imports
 
-قد تعتمد المكوّنات المصرَّح عنها في NgModule على مكوّنات وموجّهات وأنابيب أخرى. أضِف هذه التبعيات (dependencies) إلى خاصية `imports` في البيانات الوصفية لـ `@NgModule`.
+قد تعتمد الـ components المصرَّح عنها في NgModule على الـ components والـ directives والـ pipes الأخرى. أضِف هذه الـ dependencies إلى خاصية `imports` في الـ metadata الخاص بـ `@NgModule`.
 
 ```typescript
 @NgModule({
@@ -77,11 +77,11 @@ export class CustomMenu {
 export class CustomMenuModule {}
 ```
 
-تقبل مصفوفة `imports` وحدات NgModules أخرى، وكذلك المكوّنات والموجّهات والأنابيب المستقلة.
+تقبل مصفوفة `imports` الـ NgModules الأخرى، وكذلك الـ components والـ directives والـ pipes من نوع standalone.
 
 ### exports
 
-يمكن لـ NgModule أن _تُصدِّر_ المكوّنات والموجّهات والأنابيب المصرَّح عنها فيها بحيث تكون متاحة للمكوّنات ووحدات NgModules الأخرى.
+يمكن لـ NgModule أن _يُصدِّر_ الـ components والـ directives والـ pipes المصرَّح عنها فيه بحيث تكون متاحة للـ components والـ NgModules الأخرى.
 
 ```typescript
 @NgModule({
@@ -95,7 +95,7 @@ export class CustomMenuModule {}
 export class CustomMenuModule {}
 ```
 
-غير أن خاصية `exports` لا تقتصر على التصريحات. فيمكن لـ NgModule أيضًا أن تُصدِّر أي مكوّنات وموجّهات وأنابيب ووحدات NgModules أخرى تستوردها.
+غير أن خاصية `exports` لا تقتصر على التصريحات. فيمكن لـ NgModule أيضًا أن يُصدِّر أيًّا من الـ components والـ directives والـ pipes والـ NgModules الأخرى التي تستوردها.
 
 ```typescript
 @NgModule({
@@ -108,14 +108,14 @@ export class CustomMenuModule {}
 export class CustomMenuModule {}
 ```
 
-## مزوّدو `NgModule` {#ngmodule-providers}
+## الـ providers في `NgModule` {#ngmodule-providers}
 
-TIP: راجع [دليل حقن التبعيات](guide/di) للحصول على معلومات عن حقن التبعيات والمزوّدات.
+TIP: راجع [دليل الـ dependency injection](guide/di) للحصول على معلومات عن الـ dependency injection والـ providers.
 
-يمكن لـ `NgModule` أن تحدّد `providers` للتبعيات المحقونة. ويكون هؤلاء المزوّدون متاحين لما يلي:
+يمكن لـ `NgModule` أن يحدّد `providers` للـ dependencies المحقونة. وتكون هذه الـ providers متاحة لما يلي:
 
-- أي مكوّن أو موجّه أو أنبوب مستقل يستورد NgModule، و
-- `declarations` و`providers` الخاصة بأي NgModule _أخرى_ تستورد NgModule.
+- أي component أو directive أو pipe من نوع standalone يستورد NgModule، و
+- `declarations` و`providers` الخاصة بأي NgModule _آخر_ يستورد NgModule.
 
 ```typescript
 @NgModule({
@@ -138,16 +138,16 @@ export class UserProfileModule {}
 
 في المثال أعلاه:
 
-- توفّر `CustomMenuModule` الخدمة `OverlayManager`.
-- يمكن للمكوّنين `CustomMenu` و`CustomMenuItem` أن يحقنا `OverlayManager` لأنهما مصرَّح عنهما في `CustomMenuModule`.
-- يمكن لـ `UserProfile` أن يحقن `OverlayManager` لأن NgModule الخاصة به تستورد `CustomMenuModule`.
-- يمكن لـ `UserDataClient` أن يحقن `OverlayManager` لأن NgModule الخاصة به تستورد `CustomMenuModule`.
+- يوفّر `CustomMenuModule` الـ service `OverlayManager`.
+- يمكن لكلا الـ components `CustomMenu` و`CustomMenuItem` أن يحقنا `OverlayManager` لأنهما مصرَّح عنهما في `CustomMenuModule`.
+- يمكن لـ `UserProfile` أن يحقن `OverlayManager` لأن NgModule الخاص به يستورد `CustomMenuModule`.
+- يمكن لـ `UserDataClient` أن يحقن `OverlayManager` لأن NgModule الخاص به يستورد `CustomMenuModule`.
 
 ### نمط `forRoot` و`forChild` {#the-forroot-and-forchild-pattern}
 
-تعرّف بعض وحدات NgModules دالة ثابتة باسم `forRoot` تقبل بعض الإعدادات وتُرجع مصفوفة من المزوّدات. واسم "`forRoot`" اصطلاح يشير إلى أن المقصود إضافة هذه المزوّدات حصرًا إلى _جذر_ تطبيقك أثناء الإقلاع (bootstrap).
+تعرّف بعض الـ NgModules دالة ثابتة (static) باسم `forRoot` تقبل بعض الإعدادات وتُرجع مصفوفة (array) من الـ providers. واسم "`forRoot`" اصطلاح يشير إلى أن المقصود إضافة هذه الـ providers حصرًا إلى الـ _root_ في تطبيقك أثناء الـ bootstrap.
 
-أي مزوّدات تُضاف بهذه الطريقة تُحمَّل فورًا، مما يزيد حجم حزمة JavaScript عند التحميل الأولي للصفحة.
+أي providers تُضاف بهذه الطريقة تُحمَّل بأسلوب eager، مما يزيد حجم الـ bundle الخاص بـ JavaScript عند التحميل الأولي للصفحة.
 
 ```typescript
 bootstrapApplication(MyApplicationRoot, {
@@ -155,7 +155,7 @@ bootstrapApplication(MyApplicationRoot, {
 });
 ```
 
-وبالمثل، قد تعرّف بعض وحدات NgModules دالة ثابتة باسم `forChild` تشير إلى أن المقصود إضافة المزوّدات إلى مكوّنات داخل التسلسل الهرمي لتطبيقك.
+وبالمثل، قد تعرّف بعض الـ NgModules دالة ثابتة باسم `forChild` تشير إلى أن المقصود إضافة الـ providers إلى components داخل التسلسل الهرمي لتطبيقك.
 
 ```typescript
 @Component({
@@ -167,13 +167,13 @@ export class UserProfile {
 }
 ```
 
-## إقلاع التطبيق {#bootstrapping-an-application}
+## الـ bootstrap للتطبيق {#bootstrapping-an-application}
 
-IMPORTANT: يوصي فريق Angular باستخدام [bootstrapApplication](api/platform-browser/bootstrapApplication) بدلًا من `bootstrapModule` في كل الشيفرة الجديدة. استخدم هذا الدليل لفهم التطبيقات القائمة التي تُقلِع باستخدام `@NgModule`.
+IMPORTANT: يوصي فريق Angular باستخدام [bootstrapApplication](api/platform-browser/bootstrapApplication) بدلًا من `bootstrapModule` في كل الشيفرة الجديدة. استخدم هذا الدليل لفهم التطبيقات القائمة التي بُدئ تشغيلها بالـ bootstrap باستخدام `@NgModule`.
 
-يقبل المزخرِف `@NgModule` مصفوفة اختيارية باسم `bootstrap` قد تحتوي على مكوّن واحد أو أكثر.
+يقبل الـ decorator `@NgModule` مصفوفة (array) اختيارية باسم `bootstrap` قد تحتوي على component واحد أو أكثر.
 
-يمكنك استخدام الدالة [`bootstrapModule`](/api/core/PlatformRef#bootstrapModule) من [`platformBrowser`](api/platform-browser/platformBrowser) أو [`platformServer`](api/platform-server/platformServer) لبدء تطبيق Angular. وعند تشغيل هذه الدالة، تبحث في الصفحة عن أي عناصر تطابق محدِّد (selector) CSS الخاص بالمكوّنات المدرجة، ثم تعرض تلك المكوّنات في الصفحة.
+يمكنك استخدام الدالة [`bootstrapModule`](/api/core/PlatformRef#bootstrapModule) من [`platformBrowser`](api/platform-browser/platformBrowser) أو [`platformServer`](api/platform-server/platformServer) لبدء تطبيق Angular. وعند تشغيل هذه الدالة (function)، تبحث في الصفحة عن أي عناصر (element) تطابق CSS selector الخاص بالـ components المدرجة، ثم تعرض تلك الـ components في الصفحة.
 
 ```typescript
 import {platformBrowser} from '@angular/platform-browser';
@@ -188,6 +188,6 @@ export class MyApplicationModule {}
 platformBrowser().bootstrapModule(MyApplicationModule);
 ```
 
-يجب أيضًا التصريح عن المكوّنات المدرجة في `bootstrap` ضمن `declarations` الخاصة بـ NgModule.
+يجب أيضًا التصريح عن الـ components المدرجة في `bootstrap` ضمن `declarations` الخاصة بـ NgModule.
 
-عند إقلاع تطبيق من NgModule، تُحمَّل فورًا `providers` المجمَّعة لهذه الوحدة وجميع `providers` الخاصة بـ `imports` فيها، وتصبح متاحة للحقن في التطبيق بأكمله.
+عند عمل الـ bootstrap لتطبيق من NgModule، تُحمَّل `providers` المجمَّعة لهذا الـ module وجميع `providers` الخاصة بـ `imports` فيه بأسلوب eager، وتصبح متاحة للحقن في التطبيق بأكمله.

@@ -1,6 +1,6 @@
 # تجميع العناصر باستخدام ng-container
 
-`<ng-container>` عنصر خاص في Angular يجمّع عدة عناصر معًا أو يحدد موضعًا في القالب (template) دون عرض عنصر حقيقي في DOM.
+`<ng-container>` عنصر (element) خاص في Angular يجمّع عدة عناصر معًا أو يحدد موضعًا في الـ template دون عرض عنصر حقيقي في الـ DOM.
 
 ```angular-html
 <!-- Component template -->
@@ -20,17 +20,17 @@
 </section>
 ```
 
-يمكنك تطبيق الموجّهات (directives) على `<ng-container>` لإضافة سلوكيات أو إعدادات إلى جزء من قالبك.
+يمكنك تطبيق الـ directives على `<ng-container>` لإضافة سلوكيات أو إعدادات إلى جزء من الـ template.
 
-يتجاهل Angular ربط الأصناف وربط الأنماط ومستمعي أحداث DOM والسمات الثابتة المطبقة على `<ng-container>`، بما في ذلك ما يُطبَّق منها عبر موجّه. أما ربط السمات فيسبب أخطاء، وربط الخصائص لا يعمل إلا مع مُدخلات الموجّهات.
+يتجاهل Angular الـ class bindings والـ style bindings ومستمعي الحدث (event listener) في الـ DOM والسمات (attribute) الثابتة المطبقة على `<ng-container>`، بما في ذلك ما يُطبَّق منها عبر الـ directive. أما الـ attribute bindings فتسبب أخطاء، والـ property bindings لا تعمل إلا مع الـ inputs الخاصة بالـ directives.
 
 ## استخدام `<ng-container>` لعرض محتوى ديناميكي {#using-ng-container-to-display-dynamic-contents}
 
 يمكن أن يعمل `<ng-container>` كعنصر نائب لعرض محتوى ديناميكي.
 
-### عرض المكوّنات {#rendering-components}
+### عرض الـ components {#rendering-components}
 
-يمكنك استخدام الموجّه `NgComponentOutlet` المدمج في Angular لعرض مكوّن (component) ديناميكيًا في موضع `<ng-container>`.
+يمكنك استخدام الـ directive `NgComponentOutlet` المدمج في Angular لعرض component ديناميكيًا في موضع `<ng-container>`.
 
 ```angular-ts
 @Component({
@@ -45,11 +45,11 @@ export class UserProfile {
 }
 ```
 
-في المثال أعلاه، يعرض الموجّه `NgComponentOutlet` ديناميكيًا إما `AdminProfile` أو `BasicUserProfile` في موضع العنصر `<ng-container>`.
+في المثال أعلاه، يعرض الـ directive `NgComponentOutlet` ديناميكيًا إما `AdminProfile` أو `BasicUserProfile` في موضع العنصر `<ng-container>`.
 
-### عرض مقاطع القوالب {#rendering-template-fragments}
+### عرض مقاطع الـ template {#rendering-template-fragments}
 
-يمكنك استخدام الموجّه `NgTemplateOutlet` المدمج في Angular لعرض مقطع قالب (template fragment) ديناميكيًا في موضع `<ng-container>`.
+يمكنك استخدام الـ directive `NgTemplateOutlet` المدمج في Angular لعرض مقطع من الـ template ديناميكيًا في موضع `<ng-container>`.
 
 ```angular-ts
 @Component({
@@ -69,13 +69,13 @@ export class UserProfile {
 }
 ```
 
-في المثال أعلاه، يعرض الموجّه `ngTemplateOutlet` ديناميكيًا أحد مقطعَي القالب في موضع العنصر `<ng-container>`.
+في المثال أعلاه، يعرض الـ directive `ngTemplateOutlet` ديناميكيًا أحد مقطعَي الـ template في موضع العنصر `<ng-container>`.
 
-لمزيد من المعلومات حول `NgTemplateOutlet`، راجع [صفحة توثيق واجهة برمجة NgTemplateOutlet](/api/common/NgTemplateOutlet).
+لمزيد من المعلومات حول `NgTemplateOutlet`، راجع [صفحة توثيق الـ API الخاصة بـ NgTemplateOutlet](/api/common/NgTemplateOutlet).
 
-## استخدام `<ng-container>` مع الموجّهات البنيوية {#using-ng-container-with-structural-directives}
+## استخدام `<ng-container>` مع الـ structural directives {#using-ng-container-with-structural-directives}
 
-يمكنك أيضًا تطبيق الموجّهات البنيوية (structural directives) على عناصر `<ng-container>`. ومن الأمثلة الشائعة على ذلك `ngIf` و`ngFor`.
+يمكنك أيضًا تطبيق الـ structural directives على عناصر `<ng-container>`. ومن الأمثلة الشائعة على ذلك `ngIf` و`ngFor`.
 
 ```angular-html
 <ng-container *ngIf="permissions == 'admin'">
@@ -91,9 +91,9 @@ export class UserProfile {
 
 ## استخدام `<ng-container>` للحقن {#using-ng-container-for-injection}
 
-راجع [دليل حقن التبعيات](/guide/di) لمزيد من المعلومات حول نظام حقن التبعيات (dependency injection) في Angular.
+راجع [دليل الـ dependency injection](/guide/di) لمزيد من المعلومات حول نظام الـ dependency injection في Angular.
 
-عندما تطبّق موجّهًا على `<ng-container>`، يمكن للعناصر المنحدرة منه أن تحقن هذا الموجّه أو أي شيء يوفره. استخدم ذلك عندما تريد أن توفر قيمةً بأسلوب تصريحي (declarative) لجزء محدد من قالبك.
+عندما تطبّق directive على `<ng-container>`، يمكن للعناصر (element) المنحدرة منه أن تحقن هذا الـ directive أو أي شيء يوفره. استخدم ذلك عندما تريد أن توفر قيمةً بأسلوب تصريحي (declarative) لجزء محدد من الـ template.
 
 ```angular-ts
 @Directive({
@@ -112,4 +112,4 @@ export class Theme {
 </ng-container>
 ```
 
-في المثال أعلاه، يمكن للمكوّنين `ProfilePic` و`UserBio` حقن الموجّه `Theme` وتطبيق الأنماط بناءً على `mode` الخاص به.
+في المثال أعلاه، يمكن للـ components `ProfilePic` و`UserBio` حقن الـ directive `Theme` وتطبيق الأنماط بناءً على `mode` الخاص به.

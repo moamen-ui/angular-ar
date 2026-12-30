@@ -1,15 +1,15 @@
-# حقن التبعيات عمليًا
+# الـ dependency injection عمليًا
 
-يستكشف هذا الدليل ميزات إضافية لحقن التبعيات (DI) في Angular.
+يستكشف هذا الدليل ميزات إضافية لـ dependency injection (DI) في Angular.
 
-NOTE: للاطلاع على شرح شامل لـ InjectionToken والمزوّدات المخصصة، راجع [دليل تعريف مزوّدات التبعيات](guide/di/defining-dependency-providers#injection-tokens).
+NOTE: للاطلاع على شرح شامل لـ InjectionToken والـ providers المخصصة، راجع [دليل تعريف الـ providers للـ dependencies](guide/di/defining-dependency-providers#injection-tokens).
 
-## حقن عنصر DOM الخاص بالمكوّن {#inject-the-components-dom-element}
+## حقن عنصر DOM الخاص بالـ component {#inject-the-components-dom-element}
 
-مع أن المطورين يتجنبون ذلك عمومًا، فإن بعض التأثيرات البصرية وأدوات الطرف الثالث تتطلب الوصول إلى DOM مباشرةً.
-في مثل هذه الحالات، قد تحتاج إلى الوصول إلى عنصر DOM الخاص بمكوّن (component).
+مع أن المطورين يتجنبون ذلك عمومًا، فإن بعض التأثيرات البصرية وأدوات الطرف الثالث تتطلب الوصول إلى الـ DOM مباشرةً.
+في مثل هذه الحالات، قد تحتاج إلى الوصول إلى عنصر (element) DOM الخاص بالـ component.
 
-يتيح Angular الوصول إلى عنصر DOM الذي يقوم عليه `@Component` أو `@Directive` من خلال الحقن باستخدام الرمز `ElementRef`:
+يتيح Angular الوصول إلى عنصر DOM الذي يقوم عليه `@Component` أو `@Directive` من خلال الحقن باستخدام الـ token `ElementRef`:
 
 ```ts {highlight:[7]}
 import {Directive, ElementRef, inject} from '@angular/core';
@@ -26,9 +26,9 @@ export class HighlightDirective {
 }
 ```
 
-## حقن اسم وسم العنصر المضيف {#inject-the-host-elements-tag-name}
+## حقن اسم وسم الـ host element {#inject-the-host-elements-tag-name}
 
-للحصول على اسم وسم العنصر المضيف (host element)، احقنه باستخدام الرمز `HOST_TAG_NAME`.
+للحصول على اسم وسم الـ host element، احقنه باستخدام الـ token `HOST_TAG_NAME`.
 
 ```ts
 import {Directive, HOST_TAG_NAME, inject} from '@angular/core';
@@ -55,11 +55,11 @@ export class RoleButtonDirective {
 }
 ```
 
-NOTE: إذا كان من المحتمل ألا يكون للعنصر المضيف اسم وسم (مثل `ng-container` أو `ng-template`)، فاجعل الحقن اختياريًا.
+NOTE: إذا كان من المحتمل ألا يكون للـ host element اسم وسم (مثل `ng-container` أو `ng-template`)، فاجعل الحقن اختياريًا.
 
-## حل التبعيات الدائرية بمرجع أمامي {#resolve-circular-dependencies-with-a-forward-reference}
+## حل الـ dependencies الدائرية بمرجع أمامي {#resolve-circular-dependencies-with-a-forward-reference}
 
-في TypeScript، ترتيب تصريحات الأصناف مهم.
+في TypeScript، ترتيب تصريحات الأصناف (class) مهم.
 لا يمكنك الإشارة إلى صنف مباشرةً قبل تعريفه.
 
 لا يمثل هذا مشكلة عادةً، خاصةً إذا التزمت بالقاعدة المستحسنة _صنف واحد لكل ملف_.
@@ -70,7 +70,7 @@ NOTE: إذا كان من المحتمل ألا يكون للعنصر المضي�
 
 تواجه مشكلة مشابهة عندما يشير صنف _إلى نفسه_.
 على سبيل المثال، في مصفوفة `providers` الخاصة به.
-مصفوفة `providers` خاصية لدالة المزخرِف (decorator) `@Component()`، التي يجب أن تظهر قبل تعريف الصنف.
+مصفوفة (array) `providers` خاصية (property) لدالة (function) الـ decorator `@Component()`، التي يجب أن تظهر قبل تعريف الصنف.
 يمكن حل هذه المراجع الدائرية باستخدام `forwardRef`.
 
 ```typescript {header: 'app.component.ts', highlight: [4]}

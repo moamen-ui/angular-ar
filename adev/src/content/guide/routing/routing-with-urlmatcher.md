@@ -1,20 +1,20 @@
-# إنشاء مطابقات مسارات مخصصة
+# إنشاء مطابقات مخصصة للـ routes
 
-يدعم موجِّه Angular استراتيجية مطابقة قوية يمكنك استخدامها لمساعدة المستخدمين على التنقل في تطبيقك.
-وتدعم استراتيجية المطابقة هذه المسارات الثابتة، والمسارات المتغيرة ذات المعاملات، ومسارات محرف البدل (wildcard)، وغيرها.
+يدعم الـ router في Angular استراتيجية مطابقة قوية يمكنك استخدامها لمساعدة المستخدمين على التنقل في تطبيقك.
+وتدعم استراتيجية المطابقة هذه الـ routes الثابتة، والـ routes المتغيرة ذات المعاملات (parameters)، والـ routes ذات محرف البدل (wildcard)، وغيرها.
 كما يمكنك بناء مطابقة أنماط مخصصة خاصة بك للحالات التي تكون فيها عناوين URL أكثر تعقيدًا.
 
-في هذا الدرس التعليمي، ستبني مطابِق مسارات (route matcher) مخصصًا باستخدام `UrlMatcher` من Angular.
+في هذا الدرس التعليمي، ستبني route matcher مخصصًا باستخدام `UrlMatcher` من Angular.
 يبحث هذا المطابِق في عنوان URL عن معرّف حساب على X (Twitter سابقًا).
 
 ## الأهداف {#objectives}
 
-تنفيذ `UrlMatcher` الخاص بـ Angular لإنشاء مطابِق مسارات مخصص.
+تنفيذ `UrlMatcher` الخاص بـ Angular لإنشاء route matcher مخصص.
 
 ## إنشاء تطبيق نموذجي {#create-a-sample-application}
 
 باستخدام Angular CLI، أنشئ تطبيقًا جديدًا باسم _angular-custom-route-match_.
-وإضافةً إلى إطار تطبيق Angular الافتراضي، ستنشئ أيضًا مكوّنًا باسم _profile_.
+وإضافةً إلى إطار تطبيق Angular الافتراضي، ستنشئ أيضًا component باسم _profile_.
 
 1. أنشئ مشروع Angular جديدًا باسم _angular-custom-route-match_.
 
@@ -29,7 +29,7 @@
    بعد لحظات قليلة، يصبح المشروع الجديد `angular-custom-route-match` جاهزًا.
 
 1. من الطرفية، انتقل إلى المجلد `angular-custom-route-match`.
-1. أنشئ مكوّنًا باسم _profile_.
+1. أنشئ component باسم _profile_.
 
    ```shell
    ng generate component profile
@@ -43,14 +43,14 @@
 
    <docs-code header="app.html" path="adev/src/content/examples/routing-with-urlmatcher/src/app/app.html"/>
 
-## إعداد المسارات في تطبيقك {#configure-your-routes-for-your-application}
+## إعداد الـ routes في تطبيقك {#configure-your-routes-for-your-application}
 
-بعد أن أصبح إطار تطبيقك جاهزًا، تحتاج بعد ذلك إلى إضافة إمكانيات التوجيه إلى الملف `app.config.ts`.
+بعد أن أصبح إطار تطبيقك جاهزًا، تحتاج بعد ذلك إلى إضافة إمكانيات الـ routing إلى الملف `app.config.ts`.
 وضمن هذه العملية، ستنشئ مطابِق URL مخصصًا يبحث في العنوان عن معرّف حساب على X.
 ويُعرَف هذا المعرّف بالرمز `@` الذي يسبقه.
 
 1. في محرر الشيفرة، افتح الملف `app.config.ts`.
-1. أضف عبارة `import` لكل من `provideRouter` و`withComponentInputBinding` من Angular، وكذلك لمسارات التطبيق.
+1. أضف عبارة `import` لكل من `provideRouter` و`withComponentInputBinding` من Angular، وكذلك لـ routes التطبيق.
 
    ```ts
    import {provideRouter, withComponentInputBinding} from '@angular/router';
@@ -58,28 +58,28 @@
    import {routes} from './app.routes';
    ```
 
-1. في مصفوفة المزوّدات (providers)، أضف العبارة `provideRouter(routes, withComponentInputBinding())`.
+1. في مصفوفة (array) الـ providers، أضف العبارة `provideRouter(routes, withComponentInputBinding())`.
 
-1. عرّف مطابِق المسارات المخصص بإضافة الشيفرة التالية إلى مسارات التطبيق.
+1. عرّف الـ route matcher المخصص بإضافة الشيفرة التالية إلى الـ routes الخاصة بالتطبيق.
 
    <docs-code header="app.routes.ts" path="adev/src/content/examples/routing-with-urlmatcher/src/app/app.routes.ts" region="matcher"/>
 
-هذا المطابِق المخصص دالة تنفذ المهام التالية:
+هذا المطابِق المخصص دالة (function) تنفذ المهام التالية:
 
 - يتحقق المطابِق من أن المصفوفة تحتوي على مقطع واحد فقط
 - يستخدم المطابِق تعبيرًا نمطيًا للتأكد من تطابق صيغة اسم المستخدم
-- إذا حدث تطابق، تُرجع الدالة عنوان URL بأكمله، وتعرّف معامل مسار باسم `username` بوصفه جزءًا من نص المسار
-- إذا لم يحدث تطابق، تُرجع الدالة `null` ويتابع الموجِّه البحث عن مسارات أخرى تطابق العنوان
+- إذا حدث تطابق، تُرجع الدالة عنوان URL بأكمله، وتعرّف route parameter باسم `username` بوصفه جزءًا من نص المسار
+- إذا لم يحدث تطابق، تُرجع الدالة `null` ويتابع الـ router البحث عن routes أخرى تطابق العنوان
 
-HELPFUL: يتصرف مطابِق URL المخصص مثل أي تعريف مسار آخر. عرّف المسارات الفرعية أو المسارات ذات التحميل الكسول كما تفعل مع أي مسار آخر.
+HELPFUL: يتصرف مطابِق URL المخصص مثل أي تعريف route آخر. عرّف الـ routes الأبناء (child) أو الـ routes التي تُحمَّل بأسلوب lazy كما تفعل مع أي route آخر.
 
-## قراءة معاملات المسار {#reading-the-route-parameters}
+## قراءة الـ route parameters {#reading-the-route-parameters}
 
-بعد تجهيز المطابِق المخصص، يمكنك الآن ربط معامل المسار في المكوّن `profile`.
+بعد تجهيز المطابِق المخصص، يمكنك الآن ربط الـ route parameter في الـ component `profile`.
 
-في محرر الشيفرة، افتح الملف `profile.ts` وأنشئ مُدخلًا `input` يطابق المعامل `username`.
+في محرر الشيفرة، افتح الملف `profile.ts` وأنشئ `input` يطابق المعامل `username`.
 لقد أضفنا سابقًا الميزة `withComponentInputBinding`
-إلى `provideRouter`. ويسمح هذا للموجِّه `Router` بربط المعلومات مباشرةً بمكوّنات المسار.
+إلى `provideRouter`. ويسمح هذا للـ `Router` بربط المعلومات مباشرةً بـ components الـ routes.
 
 ```ts
 username = input.required<string>();
@@ -105,12 +105,12 @@ username = input.required<string>();
 
 ## الخطوات التالية {#next-steps}
 
-تمنحك مطابقة الأنماط باستخدام موجِّه Angular مرونة كبيرة عندما تكون في تطبيقك عناوين URL ديناميكية.
-لمعرفة المزيد عن موجِّه Angular، انظر الموضوعات التالية:
+تمنحك مطابقة الأنماط باستخدام الـ router في Angular مرونة كبيرة عندما تكون في تطبيقك عناوين URL ديناميكية.
+لمعرفة المزيد عن الـ router في Angular، انظر الموضوعات التالية:
 
 <docs-pill-row>
-  <docs-pill href="guide/routing/common-router-tasks" title="التوجيه والتنقل داخل التطبيق"/>
-  <docs-pill href="api/router/Router" title="واجهة Router API"/>
+  <docs-pill href="guide/routing/common-router-tasks" title="الـ routing والتنقل داخل التطبيق"/>
+  <docs-pill href="api/router/Router" title="الـ Router API"/>
 </docs-pill-row>
 
 HELPFUL: يستند هذا المحتوى إلى مقال [Custom Route Matching with the Angular Router](https://medium.com/@brandontroberts/custom-route-matching-with-the-angular-router-fbdd48665483) بقلم [Brandon Roberts](https://x.com/brandontroberts).

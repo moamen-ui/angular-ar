@@ -1,16 +1,16 @@
-# المتغيّرات في القوالب
+# المتغيّرات في الـ templates
 
-في Angular نوعان من تصريحات المتغيّرات في القوالب (templates): متغيّرات القالب المحلية ومتغيّرات مرجع القالب.
+في Angular نوعان من تصريحات المتغيّرات (variable) في الـ templates: متغيّرات الـ template المحلية والـ template reference variables.
 
-HELPFUL: لا يعني «القالب» في هذا الدليل ملف قالب HTML بأكمله، بل يشير فقط إلى بنية أو تعبير محدد من القالب داخل الملف.
+HELPFUL: لا يعني «template» في هذا الدليل ملف الـ HTML template بأكمله، بل يشير فقط إلى بنية أو تعبير (expression) محدد من الـ template داخل الملف.
 
-## متغيّرات القالب المحلية باستخدام `@let` {#local-template-variables-with-let}
+## متغيّرات الـ template المحلية باستخدام `@let` {#local-template-variables-with-let}
 
-تتيح لك صياغة `@let` في Angular تعريف متغيّر محلي وإعادة استخدامه في أنحاء القالب، على غرار [صياغة `let` في JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let).
+تتيح لك صياغة `@let` في Angular تعريف متغيّر (variable) محلي وإعادة استخدامه في أنحاء الـ template، على غرار [صياغة `let` في JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let).
 
 ### استخدام `@let` {#using-let}
 
-استخدم `@let` لتعريف متغيّر تستند قيمته إلى نتيجة تعبير قالب. ويُبقي Angular قيمة المتغيّر محدَّثة تلقائيًا وفق التعبير المعطى، على غرار [عمليات الربط](/guide/templates/binding).
+استخدم `@let` للتصريح عن متغيّر (variable) تستند قيمته إلى نتيجة تعبير (expression) في الـ template. ويُبقي Angular قيمة المتغيّر محدَّثة تلقائيًا وفق التعبير المعطى، على غرار [الـ bindings](/guide/templates/binding).
 
 ```angular-html
 @let name = user.name;
@@ -24,11 +24,11 @@ HELPFUL: لا يعني «القالب» في هذا الدليل ملف قالب
   'Ut enim ad minim veniam...';
 ```
 
-يمكن لكل كتلة `@let` أن تعرّف متغيّرًا واحدًا بالضبط. ولا يمكنك تعريف عدة متغيّرات في الكتلة نفسها باستخدام الفاصلة.
+يمكن لكل كتلة `@let` أن تصرّح عن متغيّر واحد بالضبط. ولا يمكنك التصريح عن عدة متغيّرات في الكتلة نفسها باستخدام الفاصلة.
 
 ### الرجوع إلى قيمة `@let` {#referencing-the-value-of-let}
 
-بعد تعريف متغيّر باستخدام `@let`، يمكنك إعادة استخدامه في القالب نفسه:
+بعد التصريح عن متغيّر (variable) باستخدام `@let`، يمكنك إعادة استخدامه في الـ template نفسه:
 
 ```angular-html
 @let user = user$ | async;
@@ -49,7 +49,7 @@ HELPFUL: لا يعني «القالب» في هذا الدليل ملف قالب
 
 ### قابلية الإسناد {#assignability}
 
-من الفروق الأساسية بين `@let` و`let` في JavaScript أن `@let` لا يمكن إعادة إسناده بعد تعريفه. غير أن Angular يُبقي قيمة المتغيّر محدَّثة تلقائيًا وفق التعبير المعطى.
+من الفروق الأساسية بين `@let` و`let` في JavaScript أن `@let` لا يمكن إعادة إسناده بعد التصريح عنه. غير أن Angular يُبقي قيمة المتغيّر (variable) محدَّثة تلقائيًا وفق التعبير (expression) المعطى.
 
 ```angular-html
 @let value = 1;
@@ -60,9 +60,9 @@ HELPFUL: لا يعني «القالب» في هذا الدليل ملف قالب
 
 ### نطاق المتغيّر {#variable-scope}
 
-نطاق تصريحات `@let` هو العرض (view) الحالي وكل ما يتفرّع عنه. ويُنشئ Angular عرضًا جديدًا عند حدود المكوّنات (components)، وحيثما يمكن أن يحتوي القالب على محتوى ديناميكي، مثل كتل التحكم في التدفق، وكتل `@defer`، والموجّهات (directives) البنيوية.
+نطاق تصريحات `@let` هو الـ view الحالي وكل ما يتفرّع عنه. ويُنشئ Angular view جديدًا عند حدود الـ components، وحيثما يمكن أن يحتوي الـ template على محتوى ديناميكي، مثل كتل الـ control flow، وكتل `@defer`، والـ structural directives.
 
-وبما أن تصريحات `@let` لا تُرفع (hoisted)، فإنه **لا يمكن** الوصول إليها من العروض الأم أو العروض الشقيقة:
+وبما أن تصريحات `@let` لا تُرفع (hoisted)، فإنه **لا يمكن** الوصول إليها من الـ view الأب (parent) أو الـ views الشقيقة:
 
 ```angular-html
 @let topLevel = value;
@@ -100,42 +100,42 @@ HELPFUL: لا يعني «القالب» في هذا الدليل ملف قالب
 - تليها مسافة بيضاء واحدة أو أكثر، دون أسطر جديدة.
 - يليها اسم JavaScript صالح وصفر أو أكثر من المسافات البيضاء.
 - يليه الرمز = وصفر أو أكثر من المسافات البيضاء.
-- يليه تعبير Angular يمكن أن يمتد على عدة أسطر.
+- يليه تعبير (expression) Angular يمكن أن يمتد على عدة أسطر.
 - تنتهي بالرمز `;`.
 
-## متغيّرات مرجع القالب {#template-reference-variables}
+## الـ template reference variables {#template-reference-variables}
 
-تتيح لك متغيّرات مرجع القالب (template reference variables) تعريف متغيّر يشير إلى قيمة من عنصر في قالبك.
+تتيح لك الـ template reference variables طريقة للتصريح عن متغيّر (variable) يشير إلى قيمة من عنصر (element) في الـ template.
 
-يمكن لمتغيّر مرجع القالب أن يشير إلى ما يلي:
+يمكن لـ template reference variable أن يشير إلى ما يلي:
 
-- عنصر DOM داخل القالب (بما في ذلك [العناصر المخصصة](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements))
-- مكوّن أو موجّه في Angular
+- عنصر DOM داخل الـ template (بما في ذلك [العناصر المخصصة](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements))
+- component أو directive في Angular
 - [TemplateRef](/api/core/TemplateRef) من [ng-template](/api/core/ng-template)
 
-يمكنك استخدام متغيّرات مرجع القالب لقراءة المعلومات من جزء في القالب داخل جزء آخر من القالب نفسه.
+يمكنك استخدام الـ template reference variables لقراءة المعلومات من جزء في الـ template داخل جزء آخر من الـ template نفسه.
 
-### تعريف متغيّر مرجع القالب {#declaring-a-template-reference-variable}
+### التصريح عن template reference variable {#declaring-a-template-reference-variable}
 
-يمكنك تعريف متغيّر على عنصر في القالب بإضافة سمة تبدأ برمز المربّع (`#`) يليه اسم المتغيّر.
+يمكنك التصريح عن متغيّر (variable) على عنصر (element) في الـ template بإضافة سمة (attribute) تبدأ برمز المربّع (`#`) يليه اسم المتغيّر.
 
 ```angular-html
 <!-- Create a template reference variable named "taskInput", referring to the HTMLInputElement. -->
 <input #taskInput placeholder="Enter task name" />
 ```
 
-### إسناد القيم إلى متغيّرات مرجع القالب {#assigning-values-to-template-reference-variables}
+### إسناد القيم إلى الـ template reference variables {#assigning-values-to-template-reference-variables}
 
-يُسند Angular قيمة إلى متغيّرات القالب بناءً على العنصر الذي عُرِّف عليه المتغيّر.
+يُسند Angular قيمة إلى متغيّرات (variable) الـ template بناءً على العنصر (element) الذي صُرِّح عن المتغيّر عليه.
 
-إذا عرّفت المتغيّر على مكوّن في Angular، فإن المتغيّر يشير إلى نسخة المكوّن.
+إذا صرّحت عن المتغيّر على component في Angular، فإن المتغيّر يشير إلى نسخة الـ component.
 
 ```angular-html
 <!-- The `startDate` variable is assigned the instance of `MyDatepicker`. -->
 <my-datepicker #startDate />
 ```
 
-إذا عرّفت المتغيّر على عنصر `<ng-template>`، فإن المتغيّر يشير إلى نسخة TemplateRef تمثّل القالب. ولمزيد من المعلومات، راجع [كيف يستخدم Angular صياغة النجمة \*](/guide/directives/structural-directives#structural-directive-shorthand) في [الموجّهات البنيوية](/guide/directives/structural-directives).
+إذا صرّحت عن المتغيّر على عنصر `<ng-template>`، فإن المتغيّر يشير إلى نسخة TemplateRef تمثّل الـ template. ولمزيد من المعلومات، راجع [كيف يستخدم Angular صياغة (syntax) النجمة \*](/guide/directives/structural-directives#structural-directive-shorthand) في [الـ structural directives](/guide/directives/structural-directives).
 
 ```angular-html
 <!-- The `myFragment` variable is assigned the `TemplateRef` instance corresponding to this template fragment. -->
@@ -144,16 +144,16 @@ HELPFUL: لا يعني «القالب» في هذا الدليل ملف قالب
 </ng-template>
 ```
 
-إذا عرّفت المتغيّر على أي عنصر معروض آخر، فإن المتغيّر يشير إلى نسخة `HTMLElement`.
+إذا صرّحت عن المتغيّر على أي عنصر معروض آخر، فإن المتغيّر يشير إلى نسخة `HTMLElement`.
 
 ```angular-html
 <!-- The "taskInput" variable refers to the HTMLInputElement instance. -->
 <input #taskInput placeholder="Enter task name" />
 ```
 
-#### إسناد مرجع إلى موجّه في Angular {#assigning-a-reference-to-an-angular-directive}
+#### إسناد مرجع إلى directive في Angular {#assigning-a-reference-to-an-angular-directive}
 
-قد تتضمن موجّهات Angular خاصية `exportAs` تحدّد اسمًا يمكن الإشارة إلى الموجّه به في القالب:
+قد تتضمن الـ directives في Angular خاصية `exportAs` تحدّد اسمًا يمكن الإشارة إلى الـ directive به في الـ template:
 
 ```angular-ts
 @Directive({
@@ -165,20 +165,20 @@ export class DropZone {
 }
 ```
 
-عندما تعرّف متغيّر قالب على عنصر، يمكنك أن تُسند إلى ذلك المتغيّر نسخة موجّه بتحديد اسم `exportAs` هذا:
+عندما تصرّح عن متغيّر (variable) في الـ template على عنصر (element)، يمكنك أن تُسند إلى ذلك المتغيّر نسخة directive بتحديد اسم `exportAs` هذا:
 
 ```angular-html
 <!-- The `firstZone` variable refers to the `DropZone` directive instance. -->
 <section dropZone #firstZone="dropZone">...</section>
 ```
 
-لا يمكنك الإشارة إلى موجّه لا يحدّد اسم `exportAs`.
+لا يمكنك الإشارة إلى directive لا يحدّد اسم `exportAs`.
 
-### استخدام متغيّرات مرجع القالب مع الاستعلامات {#using-template-reference-variables-with-queries}
+### استخدام الـ template reference variables مع الـ queries {#using-template-reference-variables-with-queries}
 
-إضافةً إلى استخدام متغيّرات القالب لقراءة القيم من جزء آخر في القالب نفسه، يمكنك أيضًا استخدام هذا الأسلوب من تعريف المتغيّرات «لتعليم» عنصر من أجل [استعلامات المكوّنات والموجّهات](/guide/components/queries).
+إضافةً إلى استخدام متغيّرات (variable) الـ template لقراءة القيم من جزء آخر في الـ template نفسه، يمكنك أيضًا استخدام هذا الأسلوب من التصريح عن المتغيّرات «لتعليم» عنصر (element) من أجل [الـ queries الخاصة بالـ components والـ directives](/guide/components/queries).
 
-عندما تريد الاستعلام عن عنصر محدد في قالب، يمكنك تعريف متغيّر قالب على ذلك العنصر ثم الاستعلام عن العنصر بناءً على اسم المتغيّر.
+عندما تريد الاستعلام عن عنصر محدد في الـ template، يمكنك التصريح عن متغيّر في الـ template على ذلك العنصر ثم الاستعلام عن العنصر بناءً على اسم المتغيّر.
 
 ```angular-html
 <input #description value="Original description" />
@@ -195,21 +195,21 @@ export class AppComponent {
 }
 ```
 
-راجع [الإشارة إلى العناصر الفرعية باستخدام الاستعلامات](/guide/components/queries) لمزيد من المعلومات حول الاستعلامات.
+راجع [الإشارة إلى العناصر الفرعية باستخدام الـ queries](/guide/components/queries) لمزيد من المعلومات حول الـ queries.
 
-### نطاق متغيّرات القالب {#template-variable-scope}
+### نطاق متغيّرات الـ template {#template-variable-scope}
 
-كما هو الحال مع المتغيّرات في شيفرة JavaScript أو TypeScript، يقتصر نطاق متغيّرات القالب على القالب الذي يعرّفها.
+كما هو الحال مع المتغيّرات (variable) في شيفرة JavaScript أو TypeScript، يقتصر نطاق متغيّرات الـ template على الـ template الذي يصرّح عنها.
 
-وبالمثل، تُنشئ [كتل التحكم في التدفق](guide/templates/control-flow) مثل `@if` و`@for`، و[الموجّهات البنيوية](guide/directives/structural-directives)، وتصريحات `<ng-template>` نطاق قالب متداخلًا جديدًا، تمامًا كما تُنشئ عبارات التحكم في التدفق في JavaScript مثل `if` و`for` نطاقات معجمية جديدة. ولا يمكنك الوصول إلى متغيّرات القالب داخل أحد هذه القوالب المتداخلة من خارج حدوده.
+وبالمثل، تُنشئ [كتل الـ control flow](guide/templates/control-flow) مثل `@if` و`@for`، و[الـ structural directives](guide/directives/structural-directives)، وتصريحات `<ng-template>` نطاق template متداخلًا (nested) جديدًا، تمامًا كما تُنشئ عبارات (statement) الـ control flow في JavaScript مثل `if` و`for` نطاقات معجمية جديدة. ولا يمكنك الوصول إلى متغيّرات الـ template داخل أحد هذه الـ templates المتداخلة من خارج حدوده.
 
-HELPFUL: عرّف المتغيّر مرة واحدة فقط في القالب لتبقى القيمة في وقت التشغيل قابلة للتوقّع.
+HELPFUL: عرّف المتغيّر مرة واحدة فقط في الـ template لتبقى القيمة في وقت التشغيل (runtime) قابلة للتوقّع.
 
-#### الوصول من قالب متداخل {#accessing-in-a-nested-template}
+#### الوصول من template متداخل {#accessing-in-a-nested-template}
 
-يمكن للقالب الداخلي الوصول إلى متغيّرات القالب التي يعرّفها القالب الخارجي.
+يمكن للـ template الداخلي الوصول إلى متغيّرات (variable) الـ template التي يعرّفها الـ template الخارجي.
 
-في المثال التالي، يؤدي تغيير النص في `<input>` إلى تغيير القيمة في `<span>`، لأن Angular يطبّق التغييرات فورًا عبر متغيّر القالب `ref1`.
+في المثال التالي، يؤدي تغيير النص في `<input>` إلى تغيير القيمة في `<span>`، لأن Angular يطبّق التغييرات فورًا عبر متغيّر الـ template `ref1`.
 
 ```angular-html
 <input #ref1 type="text" [(ngModel)]="firstExample" />
@@ -219,9 +219,9 @@ HELPFUL: عرّف المتغيّر مرة واحدة فقط في القالب ل
 }
 ```
 
-في هذه الحالة، تُنشئ كتلة `@if` نطاق قالب جديدًا، يشمل المتغيّر `ref1` من النطاق الأب.
+في هذه الحالة، تُنشئ كتلة `@if` نطاق template جديدًا، يشمل المتغيّر `ref1` من النطاق الأب (parent).
 
-لكنّ الوصول من القالب الأب إلى متغيّر قالب في نطاق فرعي لا ينجح:
+لكنّ الوصول من الـ template الأب إلى متغيّر في الـ template من النطاق الابن (child) لا ينجح:
 
 ```angular-html {avoid}
 @if (true) {
@@ -231,4 +231,4 @@ HELPFUL: عرّف المتغيّر مرة واحدة فقط في القالب ل
 <span>Value: {{ ref2?.value }}</span>
 ```
 
-هنا، عُرِّف `ref2` في النطاق الفرعي الذي أنشأته `@if`، ولا يمكن الوصول إليه من القالب الأب.
+هنا، صُرِّح عن `ref2` في النطاق الابن الذي أنشأته `@if`، ولا يمكن الوصول إليه من الـ template الأب.

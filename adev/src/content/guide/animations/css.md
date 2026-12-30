@@ -22,23 +22,23 @@
 
 <docs-code header="animations.css" path="adev/src/content/examples/animations/src/app/animations.css" region="animation-shared"/>
 
-ستؤدي إضافة صنف CSS `animated-class` إلى أي عنصر إلى تشغيل الرسوم المتحركة على ذلك العنصر.
+ستؤدي إضافة الصنف `animated-class` إلى أي عنصر (element) إلى تشغيل الرسوم المتحركة على ذلك العنصر.
 
 ## تحريك انتقال {#animating-a-transition}
 
 ### تحريك الحالة والأنماط {#animating-state-and-styles}
 
-قد ترغب في التحريك بين حالتين مختلفتين، مثلًا عند فتح عنصر أو إغلاقه. يمكنك تحقيق ذلك باستخدام أصناف CSS، إما برسوم متحركة ذات إطارات رئيسية أو بأنماط الانتقال (transition).
+قد ترغب في التحريك بين حالتين (state) مختلفتين، مثلًا عند فتح عنصر (element) أو إغلاقه. يمكنك تحقيق ذلك باستخدام أصناف CSS (CSS class)، إما برسوم متحركة ذات إطارات رئيسية أو بأنماط الانتقال (transition).
 
 <docs-code header="animations.css" path="adev/src/content/examples/animations/src/app/animations.css" region="animation-states"/>
 
-تُفعَّل الحالة `open` أو `closed` بتبديل أصناف CSS على العنصر في مكوّنك (component). يمكنك العثور على أمثلة لكيفية فعل ذلك في [دليل القوالب](guide/templates/binding#css-class-and-style-property-bindings).
+تُشغَّل الحالة `open` أو `closed` بتبديل أصناف CSS على العنصر في الـ component. يمكنك العثور على أمثلة لكيفية فعل ذلك في [دليل الـ templates](guide/templates/binding#css-class-and-style-property-bindings).
 
-يمكنك الاطلاع على أمثلة مشابهة في دليل القوالب حول [تحريك الأنماط مباشرة](guide/templates/binding#css-style-properties).
+يمكنك الاطلاع على أمثلة مشابهة في دليل الـ templates حول [تحريك الأنماط مباشرة](guide/templates/binding#css-style-properties).
 
-### الانتقالات والتوقيت ومنحنيات التسارع (easing) {#transitions-timing-and-easing}
+### الانتقالات والتوقيت ومنحنيات التسارع {#transitions-timing-and-easing}
 
-كثيرًا ما يتطلب التحريك ضبط التوقيت والتأخير وسلوك منحنيات التسارع. ويمكن تحقيق ذلك باستخدام عدة خصائص CSS أو خصائص مختصرة.
+كثيرًا ما يتطلب التحريك ضبط التوقيت والتأخير وسلوك منحنيات التسارع (easing). ويمكن تحقيق ذلك باستخدام عدة خصائص (property) CSS أو خصائص مختصرة.
 
 حدّد `animation-duration` و`animation-delay` و`animation-timing-function` للرسوم المتحركة ذات الإطارات الرئيسية في CSS، أو استخدم بدلًا منها الخاصية المختصرة `animation`.
 
@@ -50,7 +50,7 @@
 
 ### تشغيل رسوم متحركة {#triggering-an-animation}
 
-يمكن تشغيل الرسوم المتحركة بتبديل أنماط CSS أو أصنافها. بمجرد وجود صنف CSS على عنصر ما، تحدث الرسوم المتحركة. وتؤدي إزالة الصنف إلى إعادة العنصر إلى ما هو معرّف له من CSS. إليك مثالًا:
+يمكن تشغيل الرسوم المتحركة بتبديل أنماط CSS أو أصنافها (class). بمجرد وجود صنف CSS على عنصر (element) ما، تحدث الرسوم المتحركة. وتؤدي إزالة الصنف إلى إعادة العنصر إلى ما هو معرّف له من CSS. إليك مثالًا:
 
 <docs-code-multifile preview path="adev/src/content/examples/animations/src/app/native-css/open-close.ts">
     <docs-code header="open-close.ts" path="adev/src/content/examples/animations/src/app/native-css/open-close.ts" />
@@ -58,7 +58,7 @@
     <docs-code header="open-close.css" path="adev/src/content/examples/animations/src/app/native-css/open-close.css"/>
 </docs-code-multifile>
 
-## الانتقالات والمشغّلات {#transition-and-triggers}
+## الانتقالات والـ triggers {#transition-and-triggers}
 
 ### تحريك الارتفاع التلقائي {#animating-auto-height}
 
@@ -72,9 +72,9 @@
 
 إذا لم يكن عليك القلق بشأن دعم جميع المتصفحات، فيمكنك أيضًا الاطلاع على `calc-size()`، وهي الحل الحقيقي لتحريك الارتفاع التلقائي. راجع [توثيق MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/calc-size) و[هذا الدرس](https://frontendmasters.com/blog/one-of-the-boss-battles-of-css-is-almost-won-transitioning-to-auto/) لمزيد من المعلومات.
 
-### تحريك الدخول إلى العرض والخروج منه {#animate-entering-and-leaving-a-view}
+### تحريك الدخول إلى الـ view والخروج منه {#animate-entering-and-leaving-a-view}
 
-يمكنك إنشاء رسوم متحركة عند دخول عنصر إلى العرض (view) أو مغادرته. لنبدأ بالنظر في كيفية تحريك عنصر يدخل إلى العرض. سنفعل ذلك باستخدام `animate.enter`، التي تطبّق أصناف الرسوم المتحركة عند دخول العنصر إلى العرض.
+يمكنك إنشاء رسوم متحركة عند دخول عنصر (element) إلى الـ view أو مغادرته. لنبدأ بالنظر في كيفية تحريك عنصر يدخل إلى الـ view. سنفعل ذلك باستخدام `animate.enter`، التي تطبّق أصناف (class) الرسوم المتحركة عند دخول العنصر إلى الـ view.
 
 <docs-code-multifile preview path="adev/src/content/examples/animations/src/app/native-css/insert.ts">
     <docs-code header="insert.ts" path="adev/src/content/examples/animations/src/app/native-css/insert.ts" />
@@ -82,7 +82,7 @@
     <docs-code header="insert.css" path="adev/src/content/examples/animations/src/app/native-css/insert.css"  />
 </docs-code-multifile>
 
-تحريك عنصر عند مغادرته العرض مشابه لتحريكه عند دخوله إلى العرض. استخدم `animate.leave` لتحديد أصناف CSS المطلوب تطبيقها عندما يغادر العنصر العرض.
+تحريك عنصر عند مغادرته الـ view مشابه لتحريكه عند دخوله إلى الـ view. استخدم `animate.leave` لتحديد أصناف CSS المطلوب تطبيقها عندما يغادر العنصر الـ view.
 
 <docs-code-multifile preview path="adev/src/content/examples/animations/src/app/native-css/remove.ts">
     <docs-code header="remove.ts" path="adev/src/content/examples/animations/src/app/native-css/remove.ts" />
@@ -90,7 +90,7 @@
     <docs-code header="remove.css" path="adev/src/content/examples/animations/src/app/native-css/remove.css"  />
 </docs-code-multifile>
 
-NOTE: لا تنطلق رسوم `animate.leave` المتحركة للأبناء إلا داخل قالب (template) المكوّن نفسه. ولن تنطلق رسوم `animate.leave` المتحركة في المكوّنات المتداخلة عند إزالة عنصر أب.
+NOTE: لا تنطلق رسوم `animate.leave` المتحركة للأبناء (child) إلا داخل الـ template الخاص بالـ component نفسه. ولن تنطلق رسوم `animate.leave` المتحركة في الـ components المتداخلة (nested) عند إزالة عنصر أب (parent).
 
 لمزيد من المعلومات عن `animate.enter` و`animate.leave`، راجع [دليل رسوم الدخول والخروج المتحركة](guide/animations).
 
@@ -108,7 +108,7 @@ NOTE: لا تنطلق رسوم `animate.leave` المتحركة للأبناء �
 
 إذا أردت تعطيل الرسوم المتحركة التي حددتها، فلديك عدة خيارات.
 
-1. أنشئ صنف CSS مخصصًا يفرض قيمة `none` على الرسوم المتحركة والانتقال.
+1. أنشئ صنف CSS (CSS class) مخصصًا يفرض قيمة `none` على الرسوم المتحركة والانتقال.
 
 ```css
 .no-animation {
@@ -117,15 +117,15 @@ NOTE: لا تنطلق رسوم `animate.leave` المتحركة للأبناء �
 }
 ```
 
-يؤدي تطبيق هذا الصنف على عنصر إلى منع انطلاق أي رسم متحرك عليه. ويمكنك بدلًا من ذلك تطبيقه على نطاق DOM بأكمله أو على جزء منه لفرض هذا السلوك. لكن هذا يمنع انطلاق أحداث الرسوم المتحركة. فإذا كنت تنتظر أحداث الرسوم المتحركة لإزالة عنصر، فلن ينجح هذا الحل. والحل البديل هو ضبط المدد على 1 ميلي ثانية.
+يؤدي تطبيق هذا الصنف على عنصر (element) إلى منع انطلاق أي رسم متحرك عليه. ويمكنك بدلًا من ذلك تطبيقه على نطاق الـ DOM بأكمله أو على جزء منه لفرض هذا السلوك. لكن هذا يمنع انطلاق أحداث (event) الرسوم المتحركة. فإذا كنت تنتظر أحداث الرسوم المتحركة لإزالة عنصر، فلن ينجح هذا الحل. والحل البديل هو ضبط المدد على 1 ميلي ثانية.
 
 2. استخدم استعلام الوسائط [`prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion) لضمان عدم تشغيل أي رسوم متحركة للمستخدمين الذين يفضلون تقليلها.
 
 3. امنع إضافة أصناف الرسوم المتحركة برمجيًا
 
-### دوال رد نداء الرسوم المتحركة {#animation-callbacks}
+### الـ callbacks الخاصة بالرسوم المتحركة {#animation-callbacks}
 
-إذا كانت لديك إجراءات تريد تنفيذها عند نقاط معينة أثناء الرسوم المتحركة، فهناك عدد من الأحداث المتاحة التي يمكنك الاستماع إليها. إليك بعضها.
+إذا كانت لديك إجراءات تريد تنفيذها عند نقاط معينة أثناء الرسوم المتحركة، فهناك عدد من الأحداث (event) المتاحة التي يمكنك الاستماع إليها. إليك بعضها.
 
 [`OnAnimationStart`](https://developer.mozilla.org/en-US/docs/Web/API/Element/animationstart_event)  
 [`OnAnimationEnd`](https://developer.mozilla.org/en-US/docs/Web/API/Element/animationend_event)  
@@ -137,9 +137,9 @@ NOTE: لا تنطلق رسوم `animate.leave` المتحركة للأبناء �
 [`OnTransitionEnd`](https://developer.mozilla.org/en-US/docs/Web/API/Element/transitionend_event)  
 [`OnTransitionCancel`](https://developer.mozilla.org/en-US/docs/Web/API/Element/transitioncancel_event)
 
-تتضمن Web Animations API كثيرًا من الوظائف الإضافية. [ألقِ نظرة على التوثيق](https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API) للاطلاع على جميع واجهات الرسوم المتحركة المتاحة.
+تتضمن Web Animations API كثيرًا من الوظائف الإضافية. [ألقِ نظرة على التوثيق](https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API) للاطلاع على جميع الـ APIs المتاحة للرسوم المتحركة.
 
-NOTE: انتبه إلى مشكلات انتشار الأحداث (bubbling) مع دوال رد النداء (callbacks) هذه. إذا كنت تحرّك الأبناء والآباء معًا، فإن الأحداث تنتشر صعودًا من الأبناء إلى الآباء. فكّر في إيقاف الانتشار، أو افحص مزيدًا من تفاصيل الحدث لتحديد ما إذا كنت تستجيب للعنصر المستهدف المطلوب وليس لحدث منتشر من عقدة ابن. يمكنك فحص الخاصية `animationname` أو الخصائص الجاري انتقالها للتأكد من أنك تتعامل مع العقد الصحيحة.
+NOTE: انتبه إلى مشكلات انتشار الأحداث (bubbling) مع هذه الـ callbacks. إذا كنت تحرّك الأبناء (child) والآباء (parent) معًا، فإن الأحداث تنتشر صعودًا من الأبناء إلى الآباء. فكّر في إيقاف الانتشار، أو افحص مزيدًا من تفاصيل الحدث لتحديد ما إذا كنت تستجيب للعنصر المستهدف المطلوب وليس لحدث منتشر من عقدة (node) ابن. يمكنك فحص الخاصية `animationname` أو الخصائص (property) الجاري انتقالها للتأكد من أنك تتعامل مع العقد الصحيحة.
 
 ## التسلسلات المعقدة {#complex-sequences}
 
@@ -157,7 +157,7 @@ NOTE: انتبه إلى مشكلات انتشار الأحداث (bubbling) مع
 
 ### الرسوم المتحركة المتوازية {#parallel-animations}
 
-يمكنك تطبيق عدة رسوم متحركة على عنصر دفعة واحدة باستخدام الخاصية المختصرة `animation`. ويمكن أن يكون لكل منها مدته وتأخيره الخاصان. يتيح لك ذلك تركيب الرسوم المتحركة معًا وإنشاء تأثيرات معقدة.
+يمكنك تطبيق عدة رسوم متحركة على عنصر (element) دفعة واحدة باستخدام الخاصية `animation` المختصرة. ويمكن أن يكون لكل منها مدته وتأخيره الخاصان. يتيح لك ذلك تركيب الرسوم المتحركة معًا وإنشاء تأثيرات معقدة.
 
 ```css
 .target-element {
@@ -171,7 +171,7 @@ NOTE: انتبه إلى مشكلات انتشار الأحداث (bubbling) مع
 
 ### تحريك عناصر قائمة يُعاد ترتيبها {#animating-the-items-of-a-reordering-list}
 
-تُزال العناصر في حلقة `@for` وتُعاد إضافتها، مما يشغّل الرسوم المتحركة التي تستخدم `@starting-styles` لرسوم الدخول. ويمكنك بدلًا من ذلك استخدام `animate.enter` للحصول على السلوك نفسه. استخدم `animate.leave` لتحريك العناصر عند إزالتها، كما هو موضح في المثال أدناه.
+تُزال العناصر في حلقة `@for` وتُعاد إضافتها، مما يشغّل الرسوم المتحركة التي تستخدم `@starting-styles` لرسوم الدخول. ويمكنك بدلًا من ذلك استخدام `animate.enter` للحصول على السلوك نفسه. استخدم `animate.leave` لتحريك العناصر (element) عند إزالتها، كما هو موضح في المثال أدناه.
 
 <docs-code-multifile preview path="adev/src/content/examples/animations/src/app/native-css/reorder.ts">
     <docs-code header="reorder.ts" path="adev/src/content/examples/animations/src/app/native-css/reorder.ts" />
@@ -181,7 +181,7 @@ NOTE: انتبه إلى مشكلات انتشار الأحداث (bubbling) مع
 
 ## التحكم البرمجي في الرسوم المتحركة {#programmatic-control-of-animations}
 
-يمكنك جلب الرسوم المتحركة من عنصر مباشرةً باستخدام [`Element.getAnimations()`](https://developer.mozilla.org/en-US/docs/Web/API/Element/getAnimations). تُرجع هذه الدالة مصفوفة تضم كل كائنات [`Animation`](https://developer.mozilla.org/en-US/docs/Web/API/Animation) على ذلك العنصر. ويمكنك استخدام واجهة `Animation` للقيام بأكثر بكثير مما كان متاحًا مع `AnimationPlayer` من حزمة الرسوم المتحركة. فمن هنا يمكنك استدعاء `cancel()` و`play()` و`pause()` و`reverse()` وغيرها الكثير. ينبغي أن توفر لك هذه الواجهة الأصلية كل ما تحتاجه للتحكم في رسومك المتحركة.
+يمكنك جلب الرسوم المتحركة من عنصر (element) مباشرةً باستخدام [`Element.getAnimations()`](https://developer.mozilla.org/en-US/docs/Web/API/Element/getAnimations). تُرجع هذه الدالة مصفوفة (array) تضم كل كائنات [`Animation`](https://developer.mozilla.org/en-US/docs/Web/API/Animation) على ذلك العنصر. ويمكنك استخدام الـ API الخاص بـ `Animation` للقيام بأكثر بكثير مما كان متاحًا مع `AnimationPlayer` من الـ package الخاص بالرسوم المتحركة. فمن هنا يمكنك استدعاء `cancel()` و`play()` و`pause()` و`reverse()` وغيرها الكثير. ينبغي أن يوفر لك هذا الـ API الأصلي كل ما تحتاجه للتحكم في رسومك المتحركة.
 
 ## المزيد عن رسوم Angular المتحركة {#more-on-angular-animations}
 
@@ -189,5 +189,5 @@ NOTE: انتبه إلى مشكلات انتشار الأحداث (bubbling) مع
 
 <docs-pill-row>
   <docs-pill href="guide/animations" title="رسوم الدخول والخروج المتحركة"/>
-  <docs-pill href="guide/routing/route-transition-animations" title="رسوم انتقال المسارات المتحركة"/>
+  <docs-pill href="guide/routing/route-transition-animations" title="رسوم انتقال الـ routes المتحركة"/>
 </docs-pill-row>

@@ -1,8 +1,8 @@
-# عرض القوالب القادمة من مكوّن أب باستخدام `ng-content`
+# عرض الـ templates القادمة من الـ component الأب باستخدام `ng-content`
 
-`<ng-content>` عنصر خاص يقبل ترميزًا (markup) أو مقطع قالب (template fragment)، ويتحكم في كيفية عرض المكوّنات (components) للمحتوى. ولا يُنشئ عنصر DOM حقيقيًا.
+`<ng-content>` عنصر (element) خاص يقبل ترميزًا (markup) أو مقطعًا من الـ template، ويتحكم في كيفية عرض الـ components للمحتوى. ولا يُنشئ عنصر DOM حقيقيًا.
 
-فيما يلي مثال لمكوّن `BaseButton` يقبل أي ترميز من المكوّن الأب.
+فيما يلي مثال لـ component `BaseButton` يقبل أي ترميز من الـ component الأب (parent).
 
 ```angular-ts {header:'base-button/base-button.ts'}
 import {Component} from '@angular/core';

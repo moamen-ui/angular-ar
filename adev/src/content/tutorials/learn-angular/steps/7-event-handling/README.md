@@ -8,7 +8,7 @@ NOTE: تعرّف على المزيد حول [التعامل مع تفاعل ال
 
 <hr />
 
-في Angular، تربط بالأحداث باستخدام صياغة القوسين `()`. على العنصر المعني، ضع الحدث الذي تريد الربط به بين قوسين وعيّن معالج حدث. تأمّل مثال `button` التالي:
+في Angular، تربط بالأحداث باستخدام صياغة (syntax) القوسين `()`. على العنصر (element) المعني، ضع الحدث الذي تريد الربط به بين قوسين وعيّن معالج حدث. تأمّل مثال `button` التالي:
 
 ```angular-ts
 @Component({
@@ -29,7 +29,7 @@ export class App {
 <docs-workflow>
 
 <docs-step title="أضف معالج حدث {#add-an-event-handler}">
-في الصنف `App`، املأ جسم الدالة الموجودة `showSecretMessage()` بالشيفرة التالية:
+في الصنف `App`، املأ جسم الدالة (function) الموجودة `showSecretMessage()` بالشيفرة التالية:
 
 ```ts
 this.message = 'Way to go 🚀';
@@ -37,8 +37,8 @@ this.message = 'Way to go 🚀';
 
 </docs-step>
 
-<docs-step title="اربط بحدث القالب {#bind-to-the-template-event}">
-حدّث شيفرة القالب في `app.ts` للربط بالحدث `mouseover` للعنصر `section`.
+<docs-step title="اربط بحدث الـ template {#bind-to-the-template-event}">
+حدّث شيفرة الـ template في `app.ts` للربط بالحدث `mouseover` للعنصر `section`.
 
 <!-- prettier-ignore -->
 ```angular-html

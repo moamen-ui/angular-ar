@@ -1,23 +1,23 @@
-# توليد الشيفرة باستخدام مخططات التوليد
+# توليد الشيفرة باستخدام الـ schematics
 
-مخطط التوليد (schematic) مولّد شيفرة يعتمد على القوالب (templates) ويدعم المنطق المعقد.
+الـ schematic مولّد شيفرة يعتمد على الـ templates ويدعم المنطق المعقد.
 وهو مجموعة من التعليمات لتحويل مشروع برمجي بتوليد الشيفرة أو تعديلها.
-تُحزَّم مخططات التوليد في مجموعات (collections) وتُثبَّت عبر npm.
+تُحزَّم الـ schematics في مجموعات (collection) وتُثبَّت عبر npm.
 
-يمكن أن تكون مجموعة مخططات التوليد أداة قوية لإنشاء أي مشروع برمجي وتعديله وصيانته، لكنها مفيدة على وجه الخصوص لتخصيص مشاريع Angular بما يلائم الاحتياجات الخاصة بمؤسستك.
-فقد تستخدم مخططات التوليد مثلًا لتوليد أنماط واجهة مستخدم شائعة الاستخدام أو مكوّنات (components) محددة، باستخدام قوالب أو تخطيطات معرّفة مسبقًا.
-استخدم مخططات التوليد لفرض القواعد والاصطلاحات المعمارية، بما يجعل مشاريعك متسقة وقابلة للعمل معًا.
+يمكن أن تكون مجموعة الـ schematics أداة قوية لإنشاء أي مشروع برمجي وتعديله وصيانته، لكنها مفيدة على وجه الخصوص لتخصيص مشاريع Angular بما يلائم الاحتياجات الخاصة بمؤسستك.
+فقد تستخدم الـ schematics مثلًا لتوليد أنماط واجهة مستخدم شائعة الاستخدام أو components محددة، باستخدام templates أو تخطيطات معرّفة مسبقًا.
+استخدم الـ schematics لفرض القواعد والاصطلاحات المعمارية، بما يجعل مشاريعك متسقة وقابلة للعمل معًا.
 
-## مخططات التوليد في Angular CLI {#schematics-for-the-angular-cli}
+## الـ schematics في Angular CLI {#schematics-for-the-angular-cli}
 
-مخططات التوليد جزء من منظومة Angular.
-يستخدم Angular CLI مخططات التوليد لتطبيق التحويلات على مشروع تطبيق ويب.
-ويمكنك تعديل هذه المخططات، وتعريف مخططات جديدة لأداء أمور مثل تحديث شيفرتك لإصلاح التغييرات الكاسرة في إحدى التبعيات مثلًا، أو لإضافة خيار إعداد جديد أو إطار عمل إلى مشروع موجود.
+الـ schematics جزء من منظومة Angular.
+يستخدم Angular CLI الـ schematics لتطبيق التحويلات على مشروع تطبيق ويب.
+ويمكنك تعديل هذه الـ schematics، وتعريف schematics جديدة لأداء أمور مثل تحديث شيفرتك لإصلاح التغييرات الكاسرة (breaking change) في إحدى الـ dependencies مثلًا، أو لإضافة خيار إعداد جديد أو إطار عمل (framework) إلى مشروع موجود.
 
-تُشغَّل مخططات التوليد المضمَّنة في المجموعة `@schematics/angular` افتراضيًا بواسطة الأمرين `ng generate` و`ng add`.
-تحتوي الحزمة على مخططات مسمّاة تضبط الخيارات المتاحة في CLI للأوامر الفرعية للأمر `ng generate`، مثل `ng generate component` و`ng generate service`.
-والأوامر الفرعية للأمر `ng generate` اختصارات لمخططات التوليد المقابلة لها.
-لتحديد مخطط توليد معين، أو مجموعة من مخططات التوليد، وتنفيذه، استخدم الصياغة الطويلة:
+تُشغَّل الـ schematics المضمَّنة في المجموعة `@schematics/angular` افتراضيًا بواسطة الأمرين `ng generate` و`ng add`.
+تحتوي الـ package على schematics مسمّاة تضبط الخيارات المتاحة في الـ CLI للأوامر الفرعية للأمر `ng generate`، مثل `ng generate component` و`ng generate service`.
+والأوامر الفرعية للأمر `ng generate` اختصارات للـ schematics المقابلة لها.
+لتحديد schematic معين، أو مجموعة (collection) من الـ schematics، وتنفيذه، استخدم الصياغة الطويلة:
 
 ```shell
 
@@ -25,56 +25,56 @@ ng generate my-schematic-collection:my-schematic-name
 
 ```
 
-### ضبط مخططات CLI {#configuring-cli-schematics}
+### ضبط الـ schematics الخاصة بالـ CLI {#configuring-cli-schematics}
 
-من بنية JSON (schema) المرتبطة بمخطط التوليد يعرف Angular CLI الخيارات المتاحة للأوامر والأوامر الفرعية، وهي التي تحدد القيم الافتراضية.
+من الـ JSON schema المرتبط بالـ schematic يعرف Angular CLI الخيارات المتاحة للأوامر والأوامر الفرعية، وهو الذي يحدد القيم الافتراضية.
 ويمكن تجاوز هذه القيم الافتراضية بتمرير قيمة مختلفة للخيار في سطر الأوامر.
-راجع [إعدادات مساحة العمل](reference/configs/workspace-config) لمعرفة كيفية تغيير القيم الافتراضية لخيارات التوليد في مساحة العمل الخاصة بك.
+راجع [إعدادات الـ workspace](reference/configs/workspace-config) لمعرفة كيفية تغيير القيم الافتراضية لخيارات التوليد في الـ workspace.
 
-تُجمع بنى JSON الخاصة بمخططات التوليد الافتراضية، التي تستخدمها CLI لتوليد المشاريع وأجزائها، في الحزمة [`@schematics/angular`](https://github.com/angular/angular-cli/tree/main/packages/schematics/angular).
-وتصف بنية JSON الخيارات المتاحة في CLI لكل أمر فرعي من أوامر `ng generate`، كما تظهر في مُخرجات `--help`.
+تُجمع الـ JSON schemas الخاصة بالـ schematics الافتراضية، التي يستخدمها الـ CLI لتوليد المشاريع وأجزائها، في الـ package [`@schematics/angular`](https://github.com/angular/angular-cli/tree/main/packages/schematics/angular).
+ويصف الـ schema الخيارات المتاحة في الـ CLI لكل أمر فرعي من أوامر `ng generate`، كما تظهر في مُخرجات `--help`.
 
 ### التنسيق التلقائي {#automatic-formatting}
 
-إذا كان [Prettier](https://prettier.io/) أو [Oxfmt](https://oxc.rs/docs/guide/usage/formatter.html) مثبّتًا في مساحة العمل، تنسّق Angular CLI تلقائيًا أي ملفات تنشئها أو تعدّلها مخططات التوليد وعمليات الترحيل (migration) الخاصة بـ `ng update`.
-ولا تنسّق CLI إلا الملفات المتأثرة، وتترك جميع الملفات الأخرى دون مساس.
+إذا كان [Prettier](https://prettier.io/) أو [Oxfmt](https://oxc.rs/docs/guide/usage/formatter.html) مثبّتًا في الـ workspace، ينسّق Angular CLI تلقائيًا أي ملفات تنشئها أو تعدّلها الـ schematics والـ migrations الخاصة بـ `ng update`.
+ولا ينسّق الـ CLI إلا الملفات المتأثرة، ويترك جميع الملفات الأخرى دون مساس.
 
-## تطوير مخططات التوليد للمكتبات {#developing-schematics-for-libraries}
+## تطوير الـ schematics للمكتبات {#developing-schematics-for-libraries}
 
-بصفتك مطوّر مكتبة، يمكنك إنشاء مجموعاتك الخاصة من مخططات التوليد المخصصة لدمج مكتبتك مع Angular CLI.
+بصفتك مطوّر مكتبة، يمكنك إنشاء مجموعاتك الخاصة (collection) من الـ schematics المخصصة لدمج مكتبتك مع Angular CLI.
 
-- يتيح _مخطط الإضافة_ (add schematic) للمطورين تثبيت مكتبتك في مساحة عمل Angular باستخدام `ng add`
-- يمكن لـ _مخططات الإنشاء_ (generation schematics) أن تحدد للأوامر الفرعية للأمر `ng generate` كيفية تعديل المشاريع، وإضافة الإعدادات والسكربتات، وإنشاء هياكل العناصر المعرّفة في مكتبتك
-- يمكن لـ _مخطط التحديث_ (update schematic) أن يحدد للأمر `ng update` كيفية تحديث تبعيات مكتبتك والتكيف مع التغييرات الكاسرة عند إصدارك نسخة جديدة
+- يتيح _add schematic_ للمطورين تثبيت مكتبتك في Angular workspace باستخدام `ng add`
+- يمكن لـ _generation schematics_ أن تحدد للأوامر الفرعية للأمر `ng generate` كيفية تعديل المشاريع، وإضافة الإعدادات والسكربتات، وإنشاء هياكل العناصر المعرّفة في مكتبتك
+- يمكن لـ _update schematic_ أن يحدد للأمر `ng update` كيفية تحديث الـ dependencies الخاصة بمكتبتك والتكيف مع التغييرات الكاسرة (breaking change) عند إصدارك نسخة جديدة
 
-لمزيد من التفاصيل حول شكل هذه المخططات وكيفية إنشائها، راجع:
+لمزيد من التفاصيل حول شكل هذه الـ schematics وكيفية إنشائها، راجع:
 
 <docs-pill-row>
-  <docs-pill href="tools/cli/schematics-authoring" title="تأليف مخططات التوليد"/>
-  <docs-pill href="tools/cli/schematics-for-libraries" title="مخططات التوليد للمكتبات"/>
+  <docs-pill href="tools/cli/schematics-authoring" title="تأليف الـ schematics"/>
+  <docs-pill href="tools/cli/schematics-for-libraries" title="الـ schematics للمكتبات"/>
 </docs-pill-row>
 
-### مخططات الإضافة {#add-schematics}
+### الـ add schematics {#add-schematics}
 
-عادةً ما يُقدَّم _مخطط الإضافة_ مع المكتبة، حتى يمكن إضافتها إلى مشروع موجود باستخدام `ng add`.
-يستخدم الأمر `add` مدير الحزم لديك لتنزيل التبعيات الجديدة، ويستدعي سكربت تثبيت منفَّذًا على شكل مخطط توليد.
+عادةً ما يُقدَّم _add schematic_ مع المكتبة، حتى يمكن إضافتها إلى مشروع موجود باستخدام `ng add`.
+يستخدم الأمر `add` الـ package manager لديك لتنزيل الـ dependencies الجديدة، ويستدعي سكربت تثبيت منفَّذًا على شكل schematic.
 
-فمثلًا، يوجّه مخطط [`@angular/material`](https://material.angular.dev/guide/schematics) الأمرَ `add` إلى تثبيت Angular Material وإعدادها مع نظام السمات (theming)، وتسجيل مكوّنات ابتدائية جديدة يمكن إنشاؤها باستخدام `ng generate`.
-اطّلع على هذا المخطط بوصفه مثالًا ونموذجًا لمخطط الإضافة الخاص بك.
+فمثلًا، يوجّه الـ schematic [`@angular/material`](https://material.angular.dev/guide/schematics) الأمرَ `add` إلى تثبيت Angular Material وإعدادها مع نظام السمات (theming)، وتسجيل components ابتدائية جديدة يمكن إنشاؤها باستخدام `ng generate`.
+اطّلع على هذا الـ schematic بوصفه مثالًا ونموذجًا لـ add schematic الخاص بك.
 
-كما تدعم مكتبات الشركاء والجهات الخارجية Angular CLI بمخططات إضافة.
+كما تدعم مكتبات الشركاء والجهات الخارجية Angular CLI بـ add schematics.
 فمثلًا، يضيف `@ng-bootstrap/schematics` مكتبة [ng-bootstrap](https://ng-bootstrap.github.io) إلى التطبيق، ويثبّت `@clr/angular` مكتبة [Clarity من VMWare](https://clarity.design/documentation/get-started) ويعدّها.
 
-يمكن لـ _مخطط الإضافة_ أيضًا أن يحدّث المشروع بتغييرات في الإعدادات، أو يضيف تبعيات إضافية \(مثل polyfills\)، أو ينشئ شيفرة إعداد خاصة بالحزمة.
-فمثلًا، يحوّل المخطط `@angular/pwa` تطبيقك إلى PWA بإضافة ملف بيان التطبيق (manifest) وعامل الخدمة (service worker).
+يمكن لـ _add schematic_ أيضًا أن يحدّث المشروع بتغييرات في الإعدادات، أو يضيف dependencies إضافية \(مثل polyfills\)، أو ينشئ شيفرة إعداد خاصة بالـ package.
+فمثلًا، يحوّل الـ schematic `@angular/pwa` تطبيقك إلى PWA بإضافة ملف بيان التطبيق (manifest) والـ service worker.
 
-### مخططات الإنشاء {#generation-schematics}
+### الـ generation schematics {#generation-schematics}
 
-مخططات الإنشاء (generation schematics) هي تعليمات للأمر `ng generate`.
-تستخدم الأوامر الفرعية الموثَّقة مخططات الإنشاء الافتراضية في Angular، لكن يمكنك تحديد مخطط مختلف \(بدلًا من الأمر الفرعي\) لتوليد عنصر معرّف في مكتبتك.
+الـ generation schematics هي تعليمات للأمر `ng generate`.
+تستخدم الأوامر الفرعية الموثَّقة الـ generation schematics الافتراضية في Angular، لكن يمكنك تحديد schematic مختلف \(بدلًا من الأمر الفرعي\) لتوليد عنصر معرّف في مكتبتك.
 
-فمثلًا، يوفر Angular Material مخططات إنشاء لمكوّنات واجهة المستخدم التي تعرّفها.
-يستخدم الأمر التالي أحد هذه المخططات لعرض جدول `<mat-table>` من Angular Material مُعدّ مسبقًا بمصدر بيانات للفرز وتقسيم الصفحات.
+فمثلًا، يوفر Angular Material generation schematics للـ components الخاصة بواجهة المستخدم التي تعرّفها.
+يستخدم الأمر التالي إحدى هذه الـ schematics لعرض جدول `<mat-table>` من Angular Material مُعدّ مسبقًا بمصدر بيانات للفرز وتقسيم الصفحات.
 
 ```shell
 
@@ -82,10 +82,10 @@ ng generate @angular/material:table <component-name>
 
 ```
 
-### مخططات التحديث {#update-schematics}
+### الـ update schematics {#update-schematics}
 
-يمكن استخدام الأمر `ng update` لتحديث تبعيات المكتبات في مساحة العمل لديك.
-إذا لم تمرّر أي خيارات أو استخدمت خيار المساعدة، يفحص الأمر مساحة العمل ويقترح المكتبات المراد تحديثها.
+يمكن استخدام الأمر `ng update` لتحديث الـ dependencies الخاصة بالمكتبات في الـ workspace لديك.
+إذا لم تمرّر أي خيارات أو استخدمت خيار المساعدة، يفحص الأمر الـ workspace ويقترح المكتبات المراد تحديثها.
 
 ```shell
 
@@ -102,16 +102,16 @@ We analyzed your package.json, there are some packages to update:
 
 ```
 
-إذا مرّرت للأمر مجموعة من المكتبات المراد تحديثها، فإنه يحدّث تلك المكتبات، وتبعيات الأقران (peer dependencies) الخاصة بها، وتبعيات الأقران التي تعتمد عليها.
+إذا مرّرت للأمر مجموعة من المكتبات المراد تحديثها، فإنه يحدّث تلك المكتبات، والـ peer dependencies الخاصة بها، والـ peer dependencies التي تعتمد عليها.
 
-HELPFUL: إذا وُجد تعارض \(على سبيل المثال، إذا تعذرت مطابقة تبعيات الأقران بنطاق [semver](https://semver.org) بسيط\)، فإن الأمر يُصدر خطأً ولا يغيّر شيئًا في مساحة العمل.
+HELPFUL: إذا وُجد تعارض \(على سبيل المثال، إذا تعذرت مطابقة الـ peer dependencies بنطاق [semver](https://semver.org) بسيط\)، فإن الأمر يُصدر خطأً ولا يغيّر شيئًا في الـ workspace.
 
-نوصي بألا تفرض تحديث جميع التبعيات بشكل افتراضي.
-جرّب أولًا تحديث تبعيات محددة.
+نوصي بألا تفرض تحديث جميع الـ dependencies بشكل افتراضي.
+جرّب أولًا تحديث dependencies محددة.
 
 لمزيد من المعلومات حول آلية عمل الأمر `ng update`، راجع [أمر التحديث](https://github.com/angular/angular-cli/blob/main/docs/specifications/update.md).
 
-إذا أنشأت إصدارًا جديدًا من مكتبتك يتضمن تغييرات قد تكون كاسرة، يمكنك توفير _مخطط تحديث_ يمكّن الأمر `ng update` من معالجة أي تغييرات من هذا النوع تلقائيًا في المشروع الذي يجري تحديثه.
+إذا أنشأت إصدارًا جديدًا من مكتبتك يتضمن تغييرات قد تكون كاسرة (breaking change)، يمكنك توفير _update schematic_ يمكّن الأمر `ng update` من معالجة أي تغييرات من هذا النوع تلقائيًا في المشروع الذي يجري تحديثه.
 
 على سبيل المثال، لنفترض أنك تريد تحديث مكتبة Angular Material.
 
@@ -119,5 +119,5 @@ HELPFUL: إذا وُجد تعارض \(على سبيل المثال، إذا تع
 ng update @angular/material
 ```
 
-يحدّث هذا الأمر كلًّا من `@angular/material` وتبعيتها `@angular/cdk` في ملف `package.json` الخاص بمساحة العمل.
-وإذا احتوت أي من الحزمتين على مخطط تحديث يغطي الترحيل من الإصدار الحالي إلى إصدار جديد، فإن الأمر يشغّل ذلك المخطط على مساحة العمل.
+يحدّث هذا الأمر كلًّا من `@angular/material` والـ dependency الخاص به `@angular/cdk` في ملف `package.json` الخاص بالـ workspace.
+وإذا احتوى أي من الـ packages على update schematic يغطي الـ migration من الإصدار الحالي إلى إصدار جديد، فإن الأمر يشغّل ذلك الـ schematic على الـ workspace.

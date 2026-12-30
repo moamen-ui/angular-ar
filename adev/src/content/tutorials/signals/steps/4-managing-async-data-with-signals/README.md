@@ -1,15 +1,15 @@
-# إدارة البيانات غير المتزامنة باستخدام الإشارات وواجهة Resources البرمجية
+# إدارة البيانات غير المتزامنة باستخدام الـ signals مع الـ Resources API
 
-بعد أن تعلّمت [كيفية اشتقاق الحالة باستخدام الإشارات المرتبطة (linked signals)](/tutorials/signals/3-deriving-state-with-linked-signals)، لنستكشف كيفية التعامل مع البيانات غير المتزامنة (asynchronous) باستخدام الواجهة البرمجية Resource (Resource API). توفّر هذه الواجهة طريقة قوية لإدارة العمليات غير المتزامنة باستخدام الإشارات، مع دعم مدمج لحالات التحميل ومعالجة الأخطاء وإدارة الطلبات.
+بعد أن تعلّمت [كيفية اشتقاق الحالة (state) باستخدام الـ linked signals](/tutorials/signals/3-deriving-state-with-linked-signals)، لنستكشف كيفية التعامل مع البيانات غير المتزامنة (asynchronous) باستخدام الـ Resource API. يوفّر هذا الـ API طريقة قوية لإدارة العمليات غير المتزامنة باستخدام الـ signals، مع دعم مدمج لحالات التحميل ومعالجة الأخطاء وإدارة الطلبات (request).
 
-في هذا النشاط، ستتعلم كيف تستخدم الدالة `resource()` لتحميل البيانات بشكل غير متزامن، وكيف تتعامل مع الحالات المختلفة للعمليات غير المتزامنة، من خلال بناء أداة لتحميل ملف تعريف المستخدم توضّح عمل Resource API.
+في هذا النشاط، ستتعلم كيف تستخدم الدالة `resource()` لتحميل البيانات بشكل غير متزامن، وكيف تتعامل مع الحالات المختلفة للعمليات غير المتزامنة، من خلال بناء أداة لتحميل ملف تعريف المستخدم توضّح عمل الـ Resource API.
 
 <hr />
 
 <docs-workflow>
 
-<docs-step title="استورد الدالة resource والواجهة البرمجية {#import-resource-function-and-api}">
-أضف `resource` إلى عبارات الاستيراد الموجودة، واستورد دالة الواجهة البرمجية الوهمية.
+<docs-step title="استورد الدالة resource والـ API {#import-resource-function-and-api}">
+أضف `resource` إلى عبارات الاستيراد الموجودة، واستورد دالة الـ API الوهمية.
 
 ```ts
 // Add resource to existing imports
@@ -20,8 +20,8 @@ import {getUserData} from './user-api';
 
 </docs-step>
 
-<docs-step title="أنشئ موردًا لبيانات المستخدم {#create-a-resource-for-user-data}">
-أضف في صنف المكوّن خاصية تنشئ موردًا (resource) يحمّل بيانات المستخدم بناءً على إشارة لمعرّف المستخدم.
+<docs-step title="أنشئ resource لبيانات المستخدم {#create-a-resource-for-user-data}">
+أضف في صنف (class) الـ component خاصية (property) تنشئ resource يحمّل بيانات المستخدم بناءً على signal لمعرّف المستخدم.
 
 ```ts
 userId = signal(1);
@@ -34,8 +34,8 @@ userResource = resource({
 
 </docs-step>
 
-<docs-step title="أضف دوال للتعامل مع المورد {#add-methods-to-interact-with-the-resource}">
-أضف دوال لتغيير معرّف المستخدم وإعادة تحميل المورد.
+<docs-step title="أضف دوال للتعامل مع الـ resource {#add-methods-to-interact-with-the-resource}">
+أضف دوال لتغيير معرّف المستخدم وإعادة تحميل الـ resource.
 
 ```ts
 loadUser(id: number) {
@@ -47,24 +47,24 @@ reloadUser() {
 }
 ```
 
-يؤدي تغيير إشارة المعاملات params تلقائيًا إلى إعادة التحميل، ويمكنك أيضًا إعادة التحميل يدويًا باستخدام `reload()`.
+يؤدي تغيير الـ signal الخاص بالمعاملات params تلقائيًا إلى إعادة التحميل، ويمكنك أيضًا إعادة التحميل يدويًا باستخدام `reload()`.
 </docs-step>
 
-<docs-step title="أنشئ إشارات محسوبة لحالات المورد {#create-computed-signals-for-resource-states}">
-أضف إشارات محسوبة للوصول إلى الحالات المختلفة للمورد.
+<docs-step title="أنشئ computed signals لحالات الـ resource {#create-computed-signals-for-resource-states}">
+أضف computed signals للوصول إلى الحالات المختلفة للـ resource.
 
 ```ts
 isLoading = this.userResource.isLoading;
 hasError = computed(() => this.userResource.status() === 'error');
 ```
 
-توفّر الموارد إشارة `status()` يمكن أن تكون 'loading' أو 'reloading' أو 'resolved' أو 'error'، وإشارة `value()` للبيانات المحمّلة، ودالة `hasValue()` تتحقق بأمان من توفّر البيانات. وتكون قيمة الإشارة `isLoading()` هي true في كلتا الحالتين 'loading' و'reloading'.
+توفّر الـ resources signal `status()` يمكن أن يكون 'loading' أو 'reloading' أو 'resolved' أو 'error'، وsignal `value()` للبيانات المحمّلة، ودالة `hasValue()` تتحقق بأمان من توفّر البيانات. وتكون قيمة الـ signal `isLoading()` هي true في كلتا الحالتين 'loading' و'reloading'.
 </docs-step>
 
-<docs-step title="اربط الأزرار واعرض حالات المورد {#wire-up-the-buttons-and-display-resource-states}">
-بنية القالب جاهزة مسبقًا. اربط الآن كل شيء:
+<docs-step title="اربط الأزرار واعرض حالات الـ resource {#wire-up-the-buttons-and-display-resource-states}">
+بنية الـ template جاهزة مسبقًا. اربط الآن كل شيء:
 
-الجزء 1. **أضف معالجات النقر إلى الأزرار:**
+الجزء 1. **أضف معالجات النقر (click handler) إلى الأزرار:**
 
 ```html
 <button (click)="loadUser(1)">Load User 1</button>
@@ -73,7 +73,7 @@ hasError = computed(() => this.userResource.status() === 'error');
 <button (click)="reloadUser()">Reload</button>
 ```
 
-الجزء 2. **استبدل النص المؤقت بمعالجة حالات المورد:**
+الجزء 2. **استبدل النص المؤقت بمعالجة حالات الـ resource:**
 
 ```angular-html
 @if (isLoading()) {
@@ -88,7 +88,7 @@ hasError = computed(() => this.userResource.status() === 'error');
 }
 ```
 
-يوفّر المورد دوال مختلفة للتحقق من حالته:
+يوفّر الـ resource دوال مختلفة للتحقق من حالته:
 
 - `isLoading()` - تكون true أثناء جلب البيانات
 - `hasError()` - تكون true عند حدوث خطأ
@@ -100,11 +100,11 @@ hasError = computed(() => this.userResource.status() === 'error');
 
 </docs-workflow>
 
-ممتاز! لقد تعلّمت الآن كيف تستخدم الواجهة البرمجية Resource مع الإشارات. مفاهيم أساسية ينبغي تذكّرها:
+ممتاز! لقد تعلّمت الآن كيف تستخدم الـ Resource API مع الـ signals. مفاهيم أساسية ينبغي تذكّرها:
 
-- **الموارد تفاعلية**: تعيد التحميل تلقائيًا عند تغيّر params
-- **إدارة مدمجة للحالة**: توفّر الموارد الإشارات `status()` و`value()` و`error()`
-- **تنظيف تلقائي**: تتولى الموارد إلغاء الطلبات والتنظيف تلقائيًا
+- **الـ resources تفاعلية (reactive)**: تعيد التحميل تلقائيًا عند تغيّر params
+- **إدارة مدمجة للحالة**: توفّر الـ resources الـ signals `status()` و`value()` و`error()`
+- **تنظيف تلقائي**: تتولى الـ resources إلغاء الطلبات والتنظيف تلقائيًا
 - **تحكم يدوي**: يمكنك إعادة التحميل أو إلغاء الطلبات يدويًا عند الحاجة
 
-في الدرس التالي، ستتعلم [كيفية تمرير البيانات إلى المكوّنات باستخدام إشارات المُدخلات](/tutorials/signals/5-component-communication-with-signals)!
+في الدرس التالي، ستتعلم [كيفية تمرير البيانات إلى الـ components باستخدام الـ input signals](/tutorials/signals/5-component-communication-with-signals)!

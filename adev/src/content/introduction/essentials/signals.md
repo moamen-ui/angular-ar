@@ -1,10 +1,10 @@
-<docs-decorative-header title="الإشارات" imgSrc="adev/src/assets/images/signals.svg"> <!-- markdownlint-disable-line -->
+<docs-decorative-header title="الـ signals" imgSrc="adev/src/assets/images/signals.svg"> <!-- markdownlint-disable-line -->
 أنشئ البيانات الديناميكية وأدِرها.
 </docs-decorative-header>
 
-في Angular، تستخدم _الإشارات_ (signals) لإنشاء الحالة (state) وإدارتها. الإشارة غلاف خفيف حول قيمة.
+في Angular، تستخدم _الـ signals_ لإنشاء الحالة (state) وإدارتها. الـ signal هو wrapper خفيف حول قيمة.
 
-استخدم الدالة `signal` لإنشاء إشارة تحمل حالة محلية:
+استخدم الدالة `signal` لإنشاء signal يحمل حالة محلية:
 
 ```typescript
 import {signal} from '@angular/core';
@@ -23,11 +23,11 @@ firstName.set('Jaime');
 firstName.update((name) => name.toUpperCase());
 ```
 
-يتتبع Angular أماكن قراءة الإشارات ووقت تحديثها. ويستخدم إطار العمل هذه المعلومات لتنفيذ أعمال إضافية، مثل تحديث DOM بالحالة الجديدة. وتُعرف هذه القدرة على الاستجابة لتغيّر قيم الإشارات مع مرور الوقت باسم _التفاعلية_ (reactivity).
+يتتبع Angular أماكن قراءة الـ signals ووقت تحديثها. ويستخدم إطار العمل (framework) هذه المعلومات لتنفيذ أعمال إضافية، مثل تحديث الـ DOM بالحالة الجديدة. وتُعرف هذه القدرة على الاستجابة لتغيّر قيم الـ signals مع مرور الوقت باسم _التفاعلية_ (reactivity).
 
-## التعبيرات المحسوبة {#computed-expressions}
+## تعبيرات computed {#computed-expressions}
 
-الإشارة `computed`، أي الإشارة المحسوبة (computed signal)، هي إشارة تنتج قيمتها اعتمادًا على إشارات أخرى.
+الـ signal `computed`، أي الـ computed signal، هو signal ينتج قيمته اعتمادًا على signals أخرى.
 
 ```typescript
 import {signal, computed} from '@angular/core';
@@ -38,7 +38,7 @@ const firstNameCapitalized = computed(() => firstName().toUpperCase());
 console.log(firstNameCapitalized()); // MORGAN
 ```
 
-الإشارة `computed` للقراءة فقط؛ فليس لها دالة `set` ولا دالة `update`. بل تتغير قيمة الإشارة `computed` تلقائيًا عندما تتغير أي من الإشارات التي تقرؤها:
+الـ signal `computed` للقراءة فقط؛ فليس له دالة `set` ولا دالة `update`. بل تتغير قيمة الـ signal `computed` تلقائيًا عندما تتغير أي من الـ signals التي تقرؤها:
 
 ```typescript
 import {signal, computed} from '@angular/core';
@@ -51,9 +51,9 @@ firstName.set('Jaime');
 console.log(firstNameCapitalized()); // JAIME
 ```
 
-## استخدام الإشارات في المكوّنات {#using-signals-in-components}
+## استخدام الـ signals في الـ components {#using-signals-in-components}
 
-استخدم `signal` و `computed` داخل مكوّناتك لإنشاء الحالة وإدارتها:
+استخدم `signal` و `computed` داخل الـ components لإنشاء الحالة (state) وإدارتها:
 
 ```ts
 @Component({
@@ -70,13 +70,13 @@ export class UserProfile {
 }
 ```
 
-TIP: هل تريد معرفة المزيد عن إشارات Angular؟ راجع [الدليل المتعمق للإشارات](guide/signals) للاطلاع على التفاصيل الكاملة.
+TIP: هل تريد معرفة المزيد عن الـ signals في Angular؟ راجع [الدليل المتعمق للـ signals](guide/signals) للاطلاع على التفاصيل الكاملة.
 
 ## الخطوة التالية {#next-step}
 
-الآن وقد تعلّمت كيفية التصريح عن البيانات الديناميكية وإدارتها، حان وقت تعلّم كيفية استخدام هذه البيانات داخل القوالب.
+الآن وقد تعلّمت كيفية التصريح عن البيانات الديناميكية وإدارتها، حان وقت تعلّم كيفية استخدام هذه البيانات داخل الـ templates.
 
 <docs-pill-row>
-  <docs-pill title="واجهات ديناميكية باستخدام القوالب" href="essentials/templates" />
-  <docs-pill title="الدليل المتعمق للإشارات" href="guide/signals" />
+  <docs-pill title="واجهات ديناميكية باستخدام الـ templates" href="essentials/templates" />
+  <docs-pill title="الدليل المتعمق للـ signals" href="guide/signals" />
 </docs-pill-row>

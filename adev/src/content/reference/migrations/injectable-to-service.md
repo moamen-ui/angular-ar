@@ -1,9 +1,9 @@
-# الترحيل من `@Injectable` إلى `@Service`
+# الـ migration من `@Injectable` إلى `@Service`
 
-يحوّل مخطط التوليد (schematic) هذا أصناف (classes) `@Injectable` المؤهلة إلى المزخرِف (decorator) [`@Service`](/api/core/Service)، وهو اختصار مريح لـ `@Injectable({providedIn: 'root'})`.
-وهو متاح بدءًا من الإصدار v22.1، ولا يرحّل إلا الأصناف التي يُعدّ ترحيلها آمنًا.
+يحوّل هذا الـ schematic أصناف `@Injectable` المؤهلة إلى الـ decorator [`@Service`](/api/core/Service)، وهو اختصار مريح لـ `@Injectable({providedIn: 'root'})`.
+وهو متاح بدءًا من الإصدار v22.1، ولا يشمل إلا الأصناف (class) التي يُعدّ تطبيق الـ migration عليها آمنًا.
 
-شغّل المخطط بالأمر التالي:
+شغّل الـ schematic بالأمر التالي:
 
 ```bash
 ng generate @angular/core:service
@@ -29,7 +29,7 @@ import {Service} from '@angular/core';
 export class MyService {}
 ```
 
-الصنف المصرَّح عنه دون خيارات لا يُوفَّر تلقائيًا، لذا يحافظ الترحيل (migration) على هذا السلوك باستخدام `autoProvided: false`.
+الصنف (class) المصرَّح عنه دون خيارات لا يُوفَّر تلقائيًا، لذا يحافظ الـ migration على هذا السلوك باستخدام `autoProvided: false`.
 وتظل مسؤولًا عن إضافته إلى مصفوفة `providers`، كما كان الحال سابقًا.
 
 #### قبل {#no-options-before}
@@ -56,8 +56,8 @@ export class MyService {}
 
 ### `--path`
 
-افتراضيًا، يحدّث الترحيل مساحة عمل (workspace) Angular CLI بأكملها، بما في ذلك ملفات الاختبار.
-ويمكنك باستخدام هذا الخيار حصر الترحيل في مجلد فرعي محدد.
+افتراضيًا، يحدّث الـ migration الـ workspace في Angular CLI بأكمله، بما في ذلك ملفات الاختبار.
+ويمكنك باستخدام هذا الخيار حصر الـ migration في مجلد فرعي محدد.
 
 ```bash
 ng generate @angular/core:service --path src/app/sub-component
@@ -65,15 +65,15 @@ ng generate @angular/core:service --path src/app/sub-component
 
 ## القيود {#limitations}
 
-لتجنّب إدخال أعطال إلى تطبيقك، يتخطى المخطط الصنف في الحالات التالية:
+لتجنّب إدخال أعطال إلى تطبيقك، يتخطى الـ schematic الصنف (class) في الحالات التالية:
 
-- إذا كانت الدالة البانية للصنف، أو لأقرب صنف أب له يعرّف دالة بانية في شيفرتك المصدرية، تحقن (inject) تبعيات (dependencies).
-- إذا كان المزخرِف `@Injectable` يتلقى أي خيار غير `providedIn`.
+- إذا كان الصنف، أو أقرب صنف سلف له يعرّف constructor في شيفرتك المصدرية، يحقن الـ dependencies عبر الـ constructor.
+- إذا كان الـ decorator `@Injectable` يتلقى أي خيار غير `providedIn`.
 - إذا كانت قيمة الخيار `providedIn` أي شيء غير `'root'`.
 
-عندما يُرحَّل كل `@Injectable` في ملف، يزيل الترحيل استيراد `Injectable`.
-أما الملف الذي يحوي أصنافًا مُرحَّلة وأخرى متخطاة فيحتفظ بالاستيرادين معًا.
+عندما يُطبَّق الـ migration على كل `@Injectable` في ملف، يزيل الـ migration استيراد `Injectable`.
+أما الملف الذي يحوي أصنافًا طُبّق عليها الـ migration وأخرى متخطاة فيحتفظ بالاستيرادين معًا.
 
-إذا أبلغ الترحيل بأنه لم يعثر على أي ملفات لترحيلها، فهو لم يغيّر أي ملف.
-فإما أنه لم يجد صنف `@Injectable` يمكنه تحويله، وإما أن الشيفرة مُرحَّلة بالفعل.
-ويُعدّ الحقن عبر الدالة البانية السبب الأكثر شيوعًا للتخطي، ويمكنك تشغيل [الترحيل إلى الدالة `inject`](reference/migrations/inject-function) أولًا، ثم تشغيل هذا الترحيل مرة أخرى.
+إذا أبلغ الـ migration بأنه لم يعثر على أي ملفات يمكن تطبيقه عليها، فهو لم يغيّر أي ملف.
+فإما أنه لم يجد صنف `@Injectable` يمكنه تحويله، وإما أن الـ migration طُبّق على الشيفرة بالفعل.
+ويُعدّ الحقن عبر الـ constructor السبب الأكثر شيوعًا للتخطي، ويمكنك تشغيل [الـ migration إلى الدالة `inject`](reference/migrations/inject-function) أولًا، ثم تشغيل هذا الـ migration مرة أخرى.

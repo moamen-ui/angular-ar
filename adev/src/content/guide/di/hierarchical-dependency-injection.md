@@ -1,20 +1,20 @@
-# الحاقنات الهرمية
+# الـ injectors الهرمية
 
-يتناول هذا الدليل بالتفصيل نظام حقن التبعيات (dependency injection) الهرمي في Angular، بما في ذلك قواعد تحليل التبعيات، والمعدِّلات، والأنماط المتقدمة.
+يتناول هذا الدليل بالتفصيل نظام الـ dependency injection الهرمي في Angular، بما في ذلك قواعد تحليل الـ dependencies، والمعدِّلات، والأنماط المتقدمة.
 
-NOTE: للتعرف على المفاهيم الأساسية لتسلسل الحاقنات (injector) الهرمي ونطاق المزوّدات (providers)، راجع [دليل تعريف مزوّدات التبعيات](guide/di/defining-dependency-providers#injector-hierarchy-in-angular).
+NOTE: للتعرف على المفاهيم الأساسية لتسلسل الـ injectors الهرمي ونطاق الـ providers، راجع [دليل تعريف الـ dependency providers](guide/di/defining-dependency-providers#injector-hierarchy-in-angular).
 
-## أنواع تسلسلات الحاقنات الهرمية {#types-of-injector-hierarchies}
+## أنواع تسلسلات الـ injectors الهرمية {#types-of-injector-hierarchies}
 
-يوجد في Angular تسلسلان هرميان للحاقنات:
+يوجد في Angular تسلسلان هرميان للـ injectors:
 
-| تسلسلات الحاقنات الهرمية          | التفاصيل                                                                                                                                                                  |
+| تسلسلات الـ injectors الهرمية    | التفاصيل                                                                                                                                                                  |
 | :------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | تسلسل `EnvironmentInjector`      | اضبط `EnvironmentInjector` في هذا التسلسل باستخدام `@Service()` أو مصفوفة `providers` في `ApplicationConfig`.                                                             |
 | تسلسل `ElementInjector`          | يُنشأ ضمنيًا عند كل عنصر DOM. يكون `ElementInjector` فارغًا افتراضيًا ما لم تضبطه في خاصية `providers` في `@Directive()` أو `@Component()`.                                |
 
 <docs-callout title="التطبيقات المعتمدة على NgModule">
-في التطبيقات المعتمدة على `NgModule`، يمكنك توفير التبعيات (dependency) عبر تسلسل `ModuleInjector` باستخدام التوصيف `@NgModule()` أو `@Injectable()`.
+في التطبيقات المعتمدة على `NgModule`، يمكنك توفير الـ dependencies عبر تسلسل `ModuleInjector` باستخدام التوصيف `@NgModule()` أو `@Injectable()`.
 </docs-callout>
 
 ### `EnvironmentInjector`
@@ -24,17 +24,17 @@ NOTE: للتعرف على المفاهيم الأساسية لتسلسل الح�
 - `@Service()`
 - مصفوفة `providers` في `ApplicationConfig`
 
-<docs-callout title="إزالة الشيفرة غير المستخدمة و@Service()">
+<docs-callout title="عملية tree shaking و@Service()">
 
-استخدام المزخرِف (decorator) `@Service()` أفضل من استخدام مصفوفة `providers` في `ApplicationConfig`. فمع `@Service`، يمكن لأدوات التحسين إجراء إزالة الشيفرة غير المستخدمة (tree shaking)، التي تزيل الخدمات (service) التي لا يستخدمها تطبيقك. ويؤدي ذلك إلى حزم أصغر حجمًا.
+استخدام الـ decorator `@Service()` أفضل من استخدام مصفوفة `providers` في `ApplicationConfig`. فمع `@Service`، يمكن لأدوات التحسين إجراء tree shaking، الذي يزيل الـ services التي لا يستخدمها تطبيقك. ويؤدي ذلك إلى أحجام أصغر للـ bundles.
 
-وتفيد إزالة الشيفرة غير المستخدمة المكتبات (library) بوجه خاص، لأن التطبيق الذي يستخدم المكتبة قد لا يحتاج إلى حقنها.
+وتفيد عملية tree shaking المكتبات بوجه خاص، لأن التطبيق الذي يستخدم المكتبة قد لا يحتاج إلى حقنها.
 
 </docs-callout>
 
 يُضبط `EnvironmentInjector` من خلال `ApplicationConfig.providers`.
 
-وفّر الخدمات باستخدام `@Service()` على النحو التالي:
+وفّر الـ services باستخدام `@Service()` على النحو التالي:
 
 ```ts {highlight:[4]}
 import {Service} from '@angular/core';
@@ -45,43 +45,43 @@ export class ItemService {
 }
 ```
 
-يحدِّد المزخرِف `@Service()` أو `@Injectable()` صنف (class) الخدمة.
+تحدد الـ decorators `@Service()` أو `@Injectable()` صنف (class) الـ service.
 
 ### ModuleInjector
 
 في التطبيقات المعتمدة على `NgModule`، يمكن ضبط ModuleInjector بإحدى طريقتين باستخدام:
 
-- المزخرِف `@Service()`،
+- الـ decorator `@Service()`،
 - خاصية `providedIn` في `@Injectable()` للإشارة إلى `root` أو `platform`
 - مصفوفة `providers` في `@NgModule()`
 
-يُضبط `ModuleInjector` من خلال `@NgModule.providers` وخاصية `NgModule.imports`. و`ModuleInjector` هو دمج مسطَّح لكل مصفوفات providers التي يمكن الوصول إليها باتباع `NgModule.imports` بشكل تعاودي.
+يُضبط `ModuleInjector` من خلال `@NgModule.providers` وخاصية `NgModule.imports`. و`ModuleInjector` هو دمج مسطَّح لكل مصفوفات (array) الـ providers التي يمكن الوصول إليها باتباع `NgModule.imports` بشكل تعاودي.
 
-تُنشأ تسلسلات `ModuleInjector` الفرعية عند التحميل الكسول (lazy loading) لوحدات `@NgModules` أخرى.
+تُنشأ تسلسلات `ModuleInjector` الأبناء (child) عند الـ lazy loading لـ`@NgModules` أخرى.
 
-### حاقن المنصة {#platform-injector}
+### الـ platform injector {#platform-injector}
 
-يوجد حاقنان آخران فوق `root`، هما `EnvironmentInjector` إضافي و`NullInjector()`.
+يوجد اثنان آخران من الـ injectors فوق `root`، هما `EnvironmentInjector` إضافي و`NullInjector()`.
 
-لننظر كيف يبدأ Angular تشغيل التطبيق (bootstrap) بالشيفرة التالية في `main.ts`:
+لننظر كيف يعمل Angular bootstrap للتطبيق بالشيفرة التالية في `main.ts`:
 
 ```ts
 bootstrapApplication(App, appConfig);
 ```
 
-تنشئ الدالة `bootstrapApplication()` حاقنًا فرعيًا لحاقن المنصة، ويُضبط هذا الحاقن من خلال نسخة (instance) `ApplicationConfig`.
+تنشئ الدالة `bootstrapApplication()` injector ابنًا (child) للـ platform injector، ويُضبط هذا الـ injector من خلال نسخة `ApplicationConfig`.
 وهذا هو `EnvironmentInjector` المسمى `root`.
 
-تنشئ الدالة `bootstrapApplication()` أيضًا حاقن المنصة (أو تعيد استخدامه)، وهو يحتوي على تبعيات خاصة بالمنصة.
+تنشئ الدالة `bootstrapApplication()` أيضًا الـ platform injector (أو تعيد استخدامه)، وهو يحتوي على dependencies خاصة بالمنصة.
 ويتيح ذلك لعدة تطبيقات مشاركة إعدادات المنصة.
 فعلى سبيل المثال، لا يملك المتصفح سوى شريط عنوان واحد، مهما كان عدد التطبيقات التي تشغّلها.
-ويمكنك ضبط مزوّدات إضافية خاصة بالمنصة على مستوى المنصة بتمرير `extraProviders` باستخدام الدالة `platformBrowser()`.
+ويمكنك ضبط providers إضافية خاصة بالمنصة على مستوى المنصة بتمرير `extraProviders` باستخدام الدالة `platformBrowser()`.
 
-الحاقن الأب التالي في التسلسل هو `NullInjector()`، وهو قمة الشجرة.
-إذا صعدت في الشجرة حتى صرت تبحث عن خدمة في `NullInjector()`، فستحصل على خطأ ما لم تكن قد استخدمت `@Optional()`، لأن كل الطلبات تنتهي آخر الأمر عند `NullInjector()` فيُرجع خطأ، أو يُرجع `null` في حالة `@Optional()`.
+الـ injector الأب (parent) التالي في التسلسل هو `NullInjector()`، وهو قمة الشجرة (tree).
+إذا صعدت في الشجرة حتى صرت تبحث عن service في `NullInjector()`، فستحصل على خطأ ما لم تكن قد استخدمت `@Optional()`، لأن كل الطلبات (request) تنتهي آخر الأمر عند `NullInjector()` فيُرجع خطأ، أو يُرجع `null` في حالة `@Optional()`.
 لمزيد من المعلومات عن `@Optional()`، راجع [قسم `@Optional()`](#optional) في هذا الدليل.
 
-يمثل المخطط التالي العلاقة بين `ModuleInjector` المسمى `root` وحاقناته الآباء كما تصفها الفقرات السابقة.
+يمثل المخطط التالي العلاقة بين `ModuleInjector` المسمى `root` والـ injectors الآباء له كما تصفها الفقرات السابقة.
 
 ```mermaid
 stateDiagram-v2
@@ -95,31 +95,31 @@ stateDiagram-v2
 ```
 
 مع أن الاسم `root` اسم بديل خاص، فإن تسلسلات `EnvironmentInjector` الأخرى لا تملك أسماء بديلة.
-ولديك خيار إنشاء تسلسلات `EnvironmentInjector` كلما أُنشئ مكوّن (component) محمَّل ديناميكيًا، كما يحدث مع الموجِّه (Router) الذي ينشئ تسلسلات `EnvironmentInjector` فرعية.
+ولديك خيار إنشاء تسلسلات `EnvironmentInjector` كلما أُنشئ component محمَّل ديناميكيًا، كما يحدث مع الـ router الذي ينشئ تسلسلات `EnvironmentInjector` الأبناء.
 
-تُمرَّر كل الطلبات صعودًا إلى الحاقن الجذر، سواء أضبطته بنسخة `ApplicationConfig` الممررة إلى الدالة `bootstrapApplication()`، أم سجّلت كل المزوّدات مع `root` في خدماتها.
+تُمرَّر كل الطلبات صعودًا إلى الـ root injector، سواء أضبطته بنسخة `ApplicationConfig` الممررة إلى الدالة `bootstrapApplication()`، أم سجّلت كل الـ providers مع `root` في الـ services الخاصة بها.
 
 <docs-callout title="@Injectable() مقابل ApplicationConfig">
 
-إذا ضبطت مزوّدًا على مستوى التطبيق كله في `ApplicationConfig` الخاص بـ`bootstrapApplication`، فإنه يتجاوز (override) المزوّد المضبوط لـ`root` في البيانات الوصفية (metadata) لـ`@Injectable()`.
-ويمكنك فعل ذلك لضبط مزوّد غير افتراضي لخدمة تتشاركها عدة تطبيقات.
+إذا ضبطت provider على مستوى التطبيق كله في `ApplicationConfig` الخاص بـ`bootstrapApplication`، فإنه يتجاوز الـ provider المضبوط لـ`root` في الـ metadata لـ`@Injectable()`.
+ويمكنك فعل ذلك لضبط provider غير افتراضي لـ service يتشاركه عدة تطبيقات.
 
-إليك مثالًا على حالة يتضمن فيها إعداد الموجِّه [استراتيجية مواقع](guide/routing/common-router-tasks#locationstrategy-and-browser-url-styles) غير افتراضية بإدراج مزوّدها في قائمة `providers` الخاصة بـ`ApplicationConfig`.
+إليك مثالًا على حالة يتضمن فيها إعداد الـ router [استراتيجية مواقع](guide/routing/common-router-tasks#locationstrategy-and-browser-url-styles) غير افتراضية بإدراج الـ provider الخاص بها في قائمة `providers` الخاصة بـ`ApplicationConfig`.
 
 ```ts
 providers: [{provide: LocationStrategy, useClass: HashLocationStrategy}];
 ```
 
-في التطبيقات المعتمدة على `NgModule`، اضبط المزوّدات على مستوى التطبيق كله في `providers` الخاصة بـ`AppModule`.
+في التطبيقات المعتمدة على `NgModule`، اضبط الـ providers على مستوى التطبيق كله في `providers` الخاصة بـ`AppModule`.
 
 </docs-callout>
 
 ### `ElementInjector`
 
-ينشئ Angular تسلسلات `ElementInjector` ضمنيًا لكل عنصر DOM.
+ينشئ Angular تسلسلات `ElementInjector` ضمنيًا لكل عنصر (element) DOM.
 
-يؤدي توفير خدمة في المزخرِف `@Component()` باستخدام خاصيته `providers` أو `viewProviders` إلى ضبط `ElementInjector`.
-فعلى سبيل المثال، يضبط المكوّن `TestComponent` التالي `ElementInjector` بتوفير الخدمة على النحو التالي:
+يؤدي توفير service في الـ decorator `@Component()` باستخدام خاصيته `providers` أو `viewProviders` إلى ضبط `ElementInjector`.
+فعلى سبيل المثال، يضبط الـ component `TestComponent` التالي `ElementInjector` بتوفير الـ service على النحو التالي:
 
 ```ts {highlight:[3]}
 @Component({
@@ -131,43 +131,43 @@ export class TestComponent
 
 HELPFUL: راجع قسم [قواعد التحليل](#resolution-rules) لفهم العلاقة بين شجرة `EnvironmentInjector` و`ModuleInjector` وشجرة `ElementInjector`.
 
-عندما توفّر خدمة في مكوّن، تصبح تلك الخدمة متاحة عبر `ElementInjector` في نسخة ذلك المكوّن.
-وقد تكون مرئية أيضًا للمكوّنات والموجّهات (directive) الأبناء وفقًا لقواعد الرؤية الموضحة في قسم [قواعد التحليل](#resolution-rules).
+عندما توفّر service في component، يصبح ذلك الـ service متاحًا عبر `ElementInjector` في نسخة ذلك الـ component.
+وقد يكون مرئيًا أيضًا للـ components والـ directives الأبناء (child) وفقًا لقواعد الرؤية الموضحة في قسم [قواعد التحليل](#resolution-rules).
 
-وعند تدمير نسخة المكوّن، تُدمَّر نسخة الخدمة معها.
+وعند تدمير نسخة الـ component، تُدمَّر نسخة الـ service معها.
 
 #### `@Directive()` و`@Component()` {#directive-and-component}
 
-المكوّن نوع خاص من الموجّهات، وهذا يعني أنه كما يملك `@Directive()` خاصية `providers`، يملكها `@Component()` أيضًا.
-ويعني ذلك أنه يمكن للموجّهات وكذلك المكوّنات ضبط المزوّدات باستخدام خاصية `providers`.
-وعندما تضبط مزوّدًا لمكوّن أو موجّه باستخدام خاصية `providers`، ينتمي ذلك المزوّد إلى `ElementInjector` الخاص بذلك المكوّن أو الموجّه.
-وتتشارك المكوّنات والموجّهات الموجودة على العنصر نفسه حاقنًا واحدًا.
+الـ component نوع (type) خاص من الـ directives، وهذا يعني أنه كما يملك `@Directive()` خاصية `providers`، يملكها `@Component()` أيضًا.
+ويعني ذلك أنه يمكن للـ directives وكذلك الـ components ضبط الـ providers باستخدام خاصية `providers`.
+وعندما تضبط provider لـ component أو directive باستخدام خاصية `providers`، ينتمي ذلك الـ provider إلى `ElementInjector` الخاص بذلك الـ component أو الـ directive.
+وتتشارك الـ components والـ directives الموجودة على العنصر (element) نفسه injector واحدًا.
 
 ## قواعد التحليل {#resolution-rules}
 
-عند تحليل رمز (token) لمكوّن أو موجّه، يحلله Angular على مرحلتين:
+عند تحليل token لـ component أو directive، يحلله Angular على مرحلتين:
 
-1. بالبحث في آبائه ضمن تسلسل `ElementInjector`.
+1. بالبحث في آبائه (parent) ضمن تسلسل `ElementInjector`.
 2. بالبحث في آبائه ضمن تسلسل `EnvironmentInjector`.
 
-عندما يعلن مكوّن تبعية، يحاول Angular تلبيتها باستخدام `ElementInjector` الخاص به.
-وإذا لم يكن المزوّد موجودًا في حاقن المكوّن، فإنه يمرر الطلب صعودًا إلى `ElementInjector` الخاص بالمكوّن الأب.
+عندما يصرّح component عن dependency، يحاول Angular تلبيته باستخدام `ElementInjector` الخاص به.
+وإذا لم يكن الـ provider موجودًا في الـ injector الخاص بالـ component، فإنه يمرر الطلب (request) صعودًا إلى `ElementInjector` الخاص بالـ component الأب.
 
-وتستمر الطلبات في الصعود حتى يجد Angular حاقنًا قادرًا على معالجة الطلب، أو تنفد تسلسلات `ElementInjector` العليا.
+وتستمر الطلبات في الصعود حتى يجد Angular injector قادرًا على معالجة الطلب، أو تنفد تسلسلات `ElementInjector` العليا.
 
-إذا لم يجد Angular المزوّد في أي من تسلسلات `ElementInjector`، يعود إلى العنصر الذي صدر منه الطلب ويبحث في تسلسل `EnvironmentInjector`.
-وإذا لم يجد Angular المزوّد بعد ذلك، يرمي خطأ.
+إذا لم يجد Angular الـ provider في أي من تسلسلات `ElementInjector`، يعود إلى العنصر (element) الذي صدر منه الطلب ويبحث في تسلسل `EnvironmentInjector`.
+وإذا لم يجد Angular الـ provider بعد ذلك، يرمي خطأ.
 
-إذا سجّلت مزوّدًا لرمز الحقن نفسه في مستويات مختلفة، فإن أول مزوّد يصادفه Angular هو الذي يستخدمه لتحليل التبعية.
-فمثلًا، إذا كان المزوّد مسجَّلًا محليًا في المكوّن الذي يحتاج إلى خدمة،
-فلن يبحث Angular عن مزوّد آخر للخدمة نفسها.
+إذا سجّلت provider للـ DI token نفسه في مستويات مختلفة، فإن أول provider يصادفه Angular هو الذي يستخدمه لتحليل الـ dependency.
+فمثلًا، إذا كان الـ provider مسجَّلًا محليًا في الـ component الذي يحتاج إلى service،
+فلن يبحث Angular عن provider آخر للـ service نفسه.
 
-HELPFUL: في التطبيقات المعتمدة على `NgModule`، يبحث Angular في تسلسل `ModuleInjector` إذا لم يجد مزوّدًا في تسلسلات `ElementInjector`.
+HELPFUL: في التطبيقات المعتمدة على `NgModule`، يبحث Angular في تسلسل `ModuleInjector` إذا لم يجد provider في تسلسلات `ElementInjector`.
 
 ## معدِّلات التحليل {#resolution-modifiers}
 
 يمكن تعديل سلوك التحليل في Angular باستخدام `optional` و`self` و`skipSelf` و`host`.
-مرّر أيًّا منها خيارًا إلى [`inject`](/api/core/inject) عند حقن (inject) خدمتك، مثل `inject(FlowerService, {self: true})`.
+مرّر أيًّا منها خيارًا إلى [`inject`](/api/core/inject) عند حقن الـ service، مثل `inject(FlowerService, {self: true})`.
 
 ### أنواع المعدِّلات {#types-of-modifiers}
 
@@ -187,9 +187,9 @@ HELPFUL: في التطبيقات المعتمدة على `NgModule`، يبحث A
 
 ### `optional`
 
-يتيح `optional` لـAngular اعتبار الخدمة التي تحقنها اختيارية.
-وبهذه الطريقة، إذا تعذّر تحليلها وقت التشغيل، يحلل Angular الخدمة على أنها `null` بدلًا من رمي خطأ.
-في المثال التالي، لم تُوفَّر الخدمة `OptionalService` في الخدمة ولا في `ApplicationConfig` ولا في `@NgModule()` ولا في صنف المكوّن، ولذلك فهي غير متاحة في أي مكان من التطبيق.
+يتيح `optional` لـ Angular اعتبار الـ service الذي تحقنه اختياريًا.
+وبهذه الطريقة، إذا تعذّر تحليله وقت التشغيل (runtime)، يحلل Angular الـ service على أنه `null` بدلًا من رمي خطأ.
+في المثال التالي، لم يُوفَّر الـ service `OptionalService` في الـ service ولا في `ApplicationConfig` ولا في `@NgModule()` ولا في صنف (class) الـ component، ولذلك فهو غير متاح في أي مكان من التطبيق.
 
 ```ts {header:"src/app/optional/optional.ts"}
 export class Optional {
@@ -199,12 +199,12 @@ export class Optional {
 
 ### `self`
 
-استخدم `self` لكي ينظر Angular في `ElementInjector` الخاص بالمكوّن أو الموجّه الحالي فقط.
+استخدم `self` لكي ينظر Angular في `ElementInjector` الخاص بالـ component أو الـ directive الحالي فقط.
 
-ومن حالات استخدام `self` المناسبة حقن خدمة بشرط أن تكون متاحة على العنصر المضيف (host element) الحالي فقط.
+ومن حالات استخدام `self` المناسبة حقن service بشرط أن يكون متاحًا على الـ host element الحالي فقط.
 ولتجنب الأخطاء في هذه الحالة، اجمع بين `self` و`optional`.
 
-فعلى سبيل المثال، في `SelfNoData` التالي، لاحظ حقن `LeafService` بوصفها خاصية.
+فعلى سبيل المثال، في `SelfNoData` التالي، لاحظ حقن `LeafService` بوصفه خاصية (property).
 
 ```ts {header: 'self-no-data.ts', highlight: [7]}
 @Component({
@@ -217,10 +217,10 @@ export class SelfNoData {
 }
 ```
 
-في هذا المثال، يوجد مزوّد في الأب، وحقن الخدمة سيُرجع القيمة، لكن حقنها مع `self` و`optional` سيُرجع `null` لأن `self` يطلب من الحاقن التوقف عن البحث عند العنصر المضيف الحالي.
+في هذا المثال، يوجد provider في الأب (parent)، وحقن الـ service سيُرجع القيمة، لكن حقنه مع `self` و`optional` سيُرجع `null` لأن `self` يطلب من الـ injector التوقف عن البحث عند الـ host element الحالي.
 
-ويعرض مثال آخر صنف المكوّن مع مزوّد لـ`FlowerService`.
-في هذه الحالة، لا يبحث الحاقن أبعد من `ElementInjector` الحالي لأنه يجد `FlowerService` فيُرجع زهرة التوليب 🌷.
+ويعرض مثال آخر صنف (class) الـ component مع provider لـ`FlowerService`.
+في هذه الحالة، لا يبحث الـ injector أبعد من `ElementInjector` الحالي لأنه يجد `FlowerService` فيُرجع زهرة التوليب 🌷.
 
 ```ts {header:"src/app/self/self.ts"}
 @Component({
@@ -237,10 +237,10 @@ export class Self {
 ### `skipSelf`
 
 `skipSelf` هو عكس `self`.
-فمع `skipSelf`، يبدأ Angular البحث عن الخدمة في `ElementInjector` الأب بدلًا من الحالي.
-فلو كان `ElementInjector` الأب يستخدم قيمة السرخس <code>🌿</code> لـ`emoji`، وكانت لديك ورقة القيقب <code>🍁</code> في مصفوفة `providers` الخاصة بالمكوّن، فسيتجاهل Angular ورقة القيقب <code>🍁</code> ويستخدم السرخس <code>🌿</code>.
+فمع `skipSelf`، يبدأ Angular البحث عن الـ service في `ElementInjector` الأب (parent) بدلًا من الحالي.
+فلو كان `ElementInjector` الأب يستخدم قيمة السرخس <code>🌿</code> لـ`emoji`، وكانت لديك ورقة القيقب <code>🍁</code> في مصفوفة `providers` الخاصة بالـ component، فسيتجاهل Angular ورقة القيقب <code>🍁</code> ويستخدم السرخس <code>🌿</code>.
 
-لرؤية ذلك في الشيفرة، افترض أن القيمة التالية لـ`emoji` هي التي يستخدمها المكوّن الأب، كما في هذه الخدمة:
+لرؤية ذلك في الشيفرة، افترض أن القيمة التالية لـ`emoji` هي التي يستخدمها الـ component الأب، كما في هذا الـ service:
 
 ```ts {header: 'leaf.service.ts'}
 export class LeafService {
@@ -248,7 +248,7 @@ export class LeafService {
 }
 ```
 
-تخيّل أن لديك في المكوّن الابن قيمة مختلفة، وهي ورقة القيقب 🍁، لكنك تريد استخدام قيمة الأب بدلًا منها.
+تخيّل أن لديك في الـ component الابن (child) قيمة مختلفة، وهي ورقة القيقب 🍁، لكنك تريد استخدام قيمة الأب بدلًا منها.
 عندئذٍ تستخدم `skipSelf`:
 
 ```ts {header:"skipself.ts" highlight:[[6],[10]]}
@@ -271,8 +271,8 @@ export class Skipself {
 
 استخدم خيار `skipSelf` مع `optional` لمنع حدوث خطأ إذا كانت القيمة `null`.
 
-في المثال التالي، تُحقن الخدمة `Person` أثناء تهيئة الخاصية.
-يطلب `skipSelf` من Angular تخطي الحاقن الحالي، ويمنع `optional` حدوث خطأ إذا كانت الخدمة `Person` تساوي `null`.
+في المثال التالي، يُحقن الـ service `Person` أثناء تهيئة الخاصية (property).
+يطلب `skipSelf` من Angular تخطي الـ injector الحالي، ويمنع `optional` حدوث خطأ إذا كان الـ service `Person` يساوي `null`.
 
 ```ts
 class Person {
@@ -284,9 +284,9 @@ class Person {
 
 <!-- TODO: Remove ambiguity between host and self. -->
 
-يتيح لك `host` تعيين مكوّن ليكون المحطة الأخيرة في شجرة الحاقنات عند البحث عن المزوّدات.
+يتيح لك `host` تعيين component ليكون المحطة الأخيرة في شجرة (tree) الـ injectors عند البحث عن الـ providers.
 
-وحتى لو وُجدت نسخة من الخدمة أعلى في الشجرة، فلن يواصل Angular البحث.
+وحتى لو وُجدت نسخة من الـ service أعلى في الشجرة، فلن يواصل Angular البحث.
 استخدم `host` على النحو التالي:
 
 ```ts {header:"host.ts" highlight:[[6],[9]]}
@@ -303,13 +303,13 @@ export class Host {
 }
 ```
 
-بما أن `Host` يستخدم الخيار `host`، فمهما كانت قيمة `flower.emoji` في أب `Host`، سيستخدم `Host` زهرة التوليب <code>🌷</code>.
+بما أن `Host` يستخدم الخيار `host`، فمهما كانت قيمة `flower.emoji` في الأب (parent) الخاص بـ`Host`، سيستخدم `Host` زهرة التوليب <code>🌷</code>.
 
-### المعدِّلات مع الحقن عبر الدالة البانية {#modifiers-with-constructor-injection}
+### المعدِّلات مع الحقن عبر الـ constructor {#modifiers-with-constructor-injection}
 
-كما عرضنا سابقًا، يمكن تعديل سلوك الحقن عبر الدالة البانية (constructor) باستخدام `@Optional()` و`@Self()` و`@SkipSelf()` و`@Host()`.
+كما عرضنا سابقًا، يمكن تعديل سلوك الحقن عبر الـ constructor باستخدام `@Optional()` و`@Self()` و`@SkipSelf()` و`@Host()`.
 
-استورد أيًّا منها من `@angular/core` واستخدمه في الدالة البانية لصنف المكوّن عند حقن خدمتك.
+استورد أيًّا منها من `@angular/core` واستخدمه في الـ constructor الخاص بصنف (class) الـ component عند حقن الـ service.
 
 ```ts {header:"self-no-data.ts" highlight:[2]}
 export class SelfNoData {
@@ -317,24 +317,24 @@ export class SelfNoData {
 }
 ```
 
-## البنية المنطقية للقالب {#logical-structure-of-the-template}
+## البنية المنطقية للـ template {#logical-structure-of-the-template}
 
-عندما توفّر خدمات في صنف المكوّن، تكون مرئية داخل شجرة `ElementInjector` بحسب مكان توفيرها وطريقته.
+عندما توفّر الـ services في صنف (class) الـ component، تكون مرئية داخل شجرة `ElementInjector` بحسب مكان توفيرها وطريقته.
 
-ويمنحك فهم البنية المنطقية الكامنة لقالب (template) Angular أساسًا لضبط الخدمات، ومن ثَمّ التحكم في رؤيتها.
+ويمنحك فهم البنية المنطقية الكامنة لـ template في Angular أساسًا لضبط الـ services، ومن ثَمّ التحكم في رؤيتها.
 
-تُستخدم المكوّنات في قوالبك، كما في المثال التالي:
+تُستخدم الـ components في الـ templates، كما في المثال التالي:
 
 ```html
 <app-root> <app-child />; </app-root>
 ```
 
-HELPFUL: عادةً ما تصرّح بالمكوّنات وقوالبها في ملفات منفصلة.
-ولفهم طريقة عمل نظام الحقن، يفيد النظر إليها من منظور شجرة منطقية مدمجة.
-ويميّزها المصطلح _منطقية_ عن شجرة العرض، وهي شجرة DOM الخاصة بتطبيقك.
-ولتحديد مواضع قوالب المكوّنات، يستخدم هذا الدليل العنصر الزائف `<#VIEW>`، وهو غير موجود فعليًا في شجرة العرض، وإنما وُضع لأغراض النموذج الذهني فقط.
+HELPFUL: عادةً ما تصرّح بالـ components والـ templates الخاصة بها في ملفات منفصلة.
+ولفهم طريقة عمل نظام الحقن، يفيد النظر إليها من منظور شجرة (tree) منطقية مدمجة.
+ويميّزها المصطلح _منطقية_ عن شجرة الـ view، وهي شجرة DOM الخاصة بتطبيقك.
+ولتحديد مواضع الـ templates الخاصة بالـ components، يستخدم هذا الدليل العنصر الزائف `<#VIEW>`، وهو غير موجود فعليًا في شجرة الـ view، وإنما وُضع لأغراض النموذج الذهني فقط.
 
-يوضح المثال التالي كيف تُدمج شجرتا العرض (view) الخاصتان بـ`<app-root>` و`<app-child>` في شجرة منطقية واحدة:
+يوضح المثال التالي كيف تُدمج شجرتا الـ view الخاصتان بـ`<app-root>` و`<app-child>` في شجرة منطقية واحدة:
 
 ```html
 <app-root>
@@ -348,28 +348,28 @@ HELPFUL: عادةً ما تصرّح بالمكوّنات وقوالبها في �
 </app-root>
 ```
 
-إن فهم فكرة الحد الفاصل `<#VIEW>` مهم بوجه خاص عند ضبط الخدمات في صنف المكوّن.
+إن فهم فكرة الحد الفاصل `<#VIEW>` مهم بوجه خاص عند ضبط الـ services في صنف الـ component.
 
-## مثال: توفير الخدمات في `@Component()` {#example-providing-services-in-component}
+## مثال: توفير الـ services في `@Component()` {#example-providing-services-in-component}
 
-تحدد طريقة توفيرك للخدمات باستخدام المزخرِف `@Component()` (أو `@Directive()`) مدى رؤيتها.
-توضح الأقسام التالية `providers` و`viewProviders` إضافةً إلى طرق تعديل رؤية الخدمة باستخدام `skipSelf` و`host`.
+تحدد طريقة توفيرك للـ services باستخدام الـ decorator `@Component()` (أو `@Directive()`) مدى رؤيتها.
+توضح الأقسام التالية `providers` و`viewProviders` إضافةً إلى طرق تعديل رؤية الـ service باستخدام `skipSelf` و`host`.
 
-يمكن لصنف المكوّن توفير الخدمات بطريقتين:
+يمكن لصنف (class) الـ component توفير الـ services بطريقتين:
 
 | المصفوفات                     | التفاصيل                                       |
 | :--------------------------- | :--------------------------------------------- |
 | بمصفوفة `providers`          | `@Component({ providers: [SomeService] })`     |
 | بمصفوفة `viewProviders`      | `@Component({ viewProviders: [SomeService] })` |
 
-في الأمثلة أدناه، سترى الشجرة المنطقية لتطبيق Angular.
-ولتوضيح كيف يعمل الحاقن في سياق القوالب، تمثل الشجرة المنطقية بنية HTML الخاصة بالتطبيق.
-فمثلًا، تُظهر الشجرة المنطقية أن `<child-component>` ابن مباشر لـ`<parent-component>`.
+في الأمثلة أدناه، سترى الشجرة (tree) المنطقية لتطبيق Angular.
+ولتوضيح كيف يعمل الـ injector في سياق الـ templates، تمثل الشجرة المنطقية بنية HTML الخاصة بالتطبيق.
+فمثلًا، تُظهر الشجرة المنطقية أن `<child-component>` ابن (child) مباشر لـ`<parent-component>`.
 
-في الشجرة المنطقية، سترى سمات خاصة: `@Provide` و`@Inject` و`@ApplicationConfig`.
+في الشجرة المنطقية، سترى سمات (attribute) خاصة: `@Provide` و`@Inject` و`@ApplicationConfig`.
 وهذه ليست سمات حقيقية، بل وُضعت لتوضيح ما يجري خلف الكواليس.
 
-| سمة خدمة Angular          | التفاصيل                                                                                 |
+| سمة الـ service في Angular | التفاصيل                                                                                 |
 | :------------------------ | :--------------------------------------------------------------------------------------- |
 | `@Inject(Token)=>Value`   | إذا حُقن `Token` في هذا الموضع من الشجرة المنطقية، فستكون قيمته `Value`.                   |
 | `@Provide(Token=Value)`   | تشير إلى أن `Token` موفَّر بالقيمة `Value` في هذا الموضع من الشجرة المنطقية.               |
@@ -377,7 +377,7 @@ HELPFUL: عادةً ما تصرّح بالمكوّنات وقوالبها في �
 
 ### بنية التطبيق المثال {#example-app-structure}
 
-يحتوي التطبيق المثال على `FlowerService` موفَّرة في `root` بقيمة `emoji` هي زهرة الخطمي الحمراء <code>🌺</code>.
+يحتوي التطبيق المثال على `FlowerService` موفَّر في `root` بقيمة `emoji` هي زهرة الخطمي الحمراء <code>🌺</code>.
 
 ```ts {header:"flower.service.ts"}
 @Service()
@@ -387,7 +387,7 @@ export class FlowerService {
 ```
 
 لنفترض تطبيقًا لا يحتوي إلا على `App` و`Child`.
-سيبدو أبسط عرض ناتج كعناصر HTML متداخلة كما يلي:
+سيبدو أبسط view ناتج كعناصر (element) HTML متداخلة (nested) كما يلي:
 
 ```html
 <app-root>
@@ -396,7 +396,7 @@ export class FlowerService {
 </app-root>
 ```
 
-لكن خلف الكواليس، يستخدم Angular تمثيلًا منطقيًا للعرض على النحو التالي عند تحليل طلبات الحقن:
+لكن خلف الكواليس، يستخدم Angular تمثيلًا منطقيًا للـ view على النحو التالي عند تحليل طلبات (request) الحقن:
 
 ```html
 <app-root> <!-- App selector -->
@@ -409,10 +409,10 @@ export class FlowerService {
 </app-root>
 ```
 
-يمثل `<#VIEW>` هنا نسخة من قالب.
-ولاحظ أن لكل مكوّن `<#VIEW>` خاصًا به.
+يمثل `<#VIEW>` هنا نسخة من template.
+ولاحظ أن لكل component `<#VIEW>` خاصًا به.
 
-ويمكن أن تساعدك معرفة هذه البنية في تحديد طريقة توفير خدماتك وحقنها، وتمنحك تحكمًا كاملًا في رؤية الخدمات.
+ويمكن أن تساعدك معرفة هذه البنية في تحديد طريقة توفير الـ services وحقنها، وتمنحك تحكمًا كاملًا في رؤية الـ services.
 
 الآن، لنفترض أن `<app-root>` يحقن `FlowerService`:
 
@@ -422,19 +422,19 @@ export class App {
 }
 ```
 
-أضف ربطًا (binding) إلى قالب `<app-root>` لعرض النتيجة:
+أضف binding إلى الـ template `<app-root>` لعرض النتيجة:
 
 ```html
 <p>Emoji from FlowerService: {{flower.emoji}}</p>
 ```
 
-سيكون الناتج في العرض:
+سيكون الناتج في الـ view:
 
 ```text {hideCopy}
 Emoji from FlowerService: 🌺
 ```
 
-وفي الشجرة المنطقية، يُمثَّل ذلك على النحو التالي:
+وفي الشجرة (tree) المنطقية، يُمثَّل ذلك على النحو التالي:
 
 ```html
 <app-root @ApplicationConfig
@@ -449,28 +449,28 @@ Emoji from FlowerService: 🌺
 </app-root>
 ```
 
-عندما يطلب `<app-root>` الخدمة `FlowerService`، تكون مهمة الحاقن تحليل الرمز `FlowerService`.
-ويجري تحليل الرمز على مرحلتين:
+عندما يطلب `<app-root>` الـ service `FlowerService`، تكون مهمة الـ injector تحليل الـ token `FlowerService`.
+ويجري تحليل الـ token على مرحلتين:
 
-1. يحدد الحاقن موضع بداية البحث في الشجرة المنطقية وموضع نهايته.
-   يبدأ الحاقن من موضع البداية ويبحث عن الرمز في كل مستوى عرض في الشجرة المنطقية.
-   وإذا عُثر على الرمز، يُعاد.
+1. يحدد الـ injector موضع بداية البحث في الشجرة المنطقية وموضع نهايته.
+   يبدأ الـ injector من موضع البداية ويبحث عن الـ token في كل مستوى للـ view في الشجرة المنطقية.
+   وإذا عُثر على الـ token، يُعاد.
 
-1. إذا لم يُعثر على الرمز، يبحث الحاقن عن أقرب `EnvironmentInjector` أب ليفوّض الطلب إليه.
+1. إذا لم يُعثر على الـ token، يبحث الـ injector عن أقرب `EnvironmentInjector` أب (parent) ليفوّض الطلب إليه.
 
 في المثال، تكون القيود كما يلي:
 
 1. ابدأ من `<#VIEW>` التابع لـ`<app-root>` وانتهِ عند `<app-root>`.
    - عادةً تكون نقطة بداية البحث هي موضع الحقن.
-     لكن في هذه الحالة `<app-root>` مكوّن. ولمكوّنات `@Component` وضع خاص لأنها تشمل أيضًا `viewProviders` الخاصة بها، ولهذا يبدأ البحث من `<#VIEW>` التابع لـ`<app-root>`.
-     ولن يكون الأمر كذلك لموجّه مطابق في الموضع نفسه.
-   - ويتصادف أن موضع النهاية هو المكوّن نفسه، لأنه أعلى مكوّن في هذا التطبيق.
+     لكن في هذه الحالة `<app-root>` هو component. وللـ components التي تستخدم `@Component` وضع خاص لأنها تشمل أيضًا `viewProviders` الخاصة بها، ولهذا يبدأ البحث من `<#VIEW>` التابع لـ`<app-root>`.
+     ولن يكون الأمر كذلك لـ directive مطابق في الموضع نفسه.
+   - ويتصادف أن موضع النهاية هو الـ component نفسه، لأنه أعلى component في هذا التطبيق.
 
-1. يعمل `EnvironmentInjector` الذي يوفّره `ApplicationConfig` حاقنًا احتياطيًا عندما يتعذر العثور على رمز الحقن في تسلسلات `ElementInjector`.
+1. يعمل `EnvironmentInjector` الذي يوفّره `ApplicationConfig` كـ injector احتياطي عندما يتعذر العثور على الـ injection token في تسلسلات `ElementInjector`.
 
 ### استخدام مصفوفة `providers` {#using-the-providers-array}
 
-الآن، أضف في صنف `Child` مزوّدًا لـ`FlowerService` لتوضيح قواعد تحليل أكثر تعقيدًا في الأقسام القادمة:
+الآن، أضف في صنف `Child` provider لـ`FlowerService` لتوضيح قواعد تحليل أكثر تعقيدًا في الأقسام القادمة:
 
 ```ts
 @Component({
@@ -486,16 +486,16 @@ export class Child {
 }
 ```
 
-وبما أن `FlowerService` صارت موفَّرة الآن في المزخرِف `@Component()`، فعندما يطلب `<app-child>` الخدمة، لا يحتاج الحاقن إلى البحث أبعد من `ElementInjector` في `<app-child>`.
-ولن يضطر إلى مواصلة البحث أبعد من ذلك في شجرة الحاقنات.
+وبما أن `FlowerService` صار موفَّرًا الآن في الـ decorator `@Component()`، فعندما يطلب `<app-child>` الـ service، لا يحتاج الـ injector إلى البحث أبعد من `ElementInjector` في `<app-child>`.
+ولن يضطر إلى مواصلة البحث أبعد من ذلك في شجرة (tree) الـ injectors.
 
-الخطوة التالية هي إضافة ربط إلى قالب `Child`.
+الخطوة التالية هي إضافة binding إلى الـ template `Child`.
 
 ```html
 <p>Emoji from FlowerService: {{flower.emoji}}</p>
 ```
 
-لعرض القيم الجديدة، أضف `<app-child>` إلى أسفل قالب `App` حتى تظهر في العرض أيضًا زهرة عباد الشمس:
+لعرض القيم الجديدة، أضف `<app-child>` إلى أسفل الـ template `App` حتى تظهر في الـ view أيضًا زهرة عباد الشمس:
 
 ```text {hideCopy}
 Child Component
@@ -522,20 +522,20 @@ Emoji from FlowerService: 🌻
 </app-root>
 ```
 
-عندما يطلب `<app-child>` الخدمة `FlowerService`، يبدأ الحاقن بحثه من `<#VIEW>` التابع لـ`<app-child>` \(يُشمل `<#VIEW>` لأن الحقن يجري من `@Component()`\) وينتهي عند `<app-child>`.
-في هذه الحالة، تُحلَّل `FlowerService` في مصفوفة `providers` الخاصة بـ`<app-child>` بقيمة عباد الشمس <code>🌻</code>.
-ولا يحتاج الحاقن إلى البحث أبعد من ذلك في شجرة الحاقنات.
+عندما يطلب `<app-child>` الـ service `FlowerService`، يبدأ الـ injector بحثه من `<#VIEW>` التابع لـ`<app-child>` \(يُشمل `<#VIEW>` لأن الحقن يجري من `@Component()`\) وينتهي عند `<app-child>`.
+في هذه الحالة، يُحلَّل `FlowerService` في مصفوفة `providers` الخاصة بـ`<app-child>` بقيمة عباد الشمس <code>🌻</code>.
+ولا يحتاج الـ injector إلى البحث أبعد من ذلك في شجرة الـ injectors.
 فهو يتوقف حالما يجد `FlowerService` ولا يرى زهرة الخطمي الحمراء <code>🌺</code> أبدًا.
 
 ### استخدام مصفوفة `viewProviders` {#using-the-viewproviders-array}
 
-استخدم مصفوفة `viewProviders` طريقةً أخرى لتوفير الخدمات في المزخرِف `@Component()`.
-يؤدي استخدام `viewProviders` إلى جعل الخدمات مرئية في `<#VIEW>`.
+استخدم مصفوفة `viewProviders` طريقةً أخرى لتوفير الـ services في الـ decorator `@Component()`.
+يؤدي استخدام `viewProviders` إلى جعل الـ services مرئية في `<#VIEW>`.
 
 HELPFUL: الخطوات هي نفسها كما في استخدام مصفوفة `providers`، باستثناء استخدام مصفوفة `viewProviders` بدلًا منها.
 
 للحصول على تعليمات خطوة بخطوة، تابع هذا القسم.
-وإذا كان بإمكانك إعداده بنفسك، فانتقل مباشرة إلى [تعديل إتاحة الخدمة](#visibility-of-provided-tokens).
+وإذا كان بإمكانك إعداده بنفسك، فانتقل مباشرة إلى [تعديل إتاحة الـ service](#visibility-of-provided-tokens).
 
 للتوضيح، سنبني `AnimalService` لشرح `viewProviders`.
 أولًا، أنشئ `AnimalService` بخاصية `emoji` قيمتها الحوت <code>🐳</code>:
@@ -579,14 +579,14 @@ export class Child {
 }
 ```
 
-أضف عمليات ربط إلى قالبي `Child` و`App`.
-في قالب `Child`، أضف الربط التالي:
+أضف bindings إلى الـ templates `Child` و`App`.
+في الـ template `Child`، أضف الـ binding التالي:
 
 ```html
 <p>Emoji from AnimalService: {{animal.emoji}}</p>
 ```
 
-وأضف الشيء نفسه إلى قالب `App`:
+وأضف الشيء نفسه إلى الـ template `App`:
 
 ```html
 <p>Emoji from AnimalService: {{animal.emoji}}</p>
@@ -602,7 +602,7 @@ Child Component
 Emoji from AnimalService: 🐶
 ```
 
-الشجرة المنطقية لمثال `viewProviders` هذا هي كما يلي:
+الشجرة (tree) المنطقية لمثال `viewProviders` هذا هي كما يلي:
 
 ```html
 <app-root @ApplicationConfig
@@ -621,18 +621,18 @@ Emoji from AnimalService: 🐶
 </app-root>
 ```
 
-وكما في مثال `FlowerService`، وُفِّرت `AnimalService` في المزخرِف `@Component()` الخاص بـ`<app-child>`.
-وهذا يعني أنه لما كان الحاقن يبحث أولًا في `ElementInjector` الخاص بالمكوّن، فإنه يجد قيمة `AnimalService` وهي الكلب <code>🐶</code>.
+وكما في مثال `FlowerService`، وُفِّر `AnimalService` في الـ decorator `@Component()` الخاص بـ`<app-child>`.
+وهذا يعني أنه لما كان الـ injector يبحث أولًا في `ElementInjector` الخاص بالـ component، فإنه يجد قيمة `AnimalService` وهي الكلب <code>🐶</code>.
 ولا يحتاج إلى مواصلة البحث في شجرة `ElementInjector`، ولا إلى البحث في `ModuleInjector`.
 
 ### `providers` مقابل `viewProviders` {#providers-vs-viewproviders}
 
 يشبه الحقل `viewProviders` من الناحية المفاهيمية `providers`، لكن هناك فرقًا ملحوظًا واحدًا.
-فالمزوّدات في `viewProviders` لا تكون مرئية إلا داخل عرض المكوّن نفسه، ولا يستطيع المحتوى المُسقَط في المكوّن عبر `<ng-content>` رؤيتها.
+فالـ providers في `viewProviders` لا تكون مرئية إلا داخل الـ view الخاص بالـ component نفسه، ولا يستطيع المحتوى المُسقَط في الـ component عبر `<ng-content>` رؤيتها.
 
-لرؤية الفرق بين استخدام `providers` و`viewProviders`، أضف مكوّنًا آخر إلى المثال وسمِّه `Inspector`.
-سيكون `Inspector` ابنًا لـ`Child`.
-في `inspector.ts`، احقن `FlowerService` و`AnimalService` أثناء تهيئة الخصائص:
+لرؤية الفرق بين استخدام `providers` و`viewProviders`، أضف component آخر إلى المثال وسمِّه `Inspector`.
+سيكون `Inspector` ابنًا (child) لـ`Child`.
+في `inspector.ts`، احقن `FlowerService` و`AnimalService` أثناء تهيئة الخصائص (property):
 
 ```typescript
 export class Inspector {
@@ -642,7 +642,7 @@ export class Inspector {
 ```
 
 لا تحتاج إلى مصفوفة `providers` أو `viewProviders`.
-بعد ذلك، أضف في `inspector.html` الترميز نفسه المستخدم في المكوّنات السابقة:
+بعد ذلك، أضف في `inspector.html` الترميز نفسه المستخدم في الـ components السابقة:
 
 ```html
 <p>Emoji from FlowerService: {{flower.emoji}}</p>
@@ -672,9 +672,9 @@ export class Inspector {
 <app-inspector />
 ```
 
-يتيح لك `<ng-content>` إسقاط المحتوى (content projection)، ووضع `<app-inspector>` داخل قالب `Child` يجعل `Inspector` مكوّنًا ابنًا لـ`Child`.
+يتيح لك `<ng-content>` تنفيذ الـ content projection، ووضع `<app-inspector>` داخل الـ template `Child` يجعل `Inspector` component ابنًا لـ`Child`.
 
-بعد ذلك، أضف ما يلي إلى `app.html` للاستفادة من إسقاط المحتوى.
+بعد ذلك، أضف ما يلي إلى `app.html` للاستفادة من الـ content projection.
 
 ```html
 <app-child>
@@ -695,18 +695,18 @@ Emoji from FlowerService: 🌻
 Emoji from AnimalService: 🐶
 ```
 
-توضح هذه عمليات الربط الأربعة الفرق بين `providers` و`viewProviders`.
-تذكّر أن رمز الكلب التعبيري <code>🐶</code> معلَن داخل `<#VIEW>` الخاص بـ`Child` وغير مرئي للمحتوى المُسقَط.
+توضح هذه الـ bindings الأربعة الفرق بين `providers` و`viewProviders`.
+تذكّر أن رمز الكلب التعبيري <code>🐶</code> مصرَّح عنه داخل `<#VIEW>` الخاص بـ`Child` وغير مرئي للمحتوى المُسقَط.
 وبدلًا من ذلك، يرى المحتوى المُسقَط الحوت <code>🐳</code>.
 
-قد تتساءل لماذا لا يزال `<app-inspector>` المُسقَط قادرًا على رؤية <code>🐳</code>، وهي `AnimalService` الموفَّرة في الجذر.
-والسبب أن حقن التبعيات في Angular يتتبع **مكان إعلان المكوّن**، لا المكان الذي ينتهي فيه عرضه.
-فـ`<app-inspector>` يعيش في قالب `App`، داخل `<#VIEW>` الخاص بـ`App`، ولذلك لا يمر بحثه أبدًا عبر `<#VIEW>` الخاص بـ`Child`.
-وإسقاطه داخل `Child` يقطع وصوله إلى `viewProviders` الخاصة بـ`Child` (<code>🐶</code>)، لكن `AnimalService` الجذر (<code>🐳</code>) يظل الوصول إليها ممكنًا بالصعود في الشجرة.
+قد تتساءل لماذا لا يزال `<app-inspector>` المُسقَط قادرًا على رؤية <code>🐳</code>، وهو `AnimalService` الموفَّر في الـ root.
+والسبب أن الـ dependency injection في Angular يتتبع **المكان الذي صُرِّح فيه عن الـ component**، لا المكان الذي ينتهي فيه عرضه.
+فـ`<app-inspector>` يعيش في الـ template `App`، داخل `<#VIEW>` الخاص بـ`App`، ولذلك لا يمر بحثه أبدًا عبر `<#VIEW>` الخاص بـ`Child`.
+وإسقاطه داخل `Child` يقطع وصوله إلى `viewProviders` الخاصة بـ`Child` (<code>🐶</code>)، لكن `AnimalService` الموفَّر في الـ root (<code>🐳</code>) يظل الوصول إليه ممكنًا بالصعود في الشجرة (tree).
 
-أما في القسم التالي من الناتج، فإن `Inspector` مكوّن ابن فعلي لـ`Child`، وهو داخل `<#VIEW>`، ولذلك عندما يطلب `AnimalService` يرى الكلب <code>🐶</code>.
+أما في القسم التالي من الناتج، فإن `Inspector` component ابن فعلي لـ`Child`، وهو داخل `<#VIEW>`، ولذلك عندما يطلب `AnimalService` يرى الكلب <code>🐶</code>.
 
-ستبدو `AnimalService` في الشجرة المنطقية هكذا:
+سيبدو `AnimalService` في الشجرة المنطقية هكذا:
 
 ```html
 <app-root @ApplicationConfig
@@ -740,18 +740,18 @@ Emoji from AnimalService: 🐶
 </app-root>
 ```
 
-يحصل `<app-inspector>` المُسقَط على <code>🐳</code> لأن <code>🐶</code> تنتمي إلى عرض `Child` ولا يستطيع المحتوى المُسقَط الوصول إليها.
-وتكون <code>🐳</code> متاحة لأن `<app-inspector>` أُعلن في قالب `App`، ولذلك لا يزال بإمكانه الصعود إلى `AnimalService` الجذر.
+يحصل `<app-inspector>` المُسقَط على <code>🐳</code> لأن <code>🐶</code> تنتمي إلى الـ view الخاص بـ`Child` ولا يستطيع المحتوى المُسقَط الوصول إليها.
+وتكون <code>🐳</code> متاحة لأن `<app-inspector>` صُرِّح عنه في الـ template `App`، ولذلك لا يزال بإمكانه الصعود إلى `AnimalService` الموفَّر في الـ root.
 
-أما `<app-inspector>` الموجود مباشرة داخل قالب `Child` (غير المُسقَط) فيحصل على <code>🐶</code>، لأنه داخل `<#VIEW>`، فلا يوجد حد يعبره.
+أما `<app-inspector>` الموجود مباشرة داخل الـ template `Child` (غير المُسقَط) فيحصل على <code>🐶</code>، لأنه داخل `<#VIEW>`، فلا يوجد حد يعبره.
 
-### منح المحتوى المُسقَط الوصول إلى حاقن العرض {#giving-projected-content-access-to-a-view-injector}
+### منح المحتوى المُسقَط الوصول إلى الـ view injector {#giving-projected-content-access-to-a-view-injector}
 
-لا يستطيع المحتوى المُسقَط باستخدام `<ng-content>` رؤية `viewProviders` الخاصة بالمكوّن، لأن Angular يحلل الحقن استنادًا إلى الحاقن الذي أُعلن فيه المحتوى، لا الموضع الذي يُعرض فيه.
+لا يستطيع المحتوى المُسقَط باستخدام `<ng-content>` رؤية `viewProviders` الخاصة بالـ component، لأن Angular يحلل الحقن استنادًا إلى الـ injector الذي صُرِّح فيه عن المحتوى، لا الموضع الذي يُعرض فيه.
 
-وعندما تريد تحديدًا أن يصل المحتوى المُسقَط إلى خدمة على مستوى العرض، أو إلى نسخة المكوّن المُسقِط نفسه، فاقبل المحتوى على هيئة قالب بدلًا من `<ng-content>` واعرضه بحاقن صريح.
+وعندما تريد تحديدًا أن يصل المحتوى المُسقَط إلى service على مستوى الـ view، أو إلى نسخة الـ component المُسقِط نفسه، فاقبل المحتوى على هيئة template بدلًا من `<ng-content>` واعرضه بـ injector صريح.
 
-حدّث `Child` ليوفّر `AnimalService` في `viewProviders`، ويستعلم عن القالب المُسقَط، ويعرضه عبر [`NgTemplateOutlet`](/api/common/NgTemplateOutlet) مع ضبط `ngTemplateOutletInjector` على حاقن يستطيع رؤية تلك الخدمة:
+حدّث `Child` ليوفّر `AnimalService` في `viewProviders`، ويستعلم عن الـ template المُسقَط، ويعرضه عبر [`NgTemplateOutlet`](/api/common/NgTemplateOutlet) مع ضبط `ngTemplateOutletInjector` على injector يستطيع رؤية ذلك الـ service:
 
 ```ts
 @Component({
@@ -778,22 +778,22 @@ export class Child {
 </app-child>
 ```
 
-ينشئ `Child` الآن `<app-inspector>` عند المنفذ (outlet) باستخدام حاقنه الخاص، فتُحلَّل `AnimalService` إلى الكلب <code>🐶</code> مع أن الترميز مكتوب في قالب `App`. والثمن هو قليل من الترميز الإضافي على الجانبين مقارنةً بـ`<ng-content>`.
+ينشئ `Child` الآن `<app-inspector>` عند الـ outlet باستخدام الـ injector الخاص به، فيُحلَّل `AnimalService` إلى الكلب <code>🐶</code> مع أن الترميز مكتوب في الـ template `App`. والثمن هو قليل من الترميز الإضافي على الجانبين مقارنةً بـ`<ng-content>`.
 
-### رؤية الرموز الموفَّرة {#visibility-of-provided-tokens}
+### رؤية الـ tokens الموفَّرة {#visibility-of-provided-tokens}
 
-تؤثر مزخرِفات الرؤية في موضع بداية البحث عن رمز الحقن وموضع نهايته في الشجرة المنطقية.
-ولتحقيق ذلك، ضع إعداد الرؤية في موضع الحقن، أي عند استدعاء `inject()`، لا في موضع الإعلان.
+تؤثر الـ decorators الخاصة بالرؤية في موضع بداية البحث عن الـ injection token وموضع نهايته في الشجرة (tree) المنطقية.
+ولتحقيق ذلك، ضع إعداد الرؤية في موضع الحقن، أي عند استدعاء `inject()`، لا في موضع التصريح.
 
-لتغيير الموضع الذي يبدأ منه الحاقن البحث عن `FlowerService`، أضف `skipSelf` إلى استدعاء `inject()` في `<app-child>` حيث تُحقن `FlowerService`.
-وهذا الاستدعاء هو مهيِّئ خاصية في `<app-child>` كما يظهر في `child.ts`:
+لتغيير الموضع الذي يبدأ منه الـ injector البحث عن `FlowerService`، أضف `skipSelf` إلى استدعاء `inject()` في `<app-child>` حيث يُحقن `FlowerService`.
+وهذا الاستدعاء هو مهيِّئ خاصية (property) في `<app-child>` كما يظهر في `child.ts`:
 
 ```typescript
 flower = inject(FlowerService, {skipSelf: true});
 ```
 
-مع `skipSelf`، لا يبحث حاقن `<app-child>` في نفسه عن `FlowerService`.
-بل يبدأ الحاقن البحث عن `FlowerService` في `ElementInjector` الخاص بـ`<app-root>`، حيث لا يجد شيئًا.
+مع `skipSelf`، لا يبحث الـ injector الخاص بـ`<app-child>` في نفسه عن `FlowerService`.
+بل يبدأ الـ injector البحث عن `FlowerService` في `ElementInjector` الخاص بـ`<app-root>`، حيث لا يجد شيئًا.
 ثم يعود إلى `ModuleInjector` الخاص بـ`<app-child>` فيجد قيمة الخطمي الأحمر <code>🌺</code>، وهي متاحة لأن `<app-child>` و`<app-root>` يتشاركان `ModuleInjector` نفسه.
 وتعرض واجهة المستخدم ما يلي:
 
@@ -819,7 +819,7 @@ Emoji from FlowerService: 🌺
 </app-root>
 ```
 
-مع أن `<app-child>` يوفّر عباد الشمس <code>🌻</code>، يعرض التطبيق الخطمي الأحمر <code>🌺</code> لأن `skipSelf` يجعل الحاقن الحالي (`app-child`) يتخطى نفسه وينظر إلى أبيه.
+مع أن `<app-child>` يوفّر عباد الشمس <code>🌻</code>، يعرض التطبيق الخطمي الأحمر <code>🌺</code> لأن `skipSelf` يجعل الـ injector الحالي (`app-child`) يتخطى نفسه وينظر إلى أبيه (parent).
 
 إذا أضفت الآن `host` (إضافةً إلى `skipSelf`)، فستكون النتيجة `null`.
 وذلك لأن `host` يحصر الحد الأعلى للبحث في `<#VIEW>` الخاص بـ`app-child`.
@@ -838,15 +838,15 @@ Emoji from FlowerService: 🌺
 </app-root>
 ```
 
-هنا الخدمات وقيمها هي نفسها، لكن `host` يمنع الحاقن من البحث أبعد من `<#VIEW>` عن `FlowerService`، فلا يجدها ويُرجع `null`.
+هنا الـ services وقيمها هي نفسها، لكن `host` يمنع الـ injector من البحث أبعد من `<#VIEW>` عن `FlowerService`، فلا يجده ويُرجع `null`.
 
 ### `skipSelf` و`viewProviders` {#skipself-and-viewproviders}
 
 تذكّر أن `<app-child>` يوفّر `AnimalService` في مصفوفة `viewProviders` بقيمة الكلب <code>🐶</code>.
-وبما أن الحاقن لا يحتاج إلا إلى النظر في `ElementInjector` الخاص بـ`<app-child>` للعثور على `AnimalService`، فإنه لا يرى الحوت <code>🐳</code> أبدًا.
+وبما أن الـ injector لا يحتاج إلا إلى النظر في `ElementInjector` الخاص بـ`<app-child>` للعثور على `AnimalService`، فإنه لا يرى الحوت <code>🐳</code> أبدًا.
 
-وكما في مثال `FlowerService`، إذا أضفت `skipSelf` إلى `inject()` الخاص بـ`AnimalService`، فلن يبحث الحاقن في `ElementInjector` الخاص بـ`<app-child>` الحالي عن `AnimalService`.
-بل سيبدأ الحاقن من `ElementInjector` الخاص بـ`<app-root>`.
+وكما في مثال `FlowerService`، إذا أضفت `skipSelf` إلى `inject()` الخاص بـ`AnimalService`، فلن يبحث الـ injector في `ElementInjector` الخاص بـ`<app-child>` الحالي عن `AnimalService`.
+بل سيبدأ الـ injector من `ElementInjector` الخاص بـ`<app-root>`.
 
 ```typescript
 @Component({
@@ -858,7 +858,7 @@ Emoji from FlowerService: 🌺
 })
 ```
 
-تبدو الشجرة المنطقية هكذا مع `skipSelf` في `<app-child>`:
+تبدو الشجرة (tree) المنطقية هكذا مع `skipSelf` في `<app-child>`:
 
 ```html
 <app-root @ApplicationConfig
@@ -877,11 +877,11 @@ Emoji from FlowerService: 🌺
 </app-root>
 ```
 
-مع `skipSelf` في `<app-child>`، يبدأ الحاقن بحثه عن `AnimalService` في `ElementInjector` الخاص بـ`<app-root>` فيجد الحوت 🐳.
+مع `skipSelf` في `<app-child>`، يبدأ الـ injector بحثه عن `AnimalService` في `ElementInjector` الخاص بـ`<app-root>` فيجد الحوت 🐳.
 
 ### `host` و`viewProviders` {#host-and-viewproviders}
 
-إذا استخدمت `host` وحده لحقن `AnimalService`، تكون النتيجة الكلب <code>🐶</code> لأن الحاقن يجد `AnimalService` في `<#VIEW>` الخاص بـ`<app-child>` نفسه.
+إذا استخدمت `host` وحده لحقن `AnimalService`، تكون النتيجة الكلب <code>🐶</code> لأن الـ injector يجد `AnimalService` في `<#VIEW>` الخاص بـ`<app-child>` نفسه.
 ويضبط `Child` قيمة `viewProviders` بحيث يُوفَّر رمز الكلب التعبيري قيمةً لـ`AnimalService`.
 ويمكنك أيضًا رؤية `host` في `inject()`:
 
@@ -898,7 +898,7 @@ export class Child {
 }
 ```
 
-يجعل `host: true` الحاقن يبحث حتى يصل إلى حافة `<#VIEW>`.
+يجعل `host: true` الـ injector يبحث حتى يصل إلى حافة `<#VIEW>`.
 
 ```html
 <app-root @ApplicationConfig
@@ -914,7 +914,7 @@ export class Child {
 </app-root>
 ```
 
-أضف مصفوفة `viewProviders` فيها حيوان ثالث، وهو القنفذ <code>🦔</code>، إلى البيانات الوصفية لـ`@Component()` في `app.ts`:
+أضف مصفوفة `viewProviders` فيها حيوان ثالث، وهو القنفذ <code>🦔</code>، إلى الـ metadata لـ`@Component()` في `app.ts`:
 
 ```typescript
 @Component({
@@ -940,10 +940,10 @@ export class Child {
   and how `host` works.
  -->
 
-عند تطبيق `host` و`skipSelf` على `FlowerService`، الموجودة في مصفوفة `providers`، كانت النتيجة `null` لأن `skipSelf` يبدأ البحث في حاقن `<app-child>`، لكن `host` يوقف البحث عند `<#VIEW>`، حيث لا توجد `FlowerService`
-وفي الشجرة المنطقية، يمكنك أن ترى أن `FlowerService` مرئية في `<app-child>`، لا في `<#VIEW>` الخاص به.
+عند تطبيق `host` و`skipSelf` على `FlowerService`، الموجود في مصفوفة `providers`، كانت النتيجة `null` لأن `skipSelf` يبدأ البحث في الـ injector الخاص بـ`<app-child>`، لكن `host` يوقف البحث عند `<#VIEW>`، حيث لا يوجد `FlowerService`
+وفي الشجرة (tree) المنطقية، يمكنك أن ترى أن `FlowerService` مرئي في `<app-child>`، لا في `<#VIEW>` الخاص به.
 
-أما `AnimalService`، الموفَّرة في مصفوفة `viewProviders` في `App`، فهي مرئية.
+أما `AnimalService`، الموفَّر في مصفوفة `viewProviders` في `App`، فهو مرئي.
 
 ويوضح تمثيل الشجرة المنطقية سبب ذلك:
 
@@ -965,23 +965,23 @@ export class Child {
 </app-root>
 ```
 
-يجعل `skipSelf` الحاقن يبدأ بحثه عن `AnimalService` من `<app-root>`، لا من `<app-child>` الذي صدر منه الطلب، ويوقف `host` البحث عند `<#VIEW>` الخاص بـ`<app-root>`.
-وبما أن `AnimalService` موفَّرة عبر مصفوفة `viewProviders`، يجد الحاقن القنفذ <code>🦔</code> في `<#VIEW>`.
+يجعل `skipSelf` الـ injector يبدأ بحثه عن `AnimalService` من `<app-root>`، لا من `<app-child>` الذي صدر منه الطلب (request)، ويوقف `host` البحث عند `<#VIEW>` الخاص بـ`<app-root>`.
+وبما أن `AnimalService` موفَّر عبر مصفوفة `viewProviders`، يجد الـ injector القنفذ <code>🦔</code> في `<#VIEW>`.
 
 ## مثال: حالات استخدام `ElementInjector` {#example-elementinjector-use-cases}
 
-تتيح القدرة على ضبط مزوّد أو أكثر في مستويات مختلفة إمكانات مفيدة.
+تتيح القدرة على ضبط provider أو أكثر في مستويات مختلفة إمكانات مفيدة.
 
-### سيناريو: عزل الخدمة {#scenario-service-isolation}
+### سيناريو: عزل الـ service {#scenario-service-isolation}
 
-قد تدفعك أسباب معمارية إلى تقييد الوصول إلى خدمة بمجال التطبيق الذي تنتمي إليه.
+قد تدفعك أسباب معمارية إلى تقييد الوصول إلى service بمجال التطبيق الذي ينتمي إليه.
 فمثلًا، لنفترض أننا نبني `VillainsList` لعرض قائمة من الأشرار.
 وهي تحصل على أولئك الأشرار من `VillainsService`.
 
-إذا وفّرت `VillainsService` في `AppModule` الجذر، فستصبح `VillainsService` مرئية في كل مكان من التطبيق.
-وإذا عدّلت `VillainsService` لاحقًا، فقد تُعطّل شيئًا في مكوّنات أخرى بدأت تعتمد على هذه الخدمة عن طريق الخطأ.
+إذا وفّرت `VillainsService` في الـ root `AppModule`، فسيصبح `VillainsService` مرئيًا في كل مكان من التطبيق.
+وإذا عدّلت `VillainsService` لاحقًا، فقد تُعطّل شيئًا في components أخرى بدأت تعتمد على هذا الـ service عن طريق الخطأ.
 
-بدلًا من ذلك، ينبغي أن توفّر `VillainsService` في البيانات الوصفية `providers` الخاصة بـ`VillainsList` هكذا:
+بدلًا من ذلك، ينبغي أن توفّر `VillainsService` في `providers` ضمن الـ metadata الخاص بـ`VillainsList` هكذا:
 
 ```typescript
 @Component({
@@ -992,9 +992,9 @@ export class Child {
 export class VillainsList {}
 ```
 
-بتوفير `VillainsService` في البيانات الوصفية لـ`VillainsList` دون أي مكان آخر، تصبح الخدمة متاحة فقط في `VillainsList` وشجرة مكوّناتها الفرعية.
+بتوفير `VillainsService` في الـ metadata لـ`VillainsList` دون أي مكان آخر، يصبح الـ service متاحًا فقط في `VillainsList` وشجرة (tree) الـ components الفرعية الخاصة بها.
 
-`VillainsService` نسخة وحيدة (singleton) بالنسبة إلى `VillainsList` لأنها أُعلنت هناك.
+يُعد `VillainsService` نسخة وحيدة (singleton) بالنسبة إلى `VillainsList` لأنه صُرِّح عنه هناك.
 وما دامت `VillainsList` لم تُدمَّر، ستبقى نسخة `VillainsService` نفسها، لكن إذا وُجدت عدة نسخ من `VillainsList`، فستحصل كل نسخة من `VillainsList` على نسختها الخاصة من `VillainsService`.
 
 ### سيناريو: جلسات تحرير متعددة {#scenario-multiple-edit-sessions}
@@ -1004,22 +1004,22 @@ export class VillainsList {}
 
 لتوضيح هذا السيناريو، تخيّل `HeroList` تعرض قائمة من الأبطال الخارقين.
 
-لفتح الإقرار الضريبي لأحد الأبطال، ينقر مُعِدّ الإقرارات على اسم البطل، فيُفتح مكوّن لتحرير ذلك الإقرار.
-ويُفتح الإقرار الضريبي لكل بطل محدد في مكوّنه الخاص، ويمكن فتح عدة إقرارات في الوقت نفسه.
+لفتح الإقرار الضريبي لأحد الأبطال، ينقر مُعِدّ الإقرارات على اسم البطل، فيُفتح component لتحرير ذلك الإقرار.
+ويُفتح الإقرار الضريبي لكل بطل محدد في الـ component الخاص به، ويمكن فتح عدة إقرارات في الوقت نفسه.
 
-يتمتع كل مكوّن إقرار ضريبي بالخصائص التالية:
+يتمتع كل component خاص بإقرار ضريبي بالخصائص (property) التالية:
 
 - يمثل جلسة تحرير خاصة بإقراره الضريبي
-- يمكنه تغيير إقرار ضريبي دون التأثير في إقرار في مكوّن آخر
+- يمكنه تغيير إقرار ضريبي دون التأثير في إقرار في component آخر
 - لديه القدرة على حفظ التغييرات على إقراره الضريبي أو إلغائها
 
 لنفترض أن `HeroTaxReturnEditor` يحتوي على منطق لإدارة التغييرات واستعادتها.
 ستكون تلك مهمة بسيطة في حالة إقرار ضريبي لبطل.
 أما في العالم الحقيقي، مع نموذج بيانات غني للإقرار الضريبي، فستكون إدارة التغييرات معقدة.
-ويمكنك تفويض تلك الإدارة إلى خدمة مساعدة، كما يفعل هذا المثال.
+ويمكنك تفويض تلك الإدارة إلى service مساعد، كما يفعل هذا المثال.
 
-تخزّن `HeroTaxReturnService` مؤقتًا `HeroTaxReturn` واحدًا، وتتتبّع التغييرات عليه، ويمكنها حفظه أو استعادته.
-كما تفوّض إلى `HeroService`، وهي نسخة وحيدة على مستوى التطبيق كله، تحصل عليها بالحقن.
+يحفظ `HeroTaxReturnService` إقرار `HeroTaxReturn` واحدًا في الـ cache، ويتتبّع التغييرات عليه، ويمكنه حفظه أو استعادته.
+كما يفوّض إلى `HeroService`، وهو نسخة وحيدة على مستوى التطبيق كله، ويحصل عليه بالحقن.
 
 ```typescript
 import {inject, Service} from '@angular/core';
@@ -1102,39 +1102,39 @@ export class HeroTaxReturnEditor {
 }
 ```
 
-يصل _الإقرار المطلوب تحريره_ عبر مُدخل الإشارة (signal input) `taxReturn`.
-ويهيّئ `effect` نسخة `HeroTaxReturnService` الخاصة بالمكوّن بالإقرار الوارد كلما تغيّر المُدخل.
-ويُرجع القارئ (getter) في الخدمة دائمًا ما تقول الخدمة إنه الحالة (state) الحالية للبطل.
-كما يطلب المكوّن من الخدمة حفظ هذا الإقرار الضريبي واستعادته.
+يصل _الإقرار المطلوب تحريره_ عبر الـ signal input `taxReturn`.
+ويهيّئ `effect` نسخة `HeroTaxReturnService` الخاصة بالـ component بالإقرار الوارد كلما تغيّر الـ input.
+ويُرجع الـ getter في الـ service دائمًا ما يقول الـ service إنه الحالة (state) الحالية للبطل.
+كما يطلب الـ component من الـ service حفظ هذا الإقرار الضريبي واستعادته.
 
-لن ينجح هذا إذا كانت الخدمة نسخة وحيدة على مستوى التطبيق كله.
-إذ سيتشارك كل مكوّن نسخة الخدمة نفسها، وسيكتب كل مكوّن فوق الإقرار الضريبي الخاص ببطل آخر.
+لن ينجح هذا إذا كان الـ service نسخة وحيدة على مستوى التطبيق كله.
+إذ سيتشارك كل component نسخة الـ service نفسها، وسيكتب كل component فوق الإقرار الضريبي الخاص ببطل آخر.
 
-لمنع ذلك، اضبط الحاقن على مستوى المكوّن لـ`HeroTaxReturnEditor` ليوفّر الخدمة، باستخدام خاصية `providers` في البيانات الوصفية للمكوّن.
+لمنع ذلك، اضبط الـ injector على مستوى الـ component لـ`HeroTaxReturnEditor` ليوفّر الـ service، باستخدام خاصية `providers` في الـ metadata الخاص بالـ component.
 
 ```typescript
 providers: [HeroTaxReturnService];
 ```
 
-لدى `HeroTaxReturnEditor` مزوّده الخاص لـ`HeroTaxReturnService`.
-وتذكّر أن لكل _نسخة_ من المكوّن حاقنها الخاص.
-ويضمن توفير الخدمة على مستوى المكوّن أن تحصل _كل_ نسخة من المكوّن على نسخة خاصة من الخدمة. وهذا يضمن ألا يُكتب فوق أي إقرار ضريبي.
+لدى `HeroTaxReturnEditor` provider خاص به لـ`HeroTaxReturnService`.
+وتذكّر أن لكل _نسخة_ من الـ component injector خاصًا بها.
+ويضمن توفير الـ service على مستوى الـ component أن تحصل _كل_ نسخة من الـ component على نسخة خاصة من الـ service. وهذا يضمن ألا يُكتب فوق أي إقرار ضريبي.
 
 HELPFUL: تعتمد بقية شيفرة السيناريو على ميزات وتقنيات أخرى في Angular يمكنك التعرف عليها في مواضع أخرى من التوثيق.
 
-### سيناريو: مزوّدات متخصصة {#scenario-specialized-providers}
+### سيناريو: الـ providers المتخصصة {#scenario-specialized-providers}
 
-من الأسباب الأخرى لتوفير خدمة مرة أخرى في مستوى آخر أن تُحلّ محلها تنفيذًا _أكثر تخصصًا_ لتلك الخدمة، في مستوى أعمق من شجرة المكوّنات.
+من الأسباب الأخرى لتوفير service مرة أخرى في مستوى آخر أن تُحلّ محله تنفيذًا _أكثر تخصصًا_ لذلك الـ service، في مستوى أعمق من شجرة (tree) الـ components.
 
-فمثلًا، تخيّل مكوّن `Car` يتضمن معلومات خدمة الإطارات ويعتمد على خدمات أخرى لتوفير مزيد من التفاصيل عن السيارة.
+فمثلًا، تخيّل component `Car` يتضمن معلومات service الإطارات ويعتمد على services أخرى لتوفير مزيد من التفاصيل عن السيارة.
 
-يستخدم الحاقن الجذر، المشار إليه بـ(A)، مزوّدات _عامة_ لتفاصيل `CarService` و`EngineService`.
+يستخدم الـ root injector، المشار إليه بـ(A)، providers _عامة_ لتفاصيل `CarService` و`EngineService`.
 
-1. مكوّن `Car` (A). يعرض المكوّن (A) بيانات خدمة الإطارات الخاصة بسيارة، ويحدد خدمات عامة لتوفير مزيد من المعلومات عنها.
+1. الـ component `Car` (A). يعرض الـ component (A) بيانات service الإطارات الخاصة بسيارة، ويحدد services عامة لتوفير مزيد من المعلومات عنها.
 
-2. المكوّن الابن (B). يعرّف المكوّن (B) مزوّدات خاصة به و_متخصصة_ لـ`CarService` و`EngineService` تملك قدرات خاصة تناسب ما يجري في المكوّن (B).
+2. الـ component الابن (child) (B). يعرّف الـ component (B) providers خاصة به و_متخصصة_ لـ`CarService` و`EngineService` تملك قدرات خاصة تناسب ما يجري في الـ component (B).
 
-3. المكوّن الابن (C)، وهو ابن للمكوّن (B). يعرّف المكوّن (C) مزوّدًا خاصًا به و_أكثر تخصصًا_ لـ`CarService`.
+3. الـ component الابن (C)، وهو ابن للـ component (B). يعرّف الـ component (C) provider خاصًا به و_أكثر تخصصًا_ لـ`CarService`.
 
 ```mermaid
 graph TD;
@@ -1151,13 +1151,13 @@ classDef noShadow filter:none
 class COMPONENT_A,COMPONENT_B,COMPONENT_C noShadow
 ```
 
-خلف الكواليس، ينشئ كل مكوّن حاقنه الخاص بصفر أو واحد أو أكثر من المزوّدات المعرَّفة لذلك المكوّن نفسه.
+خلف الكواليس، ينشئ كل component الـ injector الخاص به بصفر أو واحد أو أكثر من الـ providers المعرَّفة لذلك الـ component نفسه.
 
-عندما تحلل نسخة من `Car` في أعمق مكوّن (C)، ينتج حاقنه:
+عندما تحلل نسخة من `Car` في أعمق component (C)، ينتج الـ injector الخاص به:
 
-- نسخة من `Car` يحللها الحاقن (C)
-- `Engine` يحلله الحاقن (B)
-- و`Tires` الخاصة به يحللها الحاقن الجذر (A).
+- نسخة من `Car` يحللها الـ injector (C)
+- `Engine` يحلله الـ injector (B)
+- و`Tires` الخاصة به يحللها الـ root injector (A).
 
 ```mermaid
 graph BT;
@@ -1198,8 +1198,8 @@ style tires fill:#BDD7EE,color:#000
 style RootInjector fill:#BDD7EE,color:#000
 ```
 
-## المزيد عن حقن التبعيات {#more-on-dependency-injection}
+## المزيد عن الـ dependency injection {#more-on-dependency-injection}
 
 <docs-pill-row>
-  <docs-pill href="/guide/di/defining-dependency-providers" title="مزوّدات حقن التبعيات"/>
+  <docs-pill href="/guide/di/defining-dependency-providers" title="الـ DI providers"/>
 </docs-pill-row>

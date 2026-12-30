@@ -1,16 +1,16 @@
-# تصحيح أخطاء حقن التبعيات واستكشاف أخطائه وإصلاحها
+# تصحيح أخطاء الـ dependency injection واستكشاف أخطائه وإصلاحها
 
-تنشأ مشكلات حقن التبعيات (DI) عادةً من أخطاء في الإعداد، أو مشكلات في النطاق، أو أنماط استخدام غير صحيحة. يساعدك هذا الدليل على تحديد مشكلات حقن التبعيات الشائعة التي يواجهها المطورون وحلّها.
+تنشأ مشكلات الـ dependency injection (DI) عادةً من أخطاء في الإعداد، أو مشكلات في النطاق، أو أنماط استخدام غير صحيحة. يساعدك هذا الدليل على تحديد مشكلات الـ dependency injection الشائعة التي يواجهها المطورون وحلّها.
 
 ## المزالق الشائعة وحلولها {#common-pitfalls-and-solutions}
 
-### الخدمات غير متاحة حيث تتوقع {#services-not-available-where-expected}
+### الـ services غير متاحة حيث تتوقع {#services-not-available-where-expected}
 
-من أكثر مشكلات حقن التبعيات شيوعًا أن تحاول حقن خدمة (service)، لكن Angular لا يستطيع العثور عليها في الحاقن (injector) الحالي أو في أي حاقن أب. يحدث هذا عادةً عندما تُوفَّر الخدمة في نطاق خاطئ أو لا تُوفَّر على الإطلاق.
+من أكثر مشكلات الـ dependency injection شيوعًا أن تحاول حقن service، لكن Angular لا يستطيع العثور عليه في الـ injector الحالي أو في أي injector أب (parent). يحدث هذا عادةً عندما يُوفَّر الـ service في نطاق خاطئ أو لا يُوفَّر على الإطلاق.
 
-#### عدم تطابق نطاق المزوّد {#provider-scope-mismatch}
+#### عدم تطابق نطاق الـ provider {#provider-scope-mismatch}
 
-عندما توفّر خدمة في مصفوفة `providers` الخاصة بمكوّن (component)، ينشئ Angular نسخة (instance) في حاقن ذلك المكوّن. هذه النسخة متاحة لذلك المكوّن وأبنائه فقط. لا تستطيع المكوّنات الآباء والمكوّنات الشقيقة الوصول إليها لأنها تستخدم حاقنات مختلفة.
+عندما توفّر service في مصفوفة `providers` الخاصة بـ component، ينشئ Angular نسخة في الـ injector الخاص بذلك الـ component. هذه النسخة متاحة لذلك الـ component وأبنائه (child) فقط. لا تستطيع الـ components الآباء (parent) والـ components الشقيقة الوصول إليها لأنها تستخدم injectors مختلفة.
 
 ```angular-ts {header: 'child-view.ts'}
 import {Component} from '@angular/core';
@@ -37,9 +37,9 @@ export class ParentView {
 }
 ```
 
-يبحث Angular صعودًا في التسلسل الهرمي فقط، ولا يبحث نزولًا أبدًا. لا تستطيع المكوّنات الآباء الوصول إلى الخدمات الموفَّرة في المكوّنات الأبناء.
+يبحث Angular صعودًا في التسلسل الهرمي فقط، ولا يبحث نزولًا أبدًا. لا تستطيع الـ components الآباء الوصول إلى الـ services الموفَّرة في الـ components الأبناء.
 
-**الحل:** وفّر الخدمة في مستوى أعلى (التطبيق أو المكوّن الأب).
+**الحل:** وفّر الـ service في مستوى أعلى (التطبيق أو الـ component الأب).
 
 ```ts {prefer}
 import {Service} from '@angular/core';
@@ -50,11 +50,11 @@ export class DataStore {
 }
 ```
 
-TIP: يجعل `@Service` الخدمات متاحة في كل مكان، ويمكّن إزالة الشيفرة غير المستخدمة (tree shaking). إذا لم ترغب في جعل نطاقها التطبيق كله، فحدّد `autoProvided: false`.
+TIP: يجعل `@Service` الـ services متاحة في كل مكان، ويمكّن tree shaking. إذا لم ترغب في جعل نطاقه التطبيق كله، فحدّد `autoProvided: false`.
 
-#### الخدمات والمسارات ذات التحميل الكسول {#services-and-lazy-loaded-routes}
+#### الـ services والـ routes التي تُحمَّل بأسلوب lazy {#services-and-lazy-loaded-routes}
 
-عندما توفّر خدمة في مصفوفة `providers` لمسار (route) يُحمَّل تحميلًا كسولًا (lazy loading)، ينشئ Angular حاقنًا ابنًا لذلك المسار. لا يصبح هذا الحاقن وخدماته متاحين إلا بعد تحميل المسار. لا تستطيع المكوّنات في الأجزاء المحمَّلة مباشرةً من تطبيقك الوصول إلى هذه الخدمات، لأنها تستخدم حاقنات مختلفة موجودة قبل إنشاء الحاقن المحمَّل كسولًا.
+عندما توفّر service في مصفوفة `providers` لـ route يُحمَّل بأسلوب lazy، ينشئ Angular injector ابنًا (child) لذلك الـ route. لا يصبح هذا الـ injector والـ services الخاصة به متاحين إلا بعد تحميل الـ route. لا تستطيع الـ components في الأجزاء المحمَّلة بأسلوب eager من تطبيقك الوصول إلى هذه الـ services، لأنها تستخدم injectors مختلفة موجودة قبل إنشاء الـ injector المحمَّل بأسلوب lazy.
 
 ```ts {header: 'feature.routes.ts'}
 import {Routes} from '@angular/router';
@@ -82,11 +82,11 @@ export class EagerView {
 }
 ```
 
-تنشئ المسارات ذات التحميل الكسول حاقنات أبناء لا تتاح إلا بعد تحميل المسار.
+تنشئ الـ routes التي تُحمَّل بأسلوب lazy injectors أبناء لا تتاح إلا بعد تحميل الـ route.
 
-NOTE: افتراضيًا، تبقى حاقنات المسارات وخدماتها قائمة حتى بعد الانتقال بعيدًا عن المسار. ولا تُدمَّر إلا عند إغلاق التطبيق. للتنظيف التلقائي لحاقنات المسارات غير المستخدمة، راجع [تخصيص سلوك المسارات](guide/routing/customizing-route-behavior#automatic-cleanup-of-unused-route-injectors).
+NOTE: افتراضيًا، تبقى الـ route injectors والـ services الخاصة بها قائمة حتى بعد الانتقال بعيدًا عن الـ route. ولا تُدمَّر إلا عند إغلاق التطبيق. للتنظيف التلقائي للـ route injectors غير المستخدمة، راجع [تخصيص سلوك الـ routes](guide/routing/customizing-route-behavior#automatic-cleanup-of-unused-route-injectors).
 
-**الحل:** استخدم `@Service` للخدمات التي يجب مشاركتها عبر حدود التحميل الكسول.
+**الحل:** استخدم `@Service` للـ services التي يجب مشاركتها عبر حدود الـ lazy loading.
 
 ```ts {prefer, header: 'Provide at root for shared services'}
 import {Service} from '@angular/core';
@@ -97,15 +97,15 @@ export class FeatureClient {
 }
 ```
 
-إذا كان يجب تحميل الخدمة تحميلًا كسولًا مع بقائها متاحة للمكوّنات المحمَّلة مباشرةً، فاحقنها حيث تلزم فقط واستخدم الحقن الاختياري للتعامل مع توفرها.
+إذا كان يجب تحميل الـ service بأسلوب lazy مع بقائه متاحًا للـ components المحمَّلة بأسلوب eager، فاحقنه حيث يلزم فقط واستخدم الحقن الاختياري للتعامل مع توفره.
 
 ### نسخ متعددة بدلًا من نسخة وحيدة {#multiple-instances-instead-of-singletons}
 
-تتوقع نسخة وحيدة (singleton) مشتركة، لكنك تحصل على نسخ منفصلة في مكوّنات مختلفة.
+تتوقع نسخة وحيدة (singleton) مشتركة، لكنك تحصل على نسخ منفصلة في components مختلفة.
 
-#### التوفير في المكوّن بدلًا من الجذر {#providing-in-component-instead-of-root}
+#### التوفير في الـ component بدلًا من الـ root {#providing-in-component-instead-of-root}
 
-عندما تضيف خدمة إلى مصفوفة `providers` الخاصة بمكوّن، ينشئ Angular نسخة جديدة من تلك الخدمة لكل نسخة من المكوّن. يحصل كل مكوّن على نسخته الخاصة من الخدمة، ما يعني أن التغييرات في مكوّن لا تؤثر في نسخة الخدمة في المكوّنات الأخرى. وكثيرًا ما يكون هذا غير متوقع عندما تريد حالة (state) مشتركة عبر تطبيقك.
+عندما تضيف service إلى مصفوفة `providers` الخاصة بـ component، ينشئ Angular نسخة جديدة من ذلك الـ service لكل نسخة من الـ component. يحصل كل component على نسخته الخاصة من الـ service، ما يعني أن التغييرات في component لا تؤثر في نسخة الـ service في الـ components الأخرى. وكثيرًا ما يكون هذا غير متوقع عندما تريد حالة (state) مشتركة عبر تطبيقك.
 
 ```angular-ts {avoid, header: 'Component-level provider creates multiple instances'}
 import {Component, inject} from '@angular/core';
@@ -130,7 +130,7 @@ export class UserSettings {
 }
 ```
 
-يحصل كل مكوّن على نسخته الخاصة من `UserClient`. التغييرات في مكوّن لا تؤثر في الآخر.
+يحصل كل component على نسخته الخاصة من `UserClient`. التغييرات في component لا تؤثر في الآخر.
 
 **الحل:** استخدم `@Service` للنسخ الوحيدة.
 
@@ -145,7 +145,7 @@ export class UserClient {
 
 #### عندما تكون النسخ المتعددة مقصودة {#when-multiple-instances-are-intentional}
 
-أحيانًا تريد نسخًا منفصلة لكل مكوّن من أجل حالة خاصة بالمكوّن.
+أحيانًا تريد نسخًا منفصلة لكل component من أجل حالة (state) خاصة بالـ component.
 
 ```angular-ts {header: 'Intentional: Component-scoped state'}
 import {Injectable, signal, Component, inject} from '@angular/core';
@@ -176,16 +176,16 @@ export class UserForm {
 هذا النمط مفيد في:
 
 - إدارة حالة النموذج (لكل نموذج حالة معزولة)
-- التخزين المؤقت الخاص بالمكوّن
+- الـ caching الخاص بالـ component
 - البيانات المؤقتة التي لا ينبغي مشاركتها
 
 ### استخدام inject() بشكل غير صحيح {#incorrect-inject-usage}
 
-لا تعمل الدالة `inject()` إلا في سياقات محددة أثناء بناء الصنف وتنفيذ دوال المصنع.
+لا تعمل الدالة `inject()` إلا في سياقات محددة أثناء بناء الصنف (class) وتنفيذ دوال (function) الـ factory.
 
-#### استخدام inject() في خطّافات دورة الحياة {#using-inject-in-lifecycle-hooks}
+#### استخدام inject() في الـ lifecycle hooks {#using-inject-in-lifecycle-hooks}
 
-عندما تستدعي الدالة `inject()` داخل خطّافات دورة الحياة (lifecycle hooks) مثل `ngOnInit()` أو `ngAfterViewInit()` أو `ngOnDestroy()`، يرمي Angular خطأ لأن هذه الدوال تعمل خارج سياق الحقن. سياق الحقن متاح فقط أثناء التنفيذ المتزامن لبناء الصنف، وهو يحدث قبل استدعاء خطّافات دورة الحياة.
+عندما تستدعي الدالة `inject()` داخل الـ lifecycle hooks مثل `ngOnInit()` أو `ngAfterViewInit()` أو `ngOnDestroy()`، يرمي Angular خطأ لأن هذه الـ hooks تعمل خارج الـ injection context. الـ injection context متاح فقط أثناء التنفيذ المتزامن (synchronous) لبناء الصنف (class)، وهو يحدث قبل استدعاء الـ lifecycle hooks.
 
 ```angular-ts {avoid, header: 'inject() in ngOnInit'}
 import {Component, inject} from '@angular/core';
@@ -205,7 +205,7 @@ export class UserProfile {
 }
 ```
 
-**الحل:** التقط التبعيات (dependencies) واشتق القيم في مُهيِّئات الحقول.
+**الحل:** التقط الـ dependencies واشتق القيم في مُهيِّئات الحقول.
 
 ```angular-ts {prefer, header: 'Derive values in field initializers'}
 import {Component, inject} from '@angular/core';
@@ -223,7 +223,7 @@ export class UserProfile {
 
 #### استخدام Injector للحقن المؤجل {#using-the-injector-for-deferred-injection}
 
-عندما تحتاج إلى جلب الخدمات خارج سياق الحقن، استخدم `Injector` الملتقَط مباشرةً عبر `injector.get()`:
+عندما تحتاج إلى جلب الـ services خارج الـ injection context، استخدم `Injector` الملتقَط مباشرةً عبر `injector.get()`:
 
 ```angular-ts
 import {Component, inject, Injector} from '@angular/core';
@@ -245,9 +245,9 @@ export class UserProfile {
 }
 ```
 
-#### استخدام runInInjectionContext لدوال رد النداء {#using-runininjectioncontext-for-callbacks}
+#### استخدام runInInjectionContext للـ callbacks {#using-runininjectioncontext-for-callbacks}
 
-استخدم `runInInjectionContext()` عندما تحتاج إلى أن تتيح لـ**شيفرة أخرى** استدعاء `inject()`. يفيد هذا عند قبول دوال رد نداء (callback) قد تستخدم حقن التبعيات:
+استخدم `runInInjectionContext()` عندما تحتاج إلى أن تتيح لـ**شيفرة أخرى** استدعاء `inject()`. يفيد هذا عند قبول callbacks قد تستخدم الـ dependency injection:
 
 ```angular-ts
 import {Component, inject, Injector, input, runInInjectionContext} from '@angular/core';
@@ -270,21 +270,21 @@ export class DataLoader {
 }
 ```
 
-تنشئ الدالة `runInInjectionContext()` سياق حقن مؤقتًا، ما يتيح للشيفرة داخل دالة رد النداء استدعاء `inject()`.
+تنشئ الدالة `runInInjectionContext()` injection context مؤقتًا، ما يتيح للشيفرة داخل الـ callback استدعاء `inject()`.
 
-IMPORTANT: التقط التبعيات دائمًا على مستوى الصنف متى أمكن. استخدم `injector.get()` للجلب المؤجل البسيط، و`runInInjectionContext()` فقط عندما تحتاج شيفرة خارجية إلى استدعاء `inject()`.
+IMPORTANT: التقط الـ dependencies دائمًا على مستوى الصنف (class) متى أمكن. استخدم `injector.get()` للجلب المؤجل البسيط، و`runInInjectionContext()` فقط عندما تحتاج شيفرة خارجية إلى استدعاء `inject()`.
 
-TIP: استخدم `assertInInjectionContext()` للتأكد من أن شيفرتك تعمل في سياق حقن صالح. يفيد هذا عند إنشاء دوال قابلة لإعادة الاستخدام تستدعي `inject()`. راجع [التحقق من السياق](guide/di/dependency-injection-context#asserts-the-context) للتفاصيل.
+TIP: استخدم `assertInInjectionContext()` للتأكد من أن شيفرتك تعمل في injection context صالح. يفيد هذا عند إنشاء دوال (function) قابلة لإعادة الاستخدام تستدعي `inject()`. راجع [التحقق من السياق](guide/di/dependency-injection-context#asserts-the-context) للتفاصيل.
 
 ### الالتباس بين providers و viewProviders {#providers-vs-viewproviders-confusion}
 
-يؤثر الفرق بين `providers` و`viewProviders` في سيناريوهات إسقاط المحتوى.
+يؤثر الفرق بين `providers` و`viewProviders` في سيناريوهات الـ content projection.
 
 #### فهم الفرق {#understanding-the-difference}
 
-**providers:** متاحة لقالب (template) المكوّن ولأي محتوى يُسقَط داخل المكوّن (ng-content).
+**providers:** متاحة لـ template الـ component ولأي محتوى يُسقَط داخل الـ component (ng-content).
 
-**viewProviders:** متاحة لقالب المكوّن فقط، وليست متاحة للمحتوى المُسقَط.
+**viewProviders:** متاحة لـ template الـ component فقط، وليست متاحة للمحتوى المُسقَط.
 
 ```angular-ts {header: 'parent-view.ts'}
 import {Component, inject} from '@angular/core';
@@ -351,33 +351,33 @@ export class ChildView {
 export class App {}
 ```
 
-**عند الإسقاط داخل `app-parent`:** يستطيع المكوّن الابن حقن `ThemeStore` لأن `providers` تجعلها متاحة للمحتوى المُسقَط.
+**عند الإسقاط داخل `app-parent`:** يستطيع الـ component الابن (child) حقن `ThemeStore` لأن `providers` تجعله متاحًا للمحتوى المُسقَط.
 
-**عند الإسقاط داخل `app-parent-view`:** لا يستطيع المكوّن الابن حقن `ThemeStore` لأن `viewProviders` تقصرها على قالب الأب فقط.
+**عند الإسقاط داخل `app-parent-view`:** لا يستطيع الـ component الابن حقن `ThemeStore` لأن `viewProviders` تقصره على الـ template الخاص بالأب (parent) فقط.
 
 #### الاختيار بين providers و viewProviders {#choosing-between-providers-and-viewproviders}
 
 استخدم `providers` عندما:
 
-- ينبغي أن تكون الخدمة متاحة للمحتوى المُسقَط
-- تريد أن يصل أبناء المحتوى إلى الخدمة
-- توفّر خدمات عامة الغرض
+- ينبغي أن يكون الـ service متاحًا للمحتوى المُسقَط
+- تريد أن يصل أبناء (child) المحتوى إلى الـ service
+- توفّر services عامة الغرض
 
 استخدم `viewProviders` عندما:
 
-- ينبغي أن تكون الخدمة متاحة لقالب مكوّنك فقط
+- ينبغي أن يكون الـ service متاحًا لـ template الـ component فقط
 - تريد إخفاء تفاصيل التنفيذ عن المحتوى المُسقَط
-- توفّر خدمات داخلية لا ينبغي أن تتسرب إلى الخارج
+- توفّر services داخلية لا ينبغي أن تتسرب إلى الخارج
 
 **التوصية الافتراضية:** استخدم `providers` ما لم يكن لديك سبب محدد لتقييد الوصول باستخدام `viewProviders`.
 
 ### مشكلات InjectionToken {#injectiontoken-issues}
 
-عند استخدام `InjectionToken` للتبعيات التي ليست أصنافًا، كثيرًا ما يواجه المطورون مشكلات تتعلق بهوية الرمز، وأمان الأنواع، وإعداد المزوّد (provider). تنشأ هذه المشكلات عادةً من طريقة تعامل JavaScript مع هوية الكائنات وطريقة استنتاج TypeScript للأنواع.
+عند استخدام `InjectionToken` للـ dependencies التي ليست أصنافًا (class)، كثيرًا ما يواجه المطورون مشكلات تتعلق بهوية الـ token، وأمان الأنواع (type safety)، وإعداد الـ provider. تنشأ هذه المشكلات عادةً من طريقة تعامل JavaScript مع هوية الكائنات (object) وطريقة استنتاج TypeScript للأنواع.
 
-#### الالتباس في هوية الرمز {#token-identity-confusion}
+#### الالتباس في هوية الـ token {#token-identity-confusion}
 
-عندما تنشئ نسخة جديدة من `InjectionToken`، تنشئ JavaScript كائنًا فريدًا في الذاكرة. وحتى لو أنشأت `InjectionToken` آخر بنص الوصف نفسه تمامًا، فهو كائن مختلف كليًا. يستخدم Angular هوية كائن الرمز (لا وصفه) لمطابقة المزوّدات مع نقاط الحقن، ولذلك لا تستطيع الرموز ذات الوصف نفسه والهويات المختلفة الوصول إلى قيم بعضها.
+عندما تنشئ نسخة جديدة من `InjectionToken`، تنشئ JavaScript كائنًا (object) فريدًا في الذاكرة. وحتى لو أنشأت `InjectionToken` آخر بنص الوصف نفسه تمامًا، فهو كائن مختلف كليًا. يستخدم Angular هوية كائن الـ token (لا وصفه) لمطابقة الـ providers مع نقاط الحقن، ولذلك لا تستطيع الـ tokens ذات الوصف نفسه والهويات المختلفة الوصول إلى قيم بعضها.
 
 ```ts {header: 'config.token.ts'}
 import {InjectionToken} from '@angular/core';
@@ -418,9 +418,9 @@ export class FeatureView {
 }
 ```
 
-مع أن الرمزين لهما الوصف `'app config'`، فإنهما كائنان مختلفان. يقارن Angular الرموز بالمرجع، لا بالوصف.
+مع أن كلا الـ tokens لهما الوصف `'app config'`، فإنهما كائنان مختلفان. يقارن Angular الـ tokens بالمرجع، لا بالوصف.
 
-**الحل:** استورد نسخة الرمز نفسها.
+**الحل:** استورد نسخة الـ token نفسها.
 
 ```angular-ts {prefer, header: 'feature-view.ts'}
 import {inject, Component} from '@angular/core';
@@ -435,11 +435,11 @@ export class FeatureView {
 }
 ```
 
-TIP: صدّر الرموز دائمًا من ملف مشترك واستوردها في كل مكان تلزم فيه. لا تنشئ أبدًا نسخًا متعددة من `InjectionToken` بالوصف نفسه.
+TIP: صدّر الـ tokens دائمًا من ملف مشترك واستوردها في كل مكان تلزم فيه. لا تنشئ أبدًا نسخًا متعددة من `InjectionToken` بالوصف نفسه.
 
 #### محاولة حقن الواجهات {#trying-to-inject-interfaces}
 
-عندما تعرّف واجهة (interface) في TypeScript، فإنها لا توجد إلا أثناء الترجمة البرمجية (compile) من أجل فحص الأنواع. تمحو TypeScript جميع تعريفات الواجهات عند ترجمتها إلى JavaScript، لذلك لا يوجد في وقت التشغيل كائن يستخدمه Angular رمزًا للحقن. إذا حاولت حقن نوع واجهة، فلن يكون لدى Angular ما يطابقه مع إعداد المزوّد.
+عندما تعرّف واجهة (interface) في TypeScript، فإنها لا توجد إلا أثناء الترجمة البرمجية (compile) من أجل فحص الأنواع. تمحو TypeScript جميع تعريفات الواجهات عند ترجمتها إلى JavaScript، لذلك لا يوجد في وقت التشغيل (runtime) كائن (object) يستخدمه Angular بوصفه injection token للحقن. إذا حاولت حقن نوع واجهة، فلن يكون لدى Angular ما يطابقه مع إعداد الـ provider.
 
 ```angular-ts {avoid, header: "Can't inject interface"}
 interface UserConfig {
@@ -490,60 +490,60 @@ export class UserProfile {
 }
 ```
 
-يوجد `InjectionToken` في وقت التشغيل ويمكن استخدامه للحقن، بينما توفر الواجهة `UserConfig` أمان الأنواع أثناء التطوير.
+يوجد `InjectionToken` في وقت التشغيل ويمكن استخدامه للحقن، بينما توفر الواجهة `UserConfig` أمان الأنواع (type safety) أثناء التطوير.
 
-### التبعيات الدائرية {#circular-dependencies}
+### الـ dependencies الدائرية {#circular-dependencies}
 
-تحدث التبعيات الدائرية عندما تحقن الخدمات بعضها بعضًا، فتتكوّن حلقة لا يستطيع Angular تحليلها. للاطلاع على شروحات مفصلة وأمثلة شيفرة، راجع [NG0200: التبعية الدائرية](errors/NG0200).
+تحدث الـ dependencies الدائرية عندما تحقن الـ services بعضها بعضًا، فتتكوّن حلقة لا يستطيع Angular تحليلها. للاطلاع على شروحات مفصلة وأمثلة شيفرة، راجع [NG0200: الـ dependency الدائري](errors/NG0200).
 
 **استراتيجيات الحل** (بترتيب الأفضلية):
 
-1. **إعادة الهيكلة** - استخرج المنطق المشترك إلى خدمة ثالثة، فتنكسر الحلقة
-2. **استخدام الأحداث** - استخدم التواصل القائم على الأحداث (مثل `Subject`) بدلًا من التبعيات المباشرة
-3. **الحقن الكسول** - استخدم `Injector.get()` لتأجيل إحدى التبعيات (الملاذ الأخير)
+1. **إعادة الهيكلة** - استخرج المنطق المشترك إلى service ثالث، فتنكسر الحلقة
+2. **استخدام الأحداث (event)** - استخدم التواصل القائم على الأحداث (مثل `Subject`) بدلًا من الـ dependencies المباشرة
+3. **الـ lazy injection** - استخدم `Injector.get()` لتأجيل إحدى الـ dependencies (الملاذ الأخير)
 
-NOTE: لا تستخدم `forwardRef()` للتبعيات الدائرية بين الخدمات، فهي لا تعالج إلا الاستيرادات الدائرية في إعدادات المكوّنات المستقلة (standalone).
+NOTE: لا تستخدم `forwardRef()` للـ dependencies الدائرية بين الـ services، فهي لا تعالج إلا الاستيرادات الدائرية في إعدادات الـ standalone components.
 
-## تصحيح أخطاء تحليل التبعيات {#debugging-dependency-resolution}
+## تصحيح أخطاء تحليل الـ dependencies {#debugging-dependency-resolution}
 
 ### فهم عملية التحليل {#understanding-the-resolution-process}
 
-يحلّل Angular التبعيات بالصعود في التسلسل الهرمي للحاقنات. عندما يحدث `NullInjectorError`، يساعدك فهم ترتيب البحث هذا على تحديد المكان الذي تضيف فيه المزوّد المفقود.
+يحلّل Angular الـ dependencies بالصعود في التسلسل الهرمي للـ injectors. عندما يحدث `NullInjectorError`، يساعدك فهم ترتيب البحث هذا على تحديد المكان الذي تضيف فيه الـ provider المفقود.
 
 يبحث Angular بهذا الترتيب:
 
-1. **حاقن العنصر** - المكوّن أو الموجّه الحالي
-2. **حاقنات العناصر الآباء** - صعودًا في شجرة DOM عبر المكوّنات الآباء
-3. **حاقن البيئة** - حاقن المسار أو التطبيق
+1. **الـ element injector** - الـ component أو الـ directive الحالي
+2. **الـ element injectors الآباء (parent)** - صعودًا في شجرة DOM عبر الـ components الآباء
+3. **الـ environment injector** - الـ injector الخاص بالـ route أو التطبيق
 4. **NullInjector** - يرمي `NullInjectorError` إذا لم يُعثر على شيء
 
-عندما ترى `NullInjectorError`، فإن الخدمة غير موفَّرة في أي مستوى يستطيع المكوّن الوصول إليه. تحقق من أن:
+عندما ترى `NullInjectorError`، فإن الـ service غير موفَّر في أي مستوى يستطيع الـ component الوصول إليه. تحقق من أن:
 
-- الخدمة مزيّنة بـ `@Service()` أو
-- الخدمة مزيّنة بـ `@Injectable({providedIn: 'root'})`، أو
-- الخدمة ضمن مصفوفة `providers` يستطيع المكوّن الوصول إليها
+- الـ service مزيّن بـ `@Service()` أو
+- الـ service مزيّن بـ `@Injectable({providedIn: 'root'})`، أو
+- الـ service ضمن مصفوفة `providers` يستطيع الـ component الوصول إليها
 
-يمكنك تعديل سلوك البحث هذا بمعدِّلات التحليل مثل `self` و`skipSelf` و`host` و`optional`. للتغطية الكاملة لقواعد التحليل ومعدِّلاته، راجع [دليل الحاقنات الهرمية](guide/di/hierarchical-dependency-injection).
+يمكنك تعديل سلوك البحث هذا بمعدِّلات التحليل مثل `self` و`skipSelf` و`host` و`optional`. للتغطية الكاملة لقواعد التحليل ومعدِّلاته، راجع [دليل الـ injectors الهرمية](guide/di/hierarchical-dependency-injection).
 
 ### استخدام Angular DevTools {#using-angular-devtools}
 
-تتضمن Angular DevTools مفتشًا لشجرة الحاقنات يعرض التسلسل الهرمي الكامل للحاقنات ويبيّن المزوّدات المتاحة في كل مستوى. للتثبيت والاستخدام العام، راجع [توثيق الحاقنات في Angular DevTools](tools/devtools/injectors).
+تتضمن Angular DevTools مفتشًا لشجرة (tree) الـ injectors يعرض التسلسل الهرمي الكامل للـ injectors ويبيّن الـ providers المتاحة في كل مستوى. للتثبيت والاستخدام العام، راجع [توثيق الـ injectors في Angular DevTools](tools/devtools/injectors).
 
-عند تصحيح مشكلات حقن التبعيات، استخدم DevTools للإجابة عن هذه الأسئلة:
+عند تصحيح مشكلات الـ dependency injection، استخدم DevTools للإجابة عن هذه الأسئلة:
 
-- **هل الخدمة موفَّرة؟** حدد المكوّن الذي يفشل في الحقن وتحقق من ظهور الخدمة في قسم Injector.
-- **في أي مستوى؟** اصعد في شجرة المكوّنات لتجد المكان الذي تُوفَّر فيه الخدمة فعلًا (مستوى المكوّن أو المسار أو التطبيق).
-- **نسخ متعددة؟** إذا ظهرت خدمة ذات نسخة وحيدة في حاقنات عدة مكوّنات، فالأرجح أنها موفَّرة في مصفوفات `providers` الخاصة بالمكوّنات بدلًا من استخدام `@Service` أو `providedIn: 'root'`.
+- **هل الـ service موفَّر؟** حدد الـ component الذي يفشل في الحقن وتحقق من ظهور الـ service في قسم Injector.
+- **في أي مستوى؟** اصعد في شجرة الـ components لتجد المكان الذي يُوفَّر فيه الـ service فعلًا (مستوى الـ component أو الـ route أو التطبيق).
+- **نسخ متعددة؟** إذا ظهر service ذو نسخة وحيدة في injectors عدة components، فالأرجح أنه موفَّر في مصفوفات `providers` الخاصة بالـ components بدلًا من استخدام `@Service` أو `providedIn: 'root'`.
 
-إذا لم تظهر الخدمة في أي حاقن إطلاقًا، فتأكد من أن عليها المزخرِف (decorator) `@Service` أو أنها مدرجة في مصفوفة `providers`.
+إذا لم يظهر الـ service في أي injector إطلاقًا، فتأكد من أن عليه الـ decorator `@Service` أو أنه مدرج في مصفوفة `providers`.
 
 ### تسجيل الحقن وتتبعه {#logging-and-tracing-injection}
 
 عندما لا تكفي DevTools، استخدم التسجيل لتتبع سلوك الحقن.
 
-#### تسجيل إنشاء الخدمة {#logging-service-creation}
+#### تسجيل إنشاء الـ service {#logging-service-creation}
 
-أضف رسائل في وحدة التحكم داخل الدوال البانية (constructors) للخدمات لترى متى تُنشأ الخدمات.
+أضف رسائل في وحدة التحكم (console) داخل الـ constructors الخاصة بالـ services لترى متى تُنشأ الـ services.
 
 ```ts
 import {Service} from '@angular/core';
@@ -561,17 +561,17 @@ export class UserClient {
 }
 ```
 
-عند إنشاء الخدمة، سترى رسالة السجل وتتبع المكدّس الذي يبيّن أين حدث الحقن.
+عند إنشاء الـ service، سترى رسالة السجل والـ stack trace الذي يبيّن أين حدث الحقن.
 
 **ما الذي تبحث عنه:**
 
-- كم مرة تُستدعى الدالة البانية؟ (ينبغي أن تكون مرة واحدة للنسخ الوحيدة)
-- أين تُحقن في الشيفرة؟ (تحقق من تتبع المكدّس)
-- هل تُنشأ في الوقت المتوقع؟ (عند بدء التطبيق أم كسولًا)
+- كم مرة يُستدعى الـ constructor؟ (ينبغي أن يكون مرة واحدة للنسخ الوحيدة)
+- أين يُحقن في الشيفرة؟ (تحقق من الـ stack trace)
+- هل يُنشأ في الوقت المتوقع؟ (عند بدء التطبيق أم بأسلوب lazy)
 
-#### التحقق من توفر الخدمة {#checking-service-availability}
+#### التحقق من توفر الـ service {#checking-service-availability}
 
-استخدم الحقن الاختياري مع التسجيل لتحديد ما إذا كانت الخدمة متاحة.
+استخدم الحقن الاختياري مع التسجيل لتحديد ما إذا كان الـ service متاحًا.
 
 ```angular-ts
 import {Component, inject} from '@angular/core';
@@ -595,7 +595,7 @@ export class DebugView {
 }
 ```
 
-يساعدك هذا النمط على التأكد من توفر الخدمة دون أن يتعطل التطبيق.
+يساعدك هذا النمط على التأكد من توفر الـ service دون أن يتعطل التطبيق.
 
 #### تسجيل معدِّلات التحليل {#logging-resolution-modifiers}
 
@@ -628,64 +628,64 @@ export class DebugView {
 }
 ```
 
-يبيّن لك هذا النسخ المتاحة في مستويات الحاقنات المختلفة.
+يبيّن لك هذا النسخ المتاحة في مستويات الـ injectors المختلفة.
 
 ### سير عمل تصحيح الأخطاء {#debugging-workflow}
 
-عندما يفشل حقن التبعيات، اتبع هذا النهج المنظم:
+عندما يفشل الـ dependency injection، اتبع هذا النهج المنظم:
 
 **الخطوة 1: اقرأ رسالة الخطأ**
 
 - حدد رمز الخطأ (NG0200 أو NG0203 وغيرهما)
-- اقرأ مسار التبعيات
-- لاحظ الرمز الذي فشل
+- اقرأ مسار الـ dependencies
+- لاحظ الـ token الذي فشل
 
 **الخطوة 2: تحقق من الأساسيات**
 
-- هل الخدمة مزيّنة بـ `@Service` أو `@Injectable()`؟
+- هل الـ service مزيّن بـ `@Service` أو `@Injectable()`؟
 - إذا كنت تستخدم `@Injectable`، فهل `providedIn` مضبوطة بشكل صحيح؟
 - هل الاستيرادات صحيحة؟
 - هل الملف مشمول في الترجمة البرمجية؟
 
-**الخطوة 3: تحقق من سياق الحقن**
+**الخطوة 3: تحقق من الـ injection context**
 
 - هل تُستدعى `inject()` في سياق صالح؟
-- تحقق من المشكلات غير المتزامنة (await و setTimeout والوعود)
+- تحقق من المشكلات غير المتزامنة (await و setTimeout والـ promises)
 - تأكد من التوقيت (ليس بعد التدمير)
 
 **الخطوة 4: استخدم أدوات تصحيح الأخطاء**
 
 - افتح Angular DevTools
-- تحقق من التسلسل الهرمي للحاقنات
-- أضف رسائل في وحدة التحكم داخل الدوال البانية
+- تحقق من التسلسل الهرمي للـ injectors
+- أضف رسائل في وحدة التحكم (console) داخل الـ constructors
 - استخدم الحقن الاختياري لاختبار التوفر
 
 **الخطوة 5: بسّط واعزل**
 
-- أزل التبعيات واحدة تلو الأخرى
-- اختبر في مكوّن مصغّر
-- تحقق من كل مستوى حاقن على حدة
+- أزل الـ dependencies واحدة تلو الأخرى
+- اختبر في component مصغّر
+- تحقق من كل مستوى injector على حدة
 - أنشئ حالة لإعادة إنتاج المشكلة
 
-## مرجع أخطاء حقن التبعيات {#di-error-reference}
+## مرجع أخطاء الـ dependency injection {#di-error-reference}
 
-يقدم هذا القسم معلومات مفصلة عن رموز محددة لأخطاء حقن التبعيات في Angular قد تصادفها. استخدمه مرجعًا عندما ترى هذه الأخطاء في وحدة التحكم.
+يقدم هذا القسم معلومات مفصلة عن رموز محددة لأخطاء الـ dependency injection في Angular قد تصادفها. استخدمه مرجعًا عندما ترى هذه الأخطاء في وحدة التحكم (console).
 
 ### NullInjectorError: No provider for [Service]
 
 **رمز الخطأ:** [NG0201](errors/NG0201)
 
-يحدث هذا الخطأ عندما لا يستطيع Angular العثور على مزوّد لرمز في التسلسل الهرمي للحاقنات. تتضمن رسالة الخطأ مسار تبعيات يبيّن أين جرت محاولة الحقن.
+يحدث هذا الخطأ عندما لا يستطيع Angular العثور على provider لـ token في التسلسل الهرمي للـ injectors. تتضمن رسالة الخطأ مسار dependencies يبيّن أين جرت محاولة الحقن.
 
 ```
 NG0201: No provider found for `UserClient`. Path: AuthClient -> UserClient.
 ```
 
-يبيّن مسار التبعيات أن `AuthClient` حاول حقن `UserClient`، لكن لم يُعثر على مزوّد.
+يبيّن مسار الـ dependencies أن `AuthClient` حاول حقن `UserClient`، لكن لم يُعثر على provider.
 
-#### غياب المزخرِف `@Service ` أو `@Injectable` {#missing-the-service--or-injectable-decorator}
+#### غياب الـ decorator `@Service ` أو `@Injectable` {#missing-the-service--or-injectable-decorator}
 
-السبب الأكثر شيوعًا هو نسيان المزخرِف `@Service` أو `@Injectable()` على صنف الخدمة.
+السبب الأكثر شيوعًا هو نسيان الـ decorator `@Service` أو `@Injectable()` على صنف (class) الـ service.
 
 ```ts {avoid, header: 'Missing decorator'}
 export class UserClient {
@@ -695,7 +695,7 @@ export class UserClient {
 }
 ```
 
-يشترط Angular المزخرِف `@Service()` لتوليد البيانات الوصفية اللازمة لحقن التبعيات.
+يشترط Angular الـ decorator `@Service()` لتوليد الـ metadata اللازم للـ dependency injection.
 
 ```ts {prefer, header: 'Include @Service'}
 import {Service} from '@angular/core';
@@ -708,11 +708,11 @@ export class UserClient {
 }
 ```
 
-NOTE: يمكن للأصناف التي لا تأخذ دوالها البانية أي معاملات أن تعمل دون `@Service()`، لكن هذا غير مستحسن. أضف المزخرِف دائمًا حفاظًا على الاتساق ولتجنب المشكلات عند إضافة تبعيات لاحقًا.
+NOTE: يمكن للأصناف التي لا تأخذ الـ constructors الخاصة بها أي وسائط (argument) أن تعمل دون `@Service()`، لكن هذا غير مستحسن. أضف الـ decorator دائمًا حفاظًا على الاتساق ولتجنب المشكلات عند إضافة dependencies لاحقًا.
 
 #### غياب إعداد providedIn {#missing-providedin-configuration}
 
-قد تحمل الخدمة `@Injectable()` دون أن تحدد أين ينبغي توفيرها.
+قد يحمل الـ service `@Injectable()` دون أن يحدد أين ينبغي توفيره.
 
 ```ts {avoid, header: 'No providedIn specified'}
 import {Injectable} from '@angular/core';
@@ -725,7 +725,7 @@ export class UserClient {
 }
 ```
 
-استخدم المزخرِف `@Service` لجعل الخدمة متاحة في تطبيقك كله.
+استخدم الـ decorator `@Service` لجعل الـ service متاحًا في تطبيقك كله.
 
 ```ts {prefer, header: 'Specify providedIn'}
 import {Service} from '@angular/core';
@@ -738,11 +738,11 @@ export class UserClient {
 }
 ```
 
-يجعل المزخرِف `@Service` الخدمة متاحة على مستوى التطبيق، ويمكّن إزالة الشيفرة غير المستخدمة (تُزال الخدمة من الحزمة إذا لم تُحقن أبدًا).
+يجعل الـ decorator `@Service` الـ service متاحًا على مستوى التطبيق، ويمكّن tree shaking (يُزال الـ service من الـ bundle إذا لم يُحقن أبدًا).
 
-#### مكوّن مستقل تنقصه الاستيرادات {#standalone-component-missing-imports}
+#### الـ standalone component الذي تنقصه الاستيرادات {#standalone-component-missing-imports}
 
-في Angular v20+ مع المكوّنات المستقلة، يجب أن تستورد التبعيات أو توفّرها صراحةً في كل مكوّن.
+في Angular v20+ مع الـ standalone components، يجب أن تستورد الـ dependencies أو توفّرها صراحةً في كل component.
 
 ```angular-ts {avoid, header: 'Missing service import'}
 import {Component, inject} from '@angular/core';
@@ -758,7 +758,7 @@ export class UserProfile {
 }
 ```
 
-تأكد من أن الخدمة تستخدم `@Service` أو أضفها إلى مصفوفة `providers` الخاصة بالمكوّن.
+تأكد من أن الـ service يستخدم `@Service` أو أضفه إلى مصفوفة `providers` الخاصة بالـ component.
 
 ```angular-ts {prefer, header: 'Service uses providedIn: root'}
 import {Component, inject} from '@angular/core';
@@ -774,9 +774,9 @@ export class UserProfile {
 }
 ```
 
-#### تصحيح الأخطاء بمسار التبعيات {#debugging-with-the-dependency-path}
+#### تصحيح الأخطاء بمسار الـ dependencies {#debugging-with-the-dependency-path}
 
-يبيّن مسار التبعيات في رسالة الخطأ سلسلة عمليات الحقن التي أدت إلى الفشل.
+يبيّن مسار الـ dependencies في رسالة الخطأ سلسلة عمليات الحقن التي أدت إلى الفشل.
 
 ```
 NG0201: No provider found for `LoggerStore`. Path: DataStore -> ApiClient -> LoggerStore.
@@ -786,13 +786,13 @@ NG0201: No provider found for `LoggerStore`. Path: DataStore -> ApiClient -> Log
 
 1. `DataStore` حقن `ApiClient`
 2. `ApiClient` حاول حقن `LoggerStore`
-3. لم يُعثر على مزوّد لـ `LoggerStore`
+3. لم يُعثر على provider لـ `LoggerStore`
 
 ابدأ تحقيقك من نهاية السلسلة (`LoggerStore`) وتأكد من أن إعداده صحيح.
 
-#### التحقق من توفر المزوّد بالحقن الاختياري {#checking-provider-availability-with-optional-injection}
+#### التحقق من توفر الـ provider بالحقن الاختياري {#checking-provider-availability-with-optional-injection}
 
-استخدم الحقن الاختياري للتحقق من وجود مزوّد دون رمي خطأ.
+استخدم الحقن الاختياري للتحقق من وجود provider دون رمي خطأ.
 
 ```angular-ts
 import {Component, inject} from '@angular/core';
@@ -808,13 +808,13 @@ export class DebugView {
 }
 ```
 
-يُرجع الحقن الاختياري `null` إذا لم يُعثر على مزوّد، ما يتيح لك التعامل مع الغياب بسلاسة.
+يُرجع الحقن الاختياري `null` إذا لم يُعثر على provider، ما يتيح لك التعامل مع الغياب بسلاسة.
 
 ### NG0203: inject() must be called from an injection context
 
 **رمز الخطأ:** NG0203
 
-يحدث هذا الخطأ عندما تستدعي `inject()` خارج سياق حقن صالح. يشترط Angular استدعاء `inject()` بشكل متزامن أثناء بناء الصنف أو تنفيذ دالة المصنع.
+يحدث هذا الخطأ عندما تستدعي `inject()` خارج injection context صالح. يشترط Angular استدعاء `inject()` بشكل متزامن (synchronous) أثناء بناء الصنف (class) أو تنفيذ دالة الـ factory.
 
 ```
 NG0203: The `UserClient` token injection failed. `inject()` function must
@@ -823,11 +823,11 @@ function, a field initializer, or a function used with
 `runInInjectionContext`.
 ```
 
-#### سياقات الحقن الصالحة {#valid-injection-contexts}
+#### الـ injection contexts الصالحة {#valid-injection-contexts}
 
 يسمح Angular باستخدام `inject()` في هذه المواضع:
 
-1. **مُهيِّئات حقول الصنف**
+1. **مُهيِّئات حقول الصنف (class)**
 
    ```angular-ts
    import {Component, inject} from '@angular/core';
@@ -843,7 +843,7 @@ function, a field initializer, or a function used with
    }
    ```
 
-2. **الدالة البانية للصنف**
+2. **الـ constructor الخاص بالصنف**
 
    ```angular-ts
    import {Component, inject} from '@angular/core';
@@ -864,7 +864,7 @@ function, a field initializer, or a function used with
    }
    ```
 
-3. **دوال المصنع الخاصة بالمزوّدات**
+3. **دوال (function) الـ factory الخاصة بالـ providers**
 
    ```ts
    import {inject, InjectionToken} from '@angular/core';
@@ -901,34 +901,34 @@ function, a field initializer, or a function used with
    }
    ```
 
-تشمل سياقات الحقن الأخرى التي تعمل فيها `inject()` أيضًا:
+تشمل injection contexts الأخرى التي تعمل فيها `inject()` أيضًا:
 
 - [provideAppInitializer](api/core/provideAppInitializer)
 - [provideEnvironmentInitializer](api/core/provideEnvironmentInitializer)
-- [حرّاس المسارات](guide/routing/route-guards) الوظيفية
-- [محلِّلات البيانات](guide/routing/data-resolvers) الوظيفية
-- [موارد](guide/routing/data-fetching-with-resources) المسارات
+- [الـ route guards](guide/routing/route-guards) الوظيفية
+- [الـ data resolvers](guide/routing/data-resolvers) الوظيفية
+- [الـ resources](guide/routing/data-fetching-with-resources) الخاصة بالـ routes
 
 #### متى يحدث هذا الخطأ {#when-this-error-occurs}
 
 يحدث هذا الخطأ عند:
 
-- استدعاء `inject()` في خطّافات دورة الحياة (`ngOnInit` و`ngAfterViewInit` وغيرها)
-- استدعاء `inject()` بعد `await` في الدوال غير المتزامنة
-- استدعاء `inject()` في دوال رد النداء (`setTimeout` و`Promise.then()` وغيرها)
-- استدعاء `inject()` خارج مرحلة بناء الصنف
+- استدعاء `inject()` في الـ lifecycle hooks (`ngOnInit` و`ngAfterViewInit` وغيرها)
+- استدعاء `inject()` بعد `await` في الدوال (function) غير المتزامنة (asynchronous)
+- استدعاء `inject()` في الـ callbacks (`setTimeout` و`Promise.then()` وغيرها)
+- استدعاء `inject()` خارج مرحلة بناء الصنف (class)
 
 راجع قسم «استخدام inject() بشكل غير صحيح» للاطلاع على أمثلة وحلول مفصلة.
 
 #### الحلول والبدائل {#solutions-and-workarounds}
 
-**الحل 1:** التقط التبعيات في مُهيِّئات الحقول (الأكثر شيوعًا)
+**الحل 1:** التقط الـ dependencies في مُهيِّئات الحقول (الأكثر شيوعًا)
 
 ```ts
 private userService = inject(UserClient) // Capture at class level
 ```
 
-**الحل 2:** استخدم `runInInjectionContext()` لدوال رد النداء
+**الحل 2:** استخدم `runInInjectionContext()` للـ callbacks
 
 ```ts
 private injector = inject(Injector)
@@ -940,7 +940,7 @@ someCallback() {
 }
 ```
 
-**الحل 3:** مرّر التبعيات بوصفها معاملات بدلًا من حقنها
+**الحل 3:** مرّر الـ dependencies بوصفها معاملات (parameter) بدلًا من حقنها
 
 ```ts
 // Instead of injecting inside a callback
@@ -960,56 +960,56 @@ setTimeout(() => {
 
 **رمز الخطأ:** NG0200
 
-يحدث هذا الخطأ عندما تعتمد خدمتان أو أكثر على بعضها، فتتكوّن تبعية دائرية لا يستطيع Angular تحليلها.
+يحدث هذا الخطأ عندما يعتمد اثنان أو أكثر من الـ services على بعضها، فيتكوّن dependency دائري لا يستطيع Angular تحليله.
 
 ```
 NG0200: Circular dependency detected for `AuthClient`. Path: AuthClient -> UserClient -> AuthClient.
 ```
 
-يبيّن مسار التبعيات الحلقة: يعتمد `AuthClient` على `UserClient`، الذي يعتمد بدوره على `AuthClient`.
+يبيّن مسار الـ dependencies الحلقة: يعتمد `AuthClient` على `UserClient`، الذي يعتمد بدوره على `AuthClient`.
 
 #### فهم الخطأ {#understanding-the-error}
 
-ينشئ Angular نسخ الخدمات باستدعاء دوالها البانية وحقن تبعياتها. عندما تعتمد الخدمات على بعضها بشكل دائري، لا يستطيع Angular تحديد أيها ينشئ أولًا.
+ينشئ Angular نسخ الـ services باستدعاء الـ constructors الخاصة بها وحقن الـ dependencies الخاصة بها. عندما تعتمد الـ services على بعضها بشكل دائري، لا يستطيع Angular تحديد أيها ينشئ أولًا.
 
 #### الأسباب الشائعة {#common-causes}
 
-- تبعية دائرية مباشرة (الخدمة A ← الخدمة B ← الخدمة A)
-- تبعية دائرية غير مباشرة (الخدمة A ← الخدمة B ← الخدمة C ← الخدمة A)
-- حلقات استيراد في ملفات الوحدات تتضمن أيضًا تبعيات بين الخدمات
+- الـ dependency الدائري المباشر (الـ service A ← الـ service B ← الـ service A)
+- الـ dependency الدائري غير المباشر (الـ service A ← الـ service B ← الـ service C ← الـ service A)
+- حلقات استيراد في ملفات الـ modules تتضمن أيضًا dependencies بين الـ services
 
 #### استراتيجيات الحل {#resolution-strategies}
 
-راجع قسم «التبعيات الدائرية» للاطلاع على أمثلة وحلول مفصلة:
+راجع قسم «الـ dependencies الدائرية» للاطلاع على أمثلة وحلول مفصلة:
 
-1. **إعادة الهيكلة** - استخرج المنطق المشترك إلى خدمة ثالثة (مستحسن)
-2. **استخدام الأحداث** - استخدم التواصل القائم على الأحداث بدلًا من التبعيات المباشرة
-3. **الحقن الكسول** - استخدم `Injector.get()` لتأجيل إحدى التبعيات (الملاذ الأخير)
+1. **إعادة الهيكلة** - استخرج المنطق المشترك إلى service ثالث (مستحسن)
+2. **استخدام الأحداث (event)** - استخدم التواصل القائم على الأحداث بدلًا من الـ dependencies المباشرة
+3. **الـ lazy injection** - استخدم `Injector.get()` لتأجيل إحدى الـ dependencies (الملاذ الأخير)
 
-لا تستخدم `forwardRef()` للتبعيات الدائرية بين الخدمات. فهي لا تعالج إلا الاستيرادات الدائرية في إعدادات المكوّنات.
+لا تستخدم `forwardRef()` للـ dependencies الدائرية بين الـ services. فهي لا تعالج إلا الاستيرادات الدائرية في إعدادات الـ components.
 
-### رموز أخطاء حقن التبعيات الأخرى {#other-di-error-codes}
+### رموز أخطاء الـ dependency injection الأخرى {#other-di-error-codes}
 
 للاطلاع على شروحات وحلول مفصلة لهذه الأخطاء، راجع [مرجع أخطاء Angular](errors):
 
 | رمز الخطأ               | الوصف                                                                                      |
 | ----------------------- | ------------------------------------------------------------------------------------------ |
-| [NG0204](errors/NG0204) | تعذّر تحليل جميع المعاملات - المزخرِف `@Injectable()` مفقود                                   |
-| [NG0205](errors/NG0205) | الحاقن مدمَّر بالفعل - الوصول إلى الخدمات بعد تدمير المكوّن                                |
-| [NG0207](errors/NG0207) | EnvironmentProviders في سياق خاطئ - استخدام `provideHttpClient()` في مزوّدات المكوّن        |
+| [NG0204](errors/NG0204) | تعذّر تحليل جميع المعاملات - الـ decorator `@Injectable()` مفقود                              |
+| [NG0205](errors/NG0205) | الـ injector مدمَّر بالفعل - الوصول إلى الـ services بعد تدمير الـ component                  |
+| [NG0207](errors/NG0207) | EnvironmentProviders في سياق خاطئ - استخدام `provideHttpClient()` في الـ providers الخاصة بالـ component |
 
 ## الخطوات التالية {#next-steps}
 
-عندما تواجه أخطاء حقن التبعيات، تذكّر أن:
+عندما تواجه أخطاء الـ dependency injection، تذكّر أن:
 
-1. تقرأ رسالة الخطأ ومسار التبعيات بعناية
-2. تتحقق من الإعداد الأساسي (المزخرِفات و`providedIn` والاستيرادات)
+1. تقرأ رسالة الخطأ ومسار الـ dependencies بعناية
+2. تتحقق من الإعداد الأساسي (الـ decorators و`providedIn` والاستيرادات)
 3. تفحص سياق الحقن والتوقيت
 4. تستخدم DevTools والتسجيل للتقصي
 5. تبسّط المشكلة وتعزلها
 
-لفهم أعمق لموضوعات محددة في حقن التبعيات، اطّلع على:
+لفهم أعمق لموضوعات محددة في الـ dependency injection، اطّلع على:
 
-- [فهم حقن التبعيات](guide/di) - مفاهيم حقن التبعيات وأنماطه الأساسية
-- [حقن التبعيات الهرمي](guide/di/hierarchical-dependency-injection) - كيف يعمل التسلسل الهرمي للحاقنات
-- [الاختبار مع حقن التبعيات](guide/testing) - استخدام TestBed ومحاكاة التبعيات
+- [فهم الـ dependency injection](guide/di) - مفاهيم الـ dependency injection وأنماطه الأساسية
+- [الـ dependency injection الهرمي](guide/di/hierarchical-dependency-injection) - كيف يعمل التسلسل الهرمي للـ injectors
+- [الاختبار مع الـ dependency injection](guide/testing) - استخدام TestBed وعمل mock للـ dependencies

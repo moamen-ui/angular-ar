@@ -1,14 +1,14 @@
-<docs-decorative-header title="النماذج باستخدام الإشارات" imgSrc="adev/src/assets/images/signals.svg"> </docs-decorative-header>
+<docs-decorative-header title="النماذج باستخدام الـ signals" imgSrc="adev/src/assets/images/signals.svg"> </docs-decorative-header>
 
-تدير نماذج الإشارات (Signal Forms) حالة النموذج باستخدام إشارات Angular، لتوفر مزامنة تلقائية بين نموذج بياناتك وواجهة المستخدم عبر إشارات Angular.
+يدير Signal Forms حالة (state) النموذج باستخدام الـ signals في Angular، ليوفّر مزامنة تلقائية بين نموذج بياناتك وواجهة المستخدم عبر الـ signals في Angular.
 
-يرشدك هذا الدليل إلى المفاهيم الأساسية لإنشاء النماذج باستخدام نماذج الإشارات. إليك كيف تعمل:
+يرشدك هذا الدليل إلى المفاهيم الأساسية لإنشاء النماذج باستخدام Signal Forms. إليك كيف تعمل:
 
 ## إنشاء نموذجك الأول {#creating-your-first-form}
 
-### 1. أنشئ نموذج بيانات للنموذج باستخدام `signal()` {#1-create-a-form-model-with-signal}
+### 1. أنشئ form model باستخدام `signal()` {#1-create-a-form-model-with-signal}
 
-يبدأ كل نموذج بإنشاء إشارة (signal) تحمل نموذج بيانات النموذج:
+يبدأ كل نموذج بإنشاء signal يحمل نموذج بيانات النموذج:
 
 ```ts
 interface LoginData {
@@ -22,11 +22,11 @@ const loginModel = signal<LoginData>({
 });
 ```
 
-### 2. مرّر نموذج البيانات إلى `form()` لإنشاء `FieldTree` {#2-pass-the-form-model-to-form-to-create-a-fieldtree}
+### 2. مرّر الـ form model إلى `form()` لإنشاء `FieldTree` {#2-pass-the-form-model-to-form-to-create-a-fieldtree}
 
-بعد ذلك، تمرر نموذج بياناتك إلى الدالة `form()` لإنشاء **شجرة حقول** (field tree)، وهي بنية كائنات تعكس شكل نموذج بياناتك، وتتيح لك الوصول إلى الحقول بصيغة النقطة.
+بعد ذلك، تمرر الـ form model إلى الدالة `form()` لإنشاء **شجرة حقول** (field tree)، وهي بنية كائنات (object) تعكس شكل الـ form model، وتتيح لك الوصول إلى الحقول بصيغة النقطة.
 
-كل من كائن النموذج الجذر وخصائصه المتداخلة عقد `FieldTree`:
+كل من كائن النموذج الـ root وخصائصه (property) المتداخلة (nested) عقد `FieldTree`:
 
 ```ts
 const loginForm = form(loginModel);
@@ -35,9 +35,9 @@ loginForm; // is a FieldTree
 loginForm.email; // is also a FieldTree
 ```
 
-### 3. اربط حقول إدخال HTML باستخدام الموجّه `[formField]` {#3-bind-html-inputs-with-formfield-directive}
+### 3. اربط حقول إدخال HTML باستخدام الـ directive `[formField]` {#3-bind-html-inputs-with-formfield-directive}
 
-بعدها، تربط حقول إدخال HTML بالنموذج باستخدام الموجّه (directive) `[formField]`، الذي ينشئ ربطًا ثنائي الاتجاه بينهما:
+بعدها، تربط حقول إدخال HTML بالنموذج باستخدام الـ directive `[formField]`، الذي ينشئ two-way binding بينهما:
 
 ```html
 <input type="email" [formField]="loginForm.email" />
@@ -46,18 +46,18 @@ loginForm.email; // is also a FieldTree
 
 ونتيجة لذلك، تحدّث تغييرات المستخدم (مثل الكتابة في الحقل) النموذج تلقائيًا.
 
-NOTE: يزامن الموجّه `[formField]` أيضًا حالة الحقل لسمات مثل `required` و `disabled` و `readonly` عند الاقتضاء.
+NOTE: يزامن الـ directive `[formField]` أيضًا حالة الحقل (field state) لسمات (attribute) مثل `required` و `disabled` و `readonly` عند الاقتضاء.
 
-### 4. اقرأ الحالة باستخدام إشارات `FieldTree` {#4-read-state-with-fieldtree-signals}
+### 4. اقرأ الحالة باستخدام الـ signals الخاصة بـ `FieldTree` {#4-read-state-with-fieldtree-signals}
 
-يمكنك الوصول إلى حالة أي جزء من الشجرة باستدعاء عقدة `FieldTree` كدالة. يُرجع هذا كائن حالة يحتوي على إشارات تفاعلية للقيمة وحالة التحقق وحالة التفاعل:
+يمكنك الوصول إلى حالة (state) أي جزء من الشجرة (tree) باستدعاء عقدة `FieldTree` كدالة (function). يُرجع هذا كائن (object) حالة يحتوي على signals تفاعلية (reactive) للقيمة وحالة التحقق (validation) وحالة التفاعل:
 
 ```ts
 loginForm(); // Returns state for the whole form
 loginForm.email(); // Returns state for the email field
 ```
 
-لقراءة القيمة الحالية، استخدم الإشارة `value()`:
+لقراءة القيمة الحالية، استخدم الـ signal `value()`:
 
 ```html
 <!-- Render values that update automatically as user types -->
@@ -72,14 +72,14 @@ const currentEmail = loginForm.email().value();
 
 ### 5. حدّث القيم باستخدام `set()` {#5-update-values-with-set}
 
-يمكنك تحديث القيم برمجيًا باستخدام الدالة `value.set()` على أي عقدة. يحدّث هذا كلًا من `FieldTree` وإشارة نموذج البيانات التي يستند إليها:
+يمكنك تحديث القيم برمجيًا باستخدام الدالة `value.set()` على أي عقدة (node). يحدّث هذا كلًا من `FieldTree` والـ signal الخاص بنموذج البيانات الذي يستند إليه:
 
 ```ts
 // Update the value programmatically
 loginForm.email().value.set('alice@wonderland.com');
 ```
 
-ونتيجة لذلك، تتحدّث قيمة الحقل وإشارة نموذج البيانات معًا تلقائيًا:
+ونتيجة لذلك، تتحدّث قيمة الحقل والـ signal الخاص بنموذج البيانات معًا تلقائيًا:
 
 ```ts
 // The model signal is also updated
@@ -96,7 +96,7 @@ console.log(loginModel().email); // 'alice@wonderland.com'
 
 ## الاستخدام الأساسي {#basic-usage}
 
-يعمل الموجّه `[formField]` مع جميع أنواع حقول إدخال HTML القياسية. وإليك أكثر الأنماط شيوعًا:
+يعمل الـ directive `[formField]` مع جميع أنواع حقول إدخال HTML القياسية. وإليك أكثر الأنماط شيوعًا:
 
 ### حقول النص {#text-inputs}
 
@@ -110,7 +110,7 @@ console.log(loginModel().email); // 'alice@wonderland.com'
 
 #### الأرقام {#numbers}
 
-تحوّل حقول الإدخال الرقمية تلقائيًا بين السلاسل النصية والأرقام. ويؤدي مسح الحقل إلى ضبط القيمة على `null`، لذا استخدم `number | null` نوعًا للحقل:
+تحوّل حقول الإدخال الرقمية تلقائيًا بين السلاسل النصية (string) والأرقام. ويؤدي مسح الحقل إلى ضبط القيمة على `null`، لذا استخدم `number | null` نوعًا للحقل:
 
 ```html
 <!-- Number - automatically converts to number type -->
@@ -119,7 +119,7 @@ console.log(loginModel().email); // 'alice@wonderland.com'
 
 #### التاريخ والوقت {#date-and-time}
 
-عندما تكون قيمة الحقل سلسلة نصية، تستخدم حقول التاريخ التنسيق `YYYY-MM-DD` وتستخدم حقول الوقت التنسيق `HH:mm`:
+عندما تكون قيمة الحقل سلسلة نصية (string)، تستخدم حقول التاريخ التنسيق `YYYY-MM-DD` وتستخدم حقول الوقت التنسيق `HH:mm`:
 
 ```html
 <!-- Date and time - stores as ISO format strings -->
@@ -140,7 +140,7 @@ console.log(loginModel().email); // 'alice@wonderland.com'
 
 ### مربعات الاختيار {#checkboxes}
 
-ترتبط مربعات الاختيار (checkboxes) بقيم منطقية:
+ترتبط مربعات الاختيار (checkboxes) بقيم منطقية (boolean):
 
 ```html
 <!-- Single checkbox -->
@@ -167,7 +167,7 @@ console.log(loginModel().email); // 'alice@wonderland.com'
 
 ### أزرار الاختيار {#radio-buttons}
 
-تعمل أزرار الاختيار (radio buttons) على غرار مربعات الاختيار. وما دامت أزرار الاختيار تستخدم قيمة `[formField]` نفسها، فستربط نماذج الإشارات تلقائيًا سمة `name` نفسها بها جميعًا:
+تعمل أزرار الاختيار (radio buttons) على غرار مربعات الاختيار. وما دامت أزرار الاختيار تستخدم قيمة `[formField]` نفسها، فسيربط Signal Forms تلقائيًا سمة `name` نفسها بها جميعًا:
 
 ```html
 <label>
@@ -184,7 +184,7 @@ console.log(loginModel().email); // 'alice@wonderland.com'
 
 ### القوائم المنسدلة {#select-dropdowns}
 
-تعمل عناصر select مع الخيارات الثابتة والديناميكية على حد سواء:
+تعمل عناصر (element) select مع الخيارات الثابتة والديناميكية على حد سواء:
 
 ```angular-html
 <!-- Static options -->
@@ -203,11 +203,11 @@ console.log(loginModel().email); // 'alice@wonderland.com'
 </select>
 ```
 
-NOTE: التحديد المتعدد (`<select multiple>`) غير مدعوم في الموجّه `[formField]` حاليًا.
+NOTE: التحديد المتعدد (`<select multiple>`) غير مدعوم في الـ directive `[formField]` حاليًا.
 
 ## التحقق والحالة {#validation-and-state}
 
-توفر نماذج الإشارات مدققات (validators) مدمجة يمكنك تطبيقها على حقول نموذجك. لإضافة التحقق (validation)، مرّر دالة مخطط (schema function) بوصفها الوسيط الثاني إلى `form()`:
+يوفّر Signal Forms validators مدمجة يمكنك تطبيقها على حقول نموذجك. لإضافة التحقق (validation)، مرّر دالة (function) الـ schema بوصفها الوسيط (argument) الثاني إلى `form()`:
 
 ```ts
 const loginForm = form(loginModel, (schemaPath) => {
@@ -217,9 +217,9 @@ const loginForm = form(loginModel, (schemaPath) => {
 });
 ```
 
-تستقبل دالة المخطط معامل **مسار المخطط** (schema path) الذي يوفر مسارات إلى حقولك لإعداد قواعد التحقق.
+تستقبل دالة الـ schema معامل (parameter) **schema path** الذي يوفر مسارات إلى حقولك لإعداد قواعد التحقق.
 
-تشمل المدققات الشائعة:
+تشمل الـ validators الشائعة:
 
 - **`required()`** - يضمن أن للحقل قيمة
 - **`email()`** - يتحقق من تنسيق البريد الإلكتروني
@@ -227,18 +227,18 @@ const loginForm = form(loginModel, (schemaPath) => {
 - **`minLength()`** / **`maxLength()`** - يتحقق من طول السلسلة النصية أو المجموعة
 - **`pattern()`** - يتحقق من المطابقة لنمط تعبير نمطي (regex)
 
-يمكنك أيضًا تخصيص رسائل الأخطاء بتمرير كائن خيارات بوصفه الوسيط الثاني إلى المدقق:
+يمكنك أيضًا تخصيص رسائل الأخطاء بتمرير كائن (object) خيارات بوصفه الوسيط الثاني إلى الـ validator:
 
 ```ts
 required(schemaPath.email, {message: 'Email is required'});
 email(schemaPath.email, {message: 'Please enter a valid email address'});
 ```
 
-تكشف كل عقدة في `FieldTree` عن حالة التحقق والتفاعل الخاصة بها عبر إشارات تفاعلية.
+تكشف كل عقدة (node) في `FieldTree` عن حالة (state) التحقق والتفاعل الخاصة بها عبر signals تفاعلية.
 
-### إشارات حالة FieldTree {#fieldtree-state-signals}
+### الـ signals الخاصة بحالة FieldTree {#fieldtree-state-signals}
 
-توفر كل عقدة في الشجرة، بما فيها كائن النموذج الجذر، الإشارات نفسها لتتبع حالتها. وبما أن كل عقدة هي `FieldTree`، فإن واجهة برمجية لمراقبة صلاحية القيم والتفاعل متطابقة في كل المستويات.
+توفر كل عقدة (node) في الشجرة (tree)، بما فيها كائن (object) النموذج الـ root، الـ signals نفسها لتتبع حالتها (state). وبما أن كل عقدة هي `FieldTree`، فإن الـ API الخاص بمراقبة صلاحية القيم والتفاعل متطابق في كل المستويات.
 
 | الحالة       | الوصف                                                                           |
 | ------------ | ------------------------------------------------------------------------------- |
@@ -261,13 +261,13 @@ email(schemaPath.email, {message: 'Please enter a valid email address'});
 
 ## الخطوات التالية {#next-steps}
 
-لمعرفة المزيد عن نماذج الإشارات وكيفية عملها، اطّلع على الأدلة المتعمقة:
+لمعرفة المزيد عن Signal Forms وكيفية عمله، اطّلع على الأدلة المتعمقة:
 
-- [نظرة عامة](guide/forms/signals/overview) - مقدمة إلى نماذج الإشارات ومتى تستخدمها
-- [نماذج البيانات](guide/forms/signals/models) - إنشاء بيانات النموذج وإدارتها باستخدام الإشارات
-- [إدارة حالة الحقول](guide/forms/signals/field-state-management) - العمل مع حالة التحقق وتتبع التفاعل وظهور الحقول
-- [التحقق](guide/forms/signals/validation) - المدققات المدمجة وقواعد التحقق المخصصة والتحقق غير المتزامن
+- [نظرة عامة](guide/forms/signals/overview) - مقدمة إلى Signal Forms ومتى تستخدمه
+- [الـ form models](guide/forms/signals/models) - إنشاء بيانات النموذج وإدارتها باستخدام الـ signals
+- [إدارة حالة الحقل (field state)](guide/forms/signals/field-state-management) - العمل مع حالة التحقق (validation) وتتبع التفاعل وظهور الحقول
+- [التحقق](guide/forms/signals/validation) - الـ validators المدمجة وقواعد التحقق المخصصة والتحقق غير المتزامن
 
 <docs-pill-row>
-  <docs-pill title="التصميم المعياري باستخدام حقن التبعيات" href="essentials/dependency-injection" />
+  <docs-pill title="التصميم المعياري باستخدام الـ dependency injection" href="essentials/dependency-injection" />
 </docs-pill-row>

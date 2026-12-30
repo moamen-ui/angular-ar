@@ -1,14 +1,14 @@
 # حدود الأخطاء باستخدام `@boundary`
 
-IMPORTANT: `@boundary` في مرحلة [معاينة للمطورين](reference/releases#developer-preview).
+IMPORTANT: `@boundary` في مرحلة [معاينة للمطورين (developer preview)](reference/releases#developer-preview).
 
-تدعم قوالب Angular حدود الأخطاء (error boundaries) لمعالجة أخطاء وقت التشغيل التي تقع أثناء العرض وكشف التغييرات (change detection) معالجةً سلسة.
+تدعم الـ templates في Angular حدود الأخطاء (error boundaries) لمعالجة أخطاء وقت التشغيل (runtime) التي تقع أثناء العرض والـ change detection معالجةً سلسة.
 
-تمنع حدود الأخطاء أن يؤدي إخفاق مكوّن (component) واحد إلى انهيار التطبيق بأكمله، وتوفر طريقة لعرض واجهة مستخدم احتياطية للمستخدم.
+تمنع حدود الأخطاء أن يؤدي إخفاق component واحد إلى انهيار التطبيق بأكمله، وتوفر طريقة لعرض واجهة مستخدم احتياطية للمستخدم.
 
 ## التقاط الأخطاء باستخدام `@boundary` و`@error` {#catching-errors-with-boundary-and-error}
 
-تغلّف كتلة `@boundary` قسمًا من قالبك. فإذا رمى أي مكوّن أو موجّه (directive) داخل هذا الحد خطأً أثناء التهيئة أو كشف التغييرات، فإن إطار العمل يلتقط الخطأ ويعرض كتلة `@error` بدلًا من ذلك.
+تغلّف كتلة `@boundary` قسمًا من الـ template. فإذا رمى أي component أو directive داخل هذا الحد خطأً أثناء التهيئة أو الـ change detection، فإن إطار العمل (framework) يلتقط الخطأ ويعرض كتلة `@error` بدلًا من ذلك.
 
 ```angular-html
 @boundary {
@@ -20,7 +20,7 @@ IMPORTANT: `@boundary` في مرحلة [معاينة للمطورين](reference
 
 ## الوصول إلى كائن الخطأ {#accessing-the-error-object}
 
-يمكنك الوصول إلى الخطأ الملتقط عبر المتغير الضمني `$error`:
+يمكنك الوصول إلى الخطأ الملتقط عبر المتغير (variable) الضمني `$error`:
 
 ```angular-html
 @boundary {
@@ -32,7 +32,7 @@ IMPORTANT: `@boundary` في مرحلة [معاينة للمطورين](reference
 
 ## إعادة ضبط الحد {#resetting-the-boundary}
 
-يمكنك محاولة إعادة عرض محتوى `@boundary` باستدعاء الدالة الضمنية `$reset` داخل كتلة `@error`. وعند استدعائها، تعيد ضبط حالة الحد وتحاول عرض المحتوى الأصلي من جديد.
+يمكنك محاولة إعادة عرض محتوى `@boundary` باستدعاء الدالة (function) الضمنية `$reset` داخل كتلة `@error`. وعند استدعائها، تعيد ضبط حالة (state) الحد وتحاول عرض المحتوى الأصلي من جديد.
 
 ```angular-html
 @boundary {
@@ -62,7 +62,7 @@ IMPORTANT: `@boundary` في مرحلة [معاينة للمطورين](reference
 
 ## التكامل مع معالج الأخطاء العام {#global-error-handler-integration}
 
-عندما يلتقط أحد الحدود خطأً، يظل بإمكان Angular إخطار `ErrorHandler` العام. ويمكنك تنفيذ الخطّاف (hook) الاختياري `onViewError` في `ErrorHandler` المخصص لديك لتسجيل هذه الأخطاء الملتقطة في خدمة تتبع الأخطاء التي تستخدمها.
+عندما يلتقط أحد الحدود خطأً، يظل بإمكان Angular إخطار `ErrorHandler` العام. ويمكنك تنفيذ الـ hook الاختياري `onViewError` في `ErrorHandler` المخصص لديك لتسجيل هذه الأخطاء الملتقطة في خدمة تتبع الأخطاء التي تستخدمها.
 
 ```ts
 @Injectable()
@@ -81,11 +81,11 @@ export class MyErrorHandler implements ErrorHandler {
 
 IMPORTANT: إذا رمت كتلة `@error` نفسها خطأً، فإن الخطأ ينتشر إلى `@boundary` الخارجية التالية، وإلا فإن Angular يعامله على أنه خطأ غير معالَج في التطبيق.
 
-## إسقاط المحتوى {#content-projection}
+## الـ content projection {#content-projection}
 
-إذا كان مكوّنك يستخدم [إسقاط المحتوى](guide/components/content-projection) (content projection)، فإن تغليف `<ng-content>` داخل `@boundary` لا يلتقط الأخطاء الصادرة عن المحتوى المُسقَط. فهذا المحتوى ينتمي إلى العرض (view) الذي يصرّح عنه، لا إلى عرض المكوّن المستقبِل.
+إذا كان الـ component يستخدم [الـ content projection](guide/components/content-projection)، فإن تغليف `<ng-content>` داخل `@boundary` لا يلتقط الأخطاء الصادرة عن المحتوى المُسقَط. فهذا المحتوى ينتمي إلى الـ view الذي يصرّح عنه، لا إلى الـ view الخاص بالـ component المستقبِل.
 
-فمثلًا، المكوّن المغلِّف ذو القالب التالي لا يلتقط أخطاء المكوّنات المُسقَطة فيه:
+فمثلًا، الـ wrapper component الذي يحتوي على الـ template التالي لا يلتقط أخطاء الـ components المُسقَطة فيه:
 
 ```angular-html {avoid}
 @boundary {
@@ -95,7 +95,7 @@ IMPORTANT: إذا رمت كتلة `@error` نفسها خطأً، فإن الخط
 }
 ```
 
-لالتقاط تلك الأخطاء، غلّف المكوّن المغلِّف ومحتواه المُسقَط داخل `@boundary` في القالب الأب:
+لالتقاط تلك الأخطاء، غلّف الـ wrapper component ومحتواه المُسقَط داخل `@boundary` في الـ template الأب (parent):
 
 ```angular-html {prefer}
 @boundary {
@@ -107,6 +107,6 @@ IMPORTANT: إذا رمت كتلة `@error` نفسها خطأً، فإن الخط
 }
 ```
 
-## العروض الديناميكية ومعالجة الأخطاء برمجيًا {#dynamic-views-and-programmatic-error-handling}
+## الـ views الديناميكية ومعالجة الأخطاء برمجيًا {#dynamic-views-and-programmatic-error-handling}
 
-لا تقتصر معالجة الأخطاء على صياغة القوالب. فإذا كنت تنشئ مكوّنات أو عروضًا مضمّنة بشكل ديناميكي، يمكنك استخدام الخيار `onError` لمعالجة الأخطاء. راجع قسم [معالجة أخطاء العرض](guide/components/programmatic-rendering#handling-rendering-errors) في دليل العرض البرمجي لمزيد من المعلومات.
+لا تقتصر معالجة الأخطاء على صياغة (syntax) الـ template. فإذا كنت تنشئ components أو views مضمّنة بشكل ديناميكي، يمكنك استخدام الخيار `onError` لمعالجة الأخطاء. راجع قسم [معالجة أخطاء العرض](guide/components/programmatic-rendering#handling-rendering-errors) في دليل العرض البرمجي لمزيد من المعلومات.

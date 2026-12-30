@@ -1,20 +1,20 @@
-# حدود الأخطاء في التوجيه
+# حدود الأخطاء في الـ routing
 
-IMPORTANT: حدود الأخطاء في الموجِّه (Router error boundaries) في مرحلة [المعاينة للمطورين](reference/releases#developer-preview).
+IMPORTANT: حدود الأخطاء (error boundaries) في الـ router في مرحلة [المعاينة للمطورين](reference/releases#developer-preview).
 
-عند بناء تطبيقات الويب، قد تحدث أخطاء وقت التشغيل أثناء تهيئة المكوّنات أو تحميل البيانات أو العرض (rendering). يتيح لك موجِّه Angular عزل هذه الإخفاقات ضمن مسارات منفردة باستخدام **حدود الأخطاء** (error boundaries)، مما يمنع مكوّنًا واحدًا متعطلًا من إسقاط هيكل التطبيق بأكمله.
+عند بناء تطبيقات الويب، قد تحدث أخطاء وقت التشغيل (runtime) أثناء تهيئة الـ components أو تحميل البيانات أو العرض (rendering). يتيح لك الـ router في Angular عزل هذه الإخفاقات ضمن routes منفردة باستخدام **حدود الأخطاء**، مما يمنع component واحد متعطل من إسقاط هيكل التطبيق بأكمله.
 
-NOTE: يتناول هذا الدليل معالجة الأخطاء على مستوى المسار. ولالتقاط الأخطاء داخل أقسام محددة من قالب مكوّن، ارجع إلى [دليل كتلة `@boundary` في القوالب](/guide/templates/error-boundaries).
+NOTE: يتناول هذا الدليل معالجة الأخطاء على مستوى الـ route. ولالتقاط الأخطاء داخل أقسام محددة من الـ template الخاص بـ component، ارجع إلى [دليل كتلة `@boundary` في الـ templates](/guide/templates/error-boundaries).
 
-## ما حدود الأخطاء في الموجِّه؟ {#what-are-router-error-boundaries}
+## ما حدود الأخطاء في الـ router؟ {#what-are-router-error-boundaries}
 
-توفر حدود الأخطاء في الموجِّه معالجة تصريحية للأخطاء على مستوى منفذ المسار (route outlet). فعندما يرمي مكوّن داخل مسار خطأً - مثل فشل مورد من الشبكة، أو مرجع `null` غير متوقع في قالب، أو خطأ أثناء حقن التبعيات (dependency injection) - يلتقط موجِّه Angular الخطأ ويعرض مكوّنًا بديلًا مخصصًا (`errorComponent`) مكان العرض المتعطل.
+توفر حدود الأخطاء في الـ router معالجة تصريحية (declarative) للأخطاء على مستوى الـ route outlet. فعندما يرمي component داخل route خطأً - مثل فشل مورد من الشبكة، أو مرجع `null` غير متوقع في template، أو خطأ أثناء الـ dependency injection - يلتقط الـ router في Angular الخطأ ويعرض component بديلًا مخصصًا (`errorComponent`) مكان الـ view المتعطل.
 
-وتظل المنافذ الشقيقة ومكوّنات التخطيط الأب وترويسات التنقل العامة تفاعلية بالكامل وسليمة.
+وتظل الـ outlets الشقيقة والـ components الأب (parent) الخاصة بالتخطيط وترويسات التنقل العامة تفاعلية بالكامل وسليمة.
 
-## إعداد مكوّن الخطأ {#configure-an-error-component}
+## إعداد component الخطأ {#configure-an-error-component}
 
-لعرض واجهة بديلة مخصصة عند فشل مسار، أضف الخاصية `errorComponent` إلى تعريف المسار:
+لعرض واجهة بديلة مخصصة عند فشل route، أضف الخاصية `errorComponent` إلى تعريف الـ route:
 
 ```ts {header:"app.routes.ts"}
 import {Routes} from '@angular/router';
@@ -30,21 +30,21 @@ export const routes: Routes = [
 ];
 ```
 
-عندما تنتقل إلى `/products/123`، إذا رمى `ProductDetails` خطأً أثناء الإنشاء أو العرض، فإن موجِّه Angular ينشئ نسخة (instance) من `ProductErrorFallback` داخل `<router-outlet>` بدلًا منه.
+عندما تنتقل إلى `/products/123`، إذا رمى `ProductDetails` خطأً أثناء الإنشاء أو العرض، فإن الـ router في Angular ينشئ نسخة من `ProductErrorFallback` داخل `<router-outlet>` بدلًا منه.
 
 NOTE: لا يسري `errorComponent` إلا بعد تفعيل حدود الأخطاء. انظر [الإعداد العام لحدود الأخطاء](#global-error-boundary-configuration).
 
-NOTE: بخلاف مكوّنات المسارات التي يمكن تحميلها تحميلًا كسولًا باستخدام `loadComponent`، يجب أن يكون `errorComponent` محمَّلًا تحميلًا مباشرًا (eagerly loaded) في إعداد المسار.
+NOTE: بخلاف الـ components الخاصة بالـ routes التي يمكن تحميلها بأسلوب lazy باستخدام `loadComponent`، يجب أن يكون `errorComponent` محمَّلًا بأسلوب eager في إعداد الـ route.
 
 ---
 
-## إنشاء مكوّن بديل للأخطاء {#create-an-error-fallback-component}
+## إنشاء component بديل للأخطاء {#create-an-error-fallback-component}
 
-المكوّن البديل للأخطاء هو مكوّن Angular عادي يمكنه استقبال تفاصيل الخطأ الملتقَط.
+الـ component البديل للأخطاء هو component Angular عادي يمكنه استقبال تفاصيل الخطأ الملتقَط.
 
-### الوصول إلى تفاصيل الخطأ عبر مُدخل {#access-error-details-with-an-input}
+### الوصول إلى تفاصيل الخطأ عبر input {#access-error-details-with-an-input}
 
-يمكنك استقبال كائن الخطأ الملتقَط بالإعلان عن مُدخل (input) باسم `error`:
+يمكنك استقبال كائن (object) الخطأ الملتقَط بالتصريح عن input باسم `error`:
 
 ```angular-ts {header:"product-error-fallback.ts"}
 import {Component, input} from '@angular/core';
@@ -63,13 +63,13 @@ export class ProductErrorFallback {
 }
 ```
 
-NOTE: إذا تضمنت إعداد المسار معاملات، أو معاملات استعلام، أو بيانات مسار تحمل الاسم `error`، فإن خطأ وقت التشغيل `Error` الملتقَط تكون له الأولوية دائمًا على المُدخل `error` في مكوّن الخطأ.
+NOTE: إذا تضمن إعداد الـ route الـ route parameters، أو الـ query parameters، أو بيانات route تحمل الاسم `error`، فإن خطأ وقت التشغيل (runtime) `Error` الملتقَط تكون له الأولوية دائمًا على الـ input `error` في component الخطأ.
 
-IMPORTANT: إذا رمى `errorComponent` نفسه خطأً أثناء إنشائه أو عرضه، فلن يلتقطه `RouterOutlet` مرة أخرى. بل سيتصاعد الاستثناء خارج المنفذ إلى `ErrorHandler` الجذر (أو إلى [كتلة `@boundary` في القالب](/guide/templates/error-boundaries) المحيطة) لمنع حلقات الأخطاء اللانهائية.
+IMPORTANT: إذا رمى `errorComponent` نفسه خطأً أثناء إنشائه أو عرضه، فلن يلتقطه `RouterOutlet` مرة أخرى. بل سيتصاعد الاستثناء خارج الـ outlet إلى `ErrorHandler` الجذر (أو إلى [كتلة `@boundary` في الـ template](/guide/templates/error-boundaries) المحيطة) لمنع حلقات الأخطاء اللانهائية.
 
-## ربط معاملات المسار والبيانات {#route-parameter-and-data-binding}
+## الـ binding للـ route parameters والبيانات {#route-parameter-and-data-binding}
 
-عند استخدام `withComponentInputBinding()`، يربط موجِّه Angular معاملات المسار والبيانات الثابتة بمُدخلات `errorComponent` أيضًا. ويتيح لك هذا عرض معلومات سياقية في واجهة الخطأ:
+عند استخدام `withComponentInputBinding()`، يربط الـ router في Angular الـ route parameters والبيانات الثابتة (static) بالـ inputs في `errorComponent` أيضًا. ويتيح لك هذا عرض معلومات سياقية في واجهة الخطأ:
 
 ```angular-ts {header:"product-error-fallback.ts"}
 import {Component, input} from '@angular/core';
@@ -91,7 +91,7 @@ export class ProductErrorFallback {
 
 ## الإعداد العام لحدود الأخطاء {#global-error-boundary-configuration}
 
-فعّل حدود الأخطاء في الموجِّه لتطبيقك باستخدام الميزة `withErrorBoundaries` في `provideRouter`. فبدونها يُتجاهل `errorComponent` الخاص بالمسار:
+فعّل حدود الأخطاء في الـ router لتطبيقك باستخدام الميزة `withErrorBoundaries` في `provideRouter`. فبدونها يُتجاهل `errorComponent` الخاص بالـ route:
 
 ```ts {header:"app.config.ts"}
 import {ApplicationConfig, inject} from '@angular/core';
@@ -123,14 +123,14 @@ export const appConfig: ApplicationConfig = {
 
 | الخيار                  | النوع                                            | الوصف                                                                                                                       |
 | ----------------------- | ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
-| `defaultErrorComponent` | `Type<unknown>`                                  | المكوّن البديل الافتراضي الذي يُعرض عندما يرمي مسارٌ ليس له `errorComponent` خاص به خطأً.                                   |
-| `onError`               | `(error: Error, details?: ErrorDetails) => void` | دالة رد نداء عامة تُستدعى كلما التقط أحد حدود الأخطاء في الموجِّه خطأً. وهي مثالية لإرسال بيانات القياس إلى خدمات المراقبة. |
+| `defaultErrorComponent` | `Type<unknown>`                                  | الـ component البديل الافتراضي الذي يُعرض عندما يرمي route ليس له `errorComponent` خاص به خطأً.                                   |
+| `onError`               | `(error: Error, details?: ErrorDetails) => void` | callback عام يُستدعى كلما التقط أحد حدود الأخطاء في الـ router خطأً. وهو مثالي لإرسال بيانات القياس إلى خدمات المراقبة. |
 
 ---
 
-## إعادة التوجيه باستخدام `RedirectCommand` {#redirecting-with-redirectcommand}
+## الـ redirect باستخدام `RedirectCommand` {#redirecting-with-redirectcommand}
 
-عندما يستلزم فشل المصادقة أو حالة ما في البيانات الانتقال إلى صفحة أخرى، يمكن للمكوّنات وموارد المسار أن ترمي `RedirectCommand`:
+عندما يستلزم فشل المصادقة أو حالة ما في البيانات الانتقال إلى صفحة أخرى، يمكن للـ components والـ route resources أن ترمي `RedirectCommand`:
 
 ```angular-ts {header:"user-profile.ts"}
 import {Component, inject, resource} from '@angular/core';
@@ -156,29 +156,29 @@ export class UserProfile {
 }
 ```
 
-يخزّن `resource()` الخاص بالمكوّن الخطأ الصادر من دالة التحميل (loader)، ويرميه عند قراءة `value()`، ولذلك لا تحدث إعادة التوجيه إلا إذا قرأ القالب القيمة. أما التحقق من `hasValue()` أولًا فيمنع إعادة التوجيه، لأنه يُرجع `false` للمورد الذي فشل.
+يخزّن `resource()` الخاص بالـ component الخطأ الصادر من دالة التحميل (loader)، ويرميه عند قراءة `value()`، ولذلك لا يحدث الـ redirect إلا إذا قرأ الـ template القيمة. أما التحقق من `hasValue()` أولًا فيمنع الـ redirect، لأنه يُرجع `false` للـ resource الذي فشل.
 
 عند رمي `RedirectCommand`:
 
-- يلتقط `RouterOutlet` الأمر ويبدأ التنقل إلى وجهة إعادة التوجيه المحددة.
-- يُعرض مكوّن الخطأ (إن كان مهيَّأ) أثناء الانتقال.
+- يلتقط `RouterOutlet` الأمر ويبدأ التنقل إلى وجهة الـ redirect المحددة.
+- يُعرض component الخطأ (إن كان مهيَّأ) أثناء الانتقال.
 
-NOTE: إذا رُمي `RedirectCommand` ولم يكن هناك `errorComponent` مهيَّأ، فإن الموجِّه يبدأ التنقل ويبتلع الخطأ عمدًا لمنع `ErrorHandler` العام من تسجيله على أنه تعطل.
+NOTE: إذا رُمي `RedirectCommand` ولم يكن هناك `errorComponent` مهيَّأ، فإن الـ router يبدأ التنقل ويبتلع الخطأ عمدًا لمنع `ErrorHandler` العام من تسجيله على أنه تعطل.
 
 ## نطاق حدود الأخطاء مقابل أخطاء التنقل {#error-boundary-scope-vs-navigation-errors}
 
 من المفيد فهم الفرق بين **أخطاء طبقة العرض** و**أخطاء خط معالجة التنقل**:
 
-- **أخطاء طبقة العرض (حدود الأخطاء)**: تحدث داخل الدوال البانية (constructors) الخاصة بالمكوّنات، وحقن التبعيات، وخطّافات دورة الحياة (`ngOnInit`)، وتعبيرات القالب، بما في ذلك قراءة `value()` لمورد `resource()` فاشل. ويلتقط `RouterOutlet` هذه الأخطاء ويعرض `errorComponent`.
-- **أخطاء خط معالجة التنقل (`NavigationError`)**: تحدث قبل تفعيل المسار، مثل فشل حرّاس `canActivate` / `canMatch` أو دوال بيانات `resolve` الخاصة بالمسار. وهي توقف عملية التنقل قبل الوصول إلى المنفذ، ويمكن تخصيصها باستخدام `withNavigationErrorHandler`.
+- **أخطاء طبقة الـ view (حدود الأخطاء)**: تحدث داخل الـ constructors الخاصة بالـ components، والـ dependency injection، والـ lifecycle hooks (`ngOnInit`)، وتعبيرات (expression) في الـ template، بما في ذلك قراءة `value()` لـ `resource()` فاشل. ويلتقط `RouterOutlet` هذه الأخطاء ويعرض `errorComponent`.
+- **أخطاء خط معالجة التنقل (`NavigationError`)**: تحدث قبل تفعيل الـ route، مثل فشل الـ guards `canActivate` / `canMatch` أو دوال (function) بيانات `resolve` الخاصة بالـ route. وهي توقف عملية التنقل قبل الوصول إلى الـ outlet، ويمكن تخصيصها باستخدام `withNavigationErrorHandler`.
 
-NOTE: عندما يعرض أحد حدود الأخطاء `errorComponent`، فإن حرّاس `canDeactivate` المهيأة لذلك المسار تعمل عند الانتقال بعيدًا عنه. ويستقبل الحارس نسخة `errorComponent` النشطة بوصفها المعامل `component`. إذا كان حارسك يصل إلى خصائص أو دوال خاصة بمكوّن معين، فتحقق من نوع المكوّن أو تعامل مع نسخة مكوّن الخطأ بأمان.
+NOTE: عندما يعرض أحد حدود الأخطاء `errorComponent`، فإن الـ guards `canDeactivate` المهيأة لذلك الـ route تعمل عند الانتقال بعيدًا عنه. ويستقبل الـ guard نسخة `errorComponent` النشطة بوصفها المعامل `component`. إذا كان الـ guard يصل إلى خصائص (property) أو دوال الصنف (method) خاصة بـ component معين، فتحقق من نوع (type) الـ component أو تعامل مع نسخة component الخطأ بأمان.
 
 ## الخطوات التالية {#next-steps}
 
 <docs-pill-row>
-  <docs-pill href="/guide/templates/error-boundaries" title="حدود الأخطاء في القوالب"/>
-  <docs-pill href="/guide/routing/show-routes-with-outlets" title="عرض المسارات باستخدام المنافذ"/>
-  <docs-pill href="/guide/routing/redirecting-routes" title="إعادة توجيه المسارات"/>
-  <docs-pill href="/guide/routing/data-fetching-with-resources" title="جلب البيانات باستخدام الموارد"/>
+  <docs-pill href="/guide/templates/error-boundaries" title="حدود الأخطاء في الـ templates"/>
+  <docs-pill href="/guide/routing/show-routes-with-outlets" title="عرض الـ routes باستخدام الـ outlets"/>
+  <docs-pill href="/guide/routing/redirecting-routes" title="عمل redirect للـ routes"/>
+  <docs-pill href="/guide/routing/data-fetching-with-resources" title="جلب البيانات باستخدام الـ resources"/>
 </docs-pill-row>

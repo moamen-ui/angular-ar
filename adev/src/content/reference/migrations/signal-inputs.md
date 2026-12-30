@@ -1,27 +1,27 @@
-# الترحيل إلى مُدخلات الإشارات
+# الـ migration إلى الـ signal inputs
 
-قدّم Angular واجهة برمجية محسّنة للمُدخلات (inputs)، وتُعدّ
-جاهزة للإنتاج بدءًا من الإصدار v19.
-اقرأ المزيد عن مُدخلات الإشارات (signals) وفوائدها في [الدليل المخصص](guide/components/inputs).
+قدّم Angular API محسّنًا للـ inputs، ويُعدّ
+جاهزًا للإنتاج بدءًا من الإصدار v19.
+اقرأ المزيد عن الـ signal inputs وفوائدها في [الدليل المخصص](guide/components/inputs).
 
-لدعم الفرق الحالية التي تريد استخدام مُدخلات الإشارات، يوفّر فريق Angular
-ترحيلًا (migration) آليًا يحوّل حقول `@Input` إلى الواجهة الجديدة `input()`.
+لدعم الفرق الحالية التي تريد استخدام الـ signal inputs، يوفّر فريق Angular
+migration آليًا يحوّل حقول `@Input` إلى الـ API الجديد `input()`.
 
-شغّل مخطط التوليد (schematic) بالأمر التالي:
+شغّل الـ schematic بالأمر التالي:
 
 ```bash
 ng generate @angular/core:signal-input-migration
 ```
 
-ويتوفر الترحيل أيضًا بوصفه [إجراء إعادة هيكلة للشيفرة](https://code.visualstudio.com/docs/typescript/typescript-refactoring#_refactoring) في VSCode.
+ويتوفر الـ migration أيضًا بوصفه [إجراء إعادة هيكلة للشيفرة](https://code.visualstudio.com/docs/typescript/typescript-refactoring#_refactoring) في VSCode.
 ثبّت أحدث إصدار من إضافة VSCode وانقر على حقل `@Input`.
 انظر المزيد من التفاصيل في القسم [أدناه](#vscode-extension).
 
-## ما الذي يغيّره الترحيل؟ {#what-does-the-migration-change}
+## ما الذي يغيّره الـ migration؟ {#what-does-the-migration-change}
 
-1. تُحدَّث أعضاء الصنف المعلَّمة بـ `@Input()` إلى ما يقابلها من `input()` القائمة على الإشارات.
-2. تُحدَّث المراجع إلى المُدخلات المُرحَّلة لتستدعي الإشارة.
-   - ويشمل ذلك المراجع في القوالب (templates)، أو ربط العنصر المضيف، أو شيفرة TypeScript.
+1. تُحدَّث أعضاء الصنف (class) المعلَّمة بـ `@Input()` إلى ما يقابلها من `input()` القائمة على الـ signals.
+2. تُحدَّث المراجع إلى الـ inputs المُرحَّلة لتستدعي الـ signal.
+   - ويشمل ذلك المراجع في الـ templates، أو الـ host bindings، أو شيفرة TypeScript.
 
 **قبل**
 
@@ -66,25 +66,25 @@ export class MyComponent {
 
 ## خيارات الإعداد {#configuration-options}
 
-يدعم الترحيل بعض الخيارات لضبطه بدقة وفق احتياجاتك الخاصة.
+يدعم الـ migration بعض الخيارات لضبطه بدقة وفق احتياجاتك الخاصة.
 
 ### `--path`
 
-افتراضيًا، يحدّث الترحيل مساحة عمل (workspace) Angular CLI بأكملها.
-ويمكنك باستخدام هذا الخيار حصر الترحيل في مجلد فرعي محدد.
+افتراضيًا، يحدّث الـ migration الـ workspace في Angular CLI بأكمله.
+ويمكنك باستخدام هذا الخيار حصر الـ migration في مجلد فرعي محدد.
 
 ### `--best-effort-mode`
 
-افتراضيًا، يتخطى الترحيل المُدخلات التي لا يمكن ترحيلها بأمان.
+افتراضيًا، يتخطى الـ migration الـ inputs التي لا يمكن تطبيق الـ migration عليها بأمان.
 إذ يحاول إعادة هيكلة الشيفرة بأكبر قدر ممكن من الأمان.
 
-وعند تفعيل الخيار `--best-effort-mode`، يحاول الترحيل بجرأة
-ترحيل أكبر قدر ممكن، حتى لو أدى ذلك إلى تعطّل عملية البناء لديك.
+وعند تفعيل خيار سطر الأوامر `--best-effort-mode`، يحاول الـ migration بجرأة
+تحويل أكبر قدر ممكن، حتى لو أدى ذلك إلى تعطّل عملية البناء لديك.
 
 ### `--insert-todos`
 
-عند تفعيل هذا الخيار، يضيف الترحيل تعليقات TODO إلى المُدخلات التي تعذّر ترحيلها.
-وتتضمن هذه التعليقات سبب تخطي المُدخلات. على سبيل المثال:
+عند تفعيل هذا الخيار، يضيف الـ migration تعليقات TODO إلى الـ inputs التي تعذّر تطبيق الـ migration عليها.
+وتتضمن هذه التعليقات سبب تخطي الـ inputs. على سبيل المثال:
 
 ```ts
 // TODO: Skipped for migration because:
@@ -95,8 +95,8 @@ export class MyComponent {
 ### `--analysis-dir`
 
 في المشاريع الكبيرة، يمكنك استخدام هذا الخيار لتقليل عدد الملفات التي يجري تحليلها.
-افتراضيًا، يحلّل الترحيل مساحة العمل بأكملها، بصرف النظر عن الخيار `--path`، وذلك
-لتحديث جميع المراجع المتأثرة بترحيل `@Input()`.
+افتراضيًا، يحلّل الـ migration الـ workspace بأكمله، بصرف النظر عن الخيار `--path`، وذلك
+لتحديث جميع المراجع المتأثرة بالـ migration الخاص بـ `@Input()`.
 
 وبهذا الخيار، يمكنك حصر التحليل في مجلد فرعي. لاحظ أن هذا يعني أن أي
 مراجع خارج هذا المجلد تُتخطى دون تنبيه، وقد يؤدي ذلك إلى تعطّل عملية البناء لديك.
@@ -105,12 +105,12 @@ export class MyComponent {
 
 ![لقطة شاشة لإضافة VSCode والنقر على حقل `@Input`](assets/images/migrations/signal-inputs-vscode.png 'لقطة شاشة لإضافة VSCode والنقر على حقل `@Input`.')
 
-يتوفر الترحيل بوصفه [إجراء إعادة هيكلة للشيفرة](https://code.visualstudio.com/docs/typescript/typescript-refactoring#_refactoring) في VSCode.
+يتوفر الـ migration بوصفه [إجراء إعادة هيكلة للشيفرة](https://code.visualstudio.com/docs/typescript/typescript-refactoring#_refactoring) في VSCode.
 
-للاستفادة من الترحيل عبر VSCode، ثبّت أحدث إصدار من إضافة VSCode ثم انقر:
+للاستفادة من الـ migration عبر VSCode، ثبّت أحدث إصدار من إضافة VSCode ثم انقر:
 
 - على حقل `@Input`.
-- أو على موجّه/مكوّن
+- أو على directive/component
 
 بعد ذلك، انتظر ظهور زر إعادة الهيكلة في VSCode ذي المصباح الأصفر.
-وعبر هذا الزر يمكنك اختيار ترحيل مُدخلات الإشارات.
+وعبر هذا الزر يمكنك اختيار الـ migration الخاص بالـ signal inputs.

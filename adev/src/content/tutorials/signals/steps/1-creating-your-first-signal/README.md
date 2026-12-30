@@ -1,21 +1,21 @@
-# إنشاء إشارتك الأولى وتحديثها
+# إنشاء الـ signal الأول وتحديثه
 
-أهلًا بك في درس إشارات Angular! [الإشارات (signals)](/essentials/signals) هي اللبنة التفاعلية الأولية في Angular، وتوفّر طريقة لإدارة الحالة وتحديث واجهة المستخدم تلقائيًا عند تغيّر تلك الحالة.
+أهلًا بك في درس الـ signals في Angular! [الـ signals](/essentials/signals) هي اللبنة التفاعلية (reactive) الأولية في Angular، وتوفّر طريقة لإدارة الحالة (state) وتحديث واجهة المستخدم تلقائيًا عند تغيّر تلك الحالة.
 
 في هذا النشاط، ستتعلم كيف:
 
-- تنشئ إشارتك الأولى باستخدام الدالة `signal()`
-- تعرض قيمتها في قالب (template)
-- تحدّث قيمة الإشارة باستخدام الدالتين `set()` و`update()`
+- تنشئ أول signal لك باستخدام الدالة `signal()`
+- تعرض قيمته في الـ template
+- تحدّث قيمة الـ signal باستخدام الدالتين `set()` و`update()`
 
-لنبنِ نظامًا تفاعليًا لحالة المستخدم باستخدام الإشارات!
+لنبنِ نظامًا تفاعليًا لحالة المستخدم باستخدام الـ signals!
 
 <hr />
 
 <docs-workflow>
 
 <docs-step title="استورد الدالة signal {#import-the-signal-function}">
-استورد الدالة `signal` من `@angular/core` في أعلى ملف المكوّن (component).
+استورد الدالة `signal` من `@angular/core` في أعلى ملف الـ component.
 
 ```ts
 import {Component, signal, ChangeDetectionStrategy} from '@angular/core';
@@ -23,8 +23,8 @@ import {Component, signal, ChangeDetectionStrategy} from '@angular/core';
 
 </docs-step>
 
-<docs-step title="أنشئ إشارة في مكوّنك {#create-a-signal-in-your-component}">
-أضف إشارة `userStatus` إلى صنف المكوّن، وهيّئها بالقيمة `'offline'`.
+<docs-step title="أنشئ signal في الـ component {#create-a-signal-in-your-component}">
+أضف signal باسم `userStatus` إلى صنف (class) الـ component، وهيّئه بالقيمة `'offline'`.
 
 ```ts
 @Component({
@@ -37,9 +37,9 @@ export class App {
 
 </docs-step>
 
-<docs-step title="اعرض قيمة الإشارة في القالب {#display-the-signal-value-in-the-template}">
+<docs-step title="اعرض قيمة الـ signal في الـ template {#display-the-signal-value-in-the-template}">
 حدّث مؤشر الحالة ليعرض حالة المستخدم الحالية عبر:
-1. ربط الإشارة بسمة class باستخدام `[class]="userStatus()"`
+1. عمل binding للـ signal مع سمة (attribute) class باستخدام `[class]="userStatus()"`
 2. عرض نص الحالة باستبدال `???` بـ `{{ userStatus() }}`
 
 ```angular-html
@@ -56,11 +56,11 @@ export class App {
 </div>
 ```
 
-لاحظ كيف نستدعي الإشارة `userStatus()` بالأقواس لقراءة قيمتها.
+لاحظ كيف نستدعي الـ signal `userStatus()` بالأقواس لقراءة قيمته.
 </docs-step>
 
-<docs-step title="أضف دوال لتحديث الإشارة {#add-methods-to-update-the-signal}">
-أضف إلى مكوّنك دوال تغيّر حالة المستخدم باستخدام الدالة `set()`.
+<docs-step title="أضف دوال لتحديث الـ signal {#add-methods-to-update-the-signal}">
+أضف إلى الـ component دوال تغيّر حالة المستخدم باستخدام الدالة `set()`.
 
 ```ts
 goOnline() {
@@ -72,13 +72,13 @@ goOffline() {
 }
 ```
 
-تستبدل الدالة `set()` قيمة الإشارة بالكامل بقيمة جديدة.
+تستبدل الدالة `set()` قيمة الـ signal بالكامل بقيمة جديدة.
 
 </docs-step>
 
 <docs-step title="اربط أزرار التحكم {#wire-up-the-control-buttons}">
-الأزرار موجودة في القالب مسبقًا. اربطها الآن بدوالّك بإضافة:
-1. معالجات النقر باستخدام `(click)`
+الأزرار موجودة في الـ template مسبقًا. اربطها الآن بدوالّك بإضافة:
+1. معالجات النقر (click handler) باستخدام `(click)`
 2. حالات التعطيل باستخدام `[disabled]` عندما يكون المستخدم في تلك الحالة بالفعل
 
 ```html
@@ -103,7 +103,7 @@ toggleStatus() {
 </docs-step>
 
 <docs-step title="أضف معالج زر التبديل {#add-the-toggle-button-handler}">
-زر التبديل موجود في القالب مسبقًا. اربطه بدالتك `toggleStatus()`:
+زر التبديل موجود في الـ template مسبقًا. اربطه بدالتك `toggleStatus()`:
 
 ```html
 <button (click)="toggleStatus()" class="toggle-btn">Toggle Status</button>
@@ -113,6 +113,6 @@ toggleStatus() {
 
 </docs-workflow>
 
-تهانينا! لقد أنشأت إشارتك الأولى وتعلّمت كيف تحدّثها باستخدام الدالتين `set()` و`update()`. تنشئ الدالة `signal()` قيمة تفاعلية يتتبّعها Angular، وعندما تحدّثها تعكس واجهة المستخدم التغييرات تلقائيًا.
+تهانينا! لقد أنشأت أول signal لك وتعلّمت كيف تحدّثه باستخدام الدالتين `set()` و`update()`. تنشئ الدالة `signal()` قيمة تفاعلية يتتبّعها Angular، وعندما تحدّثها تعكس واجهة المستخدم التغييرات تلقائيًا.
 
-في الدرس التالي، ستتعلم [كيفية اشتقاق الحالة من الإشارات باستخدام computed](/tutorials/signals/2-deriving-state-with-computed-signals)!
+في الدرس التالي، ستتعلم [كيفية اشتقاق الحالة من الـ signals باستخدام computed](/tutorials/signals/2-deriving-state-with-computed-signals)!

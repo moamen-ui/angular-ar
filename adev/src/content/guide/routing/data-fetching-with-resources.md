@@ -1,21 +1,21 @@
-# جلب البيانات باستخدام الموارد
+# جلب البيانات باستخدام الـ resources
 
-IMPORTANT: موارد المسارات في [معاينة للمطورين](reference/releases#developer-preview).
+IMPORTANT: الـ route resources في [معاينة للمطورين (developer preview)](reference/releases#developer-preview).
 
-يتكامل الموجِّه (Router) في Angular مع إشارات Angular (signals) عبر إعداد المسار (route) `resources`. ويتيح لك ذلك جلب البيانات بشكل تفاعلي باستخدام واجهات `Resource`.
+يتكامل الـ router في Angular مع الـ signals في Angular عبر إعداد الـ route `resources`. ويتيح لك ذلك جلب البيانات بشكل تفاعلي (reactive) باستخدام الـ APIs الخاصة بـ `Resource`.
 
-## لماذا تستخدم موارد المسارات؟ {#why-use-route-resources}
+## لماذا تستخدم الـ route resources؟ {#why-use-route-resources}
 
-تقدّم موارد المسارات عدة مزايا مقارنةً بـ[محلِّلات البيانات](/guide/routing/data-resolvers) (data resolvers) التقليدية:
+تقدّم الـ route resources عدة مزايا مقارنةً بالـ [data resolvers](/guide/routing/data-resolvers) التقليدية:
 
-- **التنفيذ المتوازي**: تُحمَّل موارد المسارات عبر جميع المسارات المطابقة بالتزامن، لا مسارًا واحدًا في كل مرة.
-- **تحميل البيانات دون حجب**: استخدم `nonBlocking()` لتفعيل المسار فورًا وعرض هياكل التحميل (loading skeletons) أو حالات واجهة المستخدم بينما تُحمَّل البيانات في الخلفية.
-- **إعادة التحميل دون إعادة التنقل**: استدعِ `.reload()` على موارد منفردة أو حدّث معاملات الإشارات لتحديث البيانات دون إعادة تشغيل الحرّاس (guards) أو إعادة مطابقة المسارات.
-- **جلب البيانات التفاعلي**: تتكامل الموارد مباشرةً مع إشارات Angular، فيُعاد تقييمها تلقائيًا عند تغيّر تبعيات الإشارات (dependencies)، وتوفّر إشارات حالة تفاعلية مثل `isLoading()` و`error()`.
+- **التنفيذ المتوازي**: تُحمَّل الـ route resources عبر جميع الـ routes المطابقة في الوقت نفسه (concurrent)، لا route واحدًا في كل مرة.
+- **تحميل البيانات دون حجب**: استخدم `nonBlocking()` لتفعيل الـ route فورًا وعرض هياكل التحميل (loading skeletons) أو حالات (state) واجهة المستخدم بينما تُحمَّل البيانات في الخلفية.
+- **إعادة التحميل دون إعادة التنقل**: استدعِ `.reload()` على resources منفردة أو حدّث معاملات (parameter) الـ signals لتحديث البيانات دون إعادة تشغيل الـ guards أو إعادة مطابقة الـ routes.
+- **جلب البيانات التفاعلي (reactive)**: تتكامل الـ resources مباشرةً مع الـ signals في Angular، فيُعاد تقييمها تلقائيًا عند تغيّر الـ dependencies الخاصة بالـ signals، وتوفّر signals تفاعلية للحالة مثل `isLoading()` و`error()`.
 
-## تفعيل موارد المسارات {#enabling-route-resources}
+## تفعيل الـ route resources {#enabling-route-resources}
 
-لتفعيل موارد المسارات، مرّر `withRouterResources()` إلى إعداد الموجِّه لديك:
+لتفعيل الـ route resources، مرّر `withRouterResources()` إلى إعداد الـ router:
 
 ```ts
 import {provideRouter, withComponentInputBinding, withRouterResources} from '@angular/router';
@@ -26,11 +26,11 @@ bootstrapApplication(App, {
 });
 ```
 
-TIP: فعّل `withComponentInputBinding()` ليتمكن الموجِّه من ربط الموارد المحلولة مباشرةً بمُدخلات المكوّن (component inputs).
+TIP: فعّل `withComponentInputBinding()` ليتمكن الـ router من ربط الـ resources المحلولة مباشرةً بالـ component inputs.
 
-## تعريف موارد المسارات {#defining-route-resources}
+## تعريف الـ route resources {#defining-route-resources}
 
-تعرّف الموارد على المسار باستخدام الدالة `resources`. تعمل هذه الدالة في سياق حقن (injection context)، لذا يمكنك استخدام `inject()` للوصول إلى الخدمات (services) أو عملاء API أو المخازن مباشرةً داخل تعريف المسار.
+تعرّف الـ resources على الـ route باستخدام الدالة `resources`. تعمل هذه الدالة (function) في injection context، لذا يمكنك استخدام `inject()` للوصول إلى الـ services أو عملاء الـ API أو المخازن مباشرةً داخل تعريف الـ route.
 
 ```angular-ts
 import {Component, inject, input, resource} from '@angular/core';
@@ -66,12 +66,12 @@ export class UserProfile {
 
 تتلقى الدالة `resources` كائن `ResourceContext` يوفّر ما يلي:
 
-- إشارات المسار: `params` و`queryParams` و`fragment` و`data`.
-- `resources`: إشارة تحمل الموارد الموروثة من المسارات الأسلاف. راجع [وراثة الموارد](#resource-inheritance).
+- الـ signals الخاصة بالـ route: `params` و`queryParams` و`fragment` و`data`.
+- `resources`: signal يحمل الـ resources الموروثة من الـ routes الأسلاف. راجع [وراثة الـ resources](#resource-inheritance).
 
-### تنفيذات الموارد المدعومة {#supported-resource-implementations}
+### تنفيذات الـ resource المدعومة {#supported-resource-implementations}
 
-يمكن للدالة `resources` أن تُرجع أي تنفيذ لـ `Resource` في Angular، مثل `resource()` أو `rxResource()` أو مورد مخصص.
+يمكن للدالة `resources` أن تُرجع أي تنفيذ لـ `Resource` في Angular، مثل `resource()` أو `rxResource()` أو resource مخصص.
 
 ```ts
 import {Routes} from '@angular/router';
@@ -91,9 +91,9 @@ const routes: Routes = [
 ];
 ```
 
-NOTE: يستخدم `rxResource` الخاصية `stream` بدلًا من `loader` لقبول دالة تُرجع كائنًا قابلًا للمراقبة (observable).
+NOTE: يستخدم `rxResource` الخاصية `stream` بدلًا من `loader` لقبول دالة (function) تُرجع observable.
 
-يمكن أيضًا أن تكون الدالة `resources` من النوع `async` وتُرجع `Promise` إذا كنت تحتاج إلى إجراء إعداد غير متزامن أو استيراد ديناميكي قبل تهيئة الموارد:
+يمكن أيضًا أن تكون الدالة `resources` من النوع `async` وتُرجع `Promise` إذا كنت تحتاج إلى إجراء إعداد غير متزامن (asynchronous) أو استيراد ديناميكي قبل تهيئة الـ resources:
 
 ```ts
 resources: async (ctx) => {
@@ -109,9 +109,9 @@ resources: async (ctx) => {
 },
 ```
 
-## تتبّع التغييرات بدقة باستخدام الإشارات {#fine-grained-change-tracking-with-signals}
+## تتبّع التغييرات بدقة باستخدام الـ signals {#fine-grained-change-tracking-with-signals}
 
-يتتبّع المورد الإشارات التي تقرأها دالته `params`. اقرأ القيمة التي تحتاجها بالضبط حتى لا يعيد المورد الجلب إلا عند تغيّر تلك القيمة:
+يتتبّع الـ resource الـ signals التي تقرأها دالته `params`. اقرأ القيمة التي تحتاجها بالضبط حتى لا يعيد الـ resource الجلب إلا عند تغيّر تلك القيمة:
 
 ```ts
 resources: (ctx) => ({
@@ -123,15 +123,15 @@ resources: (ctx) => ({
 }),
 ```
 
-إن التنقل الذي يغيّر معامل استعلام (query parameter) غير ذي صلة، مثل `?sort=desc` أو `?page=2`، يترك `category` دون تغيير، ولذلك لا يعيد المورد الجلب.
+إن التنقل الذي يغيّر query parameter غير ذي صلة، مثل `?sort=desc` أو `?page=2`، يترك `category` دون تغيير، ولذلك لا يعيد الـ resource الجلب.
 
-TIP: اقرأ خصائص محددة، مثل `ctx.params()['id']`، بدلًا من إرجاع كائن المعاملات بأكمله، مثل `ctx.params()`. ينشئ الموجِّه كائنًا جديدًا في كل تنقل، لذا فإن إرجاع الكائن كاملًا يؤدي إلى إعادة جلب المورد حتى عندما تبقى القيم المنفردة دون تغيير.
+TIP: اقرأ خصائص (property) محددة، مثل `ctx.params()['id']`، بدلًا من إرجاع كائن (object) المعاملات (parameter) بأكمله، مثل `ctx.params()`. ينشئ الـ router كائنًا جديدًا في كل تنقل، لذا فإن إرجاع الكائن كاملًا يؤدي إلى إعادة جلب الـ resource حتى عندما تبقى القيم المنفردة دون تغيير.
 
 ## التنفيذ المتوازي {#parallel-execution}
 
-تُنفَّذ محلِّلات البيانات بالتتابع من المسار الأب إلى المسار الابن. فإذا استغرق محلِّل المسار الأب 200ms، واستغرق محلِّل المسار الابن 300ms، واستغرق محلِّل المسار الحفيد 200ms، فسيكون التنقل محجوبًا لمدة 700ms.
+تُنفَّذ الـ data resolvers بالتتابع من الـ route الأب (parent) إلى الـ route الابن (child). فإذا استغرق الـ resolver الخاص بالـ route الأب 200ms، واستغرق الـ resolver الخاص بالـ route الابن 300ms، واستغرق الـ resolver الخاص بالـ route الحفيد 200ms، فسيكون التنقل محجوبًا لمدة 700ms.
 
-أما موارد المسارات عبر تسلسل المسارات المطابقة فتعمل بالتزامن، لذا يكتمل التنقل نفسه في 300ms، وهو زمن أبطأ مورد. كما يبدأ فورًا، دون انتظار، إعداد الموارد التي تعتمد على بيانات من مسار سلف؛ راجع [ربط مورد بمورد سلف](#chaining-a-resource-off-an-ancestor-resource).
+أما الـ route resources عبر تسلسل الـ routes المطابقة فتعمل في الوقت نفسه (concurrent)، لذا يكتمل التنقل نفسه في 300ms، وهو زمن أبطأ resource. كما يبدأ فورًا، دون انتظار، إعداد الـ resources التي تعتمد على بيانات من route سلف؛ راجع [ربط resource بـ resource سلف](#chaining-a-resource-off-an-ancestor-resource).
 
 ```mermaid
 ---
@@ -163,20 +163,20 @@ gantt
     Route activates    : milestone, 300, 300
 ```
 
-## وراثة الموارد {#resource-inheritance}
+## وراثة الـ resources {#resource-inheritance}
 
-يرث كل مسار موارد المسارات الأسلاف. ويتيح Angular تلك الموارد الموروثة بصيغتين:
+يرث كل route الـ resources الخاصة بالـ routes الأسلاف. ويتيح Angular تلك الـ resources الموروثة بصيغتين:
 
 | API                                                               | يحتوي على                                        | السلوك                                                                                          | استخدمه من أجل                                                     |
 | :---------------------------------------------------------------- | :----------------------------------------------- | :---------------------------------------------------------------------------------------------- | :----------------------------------------------------------------- |
-| `ctx.resources()` داخل دالة `resources`                           | موارد الأسلاف فقط                                | الموارد الخام التي تُرجعها دوال `resources` الخاصة بالأسلاف. حالتها آنية دائمًا.               | ربط مورد بمورد سلف                                                 |
-| `ActivatedRoute.resources` و`ActivatedRouteSnapshot.resources`    | موارد المسار نفسه وموارد الأسلاف                 | موارد للقراءة فقط يديرها الموجِّه. تتجمد حالتها أثناء وجود تنقل معلّق.                          | قراءة البيانات أو استدعاء `reload()` من مكوّن أو موجّه أو حارس      |
+| `ctx.resources()` داخل دالة `resources`                           | resources الأسلاف فقط                            | الـ resources الخام التي تُرجعها دوال `resources` الخاصة بالأسلاف. حالتها (state) آنية دائمًا.  | ربط resource بـ resource سلف                                       |
+| `ActivatedRoute.resources` و`ActivatedRouteSnapshot.resources`    | الـ resources الخاصة بالـ route نفسه والـ resources الخاصة بالأسلاف | resources للقراءة فقط يديرها الـ router. تتجمد حالتها أثناء وجود تنقل معلّق.             | قراءة البيانات أو استدعاء `reload()` من component أو directive أو guard |
 
-إذا عرّف مسار موردًا بالاسم نفسه لمورد سلف، فإن مورد المسار نفسه يحجب المورد الموروث.
+إذا عرّف أحد الـ routes resource بالاسم نفسه لـ resource سلف، فإن الـ resource الخاص بذلك الـ route يحجب الـ resource الموروث.
 
-### ربط الموارد الموروثة بمُدخلات المكوّن {#binding-inherited-resources-to-component-inputs}
+### ربط الـ resources الموروثة بالـ component inputs {#binding-inherited-resources-to-component-inputs}
 
-مع `withComponentInputBinding()`، يربط الموجِّه كلًا من الموارد الموروثة وموارد المسار نفسه بمُدخلات المكوّن المطابقة:
+مع `withComponentInputBinding()`، يربط الـ router كلًا من الـ resources الموروثة والـ resources الخاصة بالـ route نفسه بالـ component inputs المطابقة:
 
 ```angular-ts
 import {Component, input, resource} from '@angular/core';
@@ -231,11 +231,11 @@ export class TaskDetail {
 }
 ```
 
-NOTE: عندما يربط الموجِّه حالة المسار بمُدخلات المكوّن، تكون لأسماء الموارد الأولوية على `data` الخاصة بالمسار (بما في ذلك القيم المحلولة) ومعاملات المسار ومعاملات الاستعلام.
+NOTE: عندما يربط الـ router حالة (state) الـ route بالـ component inputs، تكون لأسماء الـ resources الأولوية على `data` الخاصة بالـ route (بما في ذلك القيم المحلولة) وعلى الـ path parameters والـ query parameters.
 
-### ربط مورد بمورد سلف {#chaining-a-resource-off-an-ancestor-resource}
+### ربط resource بـ resource سلف {#chaining-a-resource-off-an-ancestor-resource}
 
-كثيرًا ما يحتاج المسار الابن إلى بيانات من مسار سلف قبل أن يتمكن من تحميل بياناته. وبدلًا من انتظار انتهاء تحميل المسار السلف، اربط دالة `params` الخاصة بالابن بالمورد السلف باستخدام [`chain()`](/guide/signals/resource#chaining-resources). يمرّر Angular كائن سياق يحتوي على `chain` إلى كل دالة `params`:
+كثيرًا ما يحتاج الـ route الابن (child) إلى بيانات من route سلف قبل أن يتمكن من تحميل بياناته. وبدلًا من انتظار انتهاء تحميل الـ route السلف، اربط دالة `params` الخاصة بالابن بالـ resource السلف باستخدام [`chain()`](/guide/signals/resource#chaining-resources). يمرّر Angular كائن (object) سياق يحتوي على `chain` إلى كل دالة `params`:
 
 ```ts
 import {Resource, resource} from '@angular/core';
@@ -272,19 +272,19 @@ const routes: Routes = [
 ];
 ```
 
-IMPORTANT: لا تفكّك `ctx.resources()` أو تستدعِه مباشرةً في جسم الدالة `resources` الخارجية (مثلًا `const {user} = ctx.resources()`). فلأن المسارات الأسلاف تُهيَّأ بالتوازي ويمكنها أن تفعل ذلك بشكل غير متزامن، لا تكون موارد الأسلاف متاحة أثناء إعداد المسار. ويؤدي استدعاء `ctx.resources()` بشكل متزامن خارج سياق تفاعلي (reactive) إلى رمي خطأ وفشل التنقل. اقرأ `ctx.resources()` دائمًا بشكل تفاعلي داخل دالة `params` الخاصة بالمورد.
+IMPORTANT: لا تفكّك `ctx.resources()` أو تستدعِه مباشرةً في جسم الدالة `resources` الخارجية (مثلًا `const {user} = ctx.resources()`). فلأن الـ routes الأسلاف تُهيَّأ بالتوازي ويمكنها أن تفعل ذلك بشكل غير متزامن (asynchronous)، لا تكون الـ resources الأسلاف متاحة أثناء إعداد الـ route. ويؤدي استدعاء `ctx.resources()` بشكل متزامن (synchronous) خارج سياق تفاعلي (reactive context) إلى رمي خطأ وفشل التنقل. اقرأ `ctx.resources()` دائمًا بشكل تفاعلي داخل دالة `params` الخاصة بالـ resource.
 
-NOTE: لأن نوع `ctx.resources()` هو سجلّ من `Resource<unknown>`، حوّل نوع المورد الموروث إلى نوع قيمته (مثل `as Resource<User>`) عند قراءته.
+NOTE: لأن نوع (type) `ctx.resources()` هو سجلّ من `Resource<unknown>`، حوّل نوع الـ resource الموروث إلى نوع قيمته (مثل `as Resource<User>`) عند قراءته.
 
-تنقل `chain()` أيضًا حالة المورد السلف. فإذا حدث خطأ في السلف، حدث خطأ في المورد المرتبط من النوع `ResourceDependencyError`، ويلغي الموجِّه التنقل إذا كان ذلك المورد المرتبط حاجبًا. وإذا كان السلف في حالة `idle`، أصبح المورد المرتبط `idle`.
+تنقل `chain()` أيضًا حالة (state) الـ resource السلف. فإذا حدث خطأ في السلف، حدث خطأ في الـ resource المرتبط من النوع `ResourceDependencyError`، ويلغي الـ router التنقل إذا كان ذلك الـ resource المرتبط حاجبًا. وإذا كان السلف في حالة `idle`، أصبح الـ resource المرتبط `idle`.
 
-## الموارد الحاجبة وغير الحاجبة {#blocking-and-non-blocking-resources}
+## الـ resources الحاجبة وغير الحاجبة {#blocking-and-non-blocking-resources}
 
-افتراضيًا، يكون كل مورد تُرجعه `resources` حاجبًا: إذ ينتظر الموجِّه حتى تُحمَّل البيانات بالكامل قبل تفعيل المسار والمكوّن.
+افتراضيًا، يكون كل resource تُرجعه `resources` حاجبًا: إذ ينتظر الـ router حتى تُحمَّل البيانات بالكامل قبل تفعيل الـ route والـ component.
 
-بالنسبة إلى المورد الحاجب، يربط الموجِّه القيمة المحلولة بمُدخل المكوّن، لذا يكون نوع المُدخل `T` بدلًا من `Resource<T>`. ولا يرى المكوّن حالة `loading` أبدًا لأن الموجِّه يحجب التنقل حتى يُحمَّل المورد، ولا يرى حالة `error` أبدًا لأن الموجِّه يلغي التنقل عند حدوث خطأ في المورد.
+بالنسبة إلى الـ resource الحاجب، يربط الـ router القيمة المحلولة بالـ input الخاص بالـ component، لذا يكون نوع (type) الـ input هو `T` بدلًا من `Resource<T>`. ولا يرى الـ component حالة `loading` أبدًا لأن الـ router يحجب التنقل حتى يُحمَّل الـ resource، ولا يرى حالة `error` أبدًا لأن الـ router يلغي التنقل عند حدوث خطأ في الـ resource.
 
-وللتعامل مع حالات التحميل في واجهة المستخدم بدلًا من ذلك، غلّف المورد بـ `nonBlocking()`. يفعّل الموجِّه المكوّن فورًا ويربط كائن `Resource<T>` كاملًا بمُدخل المكوّن، مما يتيح لك الوصول إلى `isLoading()` و`error()` وغيرها من إشارات المورد.
+وللتعامل مع حالات التحميل (state) في واجهة المستخدم بدلًا من ذلك، غلّف الـ resource بـ `nonBlocking()`. يفعّل الـ router الـ component فورًا ويربط كائن `Resource<T>` كاملًا بالـ input الخاص بالـ component، مما يتيح لك الوصول إلى `isLoading()` و`error()` وغيرها من الـ resource signals.
 
 ```angular-ts
 import {Component, input, Resource, resource} from '@angular/core';
@@ -320,11 +320,11 @@ export class Reports {
 }
 ```
 
-NOTE: إذا حدث خطأ في مورد حاجب، يلغي الموجِّه التنقل ويصدر حدث `NavigationError`. أما المورد المغلَّف بـ `nonBlocking()` فيُكمل التنقل ويُظهر الفشل عبر إشارته `error()`.
+NOTE: إذا حدث خطأ في resource حاجب، يلغي الـ router التنقل ويصدر الحدث `NavigationError`. أما الـ resource المغلَّف بـ `nonBlocking()` فيُكمل التنقل ويُظهر الفشل عبر الـ signal `error()` الخاص به.
 
-### إعادة التوجيه من مورد {#redirecting-from-a-resource}
+### الـ redirect من resource {#redirecting-from-a-resource}
 
-إذا احتاج مورد حاجب إلى إعادة توجيه المستخدم (مثلًا عند عدم العثور على عنصر)، فارمِ `RedirectCommand` داخل محمِّل المورد (loader). يلغي الموجِّه التنقل الحالي ويعيد التوجيه إلى عنوان URL المحدد:
+إذا احتاج resource حاجب إلى عمل redirect للمستخدم (مثلًا عند عدم العثور على عنصر)، فارمِ `RedirectCommand` داخل محمِّل الـ resource (loader). يلغي الـ router التنقل الحالي ويعمل redirect إلى عنوان URL المحدد:
 
 ```ts
 import {inject, resource} from '@angular/core';
@@ -354,16 +354,16 @@ const routes: Routes = [
 ];
 ```
 
-## إعادة تحميل الموارد دون إعادة التنقل {#reloading-resources-without-renavigation}
+## إعادة تحميل الـ resources دون إعادة التنقل {#reloading-resources-without-renavigation}
 
-مع محلِّلات البيانات، تتطلب إعادة جلب البيانات تنقلًا بين المسارات (مثلًا التنقل باستخدام `onSameUrlNavigation: 'reload'`)، وهو ما يعيد مطابقة المسارات ويعيد تشغيل الحرّاس والمحلِّلات.
+مع الـ data resolvers، تتطلب إعادة جلب البيانات تنقلًا بين الـ routes (مثلًا التنقل باستخدام `onSameUrlNavigation: 'reload'`)، وهو ما يعيد مطابقة الـ routes ويعيد تشغيل الـ guards والـ resolvers.
 
-تدعم موارد المسارات طريقتين لتحديث البيانات في مكانها:
+تدعم الـ route resources طريقتين لتحديث البيانات في مكانها:
 
-1. **إعادة التحميل برمجيًا**: استدعِ `.reload()` على نسخة (instance) `Resource`.
-2. **إعادة التحميل التفاعلية**: حدّث إشارة تقرأها دالة `params` الخاصة بالمورد، مثل إشارة مرشّح التطبيق أو حالته، مما يعيد تشغيل المحمِّل.
+1. **إعادة التحميل برمجيًا**: استدعِ `.reload()` على نسخة `Resource`.
+2. **إعادة التحميل التفاعلية (reactive)**: حدّث signal تقرأه دالة `params` الخاصة بالـ resource، مثل signal مرشّح التطبيق أو حالته (state)، مما يعيد تشغيل المحمِّل.
 
-لأن الموجِّه لا يربط بمُدخل المكوّن سوى قيمة المورد الحاجب، اقرأ نسخة `Resource` من `ActivatedRoute` أو `ActivatedRouteSnapshot` عندما تحتاج إلى استدعاء `.reload()` أو فحص إشارات الحالة:
+لأن الـ router لا يربط بالـ input الخاص بالـ component سوى قيمة الـ resource الحاجب، اقرأ نسخة `Resource` من `ActivatedRoute` أو `ActivatedRouteSnapshot` عندما تحتاج إلى استدعاء `.reload()` أو فحص signals الحالة:
 
 ```angular-ts
 import {Component, inject, input} from '@angular/core';
@@ -388,18 +388,18 @@ export class UserProfile {
 
 ## الحالات الانتقالية أثناء التنقلات المعلّقة {#transitional-states-during-pending-navigations}
 
-أثناء وجود تنقل معلّق، يجمّد الموجِّه الموارد التي يتيحها على `ActivatedRoute`، مما يخفي حالتي `loading` و`reloading` الوسيطتين.
+أثناء وجود تنقل معلّق، يجمّد الـ router الـ resources التي يتيحها على `ActivatedRoute`، مما يخفي حالتي `loading` و`reloading` الوسيطتين.
 
-إذا انتقلت من `/user/1` إلى `/user/2` وأعاد الموجِّه استخدام المكوّن `UserProfile`، فسيستمر المكوّن في عرض البيانات من `/user/1` إلى أن تجهز بيانات `/user/2`. ثم يلغي الموجِّه تجميد الموارد وتنتقل واجهة المستخدم مباشرةً إلى البيانات الجديدة دون وميض تحميل.
+إذا انتقلت من `/user/1` إلى `/user/2` وأعاد الـ router استخدام الـ component `UserProfile`، فسيستمر الـ component في عرض البيانات من `/user/1` إلى أن تجهز بيانات `/user/2`. ثم يلغي الـ router تجميد الـ resources وتنتقل واجهة المستخدم مباشرةً إلى البيانات الجديدة دون وميض تحميل.
 
-يتيح الموجِّه هذه الموارد للقراءة فقط، حتى عندما تُرجع الدالة `resources` موردًا قابلًا للكتابة مثل `resource()`. يمكنك قراءة إشارات المورد واستدعاء `reload()`، لكن لا يمكنك استدعاء `set()` أو `update()`. ويُرجع استدعاء `reload()` أثناء تنقل نشط أو أثناء الاستعادة بالتراجع القيمة `false` حتى لا يقاطع تتبّع الموجِّه للانتقال.
+يتيح الـ router هذه الـ resources للقراءة فقط، حتى عندما تُرجع الدالة `resources` resource قابلًا للكتابة مثل `resource()`. يمكنك قراءة signals الـ resource واستدعاء `reload()`، لكن لا يمكنك استدعاء `set()` أو `update()`. ويُرجع استدعاء `reload()` أثناء تنقل نشط أو أثناء الاستعادة بالتراجع القيمة `false` حتى لا يقاطع تتبّع الـ router للانتقال.
 
-NOTE: لا ينطبق التجميد إلا على الموارد التي يتيحها الموجِّه على `ActivatedRoute`. أما الموارد الخام المتاحة عبر `ctx.resources()` فتعرض دائمًا حالتها الآنية، وهذا ما يتيح للمورد المرتبط أن يتفاعل مع مورد سلف أثناء التنقل.
+NOTE: لا ينطبق التجميد إلا على الـ resources التي يتيحها الـ router على `ActivatedRoute`. أما الـ resources الخام المتاحة عبر `ctx.resources()` فتعرض دائمًا حالتها (state) الآنية، وهذا ما يتيح للـ resource المرتبط أن يتفاعل مع resource سلف أثناء التنقل.
 
 ### الاستعادة بالتراجع عند الإلغاء {#rollback-recovery-on-cancellation}
 
-إذا أُلغي تنقل (مثلًا بواسطة حارس)، يعيد الموجِّه شجرة الحالة إلى حالتها السابقة. وقد يؤدي هذا التراجع إلى عودة تبعيات إشارات المورد، مثل معاملات المسار، إلى قيمها السابقة.
+إذا أُلغي تنقل (مثلًا بواسطة guard)، يعيد الـ router شجرة (tree) الحالة (state) إلى حالتها السابقة. وقد يؤدي هذا التراجع إلى عودة الـ dependencies الخاصة بـ signals الـ resource، مثل الـ route parameters، إلى قيمها السابقة.
 
-ولأن المعاملات عادت إلى ما كانت عليه، فقد يبدأ المورد تلقائيًا تحميلًا جديدًا لجلب بيانات المعاملات القديمة. ولمنع وميض حالة التحميل لبيانات كانت ظاهرة بالفعل، يحتفظ الموجِّه بلقطة المورد السابقة في واجهة المستخدم إلى أن يستقر المورد في الحالة المتراجَع إليها.
+ولأن الـ route parameters عادت إلى ما كانت عليه، فقد يُطلق الـ resource تلقائيًا تحميلًا جديدًا لجلب بيانات الـ route parameters القديمة. ولمنع وميض حالة التحميل لبيانات كانت ظاهرة بالفعل، يحتفظ الـ router بلقطة الـ resource السابقة في واجهة المستخدم إلى أن يستقر الـ resource في الحالة المتراجَع إليها.
 
-TIP: مرّر `abortSignal` الذي يوفّره محمِّل المورد إلى استدعاءاتك غير المتزامنة (مثل `fetch`). وعندما يتراجع الموجِّه عن المعاملات أو يحلّ تنقل محلّ آخر، يُلغى الطلب المعلّق بشكل نظيف: `loader: ({params: id, abortSignal}) => fetchUser(id, {signal: abortSignal})`.
+TIP: مرّر `abortSignal` الذي يوفّره محمِّل الـ resource إلى استدعاءاتك غير المتزامنة (asynchronous) مثل `fetch`. وعندما يتراجع الـ router عن الـ route parameters أو يحلّ تنقل محلّ آخر، يُلغى الطلب (request) المعلّق بشكل نظيف: `loader: ({params: id, abortSignal}) => fetchUser(id, {signal: abortSignal})`.

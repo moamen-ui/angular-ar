@@ -1,12 +1,12 @@
-# اختبار موجّهات السمة
+# اختبار الـ attribute directives
 
-يعدّل _موجّه السمة_ (attribute directive) سلوك عنصر أو مكوّن أو موجّه (directive) آخر.
-ويعكس اسمه الطريقة التي يُطبَّق بها الموجّه: كسمة (attribute) على العنصر المضيف (host element).
+يعدّل الـ _attribute directive_ سلوك عنصر (element) أو component أو directive آخر.
+ويعكس اسمه الطريقة التي يُطبَّق بها الـ directive: كسمة (attribute) على الـ host element.
 
-## اختبار الموجّه `Highlight` {#testing-the-highlight-directive}
+## اختبار الـ directive `Highlight` {#testing-the-highlight-directive}
 
-يضبط الموجّه `Highlight` في التطبيق النموذجي لون خلفية العنصر بناءً على لون مربوط بالبيانات أو على لون افتراضي \(lightgray\).
-كما يضبط خاصية مخصصة للعنصر \(`customProperty`\) على `true` دون سبب سوى إظهار أنه يستطيع ذلك.
+يضبط الـ directive `Highlight` في التطبيق النموذجي لون خلفية العنصر (element) بناءً على لون مربوط بالبيانات أو على لون افتراضي \(lightgray\).
+كما يضبط خاصية (property) مخصصة للعنصر \(`customProperty`\) على `true` دون سبب سوى إظهار أنه يستطيع ذلك.
 
 ```ts
 import {Directive, inject, input} from '@angular/core';
@@ -28,7 +28,7 @@ export class Highlight {
 }
 ```
 
-وهو مستخدم في أنحاء التطبيق، وربما يظهر استخدامه بأبسط صورة في المكوّن (component) `About`:
+وهو مستخدم في أنحاء التطبيق، وربما يظهر استخدامه بأبسط صورة في الـ component `About`:
 
 ```ts
 @Component({
@@ -42,7 +42,7 @@ export class Highlight {
 export class About {}
 ```
 
-لا يتطلب اختبار الاستخدام المحدد للموجّه `Highlight` داخل المكوّن `About` سوى الأساليب المستعرضة في قسم ["اختبارات المكوّنات المتداخلة"](guide/testing/components-scenarios#nested-component-tests) من [سيناريوهات اختبار المكوّنات](guide/testing/components-scenarios).
+لا يتطلب اختبار الاستخدام المحدد للـ directive `Highlight` داخل الـ component `About` سوى الأساليب المستعرضة في قسم ["اختبارات الـ components المتداخلة"](guide/testing/components-scenarios#nested-component-tests) من [سيناريوهات اختبار الـ components](guide/testing/components-scenarios).
 
 ```ts
 let fixture: ComponentFixture<About>;
@@ -63,13 +63,13 @@ it('should have skyblue <h2>', () => {
 });
 ```
 
-غير أن اختبار حالة استخدام واحدة لا يستكشف على الأرجح كامل قدرات الموجّه.
-أما البحث عن جميع المكوّنات التي تستخدم الموجّه واختبارها فعمل مضنٍ وهش، ومن المستبعد بالقدر نفسه تقريبًا أن يوفّر تغطية كاملة.
+غير أن اختبار حالة استخدام واحدة لا يستكشف على الأرجح كامل قدرات الـ directive.
+أما البحث عن جميع الـ components التي تستخدم الـ directive واختبارها فعمل مضنٍ وهش، ومن المستبعد بالقدر نفسه تقريبًا أن يوفّر تغطية كاملة.
 
-قد تفيد _اختبارات الصنف وحده_، لكن موجّهات السمة مثل هذا الموجّه تميل إلى التعامل مع DOM.
-واختبارات الوحدة المعزولة لا تمسّ DOM، ولذلك لا تبعث على الثقة في فاعلية الموجّه.
+قد تفيد _اختبارات الصنف (class) وحده_، لكن الـ attribute directives مثل هذا الـ directive تميل إلى التعامل مع الـ DOM.
+واختبارات الوحدة (unit test) المعزولة لا تمسّ الـ DOM، ولذلك لا تبعث على الثقة في فاعلية الـ directive.
 
-والحل الأفضل هو إنشاء مكوّن اختبار مصطنع يعرض جميع طرق تطبيق الموجّه.
+والحل الأفضل هو إنشاء component اختبار مصطنع يعرض جميع طرق تطبيق الـ directive.
 
 ```angular-ts
 @Component({
@@ -86,10 +86,10 @@ class Test {}
 
 <img alt="اختبار HighlightDirective أثناء العمل" src="assets/images/guide/testing/highlight-directive-spec.png">
 
-HELPFUL: تربط حالة `<input>` الموجّه `Highlight` باسم قيمة لون مكتوبة في مربع الإدخال.
+HELPFUL: تربط حالة `<input>` الـ directive `Highlight` باسم قيمة لون مكتوبة في مربع الإدخال.
 والقيمة الأولية هي الكلمة "cyan"، ولذلك ينبغي أن تكون هي لون خلفية مربع الإدخال.
 
-وهذه بعض اختبارات هذا المكوّن:
+وهذه بعض اختبارات هذا الـ component:
 
 ```ts
 let fixture: ComponentFixture<Test>;
@@ -143,22 +143,22 @@ it('bare <h2> should not have a backgroundColor', () => {
 
 وهناك بعض الأساليب الجديرة بالملاحظة:
 
-- المُسنَد `By.directive` طريقة ممتازة للحصول على العناصر التي تحمل هذا الموجّه _حين تكون أنواع تلك العناصر مجهولة_
-- يساعد [الصنف الزائف `:not`](https://developer.mozilla.org/docs/Web/CSS/:not) في `By.css('h2:not([highlight])')` على إيجاد عناصر `<h2>` التي _لا_ تحمل الموجّه.
-  أما `By.css('*:not([highlight])')` فيجد _أي_ عنصر لا يحمل الموجّه.
+- المُسنَد `By.directive` طريقة ممتازة للحصول على العناصر التي تحمل هذا الـ directive _حين تكون أنواع تلك العناصر مجهولة_
+- يساعد [الصنف الزائف `:not`](https://developer.mozilla.org/docs/Web/CSS/:not) في `By.css('h2:not([highlight])')` على إيجاد عناصر `<h2>` التي _لا_ تحمل الـ directive.
+  أما `By.css('*:not([highlight])')` فيجد _أي_ عنصر لا يحمل الـ directive.
 
 - تتيح `DebugElement.styles` الوصول إلى أنماط العنصر حتى في غياب متصفح حقيقي، بفضل التجريد الذي يوفّره `DebugElement`.
   لكن لا تتردد في استغلال `nativeElement` حين يبدو ذلك أسهل أو أوضح من التجريد.
 
-- يضيف Angular الموجّه إلى حاقن (injector) العنصر الذي يُطبَّق عليه.
-  ويستخدم اختبار اللون الافتراضي حاقن العنصر `<h2>` الثاني للحصول على نسخة (instance) `Highlight` الخاصة به وعلى `defaultColor` فيها.
+- يضيف Angular الـ directive إلى الـ injector الخاص بالعنصر الذي يُطبَّق عليه.
+  ويستخدم اختبار اللون الافتراضي الـ injector الخاص بالعنصر `<h2>` الثاني للحصول على نسخة `Highlight` الخاصة به وعلى `defaultColor` فيها.
 
-- تتيح `DebugElement.properties` الوصول إلى الخاصية المخصصة المصطنعة التي يضبطها الموجّه
+- تتيح `DebugElement.properties` الوصول إلى الخاصية المخصصة المصطنعة التي يضبطها الـ directive
 
-## اختبار موجّه بمعزل عن غيره {#testing-a-directive-in-isolation}
+## اختبار directive بمعزل عن غيره {#testing-a-directive-in-isolation}
 
-يمكن إنشاء موجّه بمفرده باستخدام `TestBed.createDirective()`، وهي تعيد `DirectiveFixture`. وبدلًا من ذلك يمكنك عرضه عبر قالب (template) أحد المكوّنات.
-ويمكن اختبار الموجّه `Highlight` بهذه الطريقة، باستخدام مُدخل (input) مكوّن اختبار محلي للتحكم في الموجّه.
+يمكن إنشاء directive بمفرده باستخدام `TestBed.createDirective()`، وهي تعيد `DirectiveFixture`. وبدلًا من ذلك يمكنك عرضه عبر الـ template الخاص بأحد الـ components.
+ويمكن اختبار الـ directive `Highlight` بهذه الطريقة، باستخدام الـ input في component اختبار محلي للتحكم في الـ directive.
 
 ```ts
 @Component({

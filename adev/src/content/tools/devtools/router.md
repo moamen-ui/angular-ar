@@ -1,30 +1,30 @@
-# فحص شجرة الموجِّه (Router)
+# فحص شجرة الـ router
 
-يتيح لك تبويب **Router Tree** عرض شجرة التوجيه في تطبيقك بصريًا. يمكنك استكشاف كيفية تداخل المسارات وعرض تفاصيل مسارات معينة.
+يتيح لك تبويب **Router Tree** عرض شجرة الـ routing في تطبيقك بصريًا. يمكنك استكشاف كيفية تداخل الـ routes وعرض تفاصيل routes معينة.
 
-<img src="assets/images/guide/devtools/router-tree.png" alt="لقطة شاشة لتبويب 'Router Tree' في Angular DevTools تعرض شجرة من المسارات المهيأة. المسارات النشطة مبرزة بالأخضر، وغير النشطة بالأبيض.">
+<img src="assets/images/guide/devtools/router-tree.png" alt="لقطة شاشة لتبويب 'Router Tree' في Angular DevTools تعرض شجرة من الـ routes المهيأة. الـ routes النشطة مبرزة بالأخضر، وغير النشطة بالأبيض.">
 
-### عرض تفاصيل المسار {#view-route-details}
+### عرض تفاصيل الـ route {#view-route-details}
 
-عند تحديد مسار معين في الشجرة، يعرض Angular DevTools خصائصه في الشريط الجانبي على اليمين. تشمل هذه المعلومات:
+عند تحديد route معين في الشجرة، يعرض Angular DevTools خصائصه (property) في الشريط الجانبي على اليمين. تشمل هذه المعلومات:
 
-- **Path**: مسار URL للمسار (route). إذا كان المسار يستخدم مطابِق URL مخصصًا، يعرض DevTools قيمة **Matcher** بدلًا منه.
-- **Component**: المكوّن (component) المعروض لهذا المسار. إذا كان المسار إعادة توجيه، يعرض DevTools هدف **Redirect to** بدلًا منه.
+- **Path**: مسار URL للـ route. إذا كان الـ route يستخدم مطابِق URL مخصصًا، يعرض DevTools قيمة **Matcher** بدلًا منه.
+- **Component**: الـ component المعروض لهذا الـ route. إذا كان الـ route من نوع redirect، يعرض DevTools هدف **Redirect to** بدلًا منه.
 - **Path Match**: استراتيجية مطابقة المسار (`prefix` أو `full`)، إن كانت مهيأة.
-- **Data**: البيانات الثابتة المرتبطة بالمسار، وتُعرض على شكل شجرة JSON.
-- **Resolvers**: محلِّلات (resolvers) المسار، وتُعرض على شكل أزواج مفتاح وقيمة.
-- **Guards**: أي حرّاس (guards) مهيّئين على المسار، مجمَّعين حسب النوع — `canActivate` و`canActivateChild` و`canDeactivate` و`canMatch`.
-- **Providers**: المزوّدون على مستوى المسار، إن كانوا مهيّئين.
-- **Title**: عنوان المسار، إن كان مهيأً.
-- **RunGuardsAndResolvers**: استراتيجية إعادة تشغيل الحرّاس والمحلِّلات، إن كانت مهيأة.
-- **Active**: ما إذا كان هذا المسار نشطًا حاليًا.
-- **Auxiliary**: يشير إلى ما إذا كان المسار مسارًا مساعدًا (مثلًا في منفذ (outlet) مسمّى).
-- **Lazy**: يشير إلى ما إذا كان المسار يُحمَّل تحميلًا كسولًا (lazy loading).
+- **Data**: البيانات الثابتة المرتبطة بالـ route، وتُعرض على شكل شجرة JSON.
+- **Resolvers**: الـ resolvers الخاصة بالـ route، وتُعرض على شكل أزواج مفتاح وقيمة.
+- **Guards**: أي guards مهيأة على الـ route، مجمَّعة حسب النوع — `canActivate` و`canActivateChild` و`canDeactivate` و`canMatch`.
+- **Providers**: الـ providers على مستوى الـ route، إن كانت مهيأة.
+- **Title**: عنوان الـ route، إن كان مهيأً.
+- **RunGuardsAndResolvers**: استراتيجية إعادة تشغيل الـ guards والـ resolvers، إن كانت مهيأة.
+- **Active**: ما إذا كان هذا الـ route نشطًا حاليًا.
+- **Auxiliary**: يشير إلى ما إذا كان الـ route مساعدًا (مثلًا في outlet مسمّى).
+- **Lazy**: يشير إلى ما إذا كان الـ route يُحمَّل بأسلوب lazy.
 
-NOTE: لا تظهر خصائص مثل Path Match وData وResolvers وGuards وProviders وTitle وRunGuardsAndResolvers في الشريط الجانبي إلا عند تهيئتها على المسار المحدد.
+NOTE: لا تظهر خصائص مثل Path Match وData وResolvers وGuards وProviders وTitle وRunGuardsAndResolvers في الشريط الجانبي إلا عند تهيئتها على الـ route المحدد.
 
-### الانتقال إلى مسار معين {#navigate-to-a-specific-route}
+### الانتقال إلى route معين {#navigate-to-a-specific-route}
 
-يمكنك بسهولة بدء التنقل من DevTools مباشرةً. أثناء فحص تفاصيل مسار في الشريط الجانبي الأيمن، انقر على أيقونة **Navigate** بجوار نص المسار. فيؤدي ذلك إلى انتقال الموجِّه في Angular إلى ذلك الـ URL في تطبيقك.
+يمكنك بسهولة بدء التنقل من DevTools مباشرةً. أثناء فحص تفاصيل route في الشريط الجانبي الأيمن، انقر على أيقونة **Navigate** بجوار نص المسار. فيؤدي ذلك إلى انتقال الـ router في Angular إلى ذلك الـ URL في تطبيقك.
 
 <img src="assets/images/guide/devtools/router-tree-navigate.png" alt="لقطة شاشة تعرض تلميح 'Navigate to' على نص مسار URL في الشريط الجانبي 'Routes Details'.">

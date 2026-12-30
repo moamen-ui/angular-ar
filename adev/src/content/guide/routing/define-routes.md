@@ -1,12 +1,12 @@
-# تعريف المسارات
+# تعريف الـ routes
 
-تُعد المسارات (routes) اللبنات الأساسية للتنقل داخل تطبيق Angular.
+تُعد الـ routes اللبنات الأساسية للتنقل داخل تطبيق Angular.
 
-## ما المسارات؟ {#what-are-routes}
+## ما الـ routes؟ {#what-are-routes}
 
-في Angular، **المسار** كائن يحدد المكوّن (component) الذي ينبغي عرضه لمسار URL أو نمط معين، بالإضافة إلى خيارات إعداد أخرى تتعلق بما يحدث عندما ينتقل المستخدم إلى ذلك العنوان.
+في Angular، **الـ route** كائن (object) يحدد الـ component الذي ينبغي عرضه لمسار URL أو نمط معين، بالإضافة إلى خيارات إعداد أخرى تتعلق بما يحدث عندما ينتقل المستخدم إلى ذلك العنوان.
 
-إليك مثالًا أساسيًا على مسار:
+إليك مثالًا أساسيًا على route:
 
 ```ts
 import {AdminPage} from './app-admin';
@@ -17,13 +17,13 @@ const adminPage = {
 };
 ```
 
-في هذا المسار، عندما يزور المستخدم المسار `/admin`، سيعرض التطبيق المكوّن `AdminPage`.
+في هذا الـ route، عندما يزور المستخدم المسار `/admin`، سيعرض التطبيق الـ component `AdminPage`.
 
-### إدارة المسارات في تطبيقك {#managing-routes-in-your-application}
+### إدارة الـ routes في تطبيقك {#managing-routes-in-your-application}
 
-تعرّف معظم المشاريع المسارات في ملف منفصل يتضمن اسمه `routes`.
+تعرّف معظم المشاريع الـ routes في ملف منفصل يتضمن اسمه `routes`.
 
-تبدو مجموعة المسارات هكذا:
+تبدو مجموعة (collection) من الـ routes هكذا:
 
 ```ts
 import {Routes} from '@angular/router';
@@ -42,13 +42,13 @@ export const routes: Routes = [
 ];
 ```
 
-TIP: إذا أنشأت مشروعًا باستخدام Angular CLI، فإن مساراتك معرّفة في `src/app/app.routes.ts`.
+TIP: إذا أنشأت مشروعًا باستخدام Angular CLI، فإن الـ routes معرّفة في `src/app/app.routes.ts`.
 
-### إضافة الموجِّه إلى تطبيقك {#adding-the-router-to-your-application}
+### إضافة الـ router إلى تطبيقك {#adding-the-router-to-your-application}
 
-عند إقلاع تطبيق Angular دون استخدام Angular CLI، يمكنك تمرير كائن إعداد يتضمن مصفوفة `providers`.
+عند عمل bootstrap لتطبيق Angular دون استخدام Angular CLI، يمكنك تمرير كائن (object) إعداد يتضمن مصفوفة `providers`.
 
-داخل مصفوفة `providers`، يمكنك إضافة موجِّه Angular (Router) إلى تطبيقك بإضافة استدعاء للدالة `provideRouter` مع مساراتك.
+داخل مصفوفة `providers`، يمكنك إضافة الـ router في Angular إلى تطبيقك بإضافة استدعاء للدالة `provideRouter` مع الـ routes.
 
 ```ts
 import {ApplicationConfig} from '@angular/core';
@@ -64,11 +64,11 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
-## مسارات URL في المسارات {#route-url-paths}
+## مسارات URL في الـ routes {#route-url-paths}
 
 ### مسارات URL الثابتة {#static-url-paths}
 
-تشير مسارات URL الثابتة إلى المسارات ذات العناوين المحددة مسبقًا التي لا تتغير بناءً على معاملات ديناميكية. وهي مسارات تطابق سلسلة `path` تمامًا ولها نتيجة ثابتة.
+تشير مسارات URL الثابتة (static) إلى الـ routes ذات العناوين المحددة مسبقًا التي لا تتغير بناءً على معاملات (parameter) ديناميكية. وهي routes تطابق سلسلة `path` النصية تمامًا ولها نتيجة ثابتة.
 
 من الأمثلة على ذلك:
 
@@ -76,16 +76,16 @@ export const appConfig: ApplicationConfig = {
 - "/blog"
 - "/settings/account"
 
-### تعريف مسارات URL ذات معاملات المسار {#define-url-paths-with-route-parameters}
+### تعريف مسارات URL ذات الـ route parameters {#define-url-paths-with-route-parameters}
 
-تتيح لك عناوين URL ذات المعاملات تعريف مسارات ديناميكية تسمح بأن تشير عدة عناوين URL إلى المكوّن نفسه، مع عرض البيانات ديناميكيًا بناءً على المعاملات الواردة في العنوان.
+تتيح لك عناوين URL ذات المعاملات (parameter) تعريف مسارات ديناميكية تسمح بأن تشير عدة عناوين URL إلى الـ component نفسه، مع عرض البيانات ديناميكيًا بناءً على المعاملات الواردة في العنوان.
 
-يمكنك تعريف هذا النوع من الأنماط بإضافة معاملات إلى سلسلة `path` الخاصة بمسارك، مع بدء كل معامل بمحرف النقطتين (`:`).
+يمكنك تعريف هذا النوع من الأنماط بإضافة معاملات إلى سلسلة `path` النصية الخاصة بالـ route، مع بدء كل معامل بمحرف النقطتين (`:`).
 
 IMPORTANT: المعاملات تختلف عن المعلومات الموجودة في [سلسلة الاستعلام](https://en.wikipedia.org/wiki/Query_string) في عنوان URL.
-تعرّف على المزيد حول [معاملات الاستعلام في Angular في هذا الدليل](/guide/routing/read-route-state#query-parameters).
+تعرّف على المزيد حول [الـ query parameters في Angular في هذا الدليل](/guide/routing/read-route-state#query-parameters).
 
-يعرض المثال التالي مكوّن ملف المستخدم الشخصي بناءً على معرّف المستخدم المُمرَّر عبر عنوان URL.
+يعرض المثال التالي component ملف المستخدم الشخصي بناءً على معرّف المستخدم المُمرَّر عبر عنوان URL.
 
 ```ts
 import {Routes} from '@angular/router';
@@ -94,9 +94,9 @@ import {UserProfile} from './user-profile/user-profile';
 const routes: Routes = [{path: 'user/:id', component: UserProfile}];
 ```
 
-في هذا المثال، تعرض عناوين URL مثل `/user/leeroy` و`/user/jenkins` المكوّن `UserProfile`. ويمكن لهذا المكوّن بعد ذلك قراءة المعامل `id` واستخدامه في تنفيذ عمل إضافي، مثل جلب البيانات. راجع [دليل قراءة حالة المسار](/guide/routing/read-route-state) للاطلاع على تفاصيل قراءة معاملات المسار.
+في هذا المثال، تعرض عناوين URL مثل `/user/leeroy` و`/user/jenkins` الـ component `UserProfile`. ويمكن لهذا الـ component بعد ذلك قراءة المعامل `id` واستخدامه في تنفيذ عمل إضافي، مثل جلب البيانات. راجع [دليل قراءة حالة (state) الـ route](/guide/routing/read-route-state) للاطلاع على تفاصيل قراءة الـ route parameters.
 
-يجب أن تبدأ أسماء معاملات المسار الصالحة بحرف (a-z, A-Z)، ولا يمكن أن تحتوي إلا على:
+يجب أن تبدأ أسماء الـ route parameters الصالحة بحرف (a-z, A-Z)، ولا يمكن أن تحتوي إلا على:
 
 - الأحرف (a-z, A-Z)
 - الأرقام (0-9)
@@ -118,13 +118,13 @@ const routes: Routes = [
 
 بهذا المسار الجديد، يستطيع المستخدمون زيارة `/user/leeroy/youtube` و`/user/leeroy/bluesky` ورؤية خلاصات وسائل التواصل الاجتماعي المقابلة للمستخدم leeroy بناءً على المعامل.
 
-راجع [قراءة حالة المسار](/guide/routing/read-route-state) للاطلاع على تفاصيل قراءة معاملات المسار.
+راجع [قراءة حالة الـ route](/guide/routing/read-route-state) للاطلاع على تفاصيل قراءة الـ route parameters.
 
 ### محارف البدل {#wildcards}
 
-عندما تحتاج إلى التقاط جميع المسارات ضمن مسار معين، يكون الحل هو مسار محرف البدل (wildcard) الذي يُعرَّف بالنجمتين (`**`).
+عندما تحتاج إلى التقاط جميع الـ routes ضمن مسار معين، يكون الحل هو الـ route الخاص بمحرف البدل (wildcard) الذي يُعرَّف بالنجمتين (`**`).
 
-من الأمثلة الشائعة تعريف مكوّن «الصفحة غير موجودة».
+من الأمثلة الشائعة تعريف component «الصفحة غير موجودة».
 
 ```ts
 import {Routes} from '@angular/router';
@@ -139,15 +139,15 @@ const routes: Routes = [
 ];
 ```
 
-في مصفوفة المسارات هذه، يعرض التطبيق المكوّن `NotFound` عندما يزور المستخدم أي مسار غير `home` و`user/:id`.
+في مصفوفة (array) الـ routes هذه، يعرض التطبيق الـ component `NotFound` عندما يزور المستخدم أي مسار غير `home` و`user/:id`.
 
-TIP: توضع مسارات محرف البدل عادةً في نهاية مصفوفة المسارات.
+TIP: توضع الـ routes الخاصة بمحرف البدل عادةً في نهاية مصفوفة الـ routes.
 
 ## كيف يطابق Angular عناوين URL {#how-angular-matches-urls}
 
-عند تعريف المسارات، يكون الترتيب مهمًا لأن Angular يتبع استراتيجية «أول تطابق يفوز». وهذا يعني أنه بمجرد أن يطابق Angular عنوان URL مع `path` لمسار ما، يتوقف عن فحص أي مسارات أخرى. ولذلك، ضع دائمًا المسارات الأكثر تحديدًا قبل المسارات الأقل تحديدًا.
+عند تعريف الـ routes، يكون الترتيب مهمًا لأن Angular يتبع استراتيجية «أول تطابق يفوز». وهذا يعني أنه بمجرد أن يطابق Angular عنوان URL مع `path` لـ route ما، يتوقف عن فحص أي routes أخرى. ولذلك، ضع دائمًا الـ routes الأكثر تحديدًا قبل الـ routes الأقل تحديدًا.
 
-يوضح المثال التالي مسارات معرّفة من الأكثر تحديدًا إلى الأقل تحديدًا:
+يوضح المثال التالي routes معرّفة من الأكثر تحديدًا إلى الأقل تحديدًا:
 
 ```ts
 const routes: Routes = [
@@ -159,7 +159,7 @@ const routes: Routes = [
 ];
 ```
 
-إذا زار المستخدم `/users/new`، فسيمر موجِّه Angular بالخطوات التالية:
+إذا زار المستخدم `/users/new`، فسيمر الـ router في Angular بالخطوات التالية:
 
 1. يفحص `''` - لا يتطابق
 1. يفحص `users/new` - يتطابق! يتوقف هنا
@@ -167,9 +167,9 @@ const routes: Routes = [
 1. لا يصل أبدًا إلى `users`
 1. لا يصل أبدًا إلى `**`
 
-## إعادة التوجيه {#redirects}
+## الـ redirects {#redirects}
 
-يمكنك تعريف مسار يعيد التوجيه إلى مسار آخر بدلًا من عرض مكوّن:
+يمكنك تعريف route يعمل redirect إلى route آخر بدلًا من عرض component:
 
 ```ts
 import {Routes} from '@angular/router';
@@ -187,11 +187,11 @@ const routes: Routes = [
 ];
 ```
 
-إذا عدّلت مسارًا أو أزلته، فقد يستمر بعض المستخدمين في النقر على روابط أو إشارات مرجعية قديمة لذلك المسار. يمكنك إضافة إعادة توجيه ترسل أولئك المستخدمين إلى مسار بديل مناسب بدلًا من صفحة «غير موجود».
+إذا عدّلت route أو أزلته، فقد يستمر بعض المستخدمين في النقر على روابط أو علامات مرجعية قديمة لذلك الـ route. يمكنك إضافة redirect يرسل أولئك المستخدمين إلى route بديل مناسب بدلًا من صفحة «غير موجود».
 
 ## عناوين الصفحات {#page-titles}
 
-يمكنك ربط **عنوان** (title) بكل مسار. يحدّث Angular [عنوان الصفحة](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/title) تلقائيًا عند تفعيل المسار. احرص دائمًا على تعريف عناوين صفحات مناسبة لتطبيقك، لأن هذه العناوين ضرورية لتوفير تجربة تراعي إمكانية الوصول.
+يمكنك ربط **عنوان** (title) بكل route. يحدّث Angular [عنوان الصفحة](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/title) تلقائيًا عند تفعيل الـ route. احرص دائمًا على تعريف عناوين صفحات مناسبة لتطبيقك، لأن هذه العناوين ضرورية لتوفير تجربة تراعي إمكانية الوصول (accessibility).
 
 ```ts
 import {Routes} from '@angular/router';
@@ -213,7 +213,7 @@ const routes: Routes = [
 ];
 ```
 
-يمكن ضبط خاصية `title` للصفحة ديناميكيًا على دالة محلِّل باستخدام [`ResolveFn`](/api/router/ResolveFn).
+يمكن ضبط الخاصية `title` للصفحة ديناميكيًا على دالة (function) resolver باستخدام [`ResolveFn`](/api/router/ResolveFn).
 
 ```ts
 const titleResolver: ResolveFn<string> = (route) => route.queryParams['id'];
@@ -227,13 +227,13 @@ const routes: Routes = [
 ];
 ```
 
-يمكن أيضًا ضبط عناوين المسارات عبر خدمة (service) ترث الصنف المجرد [`TitleStrategy`](/api/router/TitleStrategy). ويستخدم Angular افتراضيًا [`DefaultTitleStrategy`](/api/router/DefaultTitleStrategy).
+يمكن أيضًا ضبط عناوين الـ routes عبر service يرث الصنف (class) المجرد [`TitleStrategy`](/api/router/TitleStrategy). ويستخدم Angular افتراضيًا [`DefaultTitleStrategy`](/api/router/DefaultTitleStrategy).
 
 ### استخدام TitleStrategy لعناوين الصفحات {#using-titlestrategy-for-page-titles}
 
 للسيناريوهات المتقدمة التي تحتاج فيها إلى تحكم مركزي في كيفية تكوين عنوان المستند، نفّذ `TitleStrategy`.
 
-`TitleStrategy` رمز يمكنك تقديم مزوّد (provider) له لتجاوز استراتيجية العناوين الافتراضية التي يستخدمها Angular. ويمكنك توفير `TitleStrategy` مخصصة لتطبيق اصطلاحات مثل إضافة لاحقة باسم التطبيق، أو تنسيق العناوين من مسار التنقل (breadcrumbs)، أو توليد العناوين ديناميكيًا من بيانات المسار.
+`TitleStrategy` هو token يمكنك توفيره لتجاوز استراتيجية العناوين الافتراضية التي يستخدمها Angular. ويمكنك توفير `TitleStrategy` مخصصة لتطبيق اصطلاحات مثل إضافة لاحقة باسم التطبيق، أو تنسيق العناوين من مسار التنقل (breadcrumbs)، أو توليد العناوين ديناميكيًا من بيانات الـ route.
 
 ```ts
 import {inject, Injectable} from '@angular/core';
@@ -255,7 +255,7 @@ export class AppTitleStrategy extends TitleStrategy {
 }
 ```
 
-لاستخدام الاستراتيجية المخصصة، قدّمها مع رمز `TitleStrategy` على مستوى التطبيق:
+لاستخدام الاستراتيجية المخصصة، وفّرها مع الـ token `TitleStrategy` على مستوى التطبيق:
 
 ```ts
 import {provideRouter, TitleStrategy} from '@angular/router';
@@ -266,11 +266,11 @@ export const appConfig = {
 };
 ```
 
-## المزوّدون على مستوى المسار لحقن التبعيات {#route-level-providers-for-dependency-injection}
+## الـ providers على مستوى الـ route لـ dependency injection {#route-level-providers-for-dependency-injection}
 
-لكل مسار خاصية `providers` تتيح لك توفير التبعيات لمحتوى ذلك المسار عبر [حقن التبعيات](/guide/di) (dependency injection).
+لكل route خاصية `providers` تتيح لك توفير الـ dependencies لمحتوى ذلك الـ route عبر [الـ dependency injection](/guide/di).
 
-من السيناريوهات الشائعة التي يفيد فيها ذلك التطبيقاتُ التي تملك خدمات مختلفة بحسب ما إذا كان المستخدم مسؤولًا أم لا.
+من السيناريوهات الشائعة التي يفيد فيها ذلك التطبيقاتُ التي تملك services مختلفة بحسب ما إذا كان المستخدم مسؤولًا أم لا.
 
 ```ts
 export const ROUTES: Route[] = [
@@ -287,19 +287,19 @@ export const ROUTES: Route[] = [
 ];
 ```
 
-في عينة الشيفرة هذه، يحتوي المسار `admin` على خاصية بيانات محمية هي `ADMIN_API_KEY` لا تتاح إلا للمسارات الفرعية ضمن قسمه. ونتيجة لذلك، لن يتمكن أي مسار آخر من الوصول إلى البيانات المقدَّمة عبر `ADMIN_API_KEY`.
+في عينة الشيفرة هذه، يحتوي المسار `admin` على خاصية (property) بيانات محمية هي `ADMIN_API_KEY` لا تتاح إلا للـ routes الأبناء (child) ضمن قسمه. ونتيجة لذلك، لن يتمكن أي route آخر من الوصول إلى البيانات الموفَّرة عبر `ADMIN_API_KEY`.
 
-راجع [دليل حقن التبعيات](/guide/di) لمزيد من المعلومات حول المزوّدات والحقن في Angular.
+راجع [دليل الـ dependency injection](/guide/di) لمزيد من المعلومات حول الـ providers والحقن في Angular.
 
-## ربط البيانات بالمسارات {#associating-data-with-routes}
+## ربط البيانات بالـ routes {#associating-data-with-routes}
 
-تتيح لك بيانات المسار إرفاق معلومات إضافية بالمسارات. ويمكنك إعداد سلوك المكوّنات بناءً على هذه البيانات.
+تتيح لك بيانات الـ route إرفاق معلومات إضافية بالـ routes. ويمكنك إعداد سلوك الـ components بناءً على هذه البيانات.
 
-توجد طريقتان للتعامل مع بيانات المسار: البيانات الثابتة التي تبقى ثابتة، والبيانات الديناميكية التي يمكن أن تتغير بحسب ظروف وقت التشغيل.
+توجد طريقتان للتعامل مع بيانات الـ route: البيانات الثابتة (static) التي تبقى ثابتة، والبيانات الديناميكية التي يمكن أن تتغير بحسب ظروف وقت التشغيل (runtime).
 
 ### البيانات الثابتة {#static-data}
 
-يمكنك ربط أي بيانات ثابتة تريدها بمسار عبر خاصية `data`، وذلك لتجميع أشياء مثل البيانات الوصفية الخاصة بالمسار (مثل تتبع التحليلات والأذونات وغيرها) في مكان واحد:
+يمكنك ربط أي بيانات ثابتة (static) تريدها بـ route عبر خاصية `data`، وذلك لتجميع أشياء مثل الـ metadata الخاص بالـ route (مثل تتبع التحليلات والأذونات وغيرها) في مكان واحد:
 
 ```ts
 import {Routes} from '@angular/router';
@@ -321,20 +321,20 @@ const routes: Routes = [
 ];
 ```
 
-في عينة الشيفرة هذه، هُيئت الصفحة الرئيسية وصفحة «حول» بقيمة `analyticsId` محددة لكل منهما، تُستخدم بعد ذلك في المكوّن الخاص بكل صفحة لتتبع تحليلاتها.
+في عينة الشيفرة هذه، هُيئت الصفحة الرئيسية وصفحة «حول» بقيمة `analyticsId` محددة لكل منهما، تُستخدم بعد ذلك في الـ component الخاص بكل صفحة لتتبع تحليلاتها.
 
-يمكنك قراءة هذه البيانات الثابتة بحقن `ActivatedRoute`. راجع [قراءة حالة المسار](/guide/routing/read-route-state) للتفاصيل.
+يمكنك قراءة هذه البيانات الثابتة بحقن `ActivatedRoute`. راجع [قراءة حالة (state) الـ route](/guide/routing/read-route-state) للتفاصيل.
 
-### البيانات الديناميكية باستخدام الموارد والمحلِّلات {#dynamic-data-with-resources-and-resolvers}
+### البيانات الديناميكية باستخدام الـ resources والـ resolvers {#dynamic-data-with-resources-and-resolvers}
 
-عندما تحتاج إلى جلب بيانات لمسار ما، يدعم موجِّه Angular موارد المسار التفاعلية وكذلك محلِّلات البيانات (resolvers):
+عندما تحتاج إلى جلب بيانات لـ route ما، يدعم الـ router في Angular الـ route resources التفاعلية (reactive) وكذلك الـ data resolvers:
 
-- [جلب البيانات باستخدام الموارد](/guide/routing/data-fetching-with-resources): اجلب البيانات تفاعليًا باستخدام واجهات `Resource` البرمجية المبنية على إشارات Angular.
-- [محلِّلات بيانات المسار](/guide/routing/data-resolvers): اجلب البيانات قبل تفعيل المسار باستخدام دوال المحلِّل.
+- [جلب البيانات باستخدام الـ resources](/guide/routing/data-fetching-with-resources): اجلب البيانات تفاعليًا باستخدام الـ APIs الخاصة بـ `Resource` المبنية على الـ signals في Angular.
+- [الـ data resolvers الخاصة بالـ route](/guide/routing/data-resolvers): اجلب البيانات قبل تفعيل الـ route باستخدام الـ resolvers.
 
-### مكوّنات الخطأ البديلة {#error-fallback-components}
+### الـ components البديلة للأخطاء {#error-fallback-components}
 
-يمكنك تحديد `errorComponent` في مسار لعرض مكوّن بديل مخصص إذا رمى مكوّن المسار خطأً أثناء التهيئة أو العرض:
+يمكنك تحديد `errorComponent` في route لعرض component بديل مخصص إذا رمى الـ component الخاص بالـ route خطأً أثناء التهيئة أو العرض:
 
 ```ts
 import {Routes} from '@angular/router';
@@ -352,13 +352,13 @@ export const routes: Routes = [
 
 لا يسري مفعول `errorComponent` إلا بعد إضافة `withErrorBoundaries()` إلى `provideRouter`. لمعرفة المزيد عن إعداد بدائل الأخطاء، راجع [دليل حدود الأخطاء](/guide/routing/error-boundaries).
 
-## المسارات المتداخلة {#nested-routes}
+## الـ routes المتداخلة {#nested-routes}
 
-المسارات المتداخلة، المعروفة أيضًا بالمسارات الفرعية، أسلوب شائع لإدارة مسارات تنقل أكثر تعقيدًا يحتوي فيها المكوّن على عرض (view) فرعي يتغير بحسب عنوان URL.
+الـ routes المتداخلة (nested)، المعروفة أيضًا بالـ routes الأبناء (child)، أسلوب شائع لإدارة routes تنقل أكثر تعقيدًا يحتوي فيها الـ component على view فرعي يتغير بحسب عنوان URL.
 
-<img alt="مخطط يوضح المسارات المتداخلة" src="assets/images/guide/router/nested-routing-diagram.svg">
+<img alt="مخطط يوضح الـ routes المتداخلة" src="assets/images/guide/router/nested-routing-diagram.svg">
 
-يمكنك إضافة مسارات فرعية إلى أي تعريف مسار باستخدام خاصية `children`:
+يمكنك إضافة routes أبناء إلى أي تعريف route باستخدام خاصية `children`:
 
 ```ts
 const routes: Routes = [
@@ -379,11 +379,11 @@ const routes: Routes = [
 ];
 ```
 
-يعرّف المثال أعلاه مسارًا لصفحة منتج يتيح للمستخدم تغيير ما يُعرض، معلومات المنتج أم المراجعات، بناءً على عنوان URL.
+يعرّف المثال أعلاه route لصفحة منتج يتيح للمستخدم تغيير ما يُعرض، معلومات المنتج أم المراجعات، بناءً على عنوان URL.
 
-تقبل خاصية `children` مصفوفة من كائنات `Route`.
+تقبل خاصية `children` مصفوفة (array) من كائنات `Route`.
 
-لعرض المسارات الفرعية، يتضمن المكوّن الأب (`Product` في المثال أعلاه) عنصر `<router-outlet>` خاصًا به.
+لعرض الـ routes الأبناء، يتضمن الـ component الأب (parent)، وهو `Product` في المثال أعلاه، عنصر `<router-outlet>` خاصًا به.
 
 ```angular-html
 <!-- Product -->
@@ -393,11 +393,11 @@ const routes: Routes = [
 </article>
 ```
 
-بعد إضافة المسارات الفرعية إلى الإعداد وإضافة `<router-outlet>` إلى المكوّن، لا يحدّث التنقلُ بين عناوين URL المطابقة للمسارات الفرعية سوى المنفذ المتداخل.
+بعد إضافة الـ routes الأبناء إلى الإعداد وإضافة `<router-outlet>` إلى الـ component، لا يحدّث التنقلُ بين عناوين URL المطابقة للـ routes الأبناء سوى الـ outlet المتداخل.
 
 ## الخطوات التالية {#next-steps}
 
 <docs-pill-row>
-  <docs-pill href="/guide/routing/loading-strategies" title="استراتيجيات تحميل المسارات"/>
-  <docs-pill href="/guide/routing/show-routes-with-outlets" title="عرض محتويات مساراتك باستخدام المنافذ"/>
+  <docs-pill href="/guide/routing/loading-strategies" title="استراتيجيات تحميل الـ routes"/>
+  <docs-pill href="/guide/routing/show-routes-with-outlets" title="عرض محتويات الـ routes باستخدام الـ outlets"/>
 </docs-pill-row>

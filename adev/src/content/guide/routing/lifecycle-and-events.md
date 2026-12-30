@@ -1,34 +1,34 @@
-# دورة حياة الموجِّه وأحداثه
+# دورة حياة الـ router وأحداثه
 
-يوفر موجِّه Angular (Angular Router) مجموعة شاملة من خطّافات (hooks) دورة الحياة والأحداث التي تتيح لك الاستجابة لتغييرات التنقل وتنفيذ منطق مخصص أثناء عملية التوجيه.
+يوفر الـ router في Angular مجموعة شاملة من الـ lifecycle hooks والأحداث (event) التي تتيح لك الاستجابة لتغييرات التنقل وتنفيذ منطق مخصص أثناء عملية الـ routing.
 
-## أحداث الموجِّه الشائعة {#common-router-events}
+## أحداث الـ router الشائعة {#common-router-events}
 
-يُصدر موجِّه Angular أحداث تنقل يمكنك الاشتراك (subscribe) فيها لتتبّع دورة حياة التنقل. تتوفر هذه الأحداث عبر الكائن القابل للمراقبة (observable) `Router.events`. يتناول هذا القسم أحداث دورة حياة التوجيه الشائعة الخاصة بالتنقل وتتبّع الأخطاء (بترتيب زمني).
+يُصدر الـ router في Angular أحداث (event) تنقل يمكنك عمل subscribe فيها لتتبّع دورة حياة (lifecycle) التنقل. تتوفر هذه الأحداث عبر الـ observable `Router.events`. يتناول هذا القسم أحداث دورة حياة الـ routing الشائعة الخاصة بالتنقل وتتبّع الأخطاء (بترتيب زمني).
 
 | الأحداث                                             | الوصف                                                                                                     |
 | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | [`NavigationStart`](api/router/NavigationStart)     | يقع عند بدء التنقل، ويحتوي على عنوان URL المطلوب.                                                          |
-| [`RoutesRecognized`](api/router/RoutesRecognized)   | يقع بعد أن يحدد الموجِّه المسار (route) المطابق لعنوان URL، ويحتوي على معلومات حالة المسار.                 |
-| [`GuardsCheckStart`](api/router/GuardsCheckStart)   | يبدأ مرحلة حرّاس المسارات. يقيّم الموجِّه حرّاس المسارات مثل `canActivate` و`canDeactivate`.              |
-| [`GuardsCheckEnd`](api/router/GuardsCheckEnd)       | يشير إلى اكتمال تقييم الحرّاس. ويحتوي على النتيجة (مسموح/مرفوض).                                            |
-| [`ResolveStart`](api/router/ResolveStart)           | يبدأ مرحلة حلّ البيانات. تبدأ محلِّلات المسارات ومواردها بجلب البيانات.                                  |
-| [`ResolveEnd`](api/router/ResolveEnd)               | يكتمل حلّ البيانات. تصبح جميع البيانات المطلوبة والموارد الحاجبة متاحة.                                  |
-| [`NavigationEnd`](api/router/NavigationEnd)         | الحدث الأخير عند اكتمال التنقل بنجاح. يحدّث الموجِّه عنوان URL.                                            |
-| [`NavigationSkipped`](api/router/NavigationSkipped) | يقع عندما يتخطى الموجِّه التنقل (مثل الانتقال إلى عنوان URL نفسه).                                        |
+| [`RoutesRecognized`](api/router/RoutesRecognized)   | يقع بعد أن يحدد الـ router الـ route المطابق لعنوان URL، ويحتوي على معلومات حالة (state) الـ route.        |
+| [`GuardsCheckStart`](api/router/GuardsCheckStart)   | يبدأ مرحلة الـ route guards. يقيّم الـ router الـ route guards مثل `canActivate` و`canDeactivate`.        |
+| [`GuardsCheckEnd`](api/router/GuardsCheckEnd)       | يشير إلى اكتمال تقييم الـ guards. ويحتوي على النتيجة (مسموح/مرفوض).                                         |
+| [`ResolveStart`](api/router/ResolveStart)           | يبدأ مرحلة حلّ البيانات. تبدأ الـ resolvers والـ resources الخاصة بالـ route بجلب البيانات.                |
+| [`ResolveEnd`](api/router/ResolveEnd)               | يكتمل حلّ البيانات. تصبح جميع البيانات المطلوبة والـ resources الحاجبة متاحة.                              |
+| [`NavigationEnd`](api/router/NavigationEnd)         | الحدث الأخير عند اكتمال التنقل بنجاح. يحدّث الـ router عنوان URL.                                          |
+| [`NavigationSkipped`](api/router/NavigationSkipped) | يقع عندما يتخطى الـ router التنقل (مثل الانتقال إلى عنوان URL نفسه).                                       |
 
 فيما يلي أحداث الأخطاء الشائعة:
 
 | الحدث                                             | الوصف                                                                                                          |
 | ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| [`NavigationCancel`](api/router/NavigationCancel) | يقع عندما يلغي الموجِّه التنقل. وغالبًا ما يكون ذلك بسبب حارس (guard) أرجع false.                             |
-| [`NavigationError`](api/router/NavigationError)   | يقع عند فشل التنقل. وقد يكون السبب مسارات غير صالحة، أو أخطاء في المحلِّلات، أو موارد حاجبة مرفوضة.           |
+| [`NavigationCancel`](api/router/NavigationCancel) | يقع عندما يلغي الـ router التنقل. وغالبًا ما يكون ذلك بسبب guard أرجع false.                                  |
+| [`NavigationError`](api/router/NavigationError)   | يقع عند فشل التنقل. وقد يكون السبب routes غير صالحة، أو أخطاء في الـ resolvers، أو الـ resources الحاجبة المرفوضة. |
 
 للاطلاع على قائمة بجميع أحداث دورة الحياة، راجع [الجدول الكامل في هذا الدليل](#all-router-events).
 
-## كيفية الاشتراك في أحداث الموجِّه {#how-to-subscribe-to-router-events}
+## كيفية عمل subscribe في أحداث الـ router {#how-to-subscribe-to-router-events}
 
-عندما تريد تنفيذ شيفرة أثناء أحداث محددة من دورة حياة التنقل، يمكنك ذلك بالاشتراك في `router.events` والتحقق من نوع نسخة (instance) الحدث:
+عندما تريد تنفيذ شيفرة أثناء أحداث (event) محددة من دورة حياة (lifecycle) التنقل، يمكنك ذلك بعمل subscribe في `router.events` والتحقق من نوع نسخة الحدث:
 
 ```ts
 // Example of subscribing to router events
@@ -58,11 +58,11 @@ export class RouterEvents {
 
 NOTE: يحمل النوع [`Event`](api/router/Event) من `@angular/router` الاسم نفسه للنوع العام المعتاد [`Event`](https://developer.mozilla.org/en-US/docs/Web/API/Event)، لكنه مختلف عن النوع [`RouterEvent`](api/router/RouterEvent).
 
-## كيفية تصحيح أخطاء أحداث التوجيه {#how-to-debug-routing-events}
+## كيفية تصحيح أخطاء أحداث الـ routing {#how-to-debug-routing-events}
 
-قد يكون تصحيح أخطاء التنقل في الموجِّه صعبًا دون رؤية تسلسل الأحداث. يوفر Angular ميزة تصحيح أخطاء مدمجة تسجّل جميع أحداث الموجِّه في وحدة التحكم (console)، مما يساعدك على فهم تدفق التنقل وتحديد مواضع المشكلات.
+قد يكون تصحيح أخطاء التنقل في الـ router صعبًا دون رؤية تسلسل الأحداث (event). يوفر Angular ميزة تصحيح أخطاء مدمجة تسجّل جميع أحداث الـ router في وحدة التحكم (console)، مما يساعدك على فهم تدفق التنقل وتحديد مواضع المشكلات.
 
-عندما تحتاج إلى فحص تسلسل أحداث الموجِّه (Router)، يمكنك تفعيل تسجيل أحداث التنقل الداخلية لأغراض تصحيح الأخطاء. ويمكنك ضبط ذلك بتمرير خيار إعداد (`withDebugTracing()`) يفعّل تسجيلًا مفصلًا في وحدة التحكم لجميع أحداث التوجيه.
+عندما تحتاج إلى فحص تسلسل أحداث الـ router، يمكنك تفعيل تسجيل أحداث التنقل الداخلية لأغراض تصحيح الأخطاء. ويمكنك ضبط ذلك بتمرير خيار إعداد (`withDebugTracing()`) يفعّل تسجيلًا مفصلًا في وحدة التحكم لجميع أحداث الـ routing.
 
 ```ts
 import {provideRouter, Routes, withDebugTracing} from '@angular/router';
@@ -78,7 +78,7 @@ bootstrapApplication(App, {
 
 ## حالات الاستخدام الشائعة {#common-use-cases}
 
-تتيح أحداث الموجِّه العديد من الميزات العملية في التطبيقات الواقعية. إليك بعض الأنماط الشائعة المستخدمة مع أحداث الموجِّه.
+تتيح أحداث (event) الـ router العديد من الميزات العملية في التطبيقات الواقعية. إليك بعض الأنماط الشائعة المستخدمة مع أحداث الـ router.
 
 ### مؤشرات التحميل {#loading-indicators}
 
@@ -188,50 +188,50 @@ export class ErrorHandler {
 }
 ```
 
-## جميع أحداث الموجِّه {#all-router-events}
+## جميع أحداث الـ router {#all-router-events}
 
-للرجوع إليها، إليك القائمة الكاملة بجميع أحداث الموجِّه المتاحة في Angular. هذه الأحداث مرتبة حسب الفئة، ومدرجة بالترتيب الذي تقع به عادةً أثناء التنقل.
+للرجوع إليها، إليك القائمة الكاملة بجميع أحداث (event) الـ router المتاحة في Angular. هذه الأحداث مرتبة حسب الفئة، ومدرجة بالترتيب الذي تقع به عادةً أثناء التنقل.
 
 ### أحداث التنقل {#navigation-events}
 
-تتتبّع هذه الأحداث عملية التنقل الأساسية من البداية مرورًا بالتعرف على المسارات، وفحوصات الحرّاس، وحلّ البيانات. وهي توفر رؤية لكل مرحلة من دورة حياة التنقل.
+تتتبّع هذه الأحداث (event) عملية التنقل الأساسية من البداية مرورًا بالتعرف على الـ routes، وفحوصات الـ guards، وحلّ البيانات. وهي توفر رؤية لكل مرحلة من دورة حياة (lifecycle) التنقل.
 
 | الحدث                                                     | الوصف                                                        |
 | --------------------------------------------------------- | ------------------------------------------------------------ |
 | [`NavigationStart`](api/router/NavigationStart)           | يقع عند بدء التنقل                                           |
-| [`RouteConfigLoadStart`](api/router/RouteConfigLoadStart) | يقع قبل التحميل الكسول لإعداد مسار                           |
-| [`RouteConfigLoadEnd`](api/router/RouteConfigLoadEnd)     | يقع بعد التحميل الكسول لإعداد مسار                          |
-| [`RoutesRecognized`](api/router/RoutesRecognized)         | يقع عندما يحلّل الموجِّه عنوان URL ويتعرف على المسارات        |
-| [`GuardsCheckStart`](api/router/GuardsCheckStart)         | يقع عند بداية مرحلة الحرّاس                                  |
-| [`GuardsCheckEnd`](api/router/GuardsCheckEnd)             | يقع عند نهاية مرحلة الحرّاس                                  |
+| [`RouteConfigLoadStart`](api/router/RouteConfigLoadStart) | يقع قبل الـ lazy loading لإعداد route                        |
+| [`RouteConfigLoadEnd`](api/router/RouteConfigLoadEnd)     | يقع بعد تحميل إعداد route بأسلوب lazy                        |
+| [`RoutesRecognized`](api/router/RoutesRecognized)         | يقع عندما يحلّل الـ router عنوان URL ويتعرف على الـ routes    |
+| [`GuardsCheckStart`](api/router/GuardsCheckStart)         | يقع عند بداية مرحلة الـ guards                               |
+| [`GuardsCheckEnd`](api/router/GuardsCheckEnd)             | يقع عند نهاية مرحلة الـ guards                               |
 | [`ResolveStart`](api/router/ResolveStart)                 | يقع عند بداية مرحلة الحل                                     |
 | [`ResolveEnd`](api/router/ResolveEnd)                     | يقع عند نهاية مرحلة الحل                                     |
 
 ### أحداث التفعيل {#activation-events}
 
-تنطلق هذه الأحداث لكل مسار في شجرة المسارات، بما في ذلك المسارات الأب والمسارات الفرعية. تنطلق أحداث البدء أثناء مرحلة الحرّاس، قبل تشغيل حرّاس المسار. وتنطلق أحداث الانتهاء بعد تفعيل المسار.
+تنطلق هذه الأحداث (event) لكل route في شجرة الـ routes، بما في ذلك الـ routes الأب (parent) والـ routes الأبناء (child). تنطلق أحداث البدء أثناء مرحلة الـ guards، قبل تشغيل الـ guards الخاصة بالـ route. وتنطلق أحداث الانتهاء بعد تفعيل الـ route.
 
-| الحدث                                                     | الوصف                                  |
-| --------------------------------------------------------- | -------------------------------------- |
-| [`ChildActivationStart`](api/router/ChildActivationStart) | يقع عند بداية تفعيل المسار الفرعي      |
-| [`ActivationStart`](api/router/ActivationStart)           | يقع عند بداية تفعيل المسار             |
-| [`ActivationEnd`](api/router/ActivationEnd)               | يقع عند نهاية تفعيل المسار             |
-| [`ChildActivationEnd`](api/router/ChildActivationEnd)     | يقع عند نهاية تفعيل المسار الفرعي      |
+| الحدث                                                     | الوصف                                       |
+| --------------------------------------------------------- | ------------------------------------------- |
+| [`ChildActivationStart`](api/router/ChildActivationStart) | يقع عند بداية تفعيل الـ route الابن |
+| [`ActivationStart`](api/router/ActivationStart)           | يقع عند بداية تفعيل الـ route               |
+| [`ActivationEnd`](api/router/ActivationEnd)               | يقع عند نهاية تفعيل الـ route               |
+| [`ChildActivationEnd`](api/router/ChildActivationEnd)     | يقع عند نهاية تفعيل الـ route الابن         |
 
 ### أحداث اكتمال التنقل {#navigation-completion-events}
 
-تمثل هذه الأحداث النتيجة النهائية لمحاولة التنقل. وينتهي كل تنقل بحدث واحد بالضبط من هذه الأحداث، يشير إلى ما إذا كان قد نجح أو أُلغي أو فشل أو تُخطّي.
+تمثل هذه الأحداث (event) النتيجة النهائية لمحاولة التنقل. وينتهي كل تنقل بحدث واحد بالضبط من هذه الأحداث، يشير إلى ما إذا كان قد نجح أو أُلغي أو فشل أو تُخطّي.
 
 | الحدث                                               | الوصف                                                              |
 | --------------------------------------------------- | ------------------------------------------------------------------ |
 | [`NavigationEnd`](api/router/NavigationEnd)         | يقع عند انتهاء التنقل بنجاح                                        |
-| [`NavigationCancel`](api/router/NavigationCancel)   | يقع عندما يلغي الموجِّه التنقل                                      |
+| [`NavigationCancel`](api/router/NavigationCancel)   | يقع عندما يلغي الـ router التنقل                                    |
 | [`NavigationError`](api/router/NavigationError)     | يقع عند فشل التنقل بسبب خطأ غير متوقع                              |
-| [`NavigationSkipped`](api/router/NavigationSkipped) | يقع عندما يتخطى الموجِّه التنقل (مثل الانتقال إلى عنوان URL نفسه) |
+| [`NavigationSkipped`](api/router/NavigationSkipped) | يقع عندما يتخطى الـ router التنقل (مثل الانتقال إلى عنوان URL نفسه) |
 
 ### أحداث أخرى {#other-events}
 
-يوجد حدث إضافي واحد يقع خارج دورة حياة التنقل الرئيسية، لكنه يظل جزءًا من نظام أحداث الموجِّه.
+يوجد حدث (event) إضافي واحد يقع خارج دورة حياة (lifecycle) التنقل الرئيسية، لكنه يظل جزءًا من نظام أحداث الـ router.
 
 | الحدث                         | الوصف               |
 | ----------------------------- | ------------------- |
@@ -239,4 +239,4 @@ export class ErrorHandler {
 
 ## الخطوات التالية {#next-steps}
 
-اعرف المزيد عن [حرّاس المسارات](/guide/routing/route-guards)، و[جلب البيانات باستخدام الموارد](/guide/routing/data-fetching-with-resources)، و[مهام الموجِّه الشائعة](/guide/routing/common-router-tasks).
+اعرف المزيد عن [الـ route guards](/guide/routing/route-guards)، و[جلب البيانات باستخدام الـ resources](/guide/routing/data-fetching-with-resources)، و[مهام الـ router الشائعة](/guide/routing/common-router-tasks).

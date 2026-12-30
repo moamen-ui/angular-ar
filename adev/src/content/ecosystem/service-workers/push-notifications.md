@@ -1,19 +1,19 @@
 # الإشعارات الفورية
 
 الإشعارات الفورية (push notifications) طريقة فعّالة لجذب المستخدمين إلى التفاعل.
-فبفضل قدرات عمال الخدمة (service workers)، يمكن توصيل الإشعارات إلى الجهاز حتى عندما لا يكون تطبيقك في الواجهة.
+فبفضل قدرات الـ service workers، يمكن توصيل الإشعارات إلى الجهاز حتى عندما لا يكون تطبيقك في الواجهة.
 
-يتيح عامل خدمة Angular عرض الإشعارات الفورية ومعالجة أحداث النقر على الإشعارات.
+يتيح الـ service worker في Angular عرض الإشعارات الفورية ومعالجة أحداث (event) النقر على الإشعارات.
 
-HELPFUL: عند استخدام عامل خدمة Angular، تُعالَج التفاعلات مع الإشعارات الفورية باستخدام خدمة `SwPush`.
-لمعرفة المزيد عن واجهات المتصفح البرمجية المعنية، راجع [Push API](https://developer.mozilla.org/docs/Web/API/Push_API) و[Using the Notifications API](https://developer.mozilla.org/docs/Web/API/Notifications_API/Using_the_Notifications_API).
+HELPFUL: عند استخدام الـ service worker في Angular، تُعالَج التفاعلات مع الإشعارات الفورية باستخدام الـ service `SwPush`.
+لمعرفة المزيد عن الـ APIs المعنية في المتصفح، راجع [Push API](https://developer.mozilla.org/docs/Web/API/Push_API) و[Using the Notifications API](https://developer.mozilla.org/docs/Web/API/Notifications_API/Using_the_Notifications_API).
 
 ## حمولة الإشعار {#notification-payload}
 
 استدعِ الإشعارات الفورية بدفع رسالة ذات حمولة (payload) صالحة.
 راجع `SwPush` للاطلاع على الإرشادات.
 
-HELPFUL: في Chrome، يمكنك اختبار الإشعارات الفورية دون خادم خلفي.
+HELPFUL: في Chrome، يمكنك اختبار الإشعارات الفورية دون backend.
 افتح Devtools -> Application -> Service Workers واستخدم حقل الإدخال `Push` لإرسال حمولة إشعار بصيغة JSON.
 
 ## معالجة النقر على الإشعار {#notification-click-handling}
@@ -21,7 +21,7 @@ HELPFUL: في Chrome، يمكنك اختبار الإشعارات الفورية
 السلوك الافتراضي لحدث `notificationclick` هو إغلاق الإشعار وتنبيه `SwPush.notificationClicks`.
 
 يمكنك تحديد عملية إضافية تُنفَّذ عند `notificationclick` بإضافة خاصية `onActionClick` إلى الكائن `data`، وتوفير إدخال `default`.
-ويفيد هذا بشكل خاص عندما لا يكون هناك أي عميل مفتوح وقت النقر على الإشعار.
+ويفيد هذا بشكل خاص عندما لا يكون هناك أي عميل (client) مفتوح وقت النقر على الإشعار.
 
 ```json
 {
@@ -38,16 +38,16 @@ HELPFUL: في Chrome، يمكنك اختبار الإشعارات الفورية
 
 ### العمليات {#operations}
 
-يدعم عامل خدمة Angular العمليات التالية:
+يدعم الـ service worker في Angular العمليات التالية:
 
 | العمليات                    | التفاصيل                                                                                                                                      |
 | :-------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------- |
 | `openWindow`                | يفتح علامة تبويب جديدة على الرابط المحدد.                                                                                                     |
-| `focusLastFocusedOrOpen`    | ينقل التركيز إلى آخر عميل كان عليه التركيز. وإذا لم يكن هناك عميل مفتوح، فإنه يفتح علامة تبويب جديدة على الرابط المحدد.                       |
+| `focusLastFocusedOrOpen`    | ينقل التركيز إلى آخر عميل (client) كان عليه التركيز. وإذا لم يكن هناك عميل مفتوح، فإنه يفتح علامة تبويب جديدة على الرابط المحدد.                       |
 | `navigateLastFocusedOrOpen` | ينقل التركيز إلى آخر عميل كان عليه التركيز وينتقل به إلى الرابط المحدد. وإذا لم يكن هناك عميل مفتوح، فإنه يفتح علامة تبويب جديدة على الرابط المحدد. |
-| `sendRequest`               | يرسل طلب GET بسيطًا إلى الرابط المحدد.                                                                                                        |
+| `sendRequest`               | يرسل طلب (request) GET بسيطًا إلى الرابط المحدد.                                                                                                        |
 
-IMPORTANT: تُفسَّر الروابط بالنسبة إلى نطاق تسجيل عامل الخدمة.<br />وإذا لم يحدد عنصر `onActionClick` قيمة `url`، فيُستخدم نطاق تسجيل عامل الخدمة.
+IMPORTANT: تُفسَّر الروابط بالنسبة إلى نطاق تسجيل الـ service worker.<br />وإذا لم يحدد عنصر `onActionClick` قيمة `url`، فيُستخدم نطاق تسجيل الـ service worker.
 
 ### الإجراءات {#actions}
 
@@ -82,13 +82,13 @@ IMPORTANT: تُفسَّر الروابط بالنسبة إلى نطاق تسجي
 }
 ```
 
-IMPORTANT: إذا لم يكن للإجراء إدخال `onActionClick` مقابل، فيُغلق الإشعار ويُنبَّه `SwPush.notificationClicks` لدى العملاء الحاليين.
+IMPORTANT: إذا لم يكن للإجراء إدخال `onActionClick` مقابل، فيُغلق الإشعار ويُنبَّه `SwPush.notificationClicks` لدى العملاء (client) الحاليين.
 
-## المزيد عن عمال خدمة Angular {#more-on-angular-service-workers}
+## المزيد عن الـ service workers في Angular {#more-on-angular-service-workers}
 
 قد تهمك أيضًا المواضيع التالية:
 
 <docs-pill-row>
-  <docs-pill href="ecosystem/service-workers/communications" title="التواصل مع عامل الخدمة"/>
-  <docs-pill href="ecosystem/service-workers/devops" title="عمليات التطوير (DevOps) لعامل الخدمة"/>
+  <docs-pill href="ecosystem/service-workers/communications" title="التواصل مع الـ service worker"/>
+  <docs-pill href="ecosystem/service-workers/devops" title="عمليات DevOps للـ service worker"/>
 </docs-pill-row>

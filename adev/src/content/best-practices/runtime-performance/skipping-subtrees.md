@@ -1,27 +1,27 @@
-# تخطي الأشجار الفرعية للمكوّنات
+# تخطي الأشجار الفرعية للـ components
 
-تستخدم JavaScript، افتراضيًا، بنى بيانات قابلة للتغيير يمكنك الإشارة إليها من عدة مكوّنات (components) مختلفة. ويشغّل Angular كشف التغييرات (change detection) على شجرة مكوّناتك بأكملها للتأكد من أن أحدث حالة لبنى بياناتك منعكسة في DOM.
+تستخدم JavaScript، افتراضيًا، بنى بيانات قابلة للتغيير يمكنك الرجوع إليها من عدة components مختلفة. ويشغّل Angular الـ change detection على شجرة (tree) الـ components بأكملها للتأكد من أن أحدث حالة (state) لبنى بياناتك منعكسة في الـ DOM.
 
-كشف التغييرات سريع بما يكفي لمعظم التطبيقات. لكن عندما يحتوي التطبيق على شجرة مكوّنات كبيرة بشكل خاص، قد يتسبب تشغيل كشف التغييرات على التطبيق بأكمله في مشكلات في الأداء. يمكنك معالجة ذلك بإعداد كشف التغييرات ليعمل على جزء فقط من شجرة المكوّنات.
+الـ change detection سريع بما يكفي لمعظم التطبيقات. لكن عندما يحتوي التطبيق على شجرة components كبيرة بشكل خاص، قد يتسبب تشغيل الـ change detection على التطبيق بأكمله في مشكلات في الأداء. يمكنك معالجة ذلك بإعداد الـ change detection ليعمل على جزء فقط من شجرة الـ components.
 
 ## استخدام `OnPush` {#using-onpush}
 
-OnPush هي استراتيجية كشف التغييرات الافتراضية في Angular (منذ الإصدار v22). وهي توجّه Angular إلى تشغيل كشف التغييرات على شجرة فرعية من المكوّنات **فقط** عندما:
+OnPush هي استراتيجية الـ change detection الافتراضية في Angular (منذ الإصدار v22). وهي توجّه Angular إلى تشغيل الـ change detection على شجرة (tree) فرعية من الـ components **فقط** عندما:
 
-- يستقبل المكوّن الجذر للشجرة الفرعية مُدخلات (inputs) جديدة نتيجة لربط في القالب (template). يقارن Angular القيمة الحالية للمُدخل بقيمته السابقة باستخدام `Object.is`.
-- يعالج Angular حدثًا (event) _(مثلًا باستخدام ربط الأحداث، أو ربط المُخرجات، أو `@HostListener` )_ في المكوّن الجذر للشجرة الفرعية أو أي من أبنائه، سواء كانوا يستخدمون كشف التغييرات OnPush أم لا.
-- يُعلَّم مكوّن في الشجرة الفرعية للفحص، مثلًا عبر `ChangeDetectorRef.markForCheck` أو بواسطة `AsyncPipe`.
-- تتغير إشارة (signal) تُقرأ في قالب أحد مكوّنات الشجرة الفرعية. عندئذٍ يحدّث Angular المكوّنات التي تقرأ الإشارة فقط.
+- يستقبل الـ root component للشجرة الفرعية inputs جديدة نتيجة لـ binding في الـ template. يقارن Angular القيمة الحالية للـ input بقيمته السابقة باستخدام `Object.is`.
+- يعالج Angular حدثًا (event) _(مثلًا باستخدام الـ event binding، أو الـ output binding، أو `@HostListener` )_ في الـ root component للشجرة الفرعية أو أي من الـ components الأبناء (child) له، سواء كانت تستخدم الـ change detection OnPush أم لا.
+- يُعلَّم component في الشجرة الفرعية للفحص، مثلًا عبر `ChangeDetectorRef.markForCheck` أو بواسطة `AsyncPipe`.
+- يتغير signal يُقرأ في الـ template الخاص بأحد الـ components في الشجرة الفرعية. عندئذٍ يحدّث Angular الـ components التي تقرأ الـ signal فقط.
 
-## سيناريوهات شائعة لكشف التغييرات {#common-change-detection-scenarios}
+## سيناريوهات شائعة للـ change detection {#common-change-detection-scenarios}
 
-يستعرض هذا القسم عدة سيناريوهات شائعة لكشف التغييرات لتوضيح سلوك Angular.
+يستعرض هذا القسم عدة سيناريوهات شائعة للـ change detection لتوضيح سلوك Angular.
 
-### معالجة حدث من قِبل مكوّن يستخدم كشف التغييرات `Eager` {#an-event-is-handled-by-a-component-with-eager-change-detection}
+### معالجة حدث من قِبل component يستخدم الـ change detection `Eager` {#an-event-is-handled-by-a-component-with-eager-change-detection}
 
-إذا عالج Angular حدثًا داخل مكوّن يستخدم استراتيجية `Eager`، فإن إطار العمل ينفّذ كشف التغييرات على شجرة المكوّنات بأكملها. وسيتخطى Angular الأشجار الفرعية للمكوّنات المتفرعة التي تستخدم جذورها `OnPush` ولم تستقبل مُدخلات جديدة.
+إذا عالج Angular حدثًا (event) داخل component يستخدم استراتيجية `Eager`، فإن إطار العمل (framework) ينفّذ الـ change detection على شجرة (tree) الـ components بأكملها. وسيتخطى Angular الأشجار الفرعية للـ components المتفرعة التي تستخدم جذورها `OnPush` ولم تستقبل inputs جديدة.
 
-على سبيل المثال، إذا ضبطنا استراتيجية كشف التغييرات لـ `MainComponent` على `OnPush` وتفاعل المستخدم مع مكوّن خارج الشجرة الفرعية التي جذرها `MainComponent`، فسيفحص Angular جميع المكوّنات الوردية في المخطط أدناه (`AppComponent` و`HeaderComponent` و`SearchComponent` و`ButtonComponent`) ما لم يستقبل `MainComponent` مُدخلات جديدة:
+على سبيل المثال، إذا ضبطنا استراتيجية الـ change detection لـ `MainComponent` على `OnPush` وتفاعل المستخدم مع component خارج الشجرة الفرعية التي جذرها `MainComponent`، فسيفحص Angular جميع الـ components الوردية في المخطط أدناه (`AppComponent` و`HeaderComponent` و`SearchComponent` و`ButtonComponent`) ما لم يستقبل `MainComponent` inputs جديدة:
 
 ```mermaid
 graph TD;
@@ -40,11 +40,11 @@ class search checkedNode
 class event eventNode
 ```
 
-## معالجة حدث من قِبل مكوّن يستخدم OnPush {#an-event-is-handled-by-a-component-with-onpush}
+## معالجة حدث من قِبل component يستخدم OnPush {#an-event-is-handled-by-a-component-with-onpush}
 
-إذا عالج Angular حدثًا داخل مكوّن يستخدم استراتيجية OnPush، فإن إطار العمل سينفّذ كشف التغييرات داخل شجرة المكوّنات بأكملها. وسيتجاهل Angular الأشجار الفرعية للمكوّنات التي تستخدم جذورها OnPush، ولم تستقبل مُدخلات جديدة، وتقع خارج المكوّن الذي عالج الحدث.
+إذا عالج Angular حدثًا (event) داخل component يستخدم استراتيجية OnPush، فإن إطار العمل (framework) سينفّذ الـ change detection داخل شجرة (tree) الـ components بأكملها. وسيتجاهل Angular الأشجار الفرعية للـ components التي تستخدم جذورها OnPush، ولم تستقبل inputs جديدة، وتقع خارج الـ component الذي عالج الحدث.
 
-على سبيل المثال، إذا عالج Angular حدثًا داخل `MainComponent`، فإن إطار العمل سيشغّل كشف التغييرات على شجرة المكوّنات بأكملها. وسيتجاهل Angular الشجرة الفرعية التي جذرها `LoginComponent` لأنه يستخدم `OnPush` ولأن الحدث وقع خارج نطاقه.
+على سبيل المثال، إذا عالج Angular حدثًا داخل `MainComponent`، فإن إطار العمل سيشغّل الـ change detection على شجرة الـ components بأكملها. وسيتجاهل Angular الشجرة الفرعية التي جذرها `LoginComponent` لأنه يستخدم `OnPush` ولأن الحدث وقع خارج نطاقه.
 
 ```mermaid
 graph TD;
@@ -65,11 +65,11 @@ class details checkedNode
 class event eventNode
 ```
 
-## معالجة حدث من قِبل أحد المكوّنات المتفرعة من مكوّن يستخدم OnPush {#an-event-is-handled-by-a-descendant-of-a-component-with-onpush}
+## معالجة حدث من قِبل أحد الـ components المتفرعة من component يستخدم OnPush {#an-event-is-handled-by-a-descendant-of-a-component-with-onpush}
 
-إذا عالج Angular حدثًا في مكوّن يستخدم OnPush، فإن إطار العمل سينفّذ كشف التغييرات على شجرة المكوّنات بأكملها، بما في ذلك أسلاف المكوّن.
+إذا عالج Angular حدثًا (event) في component يستخدم OnPush، فإن إطار العمل (framework) سينفّذ الـ change detection على شجرة (tree) الـ components بأكملها، بما في ذلك أسلاف الـ component.
 
-على سبيل المثال، في المخطط أدناه، يعالج Angular حدثًا في `LoginComponent` الذي يستخدم OnPush. وسيستدعي Angular كشف التغييرات في الشجرة الفرعية للمكوّنات بأكملها بما فيها `MainComponent` (المكوّن الأب لـ `LoginComponent`)، رغم أن `MainComponent` يستخدم `OnPush` أيضًا. ويفحص Angular المكوّن `MainComponent` كذلك لأن `LoginComponent` جزء من عرضه (view).
+على سبيل المثال، في المخطط أدناه، يعالج Angular حدثًا في `LoginComponent` الذي يستخدم OnPush. وسيستدعي Angular الـ change detection في الشجرة الفرعية للـ components بأكملها بما فيها `MainComponent`، وهو الـ component الأب (parent) لـ `LoginComponent`، رغم أن `MainComponent` يستخدم `OnPush` أيضًا. ويفحص Angular الـ component `MainComponent` كذلك لأن `LoginComponent` جزء من الـ view الخاص به.
 
 ```mermaid
 graph TD;
@@ -91,11 +91,11 @@ class details checkedNode
 class event eventNode
 ```
 
-## مُدخلات جديدة لمكوّن يستخدم OnPush {#new-inputs-to-component-with-onpush}
+## الـ inputs الجديدة لـ component يستخدم OnPush {#new-inputs-to-component-with-onpush}
 
-سيشغّل Angular كشف التغييرات داخل مكوّن ابن يستخدم `OnPush` عند تعيين خاصية مُدخل نتيجة لربط في القالب.
+سيشغّل Angular الـ change detection داخل الـ component الابن (child) الذي يستخدم `OnPush` عند تعيين خاصية (property) input نتيجة لـ binding في الـ template.
 
-على سبيل المثال، في المخطط أدناه، يمرر `AppComponent` مُدخلًا جديدًا إلى `MainComponent` الذي يستخدم `OnPush`. سيشغّل Angular كشف التغييرات في `MainComponent` لكنه لن يشغّله في `LoginComponent`، الذي يستخدم `OnPush` أيضًا، ما لم يستقبل هو كذلك مُدخلات جديدة.
+على سبيل المثال، في المخطط أدناه، يمرر `AppComponent` input جديدًا إلى `MainComponent` الذي يستخدم `OnPush`. سيشغّل Angular الـ change detection في `MainComponent` لكنه لن يشغّله في `LoginComponent`، الذي يستخدم `OnPush` أيضًا، ما لم يستقبل هو كذلك inputs جديدة.
 
 ```mermaid
 graph TD;
@@ -118,5 +118,5 @@ class event eventNode
 
 ## الحالات الحدية {#edge-cases}
 
-- **تعديل خصائص المُدخلات في شيفرة TypeScript**. عندما تستخدم واجهة برمجية مثل `@ViewChild` أو `@ContentChild` للحصول على مرجع إلى مكوّن في TypeScript وتعدّل يدويًا خاصية `@Input`، لن يشغّل Angular كشف التغييرات تلقائيًا لمكوّنات OnPush. إذا كنت تحتاج إلى أن يشغّل Angular كشف التغييرات، فيمكنك حقن `ChangeDetectorRef` في مكوّنك واستدعاء `changeDetectorRef.markForCheck()` لتطلب من Angular جدولة كشف للتغييرات.
-- **تعديل مراجع الكائنات**. إذا استقبل مُدخل كائنًا قابلًا للتغيير كقيمة له وعدّلت الكائن مع الإبقاء على المرجع نفسه، فلن يستدعي Angular كشف التغييرات. هذا هو السلوك المتوقع لأن القيمة السابقة والقيمة الحالية للمُدخل تشيران إلى المرجع نفسه.
+- **تعديل خصائص (property) الـ inputs في شيفرة TypeScript**. عندما تستخدم أحد الـ APIs مثل `@ViewChild` أو `@ContentChild` للحصول على مرجع إلى component في TypeScript وتعدّل يدويًا خاصية `@Input`، لن يشغّل Angular الـ change detection تلقائيًا لـ components تستخدم OnPush. إذا كنت تحتاج إلى أن يشغّل Angular الـ change detection، فيمكنك حقن `ChangeDetectorRef` في الـ component واستدعاء `changeDetectorRef.markForCheck()` لتطلب من Angular جدولة change detection.
+- **تعديل مراجع الكائنات (object)**. إذا استقبل input كائنًا قابلًا للتغيير كقيمة له وعدّلت الكائن مع الإبقاء على المرجع نفسه، فلن يستدعي Angular الـ change detection. هذا هو السلوك المتوقع لأن القيمة السابقة والقيمة الحالية للـ input تشيران إلى المرجع نفسه.

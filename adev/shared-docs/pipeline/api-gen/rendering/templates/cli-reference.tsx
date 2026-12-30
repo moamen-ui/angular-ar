@@ -60,8 +60,8 @@ export function CliCommandReference(entry: CliCommandRenderable): h.JSX.Element 
         )}
         {entry.builders && entry.builders.length > 0 ? (
           <>
-            <h3>أدوات البناء</h3>
-            <p>لهذا الأمر أدوات البناء التالية</p>
+            <h3>الـ builders</h3>
+            <p>لهذا الأمر الـ builders التالية</p>
             <ul>
               {entry.builders.map((builder) => (
                 <li>

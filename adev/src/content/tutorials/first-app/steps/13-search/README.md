@@ -10,15 +10,15 @@ IMPORTANT: نوصي باستخدام بيئتك المحلية لهذه الخط
 
 ## ما ستتعلمه {#what-youll-learn}
 
-- سيستخدم تطبيقك بيانات من نموذج (form) للبحث عن المواقع السكنية المطابقة
+- سيستخدم تطبيقك بيانات من نموذج للبحث عن المواقع السكنية المطابقة
 - سيعرض تطبيقك المواقع السكنية المطابقة فقط
 
 <docs-workflow>
 
-<docs-step title="حدّث خصائص مكوّن الصفحة الرئيسية {#update-the-home-component-properties}">
-في هذه الخطوة، ستحدّث الصنف `Home` لتخزين البيانات في خاصية جديدة من نوع مصفوفة ستستخدمها للتصفية.
+<docs-step title="حدّث خصائص الـ home component {#update-the-home-component-properties}">
+في هذه الخطوة، ستحدّث الصنف `Home` لتخزين البيانات في خاصية (property) جديدة من نوع مصفوفة (array) ستستخدمها للتصفية.
 
-1. في `src/app/home/home.ts`، أضف إلى الصنف خاصية جديدة باسم `filteredLocationList`.
+1. في `src/app/home/home.ts`، أضف إلى الصنف (class) خاصية جديدة باسم `filteredLocationList`.
 
    <docs-code header="إضافة الخاصية filteredLocationList في home.ts" path="adev/src/content/tutorials/first-app/steps/14-http/src/app/home/home.ts" visibleLines="[28]"/>
 
@@ -30,28 +30,28 @@ IMPORTANT: نوصي باستخدام بيئتك المحلية لهذه الخط
 
 </docs-step>
 
-<docs-step title="حدّث قالب مكوّن الصفحة الرئيسية {#update-the-home-component-template}">
+<docs-step title="حدّث الـ template الخاص بالـ home component {#update-the-home-component-template}">
 يحتوي `Home` بالفعل على حقل إدخال ستستخدمه لالتقاط ما يُدخله المستخدم. سيُستخدم ذلك النص لتصفية النتائج.
 
-1. حدّث قالب (template) `Home` ليتضمن متغير قالب في العنصر `input` باسم `#filter`.
+1. حدّث الـ template في `Home` ليتضمن template variable في العنصر `input` باسم `#filter`.
 
-   <docs-code language="angular-ts" header="إضافة متغير قالب إلى عنصر input في HTML ضمن home.ts" path="adev/src/content/tutorials/first-app/steps/14-http/src/app/home/home.ts" visibleLines="[12]"/>
-   يستخدم هذا المثال [متغير مرجع القالب](guide/templates) للوصول إلى العنصر `input` بوصفه قيمة له.
+   <docs-code language="angular-ts" header="إضافة template variable إلى عنصر input في HTML ضمن home.ts" path="adev/src/content/tutorials/first-app/steps/14-http/src/app/home/home.ts" visibleLines="[12]"/>
+   يستخدم هذا المثال [الـ template reference variable](guide/templates) للوصول إلى العنصر `input` بوصفه قيمة له.
 
-1. بعد ذلك، حدّث قالب المكوّن (component) لإرفاق معالج حدث بالزر "Search".
+1. بعد ذلك، حدّث الـ template الخاص بالـ component لإرفاق معالج حدث (event handler) بالزر "Search".
 
    <docs-code language="angular-ts" header="ربط حدث النقر على الزر بدالة في home.ts" path="adev/src/content/tutorials/first-app/steps/14-http/src/app/home/home.ts" visibleLines="[13]"/>
 
-   من خلال الربط بالحدث `click` على العنصر `button`، يصبح بإمكانك استدعاء الدالة `filterResults`. وسيط الدالة هو الخاصية `value` لمتغير القالب `filter`. وتحديدًا، هو الخاصية `.value` للعنصر `input` في HTML.
+   من خلال الربط بالحدث `click` على العنصر `button`، يصبح بإمكانك استدعاء الدالة `filterResults`. وسيط (argument) الدالة (function) هو الخاصية `value` للـ template variable `filter`. وتحديدًا، هو الخاصية `.value` للعنصر `input` في HTML.
 
-1. التحديث الأخير للقالب يخص الموجّه (directive) `@for`. حدّث `@for` ليمرّ على قيم المصفوفة `filteredLocationList`.
+1. التحديث الأخير في الـ template يخص الـ directive `@for`. حدّث `@for` ليمرّ على قيم المصفوفة `filteredLocationList`.
 
-   <docs-code language="angular-ts" header="تحديث موجّه القالب @for في home.ts" path="adev/src/content/tutorials/first-app/steps/14-http/src/app/home/home.ts" visibleLines="[17,19]"/>
+   <docs-code language="angular-ts" header="تحديث الـ template directive @for في home.ts" path="adev/src/content/tutorials/first-app/steps/14-http/src/app/home/home.ts" visibleLines="[17,19]"/>
 
 </docs-step>
 
 <docs-step title="نفّذ دالة معالج الحدث {#implement-the-event-handler-function}">
-حُدِّث القالب ليربط الدالة `filterResults` بالحدث `click`. مهمتك التالية هي تنفيذ الدالة `filterResults` في الصنف `Home`.
+حُدِّث الـ template ليربط الدالة `filterResults` بالحدث `click`. مهمتك التالية هي تنفيذ الدالة `filterResults` في الصنف `Home`.
 
 1.  حدّث الصنف `Home` ليتضمن تنفيذ الدالة `filterResults`.
 
@@ -69,11 +69,11 @@ IMPORTANT: نوصي باستخدام بيئتك المحلية لهذه الخط
 
 </docs-workflow>
 
-SUMMARY: في هذا الدرس، استخدمت متغيرات القالب للتفاعل مع قيم القالب، وأضفت وظيفة البحث باستخدام ربط الأحداث (event binding) ودوال المصفوفات.
+SUMMARY: في هذا الدرس، استخدمت الـ template variables للتفاعل مع قيم الـ template، وأضفت وظيفة البحث باستخدام الـ event binding ودوال المصفوفات.
 
 لمزيد من المعلومات حول الموضوعات التي يغطيها هذا الدرس، تفضل بزيارة:
 
 <docs-pill-row>
-  <docs-pill href="guide/templates" title="متغيرات القالب"/>
+  <docs-pill href="guide/templates" title="الـ template variables"/>
   <docs-pill href="guide/templates/event-listeners" title="معالجة الأحداث"/>
 </docs-pill-row>

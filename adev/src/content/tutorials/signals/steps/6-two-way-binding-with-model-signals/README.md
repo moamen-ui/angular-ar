@@ -1,15 +1,15 @@
-# الربط ثنائي الاتجاه باستخدام إشارات النموذج
+# الـ two-way binding باستخدام الـ model signals
 
-بعد أن تعلّمت [تمرير البيانات إلى المكوّنات باستخدام إشارات المُدخلات](/tutorials/signals/5-component-communication-with-signals)، لنستكشف واجهة `model()` في Angular للربط ثنائي الاتجاه (two-way binding). إشارات النموذج (model signals) مثالية لمكوّنات واجهة المستخدم مثل مربعات الاختيار أو منزلقات اختيار القيمة (sliders) أو عناصر التحكم المخصصة في النماذج، حيث يحتاج المكوّن إلى استقبال قيمة وتحديثها معًا.
+بعد أن تعلّمت [تمرير البيانات إلى الـ components باستخدام الـ input signals](/tutorials/signals/5-component-communication-with-signals)، لنستكشف الـ API `model()` في Angular للـ two-way binding. الـ model signals مثالية للـ components الخاصة بواجهة المستخدم مثل مربعات الاختيار أو منزلقات اختيار القيمة (slider) أو الـ form controls المخصصة، حيث يحتاج الـ component إلى استقبال قيمة وتحديثها معًا.
 
-في هذا النشاط، ستنشئ مكوّن مربع اختيار مخصصًا يدير حالته بنفسه مع إبقاء المكوّن الأب متزامنًا.
+في هذا النشاط، ستنشئ component لمربع اختيار مخصص يدير حالته (state) بنفسه مع إبقاء الـ component الأب (parent) متزامنًا.
 
 <hr />
 
 <docs-workflow>
 
-<docs-step title="جهّز مربع الاختيار المخصص بإشارة نموذج {#set-up-the-custom-checkbox-with-model-signal}">
-أنشئ في المكوّن `custom-checkbox` إشارة نموذج تستطيع استقبال قيمة المكوّن الأب وتحديثها.
+<docs-step title="جهّز مربع الاختيار المخصص بـ model signal {#set-up-the-custom-checkbox-with-model-signal}">
+أنشئ في الـ component `custom-checkbox` model signal يستطيع استقبال قيمة الـ component الأب وتحديثها.
 
 ```ts
 // Add imports for model signals
@@ -22,11 +22,11 @@ checked = model.required<boolean>();
 label = input<string>('');
 ```
 
-على عكس إشارات `input()` التي تكون للقراءة فقط، يمكن قراءة إشارات `model()` والكتابة فيها.
+على عكس الـ signals `input()` التي تكون للقراءة فقط، يمكن قراءة الـ signals `model()` والكتابة فيها.
 </docs-step>
 
-<docs-step title="أنشئ قالب مربع الاختيار {#create-the-checkbox-template}">
-ابنِ قالب مربع الاختيار بحيث يستجيب للنقرات ويحدّث نموذجه الخاص.
+<docs-step title="أنشئ الـ template لمربع الاختيار {#create-the-checkbox-template}">
+ابنِ الـ template لمربع الاختيار بحيث يستجيب للنقرات ويحدّث الـ model الخاص به.
 
 ```html
 <label class="custom-checkbox">
@@ -36,11 +36,11 @@ label = input<string>('');
 </label>
 ```
 
-يقرأ المكوّن من إشارة النموذج الخاصة به، ولديه دالة لتحديثها.
+يقرأ الـ component من الـ model signal الخاص به، ولديه دالة لتحديثه.
 </docs-step>
 
 <docs-step title="أضف دالة التبديل {#add-the-toggle-method}">
-نفّذ دالة التبديل التي تحدّث إشارة النموذج عند النقر على مربع الاختيار.
+نفّذ دالة التبديل التي تحدّث الـ model signal عند النقر على مربع الاختيار.
 
 ```ts
 toggle() {
@@ -49,11 +49,11 @@ toggle() {
 }
 ```
 
-عندما يستدعي المكوّن الابن `this.checked.set()`، ينتقل التغيير تلقائيًا إلى المكوّن الأب. وهذا هو الفرق الجوهري عن إشارات `input()`.
+عندما يستدعي الـ component الابن (child) `this.checked.set()`، ينتقل التغيير تلقائيًا إلى الـ component الأب. وهذا هو الفرق الجوهري عن الـ signals `input()`.
 </docs-step>
 
-<docs-step title="أعدّ الربط ثنائي الاتجاه في المكوّن الأب {#set-up-two-way-binding-in-the-parent}">
-أولًا، أزل التعليق عن خصائص إشارات النموذج ودوالّها في `app.ts`:
+<docs-step title="أعدّ الـ two-way binding في الـ component الأب {#set-up-two-way-binding-in-the-parent}">
+أولًا، أزل التعليق عن خصائص (property) الـ model signals ودوالّها في `app.ts`:
 
 ```ts
 // Parent signal models
@@ -71,9 +71,9 @@ resetAll() {
 }
 ```
 
-ثم حدّث القالب:
+ثم حدّث الـ template:
 
-الجزء 1. **أزل التعليق عن مربعات الاختيار وأضف الربط ثنائي الاتجاه:**
+الجزء 1. **أزل التعليق عن مربعات الاختيار وأضف الـ two-way binding:**
 
 - استبدل `___ADD_TWO_WAY_BINDING___` بـ `[(checked)]="agreedToTerms"` في مربع الاختيار الأول
 - استبدل `___ADD_TWO_WAY_BINDING___` بـ `[(checked)]="enableNotifications"` في الثاني
@@ -94,38 +94,38 @@ resetAll() {
 }
 ```
 
-الجزء 3. **أضف معالجات النقر إلى الأزرار:**
+الجزء 3. **أضف معالجات النقر (click handler) إلى الأزرار:**
 
 ```html
 <button (click)="toggleTermsFromParent()">Toggle Terms from Parent</button>
 <button (click)="resetAll()">Reset All</button>
 ```
 
-تنشئ صياغة `[(checked)]` ربطًا ثنائي الاتجاه: تتدفق البيانات إلى الأسفل نحو المكوّن، وتعود التغييرات إلى الأعلى نحو المكوّن الأب عبر إطلاق حدث يشير إلى الإشارة نفسها، وهو _لا_ يستدعي دالة قراءة الإشارة مباشرة.
+تنشئ الصياغة (syntax) `[(checked)]` two-way binding: تتدفق البيانات إلى الأسفل نحو الـ component، وتعود التغييرات إلى الأعلى نحو الـ component الأب عبر إطلاق حدث (event) يشير إلى الـ signal نفسه، وهو _لا_ يستدعي الـ getter الخاص بالـ signal مباشرة.
 </docs-step>
 
-<docs-step title="اختبر الربط ثنائي الاتجاه {#test-the-two-way-binding}">
-تفاعل مع تطبيقك لترى الربط ثنائي الاتجاه أثناء عمله:
+<docs-step title="اختبر الـ two-way binding {#test-the-two-way-binding}">
+تفاعل مع تطبيقك لترى الـ two-way binding أثناء عمله:
 
-1. **انقر مربعات الاختيار** - يحدّث المكوّن حالته الخاصة ويُعلم المكوّن الأب
-2. **انقر "Toggle Terms from Parent"** - تنتقل تحديثات المكوّن الأب إلى الأسفل نحو المكوّن
-3. **انقر "Reset All"** - يعيد المكوّن الأب ضبط النموذجين، وتتحدّث المكوّنات تلقائيًا
+1. **انقر مربعات الاختيار** - يحدّث الـ component حالته الخاصة ويُعلم الـ component الأب
+2. **انقر "Toggle Terms from Parent"** - تنتقل تحديثات الـ component الأب إلى الأسفل نحو الـ component
+3. **انقر "Reset All"** - يعيد الـ component الأب ضبط كلا الـ models، وتتحدّث الـ components تلقائيًا
 
-يستطيع كل من المكوّن الأب والابن تحديث الحالة المشتركة، ويبقى كلاهما متزامنًا تلقائيًا!
+يستطيع كل من الـ component الأب والابن تحديث الحالة المشتركة، ويبقى كلاهما متزامنًا تلقائيًا!
 </docs-step>
 
 </docs-workflow>
 
-رائع! لقد تعلّمت كيف تتيح إشارات النموذج الربط ثنائي الاتجاه:
+رائع! لقد تعلّمت كيف تتيح الـ model signals الـ two-way binding:
 
-- **إشارات النموذج** - استخدم `model()` و`model.required()` للقيم التي يمكن قراءتها والكتابة فيها
-- **الربط ثنائي الاتجاه** - استخدم صياغة `[(property)]` لربط إشارات المكوّن الأب بنماذج المكوّن الابن
-- **مثالية لمكوّنات واجهة المستخدم** - مربعات الاختيار وعناصر تحكم النماذج والأدوات المصغرة التي تحتاج إلى إدارة حالتها الخاصة
-- **مزامنة تلقائية** - يبقى المكوّنان الأب والابن متزامنين دون معالجة يدوية للأحداث
+- **الـ model signals** - استخدم `model()` و`model.required()` للقيم التي يمكن قراءتها والكتابة فيها
+- **الـ two-way binding** - استخدم صياغة `[(property)]` لربط الـ signals في الـ component الأب بالـ models في الـ component الابن
+- **مثالية للـ components الخاصة بواجهة المستخدم** - مربعات الاختيار والـ form controls والأدوات المصغرة التي تحتاج إلى إدارة حالتها الخاصة
+- **مزامنة تلقائية** - يبقى الـ component الأب والـ component الابن متزامنين دون معالجة يدوية للأحداث
 
 **متى تستخدم `model()` بدلًا من `input()`:**
 
 - استخدم `input()` للبيانات التي تتدفق إلى الأسفل فقط (بيانات العرض، الإعدادات)
-- استخدم `model()` لمكوّنات واجهة المستخدم التي تحتاج إلى تحديث قيمتها الخاصة (عناصر تحكم النماذج، أزرار التبديل)
+- استخدم `model()` للـ components الخاصة بواجهة المستخدم التي تحتاج إلى تحديث قيمتها الخاصة (الـ form controls، أزرار التبديل)
 
-في الدرس التالي، ستتعرّف على [استخدام الإشارات مع الخدمات](/tutorials/signals/7-using-signals-with-services)!
+في الدرس التالي، ستتعرّف على [استخدام الـ signals مع الـ services](/tutorials/signals/7-using-signals-with-services)!

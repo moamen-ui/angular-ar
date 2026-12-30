@@ -1,14 +1,14 @@
-# واجهة تركيب الموجّهات البرمجية
+# الـ directive composition API
 
-تقدم موجّهات (directives) Angular طريقة رائعة لتغليف السلوكيات القابلة لإعادة الاستخدام. يمكن للموجّهات أن تطبق سمات وأصناف CSS ومستمعي أحداث على عنصر.
+تقدم الـ directives في Angular طريقة رائعة لتغليف السلوكيات القابلة لإعادة الاستخدام. يمكن للـ directives أن تطبق سمات (attribute) وأصناف CSS (CSS class) ومستمعي أحداث (event listener) على عنصر (element).
 
-تتيح لك _واجهة تركيب الموجّهات البرمجية_ (directive composition API) تطبيق الموجّهات على العنصر المضيف (host element) للمكوّن من _داخل_ صنف TypeScript الخاص بالمكوّن.
+تتيح لك الـ _directive composition API_ تطبيق الـ directives على الـ host element للـ component من _داخل_ صنف TypeScript الخاص بالـ component.
 
-## إضافة موجّهات إلى مكوّن {#adding-directives-to-a-component}
+## إضافة directives إلى component {#adding-directives-to-a-component}
 
-تطبّق الموجّهات على مكوّن (component) بإضافة خاصية `hostDirectives` إلى مزخرِف (decorator) المكوّن. تسمى هذه الموجّهات _موجّهات مضيفة_ (host directives).
+تطبّق الـ directives على component بإضافة خاصية `hostDirectives` إلى الـ decorator الخاص بالـ component. تسمى هذه الـ directives _host directives_.
 
-في هذا المثال، يُطبَّق الموجّه `MenuBehavior` على العنصر المضيف لـ `AdminMenu`. يعمل هذا بطريقة مشابهة لتطبيق `MenuBehavior` على العنصر `<admin-menu>` في قالب (template).
+في هذا المثال، يُطبَّق الـ directive `MenuBehavior` على الـ host element لـ `AdminMenu`. يعمل هذا بطريقة مشابهة لتطبيق `MenuBehavior` على العنصر `<admin-menu>` في الـ template.
 
 ```ts
 @Component({
@@ -19,18 +19,18 @@
 export class AdminMenu {}
 ```
 
-عندما يعرض إطار العمل مكوّنًا، يُنشئ Angular أيضًا نسخة (instance) من كل موجّه مضيف. ويُطبَّق ربط العنصر المضيف الخاص بالموجّهات على العنصر المضيف للمكوّن. بشكل افتراضي، لا تُكشف مُدخلات (inputs) الموجّهات المضيفة ومُخرجاتها (outputs) ضمن الواجهة البرمجية العامة للمكوّن. راجع [تضمين المُدخلات والمُخرجات](#including-inputs-and-outputs) أدناه للمزيد من المعلومات.
+عندما يعرض إطار العمل (framework) component، يُنشئ Angular أيضًا نسخة من كل host directive. وتُطبَّق الـ host bindings الخاصة بالـ directives على الـ host element للـ component. بشكل افتراضي، لا تُكشف الـ inputs والـ outputs الخاصة بالـ host directives ضمن الـ API العام للـ component. راجع [تضمين الـ inputs والـ outputs](#including-inputs-and-outputs) أدناه للمزيد من المعلومات.
 
-تخضع الموجّهات المضيفة للقيود التالية:
+تخضع الـ host directives للقيود التالية:
 
-- **يطبّق Angular الموجّهات المضيفة بشكل ساكن وقت التصريف (compile).** لا يمكنك إضافة
-  موجّهات ديناميكيًا وقت التشغيل.
-- **لا يجوز للموجّهات المستخدمة في `hostDirectives` أن تحدد `standalone: false`.**
-- **يتجاهل Angular خاصية `selector` للموجّهات المطبقة في خاصية `hostDirectives`.**
+- **يطبّق Angular الـ host directives بشكل ثابت (static) وقت التصريف (compile time).** لا يمكنك إضافة
+  directives ديناميكيًا وقت التشغيل (runtime).
+- **لا يجوز للـ directives المستخدمة في `hostDirectives` أن تحدد `standalone: false`.**
+- **يتجاهل Angular خاصية `selector` للـ directives المطبقة في خاصية `hostDirectives`.**
 
-## تضمين المُدخلات والمُخرجات {#including-inputs-and-outputs}
+## تضمين الـ inputs والـ outputs {#including-inputs-and-outputs}
 
-عندما تطبّق `hostDirectives` على مكوّنك، لا تُضمَّن مُدخلات الموجّهات المضيفة ومُخرجاتها في الواجهة البرمجية لمكوّنك بشكل افتراضي. يمكنك تضمين المُدخلات والمُخرجات صراحةً في الواجهة البرمجية لمكوّنك بتوسيع العنصر المقابل في `hostDirectives`:
+عندما تطبّق `hostDirectives` على الـ component، لا تُضمَّن الـ inputs والـ outputs الخاصة بالـ host directives في الـ API الخاص بالـ component بشكل افتراضي. يمكنك تضمين الـ inputs والـ outputs صراحةً في الـ API الخاص بالـ component بتوسيع العنصر المقابل في `hostDirectives`:
 
 ```ts
 @Component({
@@ -47,13 +47,13 @@ export class AdminMenu {}
 export class AdminMenu {}
 ```
 
-بتحديد المُدخلات والمُخرجات صراحةً، يمكن لمستخدمي المكوّن الذي يحمل `hostDirectives` ربطها في قالب:
+بتحديد الـ inputs والـ outputs صراحةً، يمكن لمستخدمي الـ component الذي يحمل `hostDirectives` ربطها في الـ template:
 
 ```angular-html
 <admin-menu menuId="top-menu" (menuClosed)="logMenuClosed()"></admin-menu>
 ```
 
-علاوة على ذلك، يمكنك إعطاء أسماء مستعارة (alias) لمُدخلات موجّه مضيف ومُخرجاته لتخصيص الواجهة البرمجية لمكوّنك:
+علاوة على ذلك، يمكنك إعطاء أسماء مستعارة (alias) للـ inputs والـ outputs الخاصة بـ host directive لتخصيص الـ API الخاص بالـ component:
 
 ```ts
 @Component({
@@ -74,13 +74,13 @@ export class AdminMenu {}
 <admin-menu id="top-menu" (closed)="logMenuClosed()"></admin-menu>
 ```
 
-## إضافة موجّهات إلى موجّه آخر {#adding-directives-to-another-directive}
+## إضافة directives إلى directive آخر {#adding-directives-to-another-directive}
 
-يمكنك أيضًا إضافة `hostDirectives` إلى موجّهات أخرى، إضافة إلى المكوّنات. يتيح ذلك التجميع المتعدي لعدة سلوكيات.
+يمكنك أيضًا إضافة `hostDirectives` إلى directives أخرى، إضافة إلى الـ components. يتيح ذلك التجميع المتعدي لعدة سلوكيات.
 
-يعرّف المثال التالي موجّهين، `Menu` و`Tooltip`، ثم يركّب سلوكهما في `MenuWithTooltip`. وأخيرًا، يطبّق `MenuWithTooltip` على `SpecializedMenuWithTooltip`.
+يعرّف المثال التالي اثنين من الـ directives، `Menu` و`Tooltip`، ثم يركّب سلوكهما في `MenuWithTooltip`. وأخيرًا، يطبّق `MenuWithTooltip` على `SpecializedMenuWithTooltip`.
 
-عند استخدام `SpecializedMenuWithTooltip` في قالب، فإنه يُنشئ نسخًا من كل من `Menu` و`Tooltip` و`MenuWithTooltip`. ويُطبَّق ربط العنصر المضيف لكل من هذه الموجّهات على العنصر المضيف لـ `SpecializedMenuWithTooltip`.
+عند استخدام `SpecializedMenuWithTooltip` في الـ template، فإنه يُنشئ نسخًا من كل من `Menu` و`Tooltip` و`MenuWithTooltip`. وتُطبَّق الـ host bindings الخاصة بكل من هذه الـ directives على الـ host element لـ `SpecializedMenuWithTooltip`.
 
 ```ts
 @Directive({/* ... */})
@@ -102,13 +102,13 @@ export class MenuWithTooltip {}
 export class SpecializedMenuWithTooltip {}
 ```
 
-## دلالات الموجّهات المضيفة {#host-directive-semantics}
+## دلالات الـ host directives {#host-directive-semantics}
 
-### ترتيب تنفيذ الموجّهات {#directive-execution-order}
+### ترتيب تنفيذ الـ directives {#directive-execution-order}
 
-تمر الموجّهات المضيفة بدورة الحياة نفسها التي تمر بها المكوّنات والموجّهات المستخدمة مباشرة في قالب. لكن الموجّهات المضيفة تنفّذ دائمًا دالة البناء (constructor) وخطّافات دورة الحياة والربط الخاصة بها _قبل_ المكوّن أو الموجّه الذي طُبِّقت عليه.
+تمر الـ host directives بدورة الحياة (lifecycle) نفسها التي تمر بها الـ components والـ directives المستخدمة مباشرة في الـ template. لكن الـ host directives تنفّذ دائمًا الـ constructor والـ lifecycle hooks والـ bindings الخاصة بها _قبل_ الـ component أو الـ directive الذي طُبِّقت عليه.
 
-يبيّن المثال التالي استخدامًا بسيطًا لموجّه مضيف:
+يبيّن المثال التالي استخدامًا بسيطًا لـ host directive:
 
 ```ts
 @Component({
@@ -123,14 +123,14 @@ export class AdminMenu {}
 
 1. إنشاء نسخة من `MenuBehavior`
 2. إنشاء نسخة من `AdminMenu`
-3. يستقبل `MenuBehavior` المُدخلات (`ngOnInit`)
-4. يستقبل `AdminMenu` المُدخلات (`ngOnInit`)
-5. يطبّق `MenuBehavior` ربط العنصر المضيف
-6. يطبّق `AdminMenu` ربط العنصر المضيف
+3. يستقبل `MenuBehavior` الـ inputs (`ngOnInit`)
+4. يستقبل `AdminMenu` الـ inputs (`ngOnInit`)
+5. يطبّق `MenuBehavior` الـ host bindings
+6. يطبّق `AdminMenu` الـ host bindings
 
-يعني ترتيب العمليات هذا أن المكوّنات التي لديها `hostDirectives` يمكنها تجاوز أي ربط للعنصر المضيف يحدده موجّه مضيف.
+يعني ترتيب العمليات هذا أن الـ components التي لديها `hostDirectives` يمكنها تجاوز أي host binding يحدده host directive.
 
-يمتد ترتيب العمليات هذا إلى سلاسل الموجّهات المضيفة المتداخلة، كما يبيّن المثال التالي.
+يمتد ترتيب العمليات هذا إلى سلاسل الـ host directives المتداخلة (nested)، كما يبيّن المثال التالي.
 
 ```ts
 @Directive({...})
@@ -152,30 +152,30 @@ export class EvenMoreCustomTooltip { }
 1. إنشاء نسخة من `Tooltip`
 2. إنشاء نسخة من `CustomTooltip`
 3. إنشاء نسخة من `EvenMoreCustomTooltip`
-4. يستقبل `Tooltip` المُدخلات (`ngOnInit`)
-5. يستقبل `CustomTooltip` المُدخلات (`ngOnInit`)
-6. يستقبل `EvenMoreCustomTooltip` المُدخلات (`ngOnInit`)
-7. يطبّق `Tooltip` ربط العنصر المضيف
-8. يطبّق `CustomTooltip` ربط العنصر المضيف
-9. يطبّق `EvenMoreCustomTooltip` ربط العنصر المضيف
+4. يستقبل `Tooltip` الـ inputs (`ngOnInit`)
+5. يستقبل `CustomTooltip` الـ inputs (`ngOnInit`)
+6. يستقبل `EvenMoreCustomTooltip` الـ inputs (`ngOnInit`)
+7. يطبّق `Tooltip` الـ host bindings
+8. يطبّق `CustomTooltip` الـ host bindings
+9. يطبّق `EvenMoreCustomTooltip` الـ host bindings
 
-### حقن التبعيات {#dependency-injection}
+### الـ dependency injection {#dependency-injection}
 
-يمكن لمكوّن أو موجّه يحدد `hostDirectives` أن يحقن نسخ تلك الموجّهات المضيفة، والعكس صحيح.
+يمكن للـ component أو الـ directive الذي يحدد `hostDirectives` أن يحقن نسخ تلك الـ host directives، والعكس صحيح.
 
-عند تطبيق موجّهات مضيفة على مكوّن، يمكن لكل من المكوّن والموجّهات المضيفة تعريف مزوّدات (providers).
+عند تطبيق host directives على component، يمكن لكل من الـ component والـ host directives تعريف providers.
 
-إذا كان كلٌّ من المكوّن أو الموجّه الذي لديه `hostDirectives` وتلك الموجّهات المضيفة يوفّر رمز الحقن (injection token) نفسه، فإن المزوّدات التي يعرّفها الصنف الذي لديه `hostDirectives` تكون لها الأولوية على المزوّدات التي تعرّفها الموجّهات المضيفة.
+إذا كان كلٌّ من الـ component أو الـ directive الذي لديه `hostDirectives` وتلك الـ host directives يوفّر injection token نفسه، فإن الـ providers التي يعرّفها الصنف (class) الذي لديه `hostDirectives` تكون لها الأولوية على الـ providers التي تعرّفها الـ host directives.
 
-### إزالة تكرار الموجّهات المضيفة {#host-directive-de-duplication}
+### إزالة تكرار الـ host directives {#host-directive-de-duplication}
 
-عندما يظهر الموجّه نفسه أكثر من مرة في شجرة الموجّهات المضيفة المحلولة، تُزال النسخ المكررة تلقائيًا بدلًا من رمي خطأ. تُستخدم قاعدتان حتميتان لتقرير أي مطابقة تبقى.
+عندما يظهر الـ directive نفسه أكثر من مرة في شجرة (tree) الـ host directives المحلولة، تُزال النسخ المكررة تلقائيًا بدلًا من رمي خطأ. تُستخدم قاعدتان حتميتان لتقرير أي مطابقة تبقى.
 
-#### مطابقة القالب لها الأولوية {#template-match-takes-precedence}
+#### مطابقة الـ template لها الأولوية {#template-match-takes-precedence}
 
-إذا طابق موجّه عنصرًا مرة عبر **محدِّد قالب** (template selector) وظهر أيضًا بوصفه **موجّهًا مضيفًا**، فإن Angular يُبقي مطابقة القالب فقط ويتخلص من جميع مطابقات الموجّه المضيف.
+إذا طابق directive عنصرًا (element) مرة عبر **الـ template selector** وظهر أيضًا بوصفه **host directive**، فإن Angular يُبقي مطابقة الـ template فقط ويتخلص من جميع مطابقات الـ host directive.
 
-النموذج الذهني هو أن مطابقة الموجّه المضيف تمثل `Partial<YourDirective>`، أي تطبيقًا جزئيًا تُكشف فيه فقط المُدخلات والمُخرجات المدرجة صراحةً في `hostDirectives`، بينما تمثل مطابقة القالب الموجّه الكامل بواجهته البرمجية العامة الكاملة.
+النموذج الذهني هو أن مطابقة الـ host directive تمثل `Partial<YourDirective>`، أي تطبيقًا جزئيًا تُكشف فيه فقط الـ inputs والـ outputs المدرجة صراحةً في `hostDirectives`، بينما تمثل مطابقة الـ template الـ directive الكامل بالـ API العام الكامل الخاص به.
 
 ```ts
 @Directive({selector: '[hoverable]'})
@@ -194,11 +194,11 @@ export class Button {}
 <app-button hoverable></app-button>
 ```
 
-#### تُدمج مطابقات الموجّه المضيف المتعددة {#multiple-host-directive-matches-are-merged}
+#### تُدمج مطابقات الـ host directive المتعددة {#multiple-host-directive-matches-are-merged}
 
-إذا ظهر الموجّه نفسه **أكثر من مرة بوصفه موجّهًا مضيفًا**، على سبيل المثال عندما يصرّح موجّهان كلاهما بتبعية مشتركة في `hostDirectives` الخاصة بهما، يدمج Angular جميع النسخ في نسخة موجّه واحدة. وتُجمع تعيينات المُدخلات والمُخرجات من جميع النسخ.
+إذا ظهر الـ directive نفسه **أكثر من مرة بوصفه host directive**، على سبيل المثال عندما يصرّح اثنان من الـ directives كلاهما عن dependency مشتركة في `hostDirectives` الخاصة بهما، يدمج Angular جميع النسخ في نسخة directive واحدة. وتُجمع تعيينات الـ inputs والـ outputs من جميع النسخ.
 
-يحل هذا [مشكلة الماسة](https://en.wikipedia.org/wiki/Multiple_inheritance#The_diamond_problem) (diamond problem) التقليدية في تركيب الموجّهات المضيفة:
+يحل هذا [مشكلة الماسة](https://en.wikipedia.org/wiki/Multiple_inheritance#The_diamond_problem) (diamond problem) التقليدية في تركيب الـ host directives:
 
 ```ts
 // A shared behavior that both triggers need
@@ -234,13 +234,13 @@ export class DropdownTrigger {
 <button popoverTrigger dropdownTrigger>Actions</button>
 ```
 
-HELPFUL: لأن Angular ينتج نسخة واحدة فقط من الموجّه المشترك، فإن كلًا من `PopoverTrigger` و`DropdownTrigger` يستقبل نسخة `TriggerRef` نفسها عند حقنها.
+HELPFUL: لأن Angular ينتج نسخة واحدة فقط من الـ directive المشترك، فإن كلًا من `PopoverTrigger` و`DropdownTrigger` يستقبل نسخة `TriggerRef` نفسها عند حقنها.
 
 #### الأسماء المستعارة المتعارضة {#conflicting-aliases}
 
-عندما يدمج Angular مطابقات الموجّه المضيف المكررة، فإنه يدمج أيضًا تعيينات المُدخلات والمُخرجات الخاصة بها.
+عندما يدمج Angular مطابقات الـ host directive المكررة، فإنه يدمج أيضًا تعيينات الـ inputs والـ outputs الخاصة بها.
 
-إذا كشفت نسختان من الموجّه المضيف نفسه **المُدخل أو المُخرج نفسه تحت أسماء بديلة مختلفة**، يرمي Angular خطأ وقت التصريف ([NG8024](errors/NG8024)).
+إذا كشفت نسختان من الـ host directive نفسه **الـ input أو الـ output نفسه تحت أسماء بديلة مختلفة**، يرمي Angular خطأ وقت التصريف (compile time) ([NG8024](errors/NG8024)).
 
 ```ts
 @Directive({
@@ -263,11 +263,11 @@ export class DropdownTrigger {}
 <button popoverTrigger dropdownTrigger></button>
 ```
 
-لحل ذلك، تأكد من أن المسارين يكشفان المُدخل أو المُخرج المشترك تحت الاسم المستعار نفسه، أو لا يكشفانه إطلاقًا.
+لحل ذلك، تأكد من أن المسارين يكشفان الـ input أو الـ output المشترك تحت الاسم المستعار نفسه، أو لا يكشفانه إطلاقًا.
 
 ## ما التالي {#whats-next}
 
 <docs-pill-row>
-  <docs-pill href="guide/directives/structural-directives" title="الموجّهات البنيوية"/>
-  <docs-pill href="guide/components/host-elements" title="العناصر المضيفة للمكوّنات"/>
+  <docs-pill href="guide/directives/structural-directives" title="الـ structural directives"/>
+  <docs-pill href="guide/components/host-elements" title="الـ host elements الخاصة بالـ components"/>
 </docs-pill-row>

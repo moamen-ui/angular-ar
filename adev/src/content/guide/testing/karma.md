@@ -1,6 +1,6 @@
 # الاختبار باستخدام Karma وJasmine
 
-مع أن [Vitest](https://vitest.dev) هو مشغّل الاختبارات الافتراضي لمشاريع Angular الجديدة، فإن [Karma](https://karma-runner.github.io) لا يزال مشغّل اختبارات مدعومًا وواسع الاستخدام. يقدّم هذا الدليل تعليمات لاختبار تطبيق Angular الخاص بك باستخدام مشغّل الاختبارات Karma مع إطار الاختبار [Jasmine](https://jasmine.github.io).
+مع أن [Vitest](https://vitest.dev) هو مشغّل الاختبارات الافتراضي لمشاريع Angular الجديدة، فإن [Karma](https://karma-runner.github.io) لا يزال مشغّل اختبارات مدعومًا وواسع الاستخدام. يقدّم هذا الدليل تعليمات لاختبار تطبيق Angular باستخدام مشغّل الاختبارات Karma مع إطار الاختبار [Jasmine](https://jasmine.github.io).
 
 ## إعداد Karma وJasmine {#setting-up-karma-and-jasmine}
 
@@ -18,7 +18,7 @@ ng new my-karma-app --test-runner=karma
 
 لإضافة Karma وJasmine إلى مشروع قائم، اتبع الخطوات التالية:
 
-1.  **ثبّت الحزم اللازمة:**
+1.  **ثبّت الـ packages اللازمة:**
 
     <docs-code-multifile>
       <docs-code header="npm" language="shell">
@@ -59,9 +59,9 @@ ng new my-karma-app --test-runner=karma
     }
     ```
 
-3.  **حدّث `tsconfig.spec.json` لأنواع Jasmine:**
+3.  **حدّث `tsconfig.spec.json` لأنواع (type) Jasmine:**
 
-    لضمان أن يتعرّف TypeScript على دوال الاختبار العامة مثل `describe` و`it`، أضف `"jasmine"` إلى المصفوفة `types` في ملف `tsconfig.spec.json`:
+    لضمان أن يتعرّف TypeScript على دوال (function) الاختبار العامة مثل `describe` و`it`، أضف `"jasmine"` إلى المصفوفة `types` في ملف `tsconfig.spec.json`:
 
     ```json
     {
@@ -84,7 +84,7 @@ ng test
 
 يبني الأمر `ng test` التطبيق في _وضع المراقبة_ ويشغّل [مشغّل الاختبارات Karma](https://karma-runner.github.io).
 
-وتبدو مخرجات الطرفية على النحو الآتي:
+وتبدو مخرجات وحدة التحكم (console) على النحو الآتي:
 
 ```shell
 
@@ -178,7 +178,7 @@ coverageReporter: {
 ng test --no-watch --no-progress --browsers=ChromeHeadless
 ```
 
-NOTE: الخياران `--no-watch` و`--no-progress` ضروريان لـ Karma في بيئات CI لضمان أن تُشغَّل الاختبارات مرة واحدة وتنتهي انتهاءً سليمًا. كما أن الخيار `--browsers=ChromeHeadless` أساسي لتشغيل الاختبارات في بيئة متصفح دون واجهة رسومية.
+NOTE: خيارا سطر الأوامر `--no-watch` و`--no-progress` ضروريان لـ Karma في بيئات CI لضمان أن تُشغَّل الاختبارات مرة واحدة وتنتهي انتهاءً سليمًا. كما أن خيار سطر الأوامر `--browsers=ChromeHeadless` أساسي لتشغيل الاختبارات في بيئة متصفح دون واجهة رسومية.
 
 ## تصحيح أخطاء الاختبارات {#debugging-tests}
 

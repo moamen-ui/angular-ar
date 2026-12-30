@@ -1,19 +1,19 @@
-<docs-decorative-header title="المكوّنات" imgSrc="adev/src/assets/images/components.svg"> <!-- markdownlint-disable-line -->
+<docs-decorative-header title="الـ components" imgSrc="adev/src/assets/images/components.svg"> <!-- markdownlint-disable-line -->
 اللبنة الأساسية لإنشاء التطبيقات في Angular.
 </docs-decorative-header>
 
-المكوّنات (components) هي اللبنات الرئيسية لتطبيقات Angular. يمثل كل مكوّن جزءًا من صفحة ويب أكبر. ويساعد تنظيم التطبيق في مكوّنات على إضفاء بنية على مشروعك، إذ يفصل الشيفرة بوضوح إلى أجزاء محددة تسهل صيانتها وتنميتها مع مرور الوقت.
+الـ components هي اللبنات الرئيسية لتطبيقات Angular. يمثل كل component جزءًا من صفحة ويب أكبر. ويساعد تنظيم التطبيق في components على إضفاء بنية على مشروعك، إذ يفصل الشيفرة بوضوح إلى أجزاء محددة تسهل صيانتها وتنميتها مع مرور الوقت.
 
-## تعريف مكوّن {#defining-a-component}
+## تعريف component {#defining-a-component}
 
-لكل مكوّن بضعة أجزاء رئيسية:
+لكل component بضعة أجزاء رئيسية:
 
-1. [مزخرِف](https://www.typescriptlang.org/docs/handbook/decorators.html) (decorator) `@Component` يحتوي على بعض الإعدادات التي يستخدمها Angular.
-2. قالب (template) HTML يتحكم فيما يُعرض في DOM.
-3. [محدِّد CSS](https://developer.mozilla.org/docs/Learn/CSS/Building_blocks/Selectors) (selector) يحدد كيفية استخدام المكوّن في HTML.
-4. صنف TypeScript يتضمن السلوكيات، مثل معالجة مُدخلات المستخدم أو إرسال الطلبات إلى خادم.
+1. الـ [decorator](https://www.typescriptlang.org/docs/handbook/decorators.html) `@Component` يحتوي على بعض الإعدادات التي يستخدمها Angular.
+2. الـ template بصيغة HTML يتحكم فيما يُعرض في الـ DOM.
+3. الـ [CSS selector](https://developer.mozilla.org/docs/Learn/CSS/Building_blocks/Selectors) يحدد كيفية استخدام الـ component في HTML.
+4. صنف (class) TypeScript يتضمن السلوكيات، مثل معالجة مُدخلات المستخدم أو إرسال الطلبات (request) إلى خادم (server).
 
-إليك مثالًا مبسطًا لمكوّن `UserProfile`.
+إليك مثالًا مبسطًا لـ component `UserProfile`.
 
 ```angular-ts {header: "user-profile.ts"}
 @Component({
@@ -28,7 +28,7 @@ export class UserProfile {
 }
 ```
 
-يقبل المزخرِف `@Component` أيضًا، بشكل اختياري، الخاصية `styles` لأي CSS تريد تطبيقه على قالبك:
+يقبل الـ decorator `@Component` أيضًا، بشكل اختياري، الخاصية `styles` لأي CSS تريد تطبيقه على الـ template:
 
 ```angular-ts {header: "user-profile.ts"}
 @Component({
@@ -50,7 +50,7 @@ export class UserProfile {
 
 ### فصل HTML و CSS في ملفات منفصلة {#separating-html-and-css-into-separate-files}
 
-يمكنك تعريف HTML و CSS الخاصين بالمكوّن في ملفات منفصلة باستخدام `templateUrl` و `styleUrl`:
+يمكنك تعريف HTML و CSS الخاصين بالـ component في ملفات منفصلة باستخدام `templateUrl` و `styleUrl`:
 
 ```angular-ts {header: "user-profile.ts"}
 @Component({
@@ -74,9 +74,9 @@ h1 {
 }
 ```
 
-## استخدام المكوّنات {#using-components}
+## استخدام الـ components {#using-components}
 
-تبني التطبيق بتركيب عدة مكوّنات معًا. على سبيل المثال، إذا كنت تبني صفحة ملف شخصي للمستخدم، فقد تقسم الصفحة إلى عدة مكوّنات على هذا النحو:
+تبني التطبيق بتركيب عدة components معًا. على سبيل المثال، إذا كنت تبني صفحة ملف شخصي للمستخدم، فقد تقسم الصفحة إلى عدة components على هذا النحو:
 
 ```mermaid
 flowchart TD
@@ -87,15 +87,15 @@ flowchart TD
     D[UserAddress]
 ```
 
-هنا يستخدم المكوّن `UserProfile` عدة مكوّنات أخرى لإنتاج الصفحة النهائية.
+هنا يستخدم الـ component `UserProfile` عدة components أخرى لإنتاج الصفحة النهائية.
 
-لاستيراد مكوّن واستخدامه، عليك أن:
+لاستيراد component واستخدامه، عليك أن:
 
-1. تضيف عبارة `import` للمكوّن الذي تريد استخدامه في ملف TypeScript الخاص بمكوّنك.
-2. تضيف في المزخرِف `@Component` عنصرًا إلى المصفوفة `imports` للمكوّن الذي تريد استخدامه.
-3. تضيف في قالب مكوّنك عنصرًا يطابق محدِّد المكوّن الذي تريد استخدامه.
+1. تضيف عبارة `import` للـ component الذي تريد استخدامه في ملف TypeScript الخاص بالـ component.
+2. تضيف في الـ decorator `@Component` عنصرًا إلى المصفوفة `imports` للـ component الذي تريد استخدامه.
+3. تضيف في الـ template الخاص بالـ component عنصرًا (element) يطابق الـ selector الخاص بالـ component الذي تريد استخدامه.
 
-إليك مثالًا لمكوّن `UserProfile` يستورد المكوّن `ProfilePhoto`:
+إليك مثالًا لـ component `UserProfile` يستورد الـ component `ProfilePhoto`:
 
 ```angular-ts {header: "user-profile.ts"}
 import {Component} from '@angular/core';
@@ -115,13 +115,13 @@ export class UserProfile {
 }
 ```
 
-TIP: هل تريد معرفة المزيد عن مكوّنات Angular؟ راجع [الدليل المتعمق للمكوّنات](guide/components) للاطلاع على التفاصيل الكاملة.
+TIP: هل تريد معرفة المزيد عن الـ components في Angular؟ راجع [الدليل المتعمق للـ components](guide/components) للاطلاع على التفاصيل الكاملة.
 
 ## الخطوة التالية {#next-step}
 
-الآن وقد عرفت كيف تعمل المكوّنات في Angular، حان وقت تعلّم كيفية إضافة البيانات الديناميكية وإدارتها في تطبيقنا.
+الآن وقد عرفت كيف تعمل الـ components في Angular، حان وقت تعلّم كيفية إضافة البيانات الديناميكية وإدارتها في تطبيقنا.
 
 <docs-pill-row>
-  <docs-pill title="التفاعلية باستخدام الإشارات" href="essentials/signals" />
-  <docs-pill title="الدليل المتعمق للمكوّنات" href="guide/components" />
+  <docs-pill title="التفاعلية (reactivity) باستخدام الـ signals" href="essentials/signals" />
+  <docs-pill title="الدليل المتعمق للـ components" href="guide/components" />
 </docs-pill-row>

@@ -1,4 +1,4 @@
-# الإكمال التلقائي (Autocomplete)
+# الـ autocomplete
 
 ## نظرة عامة {#overview}
 
@@ -32,14 +32,14 @@
 
 ## الاستخدام {#usage}
 
-يكون الإكمال التلقائي في أفضل حالاته عندما يحتاج المستخدمون إلى الاختيار من مجموعة كبيرة من الخيارات تكون الكتابة فيها أسرع من التمرير. فكّر في استخدام الإكمال التلقائي عندما:
+يكون الـ autocomplete في أفضل حالاته عندما يحتاج المستخدمون إلى الاختيار من مجموعة كبيرة من الخيارات تكون الكتابة فيها أسرع من التمرير. فكّر في استخدام الـ autocomplete عندما:
 
 - **تكون قائمة الخيارات طويلة** (أكثر من 20 عنصرًا) - الكتابة تضيّق الاختيارات أسرع من التمرير في قائمة منسدلة
 - **يعرف المستخدمون ما يبحثون عنه** - يمكنهم كتابة جزء من القيمة المتوقعة (مثل اسم ولاية أو منتج أو اسم مستخدم)
 - **تتبع الخيارات أنماطًا متوقعة** - يستطيع المستخدمون تخمين المطابقات الجزئية (مثل رموز البلدان أو نطاقات البريد الإلكتروني أو الفئات)
 - **تكون السرعة مهمة** - تستفيد النماذج من الاختيار السريع دون تنقل مطوّل
 
-تجنب الإكمال التلقائي عندما:
+تجنب الـ autocomplete عندما:
 
 - تحتوي القائمة على أقل من 10 خيارات - توفر القائمة المنسدلة العادية أو مجموعة أزرار الاختيار رؤية أفضل
 - يحتاج المستخدمون إلى استعراض الخيارات - إذا كان الاكتشاف مهمًا، فاعرض كل الخيارات منذ البداية
@@ -47,13 +47,13 @@
 
 ## الميزات {#features}
 
-يوفر الإكمال التلقائي في Angular تنفيذًا لـ combobox يراعي إمكانية الوصول بالكامل، مع:
+يوفر الـ autocomplete في Angular تنفيذًا لـ combobox يراعي إمكانية الوصول (accessibility) بالكامل، مع:
 
 - **التنقل بلوحة المفاتيح** - تنقل بين الخيارات بمفاتيح الأسهم، واختر بمفتاح Enter، وأغلق بمفتاح Escape
-- **دعم قارئات الشاشة** - سمات ARIA مدمجة للتقنيات المساعدة
-- **سلوك إبراز ديناميكي** - دعم مدمج لاقتراحات التحديد المضمّنة
-- **تفاعلية قائمة على الإشارات** - إدارة حالة تفاعلية باستخدام إشارات (signals) Angular
-- **تكامل مع Popover API** - يستفيد من Popover API الأصلية في HTML للحصول على أفضل تموضع
+- **دعم قارئات الشاشة** - سمات (attribute) ARIA مدمجة للتقنيات المساعدة
+- **سلوك إبراز ديناميكي** - دعم مدمج لاقتراحات التحديد المضمّنة (inline)
+- **تفاعلية (reactivity) قائمة على الـ signals** - إدارة حالة (state) تفاعلية باستخدام الـ signals في Angular
+- **تكامل مع Popover API** - يستفيد من الـ Popover API الأصلي في HTML للحصول على أفضل تموضع
 - **دعم النصوص ثنائية الاتجاه** - يتعامل تلقائيًا مع اللغات التي تُكتب من اليمين إلى اليسار (RTL)
 
 ## أمثلة {#examples}
@@ -148,11 +148,11 @@
   </docs-tab>
 </docs-tab-group>
 
-### التكامل مع نماذج الإشارات {#signal-forms-integration}
+### التكامل مع Signal Forms {#signal-forms-integration}
 
-يتكامل Angular Aria بسلاسة مع واجهة [Signal Forms](guide/forms/signals/overview) البرمجية (نماذج الإشارات) المعتمدة على الإشارات. يمكنك تغليف حقول الإدخال المعقدة في مكوّنات (components) لعناصر تحكم مخصصة قابلة لإعادة الاستخدام تنفّذ `FormValueControl`.
+يتكامل Angular Aria بسلاسة مع الـ API [Signal Forms](guide/forms/signals/overview) المعتمد على الـ signals. يمكنك تغليف حقول الإدخال المعقدة في components من نوع control مخصص قابلة لإعادة الاستخدام تنفّذ `FormValueControl`.
 
-يوضح المثال التالي مكوّنًا لاختيار البلد ينفّذ `FormValueControl<string>`، ومربوطًا بالنموذج الأب باستخدام `[formField]`، ومحميًا بقواعد تحقق معرَّفة في المخطط (schema).
+يوضح المثال التالي component لاختيار البلد ينفّذ `FormValueControl<string>`، ومربوطًا بالنموذج الأب (parent) باستخدام `[formField]`، ومحميًا بقواعد تحقق (validation) معرَّفة في الـ schema.
 
 <docs-code-multifile preview hideCode path="adev/src/content/examples/aria/autocomplete/src/signal-forms/app/app.ts">
   <docs-code header="app.ts" path="adev/src/content/examples/aria/autocomplete/src/signal-forms/app/app.ts"/>
@@ -165,8 +165,8 @@
 
 ## الاختبار {#testing}
 
-يمكن اختبار نمط الإكمال التلقائي باستخدام مزيج من `ComboboxHarness` و`ListboxHarness` من `@angular/aria/combobox/testing` و`@angular/aria/listbox/testing`.
-إليك مثالًا على كيفية استخدام أدوات تسخير الاختبار (harnesses) لاختبار مكوّن للإكمال التلقائي:
+يمكن اختبار نمط الـ autocomplete باستخدام مزيج من `ComboboxHarness` و`ListboxHarness` من `@angular/aria/combobox/testing` و`@angular/aria/listbox/testing`.
+إليك مثالًا على كيفية استخدام الـ harnesses لاختبار component للـ autocomplete:
 
 ```typescript
 import {ComponentFixture, TestBed} from '@angular/core/testing';
@@ -215,9 +215,9 @@ describe('MyAutocompleteComponent', () => {
 });
 ```
 
-## مرجع الواجهة البرمجية {#api-reference}
+## مرجع الـ API {#api-reference}
 
-للاطلاع على توثيق الواجهة البرمجية بالتفصيل، راجع المراجع التالية:
+للاطلاع على توثيق الـ API بالتفصيل، راجع مراجع الـ API التالية:
 
 - [`Combobox`](/api/aria/combobox/Combobox)
 - [`ComboboxPopup`](/api/aria/combobox/ComboboxPopup)

@@ -1,12 +1,12 @@
-# سكربتات عامل الخدمة المخصصة
+# سكربتات الـ service worker المخصصة
 
-مع أن عامل الخدمة (service worker) في Angular يوفر إمكانات ممتازة، فقد تحتاج إلى إضافة وظائف مخصصة مثل معالجة الإشعارات الفورية، أو المزامنة في الخلفية، أو غيرها من أحداث عامل الخدمة. يمكنك إنشاء سكربت عامل خدمة مخصص يستورد عامل خدمة Angular ويوسّعه.
+مع أن الـ service worker في Angular يوفر إمكانات ممتازة، فقد تحتاج إلى إضافة وظائف مخصصة مثل معالجة الإشعارات الفورية، أو المزامنة في الخلفية، أو غيرها من أحداث (event) الـ service worker. يمكنك إنشاء سكربت service worker مخصص يستورد الـ service worker في Angular ويوسّعه.
 
-## إنشاء عامل خدمة مخصص {#creating-a-custom-service-worker}
+## إنشاء service worker مخصص {#creating-a-custom-service-worker}
 
-لإنشاء عامل خدمة مخصص يوسّع وظائف Angular:
+لإنشاء service worker مخصص يوسّع وظائف Angular:
 
-1. أنشئ ملف عامل خدمة مخصصًا (مثلًا `custom-sw.js`) في المجلد `src` لديك:
+1. أنشئ ملف service worker مخصصًا (مثلًا `custom-sw.js`) في المجلد `src` لديك:
 
 ```js
 // Import the Angular service worker
@@ -46,7 +46,7 @@ importScripts('./ngsw-worker.js');
 })();
 ```
 
-2. حدّث ملف `angular.json` لاستخدام عامل الخدمة المخصص:
+2. حدّث ملف `angular.json` لاستخدام الـ service worker المخصص:
 
 ```json
 {
@@ -70,7 +70,7 @@ importScripts('./ngsw-worker.js');
 }
 ```
 
-3. اضبط تسجيل عامل الخدمة ليستخدم السكربت المخصص لديك:
+3. اضبط تسجيل الـ service worker ليستخدم السكربت المخصص لديك:
 
 ```ts
 import {ApplicationConfig, isDevMode} from '@angular/core';
@@ -86,20 +86,20 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
-### أفضل الممارسات لعمال الخدمة المخصصين {#best-practices-for-custom-service-workers}
+### أفضل الممارسات للـ service workers المخصصة {#best-practices-for-custom-service-workers}
 
-عند توسيع عامل خدمة Angular:
+عند توسيع الـ service worker في Angular:
 
-- **استورد دائمًا عامل خدمة Angular أولًا** باستخدام `importScripts('./ngsw-worker.js')` لتضمن حصولك على كل وظائف التخزين المؤقت والتحديث
+- **استورد دائمًا الـ service worker في Angular أولًا** باستخدام `importScripts('./ngsw-worker.js')` لتضمن حصولك على كل وظائف الـ caching والتحديث
 - **غلّف شيفرتك المخصصة داخل IIFE** (تعبير دالة يُستدعى فورًا، Immediately Invoked Function Expression) لتجنب تلويث النطاق العام
-- **استخدم `event.waitUntil()`** مع العمليات غير المتزامنة لضمان اكتمالها قبل إنهاء عامل الخدمة
+- **استخدم `event.waitUntil()`** مع العمليات غير المتزامنة (asynchronous) لضمان اكتمالها قبل إنهاء الـ service worker
 - **اختبر اختبارًا شاملًا** في بيئتي التطوير والإنتاج كلتيهما
-- **عالج الأخطاء بأسلوب سليم** حتى لا تعطّل شيفرتك المخصصة وظائف عامل خدمة Angular
+- **عالج الأخطاء بأسلوب سليم** حتى لا تعطّل شيفرتك المخصصة وظائف الـ service worker في Angular
 
 ### حالات الاستخدام الشائعة {#common-use-cases}
 
-يشيع استخدام عمال الخدمة المخصصين في:
+يشيع استخدام الـ service workers المخصصة في:
 
 - **الإشعارات الفورية**: معالجة رسائل push الواردة وعرض الإشعارات
 - **المزامنة في الخلفية**: مزامنة البيانات عند استعادة الاتصال بالشبكة
-- **التنقل المخصص**: معالجة حالات التوجيه الخاصة أو صفحات العمل دون اتصال
+- **التنقل المخصص**: معالجة حالات الـ routing الخاصة أو صفحات العمل دون اتصال

@@ -1,12 +1,12 @@
-# اختبار الأنابيب
+# اختبار الـ pipes
 
-يمكنك اختبار [الأنابيب](guide/templates/pipes) (pipes) دون أدوات الاختبار الخاصة بـ Angular.
+يمكنك اختبار [الـ pipes](guide/templates/pipes) دون أدوات الاختبار الخاصة بـ Angular.
 
 ## اختبار `TitleCasePipe` {#testing-the-titlecasepipe}
 
-لصنف الأنبوب دالة واحدة هي `transform`، وهي تعالج قيمة الإدخال لتنتج منها قيمة إخراج محوَّلة.
-ونادرًا ما يتفاعل تنفيذ `transform` مع DOM.
-ولا تعتمد معظم الأنابيب على Angular إلا في البيانات الوصفية (metadata) الخاصة بـ `@Pipe` وفي واجهة (interface).
+لصنف (class) الـ pipe دالة واحدة هي `transform`، وهي تعالج قيمة الإدخال لتنتج منها قيمة إخراج محوَّلة.
+ونادرًا ما يتفاعل تنفيذ `transform` مع الـ DOM.
+ولا تعتمد معظم الـ pipes على Angular إلا في الـ metadata الخاص بـ `@Pipe` وفي واجهة (interface).
 
 لننظر إلى `TitleCasePipe` الذي يجعل الحرف الأول من كل كلمة حرفًا كبيرًا.
 وهذا تنفيذ له باستخدام تعبير نمطي (regular expression).
@@ -44,12 +44,12 @@ describe('TitleCasePipe', () => {
 });
 ```
 
-## كتابة اختبارات DOM لدعم اختبار الأنبوب {#writing-dom-tests-to-support-a-pipe-test}
+## كتابة اختبارات DOM لدعم اختبار الـ pipe {#writing-dom-tests-to-support-a-pipe-test}
 
-هذه اختبارات للأنبوب _بمعزل عن غيره_.
-فهي لا تستطيع أن تخبرك إن كان `TitleCasePipe` يعمل على النحو الصحيح عند تطبيقه في مكوّنات التطبيق.
+هذه اختبارات للـ pipe _بمعزل عن غيره_.
+فهي لا تستطيع أن تخبرك إن كان `TitleCasePipe` يعمل على النحو الصحيح عند تطبيقه في الـ components الخاصة بالتطبيق.
 
-فكّر في إضافة اختبارات مكوّنات (components) مثل هذا الاختبار:
+فكّر في إضافة اختبارات للـ components مثل هذا الاختبار:
 
 ```ts
 it('should convert hero name to Title Case', async () => {

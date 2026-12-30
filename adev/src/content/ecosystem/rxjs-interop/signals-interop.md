@@ -1,10 +1,10 @@
-# التكامل بين RxJS وإشارات Angular
+# التكامل بين RxJS والـ signals في Angular
 
-توفر الحزمة `@angular/core/rxjs-interop` واجهات برمجية تساعدك على دمج RxJS مع إشارات Angular (signals).
+توفر الحزمة `@angular/core/rxjs-interop` APIs تساعدك على دمج RxJS مع الـ signals في Angular.
 
-## إنشاء إشارة من RxJS Observable باستخدام `toSignal` {#create-a-signal-from-an-rxjs-observable-with-tosignal}
+## إنشاء signal من RxJS Observable باستخدام `toSignal` {#create-a-signal-from-an-rxjs-observable-with-tosignal}
 
-استخدم الدالة `toSignal` لإنشاء إشارة تتتبع قيمة كائن قابل للمراقبة (Observable). وهي تسلك سلوكًا مشابهًا للأنبوب (pipe) `async` في القوالب (templates)، لكنها أكثر مرونة ويمكن استخدامها في أي مكان من التطبيق.
+استخدم الدالة `toSignal` لإنشاء signal يتتبع قيمة Observable. وهي تسلك سلوكًا مشابهًا للـ pipe `async` في الـ templates، لكنها أكثر مرونة ويمكن استخدامها في أي مكان من التطبيق.
 
 ```angular-ts
 import {Component} from '@angular/core';
@@ -23,43 +23,43 @@ export class Ticker {
 }
 ```
 
-مثل الأنبوب `async`، تشترك `toSignal` في الكائن القابل للمراقبة فورًا، مما قد يؤدي إلى آثار جانبية. ويُلغى الاشتراك الذي تنشئه `toSignal` من الكائن القابل للمراقبة المعطى تلقائيًا عند تدمير المكوّن (component) أو الخدمة (service) التي استدعت `toSignal`.
+مثل الـ pipe `async`، تعمل `toSignal` subscribe في الـ Observable فورًا، مما قد يؤدي إلى side effects. ويُلغى الـ subscription الذي تنشئه `toSignal` من الـ Observable المعطى تلقائيًا عند تدمير الـ component أو الـ service الذي استدعى `toSignal`.
 
-IMPORTANT: تنشئ `toSignal` اشتراكًا. تجنّب استدعاءها مرارًا للكائن القابل للمراقبة نفسه، وأعد استخدام الإشارة التي تُرجعها بدلًا من ذلك.
+IMPORTANT: تنشئ `toSignal` subscription. تجنّب استدعاءها مرارًا للـ Observable نفسه، وأعد استخدام الـ signal الذي تُرجعه بدلًا من ذلك.
 
-### سياق الحقن {#injection-context}
+### الـ injection context {#injection-context}
 
-تحتاج `toSignal` افتراضيًا إلى العمل في [سياق حقن (injection context)](guide/di/dependency-injection-context)، مثلًا أثناء إنشاء مكوّن أو خدمة. إذا لم يكن سياق الحقن متاحًا، فيمكنك تحديد `Injector` المراد استخدامه يدويًا بدلًا من ذلك.
+تحتاج `toSignal` افتراضيًا إلى العمل في [injection context](guide/di/dependency-injection-context)، مثلًا أثناء إنشاء الـ component أو الـ service. إذا لم يكن الـ injection context متاحًا، فيمكنك تحديد `Injector` المراد استخدامه يدويًا بدلًا من ذلك.
 
 ### القيم الأولية {#initial-values}
 
-قد لا تنتج الكائنات القابلة للمراقبة قيمة بشكل متزامن عند الاشتراك، لكن الإشارات تتطلب دائمًا قيمة حالية. وهناك عدة طرق للتعامل مع هذه القيمة "الأولية" لإشارات `toSignal`.
+قد لا تنتج الـ Observables قيمة بشكل متزامن (synchronous) عند الـ subscription، لكن الـ signals تتطلب دائمًا قيمة حالية. وهناك عدة طرق للتعامل مع هذه القيمة "الأولية" للـ signals التي تنشئها `toSignal`.
 
 #### الخيار `initialValue` {#the-initialvalue-option}
 
-كما في المثال أعلاه، يمكنك تحديد خيار `initialValue` بالقيمة التي ينبغي أن تُرجعها الإشارة قبل أن يطلق الكائن القابل للمراقبة قيمة لأول مرة.
+كما في المثال أعلاه، يمكنك تحديد خيار `initialValue` بالقيمة التي ينبغي أن يُرجعها الـ signal قبل أن يُصدر الـ Observable قيمة لأول مرة.
 
 #### القيم الأولية `undefined` {#undefined-initial-values}
 
-إذا لم تقدّم `initialValue`، فستُرجع الإشارة الناتجة `undefined` إلى أن يطلق الكائن القابل للمراقبة قيمة. وهذا مشابه لسلوك الأنبوب `async` في إرجاع `null`.
+إذا لم تقدّم `initialValue`، فسيُرجع الـ signal الناتج `undefined` إلى أن يُصدر الـ Observable قيمة. وهذا مشابه لسلوك الـ pipe `async` في إرجاع `null`.
 
 #### الخيار `requireSync` {#the-requiresync-option}
 
-بعض الكائنات القابلة للمراقبة، مثل `BehaviorSubject`، من المضمون أن تطلق قيمها بشكل متزامن. في هذه الحالات يمكنك تحديد الخيار `requireSync: true`.
+بعض الـ Observables، مثل `BehaviorSubject`، من المضمون أن تطلق قيمها بشكل متزامن (synchronous). في هذه الحالات يمكنك تحديد الخيار `requireSync: true`.
 
-عندما يكون `requireSync` هو `true`، تفرض `toSignal` أن يطلق الكائن القابل للمراقبة قيمة بشكل متزامن عند الاشتراك. ويضمن ذلك أن للإشارة قيمة دائمًا، ولا يلزم نوع `undefined` ولا قيمة أولية.
+عندما يكون `requireSync` هو `true`، تفرض `toSignal` أن يُصدر الـ Observable قيمة بشكل متزامن عند الـ subscription. ويضمن ذلك أن للـ signal قيمة دائمًا، ولا يلزم نوع `undefined` ولا قيمة أولية.
 
 ### `manualCleanup`
 
-افتراضيًا، تلغي `toSignal` الاشتراك من الكائن القابل للمراقبة تلقائيًا عند تدمير المكوّن أو الخدمة التي أنشأتها.
+افتراضيًا، تلغي `toSignal` الـ subscription من الـ Observable تلقائيًا عند تدمير الـ component أو الـ service الذي أنشأها.
 
-لتجاوز هذا السلوك، يمكنك تمرير الخيار `manualCleanup`. ويمكنك استخدام هذا الإعداد مع الكائنات القابلة للمراقبة التي تكتمل من تلقاء نفسها.
+لتجاوز هذا السلوك، يمكنك تمرير الخيار `manualCleanup`. ويمكنك استخدام هذا الإعداد مع الـ Observables التي تكتمل من تلقاء نفسها.
 
 #### مقارنة مساواة مخصصة {#custom-equality-comparison}
 
-قد تطلق بعض الكائنات القابلة للمراقبة قيمًا **متساوية** رغم اختلافها في المرجع أو في تفاصيل طفيفة. يتيح لك الخيار `equal` تعريف **دالة مساواة مخصصة** لتحديد متى ينبغي اعتبار قيمتين متتاليتين متطابقتين.
+قد تطلق بعض الـ Observables قيمًا **متساوية** رغم اختلافها في المرجع أو في تفاصيل طفيفة. يتيح لك الخيار `equal` تعريف **دالة (function) مساواة مخصصة** لتحديد متى ينبغي اعتبار قيمتين متتاليتين متطابقتين.
 
-عندما تُعدّ قيمتان أطلقهما الكائن متساويتين، فإن الإشارة الناتجة **لا تتحدث**. ويمنع ذلك الحسابات المكررة أو تحديثات DOM أو إعادة تشغيل التأثيرات دون داعٍ.
+عندما تُعدّ قيمتان أطلقهما الـ Observable متساويتين، فإن الـ signal الناتج **لا يتحدث**. ويمنع ذلك الحسابات المكررة أو تحديثات الـ DOM أو إعادة تشغيل الـ effects دون داعٍ.
 
 ```ts
 import {Component} from '@angular/core';
@@ -82,13 +82,13 @@ export class EqualExample {
 
 ### الأخطاء والاكتمال {#error-and-completion}
 
-إذا أنتج كائن قابل للمراقبة مستخدم في `toSignal` خطأ، فسيُرمى ذلك الخطأ عند قراءة الإشارة.
+إذا أنتج Observable مستخدم في `toSignal` خطأ، فسيُرمى ذلك الخطأ عند قراءة الـ signal.
 
-إذا اكتمل كائن قابل للمراقبة مستخدم في `toSignal`، فستستمر الإشارة في إرجاع آخر قيمة أُطلقت قبل الاكتمال.
+إذا اكتمل Observable مستخدم في `toSignal`، فسيستمر الـ signal في إرجاع آخر قيمة أُطلقت قبل الاكتمال.
 
-## إنشاء RxJS Observable من إشارة باستخدام `toObservable` {#create-an-rxjs-observable-from-a-signal-with-toobservable}
+## إنشاء RxJS Observable من signal باستخدام `toObservable` {#create-an-rxjs-observable-from-a-signal-with-toobservable}
 
-استخدم الأداة المساعدة `toObservable` لإنشاء `Observable` يتتبع قيمة إشارة. تُراقَب قيمة الإشارة بتأثير (effect) يرسل القيمة إلى الكائن القابل للمراقبة عندما تتغير.
+استخدم الأداة المساعدة `toObservable` لإنشاء `Observable` يتتبع قيمة signal. تُراقَب قيمة الـ signal بواسطة الـ effect الذي يرسل القيمة إلى الـ Observable عندما تتغير.
 
 ```ts
 import {Component, signal, Signal, inject} from '@angular/core';
@@ -104,17 +104,17 @@ export class SearchResults {
 }
 ```
 
-مع تغيّر الإشارة `query`، يطلق الكائن القابل للمراقبة `query$` أحدث استعلام ويبدأ طلب HTTP جديدًا.
+مع تغيّر الـ signal `query`، يُصدر الـ Observable `query$` أحدث استعلام ويبدأ طلب HTTP (request) جديدًا.
 
-### سياق الحقن {#injection-context-to-observable}
+### الـ injection context {#injection-context-to-observable}
 
-تحتاج `toObservable` افتراضيًا إلى العمل في [سياق حقن](guide/di/dependency-injection-context)، مثلًا أثناء إنشاء مكوّن أو خدمة. إذا لم يكن سياق الحقن متاحًا، فيمكنك تحديد `Injector` المراد استخدامه يدويًا بدلًا من ذلك.
+تحتاج `toObservable` افتراضيًا إلى العمل في [injection context](guide/di/dependency-injection-context)، مثلًا أثناء إنشاء الـ component أو الـ service. إذا لم يكن الـ injection context متاحًا، فيمكنك تحديد `Injector` المراد استخدامه يدويًا بدلًا من ذلك.
 
 ### توقيت `toObservable` {#timing-of-toobservable}
 
-تستخدم `toObservable` تأثيرًا لتتبع قيمة الإشارة في `ReplaySubject`. عند الاشتراك، قد تُطلق القيمة الأولى (إن توفرت) بشكل متزامن، وتكون جميع القيم اللاحقة غير متزامنة.
+تستخدم `toObservable` الـ effect لتتبع قيمة الـ signal في `ReplaySubject`. عند الـ subscription، قد تُصدَر القيمة الأولى (إن توفرت) بشكل متزامن (synchronous)، وتكون جميع القيم اللاحقة غير متزامنة.
 
-بخلاف الكائنات القابلة للمراقبة، لا توفر الإشارات أبدًا إشعارًا متزامنًا بالتغييرات. حتى لو حدّثت قيمة إشارة عدة مرات، فلن تطلق `toObservable` القيمة إلا بعد أن تستقر الإشارة.
+بخلاف الـ Observables، لا توفر الـ signals أبدًا إشعارًا متزامنًا بالتغييرات. حتى لو حدّثت قيمة signal عدة مرات، فلن تطلق `toObservable` القيمة إلا بعد أن يستقر الـ signal.
 
 ```ts
 const obs$ = toObservable(mySignal);
@@ -129,7 +129,7 @@ mySignal.set(3);
 
 ## استخدام `rxResource` للبيانات غير المتزامنة {#using-rxresource-for-async-data}
 
-تمنحك [دالة `resource`](/guide/signals/resource) في Angular طريقة لدمج البيانات غير المتزامنة (async) في شيفرة تطبيقك القائمة على الإشارات. وبناءً على هذا النمط، تتيح لك `rxResource` تعريف مورد يكون مصدر بياناته معرَّفًا بدلالة `Observable` من RxJS. وبدلًا من قبول دالة `loader`، تقبل `rxResource` دالة `stream` تُرجع `Observable` من RxJS.
+تمنحك [دالة `resource`](/guide/signals/resource) في Angular طريقة لدمج البيانات غير المتزامنة (async) في شيفرة تطبيقك القائمة على الـ signals. وبناءً على هذا النمط، تتيح لك `rxResource` تعريف resource يكون مصدر بياناته معرَّفًا بدلالة `Observable` من RxJS. وبدلًا من قبول دالة `loader`، تقبل `rxResource` دالة `stream` تُرجع `Observable` من RxJS.
 
 ```typescript
 import {Component, inject, input} from '@angular/core';
@@ -152,8 +152,8 @@ export class UserProfile {
 }
 ```
 
-تقبل الخاصية `stream` دالة مصنع (factory function) لـ `Observable` من RxJS. تُمرَّر إلى دالة المصنع هذه قيمة `params` الخاصة بالمورد، وتُرجع `Observable`. ويستدعي المورد دالة المصنع هذه في كل مرة ينتج فيها حساب `params` قيمة جديدة. راجع [محمّلات الموارد](/guide/signals/resource#resource-loaders) لمزيد من التفاصيل عن المعاملات الممررة إلى دالة المصنع.
+تقبل الخاصية `stream` دالة (function) factory لـ `Observable` من RxJS. تُمرَّر إلى دالة الـ factory هذه قيمة `params` الخاصة بالـ resource، وتُرجع `Observable`. ويستدعي الـ resource دالة الـ factory هذه في كل مرة ينتج فيها حساب `params` قيمة جديدة. راجع [محمّلات الـ resources](/guide/signals/resource#resource-loaders) لمزيد من التفاصيل عن المعاملات (parameter) الممررة إلى دالة الـ factory.
 
-وفي جميع النواحي الأخرى، تسلك `rxResource` سلوك `resource` وتوفر الواجهات البرمجية نفسها لتحديد المعاملات وقراءة القيم والتحقق من حالة التحميل وفحص الأخطاء.
+وفي جميع النواحي الأخرى، تسلك `rxResource` سلوك `resource` وتوفر الـ APIs نفسها لتحديد المعاملات وقراءة القيم والتحقق من حالة (state) التحميل وفحص الأخطاء.
 
-يجب أن يطلق `Observable` المُرجَع من `stream` دائمًا قيمة أو خطأ قبل أن يكتمل؛ راجع [`NG0991`](/errors/NG0991) لمعرفة ما يحدث خلاف ذلك وكيفية تجنبه.
+يجب أن يُصدر `Observable` المُرجَع من `stream` دائمًا قيمة أو خطأ قبل أن يكتمل؛ راجع [`NG0991`](/errors/NG0991) لمعرفة ما يحدث خلاف ذلك وكيفية تجنبه.

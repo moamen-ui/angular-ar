@@ -1,8 +1,8 @@
-# تأخير تحديثات الإشارات باستخدام `debounced`
+# تأخير تحديثات الـ signals باستخدام `debounced`
 
 IMPORTANT: `debounced` [تجريبية](reference/releases#experimental). وهي جاهزة لتجربتها، لكنها قد تتغير قبل أن تصبح مستقرة.
 
-استخدم `debounced` لتأخير التفاعل مع قيمة إشارة (signal) إلى أن تتوقف عن التغير. وهي تُرجع `Resource` تعكس قيمته القيمة المؤخَّرة (debounced) لإشارة المصدر.
+استخدم `debounced` لتأخير التفاعل مع قيمة الـ signal إلى أن يتوقف عن التغير. وهي تُرجع `Resource` تعكس قيمته قيمة الـ signal المصدر بعد الـ debounce.
 
 ```angular-ts
 import {Component, debounced, resource, signal} from '@angular/core';
@@ -31,19 +31,19 @@ export class Search {
 }
 ```
 
-تأخذ `debounced` إشارة المصدر ومدة انتظار بالمللي ثانية. تحتوي `value()` الخاصة بالمورد (resource) المُرجَع على آخر قيمة استقرت، وتخبرك `status()` ما إذا كانت هناك قيمة جديدة ما تزال معلّقة.
+تأخذ `debounced` الـ signal المصدر ومدة انتظار بالمللي ثانية. تحتوي `value()` الخاصة بالـ resource المُرجَع على آخر قيمة استقرت، وتخبرك `status()` ما إذا كانت هناك قيمة جديدة ما تزال معلّقة.
 
-## الحالة أثناء التأخير {#status-during-debounce}
+## الحالة أثناء الـ debounce {#status-during-debounce}
 
-بينما يعدّ مؤقت التأخير تنازليًا بعد قيمة مُنجزة، تكون `status()` هي `'loading'` وتُرجع `value()` القيمة المُنجزة السابقة. وعندما ينتهي المؤقت، يستقر المورد في الحالة `'resolved'`.
+بينما يعدّ مؤقت الـ debounce تنازليًا بعد قيمة مُنجزة، تكون `status()` هي `'loading'` وتُرجع `value()` القيمة المُنجزة السابقة. وعندما ينتهي المؤقت، يستقر الـ resource في الحالة `'resolved'`.
 
-إذا أطلقت إشارة المصدر خطأً، يدخل المورد في الحالة `'error'` فورًا، وتُطلق `value()` خطأً، ولا يعمل أي مؤقت. وبعد أن تتوقف إشارة المصدر عن إطلاق الأخطاء، يبقى المورد في الحالة `'error'` إلى أن يستقر الانتظار الجديد، ثم يصبح `'resolved'`.
+إذا رمى الـ signal المصدر خطأً، يدخل الـ resource في الحالة `'error'` فورًا، وترمي `value()` خطأً، ولا يعمل أي مؤقت. وبعد أن يتوقف الـ signal المصدر عن رمي الأخطاء، يبقى الـ resource في الحالة `'error'` إلى أن يستقر الانتظار الجديد، ثم يصبح `'resolved'`.
 
-راجع [حالة المورد](/guide/signals/resource#resource-status) للاطلاع على القائمة الكاملة بالحالات وسلوك `value()` في كل منها.
+راجع [حالة الـ resource](/guide/signals/resource#resource-status) للاطلاع على القائمة الكاملة بالحالات وسلوك `value()` في كل منها.
 
 ## دالة انتظار مخصصة {#custom-wait-function}
 
-بدلًا من مدة بالمللي ثانية، يمكنك تمرير دالة تُرجع `Promise<void>`. يُنجَز المورد عندما يُنجَز الوعد (promise). وإذا تغيرت إشارة المصدر قبل أن يُحسم الوعد، يتجاهل Angular الوعد السابق ويبدأ وعدًا جديدًا.
+بدلًا من مدة بالمللي ثانية، يمكنك تمرير دالة (function) تُرجع `Promise<void>`. يُنجَز الـ resource عندما يُنجَز الـ promise. وإذا تغيّر الـ signal المصدر قبل أن يُحسم الـ promise، يتجاهل Angular الـ promise السابق ويبدأ promise جديدًا.
 
 ```ts
 debouncedQuery = debounced(query, (value, lastSnapshot) => {
@@ -55,13 +55,13 @@ debouncedQuery = debounced(query, (value, lastSnapshot) => {
 });
 ```
 
-راجع النوع `DebounceTimer` في مرجع الواجهة البرمجية لمعرفة التفاصيل.
+راجع النوع `DebounceTimer` في مرجع الـ API لمعرفة التفاصيل.
 
 ## المساواة {#equality}
 
 تستخدم `debounced` افتراضيًا `Object.is` لمقارنة القيم.
 
-وفّر دالة مساواة مخصصة عبر الخيار `equal` عندما يكون التحقق الافتراضي من الهوية صارمًا أكثر من اللازم:
+وفّر دالة (function) مساواة مخصصة عبر الخيار `equal` عندما يكون التحقق الافتراضي من الهوية صارمًا أكثر من اللازم:
 
 ```ts
 debouncedFilter = debounced(filter, 200, {
@@ -69,11 +69,11 @@ debouncedFilter = debounced(filter, 200, {
 });
 ```
 
-## سياق الحقن {#injection-context}
+## الـ injection context {#injection-context}
 
-يجب استدعاء `debounced` داخل [سياق حقن](guide/di/dependency-injection-context). ويدمّر Angular المورد المؤخَّر تلقائيًا ويلغي أي مؤقت معلّق عند تدمير الحاقن (injector).
+يجب استدعاء `debounced` داخل [injection context](guide/di/dependency-injection-context). ويدمّر Angular الـ resource الناتج تلقائيًا ويلغي أي مؤقت معلّق عند تدمير الـ injector.
 
-لاستخدام `debounced` خارج سياق الحقن، مرّر `Injector` صريحًا عبر الخيارات:
+لاستخدام `debounced` خارج الـ injection context، مرّر `Injector` صريحًا عبر الخيارات:
 
 ```ts
 @Service()

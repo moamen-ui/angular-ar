@@ -1,16 +1,16 @@
-# ربط الخصائص في Angular
+# الـ property binding في Angular
 
-يتيح لك ربط الخصائص (property binding) في Angular ضبط قيم خصائص عناصر HTML ومكوّنات Angular وغيرها.
+يتيح لك الـ property binding في Angular ضبط قيم خصائص (property) عناصر (element) HTML والـ Angular components وغيرها.
 
-استخدم ربط الخصائص لضبط قيم الخصائص والسمات ديناميكيًا. يمكنك فعل أشياء مثل تفعيل ميزات الأزرار وتعطيلها، وضبط مسارات الصور برمجيًا، ومشاركة القيم بين المكوّنات (components).
+استخدم الـ property binding لضبط قيم الخصائص والسمات (attribute) ديناميكيًا. يمكنك فعل أشياء مثل تفعيل ميزات الأزرار وتعطيلها، وضبط مسارات الصور برمجيًا، ومشاركة القيم بين الـ components.
 
 NOTE: تعرّف على المزيد حول [ضبط الخصائص والسمات الديناميكية في دليل الأساسيات](/essentials/templates#setting-dynamic-properties-and-attributes).
 
-في هذا النشاط، ستتعلم كيفية استخدام ربط الخصائص في القوالب (templates).
+في هذا النشاط، ستتعلم كيفية استخدام الـ property binding في الـ templates.
 
 <hr />
 
-للربط بسمة (attribute) أحد العناصر، ضع اسم السمة بين قوسين مربعين. إليك مثالًا:
+للربط بسمة أحد العناصر، ضع اسم السمة بين قوسين مربعين. إليك مثالًا:
 
 ```angular-html
 <img alt="photo" [src]="imageURL" />
@@ -32,7 +32,7 @@ export class App {
 </docs-step>
 
 <docs-step title="اربط `contentEditable` {#bind-to-contenteditable}" header="app.ts" language="ts">
-بعد ذلك، اربط السمة `contentEditable` للعنصر `div` بالخاصية `isEditable` باستخدام الصياغة <code aria-label="الأقواس المربعة">[]</code>.
+بعد ذلك، اربط السمة `contentEditable` للعنصر `div` بالخاصية `isEditable` باستخدام الصياغة (syntax) <code aria-label="الأقواس المربعة">[]</code>.
 
 ```angular-ts {highlight:[3]}
 @Component({
@@ -47,4 +47,4 @@ export class App {
 
 أصبح العنصر div الآن قابلًا للتحرير. عمل رائع 👍
 
-ربط الخصائص إحدى ميزات Angular القوية العديدة. إذا أردت معرفة المزيد، فاطّلع على [توثيق Angular](guide/templates/binding#css-class-and-style-property-bindings).
+الـ property binding إحدى ميزات Angular القوية العديدة. إذا أردت معرفة المزيد، فاطّلع على [توثيق Angular](guide/templates/binding#css-class-and-style-property-bindings).

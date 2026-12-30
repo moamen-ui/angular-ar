@@ -9,12 +9,12 @@ ng build --localize
 HELPFUL: يحتوي التثبيت الأولي لـ Angular بالفعل على بيانات اللغة المحلية للإنجليزية في الولايات المتحدة \(`en-US`\).
 يضمّن [Angular CLI][CliMain] بيانات اللغة المحلية تلقائيًا ويضبط قيمة `LOCALE_ID` عندما تستخدم الخيار `--localize` مع أمر [`ng build`][CliBuild].
 
-تحتوي الحزمة `@angular/common` على npm على ملفات بيانات اللغات المحلية.
+يحتوي الـ package `@angular/common` على npm على ملفات بيانات اللغات المحلية.
 تتوفّر الصيغ العامة (global variants) لبيانات اللغة المحلية في `@angular/common/locales/global`.
 
 ## مثال `import` للفرنسية {#import-example-for-french}
 
-على سبيل المثال، يمكنك استيراد الصيغ العامة للفرنسية \(`fr`\) في `main.ts` حيث تُمهّد تشغيل التطبيق (bootstrap).
+على سبيل المثال، يمكنك استيراد الصيغ العامة للفرنسية \(`fr`\) في `main.ts` حيث تعمل bootstrap للتطبيق.
 
 <docs-code header="src/main.ts (import locale)" path="adev/src/content/examples/i18n/src/main.ts" region="global-locale"/>
 

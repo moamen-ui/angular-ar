@@ -1,20 +1,20 @@
-# عناصر التحكم المخصصة
+# الـ controls المخصصة
 
-NOTE: يفترض هذا الدليل أنك على دراية [بأساسيات نماذج الإشارات](essentials/signal-forms).
+NOTE: يفترض هذا الدليل أنك على دراية [بأساسيات Signal Forms](essentials/signal-forms).
 
-تغطي عناصر تحكم النماذج (form controls) المدمجة في المتصفح (مثل input وselect وtextarea) الحالات الشائعة، لكن التطبيقات كثيرًا ما تحتاج إلى حقول إدخال متخصصة. فمنتقي التاريخ بواجهة تقويم، أو محرر النصوص المنسقة بشريط أدوات للتنسيق، أو منتقي الوسوم مع الإكمال التلقائي، كلها تتطلب تنفيذًا مخصصًا.
+تغطي الـ form controls المدمجة في المتصفح (مثل input وselect وtextarea) الحالات الشائعة، لكن التطبيقات كثيرًا ما تحتاج إلى حقول إدخال متخصصة. فمنتقي التاريخ بواجهة تقويم، أو محرر النصوص المنسقة بشريط أدوات للتنسيق، أو منتقي الوسوم مع الإكمال التلقائي، كلها تتطلب تنفيذًا مخصصًا.
 
-تعمل نماذج الإشارات (Signal Forms) مع أي مكوّن (component) ينفّذ واجهات محددة. تعرّف **واجهة عنصر التحكم** الخصائص والإشارات (signals) التي تتيح لمكوّنك التواصل مع نظام النماذج. وعندما ينفّذ مكوّنك إحدى هذه الواجهات، يربط الموجّه (directive) `[formField]` عنصر التحكم تلقائيًا بحالة النموذج والتحقق (validation) وربط البيانات.
+يعمل Signal Forms مع أي component ينفّذ واجهات (interface) محددة. تعرّف **واجهة الـ control** الخصائص (property) والـ signals التي تتيح للـ component التواصل مع نظام النماذج. وعندما ينفّذ الـ component إحدى هذه الواجهات، يربط الـ directive `[formField]` الـ control تلقائيًا بحالة (state) النموذج والتحقق (validation) والـ data binding.
 
-HELPFUL: [يمكن استخدام](guide/forms/signals/migration#custom-controls) عناصر التحكم المخصصة لنماذج الإشارات مع نماذج الإشارات والنماذج التفاعلية والنماذج المعتمدة على القالب دون أي شيفرة إضافية للتوافق.
+HELPFUL: [يمكن استخدام](guide/forms/signals/migration#custom-controls) الـ controls المخصصة لـ Signal Forms مع Signal Forms والـ reactive forms والـ template-driven forms دون أي شيفرة إضافية للتوافق.
 
-## إنشاء عنصر تحكم مخصص أساسي {#creating-a-basic-custom-control}
+## إنشاء control مخصص أساسي {#creating-a-basic-custom-control}
 
 لنبدأ بأبسط تنفيذ ثم نضيف الميزات حسب الحاجة.
 
-### أبسط عنصر إدخال {#minimal-input-control}
+### أبسط control للإدخال {#minimal-input-control}
 
-لا يحتاج حقل الإدخال المخصص الأساسي إلا إلى تنفيذ الواجهة `FormValueControl` وتعريف إشارة النموذج (model signal) المطلوبة `value`.
+لا يحتاج حقل الإدخال المخصص الأساسي إلا إلى تنفيذ الواجهة `FormValueControl` وتعريف الـ model signal المطلوب `value`.
 
 ```angular-ts
 import {Component, model} from '@angular/core';
@@ -39,12 +39,12 @@ export class BasicInput implements FormValueControl<string> {
 }
 ```
 
-### أبسط مربع اختيار {#minimal-checkbox-control}
+### أبسط control لمربع الاختيار {#minimal-checkbox-control}
 
-يحتاج عنصر التحكم الذي على نمط مربع الاختيار إلى أمرين:
+يحتاج الـ control الذي على نمط مربع الاختيار إلى أمرين:
 
-1. تنفيذ الواجهة `FormCheckboxControl` ليتعرف عليه الموجّه `FormField` بوصفه عنصر تحكم في النموذج
-2. توفير إشارة نموذج باسم `checked`
+1. تنفيذ الواجهة `FormCheckboxControl` ليتعرف عليه الـ directive `FormField` بوصفه form control
+2. توفير model signal باسم `checked`
 
 ```angular-ts
 import {Component, model, ChangeDetectionStrategy} from '@angular/core';
@@ -68,9 +68,9 @@ export class BasicToggle implements FormCheckboxControl {
 }
 ```
 
-### استخدام عنصر التحكم المخصص {#using-your-custom-control}
+### استخدام الـ control المخصص {#using-your-custom-control}
 
-بعد إنشاء عنصر التحكم، يمكنك استخدامه في أي مكان تستخدم فيه حقل إدخال مدمجًا، وذلك بإضافة الموجّه `FormField` إليه:
+بعد إنشاء الـ control، يمكنك استخدامه في أي مكان تستخدم فيه حقل إدخال مدمجًا، وذلك بإضافة الـ directive `FormField` إليه:
 
 ```angular-ts
 import {Component, signal, ChangeDetectionStrategy} from '@angular/core';
@@ -109,45 +109,45 @@ export class Registration {
 }
 ```
 
-NOTE: معامل دالة رد النداء (callback) للمخطط (schema) (وهو `schemaPath` في هذه الأمثلة) كائن من النوع `SchemaPathTree` يوفر المسارات إلى جميع الحقول في نموذجك. يمكنك تسمية هذا المعامل بأي اسم تريده.
+NOTE: معامل (parameter) الـ callback الخاص بالـ schema (وهو `schemaPath` في هذه الأمثلة) كائن (object) من النوع `SchemaPathTree` يوفر المسارات إلى جميع الحقول في نموذجك. يمكنك تسمية هذا المعامل بأي اسم تريده.
 
-يعمل الموجّه `[formField]` بالطريقة نفسها تمامًا مع عناصر التحكم المخصصة وحقول الإدخال المدمجة. فنماذج الإشارات تعاملهما معاملة واحدة: يعمل التحقق، وتُحدَّث الحالة، ويعمل ربط البيانات تلقائيًا.
+يعمل الـ directive `[formField]` بالطريقة نفسها تمامًا مع الـ controls المخصصة وحقول الإدخال المدمجة. فيعاملهما Signal Forms معاملة واحدة: يعمل التحقق (validation)، وتُحدَّث الحالة (state)، ويعمل الـ data binding تلقائيًا.
 
-## فهم واجهات عناصر التحكم {#understanding-control-interfaces}
+## فهم واجهات الـ controls {#understanding-control-interfaces}
 
-بعد أن رأيت عناصر التحكم المخصصة وهي تعمل، لنستكشف كيف تتكامل مع نماذج الإشارات.
+بعد أن رأيت الـ controls المخصصة وهي تعمل، لنستكشف كيف تتكامل مع Signal Forms.
 
-### واجهات عناصر التحكم {#control-interfaces}
+### واجهات الـ controls {#control-interfaces}
 
-ينفّذ المكوّنان `BasicInput` و`BasicToggle` اللذان أنشأتهما واجهات محددة لعناصر التحكم تخبر نماذج الإشارات بكيفية التعامل معهما.
+ينفّذ الـ component `BasicInput` والـ component `BasicToggle` اللذان أنشأتهما واجهات (interface) محددة للـ controls تخبر Signal Forms بكيفية التعامل معهما.
 
 #### FormValueControl
 
-`FormValueControl` هي الواجهة الخاصة بمعظم أنواع الإدخال: حقول النص، وحقول الأرقام، ومنتقيات التاريخ، والقوائم المنسدلة، وأي عنصر تحكم يعدّل قيمة واحدة. عندما ينفّذ مكوّنك هذه الواجهة:
+`FormValueControl` هي الواجهة (interface) الخاصة بمعظم أنواع الإدخال: حقول النص، وحقول الأرقام، ومنتقيات التاريخ، والقوائم المنسدلة، وأي control يعدّل قيمة واحدة. عندما ينفّذ الـ component هذه الواجهة:
 
-- **الخاصية المطلوبة**: يجب أن يوفر مكوّنك إشارة نموذج باسم `value`
-- **ما يفعله الموجّه FormField**: يربط قيمة حقل النموذج بالإشارة `value` في عنصر التحكم
+- **الخاصية المطلوبة (property)**: يجب أن يوفر الـ component model signal باسم `value`
+- **ما يفعله الـ directive FormField**: يربط قيمة حقل النموذج بالـ signal `value` في الـ control
 
-IMPORTANT: يجب ألا تحتوي عناصر التحكم التي تنفّذ `FormValueControl` على خاصية `checked`
+IMPORTANT: يجب ألا تحتوي الـ controls التي تنفّذ `FormValueControl` على خاصية `checked`
 
 #### FormCheckboxControl
 
-`FormCheckboxControl` هي الواجهة الخاصة بعناصر التحكم الشبيهة بمربع الاختيار: أزرار التبديل، والمفاتيح، وأي عنصر تحكم يمثّل حالة منطقية من نوع تشغيل/إيقاف. عندما ينفّذ مكوّنك هذه الواجهة:
+`FormCheckboxControl` هي الواجهة (interface) الخاصة بالـ controls الشبيهة بمربع الاختيار: أزرار التبديل، والمفاتيح، وأي control يمثّل حالة (state) منطقية من نوع تشغيل/إيقاف. عندما ينفّذ الـ component هذه الواجهة:
 
-- **الخاصية المطلوبة**: يجب أن يوفر مكوّنك إشارة نموذج باسم `checked`
-- **ما يفعله الموجّه FormField**: يربط قيمة حقل النموذج بالإشارة `checked` في عنصر التحكم
+- **الخاصية المطلوبة (property)**: يجب أن يوفر الـ component model signal باسم `checked`
+- **ما يفعله الـ directive FormField**: يربط قيمة حقل النموذج بالـ signal `checked` في الـ control
 
-IMPORTANT: يجب ألا تحتوي عناصر التحكم التي تنفّذ `FormCheckboxControl` على خاصية `value`
+IMPORTANT: يجب ألا تحتوي الـ controls التي تنفّذ `FormCheckboxControl` على خاصية `value`
 
 ### خصائص الحالة الاختيارية {#optional-state-properties}
 
-تمتد كلتا الواجهتين `FormValueControl` و`FormCheckboxControl` من `FormUiControl`، وهي واجهة أساسية توفر خصائص اختيارية للتكامل مع حالة النموذج.
+تمتد كلتا الواجهتين `FormValueControl` و`FormCheckboxControl` من `FormUiControl`، وهي واجهة (interface) أساسية توفر خصائص (property) اختيارية للتكامل مع حالة (state) النموذج.
 
-جميع الخصائص اختيارية. نفّذ منها ما يحتاج إليه عنصر التحكم فقط.
+جميع الخصائص اختيارية. نفّذ منها ما يحتاج إليه الـ control فقط.
 
 #### حالة التفاعل {#interaction-state}
 
-تتبّع تفاعل المستخدمين مع عنصر التحكم:
+تتبّع تفاعل المستخدمين مع الـ control:
 
 | الخاصية   | الغرض                                                        |
 | --------- | ------------------------------------------------------------ |
@@ -156,7 +156,7 @@ IMPORTANT: يجب ألا تحتوي عناصر التحكم التي تنفّذ 
 
 #### حالة التحقق {#validation-state}
 
-اعرض للمستخدمين ملاحظات التحقق:
+اعرض للمستخدمين ملاحظات التحقق (validation):
 
 | الخاصية   | الغرض                              |
 | --------- | ---------------------------------- |
@@ -175,11 +175,11 @@ IMPORTANT: يجب ألا تحتوي عناصر التحكم التي تنفّذ 
 | `readonly`        | هل الحقل للقراءة فقط (ظاهر لكنه غير قابل للتعديل) |
 | `hidden`          | هل الحقل مخفي عن العرض                      |
 
-NOTE: `disabledReasons` مصفوفة من كائنات `DisabledReason`. لكل كائن خاصية `fieldTree` (مرجع إلى شجرة الحقول) وخاصية اختيارية `message`. يمكنك الوصول إلى الرسالة عبر `reason.message`.
+NOTE: `disabledReasons` مصفوفة (array) من كائنات `DisabledReason`. لكل كائن (object) خاصية `fieldTree` (مرجع إلى شجرة الحقول) وخاصية (property) اختيارية `message`. يمكنك الوصول إلى الرسالة عبر `reason.message`.
 
 #### قيود التحقق {#validation-constraints}
 
-استقبل قيم قيود التحقق من النموذج:
+استقبل قيم قيود التحقق (validation) من النموذج:
 
 | الخاصية     | الغرض                                                      |
 | ----------- | ---------------------------------------------------------- |
@@ -190,17 +190,17 @@ NOTE: `disabledReasons` مصفوفة من كائنات `DisabledReason`. لكل 
 | `maxLength` | أقصى طول للسلسلة النصية (undefined إن لم يوجد قيد)         |
 | `pattern`   | مصفوفة بأنماط التعابير النمطية التي يجب مطابقتها           |
 
-#### البيانات الوصفية للحقل {#field-metadata}
+#### الـ metadata الخاص بالحقل {#field-metadata}
 
 | الخاصية | الغرض                                                                  |
 | ------- | ---------------------------------------------------------------------- |
 | `name`  | سمة name الخاصة بالحقل (وهي فريدة على مستوى النماذج والتطبيقات) |
 
-يوضح قسم «[إضافة إشارات الحالة](#adding-state-signals)» أدناه كيفية تنفيذ هذه الخصائص في عناصر التحكم.
+يوضح قسم «[إضافة signals الحالة](#adding-state-signals)» أدناه كيفية تنفيذ هذه الخصائص (property) في الـ controls.
 
-### كيف يعمل الموجّه FormField {#how-the-formfield-directive-works}
+### كيف يعمل الـ directive FormField {#how-the-formfield-directive-works}
 
-يكتشف الموجّه `[formField]` الواجهة التي ينفّذها عنصر التحكم ويربط الإشارات المناسبة تلقائيًا:
+يكتشف الـ directive `[formField]` الواجهة (interface) التي ينفّذها الـ control ويربط الـ signals المناسبة تلقائيًا:
 
 ```angular-ts
 import {Component, signal, ChangeDetectionStrategy} from '@angular/core';
@@ -230,20 +230,20 @@ export class MyForm {
 }
 ```
 
-TIP: للاطلاع على شرح كامل لإنشاء نماذج البيانات (form models) وإدارتها، راجع [دليل نماذج البيانات](guide/forms/signals/models).
+TIP: للاطلاع على شرح كامل لإنشاء الـ form models وإدارتها، راجع [دليل الـ form models](guide/forms/signals/models).
 
-عندما تربط `[formField]="userForm.username"`، فإن الموجّه FormField:
+عندما تربط `[formField]="userForm.username"`، فإن الـ directive FormField:
 
-1. يكتشف أن عنصر التحكم ينفّذ `FormValueControl`
-2. يصل داخليًا إلى `userForm.username().value()` ويربطه بإشارة النموذج `value` في عنصر التحكم
-3. يربط إشارات حالة النموذج (`disabled()` و`errors()` وغيرهما) بإشارات المُدخلات (input signals) الاختيارية في عنصر التحكم
-4. تحدث التحديثات تلقائيًا بفضل تفاعلية الإشارات
+1. يكتشف أن الـ control ينفّذ `FormValueControl`
+2. يصل داخليًا إلى `userForm.username().value()` ويربطه بالـ model signal `value` في الـ control
+3. يربط الـ signals الخاصة بحالة (state) النموذج (`disabled()` و`errors()` وغيرهما) بالـ input signals الاختيارية في الـ control
+4. تحدث التحديثات تلقائيًا بفضل تفاعلية (reactivity) الـ signals
 
-## إضافة إشارات الحالة {#adding-state-signals}
+## إضافة signals الحالة {#adding-state-signals}
 
-تعمل عناصر التحكم البسيطة الموضحة أعلاه، لكنها لا تستجيب لحالة النموذج. يمكنك إضافة إشارات مُدخلات اختيارية لتجعل عناصر التحكم تتفاعل مع حالة التعطيل، وتعرض أخطاء التحقق، وتتتبّع تفاعل المستخدم.
+تعمل الـ controls البسيطة الموضحة أعلاه، لكنها لا تستجيب لحالة (state) النموذج. يمكنك إضافة input signals اختيارية لتجعل الـ controls تتفاعل مع حالة التعطيل، وتعرض أخطاء التحقق (validation)، وتتتبّع تفاعل المستخدم.
 
-إليك مثالًا شاملًا ينفّذ خصائص الحالة الشائعة:
+إليك مثالًا شاملًا ينفّذ خصائص (property) الحالة الشائعة:
 
 ```angular-ts
 import {Component, model, input, output, ChangeDetectionStrategy} from '@angular/core';
@@ -307,7 +307,7 @@ export class StatefulInput implements FormValueControl<string> {
 }
 ```
 
-ونتيجة لذلك، يمكنك استخدام عنصر التحكم مع التحقق وإدارة الحالة:
+ونتيجة لذلك، يمكنك استخدام الـ control مع التحقق وإدارة الحالة:
 
 ```angular-ts
 import {Component, signal, ChangeDetectionStrategy} from '@angular/core';
@@ -335,11 +335,11 @@ export class Login {
 }
 ```
 
-عندما يكتب المستخدم بريدًا إلكترونيًا غير صالح، يحدّث الموجّه FormField كلًا من `invalid()` و`errors()` تلقائيًا. ويمكن لعنصر التحكم عرض ملاحظات التحقق.
+عندما يكتب المستخدم بريدًا إلكترونيًا غير صالح، يحدّث الـ directive FormField كلًا من `invalid()` و`errors()` تلقائيًا. ويمكن للـ control عرض ملاحظات التحقق.
 
 ### العمل مع `debounce('blur')` {#working-with-debounceblur}
 
-تؤخّر القاعدة [`debounce('blur')`](api/forms/signals/debounce) التحديثات من واجهة المستخدم إلى نموذج البيانات إلى أن يفقد الحقل التركيز، بدلًا من تطبيقها مع كل ضغطة مفتاح. تُبلغ عناصر التحكم المدمجة النموذج بفقدان التركيز تلقائيًا. أما عنصر التحكم المخصص فلا يشارك في ذلك إلا إذا أطلق المُخرج (output) `touch` استجابةً [للحدث `blur`](https://developer.mozilla.org/en-US/docs/Web/API/Element/blur_event) الأصلي:
+تؤخّر القاعدة [`debounce('blur')`](api/forms/signals/debounce) التحديثات من واجهة المستخدم إلى الـ form model إلى أن يفقد الحقل التركيز، بدلًا من تطبيقها مع كل ضغطة مفتاح. تُبلغ الـ controls المدمجة النموذج بفقدان التركيز تلقائيًا. أما الـ control المخصص فلا يشارك في ذلك إلا إذا أطلق الـ output `touch` استجابةً [للحدث `blur`](https://developer.mozilla.org/en-US/docs/Web/API/Element/blur_event) الأصلي:
 
 ```angular-ts
 import {Component, model, output} from '@angular/core';
@@ -362,7 +362,7 @@ export class CustomInput implements FormValueControl<string> {
 }
 ```
 
-ومع وجود المُخرج `touch`، يتصرف `debounce('blur')` مع عنصر التحكم كما يتصرف تمامًا مع حقول الإدخال المدمجة:
+ومع وجود الـ output `touch`، يتصرف `debounce('blur')` مع الـ control كما يتصرف تمامًا مع حقول الإدخال المدمجة:
 
 ```angular-ts
 import {Component, signal} from '@angular/core';
@@ -383,16 +383,16 @@ export class App {
 }
 ```
 
-IMPORTANT: أطلق `touch` عند `blur` (أي عندما يغادر التركيز عنصر التحكم)، لا عند `focus`. إن لم يُطلق عنصر التحكم `touch`، فلن يُعلَّم الحقل أبدًا بأنه لُمس، ولن يكتب `debounce('blur')` إلى نموذج البيانات القيمةَ التي يرسلها عنصر التحكم.
+IMPORTANT: أطلق `touch` عند `blur` (أي عندما يغادر التركيز الـ control)، لا عند `focus`. إن لم يُطلق الـ control `touch`، فلن يُعلَّم الحقل أبدًا بأنه لُمس، ولن يكتب `debounce('blur')` إلى الـ form model القيمةَ التي يرسلها الـ control.
 
 ## تحويل القيم {#value-transformation}
 
-تعرض عناصر التحكم القيم أحيانًا بصورة تختلف عن طريقة تخزينها في نموذج البيانات: فقد يعرض منتقي التاريخ "January 15, 2024" بينما يخزّن "2024-01-15"، وقد يُظهر حقل إدخال العملة "$1,234.56" بينما يخزّن 1234.56.
+تعرض الـ controls القيم أحيانًا بصورة تختلف عن طريقة تخزينها في الـ form model: فقد يعرض منتقي التاريخ "January 15, 2024" بينما يخزّن "2024-01-15"، وقد يُظهر حقل إدخال العملة "$1,234.56" بينما يخزّن 1234.56.
 
-استخدم `transformedValue()` (من `@angular/forms/signals`) لإبقاء القيمة الخام المعروضة في واجهة المستخدم متزامنة مع قيمة نموذج البيانات. تأخذ هذه الدالة إشارة النموذج `value` الخاصة بعنصر التحكم إضافة إلى دالتي `parse` و`format`، وتُرجع إشارة قابلة للكتابة تحمل القيمة الخام:
+استخدم `transformedValue()` (من `@angular/forms/signals`) لإبقاء القيمة الخام المعروضة في واجهة المستخدم متزامنة مع قيمة الـ form model. تأخذ هذه الدالة (function) الـ model signal `value` الخاص بالـ control إضافة إلى دالتي `parse` و`format`، وتُرجع signal قابلًا للكتابة يحمل القيمة الخام:
 
-- تحوّل `format` قيمة نموذج البيانات إلى القيمة الخام التي يعرضها القالب (template).
-- وتحوّل `parse` ما كتبه المستخدم إلى قيمة لنموذج البيانات من جديد، ويمكنها بدلًا من ذلك الإبلاغ عن أخطاء التحليل.
+- تحوّل `format` قيمة الـ form model إلى القيمة الخام التي يعرضها الـ template.
+- وتحوّل `parse` ما كتبه المستخدم إلى قيمة للـ form model من جديد، ويمكنها بدلًا من ذلك الإبلاغ عن أخطاء التحليل.
 
 ```angular-ts
 import {Component, model} from '@angular/core';
@@ -414,11 +414,11 @@ export class NumberInput implements FormValueControl<number | null> {
 }
 ```
 
-تؤدي الكتابة في الإشارة المُرجَعة (`rawValue.set(...)`) إلى تشغيل `parse` وكتابة النتيجة في `value`. وكلما تغيّر نموذج البيانات من مكان آخر، بسبب استدعاء `reset()` أو قاعدة في المخطط أو جزء آخر من التطبيق، تعمل `format` من جديد وتُحدَّث القيمة الخام لتطابقه.
+تؤدي الكتابة في الـ signal المُرجَع (`rawValue.set(...)`) إلى تشغيل `parse` وكتابة النتيجة في `value`. وكلما تغيّر الـ form model من مكان آخر، بسبب استدعاء `reset()` أو قاعدة في الـ schema أو جزء آخر من التطبيق، تعمل `format` من جديد وتُحدَّث القيمة الخام لتطابقه.
 
 ### الإبلاغ عن أخطاء التحليل {#reporting-parse-errors}
 
-أحيانًا لا يكون للقيمة الخام تمثيل صالح في نموذج البيانات، كتاريخ مكتوب جزئيًا، أو حروف في حقل رقمي. يعاني `NumberInput` أعلاه من هذه المشكلة: فناتج `Number('abc')` هو `NaN`، وتكتبه `parse` في نموذج البيانات دون اعتراض.
+أحيانًا لا يكون للقيمة الخام تمثيل صالح في الـ form model، كتاريخ مكتوب جزئيًا، أو حروف في حقل رقمي. يعاني `NumberInput` أعلاه من هذه المشكلة: فناتج `Number('abc')` هو `NaN`، وتكتبه `parse` في الـ form model دون اعتراض.
 
 أرجِع `{error}` بدلًا من ذلك:
 
@@ -439,9 +439,9 @@ export class NumberInput implements FormValueControl<number | null> {
 }
 ```
 
-أرجِع كلًا من `value` و`error` عندما تريد تحديث نموذج البيانات _و_ الإشارة إلى وجود مشكلة.
+أرجِع كلًا من `value` و`error` عندما تريد تحديث الـ form model _و_ الإشارة إلى وجود مشكلة.
 
-عندما يكون عنصر التحكم مربوطًا بواسطة `[formField]`، يُبلَّغ الحقل تلقائيًا بأخطاء التحليل، فتظهر في الإشارة `errors()` الخاصة بالحقل إلى جانب أخطاء التحقق:
+عندما يكون الـ control مربوطًا بواسطة `[formField]`، يُبلَّغ الحقل تلقائيًا بأخطاء التحليل، فتظهر في الـ signal `errors()` الخاص بالحقل إلى جانب أخطاء التحقق (validation):
 
 ```angular-ts
 @Component({
@@ -463,11 +463,11 @@ export class Order {
 
 الحقل الذي فيه أخطاء تحليل يُعد غير صالح، وهذا يمنع الإرسال بالطريقة نفسها التي تمنعه بها قاعدة تحقق فاشلة.
 
-HELPFUL: تستخدم نماذج الإشارات الآلية نفسها مع حقول الإدخال الأصلية. فعندما يتعذر على المتصفح تحليل قيمة ما (مثل تاريخ مكتوب جزئيًا في `<input type="date">`)، يظهر ذلك على الحقل في صورة خطأ `parse`. راجع [التحقق الأصلي في HTML](guide/forms/signals/validation#native-html-validation) لمعرفة التفاصيل.
+HELPFUL: يستخدم Signal Forms الآلية نفسها مع حقول الإدخال الأصلية. فعندما يتعذر على المتصفح تحليل قيمة ما (مثل تاريخ مكتوب جزئيًا في `<input type="date">`)، يظهر ذلك على الحقل في صورة خطأ `parse`. راجع [التحقق الأصلي في HTML](guide/forms/signals/validation#native-html-validation) لمعرفة التفاصيل.
 
 ### إعادة الضبط {#resetting}
 
-يؤدي استدعاء `reset()` على الحقل إلى مسح أي أخطاء تحليل معلّقة وإعادة تنسيق القيمة الخام من نموذج البيانات، فيعود عنصر التحكم الذي تُرك في حالة يتعذر تحليلها إلى قيمة معروضة سليمة:
+يؤدي استدعاء `reset()` على الحقل إلى مسح أي أخطاء تحليل معلّقة وإعادة تنسيق القيمة الخام من الـ form model، فيعود الـ control الذي تُرك في حالة (state) يتعذر تحليلها إلى قيمة معروضة سليمة:
 
 ```ts
 orderForm.amount().reset();
@@ -475,9 +475,9 @@ orderForm.amount().reset();
 
 ## التكامل مع التحقق {#validation-integration}
 
-تعرض عناصر التحكم حالة التحقق لكنها لا تُجري التحقق. فالتحقق يحدث في مخطط النموذج، ويستقبل عنصر التحكم الإشارتين `invalid()` و`errors()` من الموجّه FormField ويعرضهما (كما يوضح مثال StatefulInput أعلاه).
+تعرض الـ controls حالة (state) التحقق (validation) لكنها لا تُجري التحقق. فالتحقق يحدث في الـ schema الخاص بالنموذج، ويستقبل الـ control من الـ directive FormField الـ signals `invalid()` و`errors()` ويعرضها (كما يوضح مثال StatefulInput أعلاه).
 
-يمرر الموجّه FormField أيضًا قيم قيود التحقق مثل `required` و`min` و`max` و`minLength` و`maxLength` و`pattern`. ويمكن لعنصر التحكم استخدامها لتحسين واجهة المستخدم:
+يمرر الـ directive FormField أيضًا قيم قيود التحقق مثل `required` و`min` و`max` و`minLength` و`maxLength` و`pattern`. ويمكن للـ control استخدامها لتحسين واجهة المستخدم:
 
 ```ts
 export class NumberInput implements FormValueControl<number> {
@@ -490,9 +490,9 @@ export class NumberInput implements FormValueControl<number> {
 }
 ```
 
-عندما تضيف قاعدتي التحقق `min()` و`max()` إلى المخطط، يمرر الموجّه FormField هاتين القيمتين إلى عنصر التحكم. استخدمهما لتطبيق سمات HTML5 أو لعرض تلميحات بالقيود في القالب.
+عندما تضيف قاعدتي التحقق `min()` و`max()` إلى الـ schema، يمرر الـ directive FormField هاتين القيمتين إلى الـ control. استخدمهما لتطبيق سمات (attribute) HTML5 أو لعرض تلميحات بالقيود في الـ template.
 
-IMPORTANT: لا تنفّذ منطق التحقق داخل عنصر التحكم. عرّف قواعد التحقق في مخطط النموذج ودع عنصر التحكم يعرض النتائج:
+IMPORTANT: لا تنفّذ منطق التحقق داخل الـ control. عرّف قواعد التحقق في الـ schema الخاص بالنموذج ودع الـ control يعرض النتائج:
 
 ```ts {avoid}
 // Avoid: Validation in control
@@ -511,9 +511,9 @@ accountForm = form(this.accountModel, (schemaPath) => {
 });
 ```
 
-## جعل عناصر التحكم قابلة لإعادة الاستخدام {#making-controls-reusable}
+## جعل الـ controls قابلة لإعادة الاستخدام {#making-controls-reusable}
 
-كثيرًا ما يحمل عنصر التحكم المخصص توقعات ضمنية بشأن التحقق. فحقل إدخال البريد الإلكتروني يحتاج إلى القاعدتين `required` و`email` في كل نموذج يستخدمه. وبدلًا من الاعتماد على أن يعيد كل مستهلك للعنصر التصريح بهاتين القاعدتين، ضع مخططًا مرافقًا بجانب عنصر التحكم وصدّرهما معًا من الوحدة نفسها:
+كثيرًا ما يحمل الـ control المخصص توقعات ضمنية بشأن التحقق (validation). فحقل إدخال البريد الإلكتروني يحتاج إلى القاعدتين `required` و`email` في كل نموذج يستخدمه. وبدلًا من الاعتماد على أن يعيد كل مستهلك للعنصر التصريح بهاتين القاعدتين، ضع schema مرافقًا بجانب الـ control وصدّرهما معًا من الـ module نفسه:
 
 ```ts {header: 'email-input.ts'}
 import {schema, required, email} from '@angular/forms/signals';
@@ -524,7 +524,7 @@ export const emailFieldSchema = schema<string>((path) => {
 });
 ```
 
-يستورد مستهلك العنصر المخطط المرافق ويركّبه في نموذجه باستخدام `apply()`:
+يستورد مستهلك العنصر الـ schema المرافق ويركّبه في نموذجه باستخدام `apply()`:
 
 ```ts {header: 'registration.ts'}
 import {form, apply} from '@angular/forms/signals';
@@ -535,21 +535,21 @@ registrationForm = form(this.registrationModel, (path) => {
 });
 ```
 
-تدمج `apply()` قواعد المخطط المرافق في النموذج الأب عند المسار المحدد. ويظل بإمكان مستهلك العنصر إضافة قواعد أخرى إلى الحقل نفسه، لأن `apply()` تتركّب مع القواعد الأخرى ولا تحل محلها. راجع [دليل المخططات](guide/forms/signals/schemas) للاطلاع على شرح كامل لكل من `schema()` و`apply()` والتركيب الشرطي باستخدام `applyWhen()`.
+تدمج `apply()` قواعد الـ schema المرافق في النموذج الأب (parent) عند المسار المحدد. ويظل بإمكان مستهلك العنصر إضافة قواعد أخرى إلى الحقل نفسه، لأن `apply()` تتركّب مع القواعد الأخرى ولا تحل محلها. راجع [دليل المخططات](guide/forms/signals/schemas) للاطلاع على شرح كامل لكل من `schema()` و`apply()` والتركيب الشرطي باستخدام `applyWhen()`.
 
 ### اعتبارات التصميم {#design-considerations}
 
-يجب أن يهيّئ نموذج البيانات لدى مستهلك العنصر كل حقل بقيمة معرَّفة. ففي نماذج الإشارات، تدل `undefined` على غياب الحقل لا على قيمة فارغة. وبالنسبة إلى عنصر تحكم للبريد الإلكتروني قابل لإعادة الاستخدام، يعني ذلك أن على مستهلكه أن يستخدم `''` قيمةً ابتدائية، وألا يترك الخاصية غير معرَّفة. راجع [دليل نماذج البيانات](guide/forms/signals/models) لمعرفة تفاصيل اختيار القيم الابتدائية.
+يجب أن يهيّئ الـ form model لدى مستهلك العنصر كل حقل بقيمة معرَّفة. ففي Signal Forms، تدل `undefined` على غياب الحقل لا على قيمة فارغة. وبالنسبة إلى control للبريد الإلكتروني قابل لإعادة الاستخدام، يعني ذلك أن على مستهلكه أن يستخدم `''` قيمةً أولية، وألا يترك الخاصية (property) غير معرَّفة. راجع [دليل الـ form models](guide/forms/signals/models) لمعرفة تفاصيل اختيار القيم الأولية.
 
-إضافة إلى ذلك، ينبغي ألا تسجّل عناصر التحكم تأثيرات (effects) خاصة بها لإدارة الحالة. فنظام النماذج يدير حالة الحقول عبر تأثيرات داخلية. وهذا يعني أن عنصر التحكم يتلقى تحديثات الحالة عبر إشارات المُدخلات. وإذا احتاج عنصر تحكم إلى تحويل القيم، فاستخدم `transformedValue()` كما هو موضح في قسم «[تحويل القيم](#value-transformation)» بدلًا من `effect()`.
+إضافة إلى ذلك، ينبغي ألا تسجّل الـ controls effects خاصة بها لإدارة الحالة (state). فنظام النماذج يدير حالة الحقول عبر effects داخلية. وهذا يعني أن الـ control يتلقى تحديثات الحالة عبر الـ input signals. وإذا احتاج الـ control إلى تحويل القيم، فاستخدم `transformedValue()` كما هو موضح في قسم «[تحويل القيم](#value-transformation)» بدلًا من `effect()`.
 
 ## الخطوات التالية {#next-steps}
 
-تناول هذا الدليل بناء عناصر تحكم مخصصة تتكامل مع نماذج الإشارات. وتستكشف أدلة ذات صلة جوانب أخرى من نماذج الإشارات:
+تناول هذا الدليل بناء controls مخصصة تتكامل مع Signal Forms. وتستكشف أدلة ذات صلة جوانب أخرى من Signal Forms:
 
 <docs-pill-row>
-  <docs-pill href="guide/forms/signals/models" title="نماذج البيانات" />
-  <docs-pill href="guide/forms/signals/field-state-management" title="إدارة حالة الحقول" />
-  <docs-pill href="guide/forms/signals/validation" title="التحقق" />
+  <docs-pill href="guide/forms/signals/models" title="الـ form models" />
+  <docs-pill href="guide/forms/signals/field-state-management" title="إدارة حالة (state) الحقول" />
+  <docs-pill href="guide/forms/signals/validation" title="التحقق (validation)" />
   <!-- <docs-pill href="guide/forms/signals/arrays" title="Working with Arrays" /> -->
 </docs-pill-row>

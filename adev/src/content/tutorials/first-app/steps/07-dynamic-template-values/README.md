@@ -1,37 +1,37 @@
-# إضافة الاستيفاء النصي إلى قالب المكوّن
+# إضافة interpolation إلى template الـ component
 
-يوضّح هذا الدرس كيفية إضافة الاستيفاء النصي (interpolation) إلى قوالب (templates) Angular لعرض بيانات ديناميكية في القالب.
+يوضّح هذا الدرس كيفية إضافة الـ interpolation إلى الـ templates في Angular لعرض بيانات ديناميكية في الـ template.
 
 <docs-video src="https://www.youtube.com/embed/eM3zi_n7lNs?si=IFAly3Ss8dwqFx8N&amp;start=338"/>
 
 ## ما الذي ستتعلمه {#what-youll-learn}
 
-- سيعرض تطبيقك قيمًا مستوفاة في قالب `HousingLocation`.
+- سيعرض تطبيقك قيمًا مُدرَجة عبر الـ interpolation في الـ template `HousingLocation`.
 - سيعرض تطبيقك بيانات موقع سكني في المتصفح.
 
-## نظرة مفاهيمية على الاستيفاء النصي {#conceptual-preview-of-interpolation}
+## نظرة مفاهيمية على الـ interpolation {#conceptual-preview-of-interpolation}
 
-في هذه الخطوة ستعرض في قالبٍ قيمًا مقروءة من خصائص `input` باستخدام الاستيفاء النصي.
+في هذه الخطوة ستعرض في template قيمًا مقروءة من خصائص `input` باستخدام الـ interpolation.
 
-باستخدام `{{ expression }}` في قوالب Angular، يمكنك عرض قيم من الخصائص ومن المُدخلات (`inputs`) ومن تعابير JavaScript الصالحة.
+باستخدام `{{ expression }}` في templates Angular، يمكنك عرض قيم من الخصائص (property) ومن الـ `inputs` ومن تعابير (expression) JavaScript الصالحة.
 
-للحصول على شرح أكثر تفصيلًا، راجع دليل [عرض القيم باستخدام الاستيفاء النصي](guide/templates/binding#render-dynamic-text-with-text-interpolation).
+للحصول على شرح أكثر تفصيلًا، راجع دليل [عرض القيم باستخدام الـ interpolation](guide/templates/binding#render-dynamic-text-with-text-interpolation).
 
 <docs-workflow>
 
-<docs-step title="حدّث قالب `HousingLocation` ليتضمن قيمًا مستوفاة {#update-housinglocation-template-to-include-interpolated-values}">
-تضيف هذه الخطوة بنية HTML جديدة وقيمًا مستوفاة في قالب `HousingLocation`.
+<docs-step title="حدّث الـ template `HousingLocation` ليتضمن قيمًا مُدرَجة عبر الـ interpolation {#update-housinglocation-template-to-include-interpolated-values}">
+تضيف هذه الخطوة بنية HTML جديدة وقيمًا مُدرَجة عبر الـ interpolation في الـ template `HousingLocation`.
 
 في محرر الشيفرة:
 
 1.  انتقل إلى `src/app/housing-location/housing-location.ts`
-1.  في الخاصية template للمزخرِف (decorator) `@Component`، استبدل ترميز HTML الموجود بالشيفرة التالية:
+1.  في الخاصية template للـ decorator `@Component`، استبدل ترميز HTML الموجود بالشيفرة التالية:
 
-    <docs-code language="angular-ts"  header="حدّث قالب HousingLocation في housing-location.ts" path="adev/src/content/tutorials/first-app/steps/08-ngFor/src/app/housing-location/housing-location.ts" visibleLines="[6,17]"/>
+    <docs-code language="angular-ts"  header="حدّث الـ template HousingLocation في housing-location.ts" path="adev/src/content/tutorials/first-app/steps/08-ngFor/src/app/housing-location/housing-location.ts" visibleLines="[6,17]"/>
 
-في شيفرة القالب المحدَّثة هذه، استخدمت ربط الخصائص (property binding) لربط `housingLocation.photo` بالسمة `src`. وتستخدم السمة `alt` الاستيفاء النصي لإضافة سياق أوضح إلى النص البديل للصورة.
+في شيفرة الـ template المحدَّثة هذه، استخدمت الـ property binding لربط `housingLocation.photo` بالسمة `src`. وتستخدم السمة `alt` الـ interpolation لإضافة سياق أوضح إلى النص البديل للصورة.
 
-تستخدم الاستيفاء النصي لتضمين قيم `name` و`city` و`state` من الخاصية `housingLocation`.
+تستخدم الـ interpolation لتضمين قيم `name` و`city` و`state` من الخاصية `housingLocation`.
 
 </docs-step>
 
@@ -43,18 +43,18 @@
 
 </docs-workflow>
 
-SUMMARY: في هذا الدرس، أضفت بنية HTML جديدة واستخدمت صياغة قوالب Angular لعرض القيم في قالب `HousingLocation`.
+SUMMARY: في هذا الدرس، أضفت بنية HTML جديدة واستخدمت صياغة (syntax) الـ templates في Angular لعرض القيم في الـ template `HousingLocation`.
 
 أصبحت الآن تمتلك مهارتين مهمتين:
 
-- تمرير البيانات إلى المكوّنات
-- استيفاء القيم داخل قالب
+- تمرير البيانات إلى الـ components
+- إدراج القيم داخل template باستخدام الـ interpolation
 
 بفضل هاتين المهارتين، أصبح بإمكان تطبيقك الآن مشاركة البيانات وعرض قيم ديناميكية في المتصفح. عمل رائع حتى الآن.
 
 لمزيد من المعلومات عن المواضيع التي يتناولها هذا الدرس، زر:
 
 <docs-pill-row>
-  <docs-pill href="guide/templates" title="صياغة القوالب"/>
-  <docs-pill href="guide/templates/binding#render-dynamic-text-with-text-interpolation" title="عرض القيم باستخدام الاستيفاء النصي"/>
+  <docs-pill href="guide/templates" title="صياغة الـ templates"/>
+  <docs-pill href="guide/templates/binding#render-dynamic-text-with-text-interpolation" title="عرض القيم باستخدام الـ interpolation"/>
 </docs-pill-row>

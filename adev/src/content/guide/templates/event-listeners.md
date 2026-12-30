@@ -1,10 +1,10 @@
 # إضافة مستمعي الأحداث
 
-يدعم Angular تعريف مستمعي الأحداث (event listeners) على عنصر في قالبك بتحديد اسم الحدث بين قوسين مع عبارة تُنفَّذ كلما وقع الحدث.
+يدعم Angular تعريف مستمعي الأحداث (event listener) على عنصر (element) في الـ template بتحديد اسم الحدث (event) بين قوسين مع عبارة (statement) تُنفَّذ كلما وقع الحدث.
 
 ## الاستماع إلى الأحداث الأصلية {#listening-to-native-events}
 
-عندما تريد إضافة مستمعي أحداث إلى عنصر HTML، ضع الحدث بين قوسين `()`، مما يتيح لك تحديد عبارة المستمع.
+عندما تريد إضافة مستمعي أحداث (event listener) إلى عنصر HTML (element)، ضع الحدث (event) بين قوسين `()`، مما يتيح لك تحديد عبارة (statement) المستمع.
 
 ```angular-ts
 @Component({
@@ -20,13 +20,13 @@ export class App{
 }
 ```
 
-في هذا المثال، يستدعي Angular الدالة `updateField` في كل مرة يطلق فيها العنصر `<input>` حدث `keyup`.
+في هذا المثال، يستدعي Angular الدالة `updateField` في كل مرة يُصدر فيها العنصر `<input>` حدث `keyup`.
 
 يمكنك إضافة مستمعين لأي أحداث أصلية، مثل: `click` و`keydown` و`mouseover` وغيرها. ولمعرفة المزيد، اطّلع على [كل الأحداث المتاحة للعناصر على MDN](https://developer.mozilla.org/en-US/docs/Web/API/Element#events).
 
 ## الوصول إلى معامل الحدث {#accessing-the-event-argument}
 
-في كل مستمع أحداث في القالب، يوفر Angular متغيرًا باسم `$event` يحتوي على مرجع إلى كائن الحدث.
+في كل مستمع أحداث (event listener) في الـ template، يوفر Angular متغيرًا (variable) باسم `$event` يحتوي على مرجع إلى كائن (object) الحدث.
 
 ```angular-ts
 @Component({
@@ -44,7 +44,7 @@ export class App {
 
 ## استخدام معدِّلات المفاتيح {#using-key-modifiers}
 
-عندما تريد التقاط أحداث لوحة مفاتيح لمفتاح محدد، قد تكتب شيفرة مثل التالية:
+عندما تريد التقاط أحداث (event) لوحة مفاتيح لمفتاح محدد، قد تكتب شيفرة مثل التالية:
 
 ```angular-ts
 @Component({
@@ -87,7 +87,7 @@ export class App{
 
 يدعم Angular المعدِّلات `alt` و`control` و`meta` و`shift`.
 
-يمكنك تحديد المفتاح (key) أو الرمز (code) الذي تريد ربطه بأحداث لوحة المفاتيح. والحقلان key وcode جزء أصلي من كائن حدث لوحة المفاتيح في المتصفح. وافتراضيًا، يفترض ربط الأحداث أنك تريد استخدام [قيم Key لأحداث لوحة المفاتيح](https://developer.mozilla.org/docs/Web/API/UI_Events/Keyboard_event_key_values).
+يمكنك تحديد المفتاح (key) أو الرمز (code) الذي تريد ربطه بأحداث لوحة المفاتيح. والحقلان key وcode جزء أصلي من كائن (object) حدث لوحة المفاتيح في المتصفح. وافتراضيًا، يفترض الـ event binding أنك تريد استخدام [قيم Key لأحداث لوحة المفاتيح](https://developer.mozilla.org/docs/Web/API/UI_Events/Keyboard_event_key_values).
 
 يتيح لك Angular أيضًا تحديد [قيم Code لأحداث لوحة المفاتيح](https://developer.mozilla.org/docs/Web/API/UI_Events/Keyboard_event_code_values) بتوفير اللاحقة المدمجة `code`.
 
@@ -100,7 +100,7 @@ export class App{
 
 ## الاستماع إلى الأحداث على الأهداف العامة {#listening-on-global-targets}
 
-يمكن استخدام أسماء الأهداف العامة بادئةً للحدث. والأهداف العامة الثلاثة المدعومة هي `window` و`document` و`body`.
+يمكن استخدام أسماء الأهداف العامة بادئةً للحدث (event). والأهداف العامة الثلاثة المدعومة هي `window` و`document` و`body`.
 
 ```angular-ts
 @Component({
@@ -116,7 +116,7 @@ export class MyView {}
 
 ## منع السلوك الافتراضي للحدث {#preventing-event-default-behavior}
 
-إذا كان من المفترض أن يحل معالج الحدث لديك محل سلوك المتصفح الأصلي، فيمكنك استخدام [دالة `preventDefault`](https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault) الخاص بكائن الحدث:
+إذا كان من المفترض أن يحل معالج الحدث (event handler) لديك محل سلوك المتصفح الأصلي، فيمكنك استخدام [الدالة `preventDefault`](https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault) الخاصة بكائن (object) الحدث:
 
 ```angular-ts
 @Component({
@@ -133,15 +133,15 @@ export class App{
 }
 ```
 
-إذا كانت قيمة عبارة معالج الحدث هي `false`، فإن Angular يستدعي `preventDefault()` تلقائيًا، على غرار [سمات معالجات الأحداث الأصلية](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes#event_handler_attributes). _يُفضَّل دائمًا استدعاء `preventDefault` صراحةً_، لأن هذا النهج يجعل قصد الشيفرة واضحًا.
+إذا كانت قيمة عبارة (statement) معالج الحدث هي `false`، فإن Angular يستدعي `preventDefault()` تلقائيًا، على غرار [سمات (attribute) معالجات الأحداث الأصلية](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes#event_handler_attributes). _يُفضَّل دائمًا استدعاء `preventDefault` صراحةً_، لأن هذا النهج يجعل قصد الشيفرة واضحًا.
 
 ## توسيع معالجة الأحداث {#extend-event-handling}
 
-نظام الأحداث في Angular قابل للتوسيع عبر إضافات برمجية (plugins) مخصصة للأحداث تُسجَّل باستخدام رمز الحقن `EVENT_MANAGER_PLUGINS`.
+نظام الأحداث (event) في Angular قابل للتوسيع عبر plugins مخصصة للأحداث تُسجَّل باستخدام الـ injection token `EVENT_MANAGER_PLUGINS`.
 
-### تنفيذ إضافة للأحداث {#implementing-event-plugin}
+### تنفيذ plugin للأحداث {#implementing-event-plugin}
 
-لإنشاء إضافة مخصصة للأحداث، وسّع الصنف `EventManagerPlugin` ونفّذ الدوال المطلوبة.
+لإنشاء plugin مخصص للأحداث (event)، وسّع الصنف `EventManagerPlugin` ونفّذ الدوال المطلوبة.
 
 ```ts
 import {Injectable} from '@angular/core';
@@ -184,7 +184,7 @@ export class DebounceEventPlugin extends EventManagerPlugin {
 }
 ```
 
-سجّل إضافتك المخصصة باستخدام الرمز `EVENT_MANAGER_PLUGINS` في مزوّدي (providers) تطبيقك:
+سجّل الـ plugin المخصص باستخدام الـ token `EVENT_MANAGER_PLUGINS` في الـ providers الخاصة بتطبيقك:
 
 ```ts
 import {bootstrapApplication, EVENT_MANAGER_PLUGINS} from '@angular/platform-browser';
@@ -202,7 +202,7 @@ bootstrapApplication(App, {
 });
 ```
 
-بعد التسجيل، يمكنك استخدام صياغة أحداثك المخصصة في القوالب، وكذلك مع خاصية `host`:
+بعد التسجيل، يمكنك استخدام صياغة (syntax) أحداثك المخصصة في الـ templates، وكذلك مع خاصية `host`:
 
 ```angular-ts
 @Component({

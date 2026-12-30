@@ -1,21 +1,21 @@
-# ترحيل النماذج الحالية إلى نماذج الإشارات
+# الانتقال بالنماذج الحالية إلى Signal Forms
 
-يقدّم هذا الدليل استراتيجيات لترحيل قواعد الشيفرة الحالية إلى نماذج الإشارات (Signal Forms)، مع التركيز على قابلية التشغيل البيني مع
-النماذج التفاعلية (Reactive Forms) الحالية.
+يقدّم هذا الدليل استراتيجيات للانتقال بقواعد الشيفرة الحالية إلى Signal Forms، مع التركيز على قابلية التشغيل البيني مع
+الـ Reactive Forms الحالية.
 
-## الترحيل من الأعلى إلى الأسفل باستخدام `compatForm` {#top-down-migration-using-compatform}
+## الـ migration من الأعلى إلى الأسفل باستخدام `compatForm` {#top-down-migration-using-compatform}
 
-قد ترغب أحيانًا في استخدام نسخ (instance) تفاعلية موجودة من `FormControl` داخل نموذج إشارات. ويفيد هذا في
-عناصر التحكم التي تتضمن:
+قد ترغب أحيانًا في استخدام نسخ تفاعلية (reactive) موجودة من `FormControl` داخل signal form. ويفيد هذا في
+الـ controls التي تتضمن:
 
-- منطقًا غير متزامن معقدًا.
-- معاملات RxJS (operators) معقدة لم تُنقل بعد.
+- منطقًا غير متزامن (asynchronous) معقدًا.
+- الـ operators المعقدة في RxJS التي لم تُنقل بعد.
 - تكاملًا مع مكتبات خارجية موجودة.
 
-### دمج `FormControl` في نموذج إشارات {#integrating-a-formcontrol-into-a-signal-form}
+### دمج `FormControl` في signal form {#integrating-a-formcontrol-into-a-signal-form}
 
-لنفترض وجود `passwordControl` يستخدم مدقِّقًا متخصصًا هو `enterprisePasswordValidator`. بدلًا من إعادة كتابة
-المدقِّق، يمكنك وصل عنصر التحكم بحالة إشاراتك.
+لنفترض وجود `passwordControl` يستخدم validator متخصصًا هو `enterprisePasswordValidator`. بدلًا من إعادة كتابة
+الـ validator، يمكنك وصل الـ control بحالة (state) الـ signals.
 
 يمكننا فعل ذلك باستخدام `compatForm`:
 
@@ -48,7 +48,7 @@ const isPasswordValid = f.password().valid();
 const passwordErrors = f.password().errors(); // Returns CompatValidationError if the existing validator fails
 ```
 
-في القالب، استخدم الصياغة التفاعلية المعتادة بربط عنصر التحكم الأساسي:
+في الـ template، استخدم الصياغة (syntax) التفاعلية المعتادة بربط الـ control الأساسي:
 
 ```angular-html
 <form novalidate>
@@ -76,7 +76,7 @@ const passwordErrors = f.password().errors(); // Returns CompatValidationError i
 </form>
 ```
 
-الأخطاء الصادرة عن المدقِّقات الموجودة هي من النوع `CompatValidationError`. وهي لا تضبط `message`؛ بل يتاح كائن الخطأ الذي أرجعه المدقِّق في `context` بدلًا من ذلك:
+الأخطاء الصادرة عن الـ validators الموجودة هي من النوع (type) `CompatValidationError`. وهي لا تضبط `message`؛ بل يتاح كائن (object) الخطأ الذي أرجعه الـ validator في `context` بدلًا من ذلك:
 
 ```typescript
 import {ValidationError} from '@angular/forms/signals';
@@ -95,10 +95,10 @@ errorMessage(error: ValidationError) {
   <docs-code header="app.html" path="adev/src/content/examples/signal-forms/src/compat-form-control-integration/app/app.html"/>
 </docs-code-multifile>
 
-### دمج `FormGroup` في نموذج إشارات {#integrating-a-formgroup-into-a-signal-form}
+### دمج `FormGroup` في signal form {#integrating-a-formgroup-into-a-signal-form}
 
 يمكنك أيضًا تغليف `FormGroup` كاملة. ويشيع هذا عندما يكون قسم فرعي قابل لإعادة الاستخدام في نموذج، مثل
-**كتلة العنوان**، ما زال يُدار بواسطة النماذج التفاعلية الموجودة.
+**كتلة العنوان**، ما زال يُدار بواسطة الـ Reactive Forms الموجودة.
 
 ```typescript
 import {signal} from '@angular/core';
@@ -124,8 +124,8 @@ const f = compatForm(checkoutModel, (p) => {
 });
 ```
 
-يعمل الحقل `shippingAddress` بوصفه فرعًا في شجرة نموذج الإشارات. ويمكنك ربط عناصر التحكم المتداخلة هذه في
-قالبك بالوصول إلى عناصر التحكم الأساسية الموجودة عبر `.control()`:
+يعمل الحقل `shippingAddress` بوصفه فرعًا في شجرة الـ signal form. ويمكنك ربط الـ controls المتداخلة (nested) هذه في
+الـ template بالوصول إلى الـ controls الأساسية الموجودة عبر `.control()`:
 
 ```angular-html
 <form novalidate>
@@ -196,7 +196,7 @@ const f = compatForm(checkoutModel, (p) => {
 
 ### الوصول إلى القيم {#accessing-values}
 
-مع أن `compatForm` يعمل وسيطًا للوصول إلى القيمة على مستوى `FormControl`، فإن القيمة الكاملة للنموذج تحتفظ بعنصر التحكم:
+مع أن `compatForm` يعمل وسيطًا للوصول إلى القيمة على مستوى `FormControl`، فإن القيمة الكاملة للنموذج تحتفظ بالـ control:
 
 ```typescript
 const passwordControl = new FormControl('password' /** ... */);
@@ -211,7 +211,7 @@ form.password().value(); // 'password'
 form().value(); // { email: '', password: FormControl}
 ```
 
-إذا احتجت إلى قيمة النموذج كاملةً مع فك تغليف عناصر التحكم، فاستخدم `extractValue` من `@angular/forms/signals/compat`:
+إذا احتجت إلى قيمة النموذج كاملةً مع فك تغليف الـ controls، فاستخدم `extractValue` من `@angular/forms/signals/compat`:
 
 ```typescript
 import {extractValue} from '@angular/forms/signals/compat';
@@ -219,12 +219,12 @@ import {extractValue} from '@angular/forms/signals/compat';
 const formValue = computed(() => extractValue(form)); // {email: '', password: 'password'}
 ```
 
-## الترحيل من الأسفل إلى الأعلى {#bottom-up-migration}
+## الـ migration من الأسفل إلى الأعلى {#bottom-up-migration}
 
-### دمج نموذج إشارات في `FormGroup` {#integrating-a-signal-form-into-a-formgroup}
+### دمج signal form في `FormGroup` {#integrating-a-signal-form-into-a-formgroup}
 
-يمكنك استخدام `SignalFormControl` لإتاحة نموذج قائم على الإشارات على هيئة `FormControl` قياسي. ويفيد هذا عندما تريد
-ترحيل العقد الطرفية لنموذج إلى الإشارات مع الإبقاء على بنية `FormGroup` الأب.
+يمكنك استخدام `SignalFormControl` لإتاحة نموذج قائم على الـ signals على هيئة `FormControl` قياسي. ويفيد هذا عندما تريد
+الانتقال بالعقد (node) الطرفية لنموذج إلى الـ signals مع الإبقاء على بنية `FormGroup` الأب (parent).
 
 ```typescript
 import {Component, signal} from '@angular/core';
@@ -249,9 +249,9 @@ export class UserProfile {
 }
 ```
 
-يزامن `SignalFormControl` القيم في الاتجاهين بين نظام **نماذج الإشارات** ونظام **النماذج التفاعلية**:
+يزامن `SignalFormControl` القيم في الاتجاهين بين نظام **Signal Forms** ونظام **Reactive Forms**:
 
-- **من الإشارة إلى التفاعلي**: تحديث القيمة عبر نماذج الإشارات يحدّث عنصر تحكم النموذج التفاعلي فورًا.
+- **من Signal إلى Reactive**: تحديث القيمة عبر Signal Forms يحدّث الـ control في الـ Reactive Form فورًا.
 
 ```typescript
 // Signal Forms update
@@ -261,7 +261,7 @@ this.emailControl.fieldTree().value.set('new@example.com');
 console.log(this.form.value); // {email: 'new@example.com'}
 ```
 
-- **من التفاعلي إلى الإشارة**: تحديث القيمة عبر `FormGroup` الأب يحدّث حالة نماذج الإشارات.
+- **من Reactive إلى Signal**: تحديث القيمة عبر `FormGroup` الأب يحدّث حالة (state) Signal Forms.
 
 ```typescript
 // Reactive Forms update
@@ -273,7 +273,7 @@ console.log(this.emailControl.fieldTree().value()); // 'other@example.com'
 
 ### ربط `SignalFormControl` {#binding-signalformcontrol}
 
-لاستخدام `SignalFormControl` في `FormGroup`، مرّره بوصفه عنصر تحكم واربطه في القالب باستخدام `.fieldTree`:
+لاستخدام `SignalFormControl` في `FormGroup`، مرّره بوصفه control واربطه في الـ template باستخدام `.fieldTree`:
 
 ```typescript
 readonly emailControl = new SignalFormControl('', (p) => { required(p); });
@@ -300,11 +300,11 @@ readonly form = new FormGroup({
 <input [formControl]="emailControl" />
 ```
 
-### لماذا يأخذ `SignalFormControl` قيمة بدلًا من إشارة {#why-signalformcontrol-takes-a-value-instead-of-a-signal}
+### لماذا يأخذ `SignalFormControl` قيمة بدلًا من signal {#why-signalformcontrol-takes-a-value-instead-of-a-signal}
 
-في نماذج الإشارات القياسية، تنشئ النموذج بتمرير إشارة: `form(mySignal)`.
+في الاستخدام القياسي لـ Signal Forms، تنشئ النموذج بتمرير signal: `form(mySignal)`.
 
-أما `SignalFormControl` فيأخذ **قيمة خام** (مثل سلسلة نصية أو كائن) بوصفها الوسيط الأول:
+أما `SignalFormControl` فيأخذ **قيمة خام** (مثل سلسلة نصية (string) أو كائن (object)) بوصفها الوسيط (argument) الأول:
 
 ```typescript
 // Takes a raw value, not a signal
@@ -313,18 +313,18 @@ const userControl = new SignalFormControl({
 });
 ```
 
-ينشئ `SignalFormControl` الإشارة داخليًا لاعتراض عمليات الكتابة وإطلاق **التحديثات المتزامنة** التي تتوقعها النماذج التفاعلية.
+ينشئ `SignalFormControl` الـ signal داخليًا لاعتراض عمليات الكتابة وإطلاق **التحديثات المتزامنة** (synchronous) التي تتوقعها الـ Reactive Forms.
 
-ولا يزال بإمكانك الوصول إلى الإشارة الداخلية عبر `.sourceValue`:
+ولا يزال بإمكانك الوصول إلى الـ signal الداخلي عبر `.sourceValue`:
 
 ```typescript
 const value = userControl.sourceValue();
 ```
 
-### تعطيل عنصر التحكم وتفعيله {#disabling-enabling-control}
+### تعطيل الـ control وتفعيله {#disabling-enabling-control}
 
-واجهات البرمجة الأمرية (imperative) لتغيير حالة التفعيل والتعطيل (مثل `enable()` و`disable()`) غير مدعومة عمدًا
-في `SignalFormControl`. وذلك لأن حالة عنصر التحكم ينبغي أن تُشتق من حالة الإشارة والقواعد.
+الـ APIs الأمرية (imperative) لتغيير حالة (state) التفعيل والتعطيل (مثل `enable()` و`disable()`) غير مدعومة عمدًا
+في `SignalFormControl`. وذلك لأن حالة الـ control ينبغي أن تُشتق من حالة الـ signal والقواعد.
 
 ومحاولة استدعاء disable أو enable ترمي خطأً.
 
@@ -375,7 +375,7 @@ export class UserProfile {
 
 ### التعديل الديناميكي {#dynamic-manipulation}
 
-واجهات البرمجة الأمرية لإضافة المدقِّقات أو إزالتها (مثل `addValidators()` و`removeValidators()` و`setValidators()`) غير
+الـ APIs الأمرية (imperative) لإضافة الـ validators أو إزالتها (مثل `addValidators()` و`removeValidators()` و`setValidators()`) غير
 مدعومة عمدًا في `SignalFormControl`.
 
 ومحاولة استدعاء هذه الدوال ترمي خطأً.
@@ -397,7 +397,7 @@ export class UserProfile {
 }
 ```
 
-بدلًا من ذلك، استخدم قاعدة `applyWhen` لتطبيق المدقِّقات بشكل شرطي:
+بدلًا من ذلك، استخدم قاعدة `applyWhen` لتطبيق الـ validators بشكل شرطي:
 
 ```typescript {prefer}
 import {signal} from '@angular/core';
@@ -422,14 +422,14 @@ export class UserProfile {
 
 ### تحديد الأخطاء يدويًا {#manual-error-selection}
 
-الدالتان `setErrors()` و`markAsPending()` غير مدعومتين. ففي نماذج الإشارات، تُشتق الأخطاء من قواعد
-التحقق وحالة التحقق غير المتزامن. وإذا احتجت إلى الإبلاغ عن خطأ، فينبغي أن يتم ذلك تصريحيًا عبر قاعدة تحقق
-في المخطط (schema).
+الدالتان `setErrors()` و`markAsPending()` غير مدعومتين. ففي Signal Forms، تُشتق الأخطاء من قواعد
+التحقق (validation) وحالة (state) التحقق غير المتزامن. وإذا احتجت إلى الإبلاغ عن خطأ، فينبغي أن يتم ذلك تصريحيًا (declarative) عبر قاعدة تحقق
+في الـ schema.
 
 ## أصناف CSS التلقائية للحالة {#automatic-status-classes}
 
-تضيف النماذج التفاعلية والنماذج المعتمدة على القالب تلقائيًا [سمات الأصناف](/guide/forms/template-driven-forms#track-control-states) (
-مثل `.ng-valid` أو `.ng-dirty`) لتسهيل تنسيق حالات عناصر التحكم. أما نماذج الإشارات فلا تفعل ذلك.
+تضيف الـ Reactive Forms والـ Template-Driven Forms تلقائيًا [سمات (attribute) الأصناف](/guide/forms/template-driven-forms#track-control-states) (
+مثل `.ng-valid` أو `.ng-dirty`) لتسهيل تنسيق حالات (state) الـ controls. أما Signal Forms فلا يفعل ذلك.
 
 إذا أردت الإبقاء على هذا السلوك، يمكنك توفير الإعداد المسبق `NG_STATUS_CLASSES`:
 
@@ -447,7 +447,7 @@ bootstrapApplication(App, {
 });
 ```
 
-ويمكنك أيضًا توفير إعدادات مخصصة خاصة بك لتطبيق أي أصناف CSS تريدها بناءً على منطقك الخاص:
+ويمكنك أيضًا توفير إعدادات مخصصة خاصة بك لتطبيق أي أصناف CSS (CSS class) تريدها بناءً على منطقك الخاص:
 
 ```typescript
 import {provideSignalFormsConfig} from '@angular/forms/signals';
@@ -467,18 +467,18 @@ bootstrapApplication(App, {
 });
 ```
 
-## عناصر التحكم المخصصة {#custom-controls}
+## الـ controls المخصصة {#custom-controls}
 
-يمكن استخدام أي [عنصر تحكم مخصص لنماذج الإشارات](guide/forms/signals/custom-controls)
-مع النماذج التفاعلية (والمعتمدة على القالب) كما هو. ويتيح لك هذا
-ترحيل تنفيذات `ControlValueAccessor` الموجودة إلى
+يمكن استخدام أي [control مخصص لـ Signal Forms](guide/forms/signals/custom-controls)
+مع الـ Reactive Forms (والـ Template-Driven Forms) كما هو. ويتيح لك هذا
+الانتقال بتنفيذات `ControlValueAccessor` الموجودة إلى
 `FormValueControl`/`FormCheckboxControl` دون كسر الاستخدامات الحالية.
 
 IMPORTANT: **لا** تنفّذ كلًّا من `ControlValueAccessor` و
-`FormValueControl`/`FormCheckboxControl` على المكوّن نفسه. نفّذ أحدهما
+`FormValueControl`/`FormCheckboxControl` على الـ component نفسه. نفّذ أحدهما
 فقط.
 
-لنفترض عنصر التحكم المخصص التالي:
+لنفترض الـ control المخصص التالي:
 
 ```angular-ts
 import {Component, model} from '@angular/core';
@@ -503,9 +503,9 @@ export class BasicInput implements FormValueControl<string> {
 }
 ```
 
-يمكنك استخدام عنصر التحكم المخصص هذا مع النماذج التفاعلية كما تستخدم حقل إدخال أصليًا
-أو عنصر تحكم مخصصًا قائمًا على `ControlValueAccessor`. مثلًا، لنأخذ هذا
-المكوّن البسيط الذي يحتوي على نموذج تفاعلي.
+يمكنك استخدام هذا الـ control المخصص مع الـ Reactive Forms كما تستخدم حقل إدخال أصليًا
+أو control مخصصًا قائمًا على `ControlValueAccessor`. مثلًا، لنأخذ هذا
+الـ component البسيط الذي يحتوي على Reactive Form.
 
 ```angular-ts
 import {Component} from '@angular/core';
@@ -529,5 +529,5 @@ export class ExampleComponent {
 }
 ```
 
-سينعكس أي تغيير في عنصر التحكم المخصص `app-basic-input` على
-`FormControl` التفاعلي.
+سينعكس أي تغيير في الـ control المخصص `app-basic-input` على
+`FormControl` التفاعلي (reactive).

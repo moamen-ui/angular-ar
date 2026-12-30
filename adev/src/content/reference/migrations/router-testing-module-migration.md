@@ -1,10 +1,10 @@
-# ترحيل RouterTestingModule
+# الـ migration الخاص بـ RouterTestingModule
 
-يرحّل مخطط التوليد (schematic) هذا استخدامات `RouterTestingModule` داخل الاختبارات إلى `RouterModule`.
+يرحّل الـ schematic هذا استخدامات `RouterTestingModule` داخل الاختبارات إلى `RouterModule`.
 
-عندما يستورد اختبار `SpyLocation` من `@angular/common/testing` ويستخدم الخاصية (property) `urlChanges`، سيضيف المخطط أيضًا `provideLocationMocks()` للحفاظ على السلوك الأصلي.
+عندما يستورد اختبار `SpyLocation` من `@angular/common/testing` ويستخدم الخاصية (property) `urlChanges`، سيضيف الـ schematic أيضًا `provideLocationMocks()` للحفاظ على السلوك الأصلي.
 
-شغّل المخطط بالأمر:
+شغّل الـ schematic بالأمر:
 
 ```shell
 ng generate @angular/core:router-testing-module-migration
@@ -14,11 +14,11 @@ ng generate @angular/core:router-testing-module-migration
 
 | الخيار | التفاصيل                                                                                                                              |
 | :----- | :------------------------------------------------------------------------------------------------------------------------------------ |
-| `path` | المسار المراد ترحيله (نسبةً إلى جذر المشروع). القيمة الافتراضية هي `./`. استخدم هذا الخيار لترحيل جزء من مشروعك على نحو تدريجي. |
+| `path` | المسار المراد تطبيق الـ migration عليه (نسبةً إلى جذر المشروع). القيمة الافتراضية هي `./`. استخدم هذا الخيار لتطبيق الـ migration على جزء من مشروعك على نحو تدريجي. |
 
 ## أمثلة {#examples}
 
-### الحفاظ على خيارات الموجِّه (Router) {#preserve-router-options}
+### الحفاظ على خيارات الـ router {#preserve-router-options}
 
 قبل:
 

@@ -1,14 +1,14 @@
 # جلب البيانات التفاعلي باستخدام `httpResource`
 
-`httpResource` غلاف تفاعلي (reactive) حول `HttpClient` يقدّم لك حالة الطلب والاستجابة على هيئة إشارات (signals). وبذلك يمكنك استخدام هذه الإشارات مع `computed` أو `effect` أو `linkedSignal` أو أي API تفاعلية أخرى. ولأنه مبني فوق `HttpClient`، فإن `httpResource` يدعم جميع الميزات نفسها، مثل المعترِضات (interceptors).
+`httpResource` هو wrapper تفاعلي (reactive) حول `HttpClient` يقدّم لك حالة الطلب (request) والاستجابة (response) على هيئة signals. وبذلك يمكنك استخدام هذه الـ signals مع `computed` أو `effect` أو `linkedSignal` أو أي API تفاعلي آخر. ولأنه مبني فوق `HttpClient`، فإن `httpResource` يدعم جميع الميزات نفسها، مثل الـ interceptors.
 
 لمعرفة المزيد عن نمط `resource` في Angular، راجع [التفاعلية غير المتزامنة باستخدام `resource`](/guide/signals/resource).
 
 ## استخدام `httpResource` {#using-httpresource}
 
-TIP: يستخدم `httpResource` نسخة `HttpClient` المتاحة عمومًا. لا تستخدم `provideHttpClient(...)` إلا عندما تحتاج إلى إعداد ميزات HTTP، مثل المعترِضات أو خيارات XSRF. راجع [إعداد HttpClient](/guide/http/setup) للاطلاع على التفاصيل.
+TIP: يستخدم `httpResource` نسخة `HttpClient` المتاحة عمومًا. لا تستخدم `provideHttpClient(...)` إلا عندما تحتاج إلى إعداد ميزات HTTP، مثل الـ interceptors أو خيارات XSRF. راجع [إعداد HttpClient](/guide/http/setup) للاطلاع على التفاصيل.
 
-يمكنك تعريف مورد HTTP بإرجاع عنوان url:
+يمكنك تعريف HTTP resource بإرجاع عنوان url:
 
 ```ts
 userId = input.required<string>();
@@ -16,13 +16,13 @@ userId = input.required<string>();
 user = httpResource(() => `/api/user/${userId()}`); // A reactive function as argument
 ```
 
-`httpResource` تفاعلي، أي أنه كلما تغيرت إحدى الإشارات التي يعتمد عليها (مثل `userId`)، يرسل المورد طلب http جديدًا.
-وإذا كان هناك طلب معلّق بالفعل، يلغي المورد الطلب القائم قبل إرسال طلب جديد.
+`httpResource` تفاعلي (reactive)، أي أنه كلما تغيرت إحدى الـ signals التي يعتمد عليها (مثل `userId`)، يرسل الـ resource طلب (request) http جديدًا.
+وإذا كان هناك طلب معلّق بالفعل، يلغي الـ resource الطلب القائم قبل إرسال طلب جديد.
 
-HELPFUL: يختلف `httpResource` عن `HttpClient` في أنه يبدأ الطلب _فورًا_ (eagerly). أما `HttpClient` فلا يبدأ الطلبات إلا عند الاشتراك في `Observable` المُرجَع.
+HELPFUL: يختلف `httpResource` عن `HttpClient` في أنه يبدأ الطلب بأسلوب _eager_. أما `HttpClient` فلا يبدأ الطلبات إلا عند عمل subscribe في الـ `Observable` المُرجَع.
 
-وللطلبات الأكثر تقدمًا، يمكنك تعريف كائن طلب مشابه للطلب الذي يقبله `HttpClient`.
-يجب أن تُبنى كل خاصية تريدها تفاعلية في كائن الطلب على إشارة.
+وللطلبات الأكثر تقدمًا، يمكنك تعريف كائن (object) طلب مشابه للطلب الذي يقبله `HttpClient`.
+يجب أن تُبنى كل خاصية (property) تريدها تفاعلية في كائن الطلب على signal.
 
 ```ts
 user = httpResource(() => ({
@@ -48,9 +48,9 @@ user = httpResource(() => ({
 }));
 ```
 
-TIP: تجنب استخدام `httpResource` في _عمليات التعديل_ (mutations) مثل `POST` أو `PUT`. ويُفضَّل بدلًا من ذلك استخدام واجهات `HttpClient` الأساسية مباشرةً.
+TIP: تجنب استخدام `httpResource` في _عمليات التعديل_ (mutations) مثل `POST` أو `PUT`. ويُفضَّل بدلًا من ذلك استخدام الـ APIs الأساسية في `HttpClient` مباشرةً.
 
-يمكن استخدام إشارات `httpResource` في القالب للتحكم في العناصر التي ينبغي عرضها.
+يمكن استخدام signals الخاصة بالـ `httpResource` في الـ template للتحكم في العناصر (element) التي ينبغي عرضها.
 
 ```angular-html
 @if (user.hasValue()) {
@@ -62,11 +62,11 @@ TIP: تجنب استخدام `httpResource` في _عمليات التعديل_ (
 }
 ```
 
-HELPFUL: تؤدي قراءة الإشارة `value` في `resource` وهو في حالة خطأ إلى رمي خطأ وقت التشغيل. يُنصح بحماية قراءات `value` باستخدام `hasValue()`.
+HELPFUL: تؤدي قراءة الـ signal `value` في `resource` وهو في حالة (state) خطأ إلى رمي خطأ وقت التشغيل (runtime). يُنصح بحماية قراءات `value` باستخدام `hasValue()`.
 
 ### أنواع الاستجابة {#response-types}
 
-افتراضيًا، يُرجع `httpResource` الاستجابة ويحللها على أنها JSON. لكن يمكنك تحديد نوع إرجاع بديل باستخدام دوال إضافية في `httpResource`:
+افتراضيًا، يُرجع `httpResource` الاستجابة (response) ويحللها على أنها JSON. لكن يمكنك تحديد نوع إرجاع بديل باستخدام دوال (function) إضافية في `httpResource`:
 
 ```ts
 httpResource.text(() => ({ … })); // returns a string in value()
@@ -78,7 +78,7 @@ httpResource.arrayBuffer(() => ({ … })); // returns an ArrayBuffer in value()
 
 ### تتبع تقدم التنزيل {#tracking-download-progress}
 
-عيّن `reportProgress: true` في كائن الطلب لتتبع تقدم تنزيل الاستجابة. يتوفر أحدث `HttpProgressEvent` عبر الإشارة `progress` في المورد:
+عيّن `reportProgress: true` في كائن (object) الطلب (request) لتتبع تقدم تنزيل الاستجابة (response). يتوفر أحدث `HttpProgressEvent` عبر الـ signal `progress` في الـ resource:
 
 ```ts
 file = httpResource.blob(() => ({
@@ -89,13 +89,13 @@ file = httpResource.blob(() => ({
 downloaded = computed(() => this.file.progress()?.loaded ?? 0);
 ```
 
-NOTE: على خلاف `HttpClient`، حيث أصبح `reportProgress` مهملًا وحلّ محله `reportUploadProgress` و`reportDownloadProgress`، يحتفظ `httpResource` بالخيار الوحيد `reportProgress`. وهو لا يفعّل إلا أحداث تقدم التنزيل.
+NOTE: على خلاف `HttpClient`، حيث أصبح `reportProgress` مهملًا (deprecated) وحلّ محله `reportUploadProgress` و`reportDownloadProgress`، يحتفظ `httpResource` بالخيار الوحيد `reportProgress`. وهو لا يفعّل إلا أحداث (event) تقدم التنزيل.
 
 ## تحليل الاستجابة والتحقق منها {#response-parsing-and-validation}
 
-عند جلب البيانات، قد ترغب في التحقق من الاستجابات وفق مخطط (schema) محدد مسبقًا، وغالبًا باستخدام مكتبات شائعة مفتوحة المصدر مثل [Zod](https://zod.dev) أو [Valibot](https://valibot.dev). يمكنك دمج مكتبات تحقق كهذه مع `httpResource` بتحديد الخيار `parse`. ويحدد نوع الإرجاع للدالة `parse` نوع `value` الخاصة بالمورد.
+عند جلب البيانات، قد ترغب في التحقق (validation) من الاستجابات (response) وفق schema محدد مسبقًا، وغالبًا باستخدام مكتبات شائعة مفتوحة المصدر مثل [Zod](https://zod.dev) أو [Valibot](https://valibot.dev). يمكنك دمج مكتبات تحقق كهذه مع `httpResource` بتحديد الخيار `parse`. ويحدد نوع الإرجاع للدالة `parse` نوع `value` الخاصة بالـ resource.
 
-يستخدم المثال التالي Zod لتحليل الاستجابة القادمة من [StarWars API](https://swapi.info/) والتحقق منها. وعندئذ يكون نوع المورد مطابقًا لنوع ناتج التحليل في Zod.
+يستخدم المثال التالي Zod لتحليل الاستجابة القادمة من [StarWars API](https://swapi.info/) والتحقق منها. وعندئذ يكون نوع الـ resource مطابقًا لنوع ناتج التحليل في Zod.
 
 ```ts
 const starWarsPersonSchema = z.object({
@@ -116,7 +116,7 @@ export class CharacterViewer {
 
 ## اختبار httpResource {#testing-an-httpresource}
 
-لأن `httpResource` غلاف حول `HttpClient`، يمكنك اختبار `httpResource` باستخدام واجهات API نفسها المستخدمة مع `HttpClient` تمامًا. راجع [اختبار HttpClient](/guide/http/testing) للاطلاع على التفاصيل.
+لأن `httpResource` هو wrapper حول `HttpClient`، يمكنك اختبار `httpResource` باستخدام الـ APIs نفسها المستخدمة مع `HttpClient` تمامًا. راجع [اختبار HttpClient](/guide/http/testing) للاطلاع على التفاصيل.
 
 يوضح المثال التالي اختبار وحدة لشيفرة تستخدم `httpResource`.
 

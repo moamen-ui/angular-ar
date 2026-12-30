@@ -1,6 +1,6 @@
-# عرض المسارات باستخدام المنافذ
+# عرض الـ routes باستخدام الـ outlets
 
-الموجّه (directive) `RouterOutlet` عنصر نائب يحدد الموقع الذي ينبغي أن يعرض فيه الموجِّه (Router) المكوّن (component) الخاص بعنوان URL الحالي.
+الـ directive `RouterOutlet` عنصر نائب يحدد الموقع الذي ينبغي أن يعرض فيه الـ router الـ component الخاص بعنوان URL الحالي.
 
 ```html
 <app-header />
@@ -22,7 +22,7 @@ import {RouterOutlet} from '@angular/router';
 export class App {}
 ```
 
-في هذا المثال، إذا كانت المسارات التالية معرّفة في تطبيق ما:
+في هذا المثال، إذا كانت الـ routes التالية معرّفة في تطبيق ما:
 
 ```ts
 import {Routes} from '@angular/router';
@@ -59,7 +59,7 @@ const routes: Routes = [
 <app-footer />
 ```
 
-عند عرض مسار، يبقى العنصر `<router-outlet>` موجودًا في DOM بوصفه نقطة مرجعية لعمليات التنقل اللاحقة. ويُدرج Angular المحتوى الموجَّه بعد عنصر المنفذ مباشرة بوصفه عنصرًا شقيقًا له.
+عند عرض route، يبقى العنصر `<router-outlet>` موجودًا في الـ DOM بوصفه نقطة مرجعية لعمليات التنقل اللاحقة. ويُدرج Angular المحتوى الذي يعرضه الـ route بعد عنصر (element) الـ outlet مباشرة بوصفه عنصرًا شقيقًا له.
 
 ```angular-html
 <!-- Contents of the component's template -->
@@ -76,13 +76,13 @@ const routes: Routes = [
 <app-footer />
 ```
 
-## تداخل المسارات باستخدام المسارات الفرعية {#nesting-routes-with-child-routes}
+## تداخل الـ routes باستخدام الـ routes الأبناء {#nesting-routes-with-child-routes}
 
-مع ازدياد تعقيد تطبيقك، قد ترغب في إنشاء مسارات نسبية إلى مكوّن غير مكوّنك الجذري. ويتيح لك ذلك إنشاء تجارب لا يتغير فيها سوى جزء من التطبيق عند تغيّر عنوان URL، بدلًا من أن يشعر المستخدمون بأن الصفحة كلها قد أُعيد تحميلها.
+مع ازدياد تعقيد تطبيقك، قد ترغب في إنشاء routes نسبية إلى component غير الـ root component. ويتيح لك ذلك إنشاء تجارب لا يتغير فيها سوى جزء من التطبيق عند تغيّر عنوان URL، بدلًا من أن يشعر المستخدمون بأن الصفحة كلها قد أُعيد تحميلها.
 
-تسمى هذه الأنواع من المسارات المتداخلة المسارات الفرعية. وهذا يعني أنك تضيف `<router-outlet>` ثانيًا إلى تطبيقك، لأنه يأتي إضافةً إلى `<router-outlet>` الموجود في AppComponent.
+تسمى هذه الأنواع من الـ routes المتداخلة (nested) الـ routes الأبناء (child). وهذا يعني أنك تضيف `<router-outlet>` ثانيًا إلى تطبيقك، لأنه يأتي إضافةً إلى `<router-outlet>` الموجود في AppComponent.
 
-في هذا المثال، سيعرض المكوّن `Settings` اللوحة المطلوبة بناءً على ما يختاره المستخدم. ومن الأمور المميزة التي ستلاحظها في المسارات الفرعية أن المكوّن كثيرًا ما يحتوي على `<nav>` و`<router-outlet>` خاصين به.
+في هذا المثال، سيعرض الـ component `Settings` اللوحة المطلوبة بناءً على ما يختاره المستخدم. ومن الأمور المميزة التي ستلاحظها في الـ routes الأبناء أن الـ component كثيرًا ما يحتوي على `<nav>` و`<router-outlet>` خاصين به.
 
 ```angular-html
 <h1>Settings</h1>
@@ -95,7 +95,7 @@ const routes: Routes = [
 <router-outlet />
 ```
 
-المسار الفرعي كأي مسار آخر، إذ يحتاج إلى `path` و`component` معًا. والفرق الوحيد أنك تضع المسارات الفرعية في مصفوفة children داخل المسار الأب.
+الـ route الابن كأي route آخر، إذ يحتاج إلى `path` و`component` معًا. والفرق الوحيد أنك تضع الـ routes الأبناء في مصفوفة (array) children داخل الـ route الأب (parent).
 
 ```ts
 const routes: Routes = [
@@ -116,11 +116,11 @@ const routes: Routes = [
 ];
 ```
 
-بمجرد إعداد كل من `routes` و`<router-outlet>` إعدادًا صحيحًا، يصبح تطبيقك مستخدمًا للمسارات المتداخلة!
+بمجرد إعداد كل من `routes` و`<router-outlet>` إعدادًا صحيحًا، يصبح تطبيقك مستخدمًا للـ routes المتداخلة!
 
-## المسارات الثانوية باستخدام المنافذ المسمّاة {#secondary-routes-with-named-outlets}
+## الـ routes الثانوية باستخدام الـ outlets المسمّاة {#secondary-routes-with-named-outlets}
 
-قد تحتوي الصفحات على عدة منافذ (outlets)، ويمكنك إعطاء اسم لكل منفذ لتحديد المحتوى الذي ينتمي إلى كل منها.
+قد تحتوي الصفحات على عدة outlets، ويمكنك إعطاء اسم لكل outlet لتحديد المحتوى الذي ينتمي إلى كل منها.
 
 ```angular-html
 <app-header />
@@ -130,9 +130,9 @@ const routes: Routes = [
 <app-footer />
 ```
 
-يجب أن يكون لكل منفذ اسم فريد. ويمكنك ربط الاسم بقيمة. وعندما تتغير القيمة، يدمّر المنفذ مكوّنه الحالي ويعرض المسار الخاص بالاسم الجديد، إن وُجد مسار مطابق. والاسم الافتراضي هو `'primary'`.
+يجب أن يكون لكل outlet اسم فريد. ويمكنك ربط الاسم بقيمة. وعندما تتغير القيمة، يدمّر الـ outlet الـ component الحالي ويعرض الـ route الخاص بالاسم الجديد، إن وُجد route مطابق. والاسم الافتراضي هو `'primary'`.
 
-يطابق Angular اسم المنفذ مع خاصية `outlet` المعرّفة في كل مسار:
+يطابق Angular اسم الـ outlet مع خاصية `outlet` المعرّفة في كل route:
 
 ```ts
 {
@@ -142,18 +142,18 @@ const routes: Routes = [
 }
 ```
 
-## أحداث دورة حياة المنفذ {#outlet-lifecycle-events}
+## أحداث دورة حياة الـ outlet {#outlet-lifecycle-events}
 
-هناك أربعة أحداث لدورة الحياة يمكن لمنفذ الموجِّه أن يُصدرها:
+هناك أربعة أحداث (event) لدورة الحياة (lifecycle) يمكن لـ router outlet أن يُصدرها:
 
 | الحدث        | الوصف                                                                    |
 | ------------ | ------------------------------------------------------------------------ |
-| `activate`   | عند إنشاء نسخة (instance) من مكوّن جديد                                  |
-| `deactivate` | عند تدمير مكوّن                                                          |
-| `attach`     | عندما تطلب `RouteReuseStrategy` من المنفذ إرفاق الشجرة الفرعية           |
-| `detach`     | عندما تطلب `RouteReuseStrategy` من المنفذ فصل الشجرة الفرعية             |
+| `activate`   | عند إنشاء نسخة من component جديد                                  |
+| `deactivate` | عند تدمير component                                                          |
+| `attach`     | عندما تطلب `RouteReuseStrategy` من الـ outlet إرفاق الشجرة الفرعية           |
+| `detach`     | عندما تطلب `RouteReuseStrategy` من الـ outlet فصل الشجرة الفرعية             |
 
-يمكنك إضافة مستمعي الأحداث باستخدام صياغة ربط الأحداث القياسية:
+يمكنك إضافة مستمعي الأحداث (event listener) باستخدام صياغة (syntax) الـ event binding القياسية:
 
 ```angular-html
 <router-outlet
@@ -164,11 +164,11 @@ const routes: Routes = [
 />
 ```
 
-اطّلع على [توثيق API الخاص بـ RouterOutlet](/api/router/RouterOutlet?tab=api) إذا أردت معرفة المزيد.
+اطّلع على [توثيق الـ API الخاص بـ RouterOutlet](/api/router/RouterOutlet?tab=api) إذا أردت معرفة المزيد.
 
-## تمرير بيانات سياقية إلى المكوّنات الموجَّهة {#passing-contextual-data-to-routed-components}
+## تمرير بيانات سياقية إلى الـ components التي تعرضها الـ routes {#passing-contextual-data-to-routed-components}
 
-كثيرًا ما يتطلب تمرير بيانات سياقية إلى المكوّنات الموجَّهة حالة عامة أو إعدادات مسارات معقدة. ولتسهيل ذلك، يدعم كل `RouterOutlet` المُدخل (input) `routerOutletData`. ويمكن للمكوّنات الموجَّهة وأبنائها قراءة هذه البيانات على شكل إشارة (signal) باستخدام رمز الحقن `ROUTER_OUTLET_DATA`، مما يسمح بإعداد خاص بكل منفذ دون تعديل تعريفات المسارات.
+كثيرًا ما يتطلب تمرير بيانات سياقية إلى الـ components التي تعرضها الـ routes حالة (state) عامة أو إعدادات routes معقدة. ولتسهيل ذلك، يدعم كل `RouterOutlet` الـ input `routerOutletData`. ويمكن للـ components التي تعرضها الـ routes وللـ components الأبناء (child) لها قراءة هذه البيانات على شكل signal باستخدام الـ injection token `ROUTER_OUTLET_DATA`، مما يسمح بإعداد خاص بكل outlet دون تعديل تعريفات الـ routes.
 
 ```angular-ts
 import {Component} from '@angular/core';
@@ -185,7 +185,7 @@ import {RouterOutlet} from '@angular/router';
 export class Dashboard {}
 ```
 
-يمكن للمكوّن الموجَّه حقن بيانات المنفذ المقدَّمة باستخدام `ROUTER_OUTLET_DATA`:
+يمكن للـ component الذي يعرضه الـ route حقن بيانات الـ outlet المقدَّمة باستخدام `ROUTER_OUTLET_DATA`:
 
 ```angular-ts
 import {Component, inject, Signal} from '@angular/core';
@@ -200,12 +200,12 @@ export class Stats {
 }
 ```
 
-عندما يفعّل Angular المكوّن `Stats` في ذلك المنفذ، فإنه يتلقى `{ layout: 'sidebar' }` بوصفها بيانات محقونة.
+عندما يفعّل Angular الـ component `Stats` في ذلك الـ outlet، فإنه يتلقى `{ layout: 'sidebar' }` بوصفها بيانات محقونة.
 
-NOTE: عندما لا يُضبط المُدخل `routerOutletData`، تكون قيمة الإشارة المحقونة `undefined` افتراضيًا.
+NOTE: عندما لا يُضبط الـ input `routerOutletData`، تكون قيمة الـ signal المحقون `undefined` افتراضيًا.
 
 ---
 
 ## الخطوات التالية {#next-steps}
 
-تعرّف على كيفية [الانتقال إلى المسارات](/guide/routing/navigate-to-routes) باستخدام موجِّه Angular.
+تعرّف على كيفية [الانتقال إلى الـ routes](/guide/routing/navigate-to-routes) باستخدام الـ router في Angular.

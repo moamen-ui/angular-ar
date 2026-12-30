@@ -1,23 +1,23 @@
-# فحص الحاقنات
+# فحص الـ injectors
 
-NOTE: شجرة الحاقنات (Injector Tree) متاحة لتطبيقات Angular المبنية بالإصدار 17 أو أحدث.
+NOTE: الـ Injector Tree متاح لتطبيقات Angular المبنية بالإصدار 17 أو أحدث.
 
-## عرض التسلسل الهرمي للحاقنات في تطبيقك {#view-the-injector-hierarchy-of-your-application}
+## عرض التسلسل الهرمي للـ injectors في تطبيقك {#view-the-injector-hierarchy-of-your-application}
 
-يتيح لك تبويب **Injector Tree** استكشاف بنية الحاقنات (Injectors) المهيأة في تطبيقك. سترى هنا شجرتين تمثلان [التسلسل الهرمي للحاقنات](guide/di/hierarchical-dependency-injection) في تطبيقك. إحداهما هي التسلسل الهرمي للبيئة، والأخرى هي التسلسل الهرمي للعناصر.
+يتيح لك تبويب **Injector Tree** استكشاف بنية الـ injectors المهيأة في تطبيقك. سترى هنا شجرتين تمثلان [التسلسل الهرمي للـ injectors](guide/di/hierarchical-dependency-injection) في تطبيقك. إحداهما هي التسلسل الهرمي للبيئة، والأخرى هي التسلسل الهرمي للعناصر (element).
 
-<img src="assets/images/guide/devtools/di-injector-tree.png" alt="لقطة شاشة لتبويب 'Profiler' تعرض تبويب شجرة الحاقنات في Angular Devtools وهو يصوّر مخطط الحاقنات لتطبيق تجريبي.">
+<img src="assets/images/guide/devtools/di-injector-tree.png" alt="لقطة شاشة لتبويب 'Profiler' تعرض تبويب الـ injector tree في Angular Devtools وهو يصوّر مخطط الـ injectors لتطبيق تجريبي.">
 
 ## عرض مسارات الحل بصريًا {#visualize-resolution-paths}
 
-عند تحديد حاقن معين، يُبرَز المسار الذي تقطعه خوارزمية حقن التبعيات (dependency injection) في Angular من ذلك الحاقن إلى الجذر. وفي حاقنات العناصر، يشمل ذلك إبراز حاقنات البيئة التي تنتقل إليها خوارزمية حقن التبعيات عندما يتعذر حل تبعية في التسلسل الهرمي للعناصر.
+عند تحديد injector معين، يُبرَز المسار الذي تقطعه خوارزمية الـ dependency injection في Angular من ذلك الـ injector إلى الـ root. وفي الـ element injectors، يشمل ذلك إبراز الـ environment injectors التي تنتقل إليها خوارزمية الـ dependency injection عندما يتعذر حل الـ dependency في التسلسل الهرمي للعناصر (element).
 
 راجع [قواعد الحل](guide/di/hierarchical-dependency-injection#resolution-rules) لمزيد من التفاصيل عن كيفية تحديد Angular لمسارات الحل.
 
-<img src="assets/images/guide/devtools/di-injector-tree-selected.png" alt="لقطة شاشة لتبويب 'Profiler' تعرض كيف تبرز شجرة الحاقنات مسارات الحل عند تحديد حاقن.">
+<img src="assets/images/guide/devtools/di-injector-tree-selected.png" alt="لقطة شاشة لتبويب 'Profiler' تعرض كيف تبرز شجرة الـ injectors مسارات الحل عند تحديد injector.">
 
-## عرض مزوّدي الحاقن {#view-injector-providers}
+## عرض الـ providers في الـ injector {#view-injector-providers}
 
-يؤدي النقر على حاقن له مزوّدات (providers) مضبوطة إلى عرض هذه المزوّدات في قائمة على يمين عرض شجرة الحاقنات. يمكنك هنا عرض الرمز (token) المقدَّم ونوعه. ويتيح لك الزر الموجود على يمين كل مزوّد تسجيل المزوّد في وحدة التحكم.
+يؤدي النقر على injector له providers مضبوطة إلى عرض هذه الـ providers في قائمة على يمين عرض الـ injector tree. يمكنك هنا عرض الـ token المقدَّم ونوعه (type). ويتيح لك الزر الموجود على يمين كل provider تسجيل الـ provider في وحدة التحكم (console).
 
-<img src="assets/images/guide/devtools/di-injector-tree-providers.png" alt="لقطة شاشة لتبويب 'Profiler' تعرض كيف يصبح المزوّدون ظاهرين عند تحديد حاقن.">
+<img src="assets/images/guide/devtools/di-injector-tree-providers.png" alt="لقطة شاشة لتبويب 'Profiler' تعرض كيف تصبح الـ providers ظاهرة عند تحديد injector.">

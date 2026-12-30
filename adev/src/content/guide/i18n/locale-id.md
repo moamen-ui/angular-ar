@@ -1,6 +1,6 @@
 # الإشارة إلى اللغات المحلية بالمعرّف
 
-يستخدم Angular _معرّف اللغة المحلية (locale identifier)_ في Unicode \(Unicode locale ID\) للعثور على بيانات اللغة المحلية الصحيحة لتدويل السلاسل النصية.
+يستخدم Angular _معرّف اللغة المحلية (locale identifier)_ في Unicode \(Unicode locale ID\) للعثور على بيانات اللغة المحلية الصحيحة لتدويل (internationalization) السلاسل النصية (string).
 
 <docs-callout title="معرّف اللغة المحلية في Unicode">
 
@@ -40,13 +40,13 @@ HELPFUL: لترجمة مشروع Angular بدقة، عليك أن تقرر ال�
 
 ## تعيين معرّف اللغة المحلية المصدر {#set-the-source-locale-id}
 
-استخدم Angular CLI لتعيين اللغة المصدر التي تكتب بها قالب المكوّن وشيفرته.
+استخدم Angular CLI لتعيين اللغة المصدر التي تكتب بها الـ template الخاص بالـ component وشيفرته.
 
 يستخدم Angular افتراضيًا `en-US` لغةً محلية مصدرًا لمشروعك.
 
 لتغيير اللغة المحلية المصدر لمشروعك عند البناء، نفّذ الإجراءات التالية.
 
-1. افتح ملف إعداد بناء مساحة العمل [`angular.json`][GuideWorkspaceConfig].
+1. افتح ملف إعداد بناء الـ workspace [`angular.json`][GuideWorkspaceConfig].
 2. أضف حقل `sourceLocale` داخل قسم `i18n` أو عدّله:
 
 ```json
@@ -61,12 +61,12 @@ HELPFUL: لترجمة مشروع Angular بدقة، عليك أن تقرر ال�
 }
 ```
 
-## قراءة اللغة المحلية النشطة خارج حقن التبعيات {#read-the-active-locale-outside-dependency-injection}
+## قراءة اللغة المحلية النشطة خارج الـ dependency injection {#read-the-active-locale-outside-dependency-injection}
 
-داخل مكوّن أو خدمة، احقن الرمز `LOCALE_ID` للحصول على اللغة المحلية النشطة.
+داخل الـ component أو الـ service، احقن الـ token `LOCALE_ID` للحصول على اللغة المحلية النشطة.
 
-إذا لم تستطع حقن `LOCALE_ID`، كأن تكون في دالة عادية خارج سياق الحقن، فاقرأ `$localize.locale`.
-يضبط كل بناء موطَّن هذه القيمة، وهي ما يقرؤه مصنع `LOCALE_ID` الافتراضي.
+إذا لم تستطع حقن `LOCALE_ID`، كأن تكون في دالة (function) عادية خارج الـ injection context، فاقرأ `$localize.locale`.
+يضبط كل بناء موطَّن هذه القيمة، وهي ما يقرؤه الـ factory الافتراضي لـ `LOCALE_ID`.
 وإذا كان تطبيقك يوفر `LOCALE_ID` خاصًا به، فلن تعكس `$localize.locale` هذه القيمة.
 
 ```ts

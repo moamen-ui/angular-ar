@@ -1,18 +1,18 @@
-# التحكم في التدفق في المكوّنات - `@if`
+# الـ control flow في الـ components - `@if`
 
 تحديد ما يُعرض للمستخدم على الشاشة مهمة شائعة في تطوير التطبيقات. وكثيرًا ما يُتخذ هذا القرار برمجيًا باستخدام الشروط.
 
-للتعبير عن العرض الشرطي في القوالب (templates)، يستخدم Angular صياغة القوالب `@if`.
+للتعبير عن العرض الشرطي في الـ templates، يستخدم Angular صياغة (syntax) الـ templates `@if`.
 
-NOTE: تعرّف على المزيد حول [التحكم في التدفق في دليل الأساسيات](/essentials/templates#control-flow-with-if-and-for).
+NOTE: تعرّف على المزيد حول [الـ control flow في دليل الأساسيات](/essentials/templates#control-flow-with-if-and-for).
 
-في هذا النشاط، ستتعلم كيفية استخدام الشروط في القوالب.
+في هذا النشاط، ستتعلم كيفية استخدام الشروط في الـ templates.
 
 <hr/>
 
-الصياغة التي تتيح العرض الشرطي للعناصر في القالب هي `@if`.
+الصياغة التي تتيح العرض الشرطي للعناصر (element) في الـ template هي `@if`.
 
-إليك مثالًا على كيفية استخدام صياغة `@if` في مكوّن (component):
+إليك مثالًا على كيفية استخدام صياغة `@if` في component:
 
 ```angular-ts
 @Component({
@@ -30,22 +30,22 @@ export class App {
 
 هناك أمران يجب الانتباه إليهما:
 
-- توجد البادئة `@` قبل `if` لأنها نوع خاص من الصياغات يسمى [صياغة قوالب Angular](guide/templates)
+- توجد البادئة `@` قبل `if` لأنها نوع خاص من الصياغات يسمى [صياغة الـ templates في Angular](guide/templates)
 - بالنسبة إلى التطبيقات التي ما زالت تستخدم `*ngIf`، يُرجى الرجوع إلى [توثيق Angular الخاص بـ NgIf](guide/directives/structural-directives) لمزيد من المعلومات.
 
 <docs-workflow>
 
 <docs-step title="أنشئ خاصية باسم `isServerRunning` {#create-a-property-called-isserverrunning}">
-في الصنف `App`، أضف خاصية من النوع `boolean` باسم `isServerRunning`، واضبط قيمتها الأولية على `true`.
+في الصنف `App`، أضف خاصية (property) من النوع `boolean` باسم `isServerRunning`، واضبط قيمتها الأولية على `true`.
 </docs-step>
 
-<docs-step title="استخدم `@if` في القالب {#use-if-in-the-template}">
-حدّث القالب ليعرض الرسالة `Yes, the server is running` إذا كانت قيمة `isServerRunning` هي `true`.
+<docs-step title="استخدم `@if` في الـ template {#use-if-in-the-template}">
+حدّث الـ template ليعرض الرسالة `Yes, the server is running` إذا كانت قيمة `isServerRunning` هي `true`.
 
 </docs-step>
 
-<docs-step title="استخدم `@else` في القالب {#use-else-in-the-template}">
-يدعم Angular الآن صياغة قوالب أصلية لتعريف الحالة البديلة باستخدام الصياغة `@else`. حدّث القالب ليعرض الرسالة `No, the server is not running` في الحالة البديلة.
+<docs-step title="استخدم `@else` في الـ template {#use-else-in-the-template}">
+يدعم Angular الآن صياغة templates أصلية لتعريف الحالة البديلة باستخدام الصياغة `@else`. حدّث الـ template ليعرض الرسالة `No, the server is not running` في الحالة البديلة.
 
 إليك مثالًا:
 
@@ -65,4 +65,4 @@ template: `
 
 </docs-workflow>
 
-يسمى هذا النوع من الوظائف التحكم الشرطي في التدفق. ستتعلم تاليًا كيفية تكرار العناصر في القالب.
+يسمى هذا النوع من الوظائف الـ control flow الشرطي. ستتعلم تاليًا كيفية تكرار العناصر في الـ template.

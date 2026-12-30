@@ -25,8 +25,8 @@
 إليك بعض الأدلة المتعمقة التي قد تهتم بقراءتها:
 
 <docs-pill-row>
-  <docs-pill title="الدليل المتعمق للمكوّنات" href="guide/components" />
-  <docs-pill title="الدليل المتعمق للقوالب" href="guide/templates" />
+  <docs-pill title="الدليل المتعمق للـ components" href="guide/components" />
+  <docs-pill title="الدليل المتعمق للـ templates" href="guide/templates" />
   <docs-pill title="الدليل المتعمق للنماذج" href="/guide/forms" />
 </docs-pill-row>
 

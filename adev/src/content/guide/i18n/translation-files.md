@@ -1,8 +1,8 @@
 # العمل مع ملفات الترجمة
 
-بعد أن تُعدّ مكوّنًا للترجمة، استخدم الأمر [`extract-i18n`][CliExtractI18n] في [Angular CLI][CliMain] لاستخراج النص المعلَّم في المكوّن (component) إلى ملف _اللغة المصدر_.
+بعد أن تُعدّ الـ component للترجمة، استخدم الأمر [`extract-i18n`][CliExtractI18n] في [Angular CLI][CliMain] لاستخراج النص المعلَّم في الـ component إلى ملف _اللغة المصدر_.
 
-يشمل النص المعلَّم النص المعلَّم بـ `i18n`، والسمات المعلَّمة بـ `i18n-`_attribute_، والنص الموسوم بـ `$localize` كما هو موضح في [إعداد المكوّن للترجمة][GuideI18nCommonPrepare].
+يشمل النص المعلَّم النص المعلَّم بـ `i18n`، والسمات (attribute) المعلَّمة بـ `i18n-`_attribute_، والنص الموسوم بـ `$localize` كما هو موضح في [إعداد الـ component للترجمة][GuideI18nCommonPrepare].
 
 أكمل الخطوات التالية لإنشاء ملفات الترجمة لمشروعك وتحديثها.
 
@@ -10,7 +10,7 @@
    1. اختياريًا، غيّر الموقع والتنسيق والاسم.
 1. انسخ ملف اللغة المصدر من أجل [إنشاء ملف ترجمة لكل لغة][GuideI18nCommonTranslationFilesCreateATranslationFileForEachLanguage].
 1. [ترجم كل ملف ترجمة][GuideI18nCommonTranslationFilesTranslateEachTranslationFile].
-1. ترجم صيغ الجمع والتعبيرات البديلة بشكل منفصل.
+1. ترجم صيغ الجمع والتعبيرات (expression) البديلة بشكل منفصل.
    1. [ترجم صيغ الجمع][GuideI18nCommonTranslationFilesTranslatePlurals].
    1. [ترجم التعبيرات البديلة][GuideI18nCommonTranslationFilesTranslateAlternateExpressions].
    1. [ترجم التعبيرات المتداخلة][GuideI18nCommonTranslationFilesTranslateNestedExpressions].
@@ -140,7 +140,7 @@ HELPFUL: يولّد تنسيق XMB ملفات لغة مصدر بامتداد `.x
 
    <docs-code header="src/locale/messages.fr.xlf (<trans-unit>, after translation)" path="adev/src/content/examples/i18n/doc-files/messages.fr.xlf" region="translated-hello"/>
 
-   في الترجمات الأكثر تعقيدًا، تساعدك المعلومات والسياق الموجودان في [عنصرَي الوصف والمعنى][GuideI18nCommonPrepareAddHelpfulDescriptionsAndMeanings] على اختيار الكلمات المناسبة للترجمة.
+   في الترجمات الأكثر تعقيدًا، تساعدك المعلومات والسياق الموجودان في [عنصرَي (element) الوصف والمعنى][GuideI18nCommonPrepareAddHelpfulDescriptionsAndMeanings] على اختيار الكلمات المناسبة للترجمة.
 
 1. ترجم العقد النصية الأخرى.
    يعرض المثال التالي طريقة الترجمة.
@@ -148,7 +148,7 @@ HELPFUL: يولّد تنسيق XMB ملفات لغة مصدر بامتداد `.x
    <docs-code header="src/locale/messages.fr.xlf (<trans-unit>)" path="adev/src/content/examples/i18n/doc-files/messages.fr.xlf" region="translated-other-nodes"/>
 
 IMPORTANT: لا تغيّر معرّفات وحدات الترجمة.
-يولّد Angular كل سمة `id`، وهي تعتمد على محتوى نص المكوّن والمعنى المعيَّن له.
+يولّد Angular كل سمة `id`، وهي تعتمد على محتوى نص الـ component والمعنى المعيَّن له.
 
 إذا غيّرت النص أو المعنى، فإن السمة `id` تتغير.
 للمزيد عن إدارة تحديثات النصوص والمعرّفات، راجع [المعرّفات المخصصة][GuideI18nOptionalManageMarkedText].
@@ -177,17 +177,17 @@ HELPFUL: لمعرفة قواعد الجمع في اللغات، راجع [قوا
 
 ### مثال `select` لـ `gender` {#gender-select-example}
 
-يعرض المثال التالي تعبير ICU من نوع `select` في قالب المكوّن.
+يعرض المثال التالي تعبير (expression) ICU من نوع `select` في الـ component template.
 
 <docs-code header="app.component.html" path="adev/src/content/examples/i18n/src/app/app.component.html" region="i18n-select"/>
 
 في هذا المثال، يستخرج Angular التعبير إلى وحدتَي ترجمة.
-تحتوي الأولى على النص الواقع خارج العبارة `select`، وتستخدم عنصرًا نائبًا للعبارة `select` \(`<x id="ICU">`\):
+تحتوي الأولى على النص الواقع خارج العبارة `select`، وتستخدم placeholder للعبارة `select` \(`<x id="ICU">`\):
 
 <docs-code header="src/locale/messages.fr.xlf (<trans-unit>)" path="adev/src/content/examples/i18n/doc-files/messages.fr.xlf" region="translate-select-1"/>
 
-IMPORTANT: عند ترجمة النص، انقل العنصر النائب إذا لزم الأمر، لكن لا تحذفه.
-إذا حذفت العنصر النائب، فسيُزال تعبير ICU من تطبيقك المترجم.
+IMPORTANT: عند ترجمة النص، انقل الـ placeholder إذا لزم الأمر، لكن لا تحذفه.
+إذا حذفت الـ placeholder، فسيُزال تعبير ICU من تطبيقك المترجم.
 
 يعرض المثال التالي وحدة الترجمة الثانية التي تحتوي على العبارة `select`.
 
@@ -199,12 +199,12 @@ IMPORTANT: عند ترجمة النص، انقل العنصر النائب إذ�
 
 ## ترجمة التعبيرات المتداخلة {#translate-nested-expressions}
 
-يعامل Angular التعبير المتداخل بالطريقة نفسها التي يعامل بها التعبير البديل.
+يعامل Angular التعبير المتداخل (nested expression) بالطريقة نفسها التي يعامل بها التعبير البديل.
 يستخرج Angular التعبير إلى وحدتَي ترجمة.
 
 ### مثال `plural` المتداخل {#nested-plural-example}
 
-يعرض المثال التالي وحدة الترجمة الأولى التي تحتوي على النص الواقع خارج التعبير المتداخل.
+يعرض المثال التالي وحدة الترجمة الأولى التي تحتوي على النص الواقع خارج التعبير المتداخل (nested expression).
 
 <docs-code header="src/locale/messages.fr.xlf (<trans-unit>)" path="adev/src/content/examples/i18n/doc-files/messages.fr.xlf" region="translate-nested-1"/>
 

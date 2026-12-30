@@ -1,118 +1,118 @@
-# النماذج التفاعلية
+# الـ reactive forms
 
-توفر النماذج التفاعلية (reactive forms) أسلوبًا قائمًا على النموذج (model) للتعامل مع مدخلات النماذج التي تتغير قيمها بمرور الوقت.
-يوضح لك هذا الدليل كيفية إنشاء عنصر تحكم أساسي في النموذج وتحديثه، واستخدام عدة عناصر تحكم ضمن مجموعة، والتحقق من قيم النموذج، وإنشاء نماذج ديناميكية يمكنك فيها إضافة عناصر التحكم أو إزالتها أثناء وقت التشغيل.
+توفر الـ reactive forms أسلوبًا قائمًا على النموذج (model) للتعامل مع مدخلات النماذج التي تتغير قيمها بمرور الوقت.
+يوضح لك هذا الدليل كيفية إنشاء form control أساسي وتحديثه، واستخدام عدة controls ضمن form group، والتحقق (validation) من قيم النموذج، وإنشاء نماذج ديناميكية يمكنك فيها إضافة الـ controls أو إزالتها أثناء وقت التشغيل (runtime).
 
-## نظرة عامة على النماذج التفاعلية {#overview-of-reactive-forms}
+## نظرة عامة على الـ reactive forms {#overview-of-reactive-forms}
 
-تستخدم النماذج التفاعلية أسلوبًا صريحًا وغير قابل للتغيير (immutable) لإدارة حالة النموذج في لحظة زمنية معينة.
+تستخدم الـ reactive forms أسلوبًا صريحًا يعتمد على الـ immutability لإدارة حالة (state) النموذج في لحظة زمنية معينة.
 يُرجع كل تغيير في حالة النموذج حالة جديدة، مما يحافظ على سلامة نموذج البيانات بين التغييرات.
-تقوم النماذج التفاعلية على تدفقات الكائنات القابلة للمراقبة (observable)، حيث تُقدَّم مدخلات النموذج وقيمه في صورة تدفقات يمكن الوصول إليها بشكل متزامن.
+تقوم الـ reactive forms على الـ observable streams، حيث تُقدَّم مدخلات النموذج وقيمه في صورة streams يمكن الوصول إليها بشكل متزامن (synchronous).
 
-توفر النماذج التفاعلية أيضًا طريقًا سهلًا للاختبار، لأنك تضمن أن بياناتك متسقة ويمكن التنبؤ بها عند طلبها.
-ويمكن لأي مستهلك لهذه التدفقات أن يتعامل مع البيانات بأمان.
+توفر الـ reactive forms أيضًا طريقًا سهلًا للاختبار، لأنك تضمن أن بياناتك متسقة ويمكن التنبؤ بها عند طلبها.
+ويمكن لأي مستهلك لهذه الـ streams أن يتعامل مع البيانات بأمان.
 
-تختلف النماذج التفاعلية عن [النماذج المعتمدة على القالب (template-driven forms)](guide/forms/template-driven-forms) في جوانب واضحة.
-فالنماذج التفاعلية توفر وصولًا متزامنًا إلى نموذج البيانات، وعدم قابلية التغيير عبر معاملات (operators) الكائنات القابلة للمراقبة، وتتبع التغييرات عبر تدفقاتها.
+تختلف الـ reactive forms عن [الـ template-driven forms](guide/forms/template-driven-forms) في جوانب واضحة.
+فالـ reactive forms توفر وصولًا متزامنًا إلى نموذج البيانات، والـ immutability عبر الـ operators الخاصة بالـ observables، وتتبع التغييرات عبر الـ streams الخاصة بها.
 
-أما النماذج المعتمدة على القالب فتتيح تعديل البيانات مباشرة في القالب، لكنها أقل صراحة من النماذج التفاعلية لأنها تعتمد على موجّهات (directives) مضمّنة في القالب، إلى جانب بيانات قابلة للتغيير لتتبع التغييرات بشكل غير متزامن.
+أما الـ template-driven forms فتتيح تعديل البيانات مباشرة في الـ template، لكنها أقل صراحة من الـ reactive forms لأنها تعتمد على directives مضمّنة في الـ template، إلى جانب بيانات قابلة للتغيير لتتبع التغييرات بشكل غير متزامن (asynchronous).
 راجع [نظرة عامة على النماذج](guide/forms) للاطلاع على مقارنة مفصلة بين الأسلوبين.
 
-## إضافة عنصر تحكم أساسي في النموذج {#adding-a-basic-form-control}
+## إضافة form control أساسي {#adding-a-basic-form-control}
 
-هناك ثلاث خطوات لاستخدام عناصر التحكم في النماذج.
+هناك ثلاث خطوات لاستخدام الـ form controls.
 
-1. أنشئ مكوّنًا (component) جديدًا وسجّل وحدة النماذج التفاعلية. تصرّح هذه الوحدة عن موجّهات النماذج التفاعلية اللازمة لاستخدام النماذج التفاعلية.
-1. أنشئ نسخة (instance) جديدة من `FormControl`.
-1. سجّل `FormControl` في القالب.
+1. أنشئ component جديدًا وسجّل الـ reactive forms module. يصرّح هذا الـ module عن الـ directives الخاصة بالـ reactive forms اللازمة لاستخدام الـ reactive forms.
+1. أنشئ نسخة جديدة من `FormControl`.
+1. سجّل `FormControl` في الـ template.
 
-بعدها يمكنك عرض النموذج بإضافة المكوّن إلى القالب.
+بعدها يمكنك عرض النموذج بإضافة الـ component إلى الـ template.
 
-توضح الأمثلة التالية كيفية إضافة عنصر تحكم واحد.
-في هذا المثال، يُدخل المستخدم اسمه في حقل إدخال، فيلتقط التطبيق قيمة الإدخال هذه ويعرض القيمة الحالية لعنصر التحكم في النموذج.
+توضح الأمثلة التالية كيفية إضافة form control واحد.
+في هذا المثال، يُدخل المستخدم اسمه في حقل إدخال، فيلتقط التطبيق قيمة الإدخال هذه ويعرض القيمة الحالية للـ form control.
 
 <docs-workflow>
 
-<docs-step title="إنشاء مكوّن جديد واستيراد ReactiveFormsModule {#generate-a-new-component-and-import-the-reactiveformsmodule}">
-استخدم أمر CLI `ng generate component` لإنشاء مكوّن في مشروعك، ثم استورد `ReactiveFormsModule` من حزمة `@angular/forms` وأضفه إلى مصفوفة `imports` في المكوّن.
+<docs-step title="إنشاء component جديد واستيراد ReactiveFormsModule {#generate-a-new-component-and-import-the-reactiveformsmodule}">
+استخدم أمر CLI `ng generate component` لإنشاء component في مشروعك، ثم استورد `ReactiveFormsModule` من الـ package `@angular/forms` وأضفه إلى مصفوفة `imports` في الـ component.
 
 <docs-code header="name-editor.component.ts (مقتطف)" path="adev/src/content/examples/reactive-forms/src/app/name-editor/name-editor.component.ts" region="imports" />
 </docs-step>
 
 <docs-step title="التصريح عن نسخة من FormControl {#declare-a-formcontrol-instance}">
-استخدم دالة البناء (constructor) الخاصة بـ `FormControl` لتعيين قيمته الأولية، وهي هنا سلسلة نصية فارغة. بإنشاء عناصر التحكم هذه في صنف المكوّن، تحصل فورًا على إمكانية الاستماع لحالة مدخل النموذج وتحديثها والتحقق منها.
+استخدم الـ constructor الخاص بـ `FormControl` لتعيين قيمته الأولية، وهي هنا سلسلة نصية (string) فارغة. بإنشاء هذه الـ controls في صنف (class) الـ component، تحصل فورًا على إمكانية الاستماع لحالة (state) مدخل النموذج وتحديثها والتحقق (validation) منها.
 
 <docs-code header="name-editor.component.ts" path="adev/src/content/examples/reactive-forms/src/app/name-editor/name-editor.component.ts" region="create-control"/>
 </docs-step>
 
-<docs-step title="تسجيل عنصر التحكم في القالب {#register-the-control-in-the-template}">
-بعد إنشاء عنصر التحكم في صنف المكوّن، يجب أن تربطه بعنصر تحكم في النموذج داخل القالب. حدّث القالب بعنصر التحكم باستخدام ربط `formControl` الذي يوفره `FormControlDirective`، وهو مضمَّن أيضًا في `ReactiveFormsModule`.
+<docs-step title="تسجيل الـ control في الـ template {#register-the-control-in-the-template}">
+بعد إنشاء الـ control في صنف الـ component، يجب أن تربطه بـ form control داخل الـ template. حدّث الـ template بالـ form control باستخدام الـ binding `formControl` الذي يوفره `FormControlDirective`، وهو مضمَّن أيضًا في `ReactiveFormsModule`.
 
 <docs-code header="name-editor.component.html" path="adev/src/content/examples/reactive-forms/src/app/name-editor/name-editor.component.html" region="control-binding" />
 
-باستخدام صيغة الربط في القالب، أصبح عنصر التحكم مسجلًا لدى عنصر الإدخال `name` داخل القالب. ويتواصل عنصر التحكم وعنصر DOM أحدهما مع الآخر: فالعرض (view) يعكس التغييرات في نموذج البيانات، ونموذج البيانات يعكس التغييرات في العرض.
+باستخدام صياغة (syntax) الـ binding في الـ template، أصبح الـ form control مسجلًا لدى عنصر (element) الإدخال `name` داخل الـ template. ويتواصل الـ form control وعنصر DOM أحدهما مع الآخر: فالـ view يعكس التغييرات في نموذج البيانات، ونموذج البيانات يعكس التغييرات في الـ view.
 </docs-step>
 
-<docs-step title="عرض المكوّن {#display-the-component}">
-يُعرض `FormControl` المسند إلى الخاصية `name` عند إضافة المكوّن `<app-name-editor>` إلى قالب.
+<docs-step title="عرض الـ component {#display-the-component}">
+يُعرض `FormControl` المسند إلى الخاصية `name` عند إضافة الـ component `<app-name-editor>` إلى template.
 
 <docs-code header="app.component.html (محرر الاسم)" path="adev/src/content/examples/reactive-forms/src/app/app.component.1.html" region="app-name-editor"/>
 </docs-step>
 </docs-workflow>
 
-### عرض قيمة عنصر التحكم في النموذج {#displaying-a-form-control-value}
+### عرض قيمة الـ form control {#displaying-a-form-control-value}
 
 يمكنك عرض القيمة بالطرق التالية:
 
-- عبر الكائن القابل للمراقبة `valueChanges`، إذ يمكنك الاستماع للتغييرات في قيمة النموذج داخل القالب باستخدام `AsyncPipe`، أو داخل صنف المكوّن باستخدام الدالة `subscribe()`
+- عبر الـ observable `valueChanges`، إذ يمكنك الاستماع للتغييرات في قيمة النموذج داخل الـ template باستخدام `AsyncPipe`، أو داخل صنف (class) الـ component باستخدام الدالة `subscribe()`
 - باستخدام الخاصية `value` التي تمنحك لقطة للقيمة الحالية
 
-يوضح لك المثال التالي كيفية عرض القيمة الحالية باستخدام الاستيفاء النصي (interpolation) في القالب.
+يوضح لك المثال التالي كيفية عرض القيمة الحالية باستخدام الـ interpolation في الـ template.
 
-<docs-code header="name-editor.component.html (قيمة عنصر التحكم)" path="adev/src/content/examples/reactive-forms/src/app/name-editor/name-editor.component.html" region="display-value"/>
+<docs-code header="name-editor.component.html (قيمة الـ control)" path="adev/src/content/examples/reactive-forms/src/app/name-editor/name-editor.component.html" region="display-value"/>
 
-تتغير القيمة المعروضة كلما حدّثت عنصر التحكم في النموذج.
+تتغير القيمة المعروضة كلما حدّثت الـ form control.
 
-توفر النماذج التفاعلية إمكانية الوصول إلى معلومات عن عنصر تحكم معيّن عبر الخصائص والدوال المتوفرة مع كل نسخة.
-وتُستخدم خصائص ودوال الصنف الأساسي [AbstractControl](api/forms/AbstractControl 'مرجع API') للتحكم في حالة النموذج وتحديد وقت عرض الرسائل عند معالجة [التحقق من المدخلات](#validating-form-input 'تعرّف على المزيد حول التحقق من مدخلات النماذج').
+توفر الـ reactive forms إمكانية الوصول إلى معلومات عن control معيّن عبر الخصائص (property) والدوال (function) المتوفرة مع كل نسخة.
+وتُستخدم خصائص ودوال الصنف الأساسي [AbstractControl](api/forms/AbstractControl 'مرجع الـ API') للتحكم في حالة (state) النموذج وتحديد وقت عرض الرسائل عند معالجة [التحقق (validation) من المدخلات](#validating-form-input 'تعرّف على المزيد حول التحقق من مدخلات النماذج').
 
-اقرأ عن خصائص ودوال `FormControl` الأخرى في [مرجع API](api/forms/FormControl 'مرجع مفصل للصيغة').
+اقرأ عن خصائص ودوال `FormControl` الأخرى في [مرجع الـ API](api/forms/FormControl 'مرجع مفصل للصياغة').
 
-### استبدال قيمة عنصر التحكم في النموذج {#replacing-a-form-control-value}
+### استبدال قيمة الـ form control {#replacing-a-form-control-value}
 
-تتضمن النماذج التفاعلية دوال لتغيير قيمة عنصر التحكم برمجيًا، مما يمنحك مرونة تحديث القيمة دون تفاعل المستخدم.
-توفر نسخة عنصر التحكم دالة `setValue()` التي تحدّث قيمة عنصر التحكم وتتحقق من أن بنية القيمة المقدمة تطابق بنية عنصر التحكم.
-فعلى سبيل المثال، عند استرجاع بيانات النموذج من واجهة برمجية خلفية أو من خدمة، استخدم الدالة `setValue()` لتحديث عنصر التحكم إلى قيمته الجديدة التي تحل محل القيمة القديمة كليًا.
+تتضمن الـ reactive forms دوال (function) لتغيير قيمة الـ control برمجيًا، مما يمنحك مرونة تحديث القيمة دون تفاعل المستخدم.
+توفر نسخة الـ form control دالة `setValue()` التي تحدّث قيمة الـ form control وتتحقق من أن بنية القيمة المقدمة تطابق بنية الـ control.
+فعلى سبيل المثال، عند استرجاع بيانات النموذج من الـ backend API أو من الـ service، استخدم الدالة `setValue()` لتحديث الـ control إلى قيمته الجديدة التي تحل محل القيمة القديمة كليًا.
 
-يضيف المثال التالي دالة إلى صنف المكوّن لتحديث قيمة عنصر التحكم إلى _Nancy_ باستخدام الدالة `setValue()`.
+يضيف المثال التالي دالة إلى صنف (class) الـ component لتحديث قيمة الـ control إلى _Nancy_ باستخدام الدالة `setValue()`.
 
 <docs-code header="name-editor.component.ts (تحديث القيمة)" path="adev/src/content/examples/reactive-forms/src/app/name-editor/name-editor.component.ts" region="update-value"/>
 
-حدّث القالب بزر يحاكي تحديث الاسم.
-عند النقر على الزر **Update Name**، تنعكس القيمة المُدخلة في عنصر التحكم على أنها قيمته الحالية.
+حدّث الـ template بزر يحاكي تحديث الاسم.
+عند النقر على الزر **Update Name**، تنعكس القيمة المُدخلة في الـ form control على أنها قيمته الحالية.
 
 <docs-code header="name-editor.component.html (تحديث القيمة)" path="adev/src/content/examples/reactive-forms/src/app/name-editor/name-editor.component.html" region="update-value"/>
 
-يمثل نموذج البيانات مصدر الحقيقة لعنصر التحكم، لذا عند النقر على الزر تتغير قيمة حقل الإدخال من داخل صنف المكوّن، متجاوزةً قيمته الحالية.
+يمثل الـ form model مصدر الحقيقة للـ control، لذا عند النقر على الزر تتغير قيمة حقل الإدخال من داخل صنف الـ component، متجاوزةً قيمته الحالية.
 
-HELPFUL: تستخدم في هذا المثال عنصر تحكم واحدًا.
-وعند استخدام الدالة `setValue()` مع نسخة من [مجموعة نموذج (form group)](#grouping-form-controls) أو من [مصفوفة نموذج (form array)](#creating-dynamic-forms)، يجب أن تطابق القيمة بنية المجموعة أو المصفوفة.
+HELPFUL: تستخدم في هذا المثال control واحدًا.
+وعند استخدام الدالة `setValue()` مع نسخة من [form group](#grouping-form-controls) أو من [form array](#creating-dynamic-forms)، يجب أن تطابق القيمة بنية المجموعة أو المصفوفة (array).
 
-## تجميع عناصر التحكم في النموذج {#grouping-form-controls}
+## تجميع الـ form controls {#grouping-form-controls}
 
-تحتوي النماذج عادةً على عدة عناصر تحكم مترابطة.
-وتوفر النماذج التفاعلية طريقتين لتجميع عدة عناصر تحكم مترابطة في نموذج إدخال واحد.
+تحتوي النماذج عادةً على عدة controls مترابطة.
+وتوفر الـ reactive forms طريقتين لتجميع عدة controls مترابطة في نموذج إدخال واحد.
 
-| مجموعات النموذج | التفاصيل                                                                                                                                                                                                                                                                        |
-| :-------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| مجموعة النموذج  | تعرّف نموذجًا بمجموعة ثابتة من عناصر التحكم يمكنك إدارتها معًا. يناقش هذا القسم أساسيات مجموعة النموذج. ويمكنك أيضًا [وضع مجموعات النموذج بعضها داخل بعض](#creating-nested-form-groups 'اطّلع على المزيد حول تداخل المجموعات') لإنشاء نماذج أكثر تعقيدًا.                                        |
-| مصفوفة النموذج  | تعرّف نموذجًا ديناميكيًا يمكنك فيه إضافة عناصر التحكم وإزالتها أثناء وقت التشغيل. ويمكنك أيضًا وضع مصفوفات النموذج بعضها داخل بعض لإنشاء نماذج أكثر تعقيدًا. لمعرفة المزيد عن هذا الخيار، راجع [إنشاء النماذج الديناميكية](#creating-dynamic-forms). |
+| الـ form groups | التفاصيل                                                                                                                                                                                                                                                                                  |
+| :-------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| الـ form group  | تعرّف نموذجًا بمجموعة ثابتة من الـ controls يمكنك إدارتها معًا. يناقش هذا القسم أساسيات الـ form group. ويمكنك أيضًا [وضع الـ form groups بعضها داخل بعض](#creating-nested-form-groups 'اطّلع على المزيد حول تداخل المجموعات') لإنشاء نماذج أكثر تعقيدًا.                                      |
+| الـ form array  | تعرّف نموذجًا ديناميكيًا يمكنك فيه إضافة الـ controls وإزالتها أثناء وقت التشغيل. ويمكنك أيضًا وضع الـ form arrays بعضها داخل بعض لإنشاء نماذج أكثر تعقيدًا. لمعرفة المزيد عن هذا الخيار، راجع [إنشاء النماذج الديناميكية](#creating-dynamic-forms).                                         |
 
-كما تمنحك نسخة عنصر التحكم تحكمًا في حقل إدخال واحد، تتتبع نسخة مجموعة النموذج حالة مجموعة من نسخ عناصر التحكم \(نموذج مثلًا\).
-ويُتتبَّع كل عنصر تحكم في نسخة مجموعة النموذج باسمه عند إنشاء المجموعة.
-يوضح المثال التالي كيفية إدارة عدة نسخ من عناصر التحكم ضمن مجموعة واحدة.
+كما تمنحك نسخة الـ form control تحكمًا في حقل إدخال واحد، تتتبع نسخة الـ form group حالة (state) مجموعة من نسخ الـ form controls \(نموذج مثلًا\).
+ويُتتبَّع كل control في نسخة الـ form group باسمه عند إنشاء الـ form group.
+يوضح المثال التالي كيفية إدارة عدة نسخ من الـ form controls ضمن مجموعة واحدة.
 
-أنشئ مكوّن `ProfileEditor` واستورد الصنفين `FormGroup` و`FormControl` من حزمة `@angular/forms`.
+أنشئ component `ProfileEditor` واستورد الصنفين `FormGroup` و`FormControl` من الـ package `@angular/forms`.
 
 ```shell
 ng generate component ProfileEditor
@@ -120,106 +120,106 @@ ng generate component ProfileEditor
 
 <docs-code header="profile-editor.component.ts (الاستيرادات)" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.1.ts" region="imports"/>
 
-لإضافة مجموعة نموذج إلى هذا المكوّن، اتبع الخطوات التالية.
+لإضافة form group إلى هذا الـ component، اتبع الخطوات التالية.
 
 1. أنشئ نسخة من `FormGroup`.
-1. اربط نموذج `FormGroup` بالعرض.
+1. اربط نموذج `FormGroup` بالـ view.
 1. احفظ بيانات النموذج.
 
 <docs-workflow>
 
 <docs-step title="إنشاء نسخة من FormGroup {#create-a-formgroup-instance}">
-أنشئ خاصية في صنف المكوّن باسم `profileForm` وعيّن لها نسخة جديدة من مجموعة النموذج. ولتهيئة مجموعة النموذج، مرّر إلى دالة البناء كائنًا من مفاتيح مسماة يقابل كلٌّ منها عنصر التحكم الخاص به.
+أنشئ خاصية (property) في صنف (class) الـ component باسم `profileForm` وعيّن لها نسخة جديدة من الـ form group. ولتهيئة الـ form group، مرّر إلى الـ constructor كائنًا (object) من مفاتيح مسماة يقابل كلٌّ منها الـ control الخاص به.
 
-لنموذج الملف الشخصي، أضف نسختين من عناصر التحكم بالاسمين `firstName` و`lastName`
+لنموذج الملف الشخصي، أضف نسختين من الـ controls بالاسمين `firstName` و`lastName`
 
-<docs-code header="profile-editor.component.ts (مجموعة النموذج)" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.1.ts" region="formgroup"/>
+<docs-code header="profile-editor.component.ts (form group)" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.1.ts" region="formgroup"/>
 
-أصبحت عناصر التحكم الفردية الآن مجمّعة ضمن مجموعة. توفر نسخة `FormGroup` قيمة نموذجها في صورة كائن مُجمَّع من قيم كل عنصر تحكم في المجموعة. ولنسخة مجموعة النموذج الخصائص نفسها (مثل `value` و`untouched`) والدوال نفسها (مثل `setValue()`) التي لنسخة عنصر التحكم.
+أصبحت الـ controls الفردية الآن مجمّعة ضمن مجموعة. توفر نسخة `FormGroup` قيمة نموذجها في صورة كائن مُجمَّع من قيم كل control في المجموعة. ولنسخة الـ form group الخصائص نفسها (مثل `value` و`untouched`) والدوال (function) نفسها (مثل `setValue()`) التي لنسخة الـ form control.
 </docs-step>
 
-<docs-step title="ربط نموذج FormGroup بالعرض {#associate-the-formgroup-model-and-view}">
-تتتبع مجموعة النموذج الحالة والتغييرات لكل عنصر من عناصر التحكم فيها، فإذا تغير أحدها، يُصدر عنصر التحكم الأب أيضًا حالة جديدة أو تغييرًا في القيمة. ويتكوّن نموذج المجموعة من أعضائها. بعد تعريف نموذج البيانات، يجب أن تحدّث القالب ليعكسه في العرض.
+<docs-step title="ربط نموذج FormGroup بالـ view {#associate-the-formgroup-model-and-view}">
+يتتبع الـ form group الحالة والتغييرات لكل واحد من الـ controls فيه، فإذا تغير أحدها، يُصدر الـ control الأب (parent) أيضًا حالة جديدة أو تغييرًا في القيمة. ويتكوّن نموذج المجموعة من أعضائها. بعد تعريف نموذج البيانات، يجب أن تحدّث الـ template ليعكسه في الـ view.
 
-<docs-code header="profile-editor.component.html (مجموعة النموذج في القالب)" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.1.html" region="formgroup"/>
+<docs-code header="profile-editor.component.html (الـ form group في الـ template)" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.1.html" region="formgroup"/>
 
-وكما تحتوي مجموعة النموذج على مجموعة من عناصر التحكم، فإن `FormGroup` المسمى _profileForm_ مربوط بعنصر `form` باستخدام الموجّه `FormGroup`، مما ينشئ طبقة تواصل بين نموذج البيانات وعنصر `form` الذي يحتوي على المدخلات. ويربط المُدخل `formControlName` الذي يوفره الموجّه `FormControlName` كل حقل إدخال بعنصر التحكم المعرّف في `FormGroup`. وتتواصل عناصر التحكم مع العناصر المقابلة لها. كما تنقل التغييرات إلى نسخة مجموعة النموذج التي توفر مصدر الحقيقة لقيمة النموذج.
+وكما يحتوي الـ form group على مجموعة من الـ controls، فإن `FormGroup` المسمى _profileForm_ مربوط بعنصر `form` باستخدام الـ directive `FormGroup`، مما ينشئ طبقة تواصل بين نموذج البيانات وعنصر `form` الذي يحتوي على المدخلات. ويربط الـ input `formControlName` الذي يوفره الـ directive `FormControlName` كل حقل إدخال بالـ form control المعرّف في `FormGroup`. وتتواصل الـ controls مع العناصر (element) المقابلة لها. كما تنقل التغييرات إلى نسخة الـ form group التي توفر مصدر الحقيقة لقيمة النموذج.
 </docs-step>
 
 <docs-step title="حفظ بيانات النموذج {#save-form-data}">
-يقبل المكوّن `ProfileEditor` المدخلات من المستخدم، لكنك في الحالات الواقعية تريد التقاط قيمة النموذج وإتاحتها للمعالجة خارج المكوّن. يستمع الموجّه `FormGroup` إلى الحدث `submit` الذي يطلقه عنصر `form`، ثم يطلق حدث `ngSubmit` يمكنك ربطه بدالة رد نداء (callback). أضف مستمعًا لحدث `ngSubmit` إلى الوسم `form` مع دالة رد النداء `onSubmit()`.
+يقبل الـ component `ProfileEditor` المدخلات من المستخدم، لكنك في الحالات الواقعية تريد التقاط قيمة النموذج وإتاحتها للمعالجة خارج الـ component. يستمع الـ directive `FormGroup` إلى الحدث `submit` الذي يطلقه عنصر `form`، ثم يطلق حدث `ngSubmit` يمكنك ربطه بدالة callback. أضف مستمعًا (event listener) لحدث `ngSubmit` إلى الوسم `form` مع الـ callback `onSubmit()`.
 
 <docs-code header="profile-editor.component.html (حدث الإرسال)" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.html" region="ng-submit"/>
 
-تلتقط الدالة `onSubmit()` في المكوّن `ProfileEditor` القيمة الحالية لـ `profileForm`. استخدم `output()` للحفاظ على تغليف النموذج ولتقديم قيمته خارج المكوّن. يستخدم المثال التالي `console.warn` لتسجيل رسالة في وحدة تحكم المتصفح.
+تلتقط الدالة `onSubmit()` في الـ component `ProfileEditor` القيمة الحالية لـ `profileForm`. استخدم `output()` للحفاظ على تغليف النموذج ولتقديم قيمته خارج الـ component. يستخدم المثال التالي `console.warn` لتسجيل رسالة في وحدة تحكم المتصفح (console).
 
 <docs-code header="profile-editor.component.ts (دالة الإرسال)" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.ts" region="on-submit"/>
 
-يُطلق الوسم `form` الحدث `submit` باستخدام حدث DOM المدمج. وأنت تُطلق الحدث بالنقر على زر من النوع `submit`. وهذا يتيح للمستخدم الضغط على المفتاح **Enter** لإرسال النموذج المكتمل.
+يُطلق الوسم `form` الحدث `submit` باستخدام حدث DOM المدمج. وأنت تُطلق الحدث (event) بالنقر على زر من النوع `submit`. وهذا يتيح للمستخدم الضغط على المفتاح **Enter** لإرسال النموذج المكتمل.
 
 استخدم عنصر `button` لإضافة زر في أسفل النموذج يؤدي إلى إرساله.
 
 <docs-code header="profile-editor.component.html (زر الإرسال)" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.html" region="submit-button"/>
 
-يحمل الزر في المقتطف السابق أيضًا ربطًا لـ `disabled` يعطّله عندما يكون `profileForm` غير صالح. أنت لا تجري أي تحقق بعد، لذا يبقى الزر مفعّلًا دائمًا. ويتناول قسم [التحقق من مدخلات النموذج](#validating-form-input) أساسيات التحقق من النماذج.
+يحمل الزر في المقتطف السابق أيضًا binding لـ `disabled` يعطّله عندما يكون `profileForm` غير صالح. أنت لا تجري أي تحقق (validation) بعد، لذا يبقى الزر مفعّلًا دائمًا. ويتناول قسم [التحقق من مدخلات النموذج](#validating-form-input) أساسيات التحقق من النماذج.
 </docs-step>
 
-<docs-step title="عرض المكوّن {#display-the-component-form-group}">
-لعرض المكوّن `ProfileEditor` الذي يحتوي على النموذج، أضفه إلى قالب مكوّن.
+<docs-step title="عرض الـ component {#display-the-component-form-group}">
+لعرض الـ component `ProfileEditor` الذي يحتوي على النموذج، أضفه إلى الـ template الخاص بأي component.
 
 <docs-code header="app.component.html (محرر الملف الشخصي)" path="adev/src/content/examples/reactive-forms/src/app/app.component.1.html" region="app-profile-editor"/>
 
-يتيح لك `ProfileEditor` إدارة نسخ عناصر التحكم لعنصري `firstName` و`lastName` داخل نسخة مجموعة النموذج.
+يتيح لك `ProfileEditor` إدارة نسخ الـ form controls لـ `firstName` و`lastName` داخل نسخة الـ form group.
 </docs-step>
 </docs-workflow>
 
-### إنشاء مجموعات نموذج متداخلة {#creating-nested-form-groups}
+### إنشاء الـ form groups المتداخلة {#creating-nested-form-groups}
 
-يمكن لمجموعات النموذج أن تقبل كأبناء لها كلًا من نسخ عناصر التحكم الفردية ونسخ مجموعات النموذج الأخرى.
-وهذا يسهّل صيانة نماذج البيانات المعقدة وتجميعها منطقيًا.
+يمكن للـ form groups أن تقبل كأبناء (child) لها كلًا من نسخ الـ controls الفردية ونسخ الـ form groups الأخرى.
+وهذا يسهّل صيانة الـ form models المعقدة وتجميعها منطقيًا.
 
 عند بناء نماذج معقدة، تكون إدارة مجالات المعلومات المختلفة أسهل في أقسام أصغر.
-ويتيح لك استخدام نسخة مجموعة نموذج متداخلة تقسيم مجموعات النموذج الكبيرة إلى أجزاء أصغر يسهل التعامل معها.
+ويتيح لك استخدام نسخة form group متداخلة (nested) تقسيم الـ form groups الكبيرة إلى أجزاء أصغر يسهل التعامل معها.
 
 لإنشاء نماذج أكثر تعقيدًا، اتبع الخطوات التالية.
 
 1. أنشئ مجموعة متداخلة.
-1. جمّع النموذج المتداخل في القالب.
+1. جمّع النموذج المتداخل في الـ template.
 
 تنتمي بعض أنواع المعلومات بطبيعتها إلى المجموعة نفسها.
 ويُعد الاسم والعنوان مثالين نموذجيين على هذه المجموعات المتداخلة، وهما المستخدمان في الأمثلة التالية.
 
 <docs-workflow>
 <docs-step title="إنشاء مجموعة متداخلة {#create-a-nested-group}">
-لإنشاء مجموعة متداخلة في `profileForm`، أضف عنصر `address` متداخلًا إلى نسخة مجموعة النموذج.
+لإنشاء مجموعة متداخلة في `profileForm`، أضف عنصر `address` متداخلًا إلى نسخة الـ form group.
 
-<docs-code header="profile-editor.component.ts (مجموعة نموذج متداخلة)" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.1.ts" region="nested-formgroup"/>
+<docs-code header="profile-editor.component.ts (form group متداخل)" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.1.ts" region="nested-formgroup"/>
 
-في هذا المثال، تجمع `address group` عنصري التحكم الحاليين `firstName` و`lastName` مع عناصر التحكم الجديدة `street` و`city` و`state` و`zip`. ومع أن عنصر `address` في مجموعة النموذج ابنٌ لعنصر `profileForm` العام فيها، فإن القواعد نفسها تنطبق على تغييرات القيمة والحالة. إذ تنتقل تغييرات الحالة والقيمة من مجموعة النموذج المتداخلة إلى مجموعة النموذج الأب، مما يحافظ على الاتساق مع النموذج الكلي.
+في هذا المثال، تجمع `address group` الـ controls الحالية `firstName` و`lastName` مع الـ controls الجديدة `street` و`city` و`state` و`zip`. ومع أن عنصر `address` في الـ form group ابنٌ لعنصر `profileForm` العام فيه، فإن القواعد نفسها تنطبق على تغييرات القيمة والحالة. إذ تنتقل تغييرات الحالة والقيمة من الـ form group المتداخل إلى الـ form group الأب (parent)، مما يحافظ على الاتساق مع النموذج الكلي.
 </docs-step>
 
-<docs-step title="تجميع النموذج المتداخل في القالب {#group-the-nested-form-in-the-template}">
-بعد تحديث نموذج البيانات في صنف المكوّن، حدّث القالب لربط نسخة مجموعة النموذج بعناصر الإدخال التابعة لها. أضف مجموعة النموذج `address` التي تحتوي على الحقول `street` و`city` و`state` و`zip` إلى قالب `ProfileEditor`.
+<docs-step title="تجميع النموذج المتداخل في الـ template {#group-the-nested-form-in-the-template}">
+بعد تحديث نموذج البيانات في صنف (class) الـ component، حدّث الـ template لربط نسخة الـ form group بعناصر (element) الإدخال التابعة لها. أضف الـ form group `address` الذي يحتوي على الحقول `street` و`city` و`state` و`zip` إلى الـ template الخاص بـ `ProfileEditor`.
 
-<docs-code header="profile-editor.component.html (مجموعة نموذج متداخلة في القالب)" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.1.html" region="formgroupname"/>
+<docs-code header="profile-editor.component.html (form group متداخل في الـ template)" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.1.html" region="formgroupname"/>
 
 يُعرض نموذج `ProfileEditor` كمجموعة واحدة، لكن نموذج البيانات مقسّم أكثر ليمثل مجالات التجميع المنطقية.
 
-اعرض قيمة نسخة مجموعة النموذج في قالب المكوّن باستخدام الخاصية `value` والأنبوب `JsonPipe`.
+اعرض قيمة نسخة الـ form group في الـ template الخاص بالـ component باستخدام الخاصية `value` والـ pipe `JsonPipe`.
 </docs-step>
 </docs-workflow>
 
 ### تحديث أجزاء من نموذج البيانات {#updating-parts-of-the-data-model}
 
-عند تحديث قيمة نسخة مجموعة نموذج تحتوي على عدة عناصر تحكم، قد ترغب في تحديث أجزاء من نموذج البيانات فقط.
-يتناول هذا القسم كيفية تحديث أجزاء محددة من نموذج بيانات عنصر التحكم.
+عند تحديث قيمة نسخة form group تحتوي على عدة controls، قد ترغب في تحديث أجزاء من نموذج البيانات فقط.
+يتناول هذا القسم كيفية تحديث أجزاء محددة من نموذج بيانات الـ form control.
 
 هناك طريقتان لتحديث قيمة نموذج البيانات:
 
-| الدوال         | التفاصيل                                                                                                                                              |
-| :------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `setValue()`   | تعيّن قيمة جديدة لعنصر تحكم فردي. تلتزم الدالة `setValue()` التزامًا صارمًا ببنية مجموعة النموذج، وتستبدل القيمة الكاملة لعنصر التحكم. |
-| `patchValue()` | تستبدل أي خصائص معرّفة في الكائن تغيرت في نموذج البيانات.                                                                                             |
+| الدوال         | التفاصيل                                                                                                                                                                 |
+| :------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `setValue()`   | تعيّن قيمة جديدة لـ control فردي. تلتزم الدالة `setValue()` التزامًا صارمًا ببنية الـ form group، وتستبدل القيمة الكاملة للـ control.                                     |
+| `patchValue()` | تستبدل أي خصائص (property) معرّفة في الكائن (object) تغيرت في الـ form model.                                                                                            |
 
 تساعد الفحوصات الصارمة في الدالة `setValue()` على كشف أخطاء التداخل في النماذج المعقدة، بينما تفشل `patchValue()` بصمت عند وقوع هذه الأخطاء.
 
@@ -227,53 +227,53 @@ ng generate component ProfileEditor
 
 <docs-code header="profile-editor.component.ts (تحديث جزء من القيمة)" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.1.ts" region="patch-value"/>
 
-حاكِ عملية التحديث بإضافة زر إلى القالب يحدّث ملف المستخدم الشخصي عند الطلب.
+حاكِ عملية التحديث بإضافة زر إلى الـ template يحدّث ملف المستخدم الشخصي عند الطلب.
 
 <docs-code header="profile-editor.component.html (تحديث القيمة)" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.1.html" region="patch-value"/>
 
 عندما ينقر المستخدم على الزر، يُحدَّث نموذج `profileForm` بقيم جديدة لـ `firstName` و`street`. لاحظ أن `street` مقدَّمة داخل كائن ضمن الخاصية `address`.
 وهذا ضروري لأن الدالة `patchValue()` تطبّق التحديث وفق بنية نموذج البيانات.
-ولا تحدّث `patchValue()` إلا الخصائص التي يعرّفها نموذج البيانات.
+ولا تحدّث `patchValue()` إلا الخصائص التي يعرّفها الـ form model.
 
-## استخدام خدمة FormBuilder لإنشاء عناصر التحكم {#using-the-formbuilder-service-to-generate-controls}
+## استخدام الـ service FormBuilder لإنشاء الـ controls {#using-the-formbuilder-service-to-generate-controls}
 
-قد يصبح إنشاء نسخ عناصر التحكم يدويًا عملًا متكررًا عند التعامل مع عدة نماذج.
-توفر خدمة `FormBuilder` دوال ملائمة لإنشاء عناصر التحكم.
+قد يصبح إنشاء نسخ الـ form controls يدويًا عملًا متكررًا عند التعامل مع عدة نماذج.
+يوفر الـ service `FormBuilder` دوال (function) ملائمة لإنشاء الـ controls.
 
-اتبع الخطوات التالية للاستفادة من هذه الخدمة.
+اتبع الخطوات التالية للاستفادة من هذا الـ service.
 
 1. استورد الصنف `FormBuilder`.
-1. احقن خدمة `FormBuilder`.
+1. احقن الـ service `FormBuilder`.
 1. أنشئ محتويات النموذج.
 
-توضح الأمثلة التالية كيفية إعادة هيكلة المكوّن `ProfileEditor` ليستخدم خدمة بناء النماذج في إنشاء نسخ عناصر التحكم ومجموعات النموذج.
+توضح الأمثلة التالية كيفية إعادة هيكلة الـ component `ProfileEditor` ليستخدم الـ form builder service في إنشاء نسخ الـ form controls والـ form groups.
 
 <docs-workflow>
 <docs-step title="استيراد الصنف FormBuilder {#import-the-formbuilder-class}">
-استورد الصنف `FormBuilder` من حزمة `@angular/forms`.
+استورد الصنف `FormBuilder` من الـ package `@angular/forms`.
 
 <docs-code header="profile-editor.component.ts (الاستيراد)" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.2.ts" region="form-builder-imports"/>
 
 </docs-step>
 
-<docs-step title="حقن خدمة FormBuilder {#inject-the-formbuilder-service}">
-خدمة `FormBuilder` هي مزوّد قابل للحقن من وحدة النماذج التفاعلية. استخدم الدالة `inject()` لحقن هذه التبعية في مكوّنك.
+<docs-step title="حقن الـ service FormBuilder {#inject-the-formbuilder-service}">
+الـ service `FormBuilder` هو injectable provider من الـ reactive forms module. استخدم الدالة `inject()` لحقن هذا الـ dependency في الـ component.
 
 <docs-code header="profile-editor.component.ts (تهيئة الخاصية)" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.2.ts" region="inject-form-builder"/>
 
 </docs-step>
-<docs-step title="إنشاء عناصر التحكم في النموذج {#generate-form-controls}">
-لخدمة `FormBuilder` أربع دوال: `control()` و`group()` و`record()` و`array()`. وهي دوال مصنع (factory) لإنشاء نسخ في أصناف مكوّناتك، وتشمل عناصر التحكم ومجموعات النموذج وسجلات النموذج (form records) ومصفوفات النموذج. استخدم الدالة `group` لإنشاء عناصر التحكم في `profileForm`.
+<docs-step title="إنشاء الـ form controls {#generate-form-controls}">
+للـ service `FormBuilder` أربع دوال: `control()` و`group()` و`record()` و`array()`. وهي دوال factory لإنشاء نسخ في أصناف (class) الـ components، وتشمل الـ form controls والـ form groups والـ form records والـ form arrays. استخدم الدالة `group` لإنشاء الـ controls في `profileForm`.
 
-<docs-code header="profile-editor.component.ts (بناء النموذج)" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.2.ts" region="form-builder"/>
+<docs-code header="profile-editor.component.ts (form builder)" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.2.ts" region="form-builder"/>
 
-في المثال السابق، تستخدم الدالة `group()` مع الكائن نفسه لتعريف الخصائص في نموذج البيانات. وقيمة كل اسم عنصر تحكم هي مصفوفة تحتوي على القيمة الأولية بوصفها العنصر الأول فيها.
+في المثال السابق، تستخدم الدالة `group()` مع الكائن (object) نفسه لتعريف الخصائص (property) في نموذج البيانات. وقيمة كل اسم control هي مصفوفة (array) تحتوي على القيمة الأولية بوصفها العنصر الأول فيها.
 
-TIP: يمكنك تعريف عنصر التحكم بالقيمة الأولية فقط، لكن إذا كانت عناصر التحكم تحتاج إلى تحقق متزامن أو غير متزامن، فأضف المدققات (validators) المتزامنة وغير المتزامنة كعنصرين ثانٍ وثالث في المصفوفة. قارن بين استخدام خدمة بناء النماذج وإنشاء النسخ يدويًا.
+TIP: يمكنك تعريف الـ control بالقيمة الأولية فقط، لكن إذا كانت الـ controls تحتاج إلى تحقق (validation) متزامن (synchronous) أو غير متزامن (asynchronous)، فأضف الـ validators المتزامنة وغير المتزامنة كعنصرين ثانٍ وثالث في المصفوفة. قارن بين استخدام الـ form builder service وإنشاء النسخ يدويًا.
 
   <docs-code-multifile>
     <docs-code header="profile-editor.component.ts (النسخ)" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.1.ts" region="formgroup-compare"/>
-    <docs-code header="profile-editor.component.ts (بناء النموذج)" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.2.ts" region="formgroup-compare"/>
+    <docs-code header="profile-editor.component.ts (form builder)" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.2.ts" region="formgroup-compare"/>
   </docs-code-multifile>
 </docs-step>
 
@@ -282,41 +282,41 @@ TIP: يمكنك تعريف عنصر التحكم بالقيمة الأولية �
 ## التحقق من مدخلات النموذج {#validating-form-input}
 
 يُستخدم _التحقق من النموذج_ (form validation) للتأكد من أن مدخلات المستخدم كاملة وصحيحة.
-يتناول هذا القسم إضافة مدقق واحد إلى عنصر تحكم وعرض الحالة العامة للنموذج.
+يتناول هذا القسم إضافة validator واحد إلى form control وعرض الحالة العامة للنموذج.
 ويغطي دليل [التحقق من النماذج](guide/forms/form-validation) هذا الموضوع بتوسع أكبر.
 
 اتبع الخطوات التالية لإضافة التحقق إلى النموذج.
 
-1. استورد دالة تحقق في مكوّن النموذج.
-1. أضف المدقق إلى الحقل في النموذج.
+1. استورد دالة (function) validator في الـ component الخاص بالنموذج.
+1. أضف الـ validator إلى الحقل في النموذج.
 1. أضف المنطق الذي يعالج حالة التحقق.
 
 أكثر أنواع التحقق شيوعًا هو جعل الحقل مطلوبًا.
-يوضح المثال التالي كيفية إضافة تحقق الإلزامية إلى عنصر التحكم `firstName` وعرض نتيجة التحقق.
+يوضح المثال التالي كيفية إضافة تحقق الإلزامية إلى الـ control `firstName` وعرض نتيجة التحقق.
 
 <docs-workflow>
-<docs-step title="استيراد دالة تحقق {#import-a-validator-function}">
-تتضمن النماذج التفاعلية مجموعة من دوال التحقق لحالات الاستخدام الشائعة. تستقبل هذه الدوال عنصر تحكم للتحقق منه، وتُرجع كائن خطأ أو القيمة null بحسب نتيجة الفحص.
+<docs-step title="استيراد دالة validator {#import-a-validator-function}">
+تتضمن الـ reactive forms مجموعة من دوال الـ validators لحالات الاستخدام الشائعة. تستقبل هذه الدوال control للتحقق منه، وتُرجع كائن (object) خطأ أو القيمة null بحسب نتيجة الفحص.
 
-استورد الصنف `Validators` من حزمة `@angular/forms`.
+استورد الصنف `Validators` من الـ package `@angular/forms`.
 
 <docs-code header="profile-editor.component.ts (الاستيراد)" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.ts" region="validator-imports"/>
 </docs-step>
 
 <docs-step title="جعل الحقل مطلوبًا {#make-a-field-required}">
-في المكوّن `ProfileEditor`، أضف الدالة الثابتة `Validators.required` كعنصر ثانٍ في المصفوفة الخاصة بعنصر التحكم `firstName`.
+في الـ component `ProfileEditor`، أضف الدالة الثابتة `Validators.required` كعنصر ثانٍ في المصفوفة (array) الخاصة بالـ control `firstName`.
 
-<docs-code header="profile-editor.component.ts (مدقق الإلزامية)" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.ts" region="required-validator"/>
+<docs-code header="profile-editor.component.ts (validator الإلزامية)" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.ts" region="required-validator"/>
 </docs-step>
 
 <docs-step title="عرض حالة النموذج {#display-form-status}">
-عند إضافة حقل مطلوب إلى عنصر التحكم، تكون حالته الأولية غير صالحة. وتنتقل هذه الحالة غير الصالحة إلى عنصر مجموعة النموذج الأب، فتصبح حالته غير صالحة أيضًا. يمكنك الوصول إلى الحالة الحالية لنسخة مجموعة النموذج عبر خاصيتها `status`.
+عند إضافة حقل مطلوب إلى الـ form control، تكون حالته الأولية غير صالحة. وتنتقل هذه الحالة غير الصالحة إلى عنصر (element) الـ form group الأب (parent)، فتصبح حالته غير صالحة أيضًا. يمكنك الوصول إلى الحالة الحالية لنسخة الـ form group عبر خاصيتها `status`.
 
-اعرض الحالة الحالية لـ `profileForm` باستخدام الاستيفاء النصي.
+اعرض الحالة الحالية لـ `profileForm` باستخدام الـ interpolation.
 
 <docs-code header="profile-editor.component.html (عرض الحالة)" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.html" region="display-status"/>
 
-الزر **Submit** معطّل لأن `profileForm` غير صالح بسبب عنصر التحكم المطلوب `firstName`. بعد ملء حقل `firstName`، يصبح النموذج صالحًا ويُفعَّل الزر **Submit**.
+الزر **Submit** معطّل لأن `profileForm` غير صالح بسبب الـ form control المطلوب `firstName`. بعد ملء حقل `firstName`، يصبح النموذج صالحًا ويُفعَّل الزر **Submit**.
 
 لمعرفة المزيد عن التحقق من النماذج، راجع دليل [التحقق من النماذج](guide/forms/form-validation).
 </docs-step>
@@ -324,64 +324,64 @@ TIP: يمكنك تعريف عنصر التحكم بالقيمة الأولية �
 
 ## إنشاء النماذج الديناميكية {#creating-dynamic-forms}
 
-`FormArray` بديل عن `FormGroup` لإدارة أي عدد من عناصر التحكم غير المسماة.
-وكما في نسخ مجموعات النموذج، يمكنك إدراج عناصر التحكم في نسخ مصفوفات النموذج وإزالتها ديناميكيًا، وتُحسب قيمة نسخة مصفوفة النموذج وحالة التحقق فيها من عناصر التحكم التابعة لها.
-غير أنك لا تحتاج إلى تعريف مفتاح باسم لكل عنصر تحكم، لذا فهي خيار ممتاز عندما لا تعرف مسبقًا عدد القيم الفرعية.
+`FormArray` بديل عن `FormGroup` لإدارة أي عدد من الـ controls غير المسماة.
+وكما في نسخ الـ form groups، يمكنك إدراج الـ controls في نسخ الـ form arrays وإزالتها ديناميكيًا، وتُحسب قيمة نسخة الـ form array وحالة التحقق (validation) فيها من الـ controls التابعة لها.
+غير أنك لا تحتاج إلى تعريف مفتاح باسم لكل control، لذا فهو خيار ممتاز عندما لا تعرف مسبقًا عدد القيم الفرعية.
 
 لتعريف نموذج ديناميكي، اتبع الخطوات التالية.
 
 1. استورد الصنف `FormArray`.
-1. عرّف عنصر تحكم من نوع `FormArray`.
-1. احصل على عنصر التحكم `FormArray` عبر دالة getter.
-1. اعرض مصفوفة النموذج في قالب.
+1. عرّف control من نوع `FormArray`.
+1. احصل على الـ control `FormArray` عبر الـ getter.
+1. اعرض الـ form array في template.
 
-يوضح لك المثال التالي كيفية إدارة مصفوفة من _الأسماء البديلة_ (aliases) في `ProfileEditor`.
+يوضح لك المثال التالي كيفية إدارة مصفوفة (array) من _الأسماء البديلة_ (aliases) في `ProfileEditor`.
 
 <docs-workflow>
 <docs-step title="استيراد الصنف `FormArray` {#import-the-formarray-class}">
-استورد الصنف `FormArray` من `@angular/forms` لاستخدامه في معلومات الأنواع. أما خدمة `FormBuilder` فهي جاهزة لإنشاء نسخة من `FormArray`.
+استورد الصنف `FormArray` من `@angular/forms` لاستخدامه في معلومات الأنواع (type). أما الـ service `FormBuilder` فهو جاهز لإنشاء نسخة من `FormArray`.
 
 <docs-code header="profile-editor.component.ts (الاستيراد)" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.2.ts" region="form-array-imports"/>
 </docs-step>
 
-<docs-step title="تعريف عنصر تحكم من نوع `FormArray` {#define-a-formarray-control}">
-يمكنك تهيئة مصفوفة نموذج بأي عدد من عناصر التحكم، من صفر إلى كثير، بتعريفها في مصفوفة. أضف الخاصية `aliases` إلى نسخة مجموعة النموذج الخاصة بـ `profileForm` لتعريف مصفوفة النموذج.
+<docs-step title="تعريف control من نوع `FormArray` {#define-a-formarray-control}">
+يمكنك تهيئة form array بأي عدد من الـ controls، من صفر إلى كثير، بتعريفها في مصفوفة. أضف الخاصية `aliases` إلى نسخة الـ form group الخاصة بـ `profileForm` لتعريف الـ form array.
 
-استخدم الدالة `FormBuilder.array()` لتعريف المصفوفة، والدالة `FormBuilder.control()` لملء المصفوفة بعنصر تحكم أولي.
+استخدم الدالة `FormBuilder.array()` لتعريف المصفوفة، والدالة `FormBuilder.control()` لملء المصفوفة بـ control أولي.
 
-<docs-code header="profile-editor.component.ts (مصفوفة النموذج للأسماء البديلة)" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.ts" region="aliases"/>
+<docs-code header="profile-editor.component.ts (form array للأسماء البديلة)" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.ts" region="aliases"/>
 
-أصبح عنصر التحكم aliases في نسخة مجموعة النموذج يحتوي الآن على عنصر تحكم واحد إلى أن تُضاف عناصر أخرى ديناميكيًا.
+أصبح الـ control aliases في نسخة الـ form group يحتوي الآن على control واحد إلى أن تُضاف controls أخرى ديناميكيًا.
 </docs-step>
 
-<docs-step title="الوصول إلى عنصر التحكم `FormArray` {#access-the-formarray-control}">
-توفر دالة getter وصولًا إلى الأسماء البديلة في نسخة مصفوفة النموذج بدلًا من تكرار استدعاء الدالة `profileForm.get()` للحصول على كل نسخة. تمثل نسخة مصفوفة النموذج عددًا غير محدد من عناصر التحكم في مصفوفة. ومن المريح الوصول إلى عنصر التحكم عبر getter، ويسهل تكرار هذا الأسلوب مع عناصر تحكم إضافية. <br />
+<docs-step title="الوصول إلى الـ control `FormArray` {#access-the-formarray-control}">
+يوفر الـ getter وصولًا إلى الأسماء البديلة في نسخة الـ form array بدلًا من تكرار استدعاء الدالة `profileForm.get()` للحصول على كل نسخة. تمثل نسخة الـ form array عددًا غير محدد من الـ controls في مصفوفة. ومن المريح الوصول إلى الـ control عبر الـ getter، ويسهل تكرار هذا الأسلوب مع controls إضافية. <br />
 
-استخدم صيغة getter لإنشاء خاصية في الصنف باسم `aliases` تسترجع عنصر تحكم مصفوفة النموذج للأسماء البديلة من مجموعة النموذج الأب.
+استخدم صياغة (syntax) getter لإنشاء خاصية (property) في الصنف (class) باسم `aliases` تسترجع الـ control الخاص بالـ form array للأسماء البديلة من الـ form group الأب (parent).
 
 <docs-code header="profile-editor.component.ts (دالة getter للأسماء البديلة)" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.ts" region="aliases-getter"/>
 
-لأن عنصر التحكم المُرجَع من النوع `AbstractControl`، تحتاج إلى تقديم نوع صريح للوصول إلى صيغة دوال نسخة مصفوفة النموذج. عرّف دالة تُدرج ديناميكيًا عنصر تحكم لاسم بديل في مصفوفة النموذج للأسماء البديلة. تُدرج الدالة `FormArray.push()` عنصر التحكم كعنصر جديد في المصفوفة، ويمكنك أيضًا تمرير مصفوفة من عناصر التحكم إلى FormArray.push() لتسجيل عدة عناصر دفعة واحدة.
+لأن الـ control المُرجَع من النوع `AbstractControl`، تحتاج إلى تقديم نوع صريح للوصول إلى صياغة دوال (function) نسخة الـ form array. عرّف دالة تُدرج ديناميكيًا control لاسم بديل في الـ form array للأسماء البديلة. تُدرج الدالة `FormArray.push()` الـ control كعنصر جديد في المصفوفة، ويمكنك أيضًا تمرير مصفوفة من الـ controls إلى FormArray.push() لتسجيل عدة controls دفعة واحدة.
 
 <docs-code header="profile-editor.component.ts (إضافة اسم بديل)" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.ts" region="add-alias"/>
 
-في القالب، يُعرض كل عنصر تحكم في حقل إدخال منفصل.
+في الـ template، يُعرض كل control في حقل إدخال منفصل.
 
 </docs-step>
 
-<docs-step title="عرض مصفوفة النموذج في القالب {#display-the-form-array-in-the-template}">
+<docs-step title="عرض الـ form array في الـ template {#display-the-form-array-in-the-template}">
 
-لإرفاق الأسماء البديلة من نموذج البيانات، يجب أن تضيفها إلى القالب. على غرار المُدخل `formGroupName` الذي يوفره `FormGroupName`، يربط `formArrayName` نسخة مصفوفة النموذج بالقالب باستخدام `FormArrayName`.
+لإرفاق الأسماء البديلة من الـ form model، يجب أن تضيفها إلى الـ template. على غرار الـ input `formGroupName` الذي يوفره `FormGroupName`، يربط `formArrayName` نسخة الـ form array بالـ template باستخدام `FormArrayName`.
 
-أضف شيفرة HTML التالية إلى القالب بعد الوسم `<div>` الذي يغلق عنصر `formGroupName`.
+أضف شيفرة HTML التالية إلى الـ template بعد الوسم `<div>` الذي يغلق عنصر `formGroupName`.
 
-<docs-code header="profile-editor.component.html (قالب مصفوفة النموذج للأسماء البديلة)" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.html" region="formarrayname"/>
+<docs-code header="profile-editor.component.html (template الـ form array للأسماء البديلة)" path="adev/src/content/examples/reactive-forms/src/app/profile-editor/profile-editor.component.html" region="formarrayname"/>
 
-تمر كتلة `@for` على كل نسخة من عناصر التحكم التي توفرها نسخة مصفوفة النموذج للأسماء البديلة. ولأن عناصر مصفوفة النموذج غير مسماة، فإنك تُسند الفهرس إلى المتغير `i` وتمرره إلى كل عنصر تحكم لربطه بالمُدخل `formControlName`.
+تمر كتلة `@for` على كل نسخة من الـ form controls التي توفرها نسخة الـ form array للأسماء البديلة. ولأن عناصر (element) الـ form array غير مسماة، فإنك تُسند الفهرس إلى المتغير `i` وتمرره إلى كل control لربطه بالـ input `formControlName`.
 
-في كل مرة تُضاف فيها نسخة اسم بديل جديدة، تزوَّد نسخة مصفوفة النموذج الجديدة بعنصر التحكم الخاص بها بحسب الفهرس. وهذا يتيح لك تتبع كل عنصر تحكم على حدة عند حساب حالة عنصر التحكم الجذر وقيمته.
+في كل مرة تُضاف فيها نسخة اسم بديل جديدة، تزوَّد نسخة الـ form array الجديدة بالـ control الخاص بها بحسب الفهرس. وهذا يتيح لك تتبع كل control على حدة عند حساب حالة الـ root control وقيمته.
 
-NOTE: في التطبيقات التي لا تستخدم Zone (zoneless)، لا يؤدي تعديل نموذج بيانات النماذج التفاعلية (مثل استدعاء `FormArray.push()`) إلى جدولة كشف التغييرات للمكوّن تلقائيًا. فإذا كان قالبك يعتمد على تغييرات في بنية نموذج البيانات مثل `aliases.controls`، فتأكد من أن المكوّن يُعلم Angular بتشغيل كشف التغييرات، مثلًا بربط كائن قابل للمراقبة خاص بالنماذج مع `ChangeDetectorRef.markForCheck()`:
+NOTE: في تطبيقات zoneless، لا يؤدي تعديل نموذج بيانات الـ reactive forms نفسه (mutation) (مثل استدعاء `FormArray.push()`) إلى جدولة الـ change detection للـ component تلقائيًا. فإذا كان الـ template يعتمد على تغييرات في بنية نموذج البيانات مثل `aliases.controls`، فتأكد من أن الـ component يُعلم Angular بتشغيل الـ change detection، مثلًا بربط observable خاص بالنماذج مع `ChangeDetectorRef.markForCheck()`:
 
 ```ts
 import {ChangeDetectorRef, Component, inject} from '@angular/core';
@@ -401,10 +401,10 @@ export class ProfileEditor {
 
 </docs-step>
 
-### استخدام `FormArrayDirective` لمصفوفات النموذج في المستوى الأعلى {#using-formarraydirective-for-top-level-form-arrays}
+### استخدام `FormArrayDirective` للـ form arrays في المستوى الأعلى {#using-formarraydirective-for-top-level-form-arrays}
 
 يمكنك ربط `FormArray` مباشرة بعنصر `<form>` باستخدام `FormArrayDirective`.  
-يفيد هذا عندما لا يستخدم النموذج `FormGroup` في المستوى الأعلى، وتمثل المصفوفة نفسها نموذج البيانات الكامل.
+يفيد هذا عندما لا يستخدم النموذج `FormGroup` في المستوى الأعلى، وتمثل المصفوفة (array) نفسها الـ form model الكامل.
 
 ```angular-ts
 import {Component} from '@angular/core';
@@ -430,25 +430,25 @@ export class FormArrayExampleComponent {
 
 <docs-step title="إضافة اسم بديل {#add-an-alias}">
 
-في البداية، يحتوي النموذج على حقل `Alias` واحد. لإضافة حقل آخر، انقر على الزر **Add Alias**. ويمكنك أيضًا التحقق من مصفوفة الأسماء البديلة التي يبلّغ عنها نموذج البيانات المعروض عبر `Form Value` في أسفل القالب. وبدلًا من نسخة عنصر تحكم لكل اسم بديل، يمكنك تركيب نسخة أخرى من مجموعة نموذج بحقول إضافية. وعملية تعريف عنصر تحكم لكل عنصر هي نفسها.
+في البداية، يحتوي النموذج على حقل `Alias` واحد. لإضافة حقل آخر، انقر على الزر **Add Alias**. ويمكنك أيضًا التحقق (validation) من مصفوفة الأسماء البديلة التي يبلّغ عنها الـ form model المعروض عبر `Form Value` في أسفل الـ template. وبدلًا من نسخة form control لكل اسم بديل، يمكنك تركيب نسخة form group أخرى بحقول إضافية. وعملية تعريف control لكل عنصر هي نفسها.
 </docs-step>
 
 </docs-workflow>
 
-## أحداث تغيّر حالة عنصر التحكم الموحدة {#unified-control-state-change-events}
+## أحداث تغيّر حالة الـ control الموحدة {#unified-control-state-change-events}
 
-تتيح جميع عناصر التحكم في النماذج تدفقًا موحدًا واحدًا من **أحداث تغيّر حالة عنصر التحكم** عبر الكائن القابل للمراقبة `events` في `AbstractControl` (أي `FormControl` و`FormGroup` و`FormArray` و`FormRecord`).
-يتيح لك هذا التدفق الموحد الاستجابة لتغييرات حالة **القيمة (value)** و**الحالة (status)** و**عدم التعديل (pristine)** و**اللمس (touched)** و**إعادة التعيين (reset)**، وكذلك **الإجراءات على مستوى النموذج** مثل **الإرسال (submit)**، مما يسمح لك بمعالجة كل التحديثات باشتراك واحد بدلًا من ربط عدة كائنات قابلة للمراقبة.
+تتيح جميع الـ form controls stream موحدًا واحدًا من **أحداث (event) تغيّر حالة (state) الـ control** عبر الـ observable `events` في `AbstractControl` (أي `FormControl` و`FormGroup` و`FormArray` و`FormRecord`).
+يتيح لك هذا الـ stream الموحد الاستجابة لتغييرات **القيمة (value)** و**الحالة (status)** و**عدم التعديل (pristine)** و**اللمس (touched)** و**إعادة التعيين (reset)**، وكذلك **الإجراءات على مستوى النموذج** مثل **الإرسال (submit)**، مما يسمح لك بمعالجة كل التحديثات بـ subscription واحد بدلًا من ربط عدة observables.
 
 ### أنواع الأحداث {#event-types}
 
-كل عنصر يُصدره `events` هو نسخة من صنف حدث محدد:
+كل عنصر يُصدره `events` هو نسخة من صنف (class) حدث (event) محدد:
 
-- **`ValueChangeEvent`** — عندما تتغير **قيمة** عنصر التحكم.
-- **`StatusChangeEvent`** — عندما تتحدث **حالة التحقق** لعنصر التحكم إلى إحدى قيم `FormControlStatus` (وهي `VALID` أو `INVALID` أو `PENDING` أو `DISABLED`).
-- **`PristineChangeEvent`** — عندما تتغير حالة **pristine/dirty** (غير المعدّل/المعدّل) لعنصر التحكم.
-- **`TouchedChangeEvent`** — عندما تتغير حالة **touched/untouched** (الملموس/غير الملموس) لعنصر التحكم.
-- **`FormResetEvent`** — عند إعادة تعيين عنصر تحكم أو نموذج، سواء عبر واجهة `reset()` أو بإجراء أصلي (native).
+- **`ValueChangeEvent`** — عندما تتغير **قيمة** الـ control.
+- **`StatusChangeEvent`** — عندما تتحدث **حالة التحقق (validation)** للـ control إلى إحدى قيم `FormControlStatus` (وهي `VALID` أو `INVALID` أو `PENDING` أو `DISABLED`).
+- **`PristineChangeEvent`** — عندما تتغير حالة (state) **pristine/dirty** (غير المعدّل/المعدّل) للـ control.
+- **`TouchedChangeEvent`** — عندما تتغير حالة **touched/untouched** (الملموس/غير الملموس) للـ control.
+- **`FormResetEvent`** — عند إعادة تعيين control أو نموذج، سواء عبر الـ API `reset()` أو بإجراء أصلي (native).
 - **`FormSubmittedEvent`** — عند إرسال النموذج.
 
 ترث كل أصناف الأحداث من `ControlEvent` وتتضمن مرجع `source` إلى `AbstractControl` الذي صدر عنه التغيير، وهذا مفيد في النماذج الكبيرة.
@@ -505,7 +505,7 @@ export class UnifiedEventsBasicComponent {
 
 ### تصفية أحداث محددة {#filtering-specific-events}
 
-يُفضَّل استخدام معاملات RxJS عندما لا تحتاج إلا إلى مجموعة فرعية من أنواع الأحداث.
+يُفضَّل استخدام الـ operators الخاصة بـ RxJS عندما لا تحتاج إلا إلى مجموعة فرعية من أنواع (type) الأحداث (event).
 
 ```ts
 import {filter} from 'rxjs/operators';
@@ -516,7 +516,7 @@ control.events
   .subscribe((e) => console.log('Status:', e.status));
 ```
 
-### التوحيد بين عدة اشتراكات {#unifying-from-multiple-subscriptions}
+### التوحيد بين عدة subscriptions {#unifying-from-multiple-subscriptions}
 
 **قبل**
 
@@ -536,13 +536,13 @@ control.events.subscribe((e) => {
 });
 ```
 
-NOTE: عند تغيّر القيمة، يحدث الإصدار مباشرة بعد تحديث قيمة عنصر التحكم هذا. أما قيمة عنصر التحكم الأب (مثلًا إذا كان FormControl هذا جزءًا من FormGroup) فتُحدَّث لاحقًا، لذا فإن الوصول إلى قيمة عنصر التحكم الأب (باستخدام الخاصية `value`) من دالة رد النداء لهذا الحدث قد يعطيك قيمة لم تُحدَّث بعد. اشترك بدلًا من ذلك في `events` الخاصة بعنصر التحكم الأب.
+NOTE: عند تغيّر القيمة، يحدث الإصدار مباشرة بعد تحديث قيمة هذا الـ control. أما قيمة الـ control الأب (parent) (مثلًا إذا كان FormControl هذا جزءًا من FormGroup) فتُحدَّث لاحقًا، لذا فإن الوصول إلى قيمة الـ control الأب (باستخدام الخاصية `value`) من الـ callback الخاص بهذا الحدث (event) قد يعطيك قيمة لم تُحدَّث بعد. اعمل subscribe بدلًا من ذلك في `events` الخاصة بالـ control الأب.
 
-## إدارة حالة عناصر التحكم في النموذج {#managing-form-control-state}
+## إدارة حالة الـ form control {#managing-form-control-state}
 
-تتتبع النماذج التفاعلية حالة عنصر التحكم عبر **touched/untouched** و**pristine/dirty**. يحدّث Angular هذه الحالات تلقائيًا أثناء التفاعلات مع DOM، لكن يمكنك أيضًا إدارتها برمجيًا.
+تتتبع الـ reactive forms حالة (state) الـ control عبر **touched/untouched** و**pristine/dirty**. يحدّث Angular هذه الحالات تلقائيًا أثناء التفاعلات مع الـ DOM، لكن يمكنك أيضًا إدارتها برمجيًا.
 
-**[`markAsTouched`](api/forms/FormControl#markAsTouched)** — تضع علامة «ملموس» (touched) على عنصر تحكم أو نموذج عند وقوع أحداث التركيز وفقدانه التي لا تغيّر القيمة. وتنتقل العلامة إلى عناصر التحكم الآباء افتراضيًا.
+**[`markAsTouched`](api/forms/FormControl#markAsTouched)** — تضع علامة «ملموس» (touched) على control أو نموذج عند وقوع أحداث (event) التركيز وفقدانه التي لا تغيّر القيمة. وتنتقل العلامة إلى الـ controls الآباء (parent) افتراضيًا.
 
 ```ts
 // Show validation errors after user leaves a field
@@ -552,7 +552,7 @@ onEmailBlur() {
 }
 ```
 
-**[`markAsUntouched`](api/forms/FormControl#markAsUntouched)** — تضع علامة «غير ملموس» (untouched) على عنصر تحكم أو نموذج. وتنتقل إلى جميع عناصر التحكم الأبناء، وتعيد حساب حالة اللمس لجميع عناصر التحكم الآباء.
+**[`markAsUntouched`](api/forms/FormControl#markAsUntouched)** — تضع علامة «غير ملموس» (untouched) على control أو نموذج. وتنتقل إلى جميع الـ controls الأبناء (child)، وتعيد حساب حالة اللمس لجميع الـ controls الآباء.
 
 ```ts
 // Reset form state after successful submission
@@ -562,7 +562,7 @@ onSubmitSuccess() {
 }
 ```
 
-**[`markAsDirty`](api/forms/FormControl#markAsDirty)** — تضع علامة «معدَّل» (dirty) على عنصر تحكم أو نموذج، أي أن القيمة قد تغيرت. وتنتقل إلى عناصر التحكم الآباء افتراضيًا.
+**[`markAsDirty`](api/forms/FormControl#markAsDirty)** — تضع علامة «معدَّل» (dirty) على control أو نموذج، أي أن القيمة قد تغيرت. وتنتقل إلى الـ controls الآباء افتراضيًا.
 
 ```ts
 // Mark programmatically changed values as modified
@@ -573,7 +573,7 @@ autofillAddress() {
 }
 ```
 
-**[`markAsPristine`](api/forms/FormControl#markAsPristine)** — تضع علامة «غير معدَّل» (pristine) على عنصر تحكم أو نموذج. وتضع العلامة نفسها على جميع عناصر التحكم الأبناء، وتعيد حساب حالة عدم التعديل لجميع عناصر التحكم الآباء.
+**[`markAsPristine`](api/forms/FormControl#markAsPristine)** — تضع علامة «غير معدَّل» (pristine) على control أو نموذج. وتضع العلامة نفسها على جميع الـ controls الأبناء، وتعيد حساب حالة عدم التعديل لجميع الـ controls الآباء.
 
 ```ts
 // Reset pristine state after saving to track new changes
@@ -584,7 +584,7 @@ saveForm() {
 }
 ```
 
-**[`markAllAsDirty`](api/forms/FormControl#markAllAsDirty)** — تضع علامة «معدَّل» على عنصر التحكم أو النموذج وجميع عناصر التحكم المتفرعة منه.
+**[`markAllAsDirty`](api/forms/FormControl#markAllAsDirty)** — تضع علامة «معدَّل» على الـ control أو النموذج وجميع الـ controls المتفرعة منه.
 
 ```ts
 // Mark imported data as dirty
@@ -594,7 +594,7 @@ loadData(data: FormData) {
 }
 ```
 
-**[`markAllAsTouched`](api/forms/FormControl#markAllAsTouched)** — تضع علامة «ملموس» على عنصر التحكم أو النموذج وجميع عناصر التحكم المتفرعة منه. وهي مفيدة لعرض أخطاء التحقق في النموذج كله.
+**[`markAllAsTouched`](api/forms/FormControl#markAllAsTouched)** — تضع علامة «ملموس» على الـ control أو النموذج وجميع الـ controls المتفرعة منه. وهي مفيدة لعرض أخطاء التحقق (validation) في النموذج كله.
 
 ```ts
 // Show all validation errors before submission
@@ -609,11 +609,11 @@ onSubmit() {
 
 ## التحكم في إصدار الأحداث وانتشارها {#controlling-event-emission-and-propagation}
 
-عند تحديث عناصر التحكم برمجيًا، يكون لديك تحكم دقيق في كيفية انتشار التغييرات عبر التسلسل الهرمي للنموذج، وفي ما إذا كانت الأحداث ستصدر.
+عند تحديث الـ form controls برمجيًا، يكون لديك تحكم دقيق في كيفية انتشار التغييرات عبر التسلسل الهرمي للنموذج، وفي ما إذا كانت الأحداث (event) ستصدر.
 
 ### فهم إصدار الأحداث {#understanding-event-emission}
 
-افتراضيًا تكون `emitEvent: true`، فيُصدر أي تغيير في عنصر التحكم أحداثًا عبر الكائنين القابلين للمراقبة `valueChanges` و`statusChanges`. أما تعيين `emitEvent: false` فيمنع هذا الإصدار، وهو مفيد عند تعيين القيم برمجيًا دون تشغيل سلوك تفاعلي كالحفظ التلقائي، أو لتجنب التحديثات الدائرية بين عناصر التحكم، أو لإجراء تحديثات جماعية لا ينبغي أن تصدر فيها الأحداث إلا مرة واحدة في النهاية.
+افتراضيًا تكون `emitEvent: true`، فيُصدر أي تغيير في الـ control أحداثًا (event) عبر الـ observables `valueChanges` و`statusChanges`. أما تعيين `emitEvent: false` فيمنع هذا الإصدار، وهو مفيد عند تعيين القيم برمجيًا دون تشغيل سلوك تفاعلي (reactive) كالحفظ التلقائي، أو لتجنب التحديثات الدائرية بين الـ controls، أو لإجراء تحديثات جماعية لا ينبغي أن تصدر فيها الأحداث إلا مرة واحدة في النهاية.
 
 ```ts
 @Component({/* ... */})
@@ -639,7 +639,7 @@ export class BlogPostEditor {
 
 ### فهم التحكم في الانتشار {#understanding-propagation-control}
 
-افتراضيًا تكون `onlySelf: false`، فتنتقل التحديثات إلى عناصر التحكم الآباء، ويُعاد حساب قيمها وحالة التحقق فيها. أما تعيين `onlySelf: true` فيحصر التحديث في عنصر التحكم الحالي، ويمنع إشعار العناصر الآباء. وهذا مفيد في العمليات الدفعية التي تريد فيها تشغيل تحديث الأب يدويًا مرة واحدة.
+افتراضيًا تكون `onlySelf: false`، فتنتقل التحديثات إلى الـ controls الآباء (parent)، ويُعاد حساب قيمها وحالة التحقق (validation) فيها. أما تعيين `onlySelf: true` فيحصر التحديث في الـ control الحالي، ويمنع إشعار الـ controls الآباء. وهذا مفيد في العمليات الدفعية التي تريد فيها تشغيل تحديث الأب يدويًا مرة واحدة.
 
 ```ts
 updatePostalCodeValidator(country: string) {
@@ -654,20 +654,20 @@ updatePostalCodeValidator(country: string) {
 }
 ```
 
-HELPFUL: لإدارة المدققات ديناميكيًا أثناء وقت التشغيل، راجع قسم [إدارة المدققات ديناميكيًا في النماذج التفاعلية](guide/forms/form-validation#managing-validators-dynamically-in-reactive-forms) في دليل التحقق من النماذج.
+HELPFUL: لإدارة الـ validators ديناميكيًا أثناء وقت التشغيل (runtime)، راجع قسم [إدارة الـ validators ديناميكيًا في الـ reactive forms](guide/forms/form-validation#managing-validators-dynamically-in-reactive-forms) في دليل التحقق من النماذج.
 
-## دوال مساعدة لتضييق أنواع عناصر التحكم {#utility-functions-for-narrowing-form-control-types}
+## دوال مساعدة لتضييق أنواع الـ form controls {#utility-functions-for-narrowing-form-control-types}
 
-يوفر Angular أربع دوال مساعدة تساعد على تحديد النوع الفعلي لـ `AbstractControl`. تعمل هذه الدوال بوصفها **حراس أنواع (type guards)**، وتضيّق نوع عنصر التحكم عندما تُرجع `true`، مما يتيح لك الوصول بأمان إلى الخصائص الخاصة بالنوع الفرعي داخل الكتلة نفسها.
+يوفر Angular أربع دوال (function) مساعدة تساعد على تحديد النوع (type) الفعلي لـ `AbstractControl`. تعمل هذه الدوال بوصفها **حراس أنواع (type guard)**، وتضيّق نوع الـ control عندما تُرجع `true`، مما يتيح لك الوصول بأمان إلى الخصائص (property) الخاصة بالنوع الفرعي داخل الكتلة نفسها.
 
-| الدالة المساعدة | التفاصيل                                             |
-| :-------------- | :--------------------------------------------------- |
-| `isFormControl` | تُرجع `true` عندما يكون عنصر التحكم من نوع `FormControl`. |
-| `isFormGroup`   | تُرجع `true` عندما يكون عنصر التحكم من نوع `FormGroup`    |
-| `isFormRecord`  | تُرجع `true` عندما يكون عنصر التحكم من نوع `FormRecord`   |
-| `isFormArray`   | تُرجع `true` عندما يكون عنصر التحكم من نوع `FormArray`    |
+| الدالة المساعدة | التفاصيل                                                      |
+| :-------------- | :------------------------------------------------------------ |
+| `isFormControl` | تُرجع `true` عندما يكون الـ control من نوع `FormControl`.     |
+| `isFormGroup`   | تُرجع `true` عندما يكون الـ control من نوع `FormGroup`        |
+| `isFormRecord`  | تُرجع `true` عندما يكون الـ control من نوع `FormRecord`       |
+| `isFormArray`   | تُرجع `true` عندما يكون الـ control من نوع `FormArray`        |
 
-تفيد هذه الأدوات المساعدة خصوصًا في **المدققات المخصصة**، حيث يستقبل توقيع الدالة `AbstractControl`، لكن المنطق مخصص لنوع محدد من عناصر التحكم.
+تفيد هذه الأدوات المساعدة خصوصًا في **الـ validators المخصصة**، حيث يستقبل توقيع الدالة `AbstractControl`، لكن المنطق مخصص لنوع محدد من الـ controls.
 
 ```ts
 import {AbstractControl, isFormArray} from '@angular/forms';
@@ -683,29 +683,29 @@ export function positiveValues(control: AbstractControl) {
 }
 ```
 
-## ملخص الواجهة البرمجية للنماذج التفاعلية {#reactive-forms-api-summary}
+## ملخص الـ API للـ reactive forms {#reactive-forms-api-summary}
 
-يسرد الجدول التالي الأصناف الأساسية والخدمات المستخدمة لإنشاء عناصر التحكم في النماذج التفاعلية وإدارتها.
-وللاطلاع على تفاصيل الصيغة كاملة، راجع توثيق مرجع API لـ [حزمة Forms](api#angular_forms 'مرجع API').
+يسرد الجدول التالي الأصناف (class) الأساسية والـ services المستخدمة لإنشاء الـ reactive form controls وإدارتها.
+وللاطلاع على تفاصيل الصياغة (syntax) كاملة، راجع توثيق مرجع الـ API لـ [Forms package](api#angular_forms 'مرجع الـ API').
 
 ### الأصناف {#classes}
 
-| الصنف             | التفاصيل                                                                                                                                                             |
-| :---------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `AbstractControl` | الصنف الأساسي المجرد لأصناف عناصر التحكم الفعلية `FormControl` و`FormGroup` و`FormArray`. يوفر السلوكيات والخصائص المشتركة بينها.                                      |
-| `FormControl`     | يدير قيمة عنصر تحكم فردي وحالة صلاحيته. ويقابل عنصر تحكم في نماذج HTML مثل `<input>` أو `<select>`.                                                                  |
-| `FormGroup`       | يدير قيمة مجموعة من نسخ `AbstractControl` وحالة صلاحيتها. وتشمل خصائص المجموعة عناصر التحكم الأبناء فيها. والنموذج في المستوى الأعلى في مكوّنك هو `FormGroup`. |
-| `FormArray`       | يدير قيمة مصفوفة من نسخ `AbstractControl` مفهرسة رقميًا وحالة صلاحيتها.                                                                                              |
-| `FormBuilder`     | خدمة قابلة للحقن توفر دوال مصنع لإنشاء نسخ عناصر التحكم.                                                                                                             |
-| `FormRecord`      | يتتبع قيمة مجموعة من نسخ `FormControl` وحالة صلاحيتها، ولكل منها نوع القيمة نفسه.                                                                                    |
+| الصنف             | التفاصيل                                                                                                                                                                              |
+| :---------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `AbstractControl` | الصنف الأساسي المجرد لأصناف الـ form controls الفعلية `FormControl` و`FormGroup` و`FormArray`. يوفر السلوكيات والخصائص المشتركة بينها.                                                  |
+| `FormControl`     | يدير قيمة form control فردي وحالة صلاحيته. ويقابل form control في نماذج HTML مثل `<input>` أو `<select>`.                                                                             |
+| `FormGroup`       | يدير قيمة مجموعة من نسخ `AbstractControl` وحالة صلاحيتها. وتشمل خصائص المجموعة الـ controls الأبناء (child) فيها. والنموذج في المستوى الأعلى في الـ component هو `FormGroup`.           |
+| `FormArray`       | يدير قيمة مصفوفة من نسخ `AbstractControl` مفهرسة رقميًا وحالة صلاحيتها.                                                                                                               |
+| `FormBuilder`     | injectable service يوفر دوال factory لإنشاء نسخ الـ controls.                                                                                                                         |
+| `FormRecord`      | يتتبع قيمة مجموعة من نسخ `FormControl` وحالة صلاحيتها، ولكل منها نوع القيمة نفسه.                                                                                                     |
 
-### الموجّهات {#directives}
+### الـ directives {#directives}
 
-| الموجّه                | التفاصيل                                                                     |
-| :--------------------- | :--------------------------------------------------------------------------- |
-| `FormControlDirective` | يزامن نسخة `FormControl` مستقلة مع عنصر تحكم في النموذج.                     |
-| `FormControlName`      | يزامن `FormControl` في نسخة `FormGroup` موجودة مع عنصر تحكم في النموذج بالاسم. |
-| `FormGroupDirective`   | يزامن نسخة `FormGroup` موجودة مع عنصر DOM.                                   |
-| `FormGroupName`        | يزامن نسخة `FormGroup` متداخلة مع عنصر DOM.                                  |
-| `FormArrayName`        | يزامن نسخة `FormArray` متداخلة مع عنصر DOM.                                  |
-| `FormArrayDirective`   | يزامن نسخة `FormArray` مستقلة مع عنصر DOM.                                   |
+| الـ directive          | التفاصيل                                                                          |
+| :--------------------- | :-------------------------------------------------------------------------------- |
+| `FormControlDirective` | يزامن نسخة `FormControl` من نوع standalone مع form control.                       |
+| `FormControlName`      | يزامن `FormControl` في نسخة `FormGroup` موجودة مع form control بالاسم.            |
+| `FormGroupDirective`   | يزامن نسخة `FormGroup` موجودة مع عنصر DOM.                                        |
+| `FormGroupName`        | يزامن نسخة `FormGroup` متداخلة (nested) مع عنصر DOM.                              |
+| `FormArrayName`        | يزامن نسخة `FormArray` متداخلة مع عنصر DOM.                                       |
+| `FormArrayDirective`   | يزامن نسخة `FormArray` من نوع standalone مع عنصر DOM.                             |

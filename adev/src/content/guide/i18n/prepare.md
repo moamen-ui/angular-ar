@@ -1,23 +1,23 @@
-# إعداد المكوّن للترجمة
+# إعداد الـ component للترجمة
 
 لإعداد مشروعك للترجمة، نفّذ الإجراءات التالية.
 
-- استخدم السمة `i18n` لتعليم النص في قوالب المكوّنات
-- استخدم السمة `i18n-` لتعليم السلاسل النصية في السمات داخل قوالب المكوّنات
-- استخدم سلسلة الرسالة الموسومة `$localize` لتعليم السلاسل النصية في شيفرة المكوّن
+- استخدم السمة `i18n` لتعليم النص في الـ component templates
+- استخدم السمة `i18n-` لتعليم السلاسل النصية (string) في السمات (attribute) داخل الـ component templates
+- استخدم سلسلة الرسالة الموسومة `$localize` لتعليم السلاسل النصية في شيفرة الـ component
 
-## تعليم النص في قالب المكوّن {#mark-text-in-component-template}
+## تعليم النص في الـ component template {#mark-text-in-component-template}
 
-في قالب المكوّن (component)، تكون بيانات i18n الوصفية (metadata) هي قيمة السمة `i18n`.
+في الـ component template، يكون الـ i18n metadata هو قيمة السمة `i18n`.
 
 ```html
 <element i18n="{i18n_metadata}">{string_to_translate}</element>
 ```
 
-استخدم السمة `i18n` لتعليم رسالة نصية ثابتة في قوالب (templates) مكوّناتك كي تُترجم.
-ضعها على كل وسم عنصر يحتوي على نص ثابت تريد ترجمته.
+استخدم السمة `i18n` لتعليم رسالة نصية ثابتة (static) في الـ component templates كي تُترجم.
+ضعها على كل وسم عنصر (element) يحتوي على نص ثابت تريد ترجمته.
 
-HELPFUL: السمة `i18n` سمة مخصصة تتعرف عليها أدوات Angular ومصرِّفاتها (compilers).
+HELPFUL: السمة `i18n` سمة (attribute) مخصصة تتعرف عليها أدوات Angular ومصرِّفاتها (compiler).
 
 ### مثال `i18n` {#i18n-example}
 
@@ -31,7 +31,7 @@ HELPFUL: السمة `i18n` سمة مخصصة تتعرف عليها أدوات An
 
 ### استخدام عبارة شرطية مع `i18n` {#using-conditional-statement-with-i18n}
 
-سيعرض وسم `<div>` التالي النص المترجم ضمن `div` و`aria-label` بناءً على حالة التبديل
+سيعرض وسم `<div>` التالي النص المترجم ضمن `div` و`aria-label` بناءً على حالة (state) التبديل
 
 <docs-code-multifile>
     <docs-code header="app.component.html" path="adev/src/content/examples/i18n/src/app/app.component.html"  region="i18n-conditional"/>
@@ -42,15 +42,15 @@ HELPFUL: السمة `i18n` سمة مخصصة تتعرف عليها أدوات An
 
 استخدم العنصر `<ng-container>` لربط سلوك ترجمة بنص محدد دون تغيير طريقة عرض النص.
 
-HELPFUL: ينشئ كل عنصر HTML عنصر DOM جديدًا.
+HELPFUL: ينشئ كل عنصر HTML (element) عنصر DOM جديدًا.
 لتجنب إنشاء عنصر DOM جديد، غلّف النص في عنصر `<ng-container>`.
 يبيّن المثال التالي العنصر `<ng-container>` وقد تحوّل إلى تعليق HTML لا يُعرض.
 
 <docs-code path="adev/src/content/examples/i18n/src/app/app.component.html" region="i18n-ng-container"/>
 
-### تسمية العنصر النائب للاستيفاء النصي {#name-the-interpolation-placeholder}
+### تسمية الـ interpolation placeholder {#name-the-interpolation-placeholder}
 
-يولّد Angular افتراضيًا اسمًا لعنصر نائب (placeholder) لكل استيفاء نصي (interpolation) في الرسالة المترجمة. ولمنحه اسمًا ذا معنى يساعد المترجمين على فهم السياق، أضف تعليق `//i18n(ph="name")` داخل الاستيفاء النصي.
+يولّد Angular افتراضيًا اسمًا لـ placeholder لكل interpolation في الرسالة المترجمة. ولمنحه اسمًا ذا معنى يساعد المترجمين على فهم السياق، أضف تعليق `//i18n(ph="name")` داخل الـ interpolation.
 
 ```html
 <element i18n>{{ expression //i18n(ph="placeholder_name") }}</element>
@@ -62,7 +62,7 @@ HELPFUL: ينشئ كل عنصر HTML عنصر DOM جديدًا.
 <p i18n>Hello, {{ username //i18n(ph="name") }}!</p>
 ```
 
-وهذا يقابل في القالب تسمية عنصر نائب في شيفرة المكوّن باستخدام [`$localize`][ApiLocalizeInitLocalize]:
+وهذا يقابل في الـ template تسمية placeholder في شيفرة الـ component باستخدام [`$localize`][ApiLocalizeInitLocalize]:
 
 ```ts
 $localize`Hello, ${username}:name:!`;
@@ -70,16 +70,16 @@ $localize`Hello, ${username}:name:!`;
 
 ## تعليم سمات العناصر للترجمة {#mark-element-attributes-for-translations}
 
-في قالب المكوّن، تكون بيانات i18n الوصفية هي قيمة السمة `i18n-{attribute_name}`.
+في الـ component template، يكون الـ i18n metadata هو قيمة السمة `i18n-{attribute_name}`.
 
 ```html
 <element i18n-{attribute_name}="{i18n_metadata}" {attribute_name}="{attribute_value}" />
 ```
 
-تتضمن سمات عناصر HTML نصًا ينبغي ترجمته مع بقية النص المعروض في قالب المكوّن.
+تتضمن سمات (attribute) عناصر (element) HTML نصًا ينبغي ترجمته مع بقية النص المعروض في الـ component template.
 
 استخدم `i18n-{attribute_name}` مع أي سمة في أي عنصر، واستبدل `{attribute_name}` باسم السمة.
-استخدم الصياغة التالية لتعيين معنى ووصف ومعرّف مخصص.
+استخدم الصياغة (syntax) التالية لتعيين معنى ووصف ومعرّف مخصص.
 
 ```html
 i18n-{attribute_name}="{meaning}|{description}@@{id}"
@@ -92,7 +92,7 @@ i18n-{attribute_name}="{meaning}|{description}@@{id}"
 
 <docs-code header="app.component.html" path="adev/src/content/examples/i18n/doc-files/app.component.html" region="i18n-title"/>
 
-لتعليم سمة العنوان للترجمة، نفّذ الإجراء التالي.
+لتعليم سمة (attribute) العنوان للترجمة، نفّذ الإجراء التالي.
 
 أضف السمة `i18n-title`
 
@@ -100,31 +100,31 @@ i18n-{attribute_name}="{meaning}|{description}@@{id}"
 
 <docs-code header="app.component.html" path="adev/src/content/examples/i18n/src/app/app.component.html" region="i18n-title-translate"/>
 
-## تعليم النص في شيفرة المكوّن {#mark-text-in-component-code}
+## تعليم النص في شيفرة الـ component {#mark-text-in-component-code}
 
-في شيفرة المكوّن، يُحاط النص المصدر للترجمة وبياناته الوصفية بعلامتي الاقتباس المائلة (backtick) \(<code>&#96;</code>\).
+في شيفرة الـ component، يُحاط النص المصدر للترجمة والـ metadata الخاص به بعلامتي الاقتباس المائلة (backtick) \(<code>&#96;</code>\).
 
-استخدم سلسلة الرسالة الموسومة [`$localize`][ApiLocalizeInitLocalize] لتعليم سلسلة نصية في شيفرتك كي تُترجم.
+استخدم سلسلة الرسالة الموسومة [`$localize`][ApiLocalizeInitLocalize] لتعليم سلسلة نصية (string) في شيفرتك كي تُترجم.
 
 ```ts
 $localize`string_to_translate`;
 ```
 
-تُحاط بيانات i18n الوصفية بنقطتين رأسيتين \(`:`\) وتسبق النص المصدر للترجمة.
+يُحاط الـ i18n metadata بنقطتين رأسيتين \(`:`\) ويسبق النص المصدر للترجمة.
 
 ```ts
 $localize`:{i18n_metadata}:string_to_translate`;
 ```
 
-### تضمين نص مستوفى {#include-interpolated-text}
+### تضمين نص يحتوي على interpolation {#include-interpolated-text}
 
-ضمّن [الاستيفاءات النصية](guide/templates/binding#render-dynamic-text-with-text-interpolation) في سلسلة رسالة موسومة بـ [`$localize`][ApiLocalizeInitLocalize].
+ضمّن [الـ interpolations](guide/templates/binding#render-dynamic-text-with-text-interpolation) في سلسلة رسالة موسومة بـ [`$localize`][ApiLocalizeInitLocalize].
 
 ```ts
 $localize`string_to_translate ${variable_name}`;
 ```
 
-### تسمية العنصر النائب للاستيفاء النصي {#name-the-interpolation-placeholder-in-code}
+### تسمية الـ interpolation placeholder {#name-the-interpolation-placeholder-in-code}
 
 ```ts
 $localize`string_to_translate ${variable_name}:placeholder_name:`;
@@ -136,15 +136,15 @@ $localize`string_to_translate ${variable_name}:placeholder_name:`;
 return this.show ? $localize`Show Tabs` : $localize`Hide tabs`;
 ```
 
-## بيانات i18n الوصفية للترجمة {#i18n-metadata-for-translation}
+## الـ i18n metadata للترجمة {#i18n-metadata-for-translation}
 
 ```html
 {meaning}|{description}@@{custom_id}
 ```
 
-توفر المعاملات التالية سياقًا ومعلومات إضافية لتقليل الالتباس لدى المترجم.
+توفر المعاملات (parameter) التالية سياقًا ومعلومات إضافية لتقليل الالتباس لدى المترجم.
 
-| معامل البيانات الوصفية | التفاصيل                                  |
+| معامل الـ metadata     | التفاصيل                                  |
 | :--------------------- | :---------------------------------------- |
 | المعرّف المخصص         | توفير معرّف مخصص                          |
 | الوصف                  | توفير معلومات أو سياق إضافي               |
@@ -189,12 +189,12 @@ $localize`:site header|An introduction header for this sample:Hello i18n!`;
 
 <docs-callout title="كيف تتحكم المعاني في استخراج النص ودمجه">
 
-تولّد أداة الاستخراج في Angular قيدًا لوحدة ترجمة (translation unit) لكل سمة `i18n` في القالب.
+تولّد أداة الاستخراج في Angular قيدًا لوحدة ترجمة (translation unit) لكل سمة `i18n` في الـ template.
 وتعيّن أداة الاستخراج في Angular لكل وحدة ترجمة معرّفًا فريدًا بناءً على نصها المصدر و _معناها_. أما _الوصف_ فلا يؤثر في المعرّف.
 
 HELPFUL: لمزيد من المعلومات عن أداة الاستخراج في Angular، راجع [العمل مع ملفات الترجمة](guide/i18n/translation-files).
 
-تُستخرج عناصر النص المتطابقة ذات _المعاني_ المختلفة بمعرّفات مختلفة.
+تُستخرج عناصر (element) النص المتطابقة ذات _المعاني_ المختلفة بمعرّفات مختلفة.
 على سبيل المثال، إذا استُخدمت كلمة "right" بالتعريفين التاليين في موضعين مختلفين، فإنها تُترجم بطريقتين مختلفتين وتُدمج مجددًا في التطبيق بوصفها قيود ترجمة مختلفة.
 
 - `correct` كما في "you are right"
@@ -211,14 +211,14 @@ HELPFUL: لمزيد من المعلومات عن أداة الاستخراج ف�
 
 ## تعبيرات ICU {#icu-expressions}
 
-تساعدك تعبيرات ICU على تعليم نص بديل في قوالب المكوّنات لتلبية شروط معينة.
-يتضمن تعبير ICU خاصية في المكوّن، وعبارة ICU، وعبارات الحالات محاطةً بقوس معقوف مفتوح \(`{`\) وقوس معقوف مغلق \(`}`\).
+تساعدك تعبيرات (expression) ICU على تعليم نص بديل في الـ component templates لتلبية شروط معينة.
+يتضمن تعبير ICU خاصية (property) في الـ component، وعبارة ICU، وعبارات (statement) الحالات محاطةً بقوس معقوف مفتوح \(`{`\) وقوس معقوف مغلق \(`}`\).
 
 ```html
 { component_property, icu_clause, case_statements }
 ```
 
-تحدد خاصية المكوّن المتغير.
+تحدد خاصية الـ component المتغير (variable).
 وتحدد عبارة ICU نوع النص الشرطي.
 
 | عبارة ICU                                                            | التفاصيل                                                        |
@@ -226,7 +226,7 @@ HELPFUL: لمزيد من المعلومات عن أداة الاستخراج ف�
 | [`plural`][GuideI18nCommonPrepareMarkPlurals]                        | تعليم استخدام صيغ الجمع العددية                                 |
 | [`select`][GuideI18nCommonPrepareMarkAlternatesAndNestedExpressions] | تعليم خيارات النص البديل بناءً على قيم السلاسل النصية التي تحددها |
 
-لتبسيط الترجمة، استخدم عبارات المكوّنات الدولية لـ Unicode (International Components for Unicode) \(عبارات ICU\) مع التعبيرات النمطية.
+لتبسيط الترجمة، استخدم عبارات International Components for Unicode \(عبارات ICU\) مع التعبيرات النمطية.
 
 HELPFUL: تلتزم عبارات ICU بـ [تنسيق رسائل ICU][GithubUnicodeOrgIcuUserguideFormatParseMessages] المحدد في [قواعد صيغ الجمع في CLDR][UnicodeCldrIndexCldrSpecPluralRules].
 
@@ -234,7 +234,7 @@ HELPFUL: تلتزم عبارات ICU بـ [تنسيق رسائل ICU][GithubUnic
 
 للغات المختلفة قواعد جمع مختلفة تزيد من صعوبة الترجمة.
 ولأن اللغات المحلية (locales) الأخرى تعبّر عن العدد بطرق مختلفة، فقد تحتاج إلى تعيين فئات جمع لا تتوافق مع الإنجليزية.
-استخدم العبارة `plural` لتعليم التعبيرات التي قد لا يكون لها معنى إذا تُرجمت كلمة بكلمة.
+استخدم العبارة `plural` لتعليم التعبيرات (expression) التي قد لا يكون لها معنى إذا تُرجمت كلمة بكلمة.
 
 ```html
 { component_property, plural, pluralization_categories }
@@ -303,7 +303,7 @@ updated just now
 updated one minute ago
 ```
 
-استخدم ترميز HTML و[الاستيفاءات النصية](guide/templates/binding#render-dynamic-text-with-text-interpolation).
+استخدم ترميز HTML و[الـ interpolations](guide/templates/binding#render-dynamic-text-with-text-interpolation).
 يبيّن مثال الشيفرة التالي كيفية استخدام العبارة `plural` للتعبير عن الحالات الثلاث السابقة في عنصر `<span>`.
 
 <docs-code header="app.component.html" path="adev/src/content/examples/i18n/src/app/app.component.html" region="i18n-plural"/>
@@ -312,23 +312,23 @@ updated one minute ago
 
 | المعاملات                         | التفاصيل                                                                                                  |
 | :-------------------------------- | :-------------------------------------------------------------------------------------------------------- |
-| `minutes`                         | يحدد المعامل الأول أن خاصية المكوّن هي `minutes`، وهي تحدد عدد الدقائق.                                   |
+| `minutes`                         | يحدد المعامل الأول أن خاصية الـ component هي `minutes`، وهي تحدد عدد الدقائق.                                   |
 | `plural`                          | يحدد المعامل الثاني أن عبارة ICU هي `plural`.                                                             |
 | `=0 {just now}`                   | عندما يكون عدد الدقائق صفرًا، تكون فئة الجمع `=0`. والقيمة هي `just now`.                                 |
 | `=1 {one minute}`                 | عندما تكون الدقيقة واحدة، تكون فئة الجمع `=1`. والقيمة هي `one minute`.                                   |
 | `other {{{minutes}} minutes ago}` | لأي عدد لا يتطابق مع غيره، تكون فئة الجمع الافتراضية `other`. والقيمة هي `{{minutes}} minutes ago`.       |
 
-`{{minutes}}` هو [استيفاء نصي](guide/templates/binding#render-dynamic-text-with-text-interpolation).
+`{{minutes}}` هو [interpolation](guide/templates/binding#render-dynamic-text-with-text-interpolation).
 
 ### تعليم البدائل والتعبيرات المتداخلة {#mark-alternates-and-nested-expressions}
 
-تعلّم العبارة `select` خيارات النص البديل بناءً على قيم السلاسل النصية التي تحددها.
+تعلّم العبارة `select` خيارات النص البديل بناءً على قيم السلاسل النصية (string) التي تحددها.
 
 ```html
 { component_property, select, selection_categories }
 ```
 
-ترجم جميع البدائل لعرض النص البديل بناءً على قيمة متغير.
+ترجم جميع البدائل لعرض النص البديل بناءً على قيمة متغير (variable).
 
 بعد فئة الاختيار، أدخل النص \(بالإنجليزية\) محاطًا بقوس معقوف مفتوح \(`{`\) وقوس معقوف مغلق \(`}`\).
 
@@ -354,7 +354,7 @@ other { default_value }
 The author is other
 ```
 
-وتريد أيضًا عرض العبارات التالية بناءً على الخاصية `gender` في المكوّن.
+وتريد أيضًا عرض العبارات التالية بناءً على الخاصية `gender` في الـ component.
 
 <!--todo: replace output docs-code with screen capture image --->
 
@@ -368,9 +368,9 @@ The author is female
 The author is male
 ```
 
-يبيّن مثال الشيفرة التالي كيفية ربط الخاصية `gender` في المكوّن واستخدام العبارة `select` للتعبير عن الحالات الثلاث السابقة في عنصر `<span>`.
+يبيّن مثال الشيفرة التالي كيفية ربط الخاصية `gender` في الـ component واستخدام العبارة `select` للتعبير عن الحالات الثلاث السابقة في عنصر `<span>`.
 
-تربط الخاصية `gender` المُخرجات بكل من قيم السلاسل النصية التالية.
+تربط الخاصية `gender` المُخرجات بكل من قيم السلاسل النصية (string) التالية.
 
 | القيمة | القيمة بالإنجليزية |
 | :----- | :----------------- |
@@ -386,7 +386,7 @@ The author is male
 #### مثال `gender` و`minutes` {#gender-and-minutes-example}
 
 ادمج عبارات مختلفة معًا، مثل العبارتين `plural` و`select`.
-يبيّن مثال الشيفرة التالي عبارات متداخلة مبنية على مثالَي `gender` و`minutes`.
+يبيّن مثال الشيفرة التالي عبارات متداخلة (nested) مبنية على مثالَي `gender` و`minutes`.
 
 <docs-code header="app.component.html" path="adev/src/content/examples/i18n/src/app/app.component.html" region="i18n-nested"/>
 

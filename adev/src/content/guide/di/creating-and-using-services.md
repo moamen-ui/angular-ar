@@ -1,10 +1,10 @@
-# إنشاء الخدمات واستخدامها
+# إنشاء الـ services واستخدامها
 
-الخدمات (services) أجزاء من الشيفرة قابلة لإعادة الاستخدام يمكنك مشاركتها في تطبيق Angular كله. وتُستخدم عادةً لجلب البيانات أو منطق الأعمال أو غير ذلك من الوظائف التي تحتاج عدة مكوّنات (components) إلى الوصول إليها.
+الـ services أجزاء من الشيفرة قابلة لإعادة الاستخدام يمكنك مشاركتها في تطبيق Angular كله. وتُستخدم عادةً لجلب البيانات أو منطق الأعمال أو غير ذلك من الوظائف التي تحتاج عدة components إلى الوصول إليها.
 
-## إنشاء خدمة {#creating-a-service}
+## إنشاء service {#creating-a-service}
 
-يمكنك إنشاء خدمة باستخدام [Angular CLI](tools/cli) بالأمر التالي:
+يمكنك إنشاء service باستخدام [Angular CLI](tools/cli) بالأمر التالي:
 
 ```bash
 ng generate service CUSTOM_NAME
@@ -12,9 +12,9 @@ ng generate service CUSTOM_NAME
 
 ينشئ هذا الأمر ملفًا مخصصًا باسم `CUSTOM_NAME.ts` في مجلد `src`.
 
-يمكنك أيضًا إنشاء خدمة يدويًا بإضافة المزخرِف (decorator) `@Service()` إلى صنف TypeScript. وهذا يخبر Angular بأنه يمكنك استخدام الصنف بوصفه تبعية (dependency) قابلة للحقن.
+يمكنك أيضًا إنشاء service يدويًا بإضافة الـ decorator `@Service()` إلى صنف (class) TypeScript. وهذا يخبر Angular بأنه يمكنك استخدام الصنف بوصفه injectable dependency.
 
-يعرّف المثال التالي خدمة تتيح للمستخدمين إضافة البيانات واسترجاعها:
+يعرّف المثال التالي service يتيح للمستخدمين إضافة البيانات واسترجاعها:
 
 ```ts {header: "src/app/basic-data-store.ts"}
 import {Service} from '@angular/core';
@@ -33,36 +33,36 @@ export class BasicDataStore {
 }
 ```
 
-## كيف تصبح الخدمات متاحة {#how-services-become-available}
+## كيف تصبح الـ services متاحة {#how-services-become-available}
 
-تُوفَّر الخدمات على مستوى الجذر (root) افتراضيًا. وعندما تُوفَّر خدمة على المستوى العام، يضمن Angular ثلاث فوائد رئيسية:
+تُوفَّر الـ services على مستوى الـ root افتراضيًا. وعندما يُوفَّر service على المستوى العام، يضمن Angular ثلاث فوائد رئيسية:
 
-- **نسخة وحيدة (Singleton):** تنشئ نسخة (instance) واحدة مشتركة للتطبيق كله.
-- **توفر عام:** يمكن الوصول إليها تلقائيًا من أي مكان دون تسجيل المزوّد (provider) يدويًا.
-- **قابلية إزالة الشيفرة غير المستخدمة (tree shaking):** تضمن استبعاد الخدمة من حزمة الإنتاج النهائية إذا لم تستخدمها شيفرتك صراحةً.
+- **نسخة وحيدة (Singleton):** ينشئ نسخة واحدة مشتركة للتطبيق كله.
+- **توفر عام:** يمكن الوصول إليه تلقائيًا من أي مكان دون تسجيل الـ provider يدويًا.
+- **قابلية tree shaking:** تضمن استبعاد الـ service من الـ bundle النهائي للإنتاج إذا لم تستخدمه شيفرتك صراحةً.
 
-### استخدام المزخرِف `@Service` مقابل `@Injectable` {#using-the-service-vs-injectable-decorator}
+### استخدام الـ decorator `@Service` مقابل `@Injectable` {#using-the-service-vs-injectable-decorator}
 
-المزخرِف `@Service` صياغة مختصرة حديثة ومريحة للصياغة التقليدية `@Injectable({ providedIn: 'root' })`.
+الـ decorator `@Service` صياغة (syntax) مختصرة حديثة ومريحة للصياغة التقليدية `@Injectable({ providedIn: 'root' })`.
 
-استخدم هذا المرجع السريع لتحديد المزخرِف المناسب لحالتك:
+استخدم هذا المرجع السريع لتحديد الـ decorator المناسب لحالتك:
 
 | الميزة / المتطلب                              | `@Service` | `@Injectable`                           |
 | --------------------------------------------- | ---------- | --------------------------------------- |
 | **دعم دالة `inject()`**                       | نعم        | نعم                                     |
-| **حقن التبعيات عبر الدالة البانية (constructor)** | ❌ لا  | نعم                                     |
-| **توفير ضمني لنسخة وحيدة في الجذر**           | نعم        | ❌ لا (يتطلب `{providedIn: 'root'}`)    |
-| **مفاتيح المزوّد المتقدمة (`useClass` وغيرها)** | ❌ لا    | نعم                                     |
-| **دوال مصنع مخصصة للتهيئة**                   | نعم        | نعم                                     |
-| **نطاقات غير الجذر (`platform` وغيرها)**      | ❌ لا      | نعم                                     |
+| **الـ dependency injection عبر الـ constructor** | ❌ لا   | نعم                                     |
+| **توفير ضمني لنسخة وحيدة في الـ root**        | نعم        | ❌ لا (يتطلب `{providedIn: 'root'}`)    |
+| **مفاتيح الـ provider المتقدمة (`useClass` وغيرها)** | ❌ لا | نعم                                     |
+| **دوال factory مخصصة للتهيئة**                | نعم        | نعم                                     |
+| **نطاقات غير الـ root (`platform` وغيرها)**   | ❌ لا      | نعم                                     |
 
-### استبدال التنفيذ بدالة مصنع {#replacing-the-implementation-with-a-factory}
+### استبدال التنفيذ بدالة factory {#replacing-the-implementation-with-a-factory}
 
 إذا احتجت إلى التحكم في كيفية إنشاء النسخة الوحيدة، مثلًا لاستخدام تنفيذ مختلف حسب البيئة، فمرّر دالة `factory`.
 
-تعمل دالة المصنع في [سياق حقن](guide/di/dependency-injection-context) (injection context)، لذا يمكنك استخدام [`inject()`](api/core/inject) داخلها لقراءة تبعيات أخرى.
+يعمل الـ factory في [injection context](guide/di/dependency-injection-context)، لذا يمكنك استخدام [`inject()`](api/core/inject) داخلها لقراءة dependencies أخرى.
 
-خدمة `Analytics` التالية لا تفعل شيئًا في البيئة المحلية كي لا تملأ الأحداثُ وحدةَ التحكم أثناء التطوير. وفي الإنتاج، تقرأ دالة المصنع الرمز `ANALYTICS_ENABLED` وتُرجع الصنف الفرعي `GoogleAnalytics` الذي يمرر الأحداث إلى أداة التتبع الحقيقية:
+الـ service `Analytics` التالي لا يفعل شيئًا في البيئة المحلية كي لا تملأ الأحداثُ (event) وحدةَ التحكم (console) أثناء التطوير. وفي الإنتاج، يقرأ الـ factory الـ token `ANALYTICS_ENABLED` ويُرجع الصنف الفرعي `GoogleAnalytics` الذي يمرر الأحداث إلى أداة التتبع الحقيقية:
 
 ```ts {header: "src/app/analytics.ts"}
 import {inject, InjectionToken, Service} from '@angular/core';
@@ -88,7 +88,7 @@ NOTE: يحل الخيار `factory` محل الخيارات `useClass` و`useVal
 
 ### إلغاء التوفير التلقائي {#opting-out-of-automatic-provisioning}
 
-يوفّر `@Service` الصنف افتراضيًا في الحاقن (injector) الجذري. وإذا أردت توفيره يدويًا، مثلًا لتقييد نطاقه بمسار (route) أو مكوّن معين، فاضبط `autoProvided: false`:
+يوفّر `@Service` الصنف (class) افتراضيًا في الـ root injector. وإذا أردت توفيره يدويًا، مثلًا لتقييد نطاقه بـ route أو component معين، فاضبط `autoProvided: false`:
 
 ```ts {header: "src/app/analytics-logger.ts"}
 import {Service} from '@angular/core';
@@ -101,21 +101,21 @@ export class AnalyticsLogger {
 }
 ```
 
-تصبح عندئذ مسؤولًا عن إضافة الخدمة إلى مصفوفة `providers`، تمامًا كما مع `@Injectable()` العادي:
+تصبح عندئذ مسؤولًا عن إضافة الـ service إلى مصفوفة `providers`، تمامًا كما مع `@Injectable()` العادي:
 
 ### متى تستخدم `@Service` ومتى تستخدم `@Injectable` {#when-to-use-service-vs-injectable}
 
-استخدم `@Service` عند إنشاء صنف جديد ذي نسخة وحيدة يعتمد على `inject()` للحصول على تبعياته. وواصل استخدام `@Injectable` عندما تحتاج إلى أي مما يلي:
+استخدم `@Service` عند إنشاء صنف (class) جديد ذي نسخة وحيدة يعتمد على `inject()` للحصول على الـ dependencies الخاصة به. وواصل استخدام `@Injectable` عندما تحتاج إلى أي مما يلي:
 
-- **حقن التبعيات عبر الدالة البانية.** لا يدعم `@Service` إلا دالة [`inject()`](api/core/inject).
-- **إعدادات مزوّد متقدمة** مثل `useClass` أو `useValue` أو `useExisting` أو `useFactory`. يوفر `@Service` بدلًا منها خيارًا واحدًا هو `factory`.
-- **نطاقات غير الجذر** مثل `providedIn: 'platform'`.
+- **الـ dependency injection عبر الـ constructor.** لا يدعم `@Service` إلا دالة [`inject()`](api/core/inject).
+- **إعدادات متقدمة للـ provider** مثل `useClass` أو `useValue` أو `useExisting` أو `useFactory`. يوفر `@Service` بدلًا منها خيارًا واحدًا هو `factory`.
+- **نطاقات غير الـ root** مثل `providedIn: 'platform'`.
 
-## حقن خدمة {#injecting-a-service}
+## حقن service {#injecting-a-service}
 
-بعد إنشاء خدمة باستخدام `providedIn: 'root'`، يمكنك حقنها في أي مكان في تطبيقك باستخدام دالة `inject()` من `@angular/core`.
+بعد إنشاء service باستخدام `providedIn: 'root'`، يمكنك حقنه في أي مكان في تطبيقك باستخدام دالة `inject()` من `@angular/core`.
 
-### الحقن في مكوّن {#injecting-into-a-component}
+### الحقن في component {#injecting-into-a-component}
 
 ```angular-ts
 import {Component, inject} from '@angular/core';
@@ -135,7 +135,7 @@ export class Example {
 }
 ```
 
-### الحقن في خدمة أخرى {#injecting-into-another-service}
+### الحقن في service آخر {#injecting-into-another-service}
 
 ```ts
 import {inject, Service} from '@angular/core';
@@ -158,11 +158,11 @@ export class BasicDataStore {
 
 ## الخطوات التالية {#next-steps}
 
-مع أن `providedIn: 'root'` يغطي معظم حالات الاستخدام، يوفر Angular أيضًا طرقًا إضافية لإعداد الخدمات في السيناريوهات الأكثر تخصصًا:
+مع أن `providedIn: 'root'` يغطي معظم حالات الاستخدام، يوفر Angular أيضًا طرقًا إضافية لإعداد الـ services في السيناريوهات الأكثر تخصصًا:
 
-- **نسخ خاصة بالمكوّن** - عندما تحتاج المكوّنات إلى نسخها المعزولة الخاصة من الخدمة
-- **الإعداد اليدوي** - للخدمات التي تتطلب إعدادًا في وقت التشغيل
-- **مزوّدات دوال المصنع** - لإنشاء الخدمات ديناميكيًا بناءً على ظروف وقت التشغيل
-- **مزوّدات القيم** - لتوفير كائنات الإعدادات أو الثوابت
+- **نسخ خاصة بالـ component** - عندما تحتاج الـ components إلى نسخها المعزولة الخاصة من الـ service
+- **الإعداد اليدوي** - للـ services التي تتطلب إعدادًا في وقت التشغيل (runtime)
+- **الـ factory providers** - لإنشاء الـ services ديناميكيًا بناءً على ظروف وقت التشغيل
+- **الـ value providers** - لتوفير كائنات (object) الإعدادات أو الثوابت (constant)
 
-يمكنك معرفة المزيد عن هذه الأنماط المتقدمة في الدليل التالي: [تعريف مزوّدات التبعيات](/guide/di/defining-dependency-providers).
+يمكنك معرفة المزيد عن هذه الأنماط المتقدمة في الدليل التالي: [تعريف الـ providers الخاصة بالـ dependencies](/guide/di/defining-dependency-providers).

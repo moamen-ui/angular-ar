@@ -1,12 +1,12 @@
-# التحميل الكسول للخدمات
+# الـ lazy loading للـ services
 
-IMPORTANT: لكي يعمل التحميل الكسول (lazy loading)، يجب أن تكون الخدمة (service) التي تحمّلها موفَّرة تلقائيًا. زيّنها إما بـ `@Injectable({providedIn: 'root'})` أو بـ [`@Service()`](guide/di/creating-and-using-services#using-the-service-vs-injectable-decorator). من دون التوفير التلقائي، لا يملك Angular طريقة لبناء الخدمة بعد تحميلها.
+IMPORTANT: لكي يعمل الـ lazy loading، يجب أن يكون الـ service الذي تحمّله موفَّرًا تلقائيًا. زيّنه إما بـ `@Injectable({providedIn: 'root'})` أو بـ [`@Service()`](guide/di/creating-and-using-services#using-the-service-vs-injectable-decorator). من دون التوفير التلقائي، لا يملك Angular طريقة لبناء الـ service بعد تحميله.
 
-تتيح لك الدالة `injectAsync` في Angular تحميل خدمة عند الطلب، فقط عندما تكون مطلوبة فعلًا. يفيد هذا عندما تعتمد الخدمة على مكتبة كبيرة أو ميزة نادرة الاستخدام، ولا تريد تحمّل تكلفتها عند التحميل الأولي للصفحة.
+تتيح لك الدالة `injectAsync` في Angular تحميل service عند الطلب، فقط عندما يكون مطلوبًا فعلًا. يفيد هذا عندما يعتمد الـ service على مكتبة كبيرة أو ميزة نادرة الاستخدام، ولا تريد تحمّل تكلفتها عند التحميل الأولي للصفحة.
 
-عند استخدام `injectAsync`، تفصل أداة التحزيم شيفرة الخدمة في جزء JavaScript منفصل يُنزَّل في أول مرة تطلب فيها النسخة (instance). بعد التحميل، يحلّل Angular الخدمة عبر نظام حقن التبعيات المعتاد، فتظل قادرة على الاعتماد على عناصر أخرى قابلة للحقن، وتتصرف كأي خدمة أخرى ذات نسخة وحيدة (singleton).
+عند استخدام `injectAsync`، يفصل الـ bundler شيفرة الـ service في جزء JavaScript منفصل يُنزَّل في أول مرة تطلب فيها النسخة. بعد التحميل، يحلّل Angular الـ service عبر نظام الـ dependency injection المعتاد، فيظل قادرًا على الاعتماد على injectables أخرى، ويتصرف كأي service آخر ذي نسخة وحيدة (singleton).
 
-## حقن خدمة بشكل كسول {#lazily-injecting-a-service}
+## حقن الـ service بأسلوب lazy {#lazily-injecting-a-service}
 
 تخيّل `ReportExporter` يعتمد على مكتبة جداول بيانات ثقيلة. معظم المستخدمين يفتحون التقرير، وقليل منهم فقط ينقر **Export**. حمّل أداة التصدير عند الطلب:
 
@@ -27,9 +27,9 @@ export class Report {
 }
 ```
 
-يؤدي أول استدعاء لـ `this.exporter()` إلى تشغيل الاستيراد الديناميكي وتحليل الخدمة من نظام حقن التبعيات. وتُرجع الاستدعاءات اللاحقة استخدام الوعد نفسه، فلا يُجلب الجزء إلا مرة واحدة.
+يؤدي أول استدعاء لـ `this.exporter()` إلى تشغيل الاستيراد الديناميكي وتحليل الـ service من نظام الـ dependency injection. وتعيد الاستدعاءات اللاحقة استخدام الـ promise نفسه، فلا يُجلب الجزء إلا مرة واحدة.
 
-إذا كانت الخدمة المحمَّلة كسولًا هي [التصدير الافتراضي](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/export#using_the_default_export)، فمرّر الاستيراد الديناميكي مباشرةً، وسيفك Angular غلاف `default` نيابةً عنك:
+إذا كان الـ service الذي يُحمَّل بأسلوب lazy هو [التصدير الافتراضي](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/export#using_the_default_export)، فمرّر الاستيراد الديناميكي مباشرةً، وسيفك Angular غلاف `default` نيابةً عنك:
 
 ```ts {header: "report-exporter.ts"}
 @Service()
@@ -42,11 +42,11 @@ export default class ReportExporter {
 private exporter = injectAsync(() => import('./report-exporter'));
 ```
 
-## الجلب المسبق للتبعية {#prefetching-the-dependency}
+## الجلب المسبق للـ dependency {#prefetching-the-dependency}
 
-افتراضيًا، لا يُجلب الجزء الكسول إلا عندما تستدعي الدالة المُرجَعة. يمكنك بدء التنزيل مبكرًا بتمرير مُشغِّل `prefetch` في الخيارات. المُشغِّل هو أي دالة تُرجع `Promise`، وعندما يتحقق هذا الوعد يبدأ Angular تشغيل المحمِّل.
+افتراضيًا، لا يُجلب الجزء الذي يُحمَّل بأسلوب lazy إلا عندما تستدعي الدالة المُرجَعة (function). يمكنك بدء التنزيل مبكرًا بتمرير الـ trigger `prefetch` في الخيارات. الـ trigger هو أي دالة تُرجع `Promise`، وعندما يتحقق هذا الـ promise يبدأ Angular تشغيل المحمِّل.
 
-يأتي Angular مع `onIdle`، وهو مُشغِّل مدمج ينتظر حتى يصبح المتصفح خاملًا:
+يأتي Angular مع `onIdle`، وهو trigger مدمج ينتظر حتى يصبح المتصفح خاملًا:
 
 ```ts
 import {Component, injectAsync, onIdle} from '@angular/core';
@@ -65,11 +65,11 @@ export class Report {
 injectAsync(loader, {prefetch: () => onIdle({timeout: 1_000})});
 ```
 
-NOTE: يجري الجلب المسبق متى سنحت الفرصة. إذا استدعى المستخدم الميزة قبل أن ينطلق الجلب المسبق، فسيحمّل Angular التبعية فورًا على أي حال، ويكتمل `await` لديك بمجرد جاهزيتها.
+NOTE: يجري الجلب المسبق متى سنحت الفرصة. إذا استدعى المستخدم الميزة قبل أن ينطلق الجلب المسبق، فسيحمّل Angular الـ dependency فورًا على أي حال، ويكتمل `await` لديك بمجرد جاهزيتها.
 
-## توفير مُشغِّل مخصص للجلب المسبق {#provide-a-custom-prefetch-trigger}
+## توفير prefetch trigger مخصص {#provide-a-custom-prefetch-trigger}
 
-`PrefetchTrigger` هو ببساطة دالة تُرجع وعدًا، ويعمل المحمِّل بمجرد تحقق هذا الوعد. استخدمه لمواءمة الجلب المسبق مع إشاراتك الخاصة، مثل مرور المؤشر أو نبضة المجدوِل:
+`PrefetchTrigger` هو ببساطة دالة (function) تُرجع promise، ويعمل المحمِّل بمجرد تحقق هذا الـ promise. استخدمه لمواءمة الجلب المسبق مع الـ signals، مثل مرور المؤشر أو نبضة المجدوِل:
 
 ```ts
 import {PrefetchTrigger} from '@angular/core';

@@ -22,10 +22,10 @@
 - `nextTutorial`: مسار الدرس التالي (في خطوة `intro/` فقط)
 - `src`: المسار النسبي إلى مجلد خارجي يحدّد الشيفرة المصدرية للدرس المستخدمة في المحرّر المضمّن
 - `answerSrc`: المسار النسبي إلى مجلد خارجي يحدّد إجابة الدرس المستخدمة في المحرّر المضمّن
-- `openFiles`: مصفوفة بالملفات التي تُفتح في المحرّر
-- `type`: يدلّ النوع على طريقة عرض الدرس والمكوّنات اللازمة له
+- `openFiles`: مصفوفة (array) بالملفات التي تُفتح في المحرّر
+- `type`: يدلّ النوع على طريقة عرض الدرس والـ components اللازمة له
   - `cli`: الدرس من النوع `cli` يحتوي فقط على المحتوى وطرفية تفاعلية مع Angular CLI
-  - `editor`: يُستخدم للمحرّر المضمّن الكامل، الذي يحتوي على محرّر الشيفرة والمعاينة وطرفية تفاعلية ووحدة التحكم مع مخرجات خادم التطوير
+  - `editor`: يُستخدم للمحرّر المضمّن الكامل، الذي يحتوي على محرّر الشيفرة والمعاينة وطرفية تفاعلية ووحدة التحكم مع مخرجات خادم (server) التطوير
   - `local`: يعطّل المحرّر المضمّن ويعرض المحتوى فقط
   - `editor-only`: إعداد خاص يُستخدم لساحة تجربة الدروس وساحة تجربة الصفحة الرئيسية، ويعطّل المحتوى ويعرض المحرّر المضمّن فقط
 
@@ -45,7 +45,7 @@
 
 [`adev/src/content/tutorials/learn-angular/intro`](/adev/src/content/tutorials/learn-angular/intro)
 
-هي مقدّمة الدرس، وتظهر في المسار `/tutorials/learn-angular`.
+هي مقدّمة الدرس، وتظهر في الـ route `/tutorials/learn-angular`.
 
 ### الخطوات {#steps}
 
@@ -53,8 +53,8 @@
 
 فيما يلي بعض الأمثلة من درس `learn-angular`:
 
-- [`learn-angular/steps/1-components-in-angular`](/adev/src/content/tutorials/learn-angular/steps/1-components-in-angular): سيكون المسار `/tutorials/learn-angular/1-components-in-angular`
-- [`learn-angular/steps/2-updating-the-component-class`](/adev/src/content/tutorials/learn-angular/steps/2-updating-the-component-class): سيكون المسار `/tutorials/learn-angular/2-updating-the-component-class`
+- [`learn-angular/steps/1-components-in-angular`](/adev/src/content/tutorials/learn-angular/steps/1-components-in-angular): سيكون الـ route `/tutorials/learn-angular/1-components-in-angular`
+- [`learn-angular/steps/2-updating-the-component-class`](/adev/src/content/tutorials/learn-angular/steps/2-updating-the-component-class): سيكون الـ route `/tutorials/learn-angular/2-updating-the-component-class`
 
 يجب أن يبدأ اسم مجلد كل خطوة برقم تليه شرطة، ثم اسم مسار الخطوة.
 
@@ -67,13 +67,13 @@
 ### `common`
 
 المشروع المشترك مشروع Angular كامل تعيد جميع الدروس استخدامه. وهو يحتوي على جميع
-التبعيات (`package.json`، `package-lock.json`) وإعدادات المشروع (`tsconfig.json`، `angular.json`) والملفات الرئيسية لإقلاع التطبيق (`index.html`، `main.ts`، `app.config.ts`).
+الـ dependencies (`package.json`، `package-lock.json`) وإعدادات المشروع (`tsconfig.json`، `angular.json`) والملفات الرئيسية التي تعمل bootstrap للتطبيق (`index.html`، `main.ts`، `app.config.ts`).
 
 يُستخدم المشروع المشترك لأسباب متعددة:
 
 - تجنّب تكرار الملفات في الدروس.
-- تحسين الأداء داخل التطبيق بطلب ملفات المشروع المشترك وتبعياته مرة واحدة فقط، والاستفادة
-  من ذاكرة التخزين المؤقت في المتصفّح في الطلبات اللاحقة.
+- تحسين الأداء داخل التطبيق بطلب (request) ملفات المشروع المشترك والـ dependencies الخاصة به مرة واحدة فقط، والاستفادة
+  من الـ cache في المتصفّح في الطلبات اللاحقة.
 - الاكتفاء بتنفيذ `npm install` مرة واحدة لجميع الدروس، ما يقلّل الوقت اللازم حتى يصبح الدرس تفاعليًا
   عند التنقل بين الدروس والخطوات.
 - توفير بيئة متّسقة لجميع الدروس.
@@ -95,9 +95,9 @@
 
 انظر [`adev/src/content/tutorials/homepage`](/adev/src/content/tutorials/homepage)
 
-## تحديث التبعيات {#update-dependencies}
+## تحديث الـ dependencies {#update-dependencies}
 
-لتحديث تبعيات جميع الدروس يمكنك تشغيل السكربت التالي
+لتحديث الـ dependencies الخاصة بجميع الدروس يمكنك تشغيل السكربت التالي
 
 ```bash
 rm ./adev/src/content/tutorials/homepage/package-lock.json  ./adev/src/content/tutorials/first-app/common/package-lock.json ./adev/src/content/tutorials/learn-angular/common/package-lock.json ./adev/src/content/tutorials/playground/common/package-lock.json ./adev/src/content/tutorials/deferrable-views/common/package-lock.json ./adev/src/content/tutorials/signals/common/package-lock.json ./adev/src/content/tutorials/signal-forms/common/package-lock.json ./adev/shared-docs/pipeline/tutorials/common/package-lock.json

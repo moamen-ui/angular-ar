@@ -1,14 +1,14 @@
-<docs-decorative-header title="القوالب" imgSrc="adev/src/assets/images/templates.svg"> <!-- markdownlint-disable-line -->
-استخدم صياغة قوالب Angular لإنشاء واجهات مستخدم ديناميكية.
+<docs-decorative-header title="الـ templates" imgSrc="adev/src/assets/images/templates.svg"> <!-- markdownlint-disable-line -->
+استخدم صياغة (syntax) الـ templates في Angular لإنشاء واجهات مستخدم ديناميكية.
 </docs-decorative-header>
 
-قوالب المكوّنات ليست مجرد HTML ثابت، إذ يمكنها استخدام البيانات من صنف مكوّنك وإعداد معالِجات لتفاعل المستخدم.
+الـ templates الخاصة بالـ components ليست مجرد HTML ثابت (static)، إذ يمكنها استخدام البيانات من صنف (class) الـ component وإعداد معالِجات (handler) لتفاعل المستخدم.
 
 ## عرض النص الديناميكي {#showing-dynamic-text}
 
-في Angular، ينشئ _الربط_ (binding) اتصالًا ديناميكيًا بين قالب (template) المكوّن وبياناته. ويضمن هذا الاتصال أن تحدّث التغييرات في بيانات المكوّن القالبَ المعروض تلقائيًا.
+في Angular، ينشئ _الـ binding_ اتصالًا ديناميكيًا بين الـ template الخاص بالـ component وبياناته. ويضمن هذا الاتصال أن تحدّث التغييرات في بيانات الـ component الـ template المعروض تلقائيًا.
 
-يمكنك إنشاء ربط لعرض نص ديناميكي في قالب باستخدام الأقواس المعقوفة المزدوجة:
+يمكنك إنشاء binding لعرض نص ديناميكي في الـ template باستخدام الأقواس المعقوفة المزدوجة:
 
 ```angular-ts
 @Component({
@@ -20,14 +20,14 @@ export class UserProfile {
 }
 ```
 
-عندما يعرض Angular المكوّن، ترى:
+عندما يعرض Angular الـ component، ترى:
 
 ```html
 <h1>Profile for pro_programmer_123</h1>
 ```
 
-يُبقي Angular الربط محدَّثًا تلقائيًا عندما تتغير قيمة الإشارة (signal). وبناءً على
-المثال السابق، إذا حدّثنا قيمة الإشارة `userName`:
+يُبقي Angular الـ binding محدَّثًا تلقائيًا عندما تتغير قيمة الـ signal. وبناءً على
+المثال السابق، إذا حدّثنا قيمة الـ signal المسمى `userName`:
 
 ```typescript
 this.userName.set('cool_coder_789');
@@ -41,7 +41,7 @@ this.userName.set('cool_coder_789');
 
 ## ضبط الخصائص والسمات الديناميكية {#setting-dynamic-properties-and-attributes}
 
-يدعم Angular ربط القيم الديناميكية بخصائص DOM باستخدام الأقواس المربعة:
+يدعم Angular ربط القيم الديناميكية بخصائص (property) الـ DOM باستخدام الأقواس المربعة:
 
 ```angular-ts
 @Component({
@@ -54,18 +54,18 @@ export class UserProfile {
 }
 ```
 
-يمكنك أيضًا الربط بـ _سمات_ (attributes) HTML بإضافة البادئة `attr.` إلى اسم السمة:
+يمكنك أيضًا الربط بـ _سمات_ (attribute) HTML بإضافة البادئة `attr.` إلى اسم السمة:
 
 ```angular-html
 <!-- Bind the `role` attribute on the `<ul>` element to value of `listRole`. -->
 <ul [attr.role]="listRole()"></ul>
 ```
 
-يحدّث Angular خصائص DOM وسماته تلقائيًا عندما تتغير القيمة المربوطة.
+يحدّث Angular خصائص الـ DOM وسماته تلقائيًا عندما تتغير القيمة المربوطة.
 
 ## معالجة تفاعل المستخدم {#handling-user-interaction}
 
-يتيح لك Angular إضافة مستمعي الأحداث (event listeners) إلى عنصر في قالبك باستخدام الأقواس:
+يتيح لك Angular إضافة مستمعي الأحداث (event listeners) إلى عنصر (element) في الـ template باستخدام الأقواس:
 
 ```angular-ts
 @Component({
@@ -82,7 +82,7 @@ export class UserProfile {
 }
 ```
 
-إذا كنت بحاجة إلى تمرير كائن [الحدث](https://developer.mozilla.org/docs/Web/API/Event) إلى المستمع، فيمكنك استخدام المتغير المدمج `$event` في Angular داخل استدعاء الدالة:
+إذا كنت بحاجة إلى تمرير كائن (object) [الحدث](https://developer.mozilla.org/docs/Web/API/Event) إلى المستمع، فيمكنك استخدام المتغير المدمج `$event` في Angular داخل استدعاء الدالة (function):
 
 ```angular-ts
 @Component({
@@ -99,9 +99,9 @@ export class UserProfile {
 }
 ```
 
-## التحكم في التدفق باستخدام `@if` و `@for` {#control-flow-with-if-and-for}
+## الـ control flow باستخدام `@if` و `@for` {#control-flow-with-if-and-for}
 
-يمكنك إخفاء أجزاء من القالب وإظهارها وفق شرط باستخدام كتلة `@if` في Angular:
+يمكنك إخفاء أجزاء من الـ template وإظهارها وفق شرط باستخدام كتلة `@if` في Angular:
 
 ```angular-html
 <h1>User profile</h1>
@@ -126,7 +126,7 @@ export class UserProfile {
 }
 ```
 
-يمكنك تكرار جزء من القالب عدة مرات باستخدام كتلة `@for` في Angular:
+يمكنك تكرار جزء من الـ template عدة مرات باستخدام كتلة `@for` في Angular:
 
 ```angular-html
 <h1>User profile</h1>
@@ -140,13 +140,13 @@ export class UserProfile {
 
 يستخدم Angular الكلمة المفتاحية `track`، الموضحة في المثال أعلاه، لربط البيانات بعناصر DOM التي تنشئها `@for`. راجع [_لماذا تُعد track مهمة في كتل @for؟_](guide/templates/control-flow#why-is-track-in-for-blocks-important) لمزيد من المعلومات.
 
-TIP: هل تريد معرفة المزيد عن قوالب Angular؟ راجع [الدليل المتعمق للقوالب](guide/templates) للاطلاع على التفاصيل الكاملة.
+TIP: هل تريد معرفة المزيد عن الـ templates في Angular؟ راجع [الدليل المتعمق للـ templates](guide/templates) للاطلاع على التفاصيل الكاملة.
 
 ## الخطوة التالية {#next-step}
 
-الآن وقد أصبحت لديك بيانات ديناميكية وقوالب في التطبيق، حان وقت تعلّم كيفية تحسين القوالب بإخفاء عناصر معينة أو إظهارها وفق شروط، والمرور على العناصر بالتكرار، وغير ذلك.
+الآن وقد أصبحت لديك بيانات ديناميكية والـ templates في التطبيق، حان وقت تعلّم كيفية تحسين الـ templates بإخفاء عناصر (element) معينة أو إظهارها وفق شروط، والمرور على العناصر بالتكرار، وغير ذلك.
 
 <docs-pill-row>
-  <docs-pill title="النماذج باستخدام الإشارات" href="essentials/signal-forms" />
-  <docs-pill title="الدليل المتعمق للقوالب" href="guide/templates" />
+  <docs-pill title="النماذج باستخدام الـ signals" href="essentials/signal-forms" />
+  <docs-pill title="الدليل المتعمق للـ templates" href="guide/templates" />
 </docs-pill-row>

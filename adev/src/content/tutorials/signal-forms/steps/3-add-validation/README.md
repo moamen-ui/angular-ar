@@ -1,12 +1,12 @@
 # إضافة التحقق إلى النموذج
 
-إضافة التحقق (validation) إلى النموذج أمر بالغ الأهمية لضمان إدخال المستخدمين بيانات صالحة. تستخدم نماذج الإشارات (Signal Forms) مدقِّقات (validators) ضمن دالة مخطط (schema) تمررها إلى الدالة `form()`.
+إضافة التحقق (validation) إلى النموذج أمر بالغ الأهمية لضمان إدخال المستخدمين بيانات صالحة. يستخدم Signal Forms الـ validators ضمن دالة (function) الـ schema التي تمررها إلى الدالة `form()`.
 
 في هذا النشاط، ستتعلم كيف:
 
-- تستورد المدقِّقات المدمجة
-- تعرّف دالة مخطط للنموذج
-- تطبّق المدقِّقات على حقول محددة مع رسائل خطأ مخصصة
+- تستورد الـ validators المدمجة
+- تعرّف دالة الـ schema للنموذج
+- تطبّق الـ validators على حقول محددة مع رسائل خطأ مخصصة
 
 لنُضِف التحقق!
 
@@ -14,8 +14,8 @@
 
 <docs-workflow>
 
-<docs-step title="استورد المدقِّقات {#import-the-validators}">
-استورد المدقِّقين `required` و `email` من `@angular/forms/signals`:
+<docs-step title="استورد الـ validators {#import-the-validators}">
+استورد الـ validators `required` و `email` من `@angular/forms/signals`:
 
 ```ts
 import {form, FormField, required, email} from '@angular/forms/signals';
@@ -23,8 +23,8 @@ import {form, FormField, required, email} from '@angular/forms/signals';
 
 </docs-step>
 
-<docs-step title="أضف دالة مخطط إلى النموذج {#add-a-schema-function-to-your-form}">
-حدّث استدعاء `form()` ليتضمن دالة مخطط بوصفها المعامل الثاني. تستقبل دالة المخطط معاملًا اسمه `fieldPath` يتيح لك الوصول إلى كل حقل:
+<docs-step title="أضف دالة الـ schema إلى النموذج {#add-a-schema-function-to-your-form}">
+حدّث استدعاء `form()` ليتضمن دالة الـ schema بوصفها المعامل (parameter) الثاني. تستقبل دالة الـ schema معاملًا اسمه `fieldPath` يتيح لك الوصول إلى كل حقل:
 
 ```ts
 loginForm = form(this.loginModel, (fieldPath) => {
@@ -35,7 +35,7 @@ loginForm = form(this.loginModel, (fieldPath) => {
 </docs-step>
 
 <docs-step title="أضف التحقق إلى حقل البريد الإلكتروني {#add-validation-to-the-email-field}">
-داخل دالة المخطط، أضف التحقق لحقل البريد الإلكتروني. استخدم المدقِّقين `required()` و `email()` معًا:
+داخل دالة الـ schema، أضف التحقق لحقل البريد الإلكتروني. استخدم الـ validators `required()` و `email()` معًا:
 
 ```ts
 loginForm = form(this.loginModel, (fieldPath) => {
@@ -48,7 +48,7 @@ loginForm = form(this.loginModel, (fieldPath) => {
 </docs-step>
 
 <docs-step title="أضف التحقق إلى حقل كلمة المرور {#add-validation-to-the-password-field}">
-أضف التحقق لحقل كلمة المرور باستخدام المدقِّق `required()`:
+أضف التحقق لحقل كلمة المرور باستخدام الـ validator `required()`:
 
 ```ts
 loginForm = form(this.loginModel, (fieldPath) => {
@@ -62,6 +62,6 @@ loginForm = form(this.loginModel, (fieldPath) => {
 
 </docs-workflow>
 
-ممتاز! لقد أضفت التحقق إلى النموذج. تعمل المدقِّقات تلقائيًا أثناء تفاعل المستخدمين مع النموذج. وعند فشل التحقق، تعكس حالة الحقل الأخطاء.
+ممتاز! لقد أضفت التحقق إلى النموذج. تعمل الـ validators تلقائيًا أثناء تفاعل المستخدمين مع النموذج. وعند فشل التحقق، تعكس حالة الحقل (field state) الأخطاء.
 
-بعد ذلك، ستتعلم [كيفية عرض أخطاء التحقق في القالب](/tutorials/signal-forms/4-display-errors)!
+بعد ذلك، ستتعلم [كيفية عرض أخطاء التحقق في الـ template](/tutorials/signal-forms/4-display-errors)!

@@ -1,14 +1,14 @@
 # اختبار الطلبات
 
-كما هو الحال مع أي تبعية خارجية، يجب أن تحاكي (mock) الواجهة الخلفية لـ HTTP حتى تتمكن اختباراتك من محاكاة التفاعل مع خادم بعيد. توفر المكتبة `@angular/common/http/testing` أدوات لالتقاط الطلبات التي يرسلها التطبيق، وإجراء تأكيدات عليها، ومحاكاة الاستجابات لمضاهاة سلوك الواجهة الخلفية لديك.
+كما هو الحال مع أي dependency خارجي، يجب أن تعمل mock للـ HTTP backend حتى تتمكن اختباراتك من محاكاة التفاعل مع خادم (server) بعيد. توفر المكتبة `@angular/common/http/testing` أدوات لالتقاط الطلبات (request) التي يرسلها التطبيق، وإجراء تأكيدات عليها، وعمل mock للاستجابات (response) لمضاهاة سلوك الـ backend لديك.
 
-صُممت مكتبة الاختبار (test) لنمط ينفذ فيه التطبيق الشيفرة ويرسل الطلبات أولًا. ثم يتوقع الاختبار أن طلبات معينة قد أُرسلت أو لم تُرسل، ويجري تأكيدات على تلك الطلبات، وأخيرًا يقدم الاستجابات عبر "تفريغ" (flush) كل طلب متوقع.
+صُممت مكتبة الاختبار لنمط ينفذ فيه التطبيق الشيفرة ويرسل الطلبات أولًا. ثم يتوقع الاختبار أن طلبات معينة قد أُرسلت أو لم تُرسل، ويجري تأكيدات على تلك الطلبات، وأخيرًا يقدم الاستجابات عبر "تفريغ" (flush) كل طلب متوقع.
 
 وأخيرًا، يمكن للاختبارات التحقق من أن التطبيق لم يرسل أي طلبات غير متوقعة.
 
 ## الإعداد للاختبار {#setup-for-testing}
 
-لبدء اختبار استخدام `HttpClient`، اضبط `TestBed` وأضف `provideHttpClientTesting()` إلى إعداد اختبارك. توفر بيئة اختبار Angular الصنف `HttpClient`، وتضبطه `provideHttpClientTesting()` ليستخدم واجهة خلفية اختبارية بدلًا من الشبكة الحقيقية. كما توفر `HttpTestingController` الذي ستستخدمه للتفاعل مع الواجهة الخلفية الاختبارية، ووضع التوقعات حول الطلبات المُرسلة، وتفريغ الاستجابات لتلك الطلبات. يمكن حقن (inject) `HttpTestingController` من `TestBed` بعد ضبطه.
+لبدء اختبار استخدام `HttpClient`، اضبط `TestBed` وأضف `provideHttpClientTesting()` إلى إعداد اختبارك. توفر بيئة اختبار Angular الصنف `HttpClient`، وتضبطه `provideHttpClientTesting()` ليستخدم backend اختباريًا بدلًا من الشبكة الحقيقية. كما توفر `HttpTestingController` الذي ستستخدمه للتفاعل مع الـ backend الاختباري، ووضع التوقعات حول الطلبات (request) المُرسلة، وتفريغ الاستجابات (response) لتلك الطلبات. يمكن حقن (inject) `HttpTestingController` من `TestBed` بعد ضبطه.
 
 ```ts
 TestBed.configureTestingModule({
@@ -21,11 +21,11 @@ TestBed.configureTestingModule({
 const httpTesting = TestBed.inject(HttpTestingController);
 ```
 
-والآن عندما ترسل اختباراتك طلبات، ستصل إلى الواجهة الخلفية الاختبارية بدلًا من العادية. يمكنك استخدام `httpTesting` لإجراء تأكيدات على تلك الطلبات.
+والآن عندما ترسل اختباراتك طلبات، ستصل إلى الـ backend الاختباري بدلًا من العادي. يمكنك استخدام `httpTesting` لإجراء تأكيدات على تلك الطلبات.
 
 ### ضبط `HttpClient` في الاختبارات {#configuring-httpclient-in-tests}
 
-إذا احتاج اختبار إلى ضبط ميزات `HttpClient`، مثل المعترِضات (interceptors)، فأضف `provideHttpClient(...)` قبل `provideHttpClientTesting()`.
+إذا احتاج اختبار إلى ضبط ميزات `HttpClient`، مثل الـ interceptors، فأضف `provideHttpClient(...)` قبل `provideHttpClientTesting()`.
 IMPORTANT: تذكّر أن توفر `provideHttpClient()` **قبل** `provideHttpClientTesting()`، لأن `provideHttpClientTesting()` ستستبدل أجزاءً من `provideHttpClient()`. قد يؤدي عكس الترتيب إلى تعطيل اختباراتك.
 
 ```ts
@@ -36,7 +36,7 @@ TestBed.configureTestingModule({
 
 ## توقع الطلبات والرد عليها {#expecting-and-answering-requests}
 
-على سبيل المثال، يمكنك كتابة اختبار يتوقع حدوث طلب GET ويقدم استجابة محاكاة:
+على سبيل المثال، يمكنك كتابة اختبار يتوقع حدوث طلب (request) GET ويقدم استجابة (response) mock:
 
 ```ts
 TestBed.configureTestingModule({
@@ -84,7 +84,7 @@ const req = httpTesting.expectOne(
 );
 ```
 
-HELPFUL: تطابق واجهات التوقع البرمجية عنوان URL الكامل للطلبات، بما في ذلك أي معاملات استعلام.
+HELPFUL: تطابق الـ APIs الخاصة بالتوقعات عنوان URL الكامل للطلبات، بما في ذلك أي query parameters.
 
 الخطوة الأخيرة، وهي التحقق من عدم بقاء أي طلبات معلقة، شائعة بما يكفي لنقلها إلى خطوة `afterEach()`:
 
@@ -97,7 +97,7 @@ afterEach(() => {
 
 ## التعامل مع أكثر من طلب في وقت واحد {#handling-more-than-one-request-at-once}
 
-إذا احتجت إلى الرد على طلبات مكررة في اختبارك، فاستخدم الواجهة البرمجية `match()` بدلًا من `expectOne()`. فهي تأخذ الوسائط نفسها لكنها تُرجع مصفوفة من الطلبات المطابقة. وبعد إرجاعها، تُستبعد هذه الطلبات من المطابقات اللاحقة، وتقع على عاتقك مسؤولية تفريغها والتحقق منها.
+إذا احتجت إلى الرد على طلبات (request) مكررة في اختبارك، فاستخدم الـ API `match()` بدلًا من `expectOne()`. فهو يأخذ الوسائط (argument) نفسها لكنه يُرجع مصفوفة (array) من الطلبات المطابقة. وبعد إرجاعها، تُستبعد هذه الطلبات من المطابقات اللاحقة، وتقع على عاتقك مسؤولية تفريغها والتحقق منها.
 
 ```ts
 const allGetRequests = httpTesting.match({method: 'GET'});
@@ -108,14 +108,14 @@ for (const req of allGetRequests) {
 
 ## المطابقة المتقدمة {#advanced-matching}
 
-تقبل جميع دوال المطابقة دالة شرطية (predicate) لمنطق المطابقة المخصص:
+تقبل جميع دوال (function) المطابقة دالة شرطية (predicate) لمنطق المطابقة المخصص:
 
 ```ts
 // Look for one request that has a request body.
 const requestsWithBody = httpTesting.expectOne((req) => req.body !== null);
 ```
 
-تتأكد الدالة `expectNone` من عدم وجود أي طلبات تطابق المعايير المحددة.
+تتأكد الدالة `expectNone` من عدم وجود أي طلبات (request) تطابق المعايير المحددة.
 
 ```ts
 // Assert that no mutation requests have been issued.
@@ -124,11 +124,11 @@ httpTesting.expectNone((req) => req.method !== 'GET');
 
 ## اختبار معالجة الأخطاء {#testing-error-handling}
 
-ينبغي أن تختبر استجابات تطبيقك عند فشل طلبات HTTP.
+ينبغي أن تختبر استجابات تطبيقك عند فشل طلبات (request) HTTP.
 
-### أخطاء الواجهة الخلفية {#backend-errors}
+### أخطاء الـ backend {#backend-errors}
 
-لاختبار معالجة أخطاء الواجهة الخلفية (عندما يُرجع الخادم رمز حالة غير ناجح)، فرّغ الطلبات باستجابة خطأ تحاكي ما ستُرجعه الواجهة الخلفية لديك عند فشل طلب.
+لاختبار معالجة أخطاء الـ backend (عندما يُرجع الخادم (server) رمز حالة غير ناجح)، فرّغ الطلبات (request) باستجابة (response) خطأ تحاكي ما سيُرجعه الـ backend لديك عند فشل طلب.
 
 ```ts
 const req = httpTesting.expectOne('/api/config');
@@ -139,7 +139,7 @@ req.flush('Failed!', {status: 500, statusText: 'Internal Server Error'});
 
 ### أخطاء الشبكة {#network-errors}
 
-قد تفشل الطلبات أيضًا بسبب أخطاء الشبكة، التي يبلّغ عنها `HttpClient` في صورة `HttpErrorResponse` تكون فيها قيمة `status` هي `0`. يمكن محاكاتها بالدالة `error()`، التي تغلّف `ProgressEvent` المعطى في استجابة من هذا النوع:
+قد تفشل الطلبات (request) أيضًا بسبب أخطاء الشبكة، التي يبلّغ عنها `HttpClient` في صورة `HttpErrorResponse` تكون فيها قيمة `status` هي `0`. يمكن محاكاتها بالدالة `error()`، التي تغلّف `ProgressEvent` المعطى في استجابة (response) من هذا النوع:
 
 ```ts
 const req = httpTesting.expectOne('/api/config');
@@ -148,12 +148,12 @@ req.error(new ProgressEvent('network error!'));
 // Assert that the application successfully handled the network error.
 ```
 
-## اختبار معترِض {#testing-an-interceptor}
+## اختبار الـ interceptor {#testing-an-interceptor}
 
-ينبغي أن تختبر أن معترِضاتك تعمل في الظروف المطلوبة.
+ينبغي أن تختبر أن الـ interceptors تعمل في الظروف المطلوبة.
 
-على سبيل المثال، قد يكون مطلوبًا من تطبيق أن يضيف رمز مصادقة (token) تولده خدمة إلى كل طلب صادر.
-يمكن فرض هذا السلوك باستخدام معترِض:
+على سبيل المثال، قد يكون مطلوبًا من تطبيق أن يضيف authentication token يولده service إلى كل طلب (request) صادر.
+يمكن فرض هذا السلوك باستخدام interceptor:
 
 ```ts
 export function authInterceptor(
@@ -169,7 +169,7 @@ export function authInterceptor(
 }
 ```
 
-ينبغي أن يعتمد إعداد `TestBed` لهذا المعترِض على الميزة `withInterceptors`.
+ينبغي أن يعتمد إعداد `TestBed` لهذا الـ interceptor على الميزة `withInterceptors`.
 
 ```ts
 TestBed.configureTestingModule({
@@ -182,7 +182,7 @@ TestBed.configureTestingModule({
 });
 ```
 
-يمكن لـ `HttpTestingController` استرجاع نسخة (instance) الطلب التي يمكن بعد ذلك فحصها للتأكد من أن الطلب قد عُدّل.
+يمكن لـ `HttpTestingController` استرجاع نسخة الطلب التي يمكن بعد ذلك فحصها للتأكد من أن الطلب قد عُدّل.
 
 ```ts
 const service = TestBed.inject(AuthService);
@@ -196,7 +196,7 @@ const req = httpTesting.expectOne('/api/config');
 expect(req.request.headers.get('X-Authentication-Token')).toEqual(service.getAuthToken());
 ```
 
-يمكن تنفيذ معترِض مشابه باستخدام المعترِضات المعتمدة على الأصناف:
+يمكن تنفيذ interceptor مشابه باستخدام الـ interceptors المعتمدة على الأصناف (class):
 
 ```ts
 @Injectable()

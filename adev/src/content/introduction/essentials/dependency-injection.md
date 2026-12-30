@@ -1,19 +1,19 @@
-<docs-decorative-header title="حقن التبعيات" imgSrc="adev/src/assets/images/dependency_injection.svg"> <!-- markdownlint-disable-line -->
+<docs-decorative-header title="الـ dependency injection" imgSrc="adev/src/assets/images/dependency_injection.svg"> <!-- markdownlint-disable-line -->
 أعد استخدام الشيفرة وتحكّم في السلوكيات عبر تطبيقك واختباراتك.
 </docs-decorative-header>
 
-عندما تحتاج إلى مشاركة المنطق بين المكوّنات، يستفيد Angular من نمط التصميم [حقن التبعيات](guide/di) (dependency injection)، الذي يتيح لك إنشاء «خدمة» (service) تمكّنك من حقن الشيفرة في المكوّنات مع إدارتها من مصدر واحد موثوق.
+عندما تحتاج إلى مشاركة المنطق بين الـ components، يستفيد Angular من نمط التصميم [dependency injection](guide/di)، الذي يتيح لك إنشاء «service» يمكّنك من حقن الشيفرة في الـ components مع إدارتها من مصدر واحد موثوق.
 
-## ما الخدمات؟ {#what-are-services}
+## ما الـ services؟ {#what-are-services}
 
-الخدمات أجزاء من الشيفرة قابلة لإعادة الاستخدام يمكن حقنها.
+الـ services أجزاء من الشيفرة قابلة لإعادة الاستخدام يمكن حقنها.
 
-على غرار تعريف المكوّن، تتألف الخدمات مما يلي:
+على غرار تعريف الـ component، تتألف الـ services مما يلي:
 
-- **مزخرِف TypeScript** يصرّح بأن الصنف خدمة Angular عبر `@Service`، ويتيح لك تعريف خدمة يمكن الوصول إليها من أي مكان في تطبيقك.
-- **صنف TypeScript** يعرّف الشيفرة المطلوبة التي ستصبح متاحة عند حقن الخدمة
+- **الـ TypeScript decorator** يصرّح بأن الصنف (class) هو service في Angular عبر `@Service`، ويتيح لك تعريف service يمكن الوصول إليه من أي مكان في تطبيقك.
+- **صنف TypeScript** يعرّف الشيفرة المطلوبة التي ستصبح متاحة عند حقن الـ service
 
-إليك مثالًا لخدمة `Calculator`.
+إليك مثالًا لـ service `Calculator`.
 
 ```angular-ts
 import {Service} from '@angular/core';
@@ -26,14 +26,14 @@ export class Calculator {
 }
 ```
 
-## كيفية استخدام خدمة {#how-to-use-a-service}
+## كيفية استخدام service {#how-to-use-a-service}
 
-عندما تريد استخدام خدمة في مكوّن، عليك أن:
+عندما تريد استخدام service في component، عليك أن:
 
-1. تستورد الخدمة
-2. تصرّح عن حقل في الصنف تُحقن فيه الخدمة. أسنِد إلى حقل الصنف نتيجة استدعاء الدالة المدمجة [`inject`](/api/core/inject) التي تنشئ الخدمة
+1. تستورد الـ service
+2. تصرّح عن حقل في الصنف (class) يُحقن فيه الـ service. أسنِد إلى حقل الصنف نتيجة استدعاء الدالة المدمجة [`inject`](/api/core/inject) التي تنشئ الـ service
 
-إليك كيف قد يبدو ذلك في المكوّن `Receipt`:
+إليك كيف قد يبدو ذلك في الـ component `Receipt`:
 
 ```angular-ts
 import {Component, inject} from '@angular/core';
@@ -49,11 +49,11 @@ export class Receipt {
 }
 ```
 
-في هذا المثال، يُستخدم `Calculator` باستدعاء دالة Angular [`inject`](/api/core/inject) وتمرير الخدمة إليها.
+في هذا المثال، يُستخدم `Calculator` باستدعاء دالة Angular [`inject`](/api/core/inject) وتمرير الـ service إليها.
 
 ## الخطوة التالية {#next-step}
 
 <docs-pill-row>
   <docs-pill title="الخطوات التالية بعد الأساسيات" href="essentials/next-steps" />
-  <docs-pill title="الدليل المتعمق لحقن التبعيات" href="guide/di" />
+  <docs-pill title="الدليل المتعمق للـ dependency injection" href="guide/di" />
 </docs-pill-row>

@@ -2,12 +2,12 @@
 
 يمكنك تعريف إعدادات بناء مختلفة مسمّاة لمشروعك، مثل `development` و`staging`، لكل منها قيم افتراضية مختلفة.
 
-يمكن أن يكون لكل إعداد مسمّى قيم افتراضية لأي من الخيارات التي تنطبق على أهداف أدوات البناء (builder) المختلفة، مثل `build` و`serve` و`test`.
+يمكن أن يكون لكل إعداد مسمّى قيم افتراضية لأي من الخيارات التي تنطبق على أهداف الـ builders المختلفة، مثل `build` و`serve` و`test`.
 ويمكن بعدها لأوامر [Angular CLI](tools/cli) وهي `build` و`serve` و`test` أن تضع مكان الملفات النسخ المناسبة لبيئتك المستهدفة.
 
 ## إعدادات Angular CLI {#angular-cli-configurations}
 
-تدعم أدوات البناء في Angular CLI الكائن `configurations`، الذي يتيح الكتابة فوق خيارات معينة لأداة بناء بحسب الإعداد الممرَّر في سطر الأوامر.
+تدعم الـ builders في Angular CLI الكائن `configurations`، الذي يتيح الكتابة فوق خيارات معينة لـ builder بحسب الإعداد الممرَّر في سطر الأوامر.
 
 ```json
 
@@ -44,7 +44,7 @@ ng build --configuration debug
 
 ```
 
-يمكن تطبيق الإعدادات على أي أداة بناء في Angular CLI. ويمكن تحديد عدة إعدادات تفصل بينها فواصل. تُطبَّق الإعدادات بالترتيب، وعند تعارض الخيارات تُستخدم القيمة من الإعداد الأخير.
+يمكن تطبيق الإعدادات على أي builder في Angular CLI. ويمكن تحديد عدة إعدادات تفصل بينها فواصل. تُطبَّق الإعدادات بالترتيب، وعند تعارض الخيارات تُستخدم القيمة من الإعداد الأخير.
 
 ```shell
 
@@ -54,7 +54,7 @@ ng build --configuration debug,production,customer-facing
 
 ## ضبط القيم الافتراضية الخاصة بكل بيئة {#configure-environment-specific-defaults}
 
-تدعم `@angular/build:application` استبدال الملفات، وهو خيار لتبديل ملفات المصدر قبل تنفيذ البناء.
+يدعم `@angular/build:application` استبدال الملفات، وهو خيار لتبديل ملفات المصدر قبل تنفيذ البناء.
 واستخدام هذا الخيار مع `--configuration` يوفر آلية لضبط البيانات الخاصة بكل بيئة في تطبيقك.
 
 ابدأ بـ [توليد البيئات](cli/generate/environments) لإنشاء المجلد `src/environments/` وضبط المشروع لاستخدام استبدال الملفات.
@@ -89,7 +89,7 @@ export const environment = {
 ```
 
 يستخدم الأمر `build` هذا الملف بوصفه هدف البناء عندما لا تُحدَّد أي بيئة.
-ويمكنك إضافة متغيرات أخرى، إما على شكل خصائص إضافية في كائن البيئة، وإما على شكل كائنات منفصلة.
+ويمكنك إضافة متغيرات (variable) أخرى، إما على شكل خصائص (property) إضافية في كائن (object) البيئة، وإما على شكل كائنات منفصلة.
 فمثلًا، يضيف ما يلي قيمة افتراضية لمتغير إلى البيئة الافتراضية:
 
 ```ts
@@ -99,7 +99,7 @@ export const environment = {
 };
 ```
 
-CRITICAL: تُحزَّم الملفات الموجودة في `src/environments/` ضمن تطبيقك من جهة العميل، وتكون مرئية لكل من يحمّل الصفحة. لا تخزّن هنا أبدًا أسرارًا مثل مفاتيح API. استخدم بدلًا من ذلك وكيلًا من جهة الخادم أو مدير أسرار.
+CRITICAL: تُحزَّم الملفات الموجودة في `src/environments/` ضمن تطبيقك من جهة العميل (client)، وتكون مرئية لكل من يحمّل الصفحة. لا تخزّن هنا أبدًا أسرارًا مثل مفاتيح API. استخدم بدلًا من ذلك وكيلًا من جهة الخادم (server) أو مدير أسرار.
 
 يمكنك إضافة ملفات إعدادات خاصة بكل هدف، مثل `environment.development.ts`.
 يضبط المحتوى التالي القيم الافتراضية لهدف بناء بيئة التطوير:
@@ -113,7 +113,7 @@ export const environment = {
 
 ## استخدام المتغيرات الخاصة بكل بيئة في تطبيقك {#using-environment-specific-variables-in-your-app}
 
-لاستخدام إعدادات البيئات التي عرّفتها، يجب على مكوّناتك (components) استيراد ملف البيئات الأصلي:
+لاستخدام إعدادات البيئات التي عرّفتها، يجب على الـ components استيراد ملف البيئات الأصلي:
 
 ```ts
 import {environment} from './environments/environment';
@@ -121,7 +121,7 @@ import {environment} from './environments/environment';
 
 يضمن هذا أن يتمكن أمرا البناء والتشغيل من العثور على الإعدادات الخاصة بأهداف بناء محددة.
 
-تستخدم الشيفرة التالية في ملف المكوّن (`app.ts`) متغير بيئة معرّفًا في ملفات الإعدادات.
+تستخدم الشيفرة التالية في ملف الـ component (`app.ts`) متغير (variable) بيئة معرّفًا في ملفات الإعدادات.
 
 ```ts
 import {environment} from './../environments/environment';
@@ -152,7 +152,7 @@ fetch(environment.apiUrl);
 
 وهذا يعني أنك عندما تبني إعداد التطوير باستخدام `ng build --configuration development`، تحلّ محل الملف `src/environments/environment.ts` نسخةُ الملف الخاصة بالهدف، وهي `src/environments/environment.development.ts`.
 
-لإضافة بيئة تجهيز (staging)، أنشئ نسخة من `src/environments/environment.ts` باسم `src/environments/environment.staging.ts`، ثم أضف الإعداد `staging` إلى `angular.json`:
+لإضافة بيئة تجهيز، أنشئ نسخة من `src/environments/environment.ts` باسم `src/environments/environment.staging.ts`، ثم أضف الإعداد `staging` إلى `angular.json`:
 
 ```json
 

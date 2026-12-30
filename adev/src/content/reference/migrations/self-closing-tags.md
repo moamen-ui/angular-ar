@@ -1,10 +1,10 @@
-# الترحيل إلى الوسوم ذاتية الإغلاق
+# الـ migration إلى الوسوم ذاتية الإغلاق
 
-الوسوم ذاتية الإغلاق مدعومة في قوالب (templates) Angular منذ الإصدار [v16](https://blog.angular.dev/angular-v16-is-here-4d7a28ec680d#7065).
+الوسوم ذاتية الإغلاق مدعومة في الـ templates في Angular منذ الإصدار [v16](https://blog.angular.dev/angular-v16-is-here-4d7a28ec680d#7065).
 
-يرحّل مخطط التوليد (schematic) هذا القوالب في تطبيقك لتستخدم الوسوم ذاتية الإغلاق.
+يرحّل هذا الـ schematic الـ templates في تطبيقك لتستخدم الوسوم ذاتية الإغلاق.
 
-شغّل المخطط بالأمر التالي:
+شغّل الـ schematic بالأمر التالي:
 
 ```shell
 ng generate @angular/core:self-closing-tag

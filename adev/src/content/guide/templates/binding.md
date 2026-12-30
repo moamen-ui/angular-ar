@@ -1,10 +1,10 @@
 # ربط النص والخصائص والسمات الديناميكية
 
-في Angular، يُنشئ **الربط (binding)** اتصالًا ديناميكيًا بين قالب (template) المكوّن (component) وبياناته. ويضمن هذا الاتصال أن تُحدِّث التغييراتُ في بيانات المكوّن القالبَ المعروض تلقائيًا.
+في Angular، يُنشئ **الـ binding** اتصالًا ديناميكيًا بين الـ template الخاص بالـ component وبياناته. ويضمن هذا الاتصال أن تؤدي التغييرات في بيانات الـ component إلى تحديث الـ template المعروض تلقائيًا.
 
-## عرض النص الديناميكي باستخدام الاستيفاء النصي {#render-dynamic-text-with-text-interpolation}
+## عرض النص الديناميكي باستخدام الـ text interpolation {#render-dynamic-text-with-text-interpolation}
 
-يمكنك ربط نص ديناميكي في القوالب باستخدام الأقواس المعقوفة المزدوجة، وهي تُخبر Angular بأنه مسؤول عن التعبير الموجود داخلها وعن ضمان تحديثه بشكل صحيح. ويُسمّى هذا **الاستيفاء النصي (text interpolation)**.
+يمكنك ربط نص ديناميكي في الـ templates باستخدام الأقواس المعقوفة المزدوجة، وهي تُخبر Angular بأنه مسؤول عن التعبير (expression) الموجود داخلها وعن ضمان تحديثه بشكل صحيح. ويُسمّى هذا **الـ text interpolation**.
 
 ```angular-ts
 @Component({
@@ -25,7 +25,7 @@ export class App {
 <p>Your color preference is dark.</p>
 ```
 
-ينبغي لعمليات الربط التي تتغيّر مع مرور الوقت أن تقرأ قيمها من [الإشارات (signals)](/guide/signals). يتتبّع Angular الإشارات المقروءة في القالب، ويُحدِّث الصفحة المعروضة عندما تتغيّر قيم تلك الإشارات.
+ينبغي للـ bindings التي تتغيّر مع مرور الوقت أن تقرأ قيمها من [الـ signals](/guide/signals). يتتبّع Angular الـ signals المقروءة في الـ template، ويُحدِّث الصفحة المعروضة عندما تتغيّر قيم تلك الـ signals.
 
 ```angular-ts
 @Component({
@@ -43,28 +43,28 @@ export class App {
 }
 ```
 
-لمزيد من التفاصيل، راجع [دليل الإشارات](/guide/signals).
+لمزيد من التفاصيل، راجع [دليل الـ signals](/guide/signals).
 
-وبالعودة إلى مثال السمة اللونية، إذا نقر المستخدم على زر يُحدِّث الإشارة `theme` إلى `'light'` بعد تحميل الصفحة، فستتحدّث الصفحة وفقًا لذلك لتصبح:
+وبالعودة إلى مثال السمة اللونية، إذا نقر المستخدم على زر يُحدِّث الـ signal `theme` إلى `'light'` بعد تحميل الصفحة، فستتحدّث الصفحة وفقًا لذلك لتصبح:
 
 ```angular-html
 <!-- Rendered Output -->
 <p>Your color preference is light.</p>
 ```
 
-يمكنك استخدام الاستيفاء النصي في أي موضع تكتب فيه عادةً نصًا في HTML.
+يمكنك استخدام الـ text interpolation في أي موضع تكتب فيه عادةً نصًا في HTML.
 
-تُحوَّل قيم التعبيرات إلى سلسلة نصية. وتُعرض القيمتان `null` و`undefined` كسلسلة فارغة. أما الكائنات والمصفوفات فتُحوَّل باستخدام الدالة `toString` الخاص بالقيمة.
+تُحوَّل قيم التعبيرات إلى سلسلة نصية (string). وتُعرض القيمتان `null` و`undefined` كسلسلة فارغة. أما الكائنات (object) والمصفوفات (array) فتُحوَّل باستخدام الدالة `toString` الخاصة بالقيمة.
 
 ## ربط الخصائص والسمات الديناميكية {#binding-dynamic-properties-and-attributes}
 
-يدعم Angular ربط القيم الديناميكية بخصائص الكائنات وسمات HTML باستخدام الأقواس المربعة.
+يدعم Angular ربط القيم الديناميكية بالخصائص (property) في الكائنات (object) وبالسمات (attribute) في HTML باستخدام الأقواس المربعة.
 
-يمكنك الربط بالخصائص في نسخة (instance) DOM الخاصة بعنصر HTML، أو نسخة [مكوّن](/guide/components)، أو نسخة [موجّه (directive)](/guide/directives).
+يمكنك الربط بالخصائص في نسخة DOM الخاصة بالعنصر (element) في HTML، أو نسخة [الـ component](/guide/components)، أو نسخة [الـ directive](/guide/directives).
 
 ### خصائص العناصر الأصلية {#native-element-properties}
 
-لكل عنصر HTML تمثيل مقابل في DOM. فمثلًا، يقابل كلَّ عنصر HTML من النوع `<button>` نسخةٌ من `HTMLButtonElement` في DOM. وفي Angular، تستخدم ربط الخصائص (property binding) لتعيين القيم مباشرةً إلى تمثيل العنصر في DOM.
+لكل عنصر (element) في HTML تمثيل مقابل في الـ DOM. فمثلًا، يقابل كلَّ عنصر HTML من النوع `<button>` نسخةٌ من `HTMLButtonElement` في الـ DOM. وفي Angular، تستخدم الـ property bindings لتعيين القيم مباشرةً إلى تمثيل العنصر في الـ DOM.
 
 ```angular-html
 <!-- Bind the `disabled` property on the button element's DOM object -->
@@ -73,9 +73,9 @@ export class App {
 
 في هذا المثال، كلما تغيّرت `isFormValid`، يعيّن Angular تلقائيًا الخاصية `disabled` لنسخة `HTMLButtonElement`.
 
-### خصائص المكوّنات والموجّهات {#component-and-directive-properties}
+### خصائص الـ components والـ directives {#component-and-directive-properties}
 
-عندما يكون العنصر مكوّنًا في Angular، يمكنك استخدام ربط الخصائص لتعيين خصائص مُدخلات المكوّن باستخدام صياغة الأقواس المربعة نفسها.
+عندما يكون العنصر (element) من نوع component في Angular، يمكنك استخدام الـ property bindings لتعيين خصائص (property) الـ inputs في الـ component باستخدام صياغة (syntax) الأقواس المربعة نفسها.
 
 ```angular-html
 <!-- Bind the `value` property on the `MyListbox` component instance. -->
@@ -84,7 +84,7 @@ export class App {
 
 في هذا المثال، كلما تغيّرت `mySelection`، يعيّن Angular تلقائيًا الخاصية `value` لنسخة `MyListbox`.
 
-ويمكنك الربط بخصائص الموجّهات أيضًا.
+ويمكنك الربط بخصائص الـ directives أيضًا.
 
 ```angular-html
 <!-- Bind to the `ngSrc` property of the `NgOptimizedImage` directive  -->
@@ -93,7 +93,7 @@ export class App {
 
 ### السمات {#attributes}
 
-عندما تحتاج إلى تعيين سمات HTML ليس لها خصائص DOM مقابلة، مثل سمات SVG، يمكنك ربط السمات بالعناصر في قالبك باستخدام البادئة `attr.`.
+عندما تحتاج إلى تعيين سمات (attribute) في HTML ليس لها خصائص (property) مقابلة في الـ DOM، مثل سمات SVG، يمكنك ربط السمات بالعناصر (element) في الـ template باستخدام البادئة `attr.`.
 
 <!-- prettier-ignore -->
 ```angular-html
@@ -103,24 +103,24 @@ export class App {
 
 في هذا المثال، كلما تغيّرت `listRole`، يعيّن Angular تلقائيًا السمة `role` للعنصر `<ul>` باستدعاء `setAttribute`.
 
-وإذا كانت قيمة ربط السمة `null` أو `undefined`، يزيل Angular السمة باستدعاء `removeAttribute`.
+وإذا كانت قيمة الـ binding الخاص بالسمة `null` أو `undefined`، يزيل Angular السمة باستدعاء `removeAttribute`.
 
-### الاستيفاء النصي في الخصائص والسمات {#text-interpolation-in-properties-and-attributes}
+### الـ text interpolation في الخصائص والسمات {#text-interpolation-in-properties-and-attributes}
 
-يمكنك أيضًا استخدام صياغة الاستيفاء النصي في الخصائص والسمات، وذلك باستخدام الأقواس المعقوفة المزدوجة بدلًا من الأقواس المربعة حول اسم الخاصية أو السمة. وعند استخدام هذه الصياغة، يتعامل Angular مع الإسناد على أنه ربط خاصية.
+يمكنك أيضًا استخدام صياغة (syntax) الـ text interpolation في الخصائص (property) والسمات (attribute)، وذلك باستخدام الأقواس المعقوفة المزدوجة بدلًا من الأقواس المربعة حول اسم الخاصية أو السمة. وعند استخدام هذه الصياغة، يتعامل Angular مع الإسناد على أنه property binding.
 
 ```angular-html
 <!-- Binds a value to the `alt` property of the image element's DOM object. -->
 <img src="profile-photo.jpg" alt="Profile photo of {{ firstName() }}" />
 ```
 
-## ربط أصناف CSS وخصائص التنسيق {#css-class-and-style-property-bindings}
+## الـ bindings الخاصة بأصناف CSS وخصائص التنسيق {#css-class-and-style-property-bindings}
 
-يدعم Angular ميزات إضافية لربط أصناف CSS وخصائص تنسيق CSS بالعناصر.
+يدعم Angular ميزات إضافية لربط أصناف CSS (CSS class) وخصائص (property) تنسيق CSS بالعناصر (element).
 
 ### أصناف CSS {#css-classes}
 
-يمكنك إنشاء ربط صنف CSS لإضافة صنف CSS إلى عنصر أو إزالته منه بشكل مشروط، بناءً على ما إذا كانت القيمة المربوطة [صادقة أم زائفة (truthy or falsy)](https://developer.mozilla.org/en-US/docs/Glossary/Truthy).
+يمكنك إنشاء binding لصنف CSS (CSS class) لإضافة صنف CSS إلى عنصر (element) أو إزالته منه بشكل مشروط، بناءً على ما إذا كانت القيمة المربوطة [صادقة أم زائفة (truthy or falsy)](https://developer.mozilla.org/en-US/docs/Glossary/Truthy).
 
 <!-- prettier-ignore -->
 ```angular-html
@@ -128,13 +128,13 @@ export class App {
 <ul [class.expanded]="isExpanded()">
 ```
 
-يمكنك أيضًا الربط مباشرةً بالخاصية `class`. يقبل Angular ثلاثة أنواع من القيم:
+يمكنك أيضًا الربط مباشرةً بالخاصية `class`. يقبل Angular ثلاثة أنواع (type) من القيم:
 
 | وصف قيمة `class`                                                                                                          | نوع TypeScript        |
 | ------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| سلسلة نصية تحتوي على صنف CSS واحد أو أكثر تفصل بينها مسافات                                                               | `string`              |
-| مصفوفة من سلاسل أسماء أصناف CSS                                                                                           | `string[]`            |
-| كائن يكون فيه اسم كل خاصية اسمَ صنف CSS، وتحدّد القيمة المقابلة ما إذا كان ذلك الصنف يُطبَّق على العنصر بناءً على كونها صادقة (truthy). | `Record<string, any>` |
+| سلسلة نصية (string) تحتوي على صنف CSS واحد أو أكثر تفصل بينها مسافات                                                      | `string`              |
+| مصفوفة (array) من سلاسل أسماء أصناف CSS                                                                                   | `string[]`            |
+| كائن (object) يكون فيه اسم كل خاصية اسمَ صنف CSS، وتحدّد القيمة المقابلة ما إذا كان ذلك الصنف يُطبَّق على العنصر بناءً على كونها صادقة. | `Record<string, any>` |
 
 ```angular-ts
 @Component({
@@ -155,7 +155,7 @@ export class UserProfile {
 }
 ```
 
-يعرض المثال أعلاه DOM التالي:
+يعرض المثال أعلاه الـ DOM التالي:
 
 <!-- prettier-ignore -->
 ```angular-html
@@ -166,7 +166,7 @@ export class UserProfile {
 
 يقسّم Angular القيمة النصية عند المسافات البيضاء ويتجاهل السلاسل الفارغة.
 
-عند استخدام أصناف CSS الثابتة، والربط المباشر بـ`class`، وربط أصناف محددة، يجمع Angular بذكاء جميع الأصناف في النتيجة المعروضة.
+عند استخدام أصناف CSS الثابتة (static)، والربط المباشر بـ`class`، وربط أصناف محددة، يجمع Angular بذكاء جميع الأصناف في النتيجة المعروضة.
 
 ```angular-ts
 @Component({
@@ -190,13 +190,13 @@ export class Listbox {
 
 عند ربط `class` بمصفوفة أو كائن، يقارن Angular القيمة السابقة بالقيمة الحالية باستخدام عامل المساواة الثلاثي (`===`). ويجب عليك إنشاء نسخة جديدة من الكائن أو المصفوفة عند تعديل هذه القيم كي يطبّق Angular أي تحديثات.
 
-إذا كان للعنصر عدة عمليات ربط لصنف CSS نفسه، يحلّ Angular التعارضات باتباع ترتيب أسبقية التنسيقات لديه.
+إذا كان للعنصر عدة bindings لصنف CSS نفسه، يحلّ Angular التعارضات باتباع ترتيب أسبقية التنسيقات لديه.
 
-NOTE: لا تدعم عمليات ربط الأصناف أسماء أصناف مفصولة بمسافات داخل مفتاح واحد. كما أنها لا تدعم تغيير الكائنات في مكانها، لأن مرجع الربط يبقى نفسه. إذا احتجت إلى أحد هذين الأمرين، فاستخدم الموجّه [ngClass](/api/common/NgClass).
+NOTE: لا تدعم الـ bindings الخاصة بالأصناف أسماء أصناف مفصولة بمسافات داخل مفتاح واحد. كما أنها لا تدعم تعديل الكائنات نفسها (mutation)، لأن مرجع الـ binding يبقى نفسه. إذا احتجت إلى أحد هذين الأمرين، فاستخدم الـ directive [ngClass](/api/common/NgClass).
 
 ### خصائص تنسيق CSS {#css-style-properties}
 
-يمكنك أيضًا الربط بخصائص تنسيق CSS مباشرةً على عنصر.
+يمكنك أيضًا الربط بخصائص (property) تنسيق CSS مباشرةً على عنصر (element).
 
 <!-- prettier-ignore -->
 ```angular-html
@@ -212,12 +212,12 @@ NOTE: لا تدعم عمليات ربط الأصناف أسماء أصناف م�
 <section [style.height.px]="sectionHeightInPixels()">
 ```
 
-يمكنك أيضًا تعيين عدة قيم تنسيق في ربط واحد. يقبل Angular أنواع القيم التالية:
+يمكنك أيضًا تعيين عدة قيم تنسيق في binding واحد. يقبل Angular أنواع (type) القيم التالية:
 
 | وصف قيمة `style`                                                                       | نوع TypeScript        |
 | -------------------------------------------------------------------------------------- | --------------------- |
-| سلسلة نصية تحتوي على صفر أو أكثر من تصريحات CSS، مثل `"display: flex; margin: 8px"`.   | `string`              |
-| كائن يكون فيه اسم كل خاصية اسمَ خاصية CSS، وتكون القيمة المقابلة هي قيمة تلك الخاصية.   | `Record<string, any>` |
+| سلسلة نصية (string) تحتوي على صفر أو أكثر من تصريحات CSS، مثل `"display: flex; margin: 8px"`. | `string`              |
+| كائن (object) يكون فيه اسم كل خاصية اسمَ خاصية CSS، وتكون القيمة المقابلة هي قيمة تلك الخاصية. | `Record<string, any>` |
 
 ```angular-ts
 @Component({
@@ -236,7 +236,7 @@ export class UserProfile {
 }
 ```
 
-يعرض المثال أعلاه DOM التالي.
+يعرض المثال أعلاه الـ DOM التالي.
 
 <!-- prettier-ignore -->
 ```angular-html
@@ -246,11 +246,11 @@ export class UserProfile {
 
 عند ربط `style` بكائن، يقارن Angular القيمة السابقة بالقيمة الحالية باستخدام عامل المساواة الثلاثي (`===`). ويجب عليك إنشاء نسخة جديدة من الكائن عند تعديل هذه القيم كي يطبّق Angular أي تحديثات.
 
-إذا كان للعنصر عدة عمليات ربط لخاصية التنسيق نفسها، يحلّ Angular التعارضات باتباع ترتيب أسبقية التنسيقات لديه.
+إذا كان للعنصر عدة bindings لخاصية التنسيق نفسها، يحلّ Angular التعارضات باتباع ترتيب أسبقية التنسيقات لديه.
 
 ## سمات ARIA {#aria-attributes}
 
-يدعم Angular ربط القيم النصية بسمات ARIA.
+يدعم Angular ربط القيم النصية بالسمات (attribute) الخاصة بـ ARIA.
 
 ```angular-html
 <button type="button" [aria-label]="actionLabel()">
@@ -258,6 +258,6 @@ export class UserProfile {
 </button>
 ```
 
-يكتب Angular القيمة النصية في السمة `aria-label` للعنصر، ويزيلها عندما تكون القيمة المربوطة `null` أو `undefined`.
+يكتب Angular القيمة النصية في السمة `aria-label` للعنصر (element)، ويزيلها عندما تكون القيمة المربوطة `null` أو `undefined`.
 
-تتيح بعض ميزات ARIA خصائص DOM أو مُدخلات موجّهات تقبل قيمًا منظّمة (مثل مراجع العناصر). استخدم ربط الخصائص المعتاد في تلك الحالات. راجع [دليل إمكانية الوصول](/best-practices/a11y#aria-attributes-and-properties) للاطلاع على أمثلة وإرشادات إضافية.
+تتيح بعض ميزات ARIA خصائص (property) في الـ DOM أو الـ inputs في الـ directives تقبل قيمًا منظّمة (مثل مراجع العناصر). استخدم الـ property bindings المعتادة في تلك الحالات. راجع [دليل إمكانية الوصول (accessibility)](/best-practices/a11y#aria-attributes-and-properties) للاطلاع على أمثلة وإرشادات إضافية.

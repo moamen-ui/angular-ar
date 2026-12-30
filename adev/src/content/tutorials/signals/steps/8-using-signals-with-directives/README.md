@@ -1,15 +1,15 @@
-# استخدام الإشارات مع الموجّهات
+# استخدام الـ signals مع الـ directives
 
-بعد أن تعلّمت [استخدام الإشارات (signals) مع الخدمات](/tutorials/signals/7-using-signals-with-services)، لنستكشف كيف تستخدم الموجّهات (directives) الإشارات. **الخبر السار: تعمل الإشارات في الموجّهات تمامًا كما تعمل في المكوّنات!** والفرق الرئيسي أنه بما أن الموجّهات ليس لها قوالب (templates)، فستستخدم الإشارات أساسًا في ربط المضيف (host bindings) لتحديث العنصر المضيف (host element) بشكل تفاعلي.
+بعد أن تعلّمت [استخدام الـ signals مع الـ services](/tutorials/signals/7-using-signals-with-services)، لنستكشف كيف تستخدم الـ directives الـ signals. **الخبر السار: تعمل الـ signals في الـ directives تمامًا كما تعمل في الـ components!** والفرق الرئيسي أنه بما أن الـ directives ليس لها templates، فستستخدم الـ signals أساسًا في الـ host bindings لتحديث الـ host element بشكل تفاعلي (reactive).
 
-في هذا النشاط، ستبني موجّه تمييز يوضّح كيف تُنشئ الإشارات سلوكًا تفاعليًا في الموجّهات.
+في هذا النشاط، ستبني directive للتمييز يوضّح كيف تُنشئ الـ signals سلوكًا تفاعليًا في الـ directives.
 
 <hr />
 
 <docs-workflow>
 
-<docs-step title="جهّز الإشارات كما تفعل في المكوّن {#set-up-signals-just-like-in-a-component}">
-استورد دوال الإشارات وأنشئ حالتك التفاعلية. يعمل هذا تمامًا كما في المكوّنات:
+<docs-step title="جهّز الـ signals كما تفعل في الـ component {#set-up-signals-just-like-in-a-component}">
+استورد دوال (function) الـ signals وأنشئ حالتك (state) التفاعلية. يعمل هذا تمامًا كما في الـ components:
 
 ```ts
 import {Directive, input, signal, computed} from '@angular/core';
@@ -42,11 +42,11 @@ export class HighlightDirective {
 }
 ```
 
-لاحظ أن هذا مطابق لأنماط المكوّنات؛ والفرق الوحيد أننا داخل `@Directive` بدلًا من `@Component`.
+لاحظ أن هذا مطابق لأنماط الـ components؛ والفرق الوحيد أننا داخل `@Directive` بدلًا من `@Component`.
 </docs-step>
 
-<docs-step title="استخدم الإشارات في ربط المضيف {#use-signals-in-host-bindings}">
-بما أن الموجّهات ليس لها قوالب، فستستخدم الإشارات في **ربط المضيف** لتحديث العنصر المضيف بشكل تفاعلي. أضف إعداد `host` ومعالجات الأحداث:
+<docs-step title="استخدم الـ signals في الـ host bindings {#use-signals-in-host-bindings}">
+بما أن الـ directives ليس لها templates، فستستخدم الـ signals في **الـ host bindings** لتحديث الـ host element بشكل تفاعلي. أضف إعداد `host` ومعالجات الأحداث (event handler):
 
 ```ts
 @Directive({
@@ -70,11 +70,11 @@ export class HighlightDirective {
 }
 ```
 
-يُعاد تقييم ربط المضيف تلقائيًا عند تغيّر الإشارات، تمامًا مثل ربط القوالب في المكوّنات! عندما تتغيّر `isHovered`، تعيد الإشارة المحسوبة `backgroundStyle` الحساب، ويحدّث ربط المضيف نمط العنصر.
+يُعاد تقييم الـ host bindings تلقائيًا عند تغيّر الـ signals، تمامًا مثل الـ template bindings في الـ components! عندما تتغيّر `isHovered`، يعيد الـ computed signal `backgroundStyle` الحساب، ويحدّث الـ host binding نمط العنصر (element).
 </docs-step>
 
-<docs-step title="استخدم الموجّه في قالبك {#use-the-directive-in-your-template}">
-حدّث قالب التطبيق لتوضيح عمل الموجّه التفاعلي:
+<docs-step title="استخدم الـ directive في الـ template {#use-the-directive-in-your-template}">
+حدّث الـ template الخاص بالتطبيق لتوضيح عمل الـ directive التفاعلي:
 
 ```angular-html
 template: `
@@ -90,15 +90,15 @@ template: `
 `,
 ```
 
-يطبّق الموجّه التمييز التفاعلي تلقائيًا بناءً على إشارات المُدخلات!
+يطبّق الـ directive التمييز التفاعلي تلقائيًا بناءً على الـ signal inputs!
 </docs-step>
 
 </docs-workflow>
 
-رائع! لقد رأيت الآن كيف تعمل الإشارات مع الموجّهات. من أهم ما تستخلصه من هذا الدرس:
+رائع! لقد رأيت الآن كيف تعمل الـ signals مع الـ directives. من أهم ما تستخلصه من هذا الدرس:
 
-- **الإشارات شاملة** - تعمل جميع واجهات الإشارات (`input()` و`signal()` و`computed()` و`effect()`) بالطريقة نفسها في الموجّهات والمكوّنات
-- **ربط المضيف هو الاستخدام الأساسي** - بما أن الموجّهات ليس لها قوالب، فإنك تستخدم الإشارات في ربط المضيف لتعديل العنصر المضيف بشكل تفاعلي
-- **الأنماط التفاعلية نفسها** - تؤدي تحديثات الإشارات تلقائيًا إلى إعادة تقييم الإشارات المحسوبة وربط المضيف، تمامًا كما في قوالب المكوّنات
+- **الـ signals شاملة** - تعمل جميع الـ APIs الخاصة بالـ signals (`input()` و`signal()` و`computed()` و`effect()`) بالطريقة نفسها في الـ directives والـ components
+- **الـ host bindings هي الاستخدام الأساسي** - بما أن الـ directives ليس لها templates، فإنك تستخدم الـ signals في الـ host bindings لتعديل الـ host element بشكل تفاعلي
+- **الأنماط التفاعلية نفسها** - تؤدي تحديثات الـ signals تلقائيًا إلى إعادة تقييم الـ computed signals والـ host bindings، تمامًا كما في الـ templates الخاصة بالـ components
 
-في الدرس التالي، ستتعلم [كيف تستعلم عن العناصر الابنة باستخدام استعلامات الإشارات](/tutorials/signals/9-query-child-elements-with-signal-queries)!
+في الدرس التالي، ستتعلم [كيف تستعلم عن العناصر الابنة (child) باستخدام الـ signal queries](/tutorials/signals/9-query-child-elements-with-signal-queries)!

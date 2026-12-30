@@ -1,15 +1,15 @@
-# الترحيل من NgStyle إلى ربط الأنماط
+# الـ migration من NgStyle إلى الـ style bindings
 
-يرحّل مخطط التوليد (schematic) هذا استخدامات الموجّه (directive) NgStyle في تطبيقك إلى ربط (binding) الأنماط.
-ولن يرحّل إلا الاستخدامات التي يُعدّ ترحيلها آمنًا.
+يحوّل هذا الـ schematic استخدامات الـ directive NgStyle في تطبيقك إلى الـ style bindings.
+ولن يحوّل إلا الاستخدامات التي يُعدّ تطبيق الـ migration عليها آمنًا.
 
-شغّل المخطط بالأمر التالي:
+شغّل الـ schematic بالأمر التالي:
 
 ```bash
 ng generate @angular/core:ngstyle-to-style
 ```
 
-يتحوّل الكائن ذو المفتاح الواحد إلى ربط بخاصية النمط تلك وحدها.
+يتحوّل الكائن (object) ذو المفتاح الواحد إلى binding بخاصية (property) النمط تلك وحدها.
 
 #### قبل {#before}
 
@@ -23,7 +23,7 @@ ng generate @angular/core:ngstyle-to-style
 <div [style.background-color]="'red'"></div>
 ```
 
-ويتحوّل الكائن الذي يحوي أكثر من مفتاح إلى ربط `[style]` واحد.
+ويتحوّل الكائن (object) الذي يحوي أكثر من مفتاح إلى `[style]` binding واحد.
 
 #### قبل {#multiple-keys-before}
 
@@ -39,13 +39,13 @@ ng generate @angular/core:ngstyle-to-style
 
 ## خيارات الإعداد {#configuration-options}
 
-يدعم الترحيل (migration) بعض الخيارات لضبطه بدقة وفق احتياجاتك الخاصة.
+يدعم الـ migration بعض الخيارات لضبطه بدقة وفق احتياجاتك الخاصة.
 
 ### `--best-effort-mode`
 
-افتراضيًا، يتجنّب الترحيل استخدامات `NgStyle` التي تعتمد على مراجع الكائنات.
-وعند تفعيل الخيار `--best-effort-mode`، تُرحَّل أيضًا نسخ (instances) `ngStyle` المرتبطة بمراجع كائنات.
-وقد يكون ترحيلها غير آمن، مثلًا إذا عُدّل الكائن المرتبط.
+افتراضيًا، يتجنّب الـ migration استخدامات `NgStyle` التي تعتمد على مراجع الكائنات (object).
+وعند تفعيل الخيار `--best-effort-mode`، يُطبَّق الـ migration أيضًا على نسخ `ngStyle` المرتبطة بمراجع كائنات.
+وقد يكون تطبيق الـ migration عليها غير آمن، مثلًا إذا عُدّلت قيمة الكائن المرتبط نفسها (mutate).
 
 ```html
 <div [ngStyle]="styleObject"></div>

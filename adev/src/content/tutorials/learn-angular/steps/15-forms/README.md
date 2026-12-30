@@ -1,12 +1,12 @@
 # نظرة عامة على النماذج
 
-النماذج (forms) جزء كبير من كثير من التطبيقات، لأنها تمكّن تطبيقك من استقبال ما يُدخله المستخدم. لنتعرّف على كيفية التعامل مع النماذج في Angular.
+النماذج جزء كبير من كثير من التطبيقات، لأنها تمكّن تطبيقك من استقبال ما يُدخله المستخدم. لنتعرّف على كيفية التعامل مع النماذج في Angular.
 
-في Angular نوعان من النماذج: المعتمدة على القالب (template-driven) والتفاعلية (reactive). ستتعرّف على كليهما خلال الأنشطة القليلة القادمة.
+في Angular نوعان من النماذج: الـ template-driven forms والـ reactive forms. ستتعرّف على كليهما خلال الأنشطة القليلة القادمة.
 
 NOTE: تعرّف على المزيد حول [النماذج في Angular في الدليل المفصّل](/guide/forms).
 
-في هذا النشاط، ستتعلم كيف تُعدّ نموذجًا باستخدام الأسلوب المعتمد على القالب.
+في هذا النشاط، ستتعلم كيف تُعدّ نموذجًا باستخدام الأسلوب المعتمد على الـ template.
 
 <hr>
 
@@ -14,7 +14,7 @@ NOTE: تعرّف على المزيد حول [النماذج في Angular في ا
 
 <docs-step title="أنشئ حقل إدخال {#create-an-input-field}">
 
-في `user.ts`، حدّث القالب بإضافة حقل إدخال نصي، مع ضبط `id` على `framework`، والنوع على `text`.
+في `user.ts`، حدّث الـ template بإضافة حقل إدخال نصي، مع ضبط `id` على `framework`، والنوع على `text`.
 
 ```angular-html
 <label for="framework">
@@ -27,7 +27,7 @@ NOTE: تعرّف على المزيد حول [النماذج في Angular في ا
 
 <docs-step title="استورد `FormsModule` {#import-formsmodule}">
 
-لكي يستخدم هذا النموذج ميزات Angular التي تتيح ربط البيانات بالنماذج، عليك استيراد `FormsModule`.
+لكي يستخدم هذا النموذج ميزات Angular التي تتيح الـ data binding للنماذج، عليك استيراد `FormsModule`.
 
 استورد `FormsModule` من `@angular/forms` وأضفه إلى المصفوفة `imports` في `User`.
 
@@ -44,11 +44,11 @@ export class User {}
 
 </docs-step>
 
-<docs-step title="أضف ربطًا بقيمة حقل الإدخال {#add-binding-to-the-value-of-the-input}">
+<docs-step title="أضف binding لقيمة حقل الإدخال {#add-binding-to-the-value-of-the-input}">
 
-تحتوي `FormsModule` على موجّه (directive) اسمه `ngModel` يربط قيمة حقل الإدخال بخاصية في الصنف (class) الخاص بك.
+تحتوي `FormsModule` على directive اسمه `ngModel` يربط قيمة حقل الإدخال بخاصية (property) في الصنف (class) الخاص بك.
 
-حدّث حقل الإدخال ليستخدم الموجّه `ngModel`، وتحديدًا بالصياغة التالية `[(ngModel)]="favoriteFramework"` لربطه بالخاصية `favoriteFramework`.
+حدّث حقل الإدخال ليستخدم الـ directive `ngModel`، وتحديدًا بالصياغة (syntax) التالية `[(ngModel)]="favoriteFramework"` لربطه بالخاصية `favoriteFramework`.
 
 ```html {highlight:[3]}
 <label for="framework">
@@ -59,7 +59,7 @@ export class User {}
 
 بعد إجراء التغييرات، جرّب إدخال قيمة في حقل الإدخال. لاحظ كيف تتحدّث على الشاشة (نعم، أمر رائع جدًا).
 
-NOTE: تُعرف الصياغة `[()]` باسم "banana in a box" (موزة في صندوق)، لكنها تمثّل الربط ثنائي الاتجاه: ربط الخصائص وربط الأحداث. تعرّف على المزيد في [توثيق Angular حول ربط البيانات ثنائي الاتجاه](guide/templates/two-way-binding).
+NOTE: تُعرف الصياغة `[()]` باسم "banana in a box" (موزة في صندوق)، لكنها تمثّل الـ two-way binding: الـ property binding والـ event binding. تعرّف على المزيد في [توثيق Angular حول الـ two-way data binding](guide/templates/two-way-binding).
 
 </docs-step>
 

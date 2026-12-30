@@ -21,32 +21,32 @@ TypeScript،
 
 ### افصل الكلمات في أسماء الملفات بشرطات {#separate-words-in-file-names-with-hyphens}
 
-افصل الكلمات داخل اسم الملف بشرطات (`-`). على سبيل المثال، المكوّن (component) المسمى `UserProfile`
+افصل الكلمات داخل اسم الملف بشرطات (`-`). على سبيل المثال، الـ component المسمى `UserProfile`
 يكون اسم ملفه `user-profile.ts`.
 
 ### استخدم اسم الملف نفسه لاختباراته مع إضافة `.spec` في النهاية {#use-the-same-name-for-a-files-tests-with-spec-at-the-end}
 
 في اختبارات الوحدة (unit test)، أنهِ أسماء الملفات بـ `.spec.ts`. على سبيل المثال، ملف اختبار الوحدة
-للمكوّن `UserProfile` يكون اسمه `user-profile.spec.ts`.
+للـ component `UserProfile` يكون اسمه `user-profile.spec.ts`.
 
 ### طابق أسماء الملفات مع معرّف TypeScript الذي بداخلها {#match-file-names-to-the-typescript-identifier-within}
 
 ينبغي أن تصف أسماء الملفات عمومًا محتوى الشيفرة في الملف. وعندما يحتوي الملف على
 صنف (class) في TypeScript، ينبغي أن يعكس اسم الملف اسم ذلك الصنف. على سبيل المثال، الملف الذي يحتوي على
-مكوّن اسمه `UserProfile` يكون اسمه `user-profile.ts`.
+component اسمه `UserProfile` يكون اسمه `user-profile.ts`.
 
 إذا كان الملف يحتوي على أكثر من معرّف رئيسي قابل للتسمية، فاختر اسمًا يصف
 الموضوع المشترك للشيفرة بداخله. وإذا كانت الشيفرة في الملف لا تندرج ضمن موضوع مشترك أو مجال
 ميزة واحد، ففكّر في تقسيمها إلى ملفات مختلفة. تجنب أسماء الملفات العامة أكثر من اللازم
 مثل `helpers.ts` أو `utils.ts` أو `common.ts`.
 
-### استخدم اسم الملف نفسه لملف TypeScript وقالب المكوّن وأنماطه {#use-the-same-file-name-for-a-components-typescript-template-and-styles}
+### استخدم اسم الملف نفسه لملف TypeScript والـ template وأنماط الـ component {#use-the-same-file-name-for-a-components-typescript-template-and-styles}
 
-تتكون المكوّنات عادةً من ملف TypeScript واحد وملف قالب (template) واحد وملف أنماط واحد. ينبغي أن
-تشترك هذه الملفات في الاسم نفسه مع امتدادات مختلفة. على سبيل المثال، يمكن أن يكون للمكوّن
+تتكون الـ components عادةً من ملف TypeScript واحد وملف template واحد وملف أنماط واحد. ينبغي أن
+تشترك هذه الملفات في الاسم نفسه مع امتدادات مختلفة. على سبيل المثال، يمكن أن يكون للـ component
 `UserProfile` الملفات `user-profile.ts` و`user-profile.html` و`user-profile.css`.
 
-إذا كان للمكوّن أكثر من ملف أنماط واحد، فألحق بالاسم كلمات إضافية تصف
+إذا كان للـ component أكثر من ملف أنماط واحد، فألحق بالاسم كلمات إضافية تصف
 الأنماط الخاصة بذلك الملف. على سبيل المثال، قد يكون لـ `UserProfile` ملفا
 الأنماط `user-profile-settings.css` و`user-profile-subscription.css`.
 
@@ -61,14 +61,14 @@ TypeScript،
 يحافظ هذا على اتساق المجلد الجذر للتطبيق بين مشاريع Angular المختلفة، ويُنشئ
 فصلًا واضحًا بين شيفرة واجهة المستخدم وبقية الشيفرة في مشروعك.
 
-### أقلِع تطبيقك في ملف اسمه `main.ts` داخل `src` مباشرة {#bootstrap-your-application-in-a-file-named-maints-directly-inside-src}
+### اعمل bootstrap لتطبيقك في ملف اسمه `main.ts` داخل `src` مباشرة {#bootstrap-your-application-in-a-file-named-maints-directly-inside-src}
 
-ينبغي أن توجد الشيفرة التي تشغّل تطبيق Angular، أو **تُقلعه** (bootstrap)، دائمًا في ملف
+ينبغي أن توجد الشيفرة التي تشغّل تطبيق Angular، أو تعمل **bootstrap** له، دائمًا في ملف
 اسمه `main.ts`. وهو يمثل نقطة الدخول الرئيسية إلى التطبيق.
 
 ### اجمع الملفات شديدة الارتباط معًا في المجلد نفسه {#group-closely-related-files-together-in-the-same-directory}
 
-تتكون مكوّنات Angular من ملف TypeScript، واختياريًا من قالب وملف أنماط واحد أو
+تتكون الـ components في Angular من ملف TypeScript، واختياريًا من template وملف أنماط واحد أو
 أكثر. ينبغي أن تجمع هذه الملفات معًا في المجلد نفسه.
 
 ينبغي أن توجد اختبارات الوحدة في المجلد نفسه الذي توجد فيه الشيفرة المختبَرة. تجنب تجميع
@@ -99,81 +99,81 @@ src/
 
 ### مفهوم واحد لكل ملف {#one-concept-per-file}
 
-يُفضَّل أن تركز ملفات المصدر على _مفهوم_ واحد. وفي أصناف Angular تحديدًا، يعني هذا عادةً
-مكوّنًا واحدًا أو موجّهًا (directive) واحدًا أو خدمة (service) واحدة لكل ملف. ومع ذلك، لا بأس أن يحتوي الملف على أكثر من
-مكوّن أو موجّه إذا كانت أصنافك صغيرة نسبيًا وترتبط ببعضها كجزء من
+يُفضَّل أن تركز ملفات المصدر على _مفهوم_ واحد. وفي أصناف (class) Angular تحديدًا، يعني هذا عادةً
+component واحدًا أو directive واحدًا أو service واحدًا لكل ملف. ومع ذلك، لا بأس أن يحتوي الملف على أكثر من
+component أو directive إذا كانت أصنافك صغيرة نسبيًا وترتبط ببعضها كجزء من
 مفهوم واحد.
 
 وعند الشك، اتبع النهج الذي يؤدي إلى ملفات أصغر.
 
-## حقن التبعيات {#dependency-injection}
+## الـ dependency injection {#dependency-injection}
 
-### فضّل الدالة `inject` على حقن معاملات الدالة البانية {#prefer-the-inject-function-over-constructor-parameter-injection}
+### فضّل الدالة `inject` على حقن معاملات الـ constructor {#prefer-the-inject-function-over-constructor-parameter-injection}
 
-يُفضَّل استخدام الدالة [`inject`](/api/core/inject) بدلًا من حقن معاملات الدالة البانية. تعمل الدالة [`inject`](/api/core/inject) بالطريقة نفسها التي يعمل بها حقن معاملات الدالة البانية، لكنها توفر عدة مزايا في الأسلوب:
+يُفضَّل استخدام الدالة [`inject`](/api/core/inject) بدلًا من حقن معاملات (parameter) الـ constructor. تعمل الدالة [`inject`](/api/core/inject) بالطريقة نفسها التي يعمل بها حقن معاملات الـ constructor، لكنها توفر عدة مزايا في الأسلوب:
 
-- [`inject`](/api/core/inject) أسهل قراءةً عمومًا، خاصةً عندما يحقن الصنف تبعيات (dependencies) كثيرة.
-- إضافة التعليقات إلى التبعيات المحقونة أبسط من الناحية الصياغية
-- توفر [`inject`](/api/core/inject) استنتاجًا أفضل للأنواع.
-- عند استهداف ES2022+ مع [`useDefineForClassFields`](https://www.typescriptlang.org/tsconfig/#useDefineForClassFields)، يمكنك تجنب فصل تعريف الحقل عن تهيئته عندما تقرأ الحقول من التبعيات المحقونة.
+- [`inject`](/api/core/inject) أسهل قراءةً عمومًا، خاصةً عندما يحقن الصنف (class) dependencies كثيرة.
+- إضافة التعليقات إلى الـ dependencies المحقونة أبسط من الناحية الصياغية
+- توفر [`inject`](/api/core/inject) استنتاجًا أفضل للأنواع (type inference).
+- عند استهداف ES2022+ مع [`useDefineForClassFields`](https://www.typescriptlang.org/tsconfig/#useDefineForClassFields)، يمكنك تجنب فصل تعريف الحقل عن تهيئته عندما تقرأ الحقول من الـ dependencies المحقونة.
 
 [يمكنك إعادة هيكلة الشيفرة الحالية لاستخدام `inject` بأداة آلية](reference/migrations/inject-function).
 
-## المكوّنات والموجّهات {#components-and-directives}
+## الـ components والـ directives {#components-and-directives}
 
-### اختيار محدِّدات المكوّنات {#choosing-component-selectors}
+### اختيار الـ selectors للـ components {#choosing-component-selectors}
 
 اطلع
-على [دليل المكوّنات للتفاصيل حول اختيار محدِّدات (selectors) المكوّنات](guide/components/selectors#choosing-a-selector).
+على [دليل الـ components للتفاصيل حول اختيار الـ selectors للـ components](guide/components/selectors#choosing-a-selector).
 
-### تسمية أعضاء المكوّنات والموجّهات {#naming-component-and-directive-members}
+### تسمية أعضاء الـ components والـ directives {#naming-component-and-directive-members}
 
-اطلع على دليل المكوّنات للتفاصيل
-حول [تسمية خصائص المُدخلات (inputs)](guide/components/inputs#choosing-input-names)
-و[تسمية خصائص المُخرجات (outputs)](guide/components/outputs#choosing-event-names).
+اطلع على دليل الـ components للتفاصيل
+حول [تسمية خصائص (property) الـ inputs](guide/components/inputs#choosing-input-names)
+و[تسمية خصائص الـ outputs](guide/components/outputs#choosing-event-names).
 
-### اختيار محدِّدات الموجّهات {#choosing-directive-selectors}
+### اختيار الـ selectors للـ directives {#choosing-directive-selectors}
 
-ينبغي أن تستخدم الموجّهات
+ينبغي أن تستخدم الـ directives
 [البادئة الخاصة بالتطبيق](guide/components/selectors#selector-prefixes)
-نفسها التي تستخدمها مكوّناتك.
+نفسها التي تستخدمها الـ components.
 
-عند استخدام محدِّد سمة (attribute) لموجّه، استخدم اسم سمة بصيغة camelCase. على سبيل المثال، إذا
-كان تطبيقك اسمه "MovieReel" وبنيت موجّهًا يضيف تلميحًا (tooltip) إلى عنصر،
-فقد تستخدم المحدِّد `[mrTooltip]`.
+عند استخدام selector سمة (attribute) لـ directive، استخدم اسم سمة بصيغة camelCase. على سبيل المثال، إذا
+كان تطبيقك اسمه "MovieReel" وبنيت directive يضيف تلميحًا (tooltip) إلى عنصر (element)،
+فقد تستخدم الـ selector `[mrTooltip]`.
 
 ### اجمع الخصائص الخاصة بـ Angular قبل الدوال {#group-angular-specific-properties-before-methods}
 
-ينبغي أن تجمع المكوّنات والموجّهات الخصائص (properties) الخاصة بـ Angular معًا، عادةً قرب أعلى
-تعريف الصنف. ويشمل ذلك التبعيات المحقونة والمُدخلات والمُخرجات والاستعلامات. عرّف
-هذه الخصائص وغيرها قبل دوال الصنف.
+ينبغي أن تجمع الـ components والـ directives الخصائص (property) الخاصة بـ Angular معًا، عادةً قرب أعلى
+تعريف الصنف (class). ويشمل ذلك الـ dependencies المحقونة والـ inputs والـ outputs والـ queries. عرّف
+هذه الخصائص وغيرها قبل دوال الصنف (method).
 
-تسهّل هذه الممارسة العثور على واجهات برمجية التي يتيحها الصنف للقالب وعلى تبعياته.
+تسهّل هذه الممارسة العثور على الـ APIs التي يتيحها الصنف للـ template وعلى الـ dependencies الخاصة به.
 
-### أبقِ المكوّنات والموجّهات مركزة على العرض {#keep-components-and-directives-focused-on-presentation}
+### أبقِ الـ components والـ directives مركزة على العرض {#keep-components-and-directives-focused-on-presentation}
 
-ينبغي أن ترتبط الشيفرة داخل مكوّناتك وموجّهاتك عمومًا بواجهة المستخدم المعروضة في الصفحة. أما
+ينبغي أن ترتبط الشيفرة داخل الـ components والـ directives عمومًا بواجهة المستخدم المعروضة في الصفحة. أما
 الشيفرة التي لها معنى قائم بذاته بمعزل عن واجهة المستخدم، فيُفضَّل نقلها إلى ملفات أخرى. على
-سبيل المثال، يمكنك استخراج قواعد التحقق من النماذج أو تحويلات البيانات إلى دوال أو
-أصناف منفصلة.
+سبيل المثال، يمكنك استخراج قواعد التحقق (validation) من النماذج أو تحويلات البيانات إلى دوال (function) أو
+أصناف (class) منفصلة.
 
-### تجنب المنطق المعقد أكثر من اللازم في القوالب {#avoid-overly-complex-logic-in-templates}
+### تجنب المنطق المعقد أكثر من اللازم في الـ templates {#avoid-overly-complex-logic-in-templates}
 
-صُممت قوالب Angular
-لتستوعب [تعبيرات شبيهة بتعبيرات JavaScript](guide/templates/expression-syntax).
+صُممت الـ templates في Angular
+لتستوعب [تعبيرات (expression) شبيهة بتعبيرات JavaScript](guide/templates/expression-syntax).
 ينبغي أن تستفيد من هذه التعبيرات لكتابة المنطق البسيط نسبيًا مباشرةً
-في تعبيرات القالب.
+في تعبيرات الـ template.
 
-لكن عندما تصبح الشيفرة في القالب معقدة جدًا، انقل المنطق إلى شيفرة TypeScript (عادةً باستخدام [computed](guide/signals#computed-signals)).
+لكن عندما تصبح الشيفرة في الـ template معقدة جدًا، انقل المنطق إلى شيفرة TypeScript (عادةً باستخدام [computed](guide/signals#computed-signals)).
 
 لا توجد قاعدة صارمة واحدة تحدد ما يُعد "معقدًا". استخدم
 حسن تقديرك.
 
-### استخدم `protected` لأعضاء الصنف التي لا يستخدمها إلا قالب المكوّن {#use-protected-on-class-members-that-are-only-used-by-a-components-template}
+### استخدم `protected` لأعضاء الصنف التي لا يستخدمها إلا الـ template الخاص بالـ component {#use-protected-on-class-members-that-are-only-used-by-a-components-template}
 
-تُعرِّف الأعضاء العامة لصنف المكوّن بطبيعتها واجهة برمجية عامة يمكن الوصول إليها عبر
-حقن التبعيات (dependency injection) و[الاستعلامات](guide/components/queries). يُفضَّل استخدام
-`protected` لأي أعضاء يُقصد قراءتها من قالب المكوّن.
+تُعرِّف الأعضاء العامة لصنف (class) الـ component بطبيعتها API عامًا يمكن الوصول إليه عبر
+الـ dependency injection و[الـ queries](guide/components/queries). يُفضَّل استخدام
+`protected` لأي أعضاء يُقصد قراءتها من الـ template الخاص بالـ component.
 
 ```ts
 @Component({
@@ -191,8 +191,8 @@ export class UserProfile {
 
 ### استخدم `readonly` للخصائص التي لا ينبغي أن تتغير {#use-readonly-for-properties-that-shouldnt-change}
 
-اجعل خصائص المكوّنات والموجّهات التي يهيئها Angular للقراءة فقط باستخدام `readonly`. ويشمل ذلك
-الخصائص المهيأة بـ `input` و`model` و`output` والاستعلامات. يضمن معدِّل الوصول readonly
+اجعل خصائص (property) الـ components والـ directives التي يهيئها Angular للقراءة فقط باستخدام `readonly`. ويشمل ذلك
+الخصائص المهيأة بـ `input` و`model` و`output` والـ queries. يضمن معدِّل الوصول readonly
 عدم الكتابة فوق القيمة التي يعيّنها Angular.
 
 ```ts
@@ -204,8 +204,8 @@ export class UserProfile {
 }
 ```
 
-بالنسبة للمكوّنات والموجّهات التي تستخدم `@Input` و`@Output` وواجهات الاستعلام المعتمدة على المزخرِفات (decorators)، تنطبق
-هذه النصيحة على خصائص المُخرجات والاستعلامات، وليس على خصائص المُدخلات.
+بالنسبة للـ components والـ directives التي تستخدم `@Input` و`@Output` والـ query APIs المعتمدة على الـ decorators، تنطبق
+هذه النصيحة على خصائص الـ outputs والـ queries، وليس على خصائص الـ inputs.
 
 ```ts
 @Component(/* ... */)
@@ -217,7 +217,7 @@ export class UserProfile {
 
 ### فضّل `class` و`style` على `ngClass` و`ngStyle` {#prefer-class-and-style-over-ngclass-and-ngstyle}
 
-يُفضَّل استخدام ربط (binding) `class` و`style` بدلًا من الموجّهين [`NgClass`](/api/common/NgClass) و[`NgStyle`](/api/common/NgStyle).
+يُفضَّل استخدام الـ bindings `class` و`style` بدلًا من الـ directives [`NgClass`](/api/common/NgClass) و[`NgStyle`](/api/common/NgStyle).
 
 ```html {prefer}
 <div [class.admin]="isAdmin" [class.dense]="density === 'high'">
@@ -236,18 +236,18 @@ export class UserProfile {
 </div>
 ```
 
-يستخدم كلٌّ من ربط `class` وربط `style` صياغة أبسط تتوافق توافقًا وثيقًا مع
-سمات HTML القياسية. وهذا يجعل قوالبك أسهل قراءةً وفهمًا، خاصةً
+يستخدم كلٌّ من الـ binding `class` والـ binding `style` صياغة (syntax) أبسط تتوافق توافقًا وثيقًا مع
+سمات (attribute) HTML القياسية. وهذا يجعل الـ templates أسهل قراءةً وفهمًا، خاصةً
 للمطورين الملمين بأساسيات HTML.
 
-إضافةً إلى ذلك، يترتب على الموجّهين `NgClass` و`NgStyle` كلفة أداء إضافية مقارنةً
-بصياغة ربط `class` و`style` المدمجة.
+إضافةً إلى ذلك، يترتب على الـ directives `NgClass` و`NgStyle` كلفة أداء إضافية مقارنةً
+بصياغة الـ binding `class` و`style` المدمجة.
 
-لمزيد من التفاصيل، راجع [دليل الربط](/guide/templates/binding#css-class-and-style-property-bindings)
+لمزيد من التفاصيل، راجع [دليل الـ bindings](/guide/templates/binding#css-class-and-style-property-bindings)
 
 ### سمّ معالجات الأحداث حسب ما _تفعله_، لا حسب الحدث الذي يشغّلها {#name-event-handlers-for-what-they-do-not-for-the-triggering-event}
 
-يُفضَّل تسمية معالجات الأحداث (event handlers) حسب الإجراء الذي تنفذه بدلًا من الحدث الذي يشغّلها:
+يُفضَّل تسمية معالجات الأحداث (event handler) حسب الإجراء الذي تنفذه بدلًا من الحدث الذي يشغّلها:
 
 ```html {prefer}
 <button (click)="saveUserData()">Save</button>
@@ -258,7 +258,7 @@ export class UserProfile {
 ```
 
 إن استخدام أسماء ذات معنى كهذه يسهّل معرفة ما يفعله الحدث بمجرد قراءة
-القالب.
+الـ template.
 
 بالنسبة لأحداث لوحة المفاتيح، يمكنك استخدام معدِّلات أحداث المفاتيح في Angular مع أسماء معالجات محددة:
 
@@ -288,9 +288,9 @@ class RichText {
 
 ### أبقِ دوال دورة الحياة بسيطة {#keep-lifecycle-methods-simple}
 
-تجنب وضع منطق طويل أو معقد داخل خطّافات (hooks) دورة الحياة (lifecycle) مثل `ngOnInit`. ويُفضَّل بدلًا من ذلك إنشاء
-دوال بأسماء جيدة تحتوي على ذلك المنطق ثم _استدعاء تلك الدوال_ في خطّافات دورة الحياة.
-تصف أسماء خطّافات دورة الحياة _متى_ تُنفَّذ، وهذا يعني أن الشيفرة بداخلها ليس لها
+تجنب وضع منطق طويل أو معقد داخل الـ lifecycle hooks مثل `ngOnInit`. ويُفضَّل بدلًا من ذلك إنشاء
+دوال بأسماء جيدة تحتوي على ذلك المنطق ثم _استدعاء تلك الدوال_ في الـ lifecycle hooks.
+تصف أسماء الـ lifecycle hooks _متى_ تُنفَّذ، وهذا يعني أن الشيفرة بداخلها ليس لها
 اسم ذو معنى يصف ما تفعله.
 
 ```ts {prefer}
@@ -308,10 +308,10 @@ ngOnInit() {
 }
 ```
 
-### استخدم واجهات خطّافات دورة الحياة {#use-lifecycle-hook-interfaces}
+### استخدم واجهات الـ lifecycle hooks {#use-lifecycle-hook-interfaces}
 
-يوفر Angular واجهة (interface) في TypeScript لكل دالة من دوال دورة الحياة. عند إضافة خطّاف دورة حياة إلى
-صنفك، استورد هذه الواجهات ونفّذها باستخدام `implement` للتأكد من تسمية الدوال بشكل صحيح.
+يوفر Angular واجهة (interface) في TypeScript لكل دالة من دوال دورة الحياة (lifecycle). عند إضافة lifecycle hook إلى
+صنفك (class)، استورد هذه الواجهات ونفّذها باستخدام `implement` للتأكد من تسمية الدوال بشكل صحيح.
 
 ```ts
 import {Component, OnInit} from '@angular/core';

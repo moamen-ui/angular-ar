@@ -44,8 +44,8 @@ export class HydrationExample {
     penddingEvents: 0,
     isHydrated: false,
     isHydrating: true,
-    title: 'وحدة فورية',
-    description: 'جزء من الحزمة الأولية.',
+    title: 'module فوري',
+    description: 'جزء من الـ bundle الأولي.',
   });
   card2 = signal<SimulationCard>({
     id: 2,
@@ -53,8 +53,8 @@ export class HydrationExample {
     penddingEvents: 0,
     isHydrated: false,
     isHydrating: true,
-    title: 'وحدة فورية',
-    description: 'جزء من الحزمة الأولية.',
+    title: 'module فوري',
+    description: 'جزء من الـ bundle الأولي.',
   });
   card3 = signal<SimulationCard>({
     id: 3,
@@ -64,7 +64,7 @@ export class HydrationExample {
     isHydrating: false,
     strategy: 'on-interaction',
     syntax: '@defer (hydrate on interaction)',
-    title: 'وحدة عند التفاعل',
+    title: 'module عند التفاعل',
     description: 'يُحمَّل المنطق عند النقر.',
   });
   card4 = signal<SimulationCard>({
@@ -75,8 +75,8 @@ export class HydrationExample {
     isHydrating: false,
     strategy: 'on-timer',
     syntax: '@defer (hydrate on timer(2s))',
-    title: 'وحدة بمؤقت',
-    description: 'تُرطَّب بعد تأخير ثانيتين.',
+    title: 'module بمؤقت',
+    description: 'يعمل hydrate بعد تأخير ثانيتين.',
   });
 
   constructor() {
@@ -137,7 +137,7 @@ export class HydrationExample {
     const pendingEvents = this.card1().penddingEvents + this.card2().penddingEvents;
     await this.wait(800);
     if (pendingEvents > 0) {
-      this.logEvent(`إعادة تشغيل الأحداث المنتظرة: ${pendingEvents}`);
+      this.logEvent(`عمل replay للأحداث المنتظرة: ${pendingEvents}`);
       this.processPendingEvents(this.card1);
       this.processPendingEvents(this.card2);
     }
@@ -151,13 +151,13 @@ export class HydrationExample {
     await this.wait(2000);
 
     if (!this.card4().isHydrated) {
-      this.logEvent(`انطلق المؤقت: ترطيب الوحدة رقم 4`);
+      this.logEvent(`انطلق المؤقت: عمل hydrate للـ module رقم 4`);
       cardSignal.update((c) => ({...c, isHydrating: true}));
       await this.wait(800);
       this.card4.update((c) => ({...c, isHydrating: false, isHydrated: true}));
 
       if (cardSignal().penddingEvents > 0) {
-        this.logEvent(`إعادة تشغيل الأحداث المنتظرة: ${cardSignal().penddingEvents}`);
+        this.logEvent(`عمل replay للأحداث المنتظرة: ${cardSignal().penddingEvents}`);
         await this.wait(600);
         this.processPendingEvents(cardSignal);
       }
@@ -173,12 +173,12 @@ export class HydrationExample {
 
     if (card().strategy === 'on-interaction' && !card().isHydrated) {
       if (!card().isHydrating) {
-        this.logEvent(`مشغّل يدوي: ترطيب الوحدة رقم ${card().id}`);
-        this.logEvent(`نقرة منتظرة للوحدة رقم ${card().id}`);
+        this.logEvent(`trigger يدوي: عمل hydrate للـ module رقم ${card().id}`);
+        this.logEvent(`نقرة منتظرة للـ module رقم ${card().id}`);
         card.update((c) => ({...c, isHydrating: true, penddingEvents: 1}));
         await this.wait(600);
         if (card().penddingEvents > 0) {
-          this.logEvent(`إعادة تشغيل الأحداث المنتظرة: ${card().penddingEvents}`);
+          this.logEvent(`عمل replay للأحداث المنتظرة: ${card().penddingEvents}`);
         }
         this.processPendingEvents(card);
         card.update((c) => ({...c, isHydrating: false, isHydrated: true}));
@@ -202,7 +202,7 @@ export class HydrationExample {
 
   private async queueClick(card: WritableSignal<SimulationCard>) {
     card.update((c) => ({...c, penddingEvents: c.penddingEvents + 1}));
-    this.logEvent(`نقرة منتظرة للوحدة رقم ${card().id}`);
+    this.logEvent(`نقرة منتظرة للـ module رقم ${card().id}`);
   }
 
   private processAction(card: WritableSignal<SimulationCard>) {

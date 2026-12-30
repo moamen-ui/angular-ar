@@ -1,10 +1,10 @@
-# نظرة عامة على التوجيه
+# نظرة عامة على الـ routing
 
-تصل معظم التطبيقات إلى مرحلة يحتاج فيها التطبيق إلى أكثر من صفحة واحدة. وعندما يأتي ذلك الوقت حتمًا، يصبح التوجيه (routing) عاملًا كبيرًا في الأداء الذي يلمسه المستخدمون.
+تصل معظم التطبيقات إلى مرحلة يحتاج فيها التطبيق إلى أكثر من صفحة واحدة. وعندما يأتي ذلك الوقت حتمًا، يصبح الـ routing عاملًا كبيرًا في الأداء الذي يلمسه المستخدمون.
 
-NOTE: تعرّف على المزيد حول [التوجيه في الدليل المفصّل](/guide/routing).
+NOTE: تعرّف على المزيد حول [الـ routing في الدليل المفصّل](/guide/routing).
 
-في هذا النشاط، ستتعلم كيفية إعداد تطبيقك وتهيئته لاستخدام موجِّه Angular (Angular Router).
+في هذا النشاط، ستتعلم كيفية إعداد تطبيقك وتهيئته لاستخدام Angular Router.
 
 <hr>
 
@@ -14,8 +14,8 @@ NOTE: تعرّف على المزيد حول [التوجيه في الدليل ا
 
 داخل `app.routes.ts`، أجرِ التغييرات التالية:
 
-1. استورد `Routes` من الحزمة `@angular/router`.
-2. صدّر ثابتًا باسم `routes` من النوع `Routes`، وأسند إليه القيمة `[]`.
+1. استورد `Routes` من الـ package `@angular/router`.
+2. صدّر ثابتًا (constant) باسم `routes` من النوع `Routes`، وأسند إليه القيمة `[]`.
 
 ```ts
 import {Routes} from '@angular/router';
@@ -25,13 +25,13 @@ export const routes: Routes = [];
 
 </docs-step>
 
-<docs-step title="أضف التوجيه إلى المزوّد (provider) {#add-routing-to-provider}">
+<docs-step title="أضف الـ routing إلى الـ provider {#add-routing-to-provider}">
 
-في `app.config.ts`، هيّئ التطبيق لاستخدام موجِّه Angular باتباع الخطوات التالية:
+في `app.config.ts`، هيّئ التطبيق لاستخدام Angular Router باتباع الخطوات التالية:
 
 1. استورد الدالة `provideRouter` من `@angular/router`.
 1. استورد `routes` من `./app.routes.ts`.
-1. استدعِ الدالة `provideRouter` مع تمرير `routes` وسيطًا لها في مصفوفة `providers`.
+1. استدعِ الدالة `provideRouter` مع تمرير `routes` وسيطًا (argument) لها في مصفوفة `providers`.
 
 ```ts {highlight:[2,3,6]}
 import {ApplicationConfig} from '@angular/core';
@@ -45,11 +45,11 @@ export const appConfig: ApplicationConfig = {
 
 </docs-step>
 
-<docs-step title="استورد `RouterOutlet` في المكوّن {#import-routeroutlet-in-the-component}">
+<docs-step title="استورد `RouterOutlet` في الـ component {#import-routeroutlet-in-the-component}">
 
-أخيرًا، لتتأكد من أن تطبيقك جاهز لاستخدام موجِّه Angular، عليك أن تخبر التطبيق بالمكان الذي تتوقع أن يعرض فيه الموجِّه المحتوى المطلوب. حقّق ذلك باستخدام الموجّه (directive) `RouterOutlet` من `@angular/router`.
+أخيرًا، لتتأكد من أن تطبيقك جاهز لاستخدام Angular Router، عليك أن تخبر التطبيق بالمكان الذي تتوقع أن يعرض فيه الـ router المحتوى المطلوب. حقّق ذلك باستخدام الـ directive `RouterOutlet` من `@angular/router`.
 
-حدّث قالب `App` بإضافة `<router-outlet />`
+حدّث الـ template الخاص بـ `App` بإضافة `<router-outlet />`
 
 ```angular-ts {highlight:[9]}
 @Component({
@@ -71,6 +71,6 @@ export class App {}
 
 </docs-workflow>
 
-أصبح تطبيقك الآن مُعدًا لاستخدام موجِّه Angular. عمل رائع! 🙌
+أصبح تطبيقك الآن مُعدًا لاستخدام Angular Router. عمل رائع! 🙌
 
-حافظ على هذا الزخم لتتعلم الخطوة التالية، وهي تعريف المسارات في تطبيقنا.
+حافظ على هذا الزخم لتتعلم الخطوة التالية، وهي تعريف الـ routes في تطبيقنا.
