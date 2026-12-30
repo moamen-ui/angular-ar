@@ -4,54 +4,54 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">فحص أنواع القوالب</h1>
+    <h1 tabindex="-1">فحص أنواع الـ templates</h1>
   </div>
     </header>
     
   <h2 id="overview-of-template-type-checking">
-    <a href="#overview-of-template-type-checking" class="docs-anchor" tabindex="-1" aria-label="رابط إلى نظرة عامة على فحص أنواع القوالب">نظرة عامة على فحص أنواع القوالب</a>
+    <a href="#overview-of-template-type-checking" class="docs-anchor" tabindex="-1" aria-label="رابط إلى نظرة عامة على فحص أنواع الـ templates">نظرة عامة على فحص أنواع الـ templates</a>
   </h2>
-  <p>كما يكتشف TypeScript أخطاء الأنواع في شيفرتك، يفحص Angular التعبيرات وعمليات الربط داخل قوالب (templates) تطبيقك، ويمكنه الإبلاغ عن أي أخطاء أنواع يعثر عليها.
-يفحص Angular القوالب افتراضيًا في الوضع الصارم.
-وإذا لزم الأمر، يمكنك تعطيله مؤقتًا بضبط الخيار <code>strictTemplates</code> في <a href="reference/configs/angular-compiler-options">خيارات مصرِّف Angular</a> على <code>false</code>، فيرجع إلى وضع أساسي أقل شمولًا.</p>
+  <p>كما يكتشف TypeScript أخطاء الأنواع في شيفرتك، يفحص Angular التعبيرات (expression) والـ bindings داخل الـ templates في تطبيقك، ويمكنه الإبلاغ عن أي أخطاء أنواع يعثر عليها.
+يفحص Angular الـ templates افتراضيًا في الـ strict mode.
+وإذا لزم الأمر، يمكنك تعطيله مؤقتًا بضبط الخيار <code>strictTemplates</code> في <a href="reference/configs/angular-compiler-options">خيارات مصرِّف Angular (compiler)</a> على <code>false</code>، فيرجع إلى وضع أساسي أقل شمولًا.</p>
 
   <h3 id="basic-mode">
     <a href="#basic-mode" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الوضع الأساسي">الوضع الأساسي</a>
   </h3>
-  <p>في وضع فحص الأنواع الأساسي، مع ضبط الخيار <code>strictTemplates</code> على <code>false</code>، يتحقق Angular من تعبيرات المستوى الأعلى في القالب فقط.</p>
-<p>إذا كتبت <code>&lt;map [city]=&quot;user.address.city&quot;&gt;</code>، فإن المصرِّف يتحقق مما يلي:</p>
+  <p>في وضع فحص الأنواع الأساسي، مع ضبط الخيار <code>strictTemplates</code> على <code>false</code>، يتحقق Angular من تعبيرات (expression) المستوى الأعلى في الـ template فقط.</p>
+<p>إذا كتبت <code>&lt;map [city]=&quot;user.address.city&quot;&gt;</code>، فإن المصرِّف (compiler) يتحقق مما يلي:</p>
 
   <ul class="docs-list">
-    <li>أن <code>user</code> خاصية في صنف المكوّن (component)</li>
-<li>أن <code>user</code> كائن يملك خاصية address</li>
+    <li>أن <code>user</code> خاصية (property) في الصنف (class) الخاص بالـ component</li>
+<li>أن <code>user</code> كائن (object) يملك خاصية address</li>
 <li>أن <code>user.address</code> كائن يملك خاصية city</li>
 
   </ul>
-  <p>ولا يتحقق المصرِّف من أن قيمة <code>user.address.city</code> قابلة للإسناد إلى المُدخل (input) city في المكوّن <code>&lt;map&gt;</code>.</p>
+  <p>ولا يتحقق المصرِّف من أن قيمة <code>user.address.city</code> قابلة للإسناد إلى الـ input city في الـ component <code>&lt;map&gt;</code>.</p>
 <p>وللمصرِّف أيضًا بعض القيود الكبيرة في هذا الوضع:</p>
 
   <ul class="docs-list">
-    <li>والأهم أنه لا يفحص العروض المضمّنة (embedded views)، مثل <code>@if</code> و<code>@for</code> و<code>*ngIf</code> و<code>*ngFor</code> أو غيرها من العروض المضمّنة <code>&lt;ng-template&gt;</code>.</li>
-<li>ولا يستنتج أنواع <code>#refs</code>، ولا نتائج الأنابيب (pipes)، ولا نوع <code>$event</code> في ربط الأحداث.</li>
+    <li>والأهم أنه لا يفحص الـ embedded views، مثل <code>@if</code> و<code>@for</code> و<code>*ngIf</code> و<code>*ngFor</code> أو غيرها من الـ embedded views <code>&lt;ng-template&gt;</code>.</li>
+<li>ولا يستنتج أنواع <code>#refs</code>، ولا نتائج الـ pipes، ولا نوع <code>$event</code> في الـ event bindings.</li>
 
   </ul>
   <p>وفي كثير من الحالات ينتهي الأمر بأن يكون نوع هذه الأشياء <code>any</code>، مما قد يؤدي إلى عدم فحص الأجزاء اللاحقة من التعبير.</p>
 
   <h3 id="strict-mode">
-    <a href="#strict-mode" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الوضع الصارم">الوضع الصارم</a>
+    <a href="#strict-mode" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ strict mode">الـ strict mode</a>
   </h3>
-  <p>الوضع الصارم هو الافتراضي، ويُفعَّل عندما يكون الخيار <code>strictTemplates</code> بقيمة <code>true</code> أو غير مضبوط.</p>
-<p>في الوضع الصارم، يقوم Angular بما يلي:</p>
+  <p>الـ strict mode هو الافتراضي، ويُفعَّل عندما يكون الخيار <code>strictTemplates</code> بقيمة <code>true</code> أو غير مضبوط.</p>
+<p>في الـ strict mode، يقوم Angular بما يلي:</p>
 
   <ul class="docs-list">
-    <li>يفحص العروض المضمّنة (مثل تلك الموجودة داخل <code>@if</code> أو <code>@for</code> أو <code>*ngIf</code> أو <code>*ngFor</code>)</li>
-<li>يستنتج نوع الإرجاع الصحيح للأنابيب</li>
-<li>يستنتج النوع الصحيح للمراجع المحلية إلى الموجّهات (directives) والأنابيب</li>
-<li>يتحقق من أن عمليات ربط المكوّنات/الموجّهات قابلة للإسناد إلى <a href="api/core/input"><code>input()</code></a> الخاصة بها</li>
-<li>يلتزم بخيار <code>strictNullChecks</code> في TypeScript عند التحقق من ربط المُدخلات</li>
-<li>يستنتج النوع الصحيح للمكوّنات/الموجّهات، بما في ذلك الأنواع العامة (generics)</li>
-<li>يستنتج أنواع سياق القالب حيثما أُعدّت (مما يتيح مثلًا فحصًا صحيحًا لأنواع <a href="api/common/NgFor"><code>NgFor</code></a>)</li>
-<li>يستنتج النوع الصحيح لـ <code>$event</code> في ربط أحداث المكوّنات/الموجّهات وأحداث DOM وأحداث الحركة</li>
+    <li>يفحص الـ embedded views (مثل تلك الموجودة داخل <code>@if</code> أو <code>@for</code> أو <code>*ngIf</code> أو <code>*ngFor</code>)</li>
+<li>يستنتج نوع الإرجاع الصحيح للـ pipes</li>
+<li>يستنتج النوع الصحيح للمراجع المحلية إلى الـ directives والـ pipes</li>
+<li>يتحقق من أن الـ bindings الخاصة بالـ components/directives قابلة للإسناد إلى <a href="api/core/input"><code>input()</code></a> الخاصة بها</li>
+<li>يلتزم بخيار <code>strictNullChecks</code> في TypeScript عند التحقق (validation) من الـ input bindings</li>
+<li>يستنتج النوع الصحيح للـ components/directives، بما في ذلك الـ generics</li>
+<li>يستنتج أنواع سياق الـ template حيثما أُعدّت (مما يتيح مثلًا فحصًا صحيحًا لأنواع <a href="api/common/NgFor"><code>NgFor</code></a>)</li>
+<li>يستنتج النوع الصحيح لـ <code>$event</code> في الـ event bindings لأحداث (event) الـ components/directives وأحداث DOM وأحداث الرسوم المتحركة</li>
 <li>يستنتج النوع الصحيح للمراجع المحلية إلى عناصر DOM اعتمادًا على اسم الوسم (مثلًا، النوع الذي كانت ستُرجعه <code>document.createElement</code> لذلك الوسم)</li>
 
   </ul>
@@ -59,7 +59,7 @@
   <h2 id="checking-of-ngfor">
     <a href="#checking-of-ngfor" class="docs-anchor" tabindex="-1" aria-label="رابط إلى فحص *ngFor">فحص <code>*ngFor</code></a>
   </h2>
-  <p>يتعامل وضعا فحص الأنواع مع العروض المضمّنة بشكل مختلف.
+  <p>يتعامل وضعا فحص الأنواع مع الـ embedded views بشكل مختلف.
 تأمل المثال التالي.</p>
 <div class="docs-code" header="User interface">
     <div class="docs-code-header"><h3>User interface</h3></div>
@@ -76,35 +76,35 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;{{config.title}}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">span</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;City: {{user.address.city}}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">span</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>العنصران <code>&lt;h2&gt;</code> و<code>&lt;span&gt;</code> موجودان في العرض المضمّن لـ <code>*ngFor</code>.
+  </div><p>العنصران <code>&lt;h2&gt;</code> و<code>&lt;span&gt;</code> موجودان في الـ embedded view الخاص بـ <code>*ngFor</code>.
 في الوضع الأساسي، لا يفحص Angular أيًّا منهما.
-أما في الوضع الصارم، فيعرف Angular أن <code>user</code> في <code>&lt;span&gt;</code> من النوع <code>User</code>، وأن <code>address</code> كائن يملك خاصية <code>city</code> من النوع <code>string</code>.</p>
+أما في الـ strict mode، فيعرف Angular أن <code>user</code> في <code>&lt;span&gt;</code> من النوع <code>User</code>، وأن <code>address</code> كائن (object) يملك خاصية <code>city</code> من النوع <code>string</code>.</p>
 
   <h2 id="troubleshooting-template-errors">
-    <a href="#troubleshooting-template-errors" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استكشاف أخطاء القوالب وإصلاحها">استكشاف أخطاء القوالب وإصلاحها</a>
+    <a href="#troubleshooting-template-errors" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استكشاف أخطاء الـ templates وإصلاحها">استكشاف أخطاء الـ templates وإصلاحها</a>
   </h2>
-  <p>في الوضع الصارم، قد تواجه أخطاء قوالب لم تظهر في الوضع الأساسي.
-وغالبًا ما تمثل هذه الأخطاء حالات حقيقية من عدم تطابق الأنواع في القوالب لم تلتقطها الأدوات السابقة.
-وإن كان الأمر كذلك، فينبغي أن توضّح رسالة الخطأ موضع المشكلة في القالب.</p>
+  <p>في الـ strict mode، قد تواجه أخطاء في الـ templates لم تظهر في الوضع الأساسي.
+وغالبًا ما تمثل هذه الأخطاء حالات حقيقية من عدم تطابق الأنواع في الـ templates لم تلتقطها الأدوات السابقة.
+وإن كان الأمر كذلك، فينبغي أن توضّح رسالة الخطأ موضع المشكلة في الـ template.</p>
 <p>وقد تحدث أيضًا إنذارات خاطئة عندما تكون تعريفات أنواع مكتبة Angular ناقصة أو غير صحيحة، أو عندما لا تتوافق تعريفات الأنواع تمامًا مع التوقعات كما في الحالات التالية.</p>
 
   <ul class="docs-list">
     <li><p>عندما تكون تعريفات أنواع المكتبة خاطئة أو ناقصة (مثلًا، غياب <code>null | undefined</code> إذا لم تُكتب المكتبة مع مراعاة <code>strictNullChecks</code>)</p>
 </li>
-<li><p>عندما تكون أنواع مُدخلات المكتبة ضيقة أكثر من اللازم، ولم تُضف المكتبة البيانات الوصفية المناسبة ليتمكن Angular من اكتشاف ذلك.
-يحدث هذا عادةً مع المُدخل disabled أو المُدخلات المنطقية الشائعة الأخرى المستخدمة على هيئة سمات، مثل <code>&lt;input disabled&gt;</code>.</p>
+<li><p>عندما تكون أنواع الـ inputs في المكتبة ضيقة أكثر من اللازم، ولم تُضف المكتبة الـ metadata المناسبة ليتمكن Angular من اكتشاف ذلك.
+يحدث هذا عادةً مع الـ input disabled أو الـ inputs المنطقية الشائعة الأخرى المستخدمة على هيئة سمات (attribute)، مثل <code>&lt;input disabled&gt;</code>.</p>
 </li>
-<li><p>عند استخدام <code>$event.target</code> في أحداث DOM (بسبب احتمال انتشار الأحداث صعودًا (event bubbling)، لا يملك <code>$event.target</code> في تعريفات أنواع DOM النوع الذي قد تتوقعه)</p>
+<li><p>عند استخدام <code>$event.target</code> في أحداث (event) DOM (بسبب احتمال انتشار الأحداث صعودًا (event bubbling)، لا يملك <code>$event.target</code> في تعريفات أنواع DOM النوع الذي قد تتوقعه)</p>
 </li>
 
   </ul>
   <p>في حال وجود إنذار خاطئ كهذا، تتوفر بعض الخيارات:</p>
 
   <ul class="docs-list">
-    <li>استخدم دالة تحويل النوع <code>$any()</code> في سياقات معيّنة لاستثناء جزء من التعبير من فحص الأنواع</li>
+    <li>استخدم دالة تحويل النوع <code>$any()</code> في سياقات معيّنة لاستثناء جزء من التعبير (expression) من فحص الأنواع</li>
 <li>عطّل الفحوصات الصارمة بالكامل بضبط <code>strictTemplates: false</code> في ملف إعدادات TypeScript الخاص بالتطبيق، <code>tsconfig.json</code></li>
 <li>عطّل عمليات فحص أنواع معيّنة كلًّا على حدة، مع الإبقاء على الصرامة في الجوانب الأخرى، بضبط <em>خيار صرامة</em> على <code>false</code></li>
-<li>إذا أردت استخدام <code>strictTemplates</code> و<code>strictNullChecks</code> معًا، فعطّل فحص null الصارم لربط المُدخلات تحديدًا باستخدام <code>strictNullInputTypes</code></li>
+<li>إذا أردت استخدام <code>strictTemplates</code> و<code>strictNullChecks</code> معًا، فعطّل فحص null الصارم للـ input bindings تحديدًا باستخدام <code>strictNullInputTypes</code></li>
 
   </ul>
   <p>يُضبط كل خيار من الخيارات التالية على قيمة <code>strictTemplates</code> (أي <code>true</code> عندما يكون <code>strictTemplates</code> بقيمة <code>true</code>، والعكس بالعكس):</p>
@@ -121,15 +121,15 @@
       <tbody>
         <tr>
 <td align="left"><code>strictInputTypes</code></td>
-<td align="left">هل تُفحص قابلية إسناد تعبير الربط إلى الحقل <a href="api/core/Input"><code>@Input()</code></a>. ويؤثر أيضًا في استنتاج الأنواع العامة للموجّهات.</td>
+<td align="left">هل تُفحص قابلية إسناد تعبير الـ binding إلى الحقل <a href="api/core/Input"><code>@Input()</code></a>. ويؤثر أيضًا في استنتاج أنواع الـ generics للـ directives.</td>
 </tr>
 <tr>
 <td align="left"><code>strictNullInputTypes</code></td>
-<td align="left">هل يُلتزم بـ <code>strictNullChecks</code> عند فحص ربط <a href="api/core/Input"><code>@Input()</code></a> (وفقًا لـ <code>strictInputTypes</code>). قد يكون تعطيل هذا الخيار مفيدًا عند استخدام مكتبة لم تُبنَ مع مراعاة <code>strictNullChecks</code>.</td>
+<td align="left">هل يُلتزم بـ <code>strictNullChecks</code> عند فحص الـ bindings الخاصة بـ <a href="api/core/Input"><code>@Input()</code></a> (وفقًا لـ <code>strictInputTypes</code>). قد يكون تعطيل هذا الخيار مفيدًا عند استخدام مكتبة لم تُبنَ مع مراعاة <code>strictNullChecks</code>.</td>
 </tr>
 <tr>
 <td align="left"><code>strictAttributeTypes</code></td>
-<td align="left">هل تُفحص عمليات ربط <a href="api/core/Input"><code>@Input()</code></a> المنجزة باستخدام سمات نصية. مثلًا، <code>&lt;input matInput disabled=&quot;true&quot;&gt;</code> (ضبط الخاصية <code>disabled</code> على السلسلة النصية <code>&#39;true&#39;</code>) مقابل <code>&lt;input matInput [disabled]=&quot;true&quot;&gt;</code> (ضبط الخاصية <code>disabled</code> على القيمة المنطقية <code>true</code>).</td>
+<td align="left">هل تُفحص الـ bindings الخاصة بـ <a href="api/core/Input"><code>@Input()</code></a> المنجزة باستخدام سمات نصية. مثلًا، <code>&lt;input matInput disabled=&quot;true&quot;&gt;</code> (ضبط الخاصية <code>disabled</code> على السلسلة النصية <code>&#39;true&#39;</code>) مقابل <code>&lt;input matInput [disabled]=&quot;true&quot;&gt;</code> (ضبط الخاصية <code>disabled</code> على القيمة المنطقية <code>true</code>).</td>
 </tr>
 <tr>
 <td align="left"><code>strictSafeNavigationTypes</code></td>
@@ -141,19 +141,19 @@
 </tr>
 <tr>
 <td align="left"><code>strictOutputEventTypes</code></td>
-<td align="left">هل يملك <code>$event</code> النوع الصحيح في ربط الأحداث بمُخرج <a href="api/core/Output"><code>@Output()</code></a> لمكوّن/موجّه، أو بأحداث الحركة. إذا عُطّل، يكون النوع <code>any</code>.</td>
+<td align="left">هل يملك <code>$event</code> النوع الصحيح في الـ event bindings المرتبطة بـ <a href="api/core/Output"><code>@Output()</code></a> الخاص بـ component/directive، أو بأحداث الرسوم المتحركة. إذا عُطّل، يكون النوع <code>any</code>.</td>
 </tr>
 <tr>
 <td align="left"><code>strictDomEventTypes</code></td>
-<td align="left">هل يملك <code>$event</code> النوع الصحيح في ربط الأحداث بأحداث DOM. إذا عُطّل، يكون النوع <code>any</code>.</td>
+<td align="left">هل يملك <code>$event</code> النوع الصحيح في الـ event bindings المرتبطة بأحداث DOM. إذا عُطّل، يكون النوع <code>any</code>.</td>
 </tr>
 <tr>
 <td align="left"><code>strictContextGenerics</code></td>
-<td align="left">هل تُستنتج معاملات الأنواع للمكوّنات العامة استنتاجًا صحيحًا (بما في ذلك أي قيود على الأنواع العامة). إذا عُطّل، تكون أي معاملات أنواع <code>any</code>.</td>
+<td align="left">هل تُستنتج معاملات (parameter) الأنواع للـ generic components استنتاجًا صحيحًا (بما في ذلك أي قيود على الـ generics). إذا عُطّل، تكون أي معاملات أنواع <code>any</code>.</td>
 </tr>
 <tr>
 <td align="left"><code>strictLiteralTypes</code></td>
-<td align="left">هل تُستنتج أنواع الكائنات والمصفوفات الحرفية المعرَّفة في القالب. إذا عُطّل، يكون نوع هذه القيم الحرفية <code>any</code>.</td>
+<td align="left">هل تُستنتج أنواع الكائنات (object) والمصفوفات (array) الحرفية المعرَّفة في الـ template. إذا عُطّل، يكون نوع هذه القيم الحرفية <code>any</code>.</td>
 </tr>
 
       </tbody>
@@ -173,30 +173,30 @@
       <tbody>
         <tr>
 <td align="left"><code>strictInputAccessModifiers</code></td>
-<td align="left">هل يُلتزم بمعدِّلات الوصول (access modifiers) مثل <code>private</code>/<code>protected</code>/<code>readonly</code> عند إسناد تعبير ربط إلى <a href="api/core/Input"><code>@Input()</code></a> أو <a href="api/core/input"><code>input()</code></a>. إذا عُطّل، تُتجاهل معدِّلات وصول المُدخل، ويُفحص النوع فقط. ملاحظة: ينطبق هذا الفحص على المُدخلات فقط، لا المُخرجات.</td>
+<td align="left">هل يُلتزم بمعدِّلات الوصول (access modifiers) مثل <code>private</code>/<code>protected</code>/<code>readonly</code> عند إسناد تعبير الـ binding إلى <a href="api/core/Input"><code>@Input()</code></a> أو <a href="api/core/input"><code>input()</code></a>. إذا عُطّل، تُتجاهل معدِّلات وصول الـ input، ويُفحص النوع فقط. ملاحظة: ينطبق هذا الفحص على الـ inputs فقط، لا الـ outputs.</td>
 </tr>
 <tr>
 <td align="left"><code>strictUnclaimedEventNames</code></td>
-<td align="left">هل يُبلَّغ عن عمليات ربط الأحداث التي لا يطابق اسمها أي مُخرج لموجّه مطبَّق على العنصر ولا أي حدث DOM أصيل معروف — وهي الأحداث التي تصفها <code>GlobalEventHandlersEventMap</code> في TypeScript، مع المقارنة دون اعتبار لحالة الأحرف — وهو ما يدل عادةً على خطأ إملائي في اسم المُخرج. لا تُفحص إلا الأسماء المكوّنة من معرّف واحد بصيغة camelCase؛ أما الأسماء المفصولة بشرطات (مثل <code>my-event</code>)، التي تستخدمها عادةً الأحداث المخصصة التي ترسلها العناصر المتفرعة، فمستثناة، وكذلك العناصر التي لا تطابق أي مكوّن عند استخدام <a href="api/core/CUSTOM_ELEMENTS_SCHEMA"><code>CUSTOM_ELEMENTS_SCHEMA</code></a>. قيمة هذا الخيار <code>false</code> افتراضيًا، حتى مع ضبط <code>strictTemplates</code> على <code>true</code>.</td>
+<td align="left">هل يُبلَّغ عن الـ event bindings التي لا يطابق اسمها أي output لـ directive مطبَّق على العنصر ولا أي حدث DOM أصيل معروف — وهي الأحداث التي تصفها <code>GlobalEventHandlersEventMap</code> في TypeScript، مع المقارنة دون اعتبار لحالة الأحرف — وهو ما يدل عادةً على خطأ إملائي في اسم الـ output. لا تُفحص إلا الأسماء المكوّنة من معرّف واحد بصيغة camelCase؛ أما الأسماء المفصولة بشرطات (مثل <code>my-event</code>)، التي تستخدمها عادةً الأحداث المخصصة التي تعمل العناصر المتفرعة dispatch لها، فمستثناة، وكذلك العناصر التي لا تطابق أي component عند استخدام <a href="api/core/CUSTOM_ELEMENTS_SCHEMA"><code>CUSTOM_ELEMENTS_SCHEMA</code></a>. قيمة هذا الخيار <code>false</code> افتراضيًا، حتى مع ضبط <code>strictTemplates</code> على <code>true</code>.</td>
 </tr>
 <tr>
 <td align="left"><code>strictUnknownElements</code></td>
-<td align="left">هل يُبلَّغ عن عنصر غير معروف، مثل مكوّن غائب عن <code>imports</code>، حتى عندما يطابقه موجّه سمة. إذا عُطّل، يُفترض أن العنصر الذي يطابقه أي موجّه معروف، فلا يُبلَّغ عن <code>&lt;app-uploader appTooltip&gt;</code>. قيمة هذا الخيار <code>false</code> افتراضيًا، حتى مع ضبط <code>strictTemplates</code> على <code>true</code>.</td>
+<td align="left">هل يُبلَّغ عن عنصر غير معروف، مثل component غائب عن <code>imports</code>، حتى عندما يطابقه attribute directive. إذا عُطّل، يُفترض أن العنصر الذي يطابقه أي directive معروف، فلا يُبلَّغ عن <code>&lt;app-uploader appTooltip&gt;</code>. قيمة هذا الخيار <code>false</code> افتراضيًا، حتى مع ضبط <code>strictTemplates</code> على <code>true</code>.</td>
 </tr>
 
       </tbody>
     </table>
   </div>
   <p>إذا استمرت لديك المشكلات بعد استكشاف الأخطاء باستخدام هذه الخيارات، فإن الملاذ الأخير هو الرجوع إلى الوضع الأساسي بتعطيل <code>strictTemplates</code>.</p>
-<p>قد يكون خطأ فحص الأنواع الذي لا تستطيع حله بأي من الطرق الموصى بها ناتجًا عن خلل في فاحص أنواع القوالب نفسه.
+<p>قد يكون خطأ فحص الأنواع الذي لا تستطيع حله بأي من الطرق الموصى بها ناتجًا عن خلل في فاحص أنواع الـ templates نفسه.
 وإذا ظهرت لك أخطاء تتطلب الرجوع إلى الوضع الأساسي، فمن المرجح أنها خلل من هذا النوع.
 وإذا حدث ذلك، <a href="https://github.com/angular/angular/issues" target="_blank">فأبلغ عن مشكلة</a> حتى يتمكن الفريق من معالجتها.</p>
 
   <h2 id="inputs-and-type-checking">
-    <a href="#inputs-and-type-checking" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المُدخلات وفحص الأنواع">المُدخلات وفحص الأنواع</a>
+    <a href="#inputs-and-type-checking" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ inputs وفحص الأنواع">الـ inputs وفحص الأنواع</a>
   </h2>
-  <p>يتحقق فاحص أنواع القوالب مما إذا كان نوع تعبير الربط متوافقًا مع نوع مُدخل الموجّه المقابل له.
-على سبيل المثال، تأمل المكوّن التالي:</p>
+  <p>يتحقق فاحص أنواع الـ templates مما إذا كان نوع تعبير (expression) الـ binding متوافقًا مع نوع الـ input المقابل في الـ directive.
+على سبيل المثال، تأمل الـ component التالي:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> interface</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> User</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -210,7 +210,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> UserDetailComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  user</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> input.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">User</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;();</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>يستخدم قالب <code>AppComponent</code> هذا المكوّن كما يلي:</p>
+  </div><p>يستخدم الـ template الخاص بـ <code>AppComponent</code> هذا الـ component كما يلي:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -220,12 +220,12 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AppComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  selectedUser</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> User</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>هنا، أثناء فحص أنواع قالب <code>AppComponent</code>، يقابل الربط <code>[user]=&quot;selectedUser&quot;</code> المُدخل <code>UserDetailComponent.user</code>.
+  </div><p>هنا، أثناء فحص أنواع الـ template الخاص بـ <code>AppComponent</code>، يقابل الـ binding <code>[user]=&quot;selectedUser&quot;</code> الـ input <code>UserDetailComponent.user</code>.
 ولذلك يسند Angular الخاصية <code>selectedUser</code> إلى <code>UserDetailComponent.user</code>، مما ينتج عنه خطأ إذا كان النوعان غير متوافقين.
 يفحص TypeScript عملية الإسناد وفقًا لنظام الأنواع لديه، ملتزمًا بخيارات مثل <code>strictNullChecks</code> كما هي معدّة في التطبيق.</p>
-<p>تجنّب أخطاء الأنواع وقت التشغيل بتزويد فاحص أنواع القوالب بمتطلبات أنواع أكثر تحديدًا داخل القالب.
-اجعل متطلبات أنواع المُدخلات لموجّهاتك محددة قدر الإمكان، بتوفير دوال حراسة القالب (template-guard) في تعريف الموجّه.
-انظر <a href="guide/directives/structural-directives#improving-template-type-checking-for-custom-directives">تحسين فحص أنواع القوالب للموجّهات المخصصة</a> في هذا الدليل.</p>
+<p>تجنّب أخطاء الأنواع وقت التشغيل (runtime) بتزويد فاحص أنواع الـ templates بمتطلبات أنواع أكثر تحديدًا داخل الـ template.
+اجعل متطلبات أنواع الـ inputs للـ directives الخاصة بك محددة قدر الإمكان، بتوفير دوال (function) template-guard في تعريف الـ directive.
+انظر <a href="guide/directives/structural-directives#improving-template-type-checking-for-custom-directives">تحسين فحص أنواع الـ templates للـ directives المخصصة</a> في هذا الدليل.</p>
 
   <h3 id="strict-null-checks">
     <a href="#strict-null-checks" class="docs-anchor" tabindex="-1" aria-label="رابط إلى فحوصات null الصارمة">فحوصات null الصارمة</a>
@@ -234,38 +234,38 @@
 مثلًا:</p>
 
   <ul class="docs-list">
-    <li><p>قيمة قابلة لأن تكون null مربوطة بموجّه من مكتبة لم يُفعَّل فيها <code>strictNullChecks</code>.</p>
+    <li><p>قيمة قابلة لأن تكون null مربوطة بـ directive من مكتبة لم يُفعَّل فيها <code>strictNullChecks</code>.</p>
 <p>في المكتبة المصرَّفة دون <code>strictNullChecks</code>، لن تشير ملفات التصريح الخاصة بها إلى ما إذا كان الحقل يقبل <code>null</code> أم لا.
-وفي الحالات التي تتعامل فيها المكتبة مع <code>null</code> بشكل صحيح، يسبب هذا مشكلة، لأن المصرِّف سيفحص قيمة قابلة لأن تكون null مقابل ملفات التصريح التي تُغفل النوع <code>null</code>.
+وفي الحالات التي تتعامل فيها المكتبة مع <code>null</code> بشكل صحيح، يسبب هذا مشكلة، لأن المصرِّف (compiler) سيفحص قيمة قابلة لأن تكون null مقابل ملفات التصريح التي تُغفل النوع <code>null</code>.
 وبذلك يُنتج المصرِّف خطأ فحص أنواع لأنه يلتزم بـ <code>strictNullChecks</code>.</p>
 </li>
-<li><p>استخدام الأنبوب <code>async</code> مع كائن قابل للمراقبة (Observable) تعرف أنه سيُصدر قيمته بشكل متزامن.</p>
-<p>يفترض الأنبوب <code>async</code> حاليًا أن الكائن القابل للمراقبة الذي يشترك فيه قد يكون غير متزامن، ما يعني أنه من الممكن ألا تتوفر قيمة بعد.
+<li><p>استخدام الـ pipe <code>async</code> مع Observable تعرف أنه سيُصدر قيمته بشكل متزامن (synchronous).</p>
+<p>يفترض الـ pipe <code>async</code> حاليًا أن الـ Observable الذي يعمل subscribe فيه قد يكون غير متزامن (asynchronous)، ما يعني أنه من الممكن ألا تتوفر قيمة بعد.
 وفي تلك الحالة، يظل عليه أن يُرجع شيئًا — وهو <code>null</code>.
-أي أن نوع إرجاع الأنبوب <code>async</code> يتضمن <code>null</code>، مما قد ينتج عنه أخطاء في الحالات التي يُعرف فيها أن الكائن القابل للمراقبة يُصدر قيمة غير قابلة لأن تكون null بشكل متزامن.</p>
+أي أن نوع إرجاع الـ pipe <code>async</code> يتضمن <code>null</code>، مما قد ينتج عنه أخطاء في الحالات التي يُعرف فيها أن الـ Observable يُصدر قيمة غير قابلة لأن تكون null بشكل متزامن.</p>
 </li>
 
   </ul>
   <p>هناك حلّان بديلان محتملان للمشكلات السابقة:</p>
 
   <ul class="docs-list">
-    <li>أضف في القالب معامل تأكيد عدم null (non-null assertion) <code>!</code> في نهاية التعبير القابل لأن يكون null، مثل</li>
+    <li>أضف في الـ template الـ operator <code>!</code> لتأكيد عدم null (non-null assertion) في نهاية التعبير (expression) القابل لأن يكون null، مثل</li>
 
   </ul>
   <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">user-detail</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [user]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"user!"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">user-detail</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div><p>في هذا المثال، يتجاهل المصرِّف عدم توافق الأنواع المتعلق بقابلية null، تمامًا كما في شيفرة TypeScript.
-وفي حالة الأنبوب <code>async</code>، لاحظ أن التعبير يجب أن يُحاط بأقواس، كما في</p>
+وفي حالة الـ pipe <code>async</code>، لاحظ أن التعبير يجب أن يُحاط بأقواس، كما في</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">user-detail</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [user]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"(user$ | async)!"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">user-detail</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div>
   <ul class="docs-list">
-    <li><p>عطّل فحوصات null الصارمة في قوالب Angular تمامًا.</p>
+    <li><p>عطّل فحوصات null الصارمة في الـ templates الخاصة بـ Angular تمامًا.</p>
 <p>عند تفعيل <code>strictTemplates</code>، يظل من الممكن تعطيل جوانب معيّنة من فحص الأنواع.
-يؤدي ضبط الخيار <code>strictNullInputTypes</code> على <code>false</code> إلى تعطيل فحوصات null الصارمة داخل قوالب Angular.
-وينطبق هذا الخيار على جميع المكوّنات التي تشكّل جزءًا من التطبيق.</p>
+يؤدي ضبط الخيار <code>strictNullInputTypes</code> على <code>false</code> إلى تعطيل فحوصات null الصارمة داخل الـ templates الخاصة بـ Angular.
+وينطبق هذا الخيار على جميع الـ components التي تشكّل جزءًا من التطبيق.</p>
 </li>
 
   </ul>
@@ -274,15 +274,15 @@
     <a href="#advice-for-library-authors" class="docs-anchor" tabindex="-1" aria-label="رابط إلى نصيحة لمؤلفي المكتبات">نصيحة لمؤلفي المكتبات</a>
   </h3>
   <p>بوصفك مؤلف مكتبة، يمكنك اتخاذ عدة إجراءات لتقديم تجربة مثلى لمستخدميك.
-أولًا، يؤدي تفعيل <code>strictNullChecks</code> وإدراج <code>null</code> في نوع المُدخل، حسب الحاجة، إلى إعلام مستهلكي مكتبتك بما إذا كان بإمكانهم تمرير قيمة قابلة لأن تكون null أم لا.
-وبالإضافة إلى ذلك، يمكن توفير تلميحات أنواع خاصة بفاحص أنواع القوالب.
-انظر <a href="guide/directives/structural-directives#improving-template-type-checking-for-custom-directives">تحسين فحص أنواع القوالب للموجّهات المخصصة</a>، و<a href="#input-setter-coercion">تحويل القيمة في دالة تعيين المُدخل</a>.</p>
+أولًا، يؤدي تفعيل <code>strictNullChecks</code> وإدراج <code>null</code> في نوع الـ input، حسب الحاجة، إلى إعلام مستهلكي مكتبتك بما إذا كان بإمكانهم تمرير قيمة قابلة لأن تكون null أم لا.
+وبالإضافة إلى ذلك، يمكن توفير تلميحات أنواع خاصة بفاحص أنواع الـ templates.
+انظر <a href="guide/directives/structural-directives#improving-template-type-checking-for-custom-directives">تحسين فحص أنواع الـ templates للـ directives المخصصة</a>، و<a href="#input-setter-coercion">تحويل القيمة في الـ setter الخاص بالـ input</a>.</p>
 
   <h2 id="input-setter-coercion">
-    <a href="#input-setter-coercion" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تحويل القيمة في دالة تعيين المُدخل">تحويل القيمة في دالة تعيين المُدخل</a>
+    <a href="#input-setter-coercion" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تحويل القيمة في الـ setter الخاص بالـ input">تحويل القيمة في الـ setter الخاص بالـ input</a>
   </h2>
-  <p>قد يكون من المرغوب أحيانًا أن يغيّر مُدخل موجّه أو مكوّن القيمة المربوطة به، ويكون ذلك عادةً في دالة التعيين (setter) الخاصة بالمُدخل.
-على سبيل المثال، تأمل مكوّن الزر المخصص التالي:</p>
+  <p>قد يكون من المرغوب أحيانًا أن يغيّر الـ input الخاص بـ directive أو component القيمة المربوطة به، ويكون ذلك عادةً في الـ setter الخاص بالـ input.
+على سبيل المثال، تأمل الـ component التالي الخاص بزر مخصص:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -305,28 +305,28 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">._disabled </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> value;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>هنا، يُمرَّر المُدخل <code>disabled</code> الخاص بالمكوّن إلى <code>&lt;button&gt;</code> في القالب.
-ويعمل كل هذا كما هو متوقع، ما دامت القيمة المربوطة بالمُدخل من النوع <code>boolean</code>.
-لكن افترض أن أحد المستهلكين استخدم هذا المُدخل في القالب على هيئة سمة:</p>
+  </div><p>هنا، يُمرَّر الـ input <code>disabled</code> الخاص بالـ component إلى <code>&lt;button&gt;</code> في الـ template.
+ويعمل كل هذا كما هو متوقع، ما دامت القيمة المربوطة بالـ input من النوع <code>boolean</code>.
+لكن افترض أن أحد المستهلكين استخدم هذا الـ input في الـ template على هيئة سمة (attribute):</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><a style="--shiki-light:#22863A;--shiki-dark:#85E89D" href="api/forms/signals/submit">submit</a><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">-button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> disabled</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><a style="--shiki-light:#22863A;--shiki-dark:#85E89D" href="api/forms/signals/submit">submit</a><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">-button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>وتأثير ذلك مطابق لتأثير الربط التالي:</p>
+  </div><p>وتأثير ذلك مطابق لتأثير الـ binding التالي:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><a style="--shiki-light:#22863A;--shiki-dark:#85E89D" href="api/forms/signals/submit">submit</a><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">-button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [disabled]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"''"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><a style="--shiki-light:#22863A;--shiki-dark:#85E89D" href="api/forms/signals/submit">submit</a><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">-button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>وقت التشغيل، سيُضبط المُدخل على السلسلة النصية الفارغة، وهي ليست قيمة <code>boolean</code>.
-وغالبًا ما "تحوّل" مكتبات مكوّنات Angular التي تتعامل مع هذه المشكلة القيمة إلى النوع الصحيح في دالة التعيين:</p>
+  </div><p>وقت التشغيل (runtime)، سيُضبط الـ input على السلسلة النصية الفارغة، وهي ليست قيمة <code>boolean</code>.
+وغالبًا ما "تحوّل" مكتبات الـ components في Angular التي تتعامل مع هذه المشكلة القيمة إلى النوع الصحيح في الـ setter:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">set </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">disabled</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(value: boolean) {</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">._disabled </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (value </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">===</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">||</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> value;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>سيكون من المثالي تغيير نوع <code>value</code> هنا من <code>boolean</code> إلى <code>boolean|&#39;&#39;</code>، ليطابق مجموعة القيم التي تقبلها دالة التعيين فعليًا.
-تتطلب إصدارات TypeScript السابقة للإصدار 4.3 أن يكون لدالتي الجلب (getter) والتعيين النوع نفسه، فإذا كان ينبغي لدالة الجلب أن تُرجع <code>boolean</code>، فإن دالة التعيين تبقى مقيدة بالنوع الأضيق.</p>
-<p>وإذا كان المستهلك قد فعّل أشد فحص أنواع للقوالب في Angular، فإن ذلك يسبب مشكلة: السلسلة النصية الفارغة (<code>&#39;&#39;</code>) ليست قابلة للإسناد فعليًا إلى الحقل <code>disabled</code>، مما ينتج عنه خطأ أنواع عند استخدام صياغة السمة.</p>
-<p>وللالتفاف على هذه المشكلة، يدعم Angular فحص نوع أوسع وأكثر تساهلًا لـ <a href="api/core/Input"><code>@Input()</code></a> من النوع المصرَّح به لحقل المُدخل نفسه.
-فعّل ذلك بإضافة خاصية ثابتة بالبادئة <code>ngAcceptInputType_</code> إلى صنف المكوّن:</p>
+  </div><p>سيكون من المثالي تغيير نوع <code>value</code> هنا من <code>boolean</code> إلى <code>boolean|&#39;&#39;</code>، ليطابق مجموعة القيم التي يقبلها الـ setter فعليًا.
+تتطلب إصدارات TypeScript السابقة للإصدار 4.3 أن يكون لكل من الـ getter والـ setter النوع نفسه، فإذا كان ينبغي للـ getter أن يُرجع <code>boolean</code>، فإن الـ setter يبقى مقيدًا بالنوع الأضيق.</p>
+<p>وإذا كان المستهلك قد فعّل أشد فحص أنواع للـ templates في Angular، فإن ذلك يسبب مشكلة: السلسلة النصية الفارغة (<code>&#39;&#39;</code>) ليست قابلة للإسناد فعليًا إلى الحقل <code>disabled</code>، مما ينتج عنه خطأ أنواع عند استخدام صيغة السمة.</p>
+<p>وللالتفاف على هذه المشكلة، يدعم Angular فحص نوع أوسع وأكثر تساهلًا لـ <a href="api/core/Input"><code>@Input()</code></a> من النوع المصرَّح به لحقل الـ input نفسه.
+فعّل ذلك بإضافة خاصية (property) ثابتة بالبادئة <code>ngAcceptInputType_</code> إلى الصنف (class) الخاص بالـ component:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> SubmitButton</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -343,18 +343,18 @@
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  static</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> ngAcceptInputType_disabled</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> boolean</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>منذ TypeScript 4.3، صار بالإمكان التصريح بأن دالة التعيين تقبل النوع <code>boolean|&#39;&#39;</code>، مما يجعل حقل تحويل القيمة في دالة تعيين المُدخل متقادمًا.
-ولهذا أصبحت حقول تحويل القيم في دوال تعيين المُدخلات مهملة.</p>
+  </div><p>منذ TypeScript 4.3، صار بالإمكان التصريح بأن الـ setter يقبل النوع <code>boolean|&#39;&#39;</code>، مما يجعل حقل تحويل القيمة في الـ setter الخاص بالـ input متقادمًا.
+ولهذا أصبحت حقول تحويل القيم في الـ setters الخاصة بالـ inputs مهملة (deprecated).</p>
 <p>لا يحتاج هذا الحقل إلى قيمة.
-فمجرد وجوده يُعلم فاحص أنواع Angular بأن المُدخل <code>disabled</code> ينبغي أن يُعدّ قابلًا لعمليات الربط المطابقة للنوع <code>boolean|&#39;&#39;</code>.
+فمجرد وجوده يُعلم فاحص أنواع Angular بأن الـ input <code>disabled</code> ينبغي أن يُعدّ قابلًا لقبول الـ bindings المطابقة للنوع <code>boolean|&#39;&#39;</code>.
 وينبغي أن تكون اللاحقة هي اسم <em>حقل</em> <a href="api/core/Input"><code>@Input</code></a>.</p>
-<p>يجب الانتباه إلى أنه إذا وُجد تجاوز <code>ngAcceptInputType_</code> لمُدخل معيّن، فينبغي أن تكون دالة التعيين قادرة على التعامل مع أي قيم من النوع المحدد في التجاوز.</p>
+<p>يجب الانتباه إلى أنه إذا وُجد تجاوز <code>ngAcceptInputType_</code> لـ input معيّن، فينبغي أن يكون الـ setter قادرًا على التعامل مع أي قيم من النوع المحدد في التجاوز.</p>
 
   <h2 id="disabling-type-checking-using-any">
     <a href="#disabling-type-checking-using-any" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعطيل فحص الأنواع باستخدام $any()">تعطيل فحص الأنواع باستخدام <code>$any()</code></a>
   </h2>
-  <p>عطّل فحص تعبير ربط بإحاطة التعبير باستدعاء للدالة الزائفة لتحويل النوع <code>$any()</code>.
-يعاملها المصرِّف بوصفها تحويلًا إلى النوع <code>any</code>، تمامًا كما في TypeScript عند استخدام التحويل <code>&lt;any&gt;</code> أو <code>as any</code>.</p>
+  <p>عطّل فحص تعبير (expression) الـ binding بإحاطة التعبير باستدعاء للدالة الزائفة لتحويل النوع <code>$any()</code>.
+يعاملها المصرِّف (compiler) بوصفها تحويلًا إلى النوع <code>any</code>، تمامًا كما في TypeScript عند استخدام التحويل <code>&lt;any&gt;</code> أو <code>as any</code>.</p>
 <p>في المثال التالي، يؤدي تحويل <code>person</code> إلى النوع <code>any</code> إلى إخفاء الخطأ <code>Property address does not exist</code>.</p>
 <div class="docs-code">
     

@@ -4,10 +4,10 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">اختبار التوجيه والتنقل</h1>
+    <h1 tabindex="-1">اختبار الـ routing والتنقل</h1>
   </div>
     </header>
-    <p>اختبار التوجيه (routing) والتنقل (navigation) أمر أساسي لضمان أن يعمل تطبيقك بشكل صحيح عندما ينتقل المستخدمون بين المسارات المختلفة. يتناول هذا الدليل استراتيجيات متعددة لاختبار وظائف التوجيه في تطبيقات Angular.</p>
+    <p>اختبار الـ routing والتنقل أمر أساسي لضمان أن يعمل تطبيقك بشكل صحيح عندما ينتقل المستخدمون بين الـ routes المختلفة. يتناول هذا الدليل استراتيجيات متعددة لاختبار وظائف الـ routing في تطبيقات Angular.</p>
 
   <h2 id="prerequisites">
     <a href="#prerequisites" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المتطلبات المسبقة">المتطلبات المسبقة</a>
@@ -15,9 +15,9 @@
   <p>يفترض هذا الدليل أنك على دراية بالأدوات والمكتبات التالية:</p>
 
   <ul class="docs-list">
-    <li><strong><a href="https://vitest.dev/" target="_blank">Vitest</a></strong> - إطار عمل لاختبار JavaScript يوفر صياغة الاختبارات (<code>describe</code> و<code>it</code> و<code>expect</code>)</li>
+    <li><strong><a href="https://vitest.dev/" target="_blank">Vitest</a></strong> - إطار عمل (framework) لاختبار JavaScript يوفر صياغة (syntax) الاختبارات (<code>describe</code> و<code>it</code> و<code>expect</code>)</li>
 <li><strong><a href="guide/testing">Angular Testing Utilities</a></strong> - أدوات الاختبار المضمنة في Angular (<a href="api/core/testing/TestBed"><code>TestBed</code></a> و<a href="api/core/testing/ComponentFixture"><code>ComponentFixture</code></a>)</li>
-<li><strong><a href="api/router/testing/RouterTestingHarness"><code>RouterTestingHarness</code></a></strong> - أداة تسخير الاختبار (test harness) لاختبار المكوّنات الموجَّهة، وتتضمن إمكانيات للتنقل واختبار المكوّنات</li>
+<li><strong><a href="api/router/testing/RouterTestingHarness"><code>RouterTestingHarness</code></a></strong> - الـ test harness لاختبار الـ components التي تعرضها الـ routes، وتتضمن إمكانيات للتنقل واختبار الـ components</li>
 
   </ul>
   
@@ -26,10 +26,10 @@
   </h2>
   
   <h3 id="route-parameters">
-    <a href="#route-parameters" class="docs-anchor" tabindex="-1" aria-label="رابط إلى معاملات المسار">معاملات المسار</a>
+    <a href="#route-parameters" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ route parameters">الـ route parameters</a>
   </h3>
-  <p>تعتمد المكوّنات كثيرًا على معاملات المسار (route parameters) المأخوذة من عنوان URL لجلب البيانات، مثل معرّف المستخدم في صفحة الملف الشخصي.</p>
-<p>يوضح المثال التالي كيفية اختبار مكوّن <code>UserProfile</code> الذي يعرض معرّف المستخدم المأخوذ من المسار.</p>
+  <p>تعتمد الـ components كثيرًا على الـ route parameters المأخوذة من عنوان URL لجلب البيانات، مثل معرّف المستخدم في صفحة الملف الشخصي.</p>
+<p>يوضح المثال التالي كيفية اختبار الـ component <code>UserProfile</code> الذي يعرض معرّف المستخدم المأخوذ من الـ route.</p>
 <div class="docs-code" header="user-profile.spec.ts">
     <div class="docs-code-header"><h3>user-profile.spec.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/testing/TestBed">TestBed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core/testing'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -64,10 +64,10 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h3 id="route-guards">
-    <a href="#route-guards" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حرّاس المسارات">حرّاس المسارات</a>
+    <a href="#route-guards" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ route guards">الـ route guards</a>
   </h3>
-  <p>تتحكم حرّاس المسارات (route guards) في الوصول إلى المسارات بناءً على شروط مثل المصادقة أو الأذونات. عند اختبار الحرّاس، ركّز على محاكاة (mocking) التبعيات والتحقق من نتائج التنقل.</p>
-<p>يختبر المثال التالي حارسًا باسم <code>authGuard</code> يسمح بالتنقل للمستخدمين المصادَق عليهم، ويعيد توجيه المستخدمين غير المصادَق عليهم إلى صفحة تسجيل الدخول.</p>
+  <p>تتحكم الـ route guards في الوصول إلى الـ routes بناءً على شروط مثل المصادقة أو الأذونات. عند اختبار الـ guards، ركّز على عمل mock للـ dependencies والتحقق من نتائج التنقل.</p>
+<p>يختبر المثال التالي guard باسم <code>authGuard</code> يسمح بالتنقل للمستخدمين المصادَق عليهم، ويعيد توجيه المستخدمين غير المصادَق عليهم إلى صفحة تسجيل الدخول.</p>
 <div class="docs-code" header="auth.guard.spec.ts">
     <div class="docs-code-header"><h3>auth.guard.spec.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {describe, expect, it, vi, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Mocked} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'vitest'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -131,10 +131,10 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
   </div>
   <h3 id="router-outlets">
-    <a href="#router-outlets" class="docs-anchor" tabindex="-1" aria-label="رابط إلى منافذ الموجِّه">منافذ الموجِّه</a>
+    <a href="#router-outlets" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ router outlets">الـ router outlets</a>
   </h3>
-  <p>اختبارات منافذ الموجِّه (router outlets) أقرب إلى اختبارات التكامل، لأنك في الأساس تختبر التكامل بين <a href="api/router/Router"><code>Router</code></a> والمنفذ والمكوّنات المعروضة.</p>
-<p>فيما يلي مثال على كيفية إعداد اختبار يتحقق من عرض مكوّنات مختلفة لمسارات مختلفة:</p>
+  <p>اختبارات الـ router outlets أقرب إلى اختبارات التكامل (integration test)، لأنك في الأساس تختبر التكامل بين <a href="api/router/Router"><code>Router</code></a> والـ outlet والـ components المعروضة.</p>
+<p>فيما يلي مثال على كيفية إعداد اختبار يتحقق من عرض components مختلفة لـ routes مختلفة:</p>
 <div class="docs-code" header="app.spec.ts">
     <div class="docs-code-header"><h3>app.spec.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/testing/TestBed">TestBed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core/testing'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -200,18 +200,18 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> App</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
   </div>
   <h3 id="nested-routes">
-    <a href="#nested-routes" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المسارات المتداخلة">المسارات المتداخلة</a>
+    <a href="#nested-routes" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ routes المتداخلة">الـ routes المتداخلة</a>
   </h3>
-  <p>يضمن اختبار المسارات المتداخلة (nested routes) أن يُعرض كل من المكوّن الأب والمكوّن الفرعي بشكل صحيح عند الانتقال إلى عناوين URL متداخلة. وهذا مهم لأن المسارات المتداخلة تتكون من عدة طبقات.</p>
+  <p>يضمن اختبار الـ routes المتداخلة (nested) أن يُعرض كل من الـ component الأب (parent) والـ component الابن (child) بشكل صحيح عند الانتقال إلى عناوين URL متداخلة. وهذا مهم لأن الـ routes المتداخلة تتكون من عدة طبقات.</p>
 <p>عليك التحقق مما يلي:</p>
 
     <ol class="docs-ordered-list">
-      <li>أن المكوّن الأب يُعرض بشكل سليم.</li>
-<li>أن المكوّن الفرعي يُعرض داخله.</li>
-<li>أن كلا المكوّنين يستطيع الوصول إلى بيانات المسار الخاصة به.</li>
+      <li>أن الـ component الأب يُعرض بشكل سليم.</li>
+<li>أن الـ component الابن يُعرض داخله.</li>
+<li>أن كلا الـ components يستطيع الوصول إلى بيانات الـ route الخاصة به.</li>
 
     </ol>
-    <p>فيما يلي مثال على اختبار بنية تتكون من مسار أب ومسار فرعي:</p>
+    <p>فيما يلي مثال على اختبار بنية تتكون من route أب وroute ابن:</p>
 <div class="docs-code" header="nested-routes.spec.ts">
     <div class="docs-code-header"><h3>nested-routes.spec.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/testing/TestBed">TestBed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core/testing'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -266,11 +266,11 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
   </div>
   <h3 id="query-parameters-and-fragments">
-    <a href="#query-parameters-and-fragments" class="docs-anchor" tabindex="-1" aria-label="رابط إلى معاملات الاستعلام والأجزاء">معاملات الاستعلام والأجزاء</a>
+    <a href="#query-parameters-and-fragments" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ query parameters والأجزاء">الـ query parameters والأجزاء</a>
   </h3>
-  <p>توفر معاملات الاستعلام (query parameters) (مثل <code>?search=angular&amp;category=web</code>) وأجزاء عنوان URL (fragments) (مثل <code>#section1</code>) بيانات إضافية عبر العنوان، وهي لا تؤثر في المكوّن الذي يُحمَّل، لكنها تؤثر في سلوكه. ويجب اختبار المكوّنات التي تقرأ معاملات الاستعلام عبر <a href="api/router/ActivatedRoute#queryParams"><code>ActivatedRoute.queryParams</code></a> للتأكد من أنها تتعامل مع سيناريوهات المعاملات المختلفة بشكل صحيح.</p>
-<p>بخلاف معاملات المسار التي تُعد جزءًا من تعريف المسار، فإن معاملات الاستعلام اختيارية، ويمكن أن تتغير دون أن تؤدي إلى تنقل بين المسارات. وهذا يعني أنك تحتاج إلى اختبار التحميل الأولي والتحديثات التفاعلية عند تغير معاملات الاستعلام معًا.</p>
-<p>فيما يلي مثال على كيفية اختبار معاملات الاستعلام والأجزاء:</p>
+  <p>توفر الـ query parameters (مثل <code>?search=angular&amp;category=web</code>) وأجزاء عنوان URL (fragments) (مثل <code>#section1</code>) بيانات إضافية عبر العنوان، وهي لا تؤثر في الـ component الذي يُحمَّل، لكنها تؤثر في سلوكه. ويجب اختبار الـ components التي تقرأ الـ query parameters عبر <a href="api/router/ActivatedRoute#queryParams"><code>ActivatedRoute.queryParams</code></a> للتأكد من أنها تتعامل مع سيناريوهات المعاملات (parameter) المختلفة بشكل صحيح.</p>
+<p>بخلاف الـ route parameters التي تُعد جزءًا من تعريف الـ route، فإن الـ query parameters اختيارية، ويمكن أن تتغير دون أن تؤدي إلى تنقل بين الـ routes. وهذا يعني أنك تحتاج إلى اختبار التحميل الأولي والتحديثات التفاعلية (reactive) عند تغير الـ query parameters معًا.</p>
+<p>فيما يلي مثال على كيفية اختبار الـ query parameters والأجزاء:</p>
 <div class="docs-code" header="search.spec.ts">
     <div class="docs-code-header"><h3>search.spec.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/testing/TestBed">TestBed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core/testing'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -330,16 +330,16 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h2 id="best-practices-for-router-testing">
-    <a href="#best-practices-for-router-testing" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أفضل الممارسات لاختبار الموجِّه">أفضل الممارسات لاختبار الموجِّه</a>
+    <a href="#best-practices-for-router-testing" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أفضل الممارسات لاختبار الـ router">أفضل الممارسات لاختبار الـ router</a>
   </h2>
   
     <ol class="docs-ordered-list">
-      <li><strong>استخدم RouterTestingHarness</strong> - لاختبار المكوّنات الموجَّهة، استخدم <a href="api/router/testing/RouterTestingHarness"><code>RouterTestingHarness</code></a> الذي يوفر واجهة برمجية أوضح ويغنيك عن مكوّنات مضيفة خاصة بالاختبار. فهو يتيح الوصول المباشر إلى المكوّن، وإمكانيات تنقل مضمنة، وأمانًا أفضل للأنواع. غير أنه لا يناسب بعض السيناريوهات بالقدر نفسه، مثل اختبار المنافذ المسمّاة، حيث قد تحتاج إلى إنشاء مكوّنات مضيفة مخصصة.</li>
-<li><strong>تعامل مع التبعيات الخارجية بعناية</strong> - فضّل استخدام التنفيذات الحقيقية كلما أمكن للحصول على اختبارات أقرب إلى الواقع. وإذا تعذّر استخدام التنفيذات الحقيقية (كما في واجهات API الخارجية)، فاستخدم بدائل مزيفة (fakes) تقارب السلوك الحقيقي. ولا تلجأ إلى المحاكاة (mocks) أو البدائل الصورية (stubs) إلا حلًا أخيرًا، لأنها قد تجعل الاختبارات هشة وأقل موثوقية.</li>
-<li><strong>اختبر حالة التنقل</strong> - تحقق من إجراء التنقل ومن حالة التطبيق الناتجة عنه، بما يشمل تغيرات عنوان URL وعرض المكوّنات.</li>
-<li><strong>تعامل مع العمليات غير المتزامنة</strong> - تنقل الموجِّه غير متزامن. استخدم <code>async/await</code> لضبط التوقيت في اختباراتك بشكل صحيح.</li>
-<li><strong>اختبر سيناريوهات الأخطاء</strong> - ضمّن اختبارات للمسارات غير الصالحة، وفشل التنقل، ورفض الحرّاس، لضمان أن يتعامل تطبيقك مع الحالات الحدية بسلاسة.</li>
-<li><strong>لا تحاكِ موجِّه Angular</strong> - بدلًا من ذلك، وفّر إعدادات مسارات حقيقية واستخدم أداة تسخير الاختبار للتنقل. يجعل هذا اختباراتك أمتن وأقل عرضة للتعطل عند التحديثات الداخلية في Angular، ويضمن في الوقت نفسه أن تكتشف المشكلات الحقيقية عند تحديث الموجِّه، لأن المحاكاة قد تخفي التغييرات الكاسرة.</li>
+      <li><strong>استخدم RouterTestingHarness</strong> - لاختبار الـ components التي تعرضها الـ routes، استخدم <a href="api/router/testing/RouterTestingHarness"><code>RouterTestingHarness</code></a> الذي يوفر API أوضح ويغنيك عن components مضيفة خاصة بالاختبار. فهو يتيح الوصول المباشر إلى الـ component، وإمكانيات تنقل مضمنة، وأمانًا أفضل للأنواع (type safety). غير أنه لا يناسب بعض السيناريوهات بالقدر نفسه، مثل اختبار الـ outlets المسمّاة، حيث قد تحتاج إلى إنشاء components مضيفة مخصصة.</li>
+<li><strong>تعامل مع الـ dependencies الخارجية بعناية</strong> - فضّل استخدام التنفيذات الحقيقية كلما أمكن للحصول على اختبارات أقرب إلى الواقع. وإذا تعذّر استخدام التنفيذات الحقيقية (كما في الـ APIs الخارجية)، فاستخدم بدائل مزيفة (fakes) تقارب السلوك الحقيقي. ولا تلجأ إلى الـ mocks أو الـ stubs إلا حلًا أخيرًا، لأنها قد تجعل الاختبارات هشة وأقل موثوقية.</li>
+<li><strong>اختبر حالة (state) التنقل</strong> - تحقق من إجراء التنقل ومن حالة التطبيق الناتجة عنه، بما يشمل تغيرات عنوان URL وعرض الـ components.</li>
+<li><strong>تعامل مع العمليات غير المتزامنة (asynchronous)</strong> - تنقل الـ router غير متزامن. استخدم <code>async/await</code> لضبط التوقيت في اختباراتك بشكل صحيح.</li>
+<li><strong>اختبر سيناريوهات الأخطاء</strong> - ضمّن اختبارات للـ routes غير الصالحة، وفشل التنقل، ورفض الـ guards، لضمان أن يتعامل تطبيقك مع الحالات الحدية بسلاسة.</li>
+<li><strong>لا تعمل mock للـ router في Angular</strong> - بدلًا من ذلك، وفّر إعدادات routes حقيقية واستخدم الـ harness للتنقل. يجعل هذا اختباراتك أمتن وأقل عرضة للتعطل عند التحديثات الداخلية في Angular، ويضمن في الوقت نفسه أن تكتشف المشكلات الحقيقية عند تحديث الـ router، لأن الـ mocks قد تخفي التغييرات الكاسرة (breaking change).</li>
 
     </ol>
     

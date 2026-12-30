@@ -7,17 +7,17 @@
     <h1 tabindex="-1">اختبار الوحدة</h1>
   </div>
     </header>
-    <p>يساعدك اختبار (test) تطبيق Angular على التأكد من أنه يعمل كما تتوقع. اختبارات الوحدة (unit tests) أساسية لاكتشاف الأخطاء مبكرًا، وضمان جودة الشيفرة (code)، وتسهيل إعادة الهيكلة بأمان.</p>
+    <p>يساعدك اختبار تطبيق Angular على التأكد من أنه يعمل كما تتوقع. اختبارات الوحدة (unit tests) أساسية لاكتشاف الأخطاء مبكرًا، وضمان جودة الشيفرة، وتسهيل إعادة الهيكلة بأمان.</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> يغطي هذا الدليل إعداد الاختبار الافتراضي لمشاريع Angular CLI الجديدة، الذي يستخدم Vitest. إذا كنت ترحّل مشروعًا قائمًا من Karma، فراجع <a href="guide/testing/migrating-to-vitest">دليل الترحيل من Karma إلى Vitest</a>. لا يزال Karma مدعومًا؛ لمزيد من المعلومات، راجع <a href="guide/testing/karma">دليل الاختبار باستخدام Karma</a>.</p>
+        <p><strong>ملاحظة:</strong> يغطي هذا الدليل إعداد الاختبار الافتراضي لمشاريع Angular CLI الجديدة، الذي يستخدم Vitest. إذا كنت تنتقل بمشروع قائم من Karma، فراجع <a href="guide/testing/migrating-to-vitest">دليل الانتقال من Karma إلى Vitest</a>. لا يزال Karma مدعومًا؛ لمزيد من المعلومات، راجع <a href="guide/testing/karma">دليل الاختبار باستخدام Karma</a>.</p>
       </div>
       
   <h2 id="set-up-for-testing">
     <a href="#set-up-for-testing" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الإعداد للاختبار">الإعداد للاختبار</a>
   </h2>
-  <p>ينزّل Angular CLI ويثبّت كل ما تحتاجه لاختبار تطبيق Angular باستخدام <a href="https://vitest.dev" target="_blank">إطار الاختبار Vitest</a>. تتضمن المشاريع الجديدة <code>vitest</code> و<code>jsdom</code> افتراضيًا.</p>
-<p>يشغّل Vitest اختبارات الوحدة في بيئة Node.js. ولمحاكاة DOM الخاص بالمتصفح، يستخدم Vitest مكتبة تسمى <code>jsdom</code>. يتيح ذلك تنفيذًا أسرع للاختبارات بتجنب العبء الإضافي لتشغيل متصفح. يمكنك أن تستعيض عن <code>jsdom</code> ببديل مثل <code>happy-dom</code> بتثبيته وإلغاء تثبيت <code>jsdom</code>. حاليًا، <code>jsdom</code> و<code>happy-dom</code> هما المكتبتان المدعومتان لمحاكاة DOM.</p>
+  <p>ينزّل Angular CLI ويثبّت كل ما تحتاجه لاختبار تطبيق Angular باستخدام <a href="https://vitest.dev" target="_blank">إطار الاختبار (framework) Vitest</a>. تتضمن المشاريع الجديدة <code>vitest</code> و<code>jsdom</code> افتراضيًا.</p>
+<p>يشغّل Vitest اختبارات الوحدة (unit tests) في بيئة Node.js. ولمحاكاة DOM الخاص بالمتصفح، يستخدم Vitest مكتبة تسمى <code>jsdom</code>. يتيح ذلك تنفيذًا أسرع للاختبارات بتجنب العبء الإضافي لتشغيل متصفح. يمكنك أن تستعيض عن <code>jsdom</code> ببديل مثل <code>happy-dom</code> بتثبيته وإلغاء تثبيت <code>jsdom</code>. حاليًا، <code>jsdom</code> و<code>happy-dom</code> هما المكتبتان المدعومتان لمحاكاة DOM.</p>
 <p>المشروع الذي تنشئه باستخدام CLI جاهز للاختبار فورًا. شغّل الأمر <a href="cli/test"><code>ng test</code></a>:</p>
 <div class="docs-code shell">
     
@@ -47,15 +47,15 @@
   <ul class="docs-list">
     <li><code>include</code>: أنماط glob للملفات المطلوب تضمينها في الاختبار. القيمة الافتراضية <code>[&#39;**/*.spec.ts&#39;, &#39;**/*.test.ts&#39;]</code>.</li>
 <li><code>exclude</code>: أنماط glob للملفات المطلوب استبعادها من الاختبار.</li>
-<li><code>setupFiles</code>: قائمة بمسارات ملفات الإعداد العامة (مثل polyfills أو المحاكاة العامة) التي تُنفَّذ قبل اختباراتك.</li>
-<li><code>providersFile</code>: مسار ملف يصدّر مصفوفة افتراضية من مزوّدي Angular لبيئة الاختبار. يفيد ذلك في إعداد مزوّدي اختبار عامين يُحقنون في اختباراتك.</li>
-<li><code>coverage</code>: قيمة منطقية لتفعيل تقرير تغطية الشيفرة أو تعطيله. القيمة الافتراضية <code>false</code>.</li>
-<li><code>browsers</code>: مصفوفة بأسماء المتصفحات لتشغيل الاختبارات في متصفح حقيقي (مثل <code>[&quot;chromium&quot;]</code>). يتطلب تثبيت مزوّد متصفح. راجع قسم <a href="#running-tests-in-a-browser">تشغيل الاختبارات في متصفح</a> لمزيد من التفاصيل.</li>
+<li><code>setupFiles</code>: قائمة بمسارات ملفات الإعداد العامة (مثل polyfills أو الـ mocks العامة) التي تُنفَّذ قبل اختباراتك.</li>
+<li><code>providersFile</code>: مسار ملف يصدّر مصفوفة (array) افتراضية من الـ providers الخاصة بـ Angular لبيئة الاختبار. يفيد ذلك في إعداد providers عامة للاختبار تُحقن في اختباراتك.</li>
+<li><code>coverage</code>: قيمة منطقية (boolean) لتفعيل تقرير تغطية الشيفرة أو تعطيله. القيمة الافتراضية <code>false</code>.</li>
+<li><code>browsers</code>: مصفوفة بأسماء المتصفحات لتشغيل الاختبارات في متصفح حقيقي (مثل <code>[&quot;chromium&quot;]</code>). يتطلب تثبيت browser provider. راجع قسم <a href="#running-tests-in-a-browser">تشغيل الاختبارات في متصفح</a> لمزيد من التفاصيل.</li>
 
   </ul>
   
   <h3 id="global-test-setup-and-providers">
-    <a href="#global-test-setup-and-providers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعداد الاختبار العام والمزوّدون">إعداد الاختبار العام والمزوّدون</a>
+    <a href="#global-test-setup-and-providers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعداد الاختبار العام والـ providers">إعداد الاختبار العام والـ providers</a>
   </h3>
   <p>خيارا <code>setupFiles</code> و<code>providersFile</code> مفيدان بشكل خاص لإدارة إعداد الاختبار العام.</p>
 <p>على سبيل المثال، يمكنك إنشاء ملف <code>src/test-providers.ts</code> لتوفير <a href="api/common/http/testing/provideHttpClientTesting"><code>provideHttpClientTesting</code></a> لجميع اختباراتك:</p>
@@ -86,7 +86,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>مفيد:</strong> عند إنشاء ملفات TypeScript جديدة لإعداد الاختبار أو المزوّدات، مثل <code>src/test-providers.ts</code>، تأكد من تضمينها في ملف إعداد TypeScript الخاص باختبارات مشروعك (عادةً <code>tsconfig.spec.json</code>). يتيح ذلك لمصرِّف TypeScript معالجة هذه الملفات بشكل صحيح أثناء الاختبار.</p>
+        <p><strong>مفيد:</strong> عند إنشاء ملفات TypeScript جديدة لإعداد الاختبار أو الـ providers، مثل <code>src/test-providers.ts</code>، تأكد من تضمينها في ملف إعداد TypeScript الخاص باختبارات مشروعك (عادةً <code>tsconfig.spec.json</code>). يتيح ذلك لمصرِّف (compiler) TypeScript معالجة هذه الملفات بشكل صحيح أثناء الاختبار.</p>
       </div>
       
   <h3 id="advanced-vitest-configuration">
@@ -95,9 +95,9 @@
   <p>لحالات الاستخدام المتقدمة، يمكنك توفير ملف إعداد Vitest مخصص باستخدام الخيار <code>runnerConfig</code> في <code>angular.json</code>.</p>
 
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> مع أن استخدام إعداد مخصص يتيح خيارات متقدمة، لا يقدم فريق Angular دعمًا لمحتويات ملف الإعداد أو لأي إضافات من أطراف ثالثة. كما سيتجاوز CLI بعض الخصائص (<code>test.projects</code> و<code>test.include</code>) لضمان التكامل الصحيح.</p>
+        <p><strong>مهم:</strong> مع أن استخدام إعداد مخصص يتيح خيارات متقدمة، لا يقدم فريق Angular دعمًا لمحتويات ملف الإعداد أو لأي plugins من أطراف ثالثة. كما سيتجاوز CLI بعض الخصائص (property) مثل <code>test.projects</code> و<code>test.include</code> لضمان التكامل الصحيح.</p>
       </div>
-      <p>يمكنك إنشاء ملف إعداد Vitest (مثل <code>vitest-base.config.mts</code>) والإشارة إليه في <code>angular.json</code>:</p>
+      <p>يمكنك إنشاء ملف إعداد Vitest (مثل <code>vitest-base.config.mts</code>) والإحالة إليه في <code>angular.json</code>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -127,15 +127,15 @@
   <h2 id="code-coverage">
     <a href="#code-coverage" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تغطية الشيفرة">تغطية الشيفرة</a>
   </h2>
-  <p>يمكنك توليد تقرير تغطية الشيفرة بإضافة الخيار <code>--coverage</code> إلى الأمر <code>ng test</code>. يُولَّد التقرير في المجلد <code>coverage/</code>.</p>
+  <p>يمكنك توليد تقرير تغطية الشيفرة بإضافة خيار سطر الأوامر <code>--coverage</code> إلى الأمر <code>ng test</code>. يُولَّد التقرير في المجلد <code>coverage/</code>.</p>
 <p>لمزيد من المعلومات التفصيلية، راجع <a href="guide/testing/code-coverage">دليل تغطية الشيفرة</a>.</p>
 
   <h2 id="running-tests-in-a-browser">
     <a href="#running-tests-in-a-browser" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تشغيل الاختبارات في متصفح">تشغيل الاختبارات في متصفح</a>
   </h2>
-  <p>مع أن بيئة Node.js الافتراضية أسرع لمعظم اختبارات الوحدة، يمكنك أيضًا تشغيل اختباراتك في متصفح حقيقي. يفيد ذلك في الاختبارات التي تعتمد على واجهات برمجية خاصة بالمتصفح (مثل العرض (rendering)) أو في تصحيح الأخطاء (debugging).</p>
-<p>لتشغيل الاختبارات في متصفح، يجب أولًا تثبيت مزوّد متصفح. اقرأ المزيد عن وضع المتصفح في Vitest في <a href="https://vitest.dev/guide/browser" target="_blank">التوثيق الرسمي</a>.</p>
-<p>بعد تثبيت المزوّد، يمكنك تشغيل اختباراتك في المتصفح بضبط الخيار <code>browsers</code> في <code>angular.json</code> أو باستخدام خيار CLI <code>--browsers</code>. تعمل الاختبارات في متصفح بواجهة رسومية (headed) افتراضيًا. إذا كان متغير البيئة <code>CI</code> معيّنًا، فيُستخدم الوضع بلا واجهة (headless) بدلًا من ذلك. للتحكم صراحةً في الوضع بلا واجهة، يمكنك إلحاق <code>Headless</code> باسم المتصفح (مثل <code>chromiumHeadless</code>).</p>
+  <p>مع أن بيئة Node.js الافتراضية أسرع لمعظم اختبارات الوحدة (unit tests)، يمكنك أيضًا تشغيل اختباراتك في متصفح حقيقي. يفيد ذلك في الاختبارات التي تعتمد على الـ APIs الخاصة بالمتصفح (مثل الـ rendering) أو في تصحيح الأخطاء.</p>
+<p>لتشغيل الاختبارات في متصفح، يجب أولًا تثبيت browser provider. اقرأ المزيد عن وضع المتصفح في Vitest في <a href="https://vitest.dev/guide/browser" target="_blank">التوثيق الرسمي</a>.</p>
+<p>بعد تثبيت الـ provider، يمكنك تشغيل اختباراتك في المتصفح بضبط الخيار <code>browsers</code> في <code>angular.json</code> أو باستخدام خيار سطر الأوامر <code>--browsers</code>. تعمل الاختبارات في متصفح بواجهة رسومية (headed) افتراضيًا. إذا كان متغير البيئة <code>CI</code> معيّنًا، فيُستخدم وضع headless بدلًا من ذلك. للتحكم صراحةً في وضع headless، يمكنك إلحاق <code>Headless</code> باسم المتصفح (مثل <code>chromiumHeadless</code>).</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># Example for Playwright (headed)</span></span>
@@ -149,7 +149,7 @@
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># Example for WebdriverIO (headless)</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> test</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --browsers=chromeHeadless</span></span></code></pre>
-  </div><p>اختر أحد مزوّدي المتصفحات التاليين بحسب احتياجاتك:</p>
+  </div><p>اختر أحد الـ browser providers التالية بحسب احتياجاتك:</p>
 
   <h3 id="playwright">
     <a href="#playwright" class="docs-anchor" tabindex="-1" aria-label="رابط إلى Playwright">Playwright</a>
@@ -173,7 +173,7 @@
   <h3 id="webdriverio">
     <a href="#webdriverio" class="docs-anchor" tabindex="-1" aria-label="رابط إلى WebdriverIO">WebdriverIO</a>
   </h3>
-  <p><a href="https://webdriver.io/" target="_blank">WebdriverIO</a> إطار عمل لأتمتة اختبارات المتصفحات والأجهزة المحمولة يدعم Chrome وFirefox وSafari وEdge.</p>
+  <p><a href="https://webdriver.io/" target="_blank">WebdriverIO</a> إطار عمل (framework) لأتمتة اختبارات المتصفحات والأجهزة المحمولة يدعم Chrome وFirefox وSafari وEdge.</p>
 <div class="docs-code-multifile" style="display: none">
     <div class="docs-code shell" header="npm">
     <div class="docs-code-header"><h3>npm</h3></div>
@@ -192,7 +192,7 @@
   <h3 id="preview">
     <a href="#preview" class="docs-anchor" tabindex="-1" aria-label="رابط إلى Preview">Preview</a>
   </h3>
-  <p>صُمم المزوّد <code>@vitest/browser-preview</code> لبيئات WebContainer مثل StackBlitz، وليس مخصصًا للاستخدام في CI/CD.</p>
+  <p>صُمم الـ provider <code>@vitest/browser-preview</code> لبيئات WebContainer مثل StackBlitz، وليس مخصصًا للاستخدام في CI/CD.</p>
 <div class="docs-code-multifile" style="display: none">
     <div class="docs-code shell" header="npm">
     <div class="docs-code-header"><h3>npm</h3></div>
@@ -215,18 +215,18 @@
   <h2 id="other-test-frameworks">
     <a href="#other-test-frameworks" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أطر اختبار أخرى">أطر اختبار أخرى</a>
   </h2>
-  <p>يمكنك أيضًا إجراء اختبار الوحدة لتطبيق Angular باستخدام مكتبات اختبار ومشغّلات اختبارات أخرى. لكل مكتبة ومشغّل إجراءات تثبيت وإعداد وصياغة خاصة به.</p>
+  <p>يمكنك أيضًا إجراء اختبار الوحدة (unit test) لتطبيق Angular باستخدام مكتبات اختبار ومشغّلات اختبارات أخرى. لكل مكتبة ومشغّل إجراءات تثبيت وإعداد وصياغة (syntax) خاصة به.</p>
 
   <h2 id="testing-in-continuous-integration">
     <a href="#testing-in-continuous-integration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الاختبار في التكامل المستمر">الاختبار في التكامل المستمر</a>
   </h2>
-  <p>تُعد مجموعة الاختبارات المتينة جزءًا أساسيًا من خط التكامل المستمر (CI). تتيح لك خوادم CI أتمتة اختباراتك لتُشغَّل مع كل إيداع (commit) وطلب سحب (pull request).</p>
+  <p>تُعد مجموعة الاختبارات المتينة جزءًا أساسيًا من خط التكامل المستمر (CI). تتيح لك خوادم (server) CI أتمتة اختباراتك لتُشغَّل مع كل إيداع (commit) وطلب سحب (pull request).</p>
 <p>لاختبار تطبيق Angular على خادم CI، شغّل أمر الاختبار المعتاد:</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> test</span></span></code></pre>
   </div><p>تعيّن معظم خوادم CI متغير البيئة <code>CI=true</code>، ويكتشفه <code>ng test</code>. يضبط ذلك اختباراتك تلقائيًا لتعمل في وضع غير تفاعلي بتشغيل واحد.</p>
-<p>إذا لم يعيّن خادم CI لديك هذا المتغير، أو إذا احتجت إلى فرض وضع التشغيل الواحد يدويًا، يمكنك استخدام الخيارين <code>--no-watch</code> و<code>--no-progress</code>:</p>
+<p>إذا لم يعيّن خادم CI لديك هذا المتغير (variable)، أو إذا احتجت إلى فرض وضع التشغيل الواحد يدويًا، يمكنك استخدام خياري سطر الأوامر <code>--no-watch</code> و<code>--no-progress</code>:</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> test</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --no-watch</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --no-progress</span></span></code></pre>
@@ -251,31 +251,31 @@
 <td align="left">مقدار ما تغطيه اختباراتك من تطبيقك وكيفية تحديد النسب المطلوبة.</td>
 </tr>
 <tr>
-<td align="left"><a href="guide/testing/services">اختبار الخدمات</a></td>
-<td align="left">كيفية اختبار الخدمات (services) التي يستخدمها تطبيقك.</td>
+<td align="left"><a href="guide/testing/services">اختبار الـ services</a></td>
+<td align="left">كيفية اختبار الـ services التي يستخدمها تطبيقك.</td>
 </tr>
 <tr>
-<td align="left"><a href="guide/testing/components-basics">أساسيات اختبار المكوّنات</a></td>
-<td align="left">أساسيات اختبار مكوّنات (components) Angular.</td>
+<td align="left"><a href="guide/testing/components-basics">أساسيات اختبار الـ components</a></td>
+<td align="left">أساسيات اختبار الـ components في Angular.</td>
 </tr>
 <tr>
-<td align="left"><a href="guide/testing/components-scenarios">سيناريوهات اختبار المكوّنات</a></td>
-<td align="left">أنواع مختلفة من سيناريوهات اختبار المكوّنات وحالات استخدامها.</td>
+<td align="left"><a href="guide/testing/components-scenarios">سيناريوهات اختبار الـ components</a></td>
+<td align="left">أنواع مختلفة من سيناريوهات اختبار الـ components وحالات استخدامها.</td>
 </tr>
 <tr>
-<td align="left"><a href="guide/testing/attribute-directives">اختبار موجّهات السمة</a></td>
-<td align="left">كيفية اختبار موجّهات السمة (attribute directives) الخاصة بك.</td>
+<td align="left"><a href="guide/testing/attribute-directives">اختبار الـ attribute directives</a></td>
+<td align="left">كيفية اختبار الـ attribute directives.</td>
 </tr>
 <tr>
-<td align="left"><a href="guide/testing/pipes">اختبار الأنابيب</a></td>
-<td align="left">كيفية اختبار الأنابيب (pipes).</td>
+<td align="left"><a href="guide/testing/pipes">اختبار الـ pipes</a></td>
+<td align="left">كيفية اختبار الـ pipes.</td>
 </tr>
 <tr>
 <td align="left"><a href="guide/testing/debugging">تصحيح أخطاء الاختبارات</a></td>
 <td align="left">أخطاء الاختبار الشائعة.</td>
 </tr>
 <tr>
-<td align="left"><a href="guide/testing/utility-apis">واجهات الأدوات المساعدة للاختبار</a></td>
+<td align="left"><a href="guide/testing/utility-apis">الـ APIs المساعدة للاختبار</a></td>
 <td align="left">ميزات الاختبار في Angular.</td>
 </tr>
 

@@ -7,26 +7,26 @@
     <h1 tabindex="-1">العمليات غير المتزامنة</h1>
   </div>
     </header>
-    <p>تتطلب بعض عمليات التحقق بيانات من مصادر خارجية مثل واجهات API الخلفية أو خدمات الأطراف الثالثة. توفر نماذج الإشارات (Signal Forms) دالتين للتحقق غير المتزامن: <a href="api/forms/signals/validateHttp"><code>validateHttp()</code></a> للتحقق المعتمد على HTTP، و<a href="api/forms/signals/validateAsync"><code>validateAsync()</code></a> للتحقق المخصص المعتمد على الموارد (resources).</p>
+    <p>تتطلب بعض عمليات التحقق (validation) بيانات من مصادر خارجية مثل الـ backend APIs أو خدمات الأطراف الثالثة. يوفّر Signal Forms دالتين للتحقق غير المتزامن: <a href="api/forms/signals/validateHttp"><code>validateHttp()</code></a> للتحقق المعتمد على HTTP، و<a href="api/forms/signals/validateAsync"><code>validateAsync()</code></a> للتحقق المخصص المعتمد على الـ resources.</p>
 
   <h2 id="when-to-use-async-validation">
     <a href="#when-to-use-async-validation" class="docs-anchor" tabindex="-1" aria-label="رابط إلى متى تستخدم التحقق غير المتزامن">متى تستخدم التحقق غير المتزامن</a>
   </h2>
-  <p>استخدم التحقق غير المتزامن عندما يتطلب منطق التحقق لديك بيانات خارجية. من الأمثلة الشائعة:</p>
+  <p>استخدم التحقق (validation) غير المتزامن عندما يتطلب منطق التحقق لديك بيانات خارجية. من الأمثلة الشائعة:</p>
 
   <ul class="docs-list">
     <li><strong>التحقق من عدم التكرار</strong> - التأكد من أن أسماء المستخدمين أو عناوين البريد الإلكتروني غير موجودة مسبقًا</li>
-<li><strong>الاستعلام من قاعدة البيانات</strong> - فحص القيم مقارنةً بالبيانات الموجودة على الخادم</li>
-<li><strong>التحقق عبر API خارجية</strong> - التحقق من العناوين أو الأرقام الضريبية أو غيرها من البيانات عبر خدمات أطراف ثالثة</li>
+<li><strong>الاستعلام من قاعدة البيانات</strong> - فحص القيم مقارنةً بالبيانات الموجودة على الخادم (server)</li>
+<li><strong>التحقق عبر API خارجي</strong> - التحقق من العناوين أو الأرقام الضريبية أو غيرها من البيانات عبر خدمات أطراف ثالثة</li>
 <li><strong>قواعد العمل على الخادم</strong> - تطبيق قواعد تحقق لا يستطيع التأكد منها إلا الخادم</li>
 
   </ul>
-  <p>لا تستخدم التحقق غير المتزامن للفحوص التي يمكنك تنفيذها بشكل متزامن على العميل. استخدم قواعد التحقق المتزامنة مثل <a href="api/forms/signals/pattern"><code>pattern()</code></a> أو <a href="api/forms/signals/email"><code>email()</code></a> أو <a href="api/forms/signals/validate"><code>validate()</code></a> للتحقق من التنسيق وللقواعد الثابتة.</p>
+  <p>لا تستخدم التحقق غير المتزامن للفحوص التي يمكنك تنفيذها بشكل متزامن (synchronous) على العميل (client). استخدم قواعد التحقق المتزامنة مثل <a href="api/forms/signals/pattern"><code>pattern()</code></a> أو <a href="api/forms/signals/email"><code>email()</code></a> أو <a href="api/forms/signals/validate"><code>validate()</code></a> للتحقق من التنسيق وللقواعد الثابتة.</p>
 
   <h2 id="how-async-validation-works">
     <a href="#how-async-validation-works" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كيف يعمل التحقق غير المتزامن">كيف يعمل التحقق غير المتزامن</a>
   </h2>
-  <p>لا يُنفَّذ التحقق غير المتزامن إلا بعد نجاح كل عمليات التحقق المتزامنة. وأثناء تنفيذ التحقق، تُرجع الإشارة (signal) <code>pending()</code> الخاصة بالحقل القيمة <code>true</code>. ويمكن للتحقق أن يوجّه الأخطاء إلى حقول محددة، كما تُلغى الطلبات المعلّقة تلقائيًا عند تغيّر قيم الحقول.</p>
+  <p>لا يُنفَّذ التحقق (validation) غير المتزامن إلا بعد نجاح كل عمليات التحقق المتزامنة (synchronous). وأثناء تنفيذ التحقق، يُرجع الـ signal <code>pending()</code> الخاص بالحقل القيمة <code>true</code>. ويمكن للتحقق أن يوجّه الأخطاء إلى حقول محددة، كما تُلغى الطلبات (request) المعلّقة تلقائيًا عند تغيّر قيم الحقول.</p>
 <p>إليك مثالًا يفحص مدى توفر اسم المستخدم:</p>
 <div class="docs-code">
     
@@ -89,19 +89,19 @@
 <li>إذا فشل التحقق المتزامن، فلا يُنفَّذ التحقق غير المتزامن</li>
 <li>إذا نجح التحقق المتزامن، يبدأ التحقق غير المتزامن وتصبح قيمة <code>pending()</code> هي <code>true</code></li>
 <li>يكتمل الطلب وتصبح قيمة <code>pending()</code> هي <code>false</code></li>
-<li>تُحدَّث الأخطاء بناءً على الاستجابة</li>
+<li>تُحدَّث الأخطاء بناءً على الاستجابة (response)</li>
 
     </ol>
     
   <h2 id="http-validation-with-validatehttp">
     <a href="#http-validation-with-validatehttp" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحقق عبر HTTP باستخدام validateHttp()">التحقق عبر HTTP باستخدام validateHttp()</a>
   </h2>
-  <p>توفر الدالة <a href="api/forms/signals/validateHttp"><code>validateHttp()</code></a> الشكل الأكثر شيوعًا للتحقق غير المتزامن. استخدمها عندما تحتاج إلى التحقق عبر REST API أو أي نقطة نهاية HTTP.</p>
+  <p>توفر الدالة <a href="api/forms/signals/validateHttp"><code>validateHttp()</code></a> الشكل الأكثر شيوعًا للتحقق (validation) غير المتزامن. استخدمها عندما تحتاج إلى التحقق عبر REST API أو أي نقطة نهاية HTTP.</p>
 
   <h3 id="request-function">
     <a href="#request-function" class="docs-anchor" tabindex="-1" aria-label="رابط إلى دالة الطلب">دالة الطلب</a>
   </h3>
-  <p>تُرجع الدالة <code>request</code> إما سلسلة نصية تمثل URL أو كائن <a href="api/common/http/HttpResourceRequest"><code>HttpResourceRequest</code></a>. أرجِع <code>undefined</code> لتخطي التحقق:</p>
+  <p>تُرجع الدالة <code>request</code> إما سلسلة نصية (string) تمثل URL أو كائن <a href="api/common/http/HttpResourceRequest"><code>HttpResourceRequest</code></a>. أرجِع <code>undefined</code> لتخطي التحقق (validation):</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -145,7 +145,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>لطلبات POST أو الترويسات المخصصة، أرجِع كائن <a href="api/common/http/HttpResourceRequest"><code>HttpResourceRequest</code></a>:</p>
+  </div><p>لطلبات (request) POST أو الترويسات المخصصة، أرجِع كائن <a href="api/common/http/HttpResourceRequest"><code>HttpResourceRequest</code></a>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">request</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: ({</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">value</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ({</span></span>
@@ -157,7 +157,7 @@
   <h3 id="success-and-error-handlers">
     <a href="#success-and-error-handlers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى معالجا النجاح والخطأ">معالجا النجاح والخطأ</a>
   </h3>
-  <p>تستقبل الدالة <code>onSuccess</code> استجابة HTTP وتُرجع أخطاء التحقق، أو <code>undefined</code> للقيم الصالحة:</p>
+  <p>تستقبل الدالة <code>onSuccess</code> استجابة (response) HTTP وتُرجع أخطاء التحقق (validation)، أو <code>undefined</code> للقيم الصالحة:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">onSuccess</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">response</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">valid</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> boolean</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">message</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> }) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -187,7 +187,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> errors.</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">length</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> &gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 0</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> ?</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> errors </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> undefined</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// prettier-ignore</span></span></code></pre>
-  </div><p>يمكن تحديد نوع <code>onSuccess</code> إما مباشرةً في المعامل، أو عبر الخاصية <code>parse</code> ضمن <code>options</code> في <a href="api/forms/signals/validateHttp"><code>validateHttp</code></a>.</p>
+  </div><p>يمكن تحديد نوع <code>onSuccess</code> إما مباشرةً في المعامل (parameter)، أو عبر الخاصية <code>parse</code> ضمن <code>options</code> في <a href="api/forms/signals/validateHttp"><code>validateHttp</code></a>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">onSuccess</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">response</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">usernameTaken</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> boolean</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">profanity</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> boolean</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> }) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -202,7 +202,7 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">onSuccess</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">response</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // ...</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// prettier-ignore</span></span></code></pre>
-  </div><p>تعالج الدالة <code>onError</code> حالات فشل الطلب مثل أخطاء الشبكة أو أخطاء HTTP:</p>
+  </div><p>تعالج الدالة <code>onError</code> حالات فشل الطلب (request) مثل أخطاء الشبكة أو أخطاء HTTP:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">onError</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">error</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -216,7 +216,7 @@
   <h3 id="http-options">
     <a href="#http-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خيارات HTTP">خيارات HTTP</a>
   </h3>
-  <p>خصّص طلب HTTP بإرجاع كائن <a href="api/common/http/HttpResourceRequest"><code>HttpResourceRequest</code></a> من الدالة <code>request</code>:</p>
+  <p>خصّص طلب (request) HTTP بإرجاع كائن <a href="api/common/http/HttpResourceRequest"><code>HttpResourceRequest</code></a> من الدالة <code>request</code>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/common/http/HttpHeaders">HttpHeaders</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/common/http'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -244,28 +244,28 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-tip">
-        <p><strong>نصيحة:</strong> راجع <a href="api/common/http/HttpResourceRequest">توثيق API الخاص بـ <code>HttpResourceRequest</code></a> للاطلاع على كل خصائص الطلب المتاحة، و<a href="api/common/http/httpResource">توثيق API الخاص بـ httpResource</a> لمعرفة المعامل <code>options</code>.</p>
+        <p><strong>نصيحة:</strong> راجع <a href="api/common/http/HttpResourceRequest">توثيق الـ API الخاص بـ <code>HttpResourceRequest</code></a> للاطلاع على كل خصائص (property) الطلب المتاحة، و<a href="api/common/http/httpResource">توثيق الـ API الخاص بـ httpResource</a> لمعرفة المعامل <code>options</code>.</p>
       </div>
       
   <h2 id="custom-async-validation-with-validateasync">
     <a href="#custom-async-validation-with-validateasync" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحقق غير المتزامن المخصص باستخدام validateAsync()">التحقق غير المتزامن المخصص باستخدام validateAsync()</a>
   </h2>
-  <p>ينبغي لمعظم التطبيقات استخدام <a href="api/forms/signals/validateHttp"><code>validateHttp()</code></a> للتحقق غير المتزامن. فهي تتعامل مع طلبات HTTP بأقل قدر من الإعداد وتغطي غالبية حالات الاستخدام.</p>
-<p>أما <a href="api/forms/signals/validateAsync"><code>validateAsync()</code></a> فهي API أدنى مستوى تتيح لك مباشرةً اللبنة الأساسية للموارد (resource primitive) في Angular. وهي تمنحك تحكمًا كاملًا لكنها تتطلب شيفرة أكثر وإلمامًا بـ API الموارد في Angular.</p>
+  <p>ينبغي لمعظم التطبيقات استخدام <a href="api/forms/signals/validateHttp"><code>validateHttp()</code></a> للتحقق (validation) غير المتزامن. فهي تتعامل مع طلبات (request) HTTP بأقل قدر من الإعداد وتغطي غالبية حالات الاستخدام.</p>
+<p>أما <a href="api/forms/signals/validateAsync"><code>validateAsync()</code></a> فهي API أدنى مستوى تتيح لك مباشرةً اللبنة الأساسية (primitive) للـ resource في Angular. وهي تمنحك تحكمًا كاملًا لكنها تتطلب شيفرة أكثر وإلمامًا بالـ API الخاص بالـ resource في Angular.</p>
 <p>لا تلجأ إلى <a href="api/forms/signals/validateAsync"><code>validateAsync()</code></a> إلا عندما تعجز <a href="api/forms/signals/validateHttp"><code>validateHttp()</code></a> عن تلبية احتياجاتك. من الأمثلة على ذلك:</p>
 
   <ul class="docs-list">
     <li><strong>التحقق دون HTTP</strong> - اتصالات WebSocket أو استعلامات IndexedDB أو حسابات Web Worker</li>
-<li><strong>استراتيجيات تخزين مؤقت مخصصة</strong> - تخزين مؤقت خاص بالتطبيق يتجاوز الحفظ البسيط للنتائج (memoization)</li>
+<li><strong>استراتيجيات caching مخصصة</strong> - caching خاص بالتطبيق يتجاوز الـ memoization البسيط للنتائج</li>
 <li><strong>منطق إعادة محاولة معقد</strong> - استراتيجيات تراجع (backoff) مخصصة أو إعادة محاولة مشروطة</li>
-<li><strong>الوصول المباشر إلى المورد</strong> - عندما تحتاج إلى دورة حياة المورد كاملة</li>
+<li><strong>الوصول المباشر إلى الـ resource</strong> - عندما تحتاج إلى دورة حياة (lifecycle) الـ resource كاملة</li>
 
   </ul>
   
   <h3 id="creating-a-custom-validation-rule">
     <a href="#creating-a-custom-validation-rule" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء قاعدة تحقق مخصصة">إنشاء قاعدة تحقق مخصصة</a>
   </h3>
-  <p>تتطلب الدالة <a href="api/forms/signals/validateAsync"><code>validateAsync()</code></a> أربع خصائص: <code>params</code> و<code>factory</code> و<code>onSuccess</code> و<code>onError</code>. تُرجع الدالة <code>params</code> المعاملات الخاصة بموردك، بينما تنشئ <code>factory</code> المورد:</p>
+  <p>تتطلب الدالة <a href="api/forms/signals/validateAsync"><code>validateAsync()</code></a> أربع خصائص (property): <code>params</code> و<code>factory</code> و<code>onSuccess</code> و<code>onError</code>. تُرجع الدالة <code>params</code> المعاملات (parameter) الخاصة بالـ resource، بينما تنشئ <code>factory</code> الـ resource:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/resource">resource</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Signal">Signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -329,12 +329,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>تُنفَّذ الدالة <code>params</code> عند كل تغيّر في القيمة. أرجِع <code>undefined</code> لتخطي التحقق. أما الدالة <code>factory</code> فتُنفَّذ مرة واحدة أثناء الإعداد وتستقبل المعاملات على هيئة إشارة. ويتحدّث المورد تلقائيًا عند تغيّر المعاملات.</p>
+  </div><p>تُنفَّذ الدالة <code>params</code> عند كل تغيّر في القيمة. أرجِع <code>undefined</code> لتخطي التحقق (validation). أما الدالة <code>factory</code> فتُنفَّذ مرة واحدة أثناء الإعداد وتستقبل المعاملات على هيئة signal. ويتحدّث الـ resource تلقائيًا عند تغيّر المعاملات.</p>
 
   <h3 id="using-observable-based-services">
-    <a href="#using-observable-based-services" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام الخدمات المعتمدة على Observable">استخدام الخدمات المعتمدة على Observable</a>
+    <a href="#using-observable-based-services" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام الـ services المعتمدة على Observable">استخدام الـ services المعتمدة على Observable</a>
   </h3>
-  <p>إذا كان تطبيقك يحتوي على خدمات قائمة تُرجع كائنات Observable، فاستخدم <a href="api/core/rxjs-interop/rxResource"><code>rxResource</code></a> من <code>@angular/core/rxjs-interop</code>:</p>
+  <p>إذا كان تطبيقك يحتوي على الـ services القائمة التي تُرجع Observables، فاستخدم <a href="api/core/rxjs-interop/rxResource"><code>rxResource</code></a> من <code>@angular/core/rxjs-interop</code>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Signal">Signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -372,13 +372,13 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>تعمل الدالة <a href="api/core/rxjs-interop/rxResource"><code>rxResource</code></a> مباشرةً مع كائنات Observable وتتولى تنظيف الاشتراكات تلقائيًا عند تغيّر قيمة الحقل.</p>
+  </div><p>تعمل الدالة <a href="api/core/rxjs-interop/rxResource"><code>rxResource</code></a> مباشرةً مع الـ Observables وتتولى تنظيف الـ subscriptions تلقائيًا عند تغيّر قيمة الحقل.</p>
 
   <h2 id="debouncing">
-    <a href="#debouncing" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التأخير (debouncing)">التأخير (debouncing)</a>
+    <a href="#debouncing" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ debouncing">الـ debouncing</a>
   </h2>
-  <p>تؤخّر القاعدة <a href="api/forms/signals/debounce"><code>debounce</code></a> لحظة اعتماد مُدخل المستخدم في نموذج البيانات (form model). يمكنك تصوّرها على أنها قاعدة تحتجز القيم إلى أن يتوقف المستخدم عن الكتابة مؤقتًا. وهذا مفيد عندما لا ينبغي للسلوك اللاحق أن يتفاعل مع كل ضغطة مفتاح، مثل الحسابات المشتقة المكلفة، أو التحقق الذي يومض بالأخطاء في منتصف الكلمة، أو مرشحات البحث التي يُعاد تطبيقها مع كل حرف.</p>
-<p>أضف القاعدة <a href="api/forms/signals/debounce"><code>debounce</code></a> داخل مخطط (schema) لتأخير وصول تغييرات واجهة حقل النموذج إلى نموذج البيانات. في أبسط صورها، تحتجز <code>debounce(path, ms)</code> كل تغيير في الواجهة لعدد المللي ثانية المحدد قبل كتابته في نموذج البيانات. وإذا حدث تغيير جديد خلال تلك المدة، يُعاد ضبط المؤقت.</p>
+  <p>تؤخّر القاعدة <a href="api/forms/signals/debounce"><code>debounce</code></a> لحظة اعتماد مُدخل المستخدم في الـ form model. يمكنك تصوّرها على أنها قاعدة تحتجز القيم إلى أن يتوقف المستخدم عن الكتابة مؤقتًا. وهذا مفيد عندما لا ينبغي للسلوك اللاحق أن يتفاعل مع كل ضغطة مفتاح، مثل الحسابات المشتقة المكلفة، أو التحقق (validation) الذي يومض بالأخطاء في منتصف الكلمة، أو مرشحات البحث التي يُعاد تطبيقها مع كل حرف.</p>
+<p>أضف القاعدة <a href="api/forms/signals/debounce"><code>debounce</code></a> داخل الـ schema لتأخير وصول تغييرات واجهة حقل النموذج إلى نموذج البيانات. في أبسط صورها، تحتجز <code>debounce(path, ms)</code> كل تغيير في الواجهة لعدد المللي ثانية المحدد قبل كتابته في نموذج البيانات. وإذا حدث تغيير جديد خلال تلك المدة، يُعاد ضبط المؤقت.</p>
 <p>يطبّق المثال التالي <a href="api/forms/signals/debounce"><code>debounce</code></a> و<a href="api/forms/signals/validateHttp"><code>validateHttp</code></a> على حقل اسم المستخدم لتأخير فحص توفر الاسم في نموذج التسجيل إلى أن يتوقف المستخدم عن الكتابة:</p>
 <div class="docs-code">
     
@@ -422,30 +422,30 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>مع تأخير مقداره 300 مللي ثانية، لا يتحدّث نموذج البيانات ولا يُنفَّذ التحقق إلا بعد أن يتوقف المستخدم عن الكتابة مدة أطول من المدة المحددة. فمثلًا، كتابة "signal forms" دفعة واحدة سريعة تطلق طلب تحقق واحدًا بدلًا من اثني عشر.</p>
+  </div><p>مع debounce مقداره 300 مللي ثانية، لا يتحدّث نموذج البيانات ولا يُنفَّذ التحقق إلا بعد أن يتوقف المستخدم عن الكتابة مدة أطول من المدة المحددة. فمثلًا، كتابة "signal forms" دفعة واحدة سريعة تطلق طلب (request) تحقق واحدًا بدلًا من اثني عشر.</p>
 
   <h3 id="touch-flushes-the-model">
     <a href="#touch-flushes-the-model" class="docs-anchor" tabindex="-1" aria-label="رابط إلى لمس الحقل يدفع القيمة إلى نموذج البيانات">لمس الحقل يدفع القيمة إلى نموذج البيانات</a>
   </h3>
-  <p>بغض النظر عن مدة التأخير، يكتب إطار العمل قيمة <code>controlValue()</code> الخاصة بالحقل في نموذج البيانات فورًا عندما يصبح الحقل ملموسًا (touched). تصبح عناصر الإدخال الأصلية ملموسة عند فقدان التركيز (blur)، لذلك لا يضطر المستخدم الذي ينهي الكتابة وينتقل بمفتاح Tab إلى انتظار انتهاء مؤقت التأخير. ويمكن لعناصر التحكم المخصصة وسم الحقل بأنه ملموس استجابةً لأي حدث تختاره.</p>
-<p>في الحالة المعتادة، يهمّ هذا الأمر عند إرسال النموذج. فعندما ينقر المستخدم زر الإرسال، يفقد عنصر الإدخال الذي عليه التركيز تركيزه، فيصبح الحقل ملموسًا وتُدفع قيمته المؤجلة قبل تنفيذ معالج الإرسال.</p>
+  <p>بغض النظر عن مدة الـ debounce، يكتب إطار العمل (framework) قيمة <code>controlValue()</code> الخاصة بالحقل في نموذج البيانات فورًا عندما يصبح الحقل ملموسًا (touched). تصبح عناصر الإدخال الأصلية ملموسة عند فقدان التركيز (blur)، لذلك لا يضطر المستخدم الذي ينهي الكتابة وينتقل بمفتاح Tab إلى انتظار انتهاء مؤقت الـ debounce. ويمكن للـ controls المخصصة وسم الحقل بأنه ملموس استجابةً لأي حدث (event) تختاره.</p>
+<p>في الحالة المعتادة، يهمّ هذا الأمر عند إرسال النموذج. فعندما ينقر المستخدم زر الإرسال، يفقد عنصر الإدخال الذي عليه التركيز تركيزه، فيصبح الحقل ملموسًا وتُدفع قيمته المؤجلة قبل تنفيذ معالج الإرسال (submission handler).</p>
 
   <h3 id="commit-only-on-blur">
     <a href="#commit-only-on-blur" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الاعتماد عند فقدان التركيز فقط">الاعتماد عند فقدان التركيز فقط</a>
   </h3>
-  <p>ينبغي لبعض الحقول ألا تتحدّث إطلاقًا أثناء الكتابة، بل بعد أن ينتهي المستخدم من إدخال القيمة فقط. فمثلًا، إذا كان لديك مرشح بحث يُعاد تطبيقه مع كل تغيير، أو نموذج يطلق حالة مشتقة مكلفة، فمن الأفضل غالبًا أن ينتظر نموذج البيانات حتى ينتهي المستخدم من الكتابة.</p>
+  <p>ينبغي لبعض الحقول ألا تتحدّث إطلاقًا أثناء الكتابة، بل بعد أن ينتهي المستخدم من إدخال القيمة فقط. فمثلًا، إذا كان لديك مرشح بحث يُعاد تطبيقه مع كل تغيير، أو نموذج يطلق حالة (state) مشتقة مكلفة، فمن الأفضل غالبًا أن ينتظر نموذج البيانات حتى ينتهي المستخدم من الكتابة.</p>
 <p>في مثل هذه الحالات، مرّر <code>&#39;blur&#39;</code> بدلًا من المدة لتأجيل كل التحديثات إلى أن يصبح الحقل ملموسًا:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.registrationModel, (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">schemaPath</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/signals/debounce">debounce</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.username, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'blur'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>مع <code>&#39;blur&#39;</code>، يحتفظ نموذج البيانات بقيمته السابقة بينما يكتب المستخدم. فالتحقق المتزامن وغير المتزامن، والإشارات المشتقة، وأي قواعد تفاعلية تقرأ الحقل، كلها ترى القيمة السابقة إلى أن يصبح الحقل ملموسًا. ويحدث ذلك عادةً عندما يغادر المستخدم عنصر إدخال أصليًا، أو عندما يُبلغ عنصر تحكم مخصص عن اللمس من تلقاء نفسه.</p>
+  </div><p>مع <code>&#39;blur&#39;</code>، يحتفظ نموذج البيانات بقيمته السابقة بينما يكتب المستخدم. فالتحقق (validation) المتزامن وغير المتزامن، والـ signals المشتقة، وأي قواعد تفاعلية تقرأ الحقل، كلها ترى القيمة السابقة إلى أن يصبح الحقل ملموسًا. ويحدث ذلك عادةً عندما يغادر المستخدم عنصر إدخال أصليًا، أو عندما يُبلغ control مخصص عن اللمس من تلقاء نفسه.</p>
 
   <h3 id="custom-timing-logic">
     <a href="#custom-timing-logic" class="docs-anchor" tabindex="-1" aria-label="رابط إلى منطق توقيت مخصص">منطق توقيت مخصص</a>
   </h3>
-  <p>لمنطق التوقيت الذي لا يمكن التعبير عنه بمدة أو بـ <code>&#39;blur&#39;</code>، مرّر دالة <a href="api/forms/signals/Debouncer"><code>Debouncer</code></a>. تستقبل الدالة سياق الحقل و<a href="https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal" target="_blank"><code>AbortSignal</code></a>، وتُرجع <code>Promise&lt;void&gt;</code> يُنجَز عندما ينبغي تحديث نموذج البيانات:</p>
+  <p>لمنطق التوقيت الذي لا يمكن التعبير عنه بمدة أو بـ <code>&#39;blur&#39;</code>، مرّر دالة <a href="api/forms/signals/Debouncer"><code>Debouncer</code></a>. تستقبل الدالة (function) سياق الحقل و<a href="https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal" target="_blank"><code>AbortSignal</code></a>، وتُرجع <code>Promise&lt;void&gt;</code> يُنجَز عندما ينبغي تحديث نموذج البيانات:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/signals/debounce">debounce</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/signals/Debouncer">Debouncer</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, form} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -470,12 +470,12 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> registrationForm</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(registrationModel, (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">schemaPath</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/signals/debounce">debounce</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.username, shorterWhenLonger);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>تنطلق <code>abortSignal</code> عندما يصبح الحقل ملموسًا، أو عندما تتغيّر قيمته قبل أن ينتهي التأخير. حُلّ الـ promise عند الإلغاء (abort) كي تحرر دالة التأخير أي مؤقتات معلّقة. يكتب إطار العمل القيمة المعلّقة في نموذج البيانات عند اللمس، ويتجاهلها عند وصول قيمة أحدث. راجع <a href="api/forms/signals/debounce">مرجع API الخاص بـ <code>debounce</code></a> للاطلاع على التوقيع الكامل لـ <a href="api/forms/signals/Debouncer"><code>Debouncer</code></a>.</p>
+  </div><p>تنطلق <code>abortSignal</code> عندما يصبح الحقل ملموسًا، أو عندما تتغيّر قيمته قبل أن ينتهي الـ debounce. حُلّ الـ promise عند الإلغاء (abort) كي يحرر الـ debouncer أي مؤقتات معلّقة. يكتب إطار العمل (framework) القيمة المعلّقة في نموذج البيانات عند اللمس، ويتجاهلها عند وصول قيمة أحدث. راجع <a href="api/forms/signals/debounce">مرجع الـ API الخاص بـ <code>debounce</code></a> للاطلاع على التوقيع الكامل لـ <a href="api/forms/signals/Debouncer"><code>Debouncer</code></a>.</p>
 
   <h3 id="debouncing-a-single-async-validator">
-    <a href="#debouncing-a-single-async-validator" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تأخير مدقِّق غير متزامن واحد">تأخير مدقِّق غير متزامن واحد</a>
+    <a href="#debouncing-a-single-async-validator" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تطبيق الـ debounce على validator غير متزامن واحد">تطبيق الـ debounce على validator غير متزامن واحد</a>
   </h3>
-  <p>تحتجز القاعدة <a href="api/forms/signals/debounce"><code>debounce</code></a> كل ردود الفعل على الحقل، من التحقق المتزامن إلى الإشارات المشتقة إلى التحقق غير المتزامن. غير أنك تريد أحيانًا العكس: أن تعمل المدقِّقات المتزامنة الخفيفة مثل <code>required</code> أو <code>email</code> فورًا لتقديم ملاحظات لحظية، بينما ينتظر الاستدعاء غير المتزامن المكلف وحده حتى يتوقف المستخدم عن الكتابة. تقبل كل من <a href="api/forms/signals/validateHttp"><code>validateHttp()</code></a> و<a href="api/forms/signals/validateAsync"><code>validateAsync()</code></a> <a href="api/forms/signals/validateAsync">خيار <code>debounce</code></a> خاصًا بها يضبط وتيرة ذلك المدقِّق فقط:</p>
+  <p>تحتجز القاعدة <a href="api/forms/signals/debounce"><code>debounce</code></a> كل ردود الفعل على الحقل، من التحقق (validation) المتزامن إلى الـ signals المشتقة إلى التحقق غير المتزامن. غير أنك تريد أحيانًا العكس: أن تعمل الـ validators المتزامنة الخفيفة مثل <code>required</code> أو <code>email</code> فورًا لتقديم ملاحظات لحظية، بينما ينتظر الاستدعاء غير المتزامن المكلف وحده حتى يتوقف المستخدم عن الكتابة. تقبل كل من <a href="api/forms/signals/validateHttp"><code>validateHttp()</code></a> و<a href="api/forms/signals/validateAsync"><code>validateAsync()</code></a> <a href="api/forms/signals/validateAsync">خيار <code>debounce</code></a> خاصًا بها يضبط وتيرة ذلك الـ validator فقط:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.registrationModel, (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">schemaPath</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -495,7 +495,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>يظل نموذج البيانات يتحدّث مع كل ضغطة مفتاح، وتظل أي قواعد أخرى مرتبطة بالحقل تتفاعل فورًا. طلب HTTP وحده هو المؤجَّل: فكل تغيير ينتظر 300 مللي ثانية من الهدوء قبل الإطلاق، لذا لا يخرج الطلب إلا بعد أن يتوقف المستخدم عن الكتابة.</p>
+  </div><p>يظل نموذج البيانات يتحدّث مع كل ضغطة مفتاح، وتظل أي قواعد أخرى مرتبطة بالحقل تتفاعل فورًا. طلب (request) HTTP وحده هو الذي يُطبَّق عليه الـ debounce: فكل تغيير ينتظر 300 مللي ثانية من الهدوء قبل الإطلاق، لذا لا يخرج الطلب إلا بعد أن يتوقف المستخدم عن الكتابة.</p>
 <p>اختر بين المستويين بحسب النطاق المطلوب:</p>
 
   <div class="docs-table docs-scroll-track-transparent">
@@ -514,19 +514,19 @@
 </tr>
 <tr>
 <td><code>validateHttp({ debounce })</code> أو <code>validateAsync({ debounce })</code></td>
-<td>عندما ينبغي للمدقِّقات المتزامنة الخفيفة تقديم ملاحظات فورية، بينما تنتظر الاستدعاءات غير المتزامنة المكلفة توقف المستخدم مؤقتًا.</td>
+<td>عندما ينبغي للـ validators المتزامنة الخفيفة تقديم ملاحظات فورية، بينما تنتظر الاستدعاءات غير المتزامنة المكلفة توقف المستخدم مؤقتًا.</td>
 </tr>
 
       </tbody>
     </table>
   </div>
-  <p>يقبل الخياران كلاهما مدة بالمللي ثانية. لكن دوال رد النداء (callbacks) الخاصة بالتوقيت المخصص تختلف بينهما: فالقاعدة على مستوى النموذج تأخذ <a href="api/forms/signals/Debouncer"><code>Debouncer</code></a>، أما الخيار على مستوى المدقِّق فيأخذ <a href="api/core/DebounceTimer"><code>DebounceTimer</code></a> من <code>@angular/core</code>. ولا يمكن استخدام أحد التوقيعين مكان الآخر.</p>
+  <p>يقبل الخياران كلاهما مدة بالمللي ثانية. لكن الـ callbacks الخاصة بالتوقيت المخصص تختلف بينهما: فالقاعدة على مستوى النموذج تأخذ <a href="api/forms/signals/Debouncer"><code>Debouncer</code></a>، أما الخيار على مستوى الـ validator فيأخذ <a href="api/core/DebounceTimer"><code>DebounceTimer</code></a> من <code>@angular/core</code>. ولا يمكن استخدام أحد التوقيعين مكان الآخر.</p>
 
   <h2 id="composing-resources-in-async-validation-with-a-factory">
-    <a href="#composing-resources-in-async-validation-with-a-factory" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تركيب الموارد في التحقق غير المتزامن باستخدام factory">تركيب الموارد في التحقق غير المتزامن باستخدام factory</a>
+    <a href="#composing-resources-in-async-validation-with-a-factory" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تركيب الـ resources في التحقق غير المتزامن باستخدام factory">تركيب الـ resources في التحقق غير المتزامن باستخدام factory</a>
   </h2>
-  <p>يغطي <a href="api/forms/signals/validateAsync">خيار <code>debounce</code></a> المدمج ضبط الوتيرة، لكن <a href="api/forms/signals/validateAsync"><code>validateAsync()</code></a> تتيح نقطة تركيب أعمق: الدالة <code>factory</code>. تستقبل الدالة المعاملات على هيئة إشارة وتُرجع موردًا. وبين هاتين النقطتين، لك حرية تركيب ما تحتاج إليه.</p>
-<p>في أبسط صورها، تغلّف الدالة <code>factory</code> موردًا واحدًا. فيمكن أن يكون فحص توفر اسم المستخدم دالة (method) في صنف المكوّن، ثم يُربط بـ <a href="api/forms/signals/validateAsync"><code>validateAsync</code></a> بالإشارة إلى الدالة:</p>
+  <p>يغطي <a href="api/forms/signals/validateAsync">خيار <code>debounce</code></a> المدمج ضبط الوتيرة، لكن <a href="api/forms/signals/validateAsync"><code>validateAsync()</code></a> تتيح نقطة تركيب أعمق: الدالة <code>factory</code>. تستقبل الدالة (function) المعاملات على هيئة signal وتُرجع resource. وبين هاتين النقطتين، لك حرية تركيب ما تحتاج إليه.</p>
+<p>في أبسط صورها، تغلّف الدالة <code>factory</code> resource واحدًا. فيمكن أن يكون فحص توفر اسم المستخدم دالة (method) في صنف (class) الـ component، ثم يُربط بـ <a href="api/forms/signals/validateAsync"><code>validateAsync</code></a> بالإشارة إلى الدالة:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Registration</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -556,12 +556,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>تُرجع دالة رد النداء <code>params</code> القيمة <code>undefined</code> لأسماء المستخدمين القصيرة، للدلالة على أنه ينبغي تخطي التحقق. ومع تطبيق <code>debounce: 300</code>، ينتظر المورد حتى يتوقف المستخدم عن الكتابة مدة 300 مللي ثانية قبل التصرف بناءً على كل تغيير. ثم يشغّل دالة التحميل (loader) لأسماء المستخدمين الصالحة، ويبقى خاملًا عندما تستقر القيمة المؤجلة على <code>undefined</code>.</p>
+  </div><p>يُرجع الـ callback <code>params</code> القيمة <code>undefined</code> لأسماء المستخدمين القصيرة، للدلالة على أنه ينبغي تخطي التحقق (validation). ومع تطبيق <code>debounce: 300</code>، ينتظر الـ resource حتى يتوقف المستخدم عن الكتابة مدة 300 مللي ثانية قبل التصرف بناءً على كل تغيير. ثم يشغّل دالة التحميل (loader) لأسماء المستخدمين الصالحة، ويبقى خاملًا عندما تستقر القيمة بعد الـ debounce على <code>undefined</code>.</p>
 
   <h3 id="combining-debounce-with-additional-logic">
-    <a href="#combining-debounce-with-additional-logic" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الجمع بين التأخير ومنطق إضافي">الجمع بين التأخير ومنطق إضافي</a>
+    <a href="#combining-debounce-with-additional-logic" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الجمع بين الـ debounce ومنطق إضافي">الجمع بين الـ debounce ومنطق إضافي</a>
   </h3>
-  <p>عندما تحتاج إلى منطق يتجاوز التأخير البسيط بمدة محددة، استخدم دالة factory مخصصة لدمج التأخير مع ذلك المنطق. ومن الحالات الشائعة التخزين المؤقت للاستجابات التي جرى التحقق منها. فمثلًا، بعد أن يؤكد الخادم اسم مستخدم، لا تحتاج إلى السؤال عنه مجددًا مع ضغطات المفاتيح اللاحقة التي تعود إلى القيمة نفسها.</p>
+  <p>عندما تحتاج إلى منطق يتجاوز الـ debounce البسيط بمدة محددة، استخدم دالة factory مخصصة لدمج الـ debounce مع ذلك المنطق. ومن الحالات الشائعة الـ caching للاستجابات التي جرى التحقق (validation) منها. فمثلًا، بعد أن يؤكد الخادم (server) اسم مستخدم، لا تحتاج إلى السؤال عنه مجددًا مع ضغطات المفاتيح اللاحقة التي تعود إلى القيمة نفسها.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Registration</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -601,21 +601,21 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>توجد الذاكرة المؤقتة <code>cache</code> داخل الإغلاق (closure) الخاص بالدالة factory، لذا تبقى طوال عمر الحقل. وبمجرد أن يكتب المستخدم اسمًا سبق أن فحصه الخادم، تقرأ دالة التحميل من الذاكرة المؤقتة بدلًا من إرسال طلب شبكة جديد.</p>
+  </div><p>يوجد الـ <code>cache</code> داخل الإغلاق (closure) الخاص بالدالة factory، لذا يبقى طوال عمر الحقل. وبمجرد أن يكتب المستخدم اسمًا سبق أن فحصه الخادم، تقرأ دالة التحميل من الـ cache بدلًا من إرسال طلب (request) شبكة جديد.</p>
 
   <h2 id="understanding-pending-state">
-    <a href="#understanding-pending-state" class="docs-anchor" tabindex="-1" aria-label="رابط إلى فهم حالة التعليق (pending)">فهم حالة التعليق (pending)</a>
+    <a href="#understanding-pending-state" class="docs-anchor" tabindex="-1" aria-label="رابط إلى فهم حالة التعليق">فهم حالة التعليق</a>
   </h2>
-  <p>عند تنفيذ التحقق غير المتزامن، تُرجع الإشارة <code>pending()</code> الخاصة بالحقل القيمة <code>true</code>. وخلال هذه المدة:</p>
+  <p>عند تنفيذ التحقق (validation) غير المتزامن، يُرجع الـ signal <code>pending()</code> الخاص بالحقل القيمة <code>true</code>. وخلال هذه المدة:</p>
 
   <ul class="docs-list">
     <li>تُرجع <code>valid()</code> القيمة <code>false</code></li>
 <li>تُرجع <code>invalid()</code> القيمة <code>false</code></li>
-<li>تُرجع <code>errors()</code> مصفوفة فارغة</li>
+<li>تُرجع <code>errors()</code> مصفوفة (array) فارغة</li>
 <li>لا تنتظر <a href="api/forms/signals/submit"><code>submit()</code></a> انتهاءه؛ فالإجراء <code>action</code> يُنفَّذ على أي حال افتراضيًا (انظر <a href="guide/forms/signals/form-submission#controlling-validation-gating-with-ignorevalidators"><code>ignoreValidators</code></a>)</li>
 
   </ul>
-  <p>اعرض حالة التعليق في قالبك لتقديم ملاحظات للمستخدم:</p>
+  <p>اعرض حالة (state) التعليق في الـ template لتقديم ملاحظات للمستخدم:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/signals/FormField">formField</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"loginForm.username"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
@@ -641,13 +641,13 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-tip">
-        <p><strong>نصيحة:</strong> راجع <a href="guide/forms/signals/field-state-management">دليل إدارة حالة الحقول</a> لمزيد من الأنماط التي تستخدم الإشارات <code>pending()</code> و<code>valid()</code> و<code>invalid()</code>.</p>
+        <p><strong>نصيحة:</strong> راجع <a href="guide/forms/signals/field-state-management">دليل إدارة حالة الحقول</a> لمزيد من الأنماط التي تستخدم الـ signals <code>pending()</code> و<code>valid()</code> و<code>invalid()</code>.</p>
       </div>
       
   <h3 id="validation-execution-order">
     <a href="#validation-execution-order" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ترتيب تنفيذ التحقق">ترتيب تنفيذ التحقق</a>
   </h3>
-  <p>لا يُنفَّذ التحقق غير المتزامن إلا بعد نجاح التحقق المتزامن. وهذا يمنع إرسال طلبات غير ضرورية إلى الخادم بسبب مُدخل غير صالح:</p>
+  <p>لا يُنفَّذ التحقق (validation) غير المتزامن إلا بعد نجاح التحقق المتزامن (synchronous). وهذا يمنع إرسال طلبات (request) غير ضرورية إلى الخادم (server) بسبب مُدخل غير صالح:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {form, required, minLength, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/signals/validateHttp">validateHttp</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -679,7 +679,7 @@
   <h3 id="request-cancellation">
     <a href="#request-cancellation" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إلغاء الطلبات">إلغاء الطلبات</a>
   </h3>
-  <p>عندما تتغيّر قيمة حقل، تلغي نماذج الإشارات تلقائيًا أي طلب تحقق غير متزامن معلّق لذلك الحقل. وهذا يمنع حالات التسابق (race conditions) ويضمن أن يعكس التحقق القيمة الحالية دائمًا. ولا تحتاج إلى تنفيذ منطق الإلغاء بنفسك.</p>
+  <p>عندما تتغيّر قيمة حقل، يلغي Signal Forms تلقائيًا أي طلب (request) تحقق (validation) غير متزامن معلّق لذلك الحقل. وهذا يمنع حالات التسابق (race conditions) ويضمن أن يعكس التحقق القيمة الحالية دائمًا. ولا تحتاج إلى تنفيذ منطق الإلغاء بنفسك.</p>
 
   <h2 id="best-practices">
     <a href="#best-practices" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أفضل الممارسات">أفضل الممارسات</a>
@@ -688,7 +688,7 @@
   <h3 id="combine-with-synchronous-validation">
     <a href="#combine-with-synchronous-validation" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اجمع بينه وبين التحقق المتزامن">اجمع بينه وبين التحقق المتزامن</a>
   </h3>
-  <p>تحقق دائمًا من التنسيق قبل إرسال الطلبات غير المتزامنة. فهذا يكتشف الأخطاء فورًا ويمنع الطلبات غير الضرورية إلى الخادم:</p>
+  <p>تحقق (validation) دائمًا من التنسيق قبل إرسال الطلبات (request) غير المتزامنة. فهذا يكتشف الأخطاء فورًا ويمنع الطلبات غير الضرورية إلى الخادم (server):</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {form, required, email, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/signals/validateHttp">validateHttp</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -719,7 +719,7 @@
   <h3 id="skip-validation-when-appropriate">
     <a href="#skip-validation-when-appropriate" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تخطَّ التحقق عند الاقتضاء">تخطَّ التحقق عند الاقتضاء</a>
   </h3>
-  <p>أرجِع <code>undefined</code> من الدالة <code>request</code> لتخطي التحقق. استخدم ذلك لتجنب التحقق من الحقول الفارغة أو القيم التي لا تستوفي الحد الأدنى من المتطلبات:</p>
+  <p>أرجِع <code>undefined</code> من الدالة <code>request</code> لتخطي التحقق (validation). استخدم ذلك لتجنب التحقق من الحقول الفارغة أو القيم التي لا تستوفي الحد الأدنى من المتطلبات:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/signals/validateHttp">validateHttp</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -778,7 +778,7 @@
   <h3 id="show-clear-feedback">
     <a href="#show-clear-feedback" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اعرض ملاحظات واضحة">اعرض ملاحظات واضحة</a>
   </h3>
-  <p>استخدم الإشارة <code>pending()</code> لتبيّن أن التحقق جارٍ. فهذا يساعد المستخدمين على فهم التأخير ويحسّن الإحساس بالأداء:</p>
+  <p>استخدم الـ signal <code>pending()</code> لتبيّن أن التحقق (validation) جارٍ. فهذا يساعد المستخدمين على فهم التأخير ويحسّن الإحساس بالأداء:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">field</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">pending</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()) {</span></span>
@@ -797,7 +797,7 @@
   <h2 id="next-steps">
     <a href="#next-steps" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الخطوات التالية">الخطوات التالية</a>
   </h2>
-  <p>تناول هذا الدليل التحقق غير المتزامن باستخدام <a href="api/forms/signals/validateHttp"><code>validateHttp()</code></a> و<a href="api/forms/signals/validateAsync"><code>validateAsync()</code></a>. وتستكشف الأدلة ذات الصلة جوانب أخرى من نماذج الإشارات:</p>
+  <p>تناول هذا الدليل التحقق (validation) غير المتزامن باستخدام <a href="api/forms/signals/validateHttp"><code>validateHttp()</code></a> و<a href="api/forms/signals/validateAsync"><code>validateAsync()</code></a>. وتستكشف الأدلة ذات الصلة جوانب أخرى من Signal Forms:</p>
 
     <nav class="docs-pill-row">
       
@@ -811,13 +811,13 @@
     
 
     </nav>
-    <p>للاطلاع على توثيق API المفصّل، راجع:</p>
+    <p>للاطلاع على توثيق الـ API المفصّل، راجع:</p>
 
   <ul class="docs-list">
     <li><a href="api/forms/signals/validateHttp"><code>validateHttp()</code></a> - التحقق غير المتزامن المعتمد على HTTP</li>
-<li><a href="api/forms/signals/validateAsync"><code>validateAsync()</code></a> - التحقق غير المتزامن المخصص المعتمد على الموارد</li>
-<li><a href="api/common/http/httpResource"><code>httpResource()</code></a> - API موارد HTTP في Angular</li>
-<li><a href="api/core/resource"><code>resource()</code></a> - اللبنة الأساسية للموارد في Angular</li>
+<li><a href="api/forms/signals/validateAsync"><code>validateAsync()</code></a> - التحقق غير المتزامن المخصص المعتمد على الـ resources</li>
+<li><a href="api/common/http/httpResource"><code>httpResource()</code></a> - الـ API الخاص بالـ HTTP resource في Angular</li>
+<li><a href="api/core/resource"><code>resource()</code></a> - اللبنة الأساسية (primitive) للـ resource في Angular</li>
 
   </ul>
   

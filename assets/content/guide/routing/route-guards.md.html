@@ -4,32 +4,32 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">التحكم في الوصول إلى المسارات باستخدام الحرّاس</h1>
+    <h1 tabindex="-1">التحكم في الوصول إلى الـ routes باستخدام الـ guards</h1>
   </div>
     </header>
     
       <div class="docs-alert docs-alert-critical">
-        <p><strong>تحذير:</strong> لا تعتمد أبدًا على الحرّاس من جهة العميل بوصفها المصدر الوحيد للتحكم في الوصول. يستطيع المستخدم الذي يشغّل المتصفح تعديل كل شيفرة JavaScript تعمل فيه. افرض دائمًا تخويل المستخدم من جهة الخادم، إضافةً إلى أي حرّاس من جهة العميل.</p>
+        <p><strong>تحذير:</strong> لا تعتمد أبدًا على الـ guards من جهة العميل (client) بوصفها المصدر الوحيد للتحكم في الوصول. يستطيع المستخدم الذي يشغّل المتصفح تعديل كل شيفرة JavaScript تعمل فيه. افرض دائمًا تخويل المستخدم من جهة الخادم (server)، إضافةً إلى أي guards من جهة العميل.</p>
       </div>
-      <p>حرّاس المسارات (route guards) دوال تتحكم في ما إذا كان المستخدم يستطيع الانتقال إلى مسار (route) معين أو مغادرته. فهي تشبه نقاط التفتيش التي تدير إمكانية وصول المستخدم إلى مسارات محددة. ومن الأمثلة الشائعة على استخدام حرّاس المسارات المصادقة والتحكم في الوصول.</p>
+      <p>الـ route guards دوال (function) تتحكم في ما إذا كان المستخدم يستطيع الانتقال إلى route معين أو مغادرته. فهي تشبه نقاط التفتيش التي تدير إمكانية وصول المستخدم إلى routes محددة. ومن الأمثلة الشائعة على استخدام الـ route guards المصادقة والتحكم في الوصول.</p>
 
   <h2 id="creating-a-route-guard">
-    <a href="#creating-a-route-guard" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء حارس مسار">إنشاء حارس مسار</a>
+    <a href="#creating-a-route-guard" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء route guard">إنشاء route guard</a>
   </h2>
-  <p>يمكنك توليد حارس مسار باستخدام Angular CLI:</p>
+  <p>يمكنك توليد route guard باستخدام Angular CLI:</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> guard</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> CUSTOM_NAME</span></span></code></pre>
-  </div><p>سيطلب منك هذا الأمر اختيار <a href="#types-of-route-guards">نوع حارس المسار</a> الذي تريد استخدامه، ثم ينشئ ملف <code>CUSTOM_NAME-guard.ts</code> المقابل.</p>
+  </div><p>سيطلب منك هذا الأمر اختيار <a href="#types-of-route-guards">نوع الـ route guard</a> الذي تريد استخدامه، ثم ينشئ ملف <code>CUSTOM_NAME-guard.ts</code> المقابل.</p>
 
       <div class="docs-alert docs-alert-tip">
-        <p><strong>نصيحة:</strong> يمكنك أيضًا إنشاء حارس مسار يدويًا بإنشاء ملف TypeScript منفصل في مشروع Angular. يضيف المطورون عادةً اللاحقة <code>-guard.ts</code> إلى اسم الملف لتمييزه عن غيره من الملفات.</p>
+        <p><strong>نصيحة:</strong> يمكنك أيضًا إنشاء route guard يدويًا بإنشاء ملف TypeScript منفصل في مشروع Angular. يضيف المطورون عادةً اللاحقة <code>-guard.ts</code> إلى اسم الملف لتمييزه عن غيره من الملفات.</p>
       </div>
       
   <h2 id="route-guard-return-types">
-    <a href="#route-guard-return-types" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنواع القيم التي تُرجعها حرّاس المسارات">أنواع القيم التي تُرجعها حرّاس المسارات</a>
+    <a href="#route-guard-return-types" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنواع القيم التي تُرجعها الـ route guards">أنواع القيم التي تُرجعها الـ route guards</a>
   </h2>
-  <p>تشترك جميع حرّاس المسارات في أنواع القيم الممكن إعادتها نفسها. ويمنحك ذلك مرونة في كيفية التحكم في التنقل:</p>
+  <p>تشترك جميع الـ route guards في أنواع القيم الممكن إعادتها نفسها. ويمنحك ذلك مرونة في كيفية التحكم في التنقل:</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -43,15 +43,15 @@
       <tbody>
         <tr>
 <td><code>boolean</code></td>
-<td>تسمح القيمة <code>true</code> بالتنقل، وتمنعه القيمة <code>false</code> (انظر الملاحظة الخاصة بحارس <a href="api/router/CanMatch"><code>CanMatch</code></a>)</td>
+<td>تسمح القيمة <code>true</code> بالتنقل، وتمنعه القيمة <code>false</code> (انظر الملاحظة الخاصة بالـ guard <a href="api/router/CanMatch"><code>CanMatch</code></a>)</td>
 </tr>
 <tr>
 <td><a href="api/router/UrlTree"><code>UrlTree</code></a> أو <a href="api/router/RedirectCommand"><code>RedirectCommand</code></a></td>
-<td>يعيد التوجيه إلى مسار آخر بدلًا من المنع</td>
+<td>يعمل redirect إلى route آخر بدلًا من المنع</td>
 </tr>
 <tr>
 <td><code>Promise&lt;T&gt;</code> أو <code>Observable&lt;T&gt;</code></td>
-<td>يستخدم الموجِّه (Router) أول قيمة تُصدَر ثم يلغي الاشتراك</td>
+<td>يستخدم الـ router أول قيمة تُصدَر ثم يلغي الـ subscription</td>
 </tr>
 
       </tbody>
@@ -59,17 +59,17 @@
   </div>
   
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> يجب أن يُصدر حارس المسار قيمة. فالكائن <code>Observable</code> الذي يكتمل دون إصدار أي قيمة، مثل <code>EMPTY</code> أو أي <code>Observable&lt;never&gt;</code>، يترك الموجِّه بلا نتيجة، فيفشل التنقل بخطأ <code>EmptyError</code> من RxJS. وغالبًا ما يحدث هذا بسبب طلب يلغيه معترِض (interceptor). إذا كان من الممكن أن يكتمل مصدرك فارغًا، فأعطه قيمة باستخدام <code>defaultIfEmpty(false)</code>.</p>
+        <p><strong>ملاحظة:</strong> يجب أن يُصدر الـ route guard قيمة. فالكائن <code>Observable</code> الذي يكتمل دون إصدار أي قيمة، مثل <code>EMPTY</code> أو أي <code>Observable&lt;never&gt;</code>، يترك الـ router بلا نتيجة، فيفشل التنقل بخطأ <code>EmptyError</code> من RxJS. وغالبًا ما يحدث هذا بسبب طلب (request) يلغيه الـ interceptor. إذا كان من الممكن أن يكتمل مصدرك فارغًا، فأعطه قيمة باستخدام <code>defaultIfEmpty(false)</code>.</p>
       </div>
       
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> الحارس <a href="api/router/CanMatch"><code>CanMatch</code></a> مختلف. فعندما يُرجع <code>false</code>، يجرّب Angular المسارات المطابقة الأخرى بدلًا من منع التنقل.</p>
+        <p><strong>ملاحظة:</strong> الـ guard <a href="api/router/CanMatch"><code>CanMatch</code></a> مختلف. فعندما يُرجع <code>false</code>، يجرّب Angular الـ routes المطابقة الأخرى بدلًا من منع التنقل.</p>
       </div>
       
   <h2 id="types-of-route-guards">
-    <a href="#types-of-route-guards" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنواع حرّاس المسارات">أنواع حرّاس المسارات</a>
+    <a href="#types-of-route-guards" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنواع الـ route guards">أنواع الـ route guards</a>
   </h2>
-  <p>يوفر Angular أربعة أنواع من حرّاس المسارات، لكل منها غرض مختلف:</p>
+  <p>يوفر Angular أربعة أنواع من الـ route guards، لكل منها غرض مختلف:</p>
 
     <nav class="docs-pill-row">
       
@@ -91,20 +91,20 @@
     
 
     </nav>
-    <p>تستطيع جميع الحرّاس الوصول إلى <a href="guide/di/defining-dependency-providers#route-providers">الخدمات المقدَّمة على مستوى المسار</a>، وكذلك إلى المعلومات الخاصة بالمسار عبر الوسيط <code>route</code>.</p>
+    <p>تستطيع جميع الـ guards الوصول إلى <a href="guide/di/defining-dependency-providers#route-providers">الـ services المتوفّرة على مستوى الـ route</a>، وكذلك إلى المعلومات الخاصة بالـ route عبر الوسيط <code>route</code>.</p>
 
   <h3 id="canactivate">
     <a href="#canactivate" class="docs-anchor" tabindex="-1" aria-label="رابط إلى CanActivate">CanActivate</a>
   </h3>
-  <p>يحدد الحارس <a href="api/router/CanActivate"><code>CanActivate</code></a> ما إذا كان المستخدم يستطيع الوصول إلى مسار. ويشيع استخدامه في المصادقة والتخويل.</p>
-<p>ويمكنه الوصول إلى الوسائط الافتراضية التالية:</p>
+  <p>يحدد الـ guard <a href="api/router/CanActivate"><code>CanActivate</code></a> ما إذا كان المستخدم يستطيع الوصول إلى route. ويشيع استخدامه في المصادقة والتخويل.</p>
+<p>ويمكنه الوصول إلى الوسائط (argument) الافتراضية التالية:</p>
 
   <ul class="docs-list">
-    <li><code>route</code>: <a href="api/router/ActivatedRouteSnapshot"><code>ActivatedRouteSnapshot</code></a> - يحتوي على معلومات عن المسار الجاري تفعيله</li>
-<li><code>state</code>: <a href="api/router/RouterStateSnapshot"><code>RouterStateSnapshot</code></a> - يحتوي على الحالة التي ينتقل إليها الموجِّه، وليس الحالة الحالية (استخدم <a href="api/router/Router#routerState"><code>Router.routerState</code></a> لذلك)</li>
+    <li><code>route</code>: <a href="api/router/ActivatedRouteSnapshot"><code>ActivatedRouteSnapshot</code></a> - يحتوي على معلومات عن الـ route الجاري تفعيله</li>
+<li><code>state</code>: <a href="api/router/RouterStateSnapshot"><code>RouterStateSnapshot</code></a> - يحتوي على الحالة (state) التي ينتقل إليها الـ router، وليس الحالة الحالية (استخدم <a href="api/router/Router#routerState"><code>Router.routerState</code></a> لذلك)</li>
 
   </ul>
-  <p>ويمكنه أن يُرجع <a href="#route-guard-return-types">أنواع القيم القياسية للحرّاس</a>.</p>
+  <p>ويمكنه أن يُرجع <a href="#route-guard-return-types">أنواع القيم القياسية للـ guards</a>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> authGuard</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/CanActivateFn">CanActivateFn</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span></span>
@@ -116,22 +116,22 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-tip">
-        <p><strong>نصيحة:</strong> إذا احتجت إلى إعادة توجيه المستخدم، فأعد <a href="api/router/UrlTree"><code>URLTree</code></a> أو <a href="api/router/RedirectCommand"><code>RedirectCommand</code></a>. <strong>لا</strong> تُعِد <code>false</code> ثم تنقل المستخدم برمجيًا باستخدام <code>navigate</code>.</p>
+        <p><strong>نصيحة:</strong> إذا احتجت إلى عمل redirect للمستخدم، فأعد <a href="api/router/UrlTree"><code>URLTree</code></a> أو <a href="api/router/RedirectCommand"><code>RedirectCommand</code></a>. <strong>لا</strong> تُعِد <code>false</code> ثم تنقل المستخدم برمجيًا باستخدام <code>navigate</code>.</p>
       </div>
       <p>لمزيد من المعلومات، اطّلع على <a href="api/router/CanActivateFn">توثيق API الخاص بـ CanActivateFn</a>.</p>
 
   <h3 id="canactivatechild">
     <a href="#canactivatechild" class="docs-anchor" tabindex="-1" aria-label="رابط إلى CanActivateChild">CanActivateChild</a>
   </h3>
-  <p>يحدد الحارس <a href="api/router/CanActivateChild"><code>CanActivateChild</code></a> ما إذا كان المستخدم يستطيع الوصول إلى المسارات الفرعية لمسار أب معين. ويفيد هذا عندما تريد حماية قسم كامل من المسارات المتداخلة. بعبارة أخرى، يعمل <code>canActivateChild</code> على <em>جميع</em> المسارات الفرعية. فإذا كان هناك مكوّن (component) فرعي تحته مكوّن فرعي آخر، فسيعمل <code>canActivateChild</code> مرة واحدة لكل منهما.</p>
-<p>ويمكنه الوصول إلى الوسائط الافتراضية التالية:</p>
+  <p>يحدد الـ guard <a href="api/router/CanActivateChild"><code>CanActivateChild</code></a> ما إذا كان المستخدم يستطيع الوصول إلى الـ routes الأبناء (child) لـ route أب (parent) معين. ويفيد هذا عندما تريد حماية قسم كامل من الـ routes المتداخلة (nested). بعبارة أخرى، يعمل <code>canActivateChild</code> على <em>جميع</em> الـ routes الأبناء. فإذا كان هناك component ابن تحته component ابن آخر، فسيعمل <code>canActivateChild</code> مرة واحدة لكل منهما.</p>
+<p>ويمكنه الوصول إلى الوسائط (argument) الافتراضية التالية:</p>
 
   <ul class="docs-list">
-    <li><code>childRoute</code>: <a href="api/router/ActivatedRouteSnapshot"><code>ActivatedRouteSnapshot</code></a> - يحتوي على معلومات عن اللقطة «المستقبلية» (أي الحالة التي يحاول الموجِّه الانتقال إليها) للمسار الفرعي الجاري تفعيله</li>
-<li><code>state</code>: <a href="api/router/RouterStateSnapshot"><code>RouterStateSnapshot</code></a> - يحتوي على الحالة التي ينتقل إليها الموجِّه، وليس الحالة الحالية (استخدم <a href="api/router/Router#routerState"><code>Router.routerState</code></a> لذلك)</li>
+    <li><code>childRoute</code>: <a href="api/router/ActivatedRouteSnapshot"><code>ActivatedRouteSnapshot</code></a> - يحتوي على معلومات عن اللقطة «المستقبلية» (أي الحالة التي يحاول الـ router الانتقال إليها) للـ route الابن الجاري تفعيله</li>
+<li><code>state</code>: <a href="api/router/RouterStateSnapshot"><code>RouterStateSnapshot</code></a> - يحتوي على الحالة (state) التي ينتقل إليها الـ router، وليس الحالة الحالية (استخدم <a href="api/router/Router#routerState"><code>Router.routerState</code></a> لذلك)</li>
 
   </ul>
-  <p>ويمكنه أن يُرجع <a href="#route-guard-return-types">أنواع القيم القياسية للحرّاس</a>.</p>
+  <p>ويمكنه أن يُرجع <a href="#route-guard-return-types">أنواع القيم القياسية للـ guards</a>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> adminChildGuard</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/CanActivateChildFn">CanActivateChildFn</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span></span>
@@ -146,17 +146,17 @@
   <h3 id="candeactivate">
     <a href="#candeactivate" class="docs-anchor" tabindex="-1" aria-label="رابط إلى CanDeactivate">CanDeactivate</a>
   </h3>
-  <p>يحدد الحارس <a href="api/router/CanDeactivate"><code>CanDeactivate</code></a> ما إذا كان المستخدم يستطيع مغادرة مسار. ومن السيناريوهات الشائعة منع الانتقال بعيدًا عن نماذج (forms) لم تُحفظ بعد.</p>
-<p>ويمكنه الوصول إلى الوسائط الافتراضية التالية:</p>
+  <p>يحدد الـ guard <a href="api/router/CanDeactivate"><code>CanDeactivate</code></a> ما إذا كان المستخدم يستطيع مغادرة route. ومن السيناريوهات الشائعة منع الانتقال بعيدًا عن نماذج لم تُحفظ بعد.</p>
+<p>ويمكنه الوصول إلى الوسائط (argument) الافتراضية التالية:</p>
 
   <ul class="docs-list">
-    <li><code>component</code>: <code>T</code> - نسخة (instance) المكوّن الجاري إلغاء تفعيله</li>
-<li><code>currentRoute</code>: <a href="api/router/ActivatedRouteSnapshot"><code>ActivatedRouteSnapshot</code></a> - يحتوي على معلومات عن المسار الحالي</li>
-<li><code>currentState</code>: <a href="api/router/RouterStateSnapshot"><code>RouterStateSnapshot</code></a> - يحتوي على حالة الموجِّه الحالية</li>
-<li><code>nextState</code>: <a href="api/router/RouterStateSnapshot"><code>RouterStateSnapshot</code></a> - يحتوي على حالة الموجِّه التالية التي يجري الانتقال إليها</li>
+    <li><code>component</code>: <code>T</code> - نسخة الـ component الجاري إلغاء تفعيله</li>
+<li><code>currentRoute</code>: <a href="api/router/ActivatedRouteSnapshot"><code>ActivatedRouteSnapshot</code></a> - يحتوي على معلومات عن الـ route الحالي</li>
+<li><code>currentState</code>: <a href="api/router/RouterStateSnapshot"><code>RouterStateSnapshot</code></a> - يحتوي على حالة (state) الـ router الحالية</li>
+<li><code>nextState</code>: <a href="api/router/RouterStateSnapshot"><code>RouterStateSnapshot</code></a> - يحتوي على حالة الـ router التالية التي يجري الانتقال إليها</li>
 
   </ul>
-  <p>ويمكنه أن يُرجع <a href="#route-guard-return-types">أنواع القيم القياسية للحرّاس</a>.</p>
+  <p>ويمكنه أن يُرجع <a href="#route-guard-return-types">أنواع القيم القياسية للـ guards</a>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> unsavedChangesGuard</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/CanDeactivateFn">CanDeactivateFn</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/Form">Form</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span></span>
@@ -174,16 +174,16 @@
   <h3 id="canmatch">
     <a href="#canmatch" class="docs-anchor" tabindex="-1" aria-label="رابط إلى CanMatch">CanMatch</a>
   </h3>
-  <p>يحدد الحارس <a href="api/router/CanMatch"><code>CanMatch</code></a> ما إذا كان يمكن مطابقة مسار أثناء مطابقة المسار النصي. وعلى خلاف الحرّاس الأخرى، يؤدي الرفض إلى الانتقال لتجربة المسارات المطابقة الأخرى بدلًا من منع التنقل كليًا. وقد يفيد ذلك في مفاتيح تفعيل الميزات (feature flags)، أو اختبار A/B، أو التحميل المشروط للمسارات.</p>
-<p>ويمكنه الوصول إلى الوسائط الافتراضية التالية:</p>
+  <p>يحدد الـ guard <a href="api/router/CanMatch"><code>CanMatch</code></a> ما إذا كان يمكن مطابقة route أثناء مطابقة المسار النصي. وعلى خلاف الـ guards الأخرى، يؤدي الرفض إلى الانتقال لتجربة الـ routes المطابقة الأخرى بدلًا من منع التنقل كليًا. وقد يفيد ذلك في الـ feature flags، أو اختبار A/B، أو التحميل المشروط للـ routes.</p>
+<p>ويمكنه الوصول إلى الوسائط (argument) الافتراضية التالية:</p>
 
   <ul class="docs-list">
-    <li><code>route</code>: <a href="api/router/Route"><code>Route</code></a> - إعداد المسار الجاري تقييمها</li>
-<li><code>segments</code>: <code>UrlSegment[]</code> - مقاطع عنوان URL التي لم تستهلكها عمليات تقييم المسارات الأب السابقة</li>
-<li><code>currentSnapshot: PartialMatchRouteSnapshot</code> - لقطة المسار الحالية حتى هذه النقطة من عملية المطابقة</li>
+    <li><code>route</code>: <a href="api/router/Route"><code>Route</code></a> - إعداد الـ route الجاري تقييمه</li>
+<li><code>segments</code>: <code>UrlSegment[]</code> - مقاطع عنوان URL التي لم تستهلكها عمليات تقييم الـ routes الآباء (parent) السابقة</li>
+<li><code>currentSnapshot: PartialMatchRouteSnapshot</code> - لقطة الـ route الحالية حتى هذه النقطة من عملية المطابقة</li>
 
   </ul>
-  <p>ويمكنه أن يُرجع <a href="#route-guard-return-types">أنواع القيم القياسية للحرّاس</a>، لكن عندما يُرجع <code>false</code> يجرّب Angular المسارات المطابقة الأخرى بدلًا من منع التنقل تمامًا.</p>
+  <p>ويمكنه أن يُرجع <a href="#route-guard-return-types">أنواع القيم القياسية للـ guards</a>، لكن عندما يُرجع <code>false</code> يجرّب Angular الـ routes المطابقة الأخرى بدلًا من منع التنقل تمامًا.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> featureToggleGuard</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/CanMatchFn">CanMatchFn</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span></span>
@@ -194,7 +194,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> featureService</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(FeatureService);</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> featureService.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">isFeatureEnabled</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'newDashboard'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
-  </div><p>ويمكنه أيضًا أن يتيح لك استخدام مكوّنات مختلفة للمسار النصي نفسه.</p>
+  </div><p>ويمكنه أيضًا أن يتيح لك استخدام components مختلفة للمسار النصي نفسه.</p>
 <div class="docs-code" header="routes.ts">
     <div class="docs-code-header"><h3>routes.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> routes</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/Routes">Routes</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [</span></span>
@@ -209,18 +209,18 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    canMatch: [userGuard],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
-  </div><p>في هذا المثال، عندما يزور المستخدم <code>/dashboard</code>، يُستخدم أول مسار يطابق الحارس الصحيح.</p>
+  </div><p>في هذا المثال، عندما يزور المستخدم <code>/dashboard</code>، يُستخدم أول route يطابق الـ guard الصحيح.</p>
 <p>لمزيد من المعلومات، اطّلع على <a href="api/router/CanMatchFn">توثيق API الخاص بـ CanMatchFn</a>.</p>
 
   <h2 id="applying-guards-to-routes">
-    <a href="#applying-guards-to-routes" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تطبيق الحرّاس على المسارات">تطبيق الحرّاس على المسارات</a>
+    <a href="#applying-guards-to-routes" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تطبيق الـ guards على الـ routes">تطبيق الـ guards على الـ routes</a>
   </h2>
-  <p>بعد إنشاء حرّاس المسارات، تحتاج إلى إعدادها في تعريفات المسارات.</p>
-<p>تُحدَّد الحرّاس على شكل مصفوفات في إعداد المسار لتتيح لك تطبيق أكثر من حارس على المسار الواحد. يبدأ الموجِّه تشغيل الحرّاس بالترتيب الذي تظهر به في المصفوفة، لكنه لا ينتظر انتهاء حارس قبل بدء التالي. ولذلك تعمل الحرّاس التي تُرجع <code>Promise</code> أو <code>Observable</code> بالتزامن.</p>
-<p>ويحدد ترتيب المصفوفة أي النتائج لها الأولوية. فلا يستمر التنقل إلا إذا أرجع كل حارس <code>true</code>. وإلا استخدم الموجِّه نتيجة أول حارس في المصفوفة لم يُرجِع <code>true</code>، حتى لو انتهى حارس لاحق قبله.</p>
+  <p>بعد إنشاء الـ route guards، تحتاج إلى إعدادها في تعريفات الـ routes.</p>
+<p>تُحدَّد الـ guards على شكل مصفوفات (array) في إعداد الـ route لتتيح لك تطبيق أكثر من guard على الـ route الواحد. يبدأ الـ router تشغيل الـ guards بالترتيب الذي تظهر به في المصفوفة، لكنه لا ينتظر انتهاء guard قبل بدء التالي. ولذلك تعمل الـ guards التي تُرجع <code>Promise</code> أو <code>Observable</code> في الوقت نفسه (concurrent).</p>
+<p>ويحدد ترتيب المصفوفة أي النتائج لها الأولوية. فلا يستمر التنقل إلا إذا أرجع كل guard <code>true</code>. وإلا استخدم الـ router نتيجة أول guard في المصفوفة لم يُرجِع <code>true</code>، حتى لو انتهى guard لاحق قبله.</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> لأن الحرّاس غير المتزامنة تعمل بالتزامن، يجب ألا يعتمد حارس على عمل أنجزه حارس سابق في المصفوفة نفسها، مثل تحميل المستخدم الحالي. ضع ذلك العمل في خدمة (service) يستخدمها كلا الحارسين، أو ادمج عمليات التحقق في حارس واحد.</p>
+        <p><strong>ملاحظة:</strong> لأن الـ guards غير المتزامنة (asynchronous) تعمل في الوقت نفسه، يجب ألا يعتمد guard على عمل أنجزه guard سابق في المصفوفة نفسها، مثل تحميل المستخدم الحالي. ضع ذلك العمل في service يستخدمه كلا الـ guards، أو ادمج عمليات التحقق في guard واحد.</p>
       </div>
       <div class="docs-code">
     

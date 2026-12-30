@@ -4,36 +4,36 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">تخصيص سلوك المسارات</h1>
+    <h1 tabindex="-1">تخصيص سلوك الـ routes</h1>
   </div>
     </header>
-    <p>يوفّر الموجِّه (Router) في Angular نقاط توسعة قوية تتيح لك تخصيص سلوك المسارات في تطبيقك. ومع أن سلوك التوجيه الافتراضي يعمل جيدًا في معظم التطبيقات، فإن متطلبات معينة تستدعي غالبًا تنفيذات مخصصة لتحسين الأداء، أو معالجة خاصة لعناوين URL، أو منطق توجيه معقد.</p>
-<p>قد يصبح تخصيص المسارات مفيدًا عندما يحتاج تطبيقك إلى:</p>
+    <p>يوفّر الـ router في Angular نقاط توسعة قوية تتيح لك تخصيص سلوك الـ routes في تطبيقك. ومع أن سلوك الـ routing الافتراضي يعمل جيدًا في معظم التطبيقات، فإن متطلبات معينة تستدعي غالبًا تنفيذات مخصصة لتحسين الأداء، أو معالجة خاصة لعناوين URL، أو منطق routing معقد.</p>
+<p>قد يصبح تخصيص الـ routes مفيدًا عندما يحتاج تطبيقك إلى:</p>
 
   <ul class="docs-list">
-    <li><strong>الحفاظ على حالة المكوّن (component)</strong> عبر عمليات التنقل لتجنب إعادة جلب البيانات</li>
-<li><strong>التحميل الكسول (lazy loading) المدروس للوحدات</strong> بناءً على سلوك المستخدم أو ظروف الشبكة</li>
-<li><strong>التكامل مع عناوين URL الخارجية</strong> أو معالجة مسارات Angular إلى جانب الأنظمة القديمة</li>
-<li><strong>مطابقة المسارات ديناميكيًا</strong> بناءً على شروط وقت التشغيل تتجاوز أنماط المسار
+    <li><strong>الحفاظ على الحالة (state) الخاصة بالـ component</strong> عبر عمليات التنقل لتجنب إعادة جلب البيانات</li>
+<li><strong>الـ lazy loading المدروس للـ modules</strong> بناءً على سلوك المستخدم أو ظروف الشبكة</li>
+<li><strong>التكامل مع عناوين URL الخارجية</strong> أو معالجة الـ routes في Angular إلى جانب الأنظمة القديمة</li>
+<li><strong>مطابقة الـ routes ديناميكيًا</strong> بناءً على شروط وقت التشغيل (runtime) تتجاوز أنماط المسار
 البسيطة</li>
 
   </ul>
   
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> قبل تنفيذ استراتيجيات مخصصة، تأكد من أن سلوك الموجِّه الافتراضي لا يلبي احتياجاتك. التوجيه الافتراضي في Angular محسَّن لحالات الاستخدام الشائعة ويقدّم أفضل توازن بين الأداء والبساطة. يمكن أن يؤدي تخصيص استراتيجيات المسارات إلى زيادة تعقيد الشيفرة، وأن تكون له تبعات على استهلاك الذاكرة إن لم يُدَر بعناية.</p>
+        <p><strong>ملاحظة:</strong> قبل تنفيذ استراتيجيات مخصصة، تأكد من أن سلوك الـ router الافتراضي لا يلبي احتياجاتك. الـ routing الافتراضي في Angular محسَّن لحالات الاستخدام الشائعة ويقدّم أفضل توازن بين الأداء والبساطة. يمكن أن يؤدي تخصيص استراتيجيات الـ routes إلى زيادة تعقيد الشيفرة، وأن تكون له تبعات على استهلاك الذاكرة إن لم يُدَر بعناية.</p>
       </div>
       
   <h2 id="router-configuration-options">
-    <a href="#router-configuration-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خيارات إعداد الموجِّه">خيارات إعداد الموجِّه</a>
+    <a href="#router-configuration-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خيارات إعداد الـ router">خيارات إعداد الـ router</a>
   </h2>
-  <p>تتيح <a href="api/router/withRouterConfig"><code>withRouterConfig</code></a> أو <a href="api/router/RouterModule#forRoot"><code>RouterModule.forRoot</code></a> تقديم خيارات <a href="api/router/RouterConfigOptions"><code>RouterConfigOptions</code></a> إضافية لضبط سلوك الموجِّه.</p>
+  <p>تتيح <a href="api/router/withRouterConfig"><code>withRouterConfig</code></a> أو <a href="api/router/RouterModule#forRoot"><code>RouterModule.forRoot</code></a> تقديم خيارات <a href="api/router/RouterConfigOptions"><code>RouterConfigOptions</code></a> إضافية لضبط سلوك الـ router.</p>
 
   <h3 id="handle-canceled-navigations">
     <a href="#handle-canceled-navigations" class="docs-anchor" tabindex="-1" aria-label="رابط إلى معالجة عمليات التنقل الملغاة">معالجة عمليات التنقل الملغاة</a>
   </h3>
-  <p>يتحكم <code>canceledNavigationResolution</code> في الطريقة التي يستعيد بها الموجِّه سجل المتصفح عند إلغاء عملية تنقل. القيمة الافتراضية هي <code>&#39;replace&#39;</code>، وهي تعيد عنوان URL السابق للتنقل باستخدام <code>location.replaceState</code>. ويعني ذلك عمليًا أنه في كل مرة يكون فيها شريط العنوان قد حُدّث بالفعل لأجل التنقل، كما يحدث مع زرَّي الرجوع والتقدم في المتصفح، تُستبدل مدخلة السجل بقيمة "التراجع" إذا فشل التنقل أو رفضه حارس (guard).
+  <p>يتحكم <code>canceledNavigationResolution</code> في الطريقة التي يستعيد بها الـ router سجل المتصفح عند إلغاء عملية تنقل. القيمة الافتراضية هي <code>&#39;replace&#39;</code>، وهي تعيد عنوان URL السابق للتنقل باستخدام <code>location.replaceState</code>. ويعني ذلك عمليًا أنه في كل مرة يكون فيها شريط العنوان قد حُدّث بالفعل لأجل التنقل، كما يحدث مع زرَّي الرجوع والتقدم في المتصفح، تُستبدل مدخلة السجل بقيمة "التراجع" إذا فشل التنقل أو رفضه guard.
 أما التبديل إلى <code>&#39;computed&#39;</code> فيبقي فهرس السجل الجاري متزامنًا مع تنقل Angular، بحيث يؤدي إلغاء تنقل بزر الرجوع إلى تنقل إلى الأمام (والعكس صحيح) للعودة إلى الصفحة الأصلية.</p>
-<p>يكون هذا الإعداد مفيدًا للغاية عندما يستخدم تطبيقك <code>urlUpdateStrategy: &#39;eager&#39;</code> أو عندما تلغي الحرّاس كثيرًا عمليات تنقل popstate التي يبدؤها المتصفح.</p>
+<p>يكون هذا الإعداد مفيدًا للغاية عندما يستخدم تطبيقك <code>urlUpdateStrategy: &#39;eager&#39;</code> أو عندما تلغي الـ guards كثيرًا عمليات تنقل popstate التي يبدؤها المتصفح.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/provideRouter">provideRouter</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(routes, </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/withRouterConfig">withRouterConfig</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({canceledNavigationResolution: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'<a href="api/core/computed">computed</a>'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}));</span></span></code></pre>
@@ -41,7 +41,7 @@
   <h3 id="react-to-same-url-navigations">
     <a href="#react-to-same-url-navigations" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الاستجابة لعمليات التنقل إلى العنوان نفسه">الاستجابة لعمليات التنقل إلى العنوان نفسه</a>
   </h3>
-  <p>يضبط <code>onSameUrlNavigation</code> ما ينبغي أن يحدث عندما يطلب المستخدم التنقل إلى عنوان URL الحالي. تتخطى القيمة الافتراضية <code>&#39;ignore&#39;</code> أي عمل، بينما توجّه <code>&#39;reload&#39;</code> الموجِّه إلى معالجة عنوان URL ضمن مراحل التنقل لديه بدلًا من تخطيه. وتخضع إعادة تشغيل الحرّاس والمحلِّلات لـ <a href="api/router/RunGuardsAndResolvers"><code>runGuardsAndResolvers</code></a>، بينما تحدد <a href="#route-reuse-strategy">استراتيجية إعادة استخدام المسارات</a> إعادة استخدام المكوّنات.</p>
+  <p>يضبط <code>onSameUrlNavigation</code> ما ينبغي أن يحدث عندما يطلب المستخدم التنقل إلى عنوان URL الحالي. تتخطى القيمة الافتراضية <code>&#39;ignore&#39;</code> أي عمل، بينما توجّه <code>&#39;reload&#39;</code> الـ router إلى معالجة عنوان URL ضمن مراحل التنقل لديه بدلًا من تخطيه. وتخضع إعادة تشغيل الـ guards والـ resolvers لـ <a href="api/router/RunGuardsAndResolvers"><code>runGuardsAndResolvers</code></a>، بينما تحدد <a href="#route-reuse-strategy">استراتيجية إعادة استخدام الـ routes</a> إعادة استخدام الـ components.</p>
 <p>يفيد ذلك عندما تريد أن تؤدي النقرات المتكررة على مرشّح قائمة، أو عنصر في التنقل الجانبي، أو زر التحديث إلى استرجاع البيانات من جديد رغم أن عنوان URL لا يتغير.</p>
 <div class="docs-code">
     
@@ -52,14 +52,14 @@
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">router.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">navigate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">([</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/some-path'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">], {onSameUrlNavigation: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'reload'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-tip">
-        <p><strong>نصيحة:</strong> إذا كنت تستخدم <a href="guide/routing/data-fetching-with-resources#reloading-resources-without-renavigation">موارد المسارات</a>، يمكنك تحديث البيانات عند الطلب باستدعاء <code>.reload()</code> على المورد أو بتحديث الإشارات (signals) المقروءة في <code>params</code>، دون الحاجة إلى ضبط <code>onSameUrlNavigation</code> أو تشغيل عملية تنقل في الموجِّه.</p>
+        <p><strong>نصيحة:</strong> إذا كنت تستخدم <a href="guide/routing/data-fetching-with-resources#reloading-resources-without-renavigation">الـ route resources</a>، يمكنك تحديث البيانات عند الطلب باستدعاء <code>.reload()</code> على الـ resource أو بتحديث الـ signals المقروءة في <code>params</code>، دون الحاجة إلى ضبط <code>onSameUrlNavigation</code> أو تشغيل عملية تنقل في الـ router.</p>
       </div>
       
   <h3 id="control-parameter-inheritance">
     <a href="#control-parameter-inheritance" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحكم في توريث المعاملات">التحكم في توريث المعاملات</a>
   </h3>
-  <p>يحدد <code>paramsInheritanceStrategy</code> كيف تتدفق معاملات المسار وبياناته من المسارات الآباء.</p>
-<p>افتراضيًا (<code>&#39;always&#39;</code>)، ترث المسارات الفرعية تلقائيًا المعاملات وبيانات المسار والقيم المحلولة من المسارات الآباء. ويضمن ذلك توفر معاملات المصفوفة وبيانات المسار والقيم المحلولة في المستويات الأدنى من شجرة المسارات، وهو أمر مريح عندما تشارك معرّفات سياقية عبر أقسام الميزات، مثل:</p>
+  <p>يحدد <code>paramsInheritanceStrategy</code> كيف تتدفق الـ route parameters والبيانات من الـ routes الأب (parent).</p>
+<p>افتراضيًا (<code>&#39;always&#39;</code>)، ترث الـ routes الأبناء (child) تلقائيًا المعاملات (parameter) وبيانات الـ route والقيم المحلولة من الـ routes الأب. ويضمن ذلك توفر الـ matrix parameters وبيانات الـ route والقيم المحلولة في المستويات الأدنى من شجرة الـ routes، وهو أمر مريح عندما تشارك معرّفات سياقية عبر أقسام الميزات، مثل:</p>
 <div class="docs-code" hidecopy="true">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>/org/:orgId/projects/:projectId/customers/:customerId</span></span></code></pre>
@@ -94,11 +94,11 @@
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  projectId</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.route.snapshot.params[</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'projectId'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  customerId</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.route.snapshot.params[</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'customerId'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>لاستعادة السلوك القديم، اضبط <code>paramsInheritanceStrategy</code> على <code>&#39;emptyOnly&#39;</code>. مع <code>&#39;emptyOnly&#39;</code> لا ترث المسارات الفرعية المعاملات إلا عندما يكون مسارها فارغًا أو عندما لا يصرّح المسار الأب بمكوّن:</p>
+  </div><p>لاستعادة السلوك القديم، اضبط <code>paramsInheritanceStrategy</code> على <code>&#39;emptyOnly&#39;</code>. مع <code>&#39;emptyOnly&#39;</code> لا ترث الـ routes الأبناء المعاملات إلا عندما يكون مسارها فارغًا أو عندما لا يصرّح الـ route الأب بـ component:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/provideRouter">provideRouter</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(routes, </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/withRouterConfig">withRouterConfig</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({paramsInheritanceStrategy: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'emptyOnly'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}));</span></span></code></pre>
-  </div><p>في هذه الحالة، على المكوّن <code>Customer</code> أن يقرأ معاملات الأب من المسارات الأسلاف:</p>
+  </div><p>في هذه الحالة، على الـ component <code>Customer</code> أن يقرأ معاملات الأب من الـ routes الأسلاف:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
@@ -113,26 +113,26 @@
   <h3 id="decide-when-the-url-updates">
     <a href="#decide-when-the-url-updates" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تحديد وقت تحديث عنوان URL">تحديد وقت تحديث عنوان URL</a>
   </h3>
-  <p>يحدد <code>urlUpdateStrategy</code> متى يكتب Angular في شريط عنوان المتصفح. تنتظر القيمة الافتراضية <code>&#39;deferred&#39;</code> نجاح التنقل قبل تغيير عنوان URL. استخدم <code>&#39;eager&#39;</code> للتحديث فور بدء التنقل. يسهّل التحديث الفوري إظهار عنوان URL المطلوب إذا فشل التنقل بسبب الحرّاس أو الأخطاء، لكنه قد يعرض لفترة وجيزة عنوانًا قيد المعالجة إذا كانت لديك حرّاس تستغرق وقتًا طويلًا.</p>
-<p>فكّر في هذا الخيار عندما يحتاج نظام التحليلات لديك إلى رؤية المسار المطلوب حتى لو منعته الحرّاس.</p>
+  <p>يحدد <code>urlUpdateStrategy</code> متى يكتب Angular في شريط عنوان المتصفح. تنتظر القيمة الافتراضية <code>&#39;deferred&#39;</code> نجاح التنقل قبل تغيير عنوان URL. استخدم <code>&#39;eager&#39;</code> للتحديث فور بدء التنقل. يسهّل التحديث الفوري إظهار عنوان URL المطلوب إذا فشل التنقل بسبب الـ guards أو الأخطاء، لكنه قد يعرض لفترة وجيزة عنوانًا قيد المعالجة إذا كانت لديك guards تستغرق وقتًا طويلًا.</p>
+<p>فكّر في هذا الخيار عندما يحتاج نظام التحليلات لديك إلى رؤية الـ route المطلوب حتى لو منعته الـ guards.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/provideRouter">provideRouter</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(routes, </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/withRouterConfig">withRouterConfig</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({urlUpdateStrategy: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'eager'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}));</span></span></code></pre>
   </div>
   <h3 id="choose-default-query-parameter-handling">
-    <a href="#choose-default-query-parameter-handling" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اختيار المعالجة الافتراضية لمعاملات الاستعلام">اختيار المعالجة الافتراضية لمعاملات الاستعلام</a>
+    <a href="#choose-default-query-parameter-handling" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اختيار المعالجة الافتراضية للـ query parameters">اختيار المعالجة الافتراضية للـ query parameters</a>
   </h3>
-  <p>يضبط <code>defaultQueryParamsHandling</code> السلوك الاحتياطي لـ <a href="api/router/Router#createUrlTree"><code>Router.createUrlTree</code></a> عندما لا يحدد الاستدعاء <code>queryParamsHandling</code>. القيمة <code>&#39;replace&#39;</code> هي الافتراضية، وهي تستبدل سلسلة الاستعلام الحالية. وتدمج <code>&#39;merge&#39;</code> القيم المقدَّمة مع القيم الحالية، بينما تحتفظ <code>&#39;preserve&#39;</code> بمعاملات الاستعلام الحالية وتتجاهل أي <code>queryParams</code> تمررها إلى الاستدعاء.</p>
+  <p>يضبط <code>defaultQueryParamsHandling</code> السلوك الاحتياطي لـ <a href="api/router/Router#createUrlTree"><code>Router.createUrlTree</code></a> عندما لا يحدد الاستدعاء <code>queryParamsHandling</code>. القيمة <code>&#39;replace&#39;</code> هي الافتراضية، وهي تستبدل سلسلة الاستعلام الحالية. وتدمج <code>&#39;merge&#39;</code> القيم المقدَّمة مع القيم الحالية، بينما تحتفظ <code>&#39;preserve&#39;</code> بالـ query parameters الحالية وتتجاهل أي <code>queryParams</code> تمررها إلى الاستدعاء.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/provideRouter">provideRouter</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(routes, </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/withRouterConfig">withRouterConfig</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({defaultQueryParamsHandling: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'merge'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}));</span></span></code></pre>
-  </div><p>وهذا مفيد بوجه خاص في صفحات البحث والتصفية للاحتفاظ تلقائيًا بالمرشّحات الحالية عند تقديم معاملات إضافية.</p>
+  </div><p>وهذا مفيد بوجه خاص في صفحات البحث والتصفية للاحتفاظ تلقائيًا بالمرشّحات الحالية عند تقديم معاملات (parameter) إضافية.</p>
 
   <h3 id="configure-trailing-slash-handling">
     <a href="#configure-trailing-slash-handling" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ضبط معالجة الشرطة المائلة الختامية">ضبط معالجة الشرطة المائلة الختامية</a>
   </h3>
-  <p>افتراضيًا، تزيل الخدمة <a href="api/common/Location"><code>Location</code></a> الشرطات المائلة الختامية من عناوين URL عند القراءة.</p>
-<p>يمكنك ضبط الخدمة <a href="api/common/Location"><code>Location</code></a> لفرض شرطة مائلة ختامية على جميع عناوين URL المكتوبة في المتصفح بتوفير <a href="api/common/TrailingSlashPathLocationStrategy"><code>TrailingSlashPathLocationStrategy</code></a> في تطبيقك.</p>
+  <p>افتراضيًا، تزيل الـ service <a href="api/common/Location"><code>Location</code></a> الشرطات المائلة الختامية من عناوين URL عند القراءة.</p>
+<p>يمكنك ضبط الـ service <a href="api/common/Location"><code>Location</code></a> لفرض شرطة مائلة ختامية على جميع عناوين URL المكتوبة في المتصفح بتوفير <a href="api/common/TrailingSlashPathLocationStrategy"><code>TrailingSlashPathLocationStrategy</code></a> في تطبيقك.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/common/LocationStrategy">LocationStrategy</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/common/TrailingSlashPathLocationStrategy">TrailingSlashPathLocationStrategy</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/common'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -141,7 +141,7 @@
 <span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(App, {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [{provide: </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/common/LocationStrategy">LocationStrategy</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, useClass: </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/common/TrailingSlashPathLocationStrategy">TrailingSlashPathLocationStrategy</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>يمكنك أيضًا إجبار الخدمة <a href="api/common/Location"><code>Location</code></a> على ألا تضع شرطة مائلة ختامية أبدًا في أي عنوان URL يُكتب في المتصفح بتوفير <a href="api/common/NoTrailingSlashPathLocationStrategy"><code>NoTrailingSlashPathLocationStrategy</code></a> في تطبيقك.</p>
+  </div><p>يمكنك أيضًا إجبار الـ service <a href="api/common/Location"><code>Location</code></a> على ألا يضع شرطة مائلة ختامية أبدًا في أي عنوان URL يُكتب في المتصفح بتوفير <a href="api/common/NoTrailingSlashPathLocationStrategy"><code>NoTrailingSlashPathLocationStrategy</code></a> في تطبيقك.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/common/LocationStrategy">LocationStrategy</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/common/NoTrailingSlashPathLocationStrategy">NoTrailingSlashPathLocationStrategy</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/common'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -152,16 +152,16 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div><p>لا تؤثر هاتان الاستراتيجيتان إلا في عنوان URL المكتوب في المتصفح.
 وستستمر <a href="api/common/Location#path"><code>Location.path()</code></a> و<a href="api/common/Location#normalize"><code>Location.normalize()</code></a> في إزالة الشرطات المائلة الختامية عند قراءة عنوان URL.</p>
-<p>يتيح الموجِّه في Angular أربعة مجالات رئيسية للتخصيص:</p>
+<p>يتيح الـ router في Angular أربعة مجالات رئيسية للتخصيص:</p>
 
     <nav class="docs-pill-row">
       
     <a class="docs-pill" href="#route-reuse-strategy">
-      استراتيجية إعادة استخدام المسارات
+      استراتيجية إعادة استخدام الـ routes
     </a>
     
     <a class="docs-pill" href="#preloading-strategy">
-      استراتيجية التحميل المسبق
+      استراتيجية الـ preloading
     </a>
     
     <a class="docs-pill" href="#url-handling-strategy">
@@ -169,36 +169,36 @@
     </a>
     
     <a class="docs-pill" href="#custom-route-matchers">
-      مطابِقات المسارات المخصصة
+      مطابِقات الـ routes المخصصة
     </a>
     
   
     </nav>
     
   <h2 id="route-reuse-strategy">
-    <a href="#route-reuse-strategy" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استراتيجية إعادة استخدام المسارات">استراتيجية إعادة استخدام المسارات</a>
+    <a href="#route-reuse-strategy" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استراتيجية إعادة استخدام الـ routes">استراتيجية إعادة استخدام الـ routes</a>
   </h2>
-  <p>تتحكم استراتيجية إعادة استخدام المسارات في ما إذا كان Angular يدمّر المكوّنات ويعيد إنشاءها أثناء التنقل أو يحتفظ بها لإعادة استخدامها. افتراضيًا، يدمّر Angular نسخ (instance) المكوّنات عند الانتقال بعيدًا عن مسار، وينشئ نسخًا جديدة عند العودة إليه.</p>
+  <p>تتحكم استراتيجية إعادة استخدام الـ routes في ما إذا كان Angular يدمّر الـ components ويعيد إنشاءها أثناء التنقل أو يحتفظ بها لإعادة استخدامها. افتراضيًا، يدمّر Angular نسخ الـ components عند الانتقال بعيدًا عن route، وينشئ نسخًا جديدة عند العودة إليه.</p>
 
   <h3 id="when-to-implement-route-reuse">
-    <a href="#when-to-implement-route-reuse" class="docs-anchor" tabindex="-1" aria-label="رابط إلى متى تنفّذ إعادة استخدام المسارات">متى تنفّذ إعادة استخدام المسارات</a>
+    <a href="#when-to-implement-route-reuse" class="docs-anchor" tabindex="-1" aria-label="رابط إلى متى تنفّذ إعادة استخدام الـ routes">متى تنفّذ إعادة استخدام الـ routes</a>
   </h3>
-  <p>تفيد استراتيجيات إعادة استخدام المسارات المخصصة التطبيقات التي تحتاج إلى:</p>
+  <p>تفيد استراتيجيات إعادة استخدام الـ routes المخصصة التطبيقات التي تحتاج إلى:</p>
 
   <ul class="docs-list">
-    <li><strong>الحفاظ على حالة النماذج</strong> - الإبقاء على النماذج المملوءة جزئيًا عندما ينتقل المستخدمون بعيدًا ثم يعودون</li>
+    <li><strong>الحفاظ على حالة (state) النماذج</strong> - الإبقاء على النماذج المملوءة جزئيًا عندما ينتقل المستخدمون بعيدًا ثم يعودون</li>
 <li><strong>الاحتفاظ بالبيانات المكلفة</strong> - تجنب إعادة جلب مجموعات البيانات الكبيرة أو إعادة الحسابات المعقدة</li>
 <li><strong>الحفاظ على موضع التمرير</strong> - إبقاء مواضع التمرير في القوائم الطويلة أو تنفيذات التمرير اللانهائي</li>
-<li><strong>الواجهات الشبيهة بعلامات التبويب</strong> - الحفاظ على حالة المكوّن عند التبديل بين علامات التبويب</li>
+<li><strong>الواجهات الشبيهة بعلامات التبويب</strong> - الحفاظ على حالة الـ component عند التبديل بين علامات التبويب</li>
 
   </ul>
   
   <h3 id="creating-a-custom-route-reuse-strategy">
-    <a href="#creating-a-custom-route-reuse-strategy" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء استراتيجية مخصصة لإعادة استخدام المسارات">إنشاء استراتيجية مخصصة لإعادة استخدام المسارات</a>
+    <a href="#creating-a-custom-route-reuse-strategy" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء استراتيجية مخصصة لإعادة استخدام الـ routes">إنشاء استراتيجية مخصصة لإعادة استخدام الـ routes</a>
   </h3>
-  <p>يتيح لك الصنف <a href="api/router/RouteReuseStrategy"><code>RouteReuseStrategy</code></a> في Angular تخصيص سلوك التنقل من خلال مفهوم "مقابض المسارات المفصولة".</p>
-<p>"مقابض المسارات المفصولة" هي طريقة Angular في تخزين نسخ المكوّنات وتسلسل عروضها (view) الهرمي كاملًا. عند فصل مسار، يحتفظ Angular في الذاكرة بنسخة المكوّن ومكوّناته الفرعية وكل الحالة المرتبطة بها. ويمكن لاحقًا إعادة إرفاق هذه الحالة المحفوظة عند العودة إلى المسار.</p>
-<p>يوفّر الصنف <a href="api/router/RouteReuseStrategy"><code>RouteReuseStrategy</code></a> الدوال التالية التي تتحكم في دورة حياة مكوّنات المسارات:</p>
+  <p>يتيح لك الصنف <a href="api/router/RouteReuseStrategy"><code>RouteReuseStrategy</code></a> في Angular تخصيص سلوك التنقل من خلال مفهوم "مقابض الـ routes المفصولة".</p>
+<p>"مقابض الـ routes المفصولة" هي طريقة Angular في تخزين نسخ الـ components وتسلسل الـ views الهرمي الخاص بها كاملًا. عند فصل route، يحتفظ Angular في الذاكرة بنسخة الـ component والـ components الأبناء (child) الخاصة به وكل الحالة (state) المرتبطة بها. ويمكن لاحقًا إعادة إرفاق هذه الحالة المحفوظة عند العودة إلى الـ route.</p>
+<p>يوفّر الصنف <a href="api/router/RouteReuseStrategy"><code>RouteReuseStrategy</code></a> الدوال التالية التي تتحكم في دورة الحياة (lifecycle) الخاصة بالـ components في الـ routes:</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -212,33 +212,33 @@
       <tbody>
         <tr>
 <td><a href="api/router/RouteReuseStrategy#shouldDetach"><code>shouldDetach</code></a></td>
-<td>تحدد ما إذا كان ينبغي تخزين المسار لإعادة استخدامه لاحقًا عند الانتقال بعيدًا عنه</td>
+<td>تحدد ما إذا كان ينبغي تخزين الـ route لإعادة استخدامه لاحقًا عند الانتقال بعيدًا عنه</td>
 </tr>
 <tr>
 <td><a href="api/router/RouteReuseStrategy#store"><code>store</code></a></td>
-<td>تخزّن مقبض المسار المفصول عندما تُرجع <code>shouldDetach</code> القيمة true</td>
+<td>تخزّن مقبض الـ route المفصول عندما تُرجع <code>shouldDetach</code> القيمة true</td>
 </tr>
 <tr>
 <td><a href="api/router/RouteReuseStrategy#shouldAttach"><code>shouldAttach</code></a></td>
-<td>تحدد ما إذا كان ينبغي إعادة إرفاق مسار مخزَّن عند الانتقال إليه</td>
+<td>تحدد ما إذا كان ينبغي إعادة إرفاق route مخزَّن عند الانتقال إليه</td>
 </tr>
 <tr>
 <td><a href="api/router/RouteReuseStrategy#retrieve"><code>retrieve</code></a></td>
-<td>تُرجع مقبض المسار المخزَّن سابقًا لإعادة إرفاقه</td>
+<td>تُرجع مقبض الـ route المخزَّن سابقًا لإعادة إرفاقه</td>
 </tr>
 <tr>
 <td><a href="api/router/RouteReuseStrategy#shouldReuseRoute"><code>shouldReuseRoute</code></a></td>
-<td>تحدد ما إذا كان على الموجِّه إعادة استخدام نسخة المسار الحالية بدلًا من تدميرها أثناء التنقل</td>
+<td>تحدد ما إذا كان على الـ router إعادة استخدام نسخة الـ route الحالية بدلًا من تدميرها أثناء التنقل</td>
 </tr>
 <tr>
 <td><a href="api/router/RouteReuseStrategy#shouldDestroyInjector"><code>shouldDestroyInjector</code></a></td>
-<td>تحدد ما إذا كان على الموجِّه تدمير الحاقن (injector) الخاص بمسار مفصول عندما لا يعود مخزَّنًا</td>
+<td>تحدد ما إذا كان على الـ router تدمير الـ injector الخاص بـ route مفصول عندما لا يعود مخزَّنًا</td>
 </tr>
 
       </tbody>
     </table>
   </div>
-  <p>يوضح المثال التالي استراتيجية مخصصة لإعادة استخدام المسارات تحافظ انتقائيًا على حالة المكوّن بناءً على البيانات الوصفية للمسار:</p>
+  <p>يوضح المثال التالي استراتيجية مخصصة لإعادة استخدام الـ routes تحافظ انتقائيًا على حالة الـ component بناءً على الـ metadata الخاص بالـ route:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -289,18 +289,18 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> لا تعمل <a href="guide/routing/data-fetching-with-resources#resource-inheritance">موارد</a> المسارات الموروثة مع <a href="api/router/RouteReuseStrategy"><code>RouteReuseStrategy</code></a> مخصصة تفصل مسارًا دون أن تفصل أيضًا الأسلاف التي يعتمد على مواردها.</p>
+        <p><strong>مهم:</strong> لا تعمل <a href="guide/routing/data-fetching-with-resources#resource-inheritance">الـ resources</a> الموروثة في الـ routes مع <a href="api/router/RouteReuseStrategy"><code>RouteReuseStrategy</code></a> مخصصة تفصل route دون أن تفصل أيضًا الأسلاف التي يعتمد على الـ resources الخاصة بها.</p>
       </div>
       
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> يحتفظ المسار المفصول بحاقن مكوّنه الأصلي. إذا فصلت استراتيجيةٌ مسارًا دون أن تفصل أيضًا سلفًا يعتمد المسار على <code>providers</code> الخاصة بمكوّنه، فسيستمر المكوّن المعاد إرفاقه في استخدام خدمات السلف المدمَّر بدلًا من خدمات السلف المعاد إنشاؤه. لتجنب ذلك، افصل السلف المشترك أو وفّر الخدمات المشتركة على مستوى المسار أو البيئة.</p>
+        <p><strong>مهم:</strong> يحتفظ الـ route المفصول بالـ component injector الأصلي الخاص به. إذا فصلت استراتيجيةٌ أحد الـ routes دون أن تفصل أيضًا سلفًا يعتمد الـ route على <code>providers</code> الخاصة بالـ component التابع له، فسيستمر الـ component المعاد إرفاقه في استخدام الـ services الخاصة بالسلف المدمَّر بدلًا من الـ services الخاصة بالسلف المعاد إنشاؤه. لتجنب ذلك، افصل السلف المشترك أو وفّر الـ services المشتركة على مستوى الـ route أو البيئة.</p>
       </div>
       
   <h3 id="manually-destroying-detached-route-handles">
-    <a href="#manually-destroying-detached-route-handles" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التدمير اليدوي لمقابض المسارات المفصولة">التدمير اليدوي لمقابض المسارات المفصولة</a>
+    <a href="#manually-destroying-detached-route-handles" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التدمير اليدوي لمقابض الـ routes المفصولة">التدمير اليدوي لمقابض الـ routes المفصولة</a>
   </h3>
-  <p>عند تنفيذ <a href="api/router/RouteReuseStrategy"><code>RouteReuseStrategy</code></a> مخصصة، قد تحتاج إلى تدمير <a href="api/router/DetachedRouteHandle"><code>DetachedRouteHandle</code></a> يدويًا إذا قررت التخلص منه دون إعادة إرفاقه. على سبيل المثال، إذا كان لاستراتيجيتك حدّ لحجم الذاكرة المخبئية أو كانت تنهي صلاحية المقابض بعد مدة معينة، فعليك التأكد من تدمير المكوّن وحالته تدميرًا سليمًا لتجنب تسرب الذاكرة.</p>
-<p>بما أن <a href="api/router/DetachedRouteHandle"><code>DetachedRouteHandle</code></a> نوع معتم، لا يمكنك استدعاء دالة تدمير عليه مباشرةً. بدلًا من ذلك، استخدم الدالة <a href="api/router/destroyDetachedRouteHandle"><code>destroyDetachedRouteHandle</code></a> التي يوفرها الموجِّه.</p>
+  <p>عند تنفيذ <a href="api/router/RouteReuseStrategy"><code>RouteReuseStrategy</code></a> مخصصة، قد تحتاج إلى تدمير <a href="api/router/DetachedRouteHandle"><code>DetachedRouteHandle</code></a> يدويًا إذا قررت التخلص منه دون إعادة إرفاقه. على سبيل المثال، إذا كان لاستراتيجيتك حدّ لحجم الـ cache أو كانت تنهي صلاحية المقابض بعد مدة معينة، فعليك التأكد من تدمير الـ component وحالته (state) تدميرًا سليمًا لتجنب تسرب الذاكرة.</p>
+<p>بما أن <a href="api/router/DetachedRouteHandle"><code>DetachedRouteHandle</code></a> نوع (type) معتم، لا يمكنك استدعاء دالة تدمير عليه مباشرةً. بدلًا من ذلك، استخدم الدالة <a href="api/router/destroyDetachedRouteHandle"><code>destroyDetachedRouteHandle</code></a> التي يوفرها الـ router.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/destroyDetachedRouteHandle">destroyDetachedRouteHandle</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/router'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -315,14 +315,14 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> تجنب استخدام قيمة path الخاصة بالمسار مفتاحًا عندما تدخل حرّاس <code>canMatch</code> في العملية، لأن ذلك قد يؤدي إلى مدخلات مكررة.</p>
+        <p><strong>ملاحظة:</strong> تجنب استخدام قيمة path الخاصة بالـ route مفتاحًا عندما تدخل الـ guards من نوع <code>canMatch</code> في العملية، لأن ذلك قد يؤدي إلى مدخلات مكررة.</p>
       </div>
       
   <h3 id="automatic-cleanup-of-unused-route-injectors">
-    <a href="#automatic-cleanup-of-unused-route-injectors" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التنظيف التلقائي لحاقنات المسارات غير المستخدمة">التنظيف التلقائي لحاقنات المسارات غير المستخدمة</a>
+    <a href="#automatic-cleanup-of-unused-route-injectors" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التنظيف التلقائي للـ route injectors غير المستخدمة">التنظيف التلقائي للـ route injectors غير المستخدمة</a>
   </h3>
-  <p>افتراضيًا، لا يدمّر Angular حاقنات المسارات المفصولة، حتى لو لم تعد <a href="api/router/RouteReuseStrategy"><code>RouteReuseStrategy</code></a> تخزّنها. ويعود ذلك أساسًا إلى أن معظم التطبيقات لا تحتاج عادةً إلى هذا المستوى من إدارة الذاكرة.</p>
-<p>لتفعيل التنظيف التلقائي لحاقنات المسارات غير المستخدمة، يمكنك استخدام الميزة <a href="api/router/withAutoCleanupInjectors"><code>withAutoCleanupInjectors</code></a> في إعداد الموجِّه. تتحقق هذه الميزة بعد عمليات التنقل من المسارات التي تخزّنها الاستراتيجية حاليًا، وتدمّر حاقنات أي مسارات مفصولة لا تخزّنها استراتيجية إعادة الاستخدام حاليًا.</p>
+  <p>افتراضيًا، لا يدمّر Angular الـ injectors الخاصة بالـ routes المفصولة، حتى لو لم تعد <a href="api/router/RouteReuseStrategy"><code>RouteReuseStrategy</code></a> تخزّنها. ويعود ذلك أساسًا إلى أن معظم التطبيقات لا تحتاج عادةً إلى هذا المستوى من إدارة الذاكرة.</p>
+<p>لتفعيل التنظيف التلقائي للـ route injectors غير المستخدمة، يمكنك استخدام الميزة <a href="api/router/withAutoCleanupInjectors"><code>withAutoCleanupInjectors</code></a> في إعداد الـ router. تتحقق هذه الميزة بعد عمليات التنقل من الـ routes التي تخزّنها الاستراتيجية حاليًا، وتدمّر الـ injectors الخاصة بأي routes مفصولة لا تخزّنها استراتيجية إعادة الاستخدام حاليًا.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/provideRouter">provideRouter</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/withAutoCleanupInjectors">withAutoCleanupInjectors</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/router'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -331,12 +331,12 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> appConfig</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/ApplicationConfig">ApplicationConfig</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/provideRouter">provideRouter</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(routes, </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/withAutoCleanupInjectors">withAutoCleanupInjectors</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">())],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
-  </div><p>إذا لم توفّر <a href="api/router/RouteReuseStrategy"><code>RouteReuseStrategy</code></a> مخصصة، أو كانت استراتيجيتك المخصصة توسّع <a href="api/router/BaseRouteReuseStrategy"><code>BaseRouteReuseStrategy</code></a>، فستُدمَّر الحاقنات الآن عندما يكون المسار غير نشط.</p>
+  </div><p>إذا لم توفّر <a href="api/router/RouteReuseStrategy"><code>RouteReuseStrategy</code></a> مخصصة، أو كانت استراتيجيتك المخصصة توسّع <a href="api/router/BaseRouteReuseStrategy"><code>BaseRouteReuseStrategy</code></a>، فستُدمَّر الـ injectors الآن عندما يكون الـ route غير نشط.</p>
 
   <h4 id="cleanup-with-a-custom-routereusestrategy">
     <a href="#cleanup-with-a-custom-routereusestrategy" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التنظيف مع RouteReuseStrategy مخصصة">التنظيف مع <code>RouteReuseStrategy</code> مخصصة</a>
   </h4>
-  <p>إذا كان تطبيقك يستخدم <a href="api/router/RouteReuseStrategy"><code>RouteReuseStrategy</code></a> مخصصة <em>و</em> كانت الاستراتيجية لا توسّع <a href="api/router/BaseRouteReuseStrategy"><code>BaseRouteReuseStrategy</code></a>، فعليك تنفيذ <code>shouldDestroyInjector</code> لإخبار الموجِّه بالمسارات التي ينبغي تدمير حاقناتها:</p>
+  <p>إذا كان تطبيقك يستخدم <a href="api/router/RouteReuseStrategy"><code>RouteReuseStrategy</code></a> مخصصة <em>و</em> كانت الاستراتيجية لا توسّع <a href="api/router/BaseRouteReuseStrategy"><code>BaseRouteReuseStrategy</code></a>، فعليك تنفيذ <code>shouldDestroyInjector</code> لإخبار الـ router بالـ routes التي ينبغي تدمير الـ injectors الخاصة بها:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Injectable">Injectable</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
@@ -347,7 +347,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> !</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">route.data?.[</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'retainInjector'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>إذا كانت استراتيجيتك تخزّن <a href="api/router/DetachedRouteHandle"><code>DetachedRouteHandle</code></a> في أي وقت، فستحتاج أيضًا إلى إبلاغ الموجِّه بها حتى لا يدمّر أي حاقنات يحتاج إليها ذلك المقبض المفصول:</p>
+  </div><p>إذا كانت استراتيجيتك تخزّن <a href="api/router/DetachedRouteHandle"><code>DetachedRouteHandle</code></a> في أي وقت، فستحتاج أيضًا إلى إبلاغ الـ router بها حتى لا يدمّر أي injectors يحتاج إليها ذلك المقبض المفصول:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Injectable">Injectable</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
@@ -368,9 +368,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h3 id="configuring-a-route-to-use-a-custom-route-reuse-strategy">
-    <a href="#configuring-a-route-to-use-a-custom-route-reuse-strategy" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ضبط مسار لاستخدام استراتيجية مخصصة لإعادة استخدام المسارات">ضبط مسار لاستخدام استراتيجية مخصصة لإعادة استخدام المسارات</a>
+    <a href="#configuring-a-route-to-use-a-custom-route-reuse-strategy" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ضبط route لاستخدام استراتيجية مخصصة لإعادة استخدام الـ routes">ضبط route لاستخدام استراتيجية مخصصة لإعادة استخدام الـ routes</a>
   </h3>
-  <p>يمكن للمسارات أن تشترك في سلوك إعادة الاستخدام من خلال البيانات الوصفية في إعداد المسار. يُبقي هذا الأسلوب منطق إعادة الاستخدام منفصلًا عن شيفرة المكوّن، مما يسهّل ضبط السلوك دون تعديل المكوّنات:</p>
+  <p>يمكن للـ routes أن تشترك في سلوك إعادة الاستخدام من خلال الـ metadata في إعداد الـ route. يُبقي هذا الأسلوب منطق إعادة الاستخدام منفصلًا عن شيفرة الـ component، مما يسهّل ضبط السلوك دون تعديل الـ components:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> routes</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/Routes">Routes</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [</span></span>
@@ -390,7 +390,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    data: {reuse: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}, </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Preserves search results and filter state</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
-  </div><p>يمكنك أيضًا ضبط استراتيجية مخصصة لإعادة استخدام المسارات على مستوى التطبيق من خلال نظام حقن التبعيات (dependency injection) في Angular. في هذه الحالة، ينشئ Angular نسخة واحدة من الاستراتيجية تدير كل قرارات إعادة استخدام المسارات في التطبيق كله:</p>
+  </div><p>يمكنك أيضًا ضبط استراتيجية مخصصة لإعادة استخدام الـ routes على مستوى التطبيق من خلال نظام الـ dependency injection في Angular. في هذه الحالة، ينشئ Angular نسخة واحدة من الاستراتيجية تدير كل قرارات إعادة استخدام الـ routes في التطبيق كله:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> appConfig</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/ApplicationConfig">ApplicationConfig</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -401,14 +401,14 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
   </div>
   <h2 id="preloading-strategy">
-    <a href="#preloading-strategy" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استراتيجية التحميل المسبق">استراتيجية التحميل المسبق</a>
+    <a href="#preloading-strategy" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استراتيجية الـ preloading">استراتيجية الـ preloading</a>
   </h2>
-  <p>تحدد استراتيجيات التحميل المسبق متى يحمّل Angular وحدات المسارات ذات التحميل الكسول في الخلفية. ومع أن التحميل الكسول يحسّن زمن التحميل الأولي بتأجيل تنزيل الوحدات، يظل المستخدمون يلاحظون تأخيرًا عند انتقالهم لأول مرة إلى مسار كسول. تزيل استراتيجيات التحميل المسبق هذا التأخير بتحميل الوحدات قبل أن يطلبها المستخدمون.</p>
+  <p>تحدد استراتيجيات الـ preloading متى يحمّل Angular الـ modules الخاصة بالـ routes التي تُحمَّل بأسلوب lazy في الخلفية. ومع أن الـ lazy loading يحسّن زمن التحميل الأولي بتأجيل تنزيل الـ modules، يظل المستخدمون يلاحظون تأخيرًا عند انتقالهم لأول مرة إلى route من نوع lazy. تزيل استراتيجيات الـ preloading هذا التأخير بتحميل الـ modules قبل أن يطلبها المستخدمون.</p>
 
   <h3 id="built-in-preloading-strategies">
-    <a href="#built-in-preloading-strategies" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استراتيجيات التحميل المسبق المدمجة">استراتيجيات التحميل المسبق المدمجة</a>
+    <a href="#built-in-preloading-strategies" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استراتيجيات الـ preloading المدمجة">استراتيجيات الـ preloading المدمجة</a>
   </h3>
-  <p>يوفّر Angular استراتيجيتين جاهزتين للتحميل المسبق:</p>
+  <p>يوفّر Angular استراتيجيتين جاهزتين للـ preloading:</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -422,11 +422,11 @@
       <tbody>
         <tr>
 <td><a href="api/router/NoPreloading"><code>NoPreloading</code></a></td>
-<td>الاستراتيجية الافتراضية التي تعطّل كل تحميل مسبق. بعبارة أخرى، لا تُحمَّل الوحدات إلا عندما ينتقل المستخدمون إليها</td>
+<td>الاستراتيجية الافتراضية التي تعطّل كل preloading. بعبارة أخرى، لا تُحمَّل الـ modules إلا عندما ينتقل المستخدمون إليها</td>
 </tr>
 <tr>
 <td><a href="api/router/PreloadAllModules"><code>PreloadAllModules</code></a></td>
-<td>تحمّل كل الوحدات ذات التحميل الكسول فور انتهاء التنقل الأولي</td>
+<td>تحمّل كل الـ modules التي تُحمَّل بأسلوب lazy فور انتهاء التنقل الأولي</td>
 </tr>
 
       </tbody>
@@ -442,12 +442,12 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> appConfig</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/ApplicationConfig">ApplicationConfig</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/provideRouter">provideRouter</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(routes, </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/withPreloading">withPreloading</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/PreloadAllModules">PreloadAllModules</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">))],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
-  </div><p>تعمل استراتيجية <a href="api/router/PreloadAllModules"><code>PreloadAllModules</code></a> جيدًا في التطبيقات الصغيرة والمتوسطة حيث لا يؤثر تنزيل كل الوحدات تأثيرًا كبيرًا في الأداء. أما التطبيقات الأكبر التي تضم وحدات ميزات كثيرة فقد تستفيد من تحميل مسبق أكثر انتقائية.</p>
+  </div><p>تعمل استراتيجية <a href="api/router/PreloadAllModules"><code>PreloadAllModules</code></a> جيدًا في التطبيقات الصغيرة والمتوسطة حيث لا يؤثر تنزيل كل الـ modules تأثيرًا كبيرًا في الأداء. أما التطبيقات الأكبر التي تضم الكثير من الـ feature modules فقد تستفيد من preloading أكثر انتقائية.</p>
 
   <h3 id="creating-a-custom-preloading-strategy">
-    <a href="#creating-a-custom-preloading-strategy" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء استراتيجية مخصصة للتحميل المسبق">إنشاء استراتيجية مخصصة للتحميل المسبق</a>
+    <a href="#creating-a-custom-preloading-strategy" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء استراتيجية مخصصة للـ preloading">إنشاء استراتيجية مخصصة للـ preloading</a>
   </h3>
-  <p>تنفّذ استراتيجيات التحميل المسبق المخصصة الواجهة <a href="api/router/PreloadingStrategy"><code>PreloadingStrategy</code></a>، وهي تتطلب دالة واحدة هي <code>preload</code>. تستقبل هذه الدالة إعداد المسار ودالة تشغّل تحميل الوحدة الفعلي. وتُرجع الاستراتيجية كائنًا قابلًا للمراقبة (observable) من النوع Observable يُصدر قيمة عند اكتمال التحميل المسبق، أو كائن Observable فارغًا لتخطي التحميل المسبق:</p>
+  <p>تنفّذ استراتيجيات الـ preloading المخصصة الواجهة <a href="api/router/PreloadingStrategy"><code>PreloadingStrategy</code></a>، وهي تتطلب دالة واحدة هي <code>preload</code>. تستقبل هذه الدالة إعداد الـ route ودالة (function) تشغّل تحميل الـ module الفعلي. وتُرجع الاستراتيجية Observable يُصدر قيمة عند اكتمال الـ preloading، أو Observable فارغًا لتخطي الـ preloading:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Injectable">Injectable</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -465,7 +465,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> of</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>تتحقق هذه الاستراتيجية الانتقائية من البيانات الوصفية للمسار لتحديد سلوك التحميل المسبق. ويمكن للمسارات أن تشترك في التحميل المسبق من خلال إعدادها:</p>
+  </div><p>تتحقق هذه الاستراتيجية الانتقائية من الـ metadata الخاص بالـ route لتحديد سلوك الـ preloading. ويمكن للـ routes أن تشترك في الـ preloading من خلال إعدادها:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/Routes">Routes</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/router'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -489,17 +489,17 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
   </div>
   <h3 id="performance-considerations-for-preloading">
-    <a href="#performance-considerations-for-preloading" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اعتبارات الأداء في التحميل المسبق">اعتبارات الأداء في التحميل المسبق</a>
+    <a href="#performance-considerations-for-preloading" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اعتبارات الأداء في الـ preloading">اعتبارات الأداء في الـ preloading</a>
   </h3>
-  <p>يؤثر التحميل المسبق في استخدام الشبكة واستهلاك الذاكرة معًا. فكل وحدة تُحمَّل مسبقًا تستهلك من عرض النطاق الترددي وتزيد من مقدار الذاكرة التي يشغلها التطبيق. وقد يفضّل مستخدمو الأجهزة المحمولة على اتصالات محدودة الاستهلاك أقل قدر من التحميل المسبق، بينما يستطيع مستخدمو أجهزة سطح المكتب على شبكات سريعة تحمّل استراتيجيات تحميل مسبق مكثفة.</p>
-<p>ولتوقيت التحميل المسبق أهميته أيضًا. فالتحميل المسبق الفوري بعد التحميل الأولي قد ينافس موارد حرجة أخرى مثل الصور أو استدعاءات API. ينبغي أن تراعي الاستراتيجيات سلوك التطبيق بعد التحميل وأن تنسّق مع مهام الخلفية الأخرى لتجنب تدهور الأداء.</p>
-<p>كما تؤثر حدود موارد المتصفح في سلوك التحميل المسبق. فالمتصفحات تحدّ من اتصالات HTTP المتزامنة، ولذلك قد يصطف التحميل المسبق المكثف خلف طلبات أخرى. ويمكن لعمال الخدمة (service workers) أن تساعد بتوفير تحكم دقيق في التخزين المؤقت وطلبات الشبكة، بما يكمّل استراتيجية التحميل المسبق.</p>
+  <p>يؤثر الـ preloading في استخدام الشبكة واستهلاك الذاكرة معًا. فكل module يخضع للـ preloading يستهلك من عرض النطاق الترددي وتزيد من مقدار الذاكرة التي يشغلها التطبيق. وقد يفضّل مستخدمو الأجهزة المحمولة على اتصالات محدودة الاستهلاك أقل قدر من الـ preloading، بينما يستطيع مستخدمو أجهزة سطح المكتب على شبكات سريعة تحمّل استراتيجيات preloading مكثفة.</p>
+<p>ولتوقيت الـ preloading أهميته أيضًا. فالـ preloading الفوري بعد التحميل الأولي قد ينافس موارد حرجة أخرى مثل الصور أو استدعاءات الـ API. ينبغي أن تراعي الاستراتيجيات سلوك التطبيق بعد التحميل وأن تنسّق مع مهام الخلفية الأخرى لتجنب تدهور الأداء.</p>
+<p>كما تؤثر حدود موارد المتصفح في سلوك الـ preloading. فالمتصفحات تحدّ من اتصالات HTTP التي تعمل في الوقت نفسه (concurrent)، ولذلك قد يصطف الـ preloading المكثف خلف طلبات (request) أخرى. ويمكن للـ service workers أن تساعد بتوفير تحكم دقيق في الـ caching وطلبات الشبكة، بما يكمّل استراتيجية الـ preloading.</p>
 
   <h2 id="url-handling-strategy">
     <a href="#url-handling-strategy" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استراتيجية معالجة عناوين URL">استراتيجية معالجة عناوين URL</a>
   </h2>
-  <p>تحدد استراتيجيات معالجة عناوين URL العناوين التي يعالجها الموجِّه في Angular وتلك التي يتجاهلها. افتراضيًا، يحاول Angular معالجة كل أحداث التنقل داخل التطبيق، لكن تطبيقات العالم الحقيقي تحتاج غالبًا إلى التعايش مع أنظمة أخرى، أو معالجة روابط خارجية، أو التكامل مع تطبيقات قديمة تدير مساراتها الخاصة.</p>
-<p>يمنحك الصنف <a href="api/router/UrlHandlingStrategy"><code>UrlHandlingStrategy</code></a> التحكم في هذا الحد الفاصل بين المسارات التي يديرها Angular وعناوين URL الخارجية. ويصبح ذلك ضروريًا عند ترحيل التطبيقات إلى Angular تدريجيًا، أو عندما تحتاج تطبيقات Angular إلى مشاركة فضاء عناوين URL مع أطر عمل أخرى.</p>
+  <p>تحدد استراتيجيات معالجة عناوين URL العناوين التي يعالجها الـ router في Angular وتلك التي يتجاهلها. افتراضيًا، يحاول Angular معالجة كل أحداث (event) التنقل داخل التطبيق، لكن تطبيقات العالم الحقيقي تحتاج غالبًا إلى التعايش مع أنظمة أخرى، أو معالجة روابط خارجية، أو التكامل مع تطبيقات قديمة تدير الـ routes الخاصة بها.</p>
+<p>يمنحك الصنف <a href="api/router/UrlHandlingStrategy"><code>UrlHandlingStrategy</code></a> التحكم في هذا الحد الفاصل بين الـ routes التي يديرها Angular وعناوين URL الخارجية. ويصبح ذلك ضروريًا عند الـ migration التدريجي للتطبيقات إلى Angular، أو عندما تحتاج تطبيقات Angular إلى مشاركة فضاء عناوين URL مع أطر عمل (framework) أخرى.</p>
 
   <h3 id="implementing-a-custom-url-handling-strategy">
     <a href="#implementing-a-custom-url-handling-strategy" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تنفيذ استراتيجية مخصصة لمعالجة عناوين URL">تنفيذ استراتيجية مخصصة لمعالجة عناوين URL</a>
@@ -527,12 +527,12 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> newUrlPart;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>تنشئ هذه الاستراتيجية حدودًا واضحة في فضاء عناوين URL. يعالج Angular المسارين <code>/app</code> و<code>/admin</code> ويتجاهل كل ما عداهما. ويعمل هذا النمط جيدًا عند ترحيل التطبيقات القديمة حيث يتحكم Angular في أقسام محددة بينما يحتفظ النظام القديم بالأقسام الأخرى.</p>
+  </div><p>تنشئ هذه الاستراتيجية حدودًا واضحة في فضاء عناوين URL. يعالج Angular المسارين <code>/app</code> و<code>/admin</code> ويتجاهل كل ما عداهما. ويعمل هذا النمط جيدًا عند الـ migration للتطبيقات القديمة حيث يتحكم Angular في أقسام محددة بينما يحتفظ النظام القديم بالأقسام الأخرى.</p>
 
   <h3 id="configuring-a-custom-url-handling-strategy">
     <a href="#configuring-a-custom-url-handling-strategy" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ضبط استراتيجية مخصصة لمعالجة عناوين URL">ضبط استراتيجية مخصصة لمعالجة عناوين URL</a>
   </h3>
-  <p>يمكنك تسجيل استراتيجية مخصصة من خلال نظام حقن التبعيات في Angular:</p>
+  <p>يمكنك تسجيل استراتيجية مخصصة من خلال نظام الـ dependency injection في Angular:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/ApplicationConfig">ApplicationConfig</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -546,16 +546,16 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
   </div>
   <h2 id="custom-route-matchers">
-    <a href="#custom-route-matchers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مطابِقات المسارات المخصصة">مطابِقات المسارات المخصصة</a>
+    <a href="#custom-route-matchers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مطابِقات الـ routes المخصصة">مطابِقات الـ routes المخصصة</a>
   </h2>
-  <p>افتراضيًا، يمرّ الموجِّه في Angular على المسارات بالترتيب الذي عُرِّفت به، محاولًا مطابقة مسار عنوان URL مع نمط المسار في كل منها. وهو يدعم المقاطع الثابتة، والمقاطع ذات المعاملات (<code>:id</code>)، ومحارف البدل (<code>**</code>). يفوز أول مسار يطابق، ويتوقف الموجِّه عن البحث.</p>
-<p>عندما تتطلب التطبيقات منطق مطابقة أكثر تطورًا يعتمد على شروط وقت التشغيل، أو أنماط URL معقدة، أو قواعد مخصصة أخرى، توفّر المطابِقات المخصصة هذه المرونة دون المساس ببساطة المسارات العادية.</p>
-<p>يقيّم الموجِّه المطابِقات المخصصة خلال مرحلة مطابقة المسارات، قبل مطابقة المسار (path). وعندما يُرجع المطابِق مطابقة ناجحة، يمكنه أيضًا استخراج معاملات من عنوان URL، وإتاحتها للمكوّن المفعَّل تمامًا مثل معاملات المسار العادية.</p>
+  <p>افتراضيًا، يمرّ الـ router في Angular على الـ routes بالترتيب الذي عُرِّفت به، محاولًا مطابقة مسار عنوان URL مع نمط المسار في كل منها. وهو يدعم المقاطع الثابتة (static)، والمقاطع ذات المعاملات (<code>:id</code>)، والـ wildcards (<code>**</code>). يفوز أول route يطابق، ويتوقف الـ router عن البحث.</p>
+<p>عندما تتطلب التطبيقات منطق مطابقة أكثر تطورًا يعتمد على شروط وقت التشغيل (runtime)، أو أنماط URL معقدة، أو قواعد مخصصة أخرى، توفّر المطابِقات المخصصة هذه المرونة دون المساس ببساطة الـ routes العادية.</p>
+<p>يقيّم الـ router المطابِقات المخصصة خلال مرحلة مطابقة الـ routes، قبل مطابقة المسار (path). وعندما يُرجع المطابِق مطابقة ناجحة، يمكنه أيضًا استخراج معاملات (parameter) من عنوان URL، وإتاحتها للـ component المفعَّل تمامًا مثل الـ route parameters العادية.</p>
 
   <h3 id="creating-a-custom-matcher">
     <a href="#creating-a-custom-matcher" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء مطابِق مخصص">إنشاء مطابِق مخصص</a>
   </h3>
-  <p>المطابِق المخصص دالة تستقبل مقاطع URL وتُرجع إما نتيجة مطابقة تتضمن المقاطع المستهلكة والمعاملات، وإما null للدلالة على عدم وجود مطابقة. تُنفَّذ دالة المطابِق قبل أن يقيّم Angular خاصية path في المسار:</p>
+  <p>المطابِق المخصص دالة (function) تستقبل مقاطع URL وتُرجع إما نتيجة مطابقة تتضمن المقاطع المستهلكة والمعاملات (parameter)، وإما null للدلالة على عدم وجود مطابقة. تُنفَّذ دالة المطابِق قبل أن يقيّم Angular خاصية (property) path في الـ route:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/Route">Route</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/UrlSegment">UrlSegment</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/UrlSegmentGroup">UrlSegmentGroup</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/UrlMatchResult">UrlMatchResult</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/router'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -578,9 +578,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h3 id="implementing-version-based-routing">
-    <a href="#implementing-version-based-routing" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تنفيذ التوجيه المعتمد على الإصدار">تنفيذ التوجيه المعتمد على الإصدار</a>
+    <a href="#implementing-version-based-routing" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تنفيذ الـ routing المعتمد على الإصدار">تنفيذ الـ routing المعتمد على الإصدار</a>
   </h3>
-  <p>لنفترض موقعًا لتوثيق API يحتاج إلى التوجيه بناءً على أرقام الإصدارات في عنوان URL. قد تختلف بنية المكوّنات أو مجموعة الميزات من إصدار إلى آخر:</p>
+  <p>لنفترض موقعًا لتوثيق الـ API يحتاج إلى الـ routing بناءً على أرقام الإصدارات في عنوان URL. قد تختلف بنية الـ components أو مجموعة الميزات من إصدار إلى آخر:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/Routes">Routes</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/UrlSegment">UrlSegment</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/UrlMatchResult">UrlMatchResult</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/router'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -610,7 +610,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    redirectTo: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'v3/docs'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
-  </div><p>إذا فعّلت <a href="api/router/withComponentInputBinding"><code>withComponentInputBinding</code></a>، يستقبل المكوّن المعاملات المستخرجة من خلال مُدخلات المسار:</p>
+  </div><p>إذا فعّلت <a href="api/router/withComponentInputBinding"><code>withComponentInputBinding</code></a>، يستقبل الـ component المعاملات (parameter) المستخرجة من خلال الـ inputs الخاصة بالـ route:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, input, inject, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/resource">resource</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -651,9 +651,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h3 id="locale-aware-routing">
-    <a href="#locale-aware-routing" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التوجيه المراعي للغة المحلية">التوجيه المراعي للغة المحلية</a>
+    <a href="#locale-aware-routing" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ routing المراعي للغة المحلية">الـ routing المراعي للغة المحلية</a>
   </h3>
-  <p>كثيرًا ما تضمّن التطبيقات الدولية معلومات اللغة المحلية في عناوين URL. يمكن لمطابِق مخصص أن يستخرج رموز اللغات المحلية ويوجّه إلى المكوّنات المناسبة مع إتاحة اللغة المحلية بوصفها معاملًا:</p>
+  <p>كثيرًا ما تضمّن التطبيقات الدولية معلومات اللغة المحلية في عناوين URL. يمكن لمطابِق مخصص أن يستخرج رموز اللغات المحلية ويوجّه إلى الـ components المناسبة مع إتاحة اللغة المحلية بوصفها معاملًا (parameter):</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Supported locales</span></span>
@@ -736,12 +736,12 @@
   <h3 id="performance-considerations-for-custom-matchers">
     <a href="#performance-considerations-for-custom-matchers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اعتبارات الأداء في المطابِقات المخصصة">اعتبارات الأداء في المطابِقات المخصصة</a>
   </h3>
-  <p>تُنفَّذ المطابِقات المخصصة في كل محاولة تنقل إلى أن يُعثر على مطابقة. ونتيجةً لذلك، قد يؤثر منطق المطابقة المعقد في أداء التنقل، خاصةً في التطبيقات ذات المسارات الكثيرة. اجعل المطابِقات مركّزة وفعّالة:</p>
+  <p>تُنفَّذ المطابِقات المخصصة في كل محاولة تنقل إلى أن يُعثر على مطابقة. ونتيجةً لذلك، قد يؤثر منطق المطابقة المعقد في أداء التنقل، خاصةً في التطبيقات ذات الـ routes الكثيرة. اجعل المطابِقات مركّزة وفعّالة:</p>
 
   <ul class="docs-list">
     <li>أرجِع النتيجة مبكرًا عندما تكون المطابقة مستحيلة</li>
-<li>تجنب العمليات المكلفة مثل استدعاءات API أو التعابير النمطية المعقدة</li>
-<li>فكّر في تخزين النتائج مؤقتًا لأنماط URL المتكررة</li>
+<li>تجنب العمليات المكلفة مثل استدعاءات الـ API أو التعابير النمطية المعقدة</li>
+<li>فكّر في الـ caching للنتائج الخاصة بأنماط URL المتكررة</li>
 
   </ul>
-  <p>مع أن المطابِقات المخصصة تحل متطلبات التوجيه المعقدة بأناقة، فإن الإفراط في استخدامها قد يجعل إعداد المسارات أصعب فهمًا وصيانة. احتفظ بالمطابِقات المخصصة للحالات التي تقصر فيها مطابقة المسارات العادية فعلًا.</p>
+  <p>مع أن المطابِقات المخصصة تحل متطلبات الـ routing المعقدة بأناقة، فإن الإفراط في استخدامها قد يجعل إعداد الـ routes أصعب فهمًا وصيانة. احتفظ بالمطابِقات المخصصة للحالات التي تقصر فيها مطابقة المسارات العادية فعلًا.</p>

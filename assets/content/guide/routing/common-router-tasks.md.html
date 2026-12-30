@@ -4,22 +4,22 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">مهام توجيه شائعة أخرى</h1>
+    <h1 tabindex="-1">مهام الـ routing الشائعة الأخرى</h1>
   </div>
     </header>
-    <p>يتناول هذا الدليل بعض المهام الشائعة الأخرى المرتبطة باستخدام الموجِّه (Router) في Angular داخل تطبيقك.</p>
+    <p>يتناول هذا الدليل بعض المهام الشائعة الأخرى المرتبطة باستخدام الـ router في Angular داخل تطبيقك.</p>
 
   <h2 id="getting-route-information">
-    <a href="#getting-route-information" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الحصول على معلومات المسار">الحصول على معلومات المسار</a>
+    <a href="#getting-route-information" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الحصول على معلومات الـ route">الحصول على معلومات الـ route</a>
   </h2>
-  <p>كثيرًا ما تريد تمرير معلومات من مكوّن (component) إلى آخر أثناء تنقل المستخدم في تطبيقك.
+  <p>كثيرًا ما تريد تمرير معلومات من component إلى آخر أثناء تنقل المستخدم في تطبيقك.
 فمثلًا، لنفترض تطبيقًا يعرض قائمة تسوّق بمواد البقالة.
 لكل عنصر في القائمة <code>id</code> فريد.
-ولتعديل عنصر، ينقر المستخدمون على زر التعديل، فيفتح المكوّن <code>EditGroceryItem</code>.
-وتريد من ذلك المكوّن أن يسترجع <code>id</code> الخاص بمادة البقالة حتى يتمكن من عرض المعلومات الصحيحة للمستخدم.</p>
-<p>استخدم مسارًا (route) لتمرير هذا النوع من المعلومات إلى مكوّنات تطبيقك.
+ولتعديل عنصر، ينقر المستخدمون على زر التعديل، فيفتح الـ component <code>EditGroceryItem</code>.
+وتريد من ذلك الـ component أن يسترجع <code>id</code> الخاص بمادة البقالة حتى يتمكن من عرض المعلومات الصحيحة للمستخدم.</p>
+<p>استخدم الـ route لتمرير هذا النوع من المعلومات إلى الـ components في تطبيقك.
 ولفعل ذلك، استخدم ميزة <a href="api/router/withComponentInputBinding"><code>withComponentInputBinding</code></a> مع <a href="api/router/provideRouter"><code>provideRouter</code></a> أو الخيار <code>bindToComponentInputs</code> في <a href="api/router/RouterModule#forRoot"><code>RouterModule.forRoot</code></a>.</p>
-<p>للحصول على معلومات من مسار:</p>
+<p>للحصول على معلومات من الـ route:</p>
 
     <ol class="docs-steps">
       
@@ -41,10 +41,10 @@
       <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="add-an-input-to-the-component">
-    <a href="#add-an-input-to-the-component" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أضف input إلى المكوّن">أضف <code>input</code> إلى المكوّن</a>
+    <a href="#add-an-input-to-the-component" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أضف input إلى الـ component">أضف <code>input</code> إلى الـ component</a>
   </h3>
   
-      <p>حدّث المكوّن ليحتوي على خاصية <a href="api/core/input"><code>input()</code></a> يطابق اسمها اسم المعامل.</p>
+      <p>حدّث الـ component ليحتوي على خاصية <a href="api/core/input"><code>input()</code></a> يطابق اسمها اسم المعامل (parameter).</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">id </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> input.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;();</span></span>
@@ -59,10 +59,10 @@
     <a href="#optional-use-a-default-value" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اختياري: استخدم قيمة افتراضية">اختياري: استخدم قيمة افتراضية</a>
   </h3>
   
-      <p>يسند الموجِّه القيم إلى جميع المُدخلات (inputs) استنادًا إلى المسار الحالي عند تفعيل <a href="api/router/withComponentInputBinding"><code>withComponentInputBinding</code></a>.
-ويسند الموجِّه القيمة <code>undefined</code> إذا لم تطابق أي بيانات في المسار مفتاح المُدخل، كأن يكون معامل استعلام (query parameter) اختياري مفقودًا.
-ينبغي أن تضمّن <code>undefined</code> في نوع <code>input</code> عندما يُحتمل ألا يطابق المسار مُدخلًا ما.</p>
-<p>وفّر قيمة افتراضية إما باستخدام الخيار <code>transform</code> على المُدخل أو بإدارة حالة محلية باستخدام <a href="api/core/linkedSignal"><code>linkedSignal</code></a>.</p>
+      <p>يسند الـ router القيم إلى جميع الـ inputs استنادًا إلى الـ route الحالي عند تفعيل <a href="api/router/withComponentInputBinding"><code>withComponentInputBinding</code></a>.
+ويسند الـ router القيمة <code>undefined</code> إذا لم تطابق أي بيانات في الـ route مفتاح الـ input، كأن يغيب أحد الـ query parameters الاختيارية.
+ينبغي أن تضمّن <code>undefined</code> في نوع <code>input</code> عندما يُحتمل ألا يطابق الـ route أحد الـ inputs.</p>
+<p>وفّر قيمة افتراضية إما باستخدام الخيار <code>transform</code> على الـ input أو بإدارة حالة محلية (local state) باستخدام <a href="api/core/linkedSignal"><code>linkedSignal</code></a>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">id </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> input.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -77,40 +77,40 @@
     </ol>
     
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> يمكنك ربط جميع بيانات المسار المكوّنة من أزواج مفتاح وقيمة بمُدخلات المكوّن: موارد المسار، وبيانات المسار الثابتة أو المحلولة، ومعاملات المسار، ومعاملات المصفوفة (matrix parameters)، ومعاملات الاستعلام.</p>
+        <p><strong>ملاحظة:</strong> يمكنك ربط جميع بيانات الـ route المكوّنة من أزواج مفتاح وقيمة بالـ inputs الخاصة بالـ component: الـ route resources، وبيانات الـ route الثابتة (static) أو المحلولة، والـ path parameters، والـ matrix parameters، والـ query parameters.</p>
       </div>
       
   <h3 id="input-binding-priority">
-    <a href="#input-binding-priority" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أولوية ربط المُدخلات">أولوية ربط المُدخلات</a>
+    <a href="#input-binding-priority" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أولوية الـ input binding">أولوية الـ input binding</a>
   </h3>
-  <p>عندما تعرّف عدة مصادر في المسار مفاتيح متطابقة، يحلّ الموجِّه التعارضات وفق ترتيب الأولوية التالي (من الأعلى إلى الأدنى):</p>
+  <p>عندما تعرّف عدة مصادر في الـ route مفاتيح متطابقة، يحلّ الـ router التعارضات وفق ترتيب الأولوية التالي (من الأعلى إلى الأدنى):</p>
 
     <ol class="docs-ordered-list">
-      <li><strong>موارد المسار</strong>: القيم المعرَّفة في خريطة <code>resources</code> الخاصة بالمسار. تربط الموارد الحاجبة قيمتها المستخرجة (<code>resource.value()</code>)، أما الموارد غير الحاجبة فتربط نسخة (instance) <a href="api/core/Resource"><code>Resource</code></a>.</li>
-<li><strong>بيانات المسار والمحلِّلات (resolvers)</strong>: البيانات الثابتة المعرَّفة في <code>data</code> أو القيم المحلولة عبر <code>resolve</code>.</li>
-<li><strong>معاملات المسار ومعاملات المصفوفة</strong>: معاملات من مسار عنوان URL (مثل <code>:id</code>) ومعاملات المصفوفة.</li>
-<li><strong>معاملات الاستعلام</strong>: معاملات من سلسلة الاستعلام (مثل <code>?id=123</code>).</li>
+      <li><strong>الـ route resources</strong>: القيم المعرَّفة في خريطة <code>resources</code> الخاصة بالـ route. تربط الـ resources الحاجبة قيمتها المستخرجة (<code>resource.value()</code>)، أما الـ resources غير الحاجبة فتربط نسخة <a href="api/core/Resource"><code>Resource</code></a>.</li>
+<li><strong>بيانات الـ route والـ resolvers</strong>: البيانات الثابتة (static) المعرَّفة في <code>data</code> أو القيم المحلولة عبر <code>resolve</code>.</li>
+<li><strong>الـ path parameters والـ matrix parameters</strong>: معاملات (parameter) من مسار عنوان URL (مثل <code>:id</code>) والـ matrix parameters.</li>
+<li><strong>الـ query parameters</strong>: معاملات من سلسلة الاستعلام (مثل <code>?id=123</code>).</li>
 
     </ol>
-    <p>فمثلًا، إذا كان لمسار معامل مسار <code>:id</code> ومعامل استعلام <code>?id=...</code> معًا، فإن قيمة معامل المسار هي التي تُربط بمُدخل المكوّن <code>id</code>. وإذا عرّف المسار أيضًا موردًا باسم <code>id</code>، فتكون لقيمة المورد الأولوية على كليهما.</p>
+    <p>فمثلًا، إذا كان لـ route كلٌّ من الـ path parameter <code>:id</code> والـ query parameter <code>?id=...</code> معًا، فإن قيمة الـ path parameter هي التي تُربط بالـ input <code>id</code> الخاص بالـ component. وإذا عرّف الـ route أيضًا resource باسم <code>id</code>، فتكون لقيمة الـ resource الأولوية على كليهما.</p>
 
   <h3 id="disable-query-parameter-binding">
-    <a href="#disable-query-parameter-binding" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعطيل ربط معاملات الاستعلام">تعطيل ربط معاملات الاستعلام</a>
+    <a href="#disable-query-parameter-binding" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعطيل الـ query parameter binding">تعطيل الـ query parameter binding</a>
   </h3>
-  <p>استخدم <a href="api/router/ComponentInputBindingOptions"><code>ComponentInputBindingOptions</code></a> لتعطيل ربط معاملات الاستعلام إذا كنت تدير معاملات الاستعلام بشكل منفصل:</p>
+  <p>استخدم <a href="api/router/ComponentInputBindingOptions"><code>ComponentInputBindingOptions</code></a> لتعطيل الـ query parameter binding إذا كنت تدير الـ query parameters بشكل منفصل:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/provideRouter">provideRouter</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(appRoutes, </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/withComponentInputBinding">withComponentInputBinding</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({queryParams: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}));</span></span></code></pre>
   </div>
   <h3 id="configure-behavior-for-inputs-not-available-in-router-data">
-    <a href="#configure-behavior-for-inputs-not-available-in-router-data" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعداد السلوك للمُدخلات غير المتوفرة في بيانات الموجِّه">إعداد السلوك للمُدخلات غير المتوفرة في بيانات الموجِّه</a>
+    <a href="#configure-behavior-for-inputs-not-available-in-router-data" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعداد السلوك للـ inputs غير المتوفرة في بيانات الـ router">إعداد السلوك للـ inputs غير المتوفرة في بيانات الـ router</a>
   </h3>
-  <p>افتراضيًا، يضبط الموجِّه المُدخل على <code>undefined</code> إذا لم يكن متوفرًا في بيانات الموجِّه أثناء التنقل. ويضمن ذلك عدم الاحتفاظ ببيانات قديمة.</p>
-<p>إذا أردت تجنّب ضبط <code>undefined</code> للمُدخلات التي <em>لم</em> تتوفر قط في بيانات الموجِّه لنسخة المكوّن النشطة، فيمكنك ضبط الخيار <code>unmatchedInputBehavior</code> على <code>&#39;undefinedIfStale&#39;</code>:</p>
+  <p>افتراضيًا، يضبط الـ router الـ input على <code>undefined</code> إذا لم يكن متوفرًا في بيانات الـ router أثناء التنقل. ويضمن ذلك عدم الاحتفاظ ببيانات قديمة.</p>
+<p>إذا أردت تجنّب ضبط <code>undefined</code> للـ inputs التي <em>لم</em> تتوفر قط في بيانات الـ router لنسخة الـ component النشطة، فيمكنك ضبط الخيار <code>unmatchedInputBehavior</code> على <code>&#39;undefinedIfStale&#39;</code>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/provideRouter">provideRouter</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(appRoutes, </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/withComponentInputBinding">withComponentInputBinding</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({unmatchedInputBehavior: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'undefinedIfStale'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}));</span></span></code></pre>
-  </div><p>عندما تجمع بين <code>unmatchedInputBehavior: &#39;undefinedIfStale&#39;</code> و<code>queryParams: false</code>، تحتفظ المُدخلات بقيمها الأولية ما لم يوفّرها الموجِّه صراحةً. والاستثناء هو معاملات المصفوفة: فإذا قُدّم معامل مصفوفة في تنقل ثم أُزيل في تنقل لاحق، فسيضبط الموجِّه المُدخل على <code>undefined</code> لتجنّب الاحتفاظ ببيانات قديمة.</p>
+  </div><p>عندما تجمع بين <code>unmatchedInputBehavior: &#39;undefinedIfStale&#39;</code> و<code>queryParams: false</code>، تحتفظ الـ inputs بقيمها الأولية ما لم يوفّرها الـ router صراحةً. والاستثناء هو الـ matrix parameters: فإذا قُدّم matrix parameter في تنقل ثم أُزيل في تنقل لاحق، فسيضبط الـ router الـ input على <code>undefined</code> لتجنّب الاحتفاظ ببيانات قديمة.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/provideRouter">provideRouter</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
@@ -122,19 +122,19 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
   </div>
   <h3 id="inherit-parent-route-data">
-    <a href="#inherit-parent-route-data" class="docs-anchor" tabindex="-1" aria-label="رابط إلى وراثة بيانات المسار الأب">وراثة بيانات المسار الأب</a>
+    <a href="#inherit-parent-route-data" class="docs-anchor" tabindex="-1" aria-label="رابط إلى وراثة بيانات الـ route الأب">وراثة بيانات الـ route الأب</a>
   </h3>
-  <p>افتراضيًا، ترث المسارات الفرعية المعاملات والبيانات من المسارات الأب (وهو ما يكافئ <code>paramsInheritanceStrategy: &#39;always&#39;</code>). ويعني ذلك أنه يمكنك الوصول إلى معلومات المسار الأب مباشرةً في المكوّنات الفرعية.</p>
-<p>إذا احتجت إلى استعادة السلوك القديم الذي كانت فيه المعاملات تُورَث من المسارات ذات مسار URL الفارغ فقط، فيمكنك ضبط <code>paramsInheritanceStrategy</code> على <code>&#39;emptyOnly&#39;</code>:</p>
+  <p>افتراضيًا، ترث الـ routes الأبناء (child) المعاملات (parameter) والبيانات من الـ routes الأب (parent) (وهو ما يكافئ <code>paramsInheritanceStrategy: &#39;always&#39;</code>). ويعني ذلك أنه يمكنك الوصول إلى معلومات الـ route الأب مباشرةً في الـ components الأبناء.</p>
+<p>إذا احتجت إلى استعادة السلوك القديم الذي كانت فيه المعاملات تُورَث من الـ routes ذات مسار URL الفارغ فقط، فيمكنك ضبط <code>paramsInheritanceStrategy</code> على <code>&#39;emptyOnly&#39;</code>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/provideRouter">provideRouter</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(routes, </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/withRouterConfig">withRouterConfig</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({paramsInheritanceStrategy: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'emptyOnly'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}));</span></span></code></pre>
-  </div><p>راجع <a href="guide/routing/customizing-route-behavior#router-configuration-options">خيارات إعداد الموجِّه</a> للتفاصيل حول الإعدادات الأخرى المتاحة.</p>
+  </div><p>راجع <a href="guide/routing/customizing-route-behavior#router-configuration-options">خيارات إعداد الـ router</a> للتفاصيل حول الإعدادات الأخرى المتاحة.</p>
 
   <h2 id="displaying-a-404-page">
     <a href="#displaying-a-404-page" class="docs-anchor" tabindex="-1" aria-label="رابط إلى عرض صفحة 404">عرض صفحة 404</a>
   </h2>
-  <p>لعرض صفحة 404، أعدّ <a href="guide/routing/define-routes#wildcards">مسار محرف البدل</a> (wildcard route) مع ضبط الخاصية <code>component</code> على المكوّن الذي تريد استخدامه لصفحة 404 كما يلي:</p>
+  <p>لعرض صفحة 404، أعدّ <a href="guide/routing/define-routes#wildcards">الـ wildcard route</a> مع ضبط الخاصية <code>component</code> على الـ component الذي تريد استخدامه لصفحة 404 كما يلي:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> routes</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/Routes">Routes</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [</span></span>
@@ -142,65 +142,65 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'second-component'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, component: Second},</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {path: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'**'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, component: PageNotFound}, </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Wildcard route for a 404 page</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
-  </div><p>المسار الأخير ذو <code>path</code> بقيمة <code>**</code> هو مسار محرف البدل.
-يختار الموجِّه هذا المسار إذا لم يطابق عنوان URL المطلوب أيًّا من المسارات السابقة في القائمة، ويرسل المستخدم إلى <code>PageNotFound</code>.</p>
+  </div><p>الـ route الأخير ذو <code>path</code> بقيمة <code>**</code> هو الـ wildcard route.
+يختار الـ router هذا الـ route إذا لم يطابق عنوان URL المطلوب أيًّا من المسارات السابقة في القائمة، ويرسل المستخدم إلى <code>PageNotFound</code>.</p>
 
   <h2 id="link-parameters-array">
     <a href="#link-parameters-array" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مصفوفة معاملات الرابط">مصفوفة معاملات الرابط</a>
   </h2>
-  <p>تحتوي مصفوفة معاملات الرابط (link parameters array) على العناصر التالية للتنقل عبر الموجِّه:</p>
+  <p>تحتوي مصفوفة معاملات الرابط (link parameters array) على العناصر التالية للتنقل عبر الـ router:</p>
 
   <ul class="docs-list">
-    <li>مسار URL (path) الخاص بالمسار المؤدي إلى مكوّن الوجهة</li>
-<li>معاملات المسار الإلزامية والاختيارية التي تدخل في عنوان URL للمسار</li>
+    <li>مسار URL (path) الخاص بالـ route المؤدي إلى الـ component الوجهة</li>
+<li>الـ route parameters الإلزامية والاختيارية التي تدخل في عنوان URL الخاص بالـ route</li>
 
   </ul>
-  <p>اربط الموجّه (directive) <a href="api/router/RouterLink"><code>RouterLink</code></a> بمثل هذه المصفوفة هكذا:</p>
+  <p>اربط الـ directive <a href="api/router/RouterLink"><code>RouterLink</code></a> بمثل هذه المصفوفة هكذا:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/RouterLink">routerLink</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"['/heroes']"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Heroes&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>فيما يلي مصفوفة من عنصرين عند تحديد معامل مسار:</p>
+  </div><p>فيما يلي مصفوفة من عنصرين (element) عند تحديد route parameter:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/RouterLink">routerLink</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"['/hero', hero.id]"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">span</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"badge"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;{{ hero.id }}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">span</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &gt;{{ hero.name }}</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>وفّر معاملات المسار الاختيارية في كائن، كما في <code>{ foo: &#39;foo&#39; }</code>:</p>
+  </div><p>وفّر الـ route parameters الاختيارية في كائن (object)، كما في <code>{ foo: &#39;foo&#39; }</code>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/RouterLink">routerLink</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"['/crisis-center', {foo: 'foo'}]"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Crisis Center&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>تمرّر هذه الصياغة معاملات المصفوفة، وهي معاملات اختيارية ترتبط بمقطع محدد من عنوان URL. اعرف المزيد عن <a href="guide/routing/read-route-state#matrix-parameters">معاملات المصفوفة</a>.</p>
-<p>تغطي هذه الأمثلة الثلاثة احتياجات تطبيق له مستوى توجيه واحد.
-لكن مع موجِّه فرعي، كما في مركز الأزمات، تنشأ إمكانيات جديدة لمصفوفة الرابط.</p>
-<p>يعتمد مثال <a href="api/router/RouterLink"><code>RouterLink</code></a> المبسّط التالي على مسار فرعي افتراضي محدد لمركز الأزمات.</p>
+  </div><p>تمرّر هذه الصياغة (syntax) الـ matrix parameters، وهي معاملات اختيارية ترتبط بمقطع محدد من عنوان URL. اعرف المزيد عن <a href="guide/routing/read-route-state#matrix-parameters">الـ matrix parameters</a>.</p>
+<p>تغطي هذه الأمثلة الثلاثة احتياجات تطبيق له مستوى واحد من الـ routing.
+لكن مع الـ router الابن (child)، كما في مركز الأزمات، تنشأ إمكانيات جديدة لمصفوفة الرابط.</p>
+<p>يعتمد مثال <a href="api/router/RouterLink"><code>RouterLink</code></a> المبسّط التالي على route ابن افتراضي محدد لمركز الأزمات.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/RouterLink">routerLink</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"['/crisis-center']"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Crisis Center&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div><p>راجع ما يلي:</p>
 
   <ul class="docs-list">
-    <li>يحدد العنصر الأول في المصفوفة المسار الأب (<code>/crisis-center</code>)</li>
-<li>لا توجد معاملات لهذا المسار الأب</li>
-<li>لا يوجد مسار فرعي افتراضي، لذا تحتاج إلى اختيار واحد</li>
+    <li>يحدد العنصر الأول في المصفوفة الـ route الأب (parent) (<code>/crisis-center</code>)</li>
+<li>لا توجد معاملات لهذا الـ route الأب</li>
+<li>لا يوجد route ابن افتراضي، لذا تحتاج إلى اختيار واحد</li>
 <li>أنت تنتقل إلى <code>CrisisList</code> الذي مساره <code>/</code>، لكنك لا تحتاج إلى إضافة الشرطة المائلة صراحةً</li>
 
   </ul>
-  <p>انظر إلى رابط الموجِّه التالي الذي ينتقل من جذر التطبيق وصولًا إلى أزمة التنين:</p>
+  <p>انظر إلى رابط الـ router التالي الذي ينتقل من الـ root في التطبيق وصولًا إلى أزمة التنين:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/RouterLink">routerLink</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"['/crisis-center', 1]"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Dragon Crisis&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div>
   <ul class="docs-list">
-    <li>يحدد العنصر الأول في المصفوفة المسار الأب (<code>/crisis-center</code>)</li>
-<li>لا توجد معاملات لهذا المسار الأب</li>
-<li>يحدد العنصر الثاني تفاصيل المسار الفرعي الخاصة بأزمة معينة (<code>/:id</code>)</li>
-<li>يتطلب مسار التفاصيل الفرعي معامل المسار <code>id</code></li>
+    <li>يحدد العنصر الأول في المصفوفة الـ route الأب (<code>/crisis-center</code>)</li>
+<li>لا توجد معاملات لهذا الـ route الأب</li>
+<li>يحدد العنصر الثاني تفاصيل الـ route الابن الخاصة بأزمة معينة (<code>/:id</code>)</li>
+<li>يتطلب الـ route الابن الخاص بالتفاصيل الـ route parameter <code>id</code></li>
 <li>أضفت <code>id</code> الخاص بأزمة التنين بوصفه العنصر الثاني في المصفوفة (<code>1</code>)</li>
 <li>المسار الناتج هو <code>/crisis-center/1</code></li>
 
   </ul>
-  <p>يمكنك أيضًا إعادة تعريف قالب <code>App</code> ليقتصر على مسارات مركز الأزمات:</p>
+  <p>يمكنك أيضًا إعادة تعريف الـ template الخاص بـ <code>App</code> ليقتصر على الـ routes الخاصة بمركز الأزمات:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -215,32 +215,32 @@
 <span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  `</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> App</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
-  </div><p>خلاصة القول، يمكنك كتابة تطبيقات ذات مستوى توجيه واحد أو مستويين أو أكثر.
-تمنحك مصفوفة معاملات الرابط المرونة لتمثيل أي عمق توجيه وأي تسلسل صحيح من مقاطع المسارات، ومعاملات الموجِّه (الإلزامية)، وكائنات معاملات المسار (الاختيارية).</p>
+  </div><p>خلاصة القول، يمكنك كتابة تطبيقات ذات مستوى واحد أو مستويين أو أكثر من الـ routing.
+تمنحك مصفوفة معاملات الرابط المرونة لتمثيل أي عمق للـ routing وأي تسلسل صحيح من مقاطع المسارات، والـ router parameters (الإلزامية)، وكائنات الـ route parameters (الاختيارية).</p>
 
   <h2 id="locationstrategy-and-browser-url-styles">
     <a href="#locationstrategy-and-browser-url-styles" class="docs-anchor" tabindex="-1" aria-label="رابط إلى LocationStrategy وأنماط عناوين URL في المتصفح"><code>LocationStrategy</code> وأنماط عناوين URL في المتصفح</a>
   </h2>
-  <p>عندما ينتقل الموجِّه إلى عرض (view) مكوّن جديد، يحدّث موقع المتصفح وسجلّه بعنوان URL لذلك العرض.</p>
-<p>تدعم متصفحات HTML5 الحديثة <a href="https://developer.mozilla.org/docs/Web/API/History_API/Working_with_the_History_API#adding_and_modifying_history_entries" title="HTML5 browser history push-state" target="_blank">history.pushState</a>، وهي تقنية تغيّر موقع المتصفح وسجلّه دون إطلاق طلب صفحة من الخادم.
-يستطيع الموجِّه تكوين عنوان URL «طبيعي» لا يمكن تمييزه عن عنوان كان سيتطلب تحميل صفحة.</p>
+  <p>عندما ينتقل الـ router إلى الـ view الخاص بـ component جديد، يحدّث موقع المتصفح وسجلّه بعنوان URL لذلك الـ view.</p>
+<p>تدعم متصفحات HTML5 الحديثة <a href="https://developer.mozilla.org/docs/Web/API/History_API/Working_with_the_History_API#adding_and_modifying_history_entries" title="HTML5 browser history push-state" target="_blank">history.pushState</a>، وهي تقنية تغيّر موقع المتصفح وسجلّه دون إطلاق طلب (request) صفحة من الخادم (server).
+يستطيع الـ router تكوين عنوان URL «طبيعي» لا يمكن تمييزه عن عنوان كان سيتطلب تحميل صفحة.</p>
 <p>إليك عنوان URL لمركز الأزمات بأسلوب «HTML5 pushState»:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>localhost:3002/crisis-center</span></span></code></pre>
   </div><p>ترسل المتصفحات الأقدم طلبات صفحات إلى الخادم عند تغيّر عنوان URL الحالي، ما لم يحدث التغيير بعد "#" (ويُسمى "hash").
-ويمكن للموجِّهات الاستفادة من هذا الاستثناء بتكوين عناوين URL للمسارات داخل التطبيق باستخدام علامات hash.
+ويمكن للـ routers الاستفادة من هذا الاستثناء بتكوين عناوين URL للـ routes داخل التطبيق باستخدام علامات hash.
 إليك «عنوان hash» يوجّه إلى مركز الأزمات.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>localhost:3002/src/#/crisis-center</span></span></code></pre>
-  </div><p>يدعم الموجِّه كلا الأسلوبين عبر مزوّدَين (providers) من نوع <a href="api/common/LocationStrategy"><code>LocationStrategy</code></a>:</p>
+  </div><p>يدعم الـ router كلا الأسلوبين عبر اثنين من الـ providers من نوع <a href="api/common/LocationStrategy"><code>LocationStrategy</code></a>:</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
       <thead>
         <tr>
-<th align="left">المزوّدون</th>
+<th align="left">الـ providers</th>
 <th align="left">التفاصيل</th>
 </tr>
 
@@ -259,9 +259,9 @@
     </table>
   </div>
   <p>تضبط الدالة <a href="api/router/RouterModule#forRoot"><code>RouterModule.forRoot()</code></a> <a href="api/common/LocationStrategy"><code>LocationStrategy</code></a> على <a href="api/common/PathLocationStrategy"><code>PathLocationStrategy</code></a>، مما يجعلها الاستراتيجية الافتراضية.
-ولديك أيضًا خيار التبديل إلى <a href="api/common/HashLocationStrategy"><code>HashLocationStrategy</code></a> عبر تجاوز (override) أثناء عملية الإقلاع.</p>
+ولديك أيضًا خيار التبديل إلى <a href="api/common/HashLocationStrategy"><code>HashLocationStrategy</code></a> عبر تجاوز أثناء عملية الـ bootstrap.</p>
 
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>مفيد:</strong> لمزيد من المعلومات عن المزوّدات وعملية الإقلاع، راجع <a href="guide/di/defining-dependency-providers">حقن التبعيات</a>.</p>
+        <p><strong>مفيد:</strong> لمزيد من المعلومات عن الـ providers وعملية الـ bootstrap، راجع <a href="guide/di/defining-dependency-providers">الـ dependency injection</a>.</p>
       </div>
       

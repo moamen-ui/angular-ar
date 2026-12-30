@@ -4,52 +4,52 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">حركات الانتقال بين المسارات</h1>
+    <h1 tabindex="-1">الرسوم المتحركة للانتقال بين الـ routes</h1>
   </div>
     </header>
-    <p>تحسّن حركات الانتقال بين المسارات (route transition animations) تجربة المستخدم بتوفير انتقالات بصرية سلسة عند التنقل بين العروض (views) المختلفة في تطبيق Angular. ويتضمن <a href="guide/routing">موجِّه Angular (Router)</a> دعمًا مضمنًا لواجهة View Transitions API الخاصة بالمتصفح، مما يتيح حركات سلسة بين تغيرات المسارات في المتصفحات التي تدعمها.</p>
+    <p>تحسّن الرسوم المتحركة للانتقال بين الـ routes تجربة المستخدم بتوفير انتقالات بصرية سلسة عند التنقل بين الـ views المختلفة في تطبيق Angular. ويتضمن <a href="guide/routing">Angular Router</a> دعمًا مضمنًا لـ View Transitions API الخاص بالمتصفح، مما يتيح رسومًا متحركة سلسة بين تغيرات الـ routes في المتصفحات التي تدعمها.</p>
 
   <h2 id="how-view-transitions-work">
-    <a href="#how-view-transitions-work" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كيف تعمل View Transitions">كيف تعمل View Transitions</a>
+    <a href="#how-view-transitions-work" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كيف تعمل الـ view transitions">كيف تعمل الـ view transitions</a>
   </h2>
-  <p>تستخدم انتقالات العرض (view transitions) واجهة <a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/startViewTransition" target="_blank"><code>document.startViewTransition</code> API</a> الأصلية في المتصفح لإنشاء حركات سلسة بين الحالات المختلفة لتطبيقك. وتعمل الواجهة على النحو التالي:</p>
+  <p>تستخدم الـ view transitions <a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/startViewTransition" target="_blank"><code>document.startViewTransition</code> API</a> الأصلي في المتصفح لإنشاء رسوم متحركة سلسة بين الحالات (state) المختلفة لتطبيقك. ويعمل الـ API على النحو التالي:</p>
 
     <ol class="docs-ordered-list">
       <li><strong>التقاط الحالة الحالية</strong> - يأخذ المتصفح لقطة شاشة للصفحة الحالية</li>
-<li><strong>تنفيذ تحديث DOM</strong> - تعمل دالة رد النداء (callback) الخاصة بك لتحديث DOM</li>
+<li><strong>تنفيذ تحديث DOM</strong> - يعمل الـ callback لتحديث الـ DOM</li>
 <li><strong>التقاط الحالة الجديدة</strong> - يلتقط المتصفح حالة الصفحة بعد التحديث</li>
 <li><strong>تشغيل الانتقال</strong> - يحرّك المتصفح الانتقال بين الحالتين القديمة والجديدة</li>
 
     </ol>
-    <p>فيما يلي البنية الأساسية لواجهة <code>startViewTransition</code>:</p>
+    <p>فيما يلي البنية الأساسية للـ API <code>startViewTransition</code>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">document.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">startViewTransition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">async</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  await</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> updateTheDOMSomehow</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>لمزيد من التفاصيل حول واجهة المتصفح، اطّلع على <a href="https://developer.chrome.com/docs/web-platform/view-transitions" target="_blank">الشرح من Chrome</a>.</p>
+  </div><p>لمزيد من التفاصيل حول الـ API الخاص بالمتصفح، اطّلع على <a href="https://developer.chrome.com/docs/web-platform/view-transitions" target="_blank">الشرح من Chrome</a>.</p>
 
   <h2 id="how-the-router-uses-view-transitions">
-    <a href="#how-the-router-uses-view-transitions" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كيف يستخدم الموجِّه انتقالات العرض">كيف يستخدم الموجِّه انتقالات العرض</a>
+    <a href="#how-the-router-uses-view-transitions" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كيف يستخدم الـ Router الـ view transitions">كيف يستخدم الـ Router الـ view transitions</a>
   </h2>
-  <p>يدمج موجِّه Angular انتقالات العرض في دورة حياة التنقل لإنشاء تغيرات سلسة بين المسارات. وأثناء التنقل يقوم الموجِّه بما يلي:</p>
+  <p>يدمج Angular Router الـ view transitions في دورة الحياة (lifecycle) الخاصة بالتنقل لإنشاء تغيرات سلسة بين الـ routes. وأثناء التنقل يقوم الـ Router بما يلي:</p>
 
     <ol class="docs-ordered-list">
-      <li><strong>يُتم التحضير للتنقل</strong> - تُنفَّذ مطابقة المسارات و<a href="guide/routing/loading-strategies#lazily-loaded-components-and-routes">التحميل الكسول</a> و<a href="guide/routing/route-guards">الحرّاس</a> و<a href="guide/routing/data-fetching-with-resources">الموارد</a> و<a href="guide/routing/data-resolvers">المحلِّلات</a></li>
-<li><strong>يبدأ انتقال العرض</strong> - يستدعي الموجِّه <code>startViewTransition</code> عندما تصبح المسارات جاهزة للتفعيل</li>
-<li><strong>يحدّث DOM</strong> - يفعّل الموجِّه المسارات الجديدة ويلغي تفعيل القديمة داخل دالة رد النداء الخاصة بالانتقال</li>
+      <li><strong>يُتم التحضير للتنقل</strong> - تُنفَّذ مطابقة الـ routes و<a href="guide/routing/loading-strategies#lazily-loaded-components-and-routes">الـ lazy loading</a> و<a href="guide/routing/route-guards">الـ guards</a> و<a href="guide/routing/data-fetching-with-resources">الـ resources</a> و<a href="guide/routing/data-resolvers">الـ resolvers</a></li>
+<li><strong>يبدأ الـ view transition</strong> - يستدعي الـ Router <code>startViewTransition</code> عندما تصبح الـ routes جاهزة للتفعيل</li>
+<li><strong>يحدّث الـ DOM</strong> - يفعّل الـ Router الـ routes الجديدة ويلغي تفعيل القديمة داخل الـ callback الخاص بالانتقال</li>
 <li><strong>يُنهي الانتقال</strong> - يُحَل الكائن <code>Promise</code> الخاص بالانتقال عندما يُتم Angular العرض</li>
 
     </ol>
-    <p>يعمل دمج انتقالات العرض في الموجِّه بوصفه <a href="https://developer.mozilla.org/en-US/docs/Glossary/Progressive_Enhancement" target="_blank">تحسينًا تدريجيًا</a> (progressive enhancement). فعندما لا تدعم المتصفحات واجهة View Transitions API، يجري الموجِّه تحديثات DOM المعتادة دون حركة، مما يضمن عمل تطبيقك في جميع المتصفحات.</p>
+    <p>يعمل دمج الـ view transitions في الـ Router بوصفه <a href="https://developer.mozilla.org/en-US/docs/Glossary/Progressive_Enhancement" target="_blank">تحسينًا تدريجيًا</a> (progressive enhancement). فعندما لا تدعم المتصفحات View Transitions API، يجري الـ Router تحديثات DOM المعتادة دون رسوم متحركة، مما يضمن عمل تطبيقك في جميع المتصفحات.</p>
 
   <h2 id="enabling-view-transitions-in-the-router">
-    <a href="#enabling-view-transitions-in-the-router" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تفعيل View Transitions في الموجِّه">تفعيل View Transitions في الموجِّه</a>
+    <a href="#enabling-view-transitions-in-the-router" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تفعيل الـ view transitions في الـ Router">تفعيل الـ view transitions في الـ Router</a>
   </h2>
-  <p>فعّل انتقالات العرض بإضافة الميزة <a href="api/router/withViewTransitions"><code>withViewTransitions</code></a> إلى <a href="guide/routing/define-routes#adding-the-router-to-your-application">إعداد الموجِّه</a>. ويدعم Angular طريقتي الإقلاع المستقلة (standalone) والمعتمدة على NgModule:</p>
+  <p>فعّل الـ view transitions بإضافة الميزة <a href="api/router/withViewTransitions"><code>withViewTransitions</code></a> إلى <a href="guide/routing/define-routes#adding-the-router-to-your-application">إعداد الـ Router</a>. ويدعم Angular طريقتي الـ bootstrap من نوع standalone ومن نوع NgModule:</p>
 
   <h3 id="standalone-bootstrap">
-    <a href="#standalone-bootstrap" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الإقلاع المستقل">الإقلاع المستقل</a>
+    <a href="#standalone-bootstrap" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ standalone bootstrap">الـ standalone bootstrap</a>
   </h3>
   <div class="docs-code">
     
@@ -62,7 +62,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
   <h3 id="ngmodule-bootstrap">
-    <a href="#ngmodule-bootstrap" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الإقلاع باستخدام NgModule">الإقلاع باستخدام NgModule</a>
+    <a href="#ngmodule-bootstrap" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ bootstrap باستخدام NgModule">الـ bootstrap باستخدام NgModule</a>
   </h3>
   <div class="docs-code">
     
@@ -74,18 +74,18 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AppRouting</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
   </div><p><a href="https://stackblitz.com/edit/stackblitz-starters-2dnvtm?file=src%2Fmain.ts" target="_blank">جرّب مثال "count" على StackBlitz</a></p>
-<p>يوضح هذا المثال كيف يمكن لتنقل الموجِّه أن يحل محل الاستدعاءات المباشرة لـ <code>startViewTransition</code> عند تحديث العدّاد.</p>
+<p>يوضح هذا المثال كيف يمكن لتنقل الـ Router أن يحل محل الاستدعاءات المباشرة لـ <code>startViewTransition</code> عند تحديث العدّاد.</p>
 
   <h2 id="customizing-transitions-with-css">
     <a href="#customizing-transitions-with-css" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تخصيص الانتقالات باستخدام CSS">تخصيص الانتقالات باستخدام CSS</a>
   </h2>
-  <p>يمكنك تخصيص انتقالات العرض باستخدام CSS لإنشاء تأثيرات حركية فريدة. ينشئ المتصفح عناصر انتقال منفصلة يمكنك استهدافها بمحدِّدات CSS.</p>
+  <p>يمكنك تخصيص الـ view transitions باستخدام CSS لإنشاء تأثيرات حركية فريدة. ينشئ المتصفح عناصر (element) انتقال منفصلة يمكنك استهدافها بـ CSS selectors.</p>
 <p>لإنشاء انتقالات مخصصة:</p>
 
     <ol class="docs-ordered-list">
       <li><strong>أضف view-transition-name</strong> - أعطِ أسماء فريدة للعناصر التي تريد تحريكها</li>
-<li><strong>عرّف الحركات العامة</strong> - أنشئ حركات CSS في الأنماط العامة (global styles)</li>
-<li><strong>استهدف العناصر الزائفة للانتقال</strong> - استخدم المحدِّدين <code>::view-transition-old()</code> و<code>::view-transition-new()</code></li>
+<li><strong>عرّف الرسوم المتحركة العامة</strong> - أنشئ رسوم CSS المتحركة في الأنماط العامة (global styles)</li>
+<li><strong>استهدف العناصر الزائفة للانتقال</strong> - استخدم الـ selectors <code>::view-transition-old()</code> و<code>::view-transition-new()</code></li>
 
     </ol>
     <p>فيما يلي مثال يضيف تأثير دوران إلى عنصر عدّاد:</p>
@@ -116,28 +116,28 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> عرّف حركات انتقال العرض في ملف الأنماط العامة، لا في أنماط المكوّنات. فـ<a href="guide/components/styling#style-scoping">تغليف العرض</a> (view encapsulation) في Angular يحصر أنماط المكوّنات ضمن نطاقها، مما يمنعها من استهداف العناصر الزائفة للانتقال بشكل صحيح.</p>
+        <p><strong>مهم:</strong> عرّف الرسوم المتحركة للـ view transition في ملف الأنماط العامة، لا في أنماط الـ components. فإن <a href="guide/components/styling#style-scoping">الـ view encapsulation</a> في Angular يحصر أنماط الـ components ضمن نطاقها، مما يمنعها من استهداف العناصر الزائفة للانتقال بشكل صحيح.</p>
       </div>
       <p><a href="https://stackblitz.com/edit/stackblitz-starters-fwn4i7?file=src%2Fmain.ts" target="_blank">جرّب مثال “count” المحدَّث على StackBlitz</a></p>
 
   <h2 id="advanced-transition-control-with-onviewtransitioncreated">
     <a href="#advanced-transition-control-with-onviewtransitioncreated" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحكم المتقدم في الانتقالات باستخدام onViewTransitionCreated">التحكم المتقدم في الانتقالات باستخدام onViewTransitionCreated</a>
   </h2>
-  <p>تقبل الميزة <a href="api/router/withViewTransitions"><code>withViewTransitions</code></a> كائن خيارات يتضمن دالة رد النداء <code>onViewTransitionCreated</code> للتحكم المتقدم في انتقالات العرض. ودالة رد النداء هذه:</p>
+  <p>تقبل الميزة <a href="api/router/withViewTransitions"><code>withViewTransitions</code></a> كائن خيارات (object) يتضمن الـ callback <code>onViewTransitionCreated</code> للتحكم المتقدم في الـ view transitions. وهذا الـ callback:</p>
 
   <ul class="docs-list">
-    <li>تعمل في <a href="guide/di/dependency-injection-context#run-within-an-injection-context">سياق حقن</a></li>
-<li>تستقبل كائن <a href="api/router/ViewTransitionInfo"><code>ViewTransitionInfo</code></a> الذي يحتوي على:
+    <li>يعمل في <a href="guide/di/dependency-injection-context#run-within-an-injection-context">الـ injection context</a></li>
+<li>يستقبل كائن <a href="api/router/ViewTransitionInfo"><code>ViewTransitionInfo</code></a> الذي يحتوي على:
   <ul class="docs-list">
-    <li>نسخة (instance) <code>ViewTransition</code> الصادرة عن <code>startViewTransition</code></li>
-<li><a href="api/router/ActivatedRouteSnapshot"><code>ActivatedRouteSnapshot</code></a> للمسار الذي يجري الانتقال منه</li>
-<li><a href="api/router/ActivatedRouteSnapshot"><code>ActivatedRouteSnapshot</code></a> للمسار الذي يجري الانتقال إليه</li>
+    <li>نسخة <code>ViewTransition</code> الصادرة عن <code>startViewTransition</code></li>
+<li><a href="api/router/ActivatedRouteSnapshot"><code>ActivatedRouteSnapshot</code></a> للـ route الذي يجري الانتقال منه</li>
+<li><a href="api/router/ActivatedRouteSnapshot"><code>ActivatedRouteSnapshot</code></a> للـ route الذي يجري الانتقال إليه</li>
 
   </ul>
   </li>
 
   </ul>
-  <p>استخدم دالة رد النداء هذه لتخصيص سلوك الانتقال بناءً على سياق التنقل. فيمكنك مثلًا تخطي الانتقالات لأنواع معينة من التنقل:</p>
+  <p>استخدم هذا الـ callback لتخصيص سلوك الانتقال بناءً على سياق التنقل. فيمكنك مثلًا تخطي الانتقالات لأنواع معينة من التنقل:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -163,12 +163,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>يتخطى هذا المثال انتقال العرض عندما لا يغيّر التنقل سوى <a href="guide/routing/read-route-state#query-parameters">الجزء (fragment) أو معاملات الاستعلام في عنوان URL</a> (مثل روابط المرساة داخل الصفحة نفسها). وتمنع الدالة <code>skipTransition()</code> الحركة مع السماح باكتمال التنقل.</p>
+  </div><p>يتخطى هذا المثال الـ view transition عندما لا يغيّر التنقل سوى <a href="guide/routing/read-route-state#query-parameters">الجزء (fragment) أو الـ query parameters في عنوان URL</a> (مثل روابط المرساة داخل الصفحة نفسها). وتمنع الدالة <code>skipTransition()</code> الرسوم المتحركة مع السماح باكتمال التنقل.</p>
 
   <h2 id="respecting-the-users-motion-preferences">
     <a href="#respecting-the-users-motion-preferences" class="docs-anchor" tabindex="-1" aria-label="رابط إلى احترام تفضيلات الحركة لدى المستخدم">احترام تفضيلات الحركة لدى المستخدم</a>
   </h2>
-  <p>يشغّل الموجِّه انتقالات العرض بصرف النظر عن إعداد <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank"><code>prefers-reduced-motion</code></a> لدى المستخدم. فتفضيل تقليل الحركة لا يعني بالضرورة أن المستخدم لا يريد أي حركة إطلاقًا، ولذلك يترك إطار العمل الاختيار للتطبيق: يمكنك <a href="https://developer.chrome.com/docs/web-platform/view-transitions/same-document#react_to_the_reduced_motion_preference" target="_blank">توفير حركات أهدأ</a> لهؤلاء المستخدمين، أو تخطي الانتقال بالكامل باستخدام دالة رد النداء <code>onViewTransitionCreated</code>:</p>
+  <p>يشغّل الـ Router الـ view transitions بصرف النظر عن إعداد <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank"><code>prefers-reduced-motion</code></a> لدى المستخدم. فتفضيل تقليل الحركة لا يعني بالضرورة أن المستخدم لا يريد أي حركة إطلاقًا، ولذلك يترك إطار العمل (framework) الاختيار للتطبيق: يمكنك <a href="https://developer.chrome.com/docs/web-platform/view-transitions/same-document#react_to_the_reduced_motion_preference" target="_blank">توفير رسوم متحركة أهدأ</a> لهؤلاء المستخدمين، أو تخطي الانتقال بالكامل باستخدام الـ callback <code>onViewTransitionCreated</code>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/withViewTransitions">withViewTransitions</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -182,12 +182,12 @@
   <h2 id="examples-from-the-chrome-explainer-adapted-to-angular">
     <a href="#examples-from-the-chrome-explainer-adapted-to-angular" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أمثلة من شرح Chrome مكيّفة مع Angular">أمثلة من شرح Chrome مكيّفة مع Angular</a>
   </h2>
-  <p>توضح الأمثلة التالية تقنيات متنوعة لانتقالات العرض، مأخوذة من توثيق فريق Chrome ومكيّفة للاستخدام مع موجِّه Angular:</p>
+  <p>توضح الأمثلة التالية تقنيات متنوعة للـ view transitions، مأخوذة من توثيق فريق Chrome ومكيّفة للاستخدام مع Angular Router:</p>
 
   <h3 id="transitioning-elements-dont-need-to-be-the-same-dom-element">
     <a href="#transitioning-elements-dont-need-to-be-the-same-dom-element" class="docs-anchor" tabindex="-1" aria-label="رابط إلى العناصر المنتقلة لا يلزم أن تكون عنصر DOM نفسه">العناصر المنتقلة لا يلزم أن تكون عنصر DOM نفسه</a>
   </h3>
-  <p>يمكن للعناصر أن تنتقل بسلاسة بين عناصر DOM مختلفة ما دامت تشترك في <code>view-transition-name</code> نفسه.</p>
+  <p>يمكن للعناصر (element) أن تنتقل بسلاسة بين عناصر DOM مختلفة ما دامت تشترك في <code>view-transition-name</code> نفسه.</p>
 
   <ul class="docs-list">
     <li><a href="https://developer.chrome.com/docs/web-platform/view-transitions/same-document#transitioning_elements_dont_need_to_be_the_same_dom_element" target="_blank">الشرح من Chrome</a></li>
@@ -196,9 +196,9 @@
   </ul>
   
   <h3 id="custom-entry-and-exit-animations">
-    <a href="#custom-entry-and-exit-animations" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حركات دخول وخروج مخصصة">حركات دخول وخروج مخصصة</a>
+    <a href="#custom-entry-and-exit-animations" class="docs-anchor" tabindex="-1" aria-label="رابط إلى رسوم متحركة مخصصة للدخول والخروج">رسوم متحركة مخصصة للدخول والخروج</a>
   </h3>
-  <p>أنشئ حركات فريدة للعناصر التي تدخل منطقة العرض (viewport) أو تغادرها أثناء الانتقال بين المسارات.</p>
+  <p>أنشئ رسومًا متحركة فريدة للعناصر (element) التي تدخل الـ viewport أو تغادرها أثناء الانتقال بين الـ routes.</p>
 
   <ul class="docs-list">
     <li><a href="https://developer.chrome.com/docs/web-platform/view-transitions/same-document#custom_entry_and_exit_transitions" target="_blank">الشرح من Chrome</a></li>
@@ -209,7 +209,7 @@
   <h3 id="async-dom-updates-and-waiting-for-content">
     <a href="#async-dom-updates-and-waiting-for-content" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تحديثات DOM غير المتزامنة وانتظار المحتوى">تحديثات DOM غير المتزامنة وانتظار المحتوى</a>
   </h3>
-  <p>يقدّم موجِّه Angular الانتقال الفوري على انتظار تحميل محتوى إضافي.</p>
+  <p>يقدّم Angular Router الانتقال الفوري على انتظار تحميل محتوى إضافي.</p>
 
   <ul class="docs-list">
     <li><a href="https://developer.chrome.com/docs/web-platform/view-transitions/same-document#async_dom_updates_and_waiting_for_content" target="_blank">الشرح من Chrome</a></li>
@@ -217,13 +217,13 @@
   </ul>
   
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> لا يوفر موجِّه Angular طريقة لتأخير انتقالات العرض. ويمنع هذا الخيار التصميمي أن تصبح الصفحات غير تفاعلية أثناء انتظار محتوى إضافي. وكما يذكر توثيق Chrome: «خلال هذا الوقت تكون الصفحة مجمَّدة، لذا ينبغي إبقاء التأخير هنا في حده الأدنى… وفي بعض الحالات يكون من الأفضل تجنّب التأخير تمامًا واستخدام المحتوى المتوفر لديك بالفعل.»</p>
+        <p><strong>ملاحظة:</strong> لا يوفر Angular Router طريقة لتأخير الـ view transitions. ويمنع هذا الخيار التصميمي أن تصبح الصفحات غير تفاعلية أثناء انتظار محتوى إضافي. وكما يذكر توثيق Chrome: «خلال هذا الوقت تكون الصفحة مجمَّدة، لذا ينبغي إبقاء التأخير هنا في حده الأدنى… وفي بعض الحالات يكون من الأفضل تجنّب التأخير تمامًا واستخدام المحتوى المتوفر لديك بالفعل.»</p>
       </div>
       
   <h3 id="handle-multiple-view-transition-styles-with-view-transition-types">
-    <a href="#handle-multiple-view-transition-styles-with-view-transition-types" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التعامل مع عدة أنماط لانتقال العرض باستخدام أنواع انتقال العرض">التعامل مع عدة أنماط لانتقال العرض باستخدام أنواع انتقال العرض</a>
+    <a href="#handle-multiple-view-transition-styles-with-view-transition-types" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التعامل مع عدة أنماط للـ view transition باستخدام أنواع الـ view transition">التعامل مع عدة أنماط للـ view transition باستخدام أنواع الـ view transition</a>
   </h3>
-  <p>استخدم أنواع انتقال العرض (view transition types) لتطبيق أساليب حركة مختلفة بناءً على سياق التنقل.</p>
+  <p>استخدم أنواع الـ view transition لتطبيق أساليب رسوم متحركة مختلفة بناءً على سياق التنقل.</p>
 
   <ul class="docs-list">
     <li><a href="https://developer.chrome.com/docs/web-platform/view-transitions/same-document#view-transition-types" target="_blank">الشرح من Chrome</a></li>
@@ -232,9 +232,9 @@
   </ul>
   
   <h3 id="handle-multiple-view-transition-styles-with-a-class-name-on-the-view-transition-root-deprecated">
-    <a href="#handle-multiple-view-transition-styles-with-a-class-name-on-the-view-transition-root-deprecated" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التعامل مع عدة أنماط لانتقال العرض باستخدام اسم صنف CSS على العنصر الجذر للانتقال (مهمل)">التعامل مع عدة أنماط لانتقال العرض باستخدام اسم صنف CSS على العنصر الجذر للانتقال (مهمل)</a>
+    <a href="#handle-multiple-view-transition-styles-with-a-class-name-on-the-view-transition-root-deprecated" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التعامل مع عدة أنماط للـ view transition باستخدام اسم صنف CSS على الـ root للـ view transition (مهمل)">التعامل مع عدة أنماط للـ view transition باستخدام اسم صنف CSS على الـ root للـ view transition (مهمل)</a>
   </h3>
-  <p>تستخدم هذه الطريقة أصناف CSS على العنصر الجذر للانتقال للتحكم في أساليب الحركة.</p>
+  <p>تستخدم هذه الطريقة أصناف CSS (CSS class) على عنصر (element) الـ root الخاص بالانتقال للتحكم في أساليب الرسوم المتحركة.</p>
 
   <ul class="docs-list">
     <li><a href="https://developer.chrome.com/docs/web-platform/view-transitions/same-document#changing-on-navigation-type" target="_blank">الشرح من Chrome</a></li>
@@ -243,9 +243,9 @@
   </ul>
   
   <h3 id="transitioning-without-freezing-other-animations">
-    <a href="#transitioning-without-freezing-other-animations" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الانتقال دون تجميد الحركات الأخرى">الانتقال دون تجميد الحركات الأخرى</a>
+    <a href="#transitioning-without-freezing-other-animations" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الانتقال دون تجميد الرسوم المتحركة الأخرى">الانتقال دون تجميد الرسوم المتحركة الأخرى</a>
   </h3>
-  <p>حافظ على استمرار حركات الصفحة الأخرى أثناء انتقالات العرض لإنشاء تجارب استخدام أكثر حيوية.</p>
+  <p>حافظ على استمرار الرسوم المتحركة الأخرى للصفحة أثناء الـ view transitions لإنشاء تجارب استخدام أكثر حيوية.</p>
 
   <ul class="docs-list">
     <li><a href="https://developer.chrome.com/docs/web-platform/view-transitions/same-document#transitioning-without-freezing" target="_blank">الشرح من Chrome</a></li>
@@ -256,7 +256,7 @@
   <h3 id="animating-with-javascript">
     <a href="#animating-with-javascript" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحريك باستخدام JavaScript">التحريك باستخدام JavaScript</a>
   </h3>
-  <p>تحكّم في انتقالات العرض برمجيًا باستخدام واجهات JavaScript في سيناريوهات الحركة المعقدة.</p>
+  <p>تحكّم في الـ view transitions برمجيًا باستخدام JavaScript APIs في سيناريوهات الرسوم المتحركة المعقدة.</p>
 
   <ul class="docs-list">
     <li><a href="https://developer.chrome.com/docs/web-platform/view-transitions/same-document#animating-with-javascript" target="_blank">الشرح من Chrome</a></li>

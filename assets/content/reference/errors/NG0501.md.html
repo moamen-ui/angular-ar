@@ -4,16 +4,16 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">عقد شقيقة مفقودة أثناء الترطيب</h1>
+    <h1 tabindex="-1">عقد شقيقة مفقودة أثناء الـ hydration</h1>
   </div>
     </header>
-    <p>يشبه هذا الخطأ <a href="errors/NG0500">الخطأ NG0500</a>، لكنه يعني أن عملية الترطيب (hydration) في Angular توقعت مزيدًا من العقد الشقيقة في موضع محدد في DOM ولم تجدها. راجع صفحة <a href="errors/NG0500">الخطأ NG0500</a> للاطلاع على الأسباب المتعلقة بالتعديل المباشر على DOM.</p>
+    <p>يشبه هذا الخطأ <a href="errors/NG0500">الخطأ NG0500</a>، لكنه يعني أن عملية الـ hydration في Angular توقعت مزيدًا من العقد (node) الشقيقة في موضع محدد في الـ DOM ولم تجدها. راجع صفحة <a href="errors/NG0500">الخطأ NG0500</a> للاطلاع على الأسباب المتعلقة بالتعديل المباشر على الـ DOM.</p>
 
   <h2 id="a-common-cause-conditional-content-that-differs-between-server-and-client">
     <a href="#a-common-cause-conditional-content-that-differs-between-server-and-client" class="docs-anchor" tabindex="-1" aria-label="رابط إلى سبب شائع: محتوى شرطي يختلف بين الخادم والعميل">سبب شائع: محتوى شرطي يختلف بين الخادم والعميل</a>
   </h2>
-  <p>إلى جانب التعديل المباشر على DOM، يحدث هذا الخطأ كثيرًا عندما يُعرض المحتوى داخل <code>@if</code> أو <code>@for</code> على الخادم بشكل مختلف عنه عند ترطيب العميل. فإذا عرض الخادم شرطًا بقيمة <code>true</code> (أو قائمة بعناصر أكثر)، لكن العميل يراه <code>false</code> (أو قائمة أقصر) عند تشغيل الترطيب، ينتهي الأمر بأن يتوقع العميل عقدًا شقيقة أقل مما أرسله الخادم فعلًا. وعندئذٍ يفشل الترطيب أثناء المرور على العقد الشقيقة.</p>
-<p>من الطرق الشائعة لحدوث ذلك أن تأتي قيمة من <a href="api/core/input"><code>input()</code></a>، لكن بدلًا من استخدام ذلك المُدخل (input) مباشرةً (أو عبر <a href="api/core/computed"><code>computed()</code></a>)، تُنسخ إلى <a href="api/core/signal"><code>signal()</code></a> عادية مرة واحدة داخل <code>ngOnInit()</code> أو المُنشئ:</p>
+  <p>إلى جانب التعديل المباشر على الـ DOM، يحدث هذا الخطأ كثيرًا عندما يُعرض المحتوى داخل <code>@if</code> أو <code>@for</code> على الخادم (server) بشكل مختلف عنه عندما يعمل العميل (client) hydrate للصفحة. فإذا عرض الخادم شرطًا بقيمة <code>true</code> (أو قائمة بعناصر أكثر)، لكن العميل يراه <code>false</code> (أو قائمة أقصر) عند تشغيل الـ hydration، ينتهي الأمر بأن يتوقع العميل عقدًا (node) شقيقة أقل مما أرسله الخادم فعلًا. وعندئذٍ يفشل الـ hydration أثناء المرور على العقد الشقيقة.</p>
+<p>من الطرق الشائعة لحدوث ذلك أن تأتي قيمة من <a href="api/core/input"><code>input()</code></a>، لكن بدلًا من استخدام ذلك الـ input مباشرةً (أو عبر <a href="api/core/computed"><code>computed()</code></a>)، تُنسخ إلى <a href="api/core/signal"><code>signal()</code></a> عادية مرة واحدة داخل <code>ngOnInit()</code> أو الـ constructor:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -42,7 +42,7 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.visibleItems.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">set</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">items</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">??</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> []);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>الإصلاح هو اشتقاق القيمة بدلًا من نسخها مرة واحدة. وبذلك يطابق كل عرض، بما فيه الأول، المُدخل دائمًا:</p>
+  </div><p>الإصلاح هو اشتقاق القيمة بدلًا من نسخها مرة واحدة. وبذلك يطابق كل عرض، بما فيه الأول، الـ input دائمًا:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Example</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -50,10 +50,10 @@
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  visibleItems</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/computed">computed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">items</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">??</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> []);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>وإذا احتجت أيضًا إلى تفعيل المستخدمين من تجاوز تلك القيمة محليًا، مثلًا بزر «عرض المزيد» الذي يكشف عناصر إضافية، فاستخدم <a href="guide/signals/linked-signal"><code>linkedSignal()</code></a> بدلًا من <a href="api/core/signal"><code>signal()</code></a> عادية تُضبط من خطّاف دورة الحياة (lifecycle hook).</p>
+  </div><p>وإذا احتجت أيضًا إلى تمكين المستخدمين من تجاوز تلك القيمة محليًا، مثلًا بزر «عرض المزيد» الذي يكشف عناصر إضافية، فاستخدم <a href="guide/signals/linked-signal"><code>linkedSignal()</code></a> بدلًا من <a href="api/core/signal"><code>signal()</code></a> عادية تُضبط من الـ lifecycle hook.</p>
 
   <h2 id="debugging-the-error">
     <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تصحيح الخطأ">تصحيح الخطأ</a>
   </h2>
-  <p>انظر <a href="errors/NG0500">الخطأ NG0500</a> للحصول على نصائح لتصحيح الأسباب المتعلقة بالتعديل المباشر على DOM.</p>
-<p>لن يخبرك هذا الخطأ وحده بالمكوّن (component) الذي سببه. يمكن أن تساعدك <a href="tools/devtools">إضافة المتصفح Angular DevTools</a>: فهي تستطيع إبراز المكوّن الذي حدث فيه عدم تطابق الترطيب تحديدًا. وحين تجده، انظر كيف يحسب أي قيمة تُستخدم داخل <code>@if</code> أو <code>@for</code> في قالبه (template). تحقق مما إذا كانت تلك القيمة تأتي مباشرةً من <a href="api/core/input"><code>input()</code></a> (عبر ربط في القالب أو <a href="api/core/computed"><code>computed()</code></a>)، أو تُنسخ إلى إشارة (signal) داخل خطّاف دورة حياة كما هو موضح أعلاه.</p>
+  <p>انظر <a href="errors/NG0500">الخطأ NG0500</a> للحصول على نصائح لتصحيح الأسباب المتعلقة بالتعديل المباشر على الـ DOM.</p>
+<p>لن يخبرك هذا الخطأ وحده بالـ component الذي سببه. يمكن أن تساعدك <a href="tools/devtools">إضافة المتصفح Angular DevTools</a>: فهي تستطيع إبراز الـ component الذي حدث فيه عدم تطابق الـ hydration تحديدًا. وحين تجده، انظر كيف يحسب أي قيمة تُستخدم داخل <code>@if</code> أو <code>@for</code> في الـ template الخاص به. تحقق مما إذا كانت تلك القيمة تأتي مباشرةً من <a href="api/core/input"><code>input()</code></a> (عبر الـ template binding أو <a href="api/core/computed"><code>computed()</code></a>)، أو تُنسخ إلى signal داخل lifecycle hook كما هو موضح أعلاه.</p>

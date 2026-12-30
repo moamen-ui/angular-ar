@@ -4,18 +4,18 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">اختبار نماذج الإشارات</h1>
+    <h1 tabindex="-1">اختبار Signal Forms</h1>
   </div>
     </header>
-    <p>كثيرًا ما تكون النماذج جزءًا حاسمًا في التطبيقات، ويمنحك الاختبار الثقة بأنها تتصرف بشكل صحيح مع تغيّر قاعدة الشيفرة. تحتفظ نماذج الإشارات (Signal Forms) بمعظم منطقها في المخطط (schema) لا في القالب، ما يعني أنه يمكنك اختبار معظم سلوك النموذج دون عرض أي مكوّن.</p>
-<p>يشرح هذا الدليل كيفية إعداد تلك الاختبارات، بدءًا باختبارات المنطق المعزولة، ثم الاختبارات المرتبطة بالمكوّنات للحالات التي يكون فيها التفاعل مع DOM مهمًا.</p>
+    <p>كثيرًا ما تكون النماذج جزءًا حاسمًا في التطبيقات، ويمنحك الاختبار الثقة بأنها تتصرف بشكل صحيح مع تغيّر قاعدة الشيفرة. يحتفظ Signal Forms بمعظم منطقه في الـ schema لا في الـ template، ما يعني أنه يمكنك اختبار معظم سلوك النموذج دون عرض أي component.</p>
+<p>يشرح هذا الدليل كيفية إعداد تلك الاختبارات، بدءًا باختبارات المنطق المعزولة، ثم الاختبارات المرتبطة بالـ components للحالات التي يكون فيها التفاعل مع الـ DOM مهمًا.</p>
 
   <h2 id="testing-form-logic-in-isolation">
     <a href="#testing-form-logic-in-isolation" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اختبار منطق النموذج بمعزل عن غيره">اختبار منطق النموذج بمعزل عن غيره</a>
   </h2>
-  <p>عندما لا تحتاج إلا إلى التحقق من قواعد التحقق أو حالة التعطيل أو حالة الإلزام أو مخرجات الأخطاء، اختبر النموذج مباشرةً بدلًا من عرض مكوّن. تُبقي الاختبارات المعزولة الإعداد صغيرًا وتتيح للاختبار التركيز على سلوك النموذج.</p>
-<p>المتطلب الأساسي هو الحاقن (injector). تحتاج نماذج الإشارات إلى سياق حقن أثناء إنشاء النموذج. إذا استدعى اختبار <a href="api/forms/signals/form"><code>form()</code></a> من دونه، فإن الاستدعاء يرمي خطأً قبل أن يتمكن الاختبار من التأكد من أي شيء بشأن النموذج.</p>
-<p>أبسط طريقة لتلبية هذا المتطلب هي تمرير حاقن صراحةً. ينشئ الاختبار التالي نموذجًا بقاعدة <code>required</code> ويتحقق من أن الحقل يصبح صالحًا بعد استقباله قيمة:</p>
+  <p>عندما لا تحتاج إلا إلى التحقق (validation) من قواعد التحقق أو حالة التعطيل (disabled state) أو حالة الإلزام أو مخرجات الأخطاء، اختبر النموذج مباشرةً بدلًا من عرض component. تُبقي الاختبارات المعزولة الإعداد صغيرًا وتتيح للاختبار التركيز على سلوك النموذج.</p>
+<p>المتطلب الأساسي هو الـ injector. يحتاج Signal Forms إلى injection context أثناء إنشاء النموذج. إذا استدعى اختبار <a href="api/forms/signals/form"><code>form()</code></a> من دونه، فإن الاستدعاء يرمي خطأً قبل أن يتمكن الاختبار من التأكد من أي شيء بشأن النموذج.</p>
+<p>أبسط طريقة لتلبية هذا المتطلب هي تمرير injector صراحةً. ينشئ الاختبار التالي نموذجًا بقاعدة <code>required</code> ويتحقق من أن الحقل يصبح صالحًا بعد استقباله قيمة:</p>
 <div class="docs-code" header="profile-form.spec.ts">
     <div class="docs-code-header"><h3>profile-form.spec.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Injector">Injector</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -44,8 +44,8 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    expect</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(profileForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">errors</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toEqual</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">([]);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>يصلح هذا النمط لمعظم الاختبارات المعزولة لأن متطلب الحاقن يبقى ظاهرًا في موضع الاستدعاء. كما أنه يحاكي طريقة إنشاء النماذج في اختبارات الوحدة الخاصة بنماذج الإشارات في الشيفرة المصدرية لـ Angular.</p>
-<p>عندما تستدعي الشيفرة قيد الاختبار <a href="api/forms/signals/form"><code>form()</code></a> داخليًا، قد لا تتمكن من تمرير الحاقن مباشرةً. في هذه الحالة، غلّف الاستدعاء بسياق حقن محيط:</p>
+  </div><p>يصلح هذا النمط لمعظم الاختبارات المعزولة لأن متطلب الـ injector يبقى ظاهرًا في موضع الاستدعاء. كما أنه يحاكي طريقة إنشاء النماذج في اختبارات الوحدة (unit test) الخاصة بـ Signal Forms في الشيفرة المصدرية لـ Angular.</p>
+<p>عندما تستدعي الشيفرة قيد الاختبار <a href="api/forms/signals/form"><code>form()</code></a> داخليًا، قد لا تتمكن من تمرير الـ injector مباشرةً. في هذه الحالة، غلّف الاستدعاء بـ injection context محيط:</p>
 <div class="docs-code" header="profile-form.spec.ts">
     <div class="docs-code-header"><h3>profile-form.spec.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -66,13 +66,13 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>ينتج النمطان النوع نفسه من النماذج. وغالبًا ما يكون تمرير <code>{injector}</code> الخيار الأوضح عندما ينشئ الاختبار النموذج مباشرةً. أما <a href="api/core/testing/TestBed#runInInjectionContext"><code>TestBed.runInInjectionContext()</code></a> فمفيدة عندما تستدعي الشيفرة قيد الاختبار <a href="api/forms/signals/form"><code>form()</code></a> داخليًا وتحتاج إلى توفير سياق الحقن المحيط.</p>
-<p>بعد إنشاء النموذج، اختبره عبر إشارات حالة الحقل. تشمل التأكيدات (assertions) الشائعة <code>valid()</code> و<code>invalid()</code> و<a href="api/forms/signals/disabled"><code>disabled()</code></a> و<a href="api/forms/signals/required"><code>required()</code></a> و<code>errors()</code>. وفي معظم منطق النماذج، يكفي ذلك للتحقق من السلوك دون إشراك DOM.</p>
+  </div><p>ينتج النمطان النوع نفسه من النماذج. وغالبًا ما يكون تمرير <code>{injector}</code> الخيار الأوضح عندما ينشئ الاختبار النموذج مباشرةً. أما <a href="api/core/testing/TestBed#runInInjectionContext"><code>TestBed.runInInjectionContext()</code></a> فمفيدة عندما تستدعي الشيفرة قيد الاختبار <a href="api/forms/signals/form"><code>form()</code></a> داخليًا وتحتاج إلى توفير الـ injection context المحيط.</p>
+<p>بعد إنشاء النموذج، اختبره عبر الـ signals الخاصة بحالة الحقل. تشمل التأكيدات (assertions) الشائعة <code>valid()</code> و<code>invalid()</code> و<a href="api/forms/signals/disabled"><code>disabled()</code></a> و<a href="api/forms/signals/required"><code>required()</code></a> و<code>errors()</code>. وفي معظم منطق النماذج، يكفي ذلك للتحقق من السلوك دون إشراك الـ DOM.</p>
 
   <h2 id="testing-a-form-with-multiple-rules">
     <a href="#testing-a-form-with-multiple-rules" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اختبار نموذج بقواعد متعددة">اختبار نموذج بقواعد متعددة</a>
   </h2>
-  <p>بعد تجهيز إعداد الحاقن، تكون الخطوة التالية الجيدة اختبارًا كاملًا يجرّب عدة أجزاء من منطق النموذج معًا. يظل هذا النوع من الاختبارات معزولًا، لكنه أقرب كثيرًا إلى نموذج تطبيق حقيقي.</p>
+  <p>بعد تجهيز إعداد الـ injector، تكون الخطوة التالية الجيدة اختبارًا كاملًا يجرّب عدة أجزاء من منطق النموذج معًا. يظل هذا النوع من الاختبارات معزولًا، لكنه أقرب كثيرًا إلى نموذج تطبيق حقيقي.</p>
 <p>على سبيل المثال، يتحقق هذا الاختبار من قاعدة إلزام أساسية وقاعدة إلزام مشروطة تعتمد على حقل آخر:</p>
 <div class="docs-code" header="profile-form.spec.ts">
     <div class="docs-code-header"><h3>profile-form.spec.ts</h3></div>
@@ -116,29 +116,29 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    expect</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(profileForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">errors</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toEqual</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">([]);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>يوضح هذا المثال نمط اختبار مهمًا: حدّث حقلًا واحدًا، ثم تأكد من حالة حقل آخر. ولأن قواعد نماذج الإشارات تفاعلية، يمكن أن يعتمد التحقق من حقل على قيم الحقول الشقيقة أو قيم الحقل الأب أو شروط مشتقة أخرى. وينبغي للاختبارات أن تتحقق من هذه العلاقات مباشرةً، لا أن تكتفي بفحص الحقل الذي تغيّر.</p>
-<p>في الاختبارات التي تركّز على التحقق، تكون <code>errors()</code> عادةً أكثر التأكيدات فائدة. تخبرك <code>valid()</code> و<code>invalid()</code> ما إذا كان الحقل يجتاز التحقق حاليًا، أما <code>errors()</code> فتبيّن القاعدة التي تسببت في الإخفاق. ويصبح ذلك مفيدًا بشكل خاص عندما يكون للحقل عدة مدقِّقات أو قواعد شرطية.</p>
+  </div><p>يوضح هذا المثال نمط اختبار مهمًا: حدّث حقلًا واحدًا، ثم تأكد من حالة (state) حقل آخر. ولأن قواعد Signal Forms تفاعلية (reactive)، يمكن أن يعتمد التحقق (validation) من حقل على قيم الحقول الشقيقة أو قيم الحقل الأب (parent) أو شروط مشتقة أخرى. وينبغي للاختبارات أن تتحقق من هذه العلاقات مباشرةً، لا أن تكتفي بفحص الحقل الذي تغيّر.</p>
+<p>في الاختبارات التي تركّز على التحقق، تكون <code>errors()</code> عادةً أكثر التأكيدات فائدة. تخبرك <code>valid()</code> و<code>invalid()</code> ما إذا كان الحقل يجتاز التحقق حاليًا، أما <code>errors()</code> فتبيّن القاعدة التي تسببت في الإخفاق. ويصبح ذلك مفيدًا بشكل خاص عندما يكون للحقل عدة validators أو قواعد شرطية.</p>
 <p>يصلح الهيكل نفسه لمعظم اختبارات النماذج اليومية:</p>
 
     <ol class="docs-ordered-list">
-      <li>أنشئ إشارة نموذج بيانات (form model) بأصغر بنية تعيد إنتاج السلوك.</li>
-<li>ابنِ النموذج بحاقن صريح.</li>
-<li>تأكد من الحالة الأولية للحقل.</li>
+      <li>أنشئ signal للـ form model بأصغر بنية تعيد إنتاج السلوك.</li>
+<li>ابنِ النموذج بـ injector صريح.</li>
+<li>تأكد من الحالة الابتدائية للحقل.</li>
 <li>غيّر حقلًا باستخدام <code>.value.set(...)</code>، بما في ذلك الحقول الشقيقة عند اختبار القواعد عبر الحقول.</li>
-<li>تأكد من إشارات الحالة المحدّثة، وهي عادةً <code>errors()</code> أو <code>valid()</code> أو <code>invalid()</code>.</li>
+<li>تأكد من الـ signals المحدّثة الخاصة بالحالة، وهي عادةً <code>errors()</code> أو <code>valid()</code> أو <code>invalid()</code>.</li>
 
     </ol>
-    <p>عندما يتعلق الاختبار بسلوك المخطط لا بالعرض، اعتمد هذا الأسلوب المعزول افتراضيًا. فهو أسرع من اختبار المكوّن، ويسهّل معرفة القاعدة المسؤولة عند تغيّر السلوك.</p>
+    <p>عندما يتعلق الاختبار بسلوك الـ schema لا بالعرض، اعتمد هذا الأسلوب المعزول افتراضيًا. فهو أسرع من اختبار الـ component، ويسهّل معرفة القاعدة المسؤولة عند تغيّر السلوك.</p>
 
   <h2 id="testing-forms-bound-to-components">
-    <a href="#testing-forms-bound-to-components" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اختبار النماذج المرتبطة بالمكوّنات">اختبار النماذج المرتبطة بالمكوّنات</a>
+    <a href="#testing-forms-bound-to-components" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اختبار النماذج المرتبطة بالـ components">اختبار النماذج المرتبطة بالـ components</a>
   </h2>
-  <p>عندما تحتاج إلى التحقق من سلوك يعتمد على ربط القالب، أو تفاعل المستخدم عبر <code>dispatchEvent</code>، أو عناصر تحكم مخصصة في النماذج تدير عرضها بنفسها، لا تكفي الاختبارات المعزولة. تحتاج إلى اختبارات مرتبطة بالمكوّنات تعرض القالب حتى تتمكن من التفاعل مع عناصر DOM الفعلية.</p>
+  <p>عندما تحتاج إلى التحقق من سلوك يعتمد على الـ template bindings، أو تفاعل المستخدم عبر <code>dispatchEvent</code>، أو الـ form controls المخصصة التي تدير عرضها بنفسها، لا تكفي الاختبارات المعزولة. تحتاج إلى اختبارات مرتبطة بالـ components تعرض الـ template حتى تتمكن من التفاعل مع عناصر (element) DOM الفعلية.</p>
 
   <h3 id="setting-up-a-component-test">
-    <a href="#setting-up-a-component-test" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعداد اختبار مكوّن">إعداد اختبار مكوّن</a>
+    <a href="#setting-up-a-component-test" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعداد اختبار component">إعداد اختبار component</a>
   </h3>
-  <p>تعرض الاختبارات المرتبطة بالمكوّنات المكوّنَ حتى تتمكن من التفاعل مع عناصر DOM الفعلية. أنشئ المكوّن باستخدام <a href="api/core/testing/TestBed#createComponent"><code>TestBed.createComponent()</code></a> وانتظر اكتمال العرض قبل إجراء التأكيدات:</p>
+  <p>تعرض الاختبارات المرتبطة بالـ components الـ component حتى تتمكن من التفاعل مع عناصر (element) DOM الفعلية. أنشئ الـ component باستخدام <a href="api/core/testing/TestBed#createComponent"><code>TestBed.createComponent()</code></a> وانتظر اكتمال العرض قبل إجراء التأكيدات:</p>
 <div class="docs-code" header="profile-form.ts">
     <div class="docs-code-header"><h3>profile-form.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -180,8 +180,8 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    expect</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(fixture.componentInstance.profileForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">valid</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toBe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>لاحظ أن المكوّن يستخدم <a href="api/forms/signals/form"><code>form()</code></a> من دون حاقن صريح، لأن سياق الحقن الخاص بالمكوّن يوفره تلقائيًا. بعد كل تغيير، ينتظر <code>await fixture.whenStable()</code> اكتمال العرض والتأثيرات (effects) قبل إجراء التأكيدات.</p>
-<p>يصلح النمط نفسه للعمليات غير المتزامنة مثل المدقِّقات غير المتزامنة أو استدعاءات الخادم. استدعِ <code>await fixture.whenStable()</code> بعد اكتمال العمل غير المتزامن.</p>
+  </div><p>لاحظ أن الـ component يستخدم <a href="api/forms/signals/form"><code>form()</code></a> من دون injector صريح، لأن الـ injection context الخاص بالـ component يوفره تلقائيًا. بعد كل تغيير، ينتظر <code>await fixture.whenStable()</code> اكتمال العرض والـ effects قبل إجراء التأكيدات.</p>
+<p>يصلح النمط نفسه للعمليات غير المتزامنة (asynchronous) مثل الـ validators غير المتزامنة أو استدعاءات الخادم (server). استدعِ <code>await fixture.whenStable()</code> بعد اكتمال العمل غير المتزامن.</p>
 
   <h2 id="when-to-use-each-approach">
     <a href="#when-to-use-each-approach" class="docs-anchor" tabindex="-1" aria-label="رابط إلى متى تستخدم كل أسلوب">متى تستخدم كل أسلوب</a>
@@ -206,39 +206,39 @@
 <td>معزول</td>
 </tr>
 <tr>
-<td>التبعيات التفاعلية عبر الحقول</td>
+<td>الـ dependencies التفاعلية عبر الحقول</td>
 <td>معزول</td>
 </tr>
 <tr>
-<td>المخططات الشرطية (<a href="api/forms/signals/applyWhen"><code>applyWhen</code></a> و<a href="api/forms/signals/applyWhenValue"><code>applyWhenValue</code></a>)</td>
+<td>الـ schemas الشرطية (<a href="api/forms/signals/applyWhen"><code>applyWhen</code></a> و<a href="api/forms/signals/applyWhenValue"><code>applyWhenValue</code></a>)</td>
 <td>معزول</td>
 </tr>
 <tr>
-<td>عرض قيم الإدخال في DOM</td>
-<td>مرتبط بالمكوّن</td>
+<td>عرض قيم الإدخال في الـ DOM</td>
+<td>مرتبط بالـ component</td>
 </tr>
 <tr>
 <td>تحديث نموذج البيانات عند كتابة المستخدم</td>
-<td>مرتبط بالمكوّن</td>
+<td>مرتبط بالـ component</td>
 </tr>
 <tr>
-<td>عناصر تحكم مخصصة في النماذج لها قوالبها الخاصة</td>
-<td>مرتبط بالمكوّن</td>
+<td>الـ form controls المخصصة ذات الـ templates الخاصة بها</td>
+<td>مرتبط بالـ component</td>
 </tr>
 <tr>
 <td>إدارة التركيز أو سمات إمكانية الوصول</td>
-<td>مرتبط بالمكوّن</td>
+<td>مرتبط بالـ component</td>
 </tr>
 
       </tbody>
     </table>
   </div>
-  <p>لا تحتاج معظم النماذج إلا إلى اختبارات معزولة. فمنطق النموذج (مثل التحقق وحالة التعطيل والقواعد عبر الحقول) موجود في المخطط، والمخططات لا تحتاج إلى قالب لتعمل. وتضيف الاختبارات المرتبطة بالمكوّنات قيمة عندما يتجاوز السلوك الذي يهمك الحدَّ الفاصل بين النموذج وDOM.</p>
+  <p>لا تحتاج معظم النماذج إلا إلى اختبارات معزولة. فمنطق النموذج، مثل التحقق (validation) وحالة التعطيل (disabled state) والقواعد عبر الحقول، موجود في الـ schema، والـ schemas لا تحتاج إلى template لتعمل. وتضيف الاختبارات المرتبطة بالـ components قيمة عندما يتجاوز السلوك الذي يهمك الحدَّ الفاصل بين النموذج والـ DOM.</p>
 
   <h2 id="next-steps">
     <a href="#next-steps" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الخطوات التالية">الخطوات التالية</a>
   </h2>
-  <p>تناول هذا الدليل اختبار نماذج الإشارات بمعزل عن غيرها ومع قوالب المكوّنات. إليك أدلة ذات صلة تستكشف جوانب أخرى من نماذج الإشارات:</p>
+  <p>تناول هذا الدليل اختبار Signal Forms بمعزل عن غيره ومع الـ templates الخاصة بالـ components. إليك أدلة ذات صلة تستكشف جوانب أخرى من Signal Forms:</p>
 
     <nav class="docs-pill-row">
       

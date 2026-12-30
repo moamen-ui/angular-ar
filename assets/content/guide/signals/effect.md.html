@@ -4,10 +4,10 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">التأثيرات</h1>
+    <h1 tabindex="-1">الـ effects</h1>
   </div>
     </header>
-    <p>تكمن فائدة الإشارات (signals) في أنها تُعلم المستهلكين المهتمين بها عندما تتغير. و<strong>التأثير</strong> (effect) عملية تُنفَّذ كلما تغيرت قيمة إشارة واحدة أو أكثر. يمكنك إنشاء تأثير باستخدام الدالة <a href="api/core/effect"><code>effect</code></a>:</p>
+    <p>تكمن فائدة الـ signals في أنها تُعلم المستهلكين (consumer) المهتمين بها عندما تتغير. و<strong>الـ effect</strong> عملية تُنفَّذ كلما تغيرت قيمة signal واحد أو أكثر. يمكنك إنشاء effect باستخدام الدالة <a href="api/core/effect"><code>effect</code></a>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/effect">effect</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -15,37 +15,37 @@
 <span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/effect">effect</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`The current count is: ${</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">count</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">()</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>تعمل التأثيرات دائمًا <strong>مرة واحدة على الأقل.</strong> وعندما يعمل تأثير، فإنه يتتبّع أي قراءات لقيم الإشارات. وكلما تغيرت أيٌّ من قيم هذه الإشارات، يعمل التأثير من جديد. وعلى غرار الإشارات المحسوبة، تتتبّع التأثيرات تبعياتها (dependencies) ديناميكيًا، ولا تتتبّع إلا الإشارات التي قُرئت في آخر تنفيذ.</p>
-<p>تُنفَّذ التأثيرات دائمًا <strong>بشكل غير متزامن</strong>، أثناء عملية كشف التغييرات (change detection).</p>
+  </div><p>تعمل الـ effects دائمًا <strong>مرة واحدة على الأقل.</strong> وعندما يعمل effect، فإنه يتتبّع أي قراءات لقيم الـ signals. وكلما تغيرت أيٌّ من قيم هذه الـ signals، يعمل الـ effect من جديد. وعلى غرار الـ computed signals، تتتبّع الـ effects الـ dependencies الخاصة بها ديناميكيًا، ولا تتتبّع إلا الـ signals التي قُرئت في آخر تنفيذ.</p>
+<p>تُنفَّذ الـ effects دائمًا <strong>بشكل غير متزامن</strong> (asynchronous)، أثناء عملية الـ change detection.</p>
 
   <h2 id="use-cases-for-effects">
-    <a href="#use-cases-for-effects" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حالات استخدام التأثيرات">حالات استخدام التأثيرات</a>
+    <a href="#use-cases-for-effects" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حالات استخدام الـ effects">حالات استخدام الـ effects</a>
   </h2>
-  <p>ينبغي أن تكون التأثيرات آخر واجهة برمجية تلجأ إليها. فضّل دائمًا <a href="api/core/computed"><code>computed()</code></a> للقيم المشتقة و<a href="api/core/linkedSignal"><code>linkedSignal()</code></a> للقيم التي يمكن اشتقاقها وتعيينها يدويًا معًا. وإذا وجدت نفسك تنسخ البيانات من إشارة إلى أخرى باستخدام تأثير، فهذه علامة على أنه ينبغي نقل مصدر الحقيقة إلى مستوى أعلى واستخدام <a href="api/core/computed"><code>computed()</code></a> أو <a href="api/core/linkedSignal"><code>linkedSignal()</code></a> بدلًا من ذلك. وأنسب استخدام للتأثيرات هو مزامنة حالة الإشارات مع واجهات برمجية إجرائية (imperative) لا تعتمد على الإشارات.</p>
+  <p>ينبغي أن تكون الـ effects آخر API تلجأ إليه. فضّل دائمًا <a href="api/core/computed"><code>computed()</code></a> للقيم المشتقة و<a href="api/core/linkedSignal"><code>linkedSignal()</code></a> للقيم التي يمكن اشتقاقها وتعيينها يدويًا معًا. وإذا وجدت نفسك تنسخ البيانات من signal إلى آخر باستخدام effect، فهذه علامة على أنه ينبغي نقل مصدر الحقيقة إلى مستوى أعلى واستخدام <a href="api/core/computed"><code>computed()</code></a> أو <a href="api/core/linkedSignal"><code>linkedSignal()</code></a> بدلًا من ذلك. وأنسب استخدام للـ effects هو مزامنة حالة (state) الـ signals مع الـ APIs الأمرية (imperative) التي لا تعتمد على الـ signals.</p>
 
       <div class="docs-alert docs-alert-tip">
-        <p><strong>نصيحة:</strong> لا توجد حالات يكون فيها استخدام التأثير جيدًا، بل حالات يكون فيها مناسبًا فحسب.</p>
+        <p><strong>نصيحة:</strong> لا توجد حالات يكون فيها استخدام الـ effect جيدًا، بل حالات يكون فيها مناسبًا فحسب.</p>
       </div>
       
   <ul class="docs-list">
-    <li>تسجيل قيم الإشارات، سواء لأغراض التحليلات أو بوصفه أداة لتصحيح الأخطاء.</li>
+    <li>تسجيل قيم الـ signals، سواء لأغراض التحليلات أو بوصفه أداة لتصحيح الأخطاء.</li>
 <li>إبقاء البيانات متزامنة مع أنواع مختلفة من التخزين: <code>window.localStorage</code>، وتخزين الجلسة (session storage)، وملفات تعريف الارتباط (cookies)، وغيرها.</li>
-<li>إضافة سلوك DOM مخصص لا يمكن التعبير عنه بصياغة القوالب (templates).</li>
+<li>إضافة سلوك DOM مخصص لا يمكن التعبير عنه بصياغة (syntax) الـ template.</li>
 <li>تنفيذ عرض مخصص على عنصر <code>&lt;canvas&gt;</code>، أو مكتبة رسوم بيانية، أو مكتبة واجهة مستخدم أخرى من طرف ثالث.</li>
 
   </ul>
   
     <div class="docs-callout docs-callout-critical">
-      <h3>متى لا تستخدم التأثيرات</h3>
-      <p>تجنّب استخدام التأثيرات لنشر تغييرات الحالة (state). فقد يؤدي ذلك إلى أخطاء <code>ExpressionChangedAfterItHasBeenChecked</code>، أو تحديثات دائرية لا نهائية، أو دورات غير ضرورية من كشف التغييرات.</p>
-<p>وبدلًا من ذلك، استخدم إشارات <a href="api/core/computed"><code>computed</code></a> لتمثيل الحالة التي تعتمد على حالة أخرى.</p>
+      <h3>متى لا تستخدم الـ effects</h3>
+      <p>تجنّب استخدام الـ effects لنشر تغييرات الحالة. فقد يؤدي ذلك إلى أخطاء <code>ExpressionChangedAfterItHasBeenChecked</code>، أو تحديثات دائرية لا نهائية، أو دورات غير ضرورية من الـ change detection.</p>
+<p>وبدلًا من ذلك، استخدم الـ signals من نوع <a href="api/core/computed"><code>computed</code></a> لتمثيل الحالة التي تعتمد على حالة أخرى.</p>
 
     </div>
     
   <h2 id="injection-context">
-    <a href="#injection-context" class="docs-anchor" tabindex="-1" aria-label="رابط إلى سياق الحقن">سياق الحقن</a>
+    <a href="#injection-context" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ injection context">الـ injection context</a>
   </h2>
-  <p>افتراضيًا، لا يمكنك إنشاء <a href="api/core/effect"><code>effect()</code></a> إلا داخل <a href="guide/di/dependency-injection-context">سياق حقن</a> (حيث يمكنك الوصول إلى الدالة <code>inject</code>). وأسهل طريقة لتلبية هذا الشرط هي استدعاء <a href="api/core/effect"><code>effect</code></a> داخل <code>constructor</code> الخاص بمكوّن (component) أو موجّه (directive) أو خدمة (service):</p>
+  <p>افتراضيًا، لا يمكنك إنشاء <a href="api/core/effect"><code>effect()</code></a> إلا داخل <a href="guide/di/dependency-injection-context">injection context</a> (حيث يمكنك الوصول إلى الدالة <code>inject</code>). وأسهل طريقة لتلبية هذا الشرط هي استدعاء <a href="api/core/effect"><code>effect</code></a> داخل <code>constructor</code> الخاص بالـ component أو الـ directive أو الـ service:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
@@ -59,7 +59,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>لإنشاء تأثير خارج الدالة البانية (constructor)، يمكنك تمرير <a href="api/core/Injector"><code>Injector</code></a> إلى <a href="api/core/effect"><code>effect</code></a> عبر خياراته:</p>
+  </div><p>لإنشاء effect خارج الـ constructor، يمكنك تمرير <a href="api/core/Injector"><code>Injector</code></a> إلى <a href="api/core/effect"><code>effect</code></a> عبر خياراته:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
@@ -78,38 +78,38 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h2 id="execution-of-effects">
-    <a href="#execution-of-effects" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تنفيذ التأثيرات">تنفيذ التأثيرات</a>
+    <a href="#execution-of-effects" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تنفيذ الـ effects">تنفيذ الـ effects</a>
   </h2>
-  <p>يعرّف Angular ضمنيًا سلوكين لتأثيراته بحسب السياق الذي أُنشئت فيه.</p>
-<p>"تأثير العرض" (View Effect) هو <a href="api/core/effect"><code>effect</code></a> يُنشأ في سياق إنشاء نسخة من مكوّن. ويشمل ذلك التأثيرات التي تنشئها الخدمات المرتبطة بحاقنات المكوّنات.<br>
-أما "التأثير الجذري" (Root Effect) فيُنشأ في سياق إنشاء نسخة من خدمة موفَّرة على مستوى الجذر.</p>
-<p>يرتبط تنفيذ كلا النوعين من <a href="api/core/effect"><code>effect</code></a> بعملية كشف التغييرات.</p>
+  <p>يعرّف Angular ضمنيًا سلوكين للـ effects بحسب السياق الذي أُنشئت فيه.</p>
+<p>الـ "View Effect" هو <a href="api/core/effect"><code>effect</code></a> يُنشأ في سياق إنشاء نسخة من component. ويشمل ذلك الـ effects التي تنشئها الـ services المرتبطة بالـ injectors الخاصة بالـ components.<br>
+أما الـ "Root Effect" فيُنشأ في سياق إنشاء نسخة من service موفَّر في الـ root.</p>
+<p>يرتبط تنفيذ كلا النوعين من <a href="api/core/effect"><code>effect</code></a> بعملية الـ change detection.</p>
 
   <ul class="docs-list">
-    <li>تُنفَّذ "تأثيرات العرض" <em>قبل</em> أن تفحص عملية كشف التغييرات المكوّن المقابل لها.</li>
-<li>تُنفَّذ "التأثيرات الجذرية" قبل أن تفحص عملية كشف التغييرات أي مكوّن.</li>
+    <li>تُنفَّذ "View effects" <em>قبل</em> أن تفحص عملية الـ change detection الـ component المقابل لها.</li>
+<li>تُنفَّذ "Root effects" قبل أن تفحص عملية الـ change detection أي component.</li>
 
   </ul>
-  <p>في كلتا الحالتين، إذا تغيرت واحدة على الأقل من تبعيات التأثير أثناء تنفيذه، فسيعاد تشغيل التأثير قبل المضي قدمًا في عملية كشف التغييرات.</p>
+  <p>في كلتا الحالتين، إذا تغيرت واحدة على الأقل من الـ dependencies الخاصة بالـ effect أثناء تنفيذه، فسيعاد تشغيل الـ effect قبل المضي قدمًا في عملية الـ change detection.</p>
 
   <h2 id="destroying-effects">
-    <a href="#destroying-effects" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تدمير التأثيرات">تدمير التأثيرات</a>
+    <a href="#destroying-effects" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تدمير الـ effects">تدمير الـ effects</a>
   </h2>
-  <p>عند تدمير مكوّن أو موجّه، ينظّف Angular تلقائيًا أي تأثيرات مرتبطة به.</p>
+  <p>عند تدمير component أو directive، ينظّف Angular تلقائيًا أي effects مرتبطة به.</p>
 <p>يمكن إنشاء <a href="api/core/effect"><code>effect</code></a> في سياقين مختلفين يؤثران في توقيت تدميره:</p>
 
   <ul class="docs-list">
-    <li>يُدمَّر "تأثير العرض" عند تدمير المكوّن.</li>
-<li>يُدمَّر "التأثير الجذري" عند تدمير التطبيق.</li>
+    <li>يُدمَّر "View effect" عند تدمير الـ component.</li>
+<li>يُدمَّر "Root effect" عند تدمير التطبيق.</li>
 
   </ul>
-  <p>تُرجع التأثيرات كائن <a href="api/core/EffectRef"><code>EffectRef</code></a>. ويمكنك استخدام الدالة <code>destroy</code> الخاص بهذا المرجع للتخلص من تأثير يدويًا. ويمكنك الجمع بين ذلك وخيار <code>manualCleanup</code> عند إنشاء تأثير لتعطيل التنظيف التلقائي. احرص على تدمير مثل هذه التأثيرات فعليًا عندما لا تعود مطلوبة.</p>
+  <p>تُرجع الـ effects كائن <a href="api/core/EffectRef"><code>EffectRef</code></a>. ويمكنك استخدام الدالة <code>destroy</code> الخاصة بهذا المرجع للتخلص من effect يدويًا. ويمكنك الجمع بين ذلك وخيار <code>manualCleanup</code> عند إنشاء effect لتعطيل التنظيف التلقائي. احرص على تدمير مثل هذه الـ effects فعليًا عندما لا تعود مطلوبة.</p>
 
   <h2 id="effect-cleanup-functions">
-    <a href="#effect-cleanup-functions" class="docs-anchor" tabindex="-1" aria-label="رابط إلى دوال تنظيف التأثيرات">دوال تنظيف التأثيرات</a>
+    <a href="#effect-cleanup-functions" class="docs-anchor" tabindex="-1" aria-label="رابط إلى دوال تنظيف الـ effects">دوال تنظيف الـ effects</a>
   </h2>
-  <p>عند تدمير مكوّن أو موجّه، ينظّف Angular تلقائيًا أي تأثيرات مرتبطة به.
-قد تبدأ التأثيرات عمليات طويلة الأمد، وينبغي لك إلغاؤها إذا دُمِّر التأثير أو عمل من جديد قبل انتهاء العملية الأولى. عند إنشاء تأثير، يمكن لدالتك أن تقبل اختياريًا دالة <code>onCleanup</code> بوصفها معاملها الأول. تتيح لك دالة <code>onCleanup</code> هذه تسجيل دالة رد نداء (callback) تُستدعى قبل بدء التنفيذ التالي للتأثير، أو عند تدمير التأثير.</p>
+  <p>عند تدمير component أو directive، ينظّف Angular تلقائيًا أي effects مرتبطة به.
+قد تبدأ الـ effects عمليات طويلة الأمد، وينبغي لك إلغاؤها إذا دُمِّر الـ effect أو عمل من جديد قبل انتهاء العملية الأولى. عند إنشاء effect، يمكن لدالتك (function) أن تقبل اختياريًا دالة <code>onCleanup</code> بوصفها معاملها (parameter) الأول. تتيح لك دالة <code>onCleanup</code> هذه تسجيل callback يُستدعى قبل بدء التنفيذ التالي للـ effect، أو عند تدمير الـ effect.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/effect">effect</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">((</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">onCleanup</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -125,10 +125,10 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
   <h2 id="side-effects-on-dom-elements">
-    <a href="#side-effects-on-dom-elements" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الآثار الجانبية على عناصر DOM">الآثار الجانبية على عناصر DOM</a>
+    <a href="#side-effects-on-dom-elements" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ side effects على عناصر DOM">الـ side effects على عناصر DOM</a>
   </h2>
-  <p>الدالة <a href="api/core/effect"><code>effect</code></a> أداة عامة الغرض لتشغيل شيفرة استجابةً لتغيّرات الإشارات. لكنها تعمل <em>قبل</em> أن يحدّث Angular شجرة DOM. وفي بعض الحالات قد تحتاج إلى فحص DOM أو تعديله يدويًا، أو إلى دمج مكتبة من طرف ثالث تتطلب وصولًا مباشرًا إلى DOM.</p>
-<p>لهذه الحالات، يمكنك استخدام <a href="api/core/afterRenderEffect"><code>afterRenderEffect</code></a>. وهي تعمل مثل <a href="api/core/effect"><code>effect</code></a>، لكنها تُنفَّذ بعد أن ينتهي Angular من العرض ويثبّت تغييراته في DOM.</p>
+  <p>الدالة <a href="api/core/effect"><code>effect</code></a> أداة عامة الغرض لتشغيل شيفرة استجابةً لتغيّرات الـ signals. لكنها تعمل <em>قبل</em> أن يحدّث Angular الـ DOM. وفي بعض الحالات قد تحتاج إلى فحص الـ DOM أو تعديله يدويًا، أو إلى دمج مكتبة من طرف ثالث تتطلب وصولًا مباشرًا إلى الـ DOM.</p>
+<p>لهذه الحالات، يمكنك استخدام <a href="api/core/afterRenderEffect"><code>afterRenderEffect</code></a>. وهي تعمل مثل <a href="api/core/effect"><code>effect</code></a>، لكنها تُنفَّذ بعد أن ينتهي Angular من العرض ويثبّت تغييراته في الـ DOM.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
@@ -154,14 +154,14 @@
   </div><p>في هذا المثال تُستخدم <a href="api/core/afterRenderEffect"><code>afterRenderEffect</code></a> لتحديث رسم بياني أنشأته مكتبة من طرف ثالث.</p>
 
       <div class="docs-alert docs-alert-tip">
-        <p><strong>نصيحة:</strong> غالبًا لا تحتاج إلى <a href="api/core/afterRenderEffect"><code>afterRenderEffect</code></a> للتحقق من تغيّرات DOM. فالواجهات البرمجية مثل <code>ResizeObserver</code> و<code>MutationObserver</code> و<code>IntersectionObserver</code> أفضل من <a href="api/core/effect"><code>effect</code></a> أو <a href="api/core/afterRenderEffect"><code>afterRenderEffect</code></a> متى أمكن.</p>
+        <p><strong>نصيحة:</strong> غالبًا لا تحتاج إلى <a href="api/core/afterRenderEffect"><code>afterRenderEffect</code></a> للتحقق من تغيّرات الـ DOM. فالـ APIs مثل <code>ResizeObserver</code> و<code>MutationObserver</code> و<code>IntersectionObserver</code> أفضل من <a href="api/core/effect"><code>effect</code></a> أو <a href="api/core/afterRenderEffect"><code>afterRenderEffect</code></a> متى أمكن.</p>
       </div>
       
   <h3 id="render-phases">
     <a href="#render-phases" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مراحل العرض">مراحل العرض</a>
   </h3>
-  <p>قد يؤثر الوصول إلى DOM وتعديله في أداء تطبيقك، مثلًا عبر التسبب في عدد كبير من عمليات <a href="https://developer.mozilla.org/en-US/docs/Glossary/Reflow" target="_blank">إعادة التدفق (reflow)</a> غير الضرورية.</p>
-<p>ولتحسين هذه العمليات، توفّر <a href="api/core/afterRenderEffect"><code>afterRenderEffect</code></a> أربع مراحل لتجميع دوال رد النداء وتنفيذها بترتيب محسَّن.</p>
+  <p>قد يؤثر الوصول إلى الـ DOM وتعديله في أداء تطبيقك، مثلًا عبر التسبب في عدد كبير من عمليات <a href="https://developer.mozilla.org/en-US/docs/Glossary/Reflow" target="_blank">إعادة التدفق (reflow)</a> غير الضرورية.</p>
+<p>ولتحسين هذه العمليات، توفّر <a href="api/core/afterRenderEffect"><code>afterRenderEffect</code></a> أربع مراحل لتجميع الـ callbacks وتنفيذها بترتيب محسَّن.</p>
 <p>المراحل هي:</p>
 
   <div class="docs-table docs-scroll-track-transparent">
@@ -176,26 +176,26 @@
       <tbody>
         <tr>
 <td><code>earlyRead</code></td>
-<td>استخدم هذه المرحلة للقراءة من DOM قبل دالة رد نداء لاحقة تكتب فيه، مثلًا لتنفيذ تخطيط مخصص لا يوفّر المتصفح دعمًا أصيلًا له. فضّل مرحلة القراءة إذا كان من الممكن تأجيل القراءة.</td>
+<td>استخدم هذه المرحلة للقراءة من الـ DOM قبل callback لاحق يكتب فيه، مثلًا لتنفيذ تخطيط مخصص لا يوفّر المتصفح دعمًا أصيلًا له. فضّل مرحلة القراءة إذا كان من الممكن تأجيل القراءة.</td>
 </tr>
 <tr>
 <td><code>write</code></td>
-<td>استخدم هذه المرحلة للكتابة في DOM. <strong>لا</strong> تقرأ من DOM في هذه المرحلة <strong>أبدًا</strong>.</td>
+<td>استخدم هذه المرحلة للكتابة في الـ DOM. <strong>لا</strong> تقرأ من الـ DOM في هذه المرحلة <strong>أبدًا</strong>.</td>
 </tr>
 <tr>
 <td><code>mixedReadWrite</code></td>
-<td>استخدم هذه المرحلة للقراءة من DOM والكتابة فيه في الوقت نفسه. لا تستخدم هذه المرحلة أبدًا إذا كان من الممكن تقسيم العمل على المراحل الأخرى بدلًا منها.</td>
+<td>استخدم هذه المرحلة للقراءة من الـ DOM والكتابة فيه في الوقت نفسه. لا تستخدم هذه المرحلة أبدًا إذا كان من الممكن تقسيم العمل على المراحل الأخرى بدلًا منها.</td>
 </tr>
 <tr>
 <td><code>read</code></td>
-<td>استخدم هذه المرحلة للقراءة من DOM. <strong>لا</strong> تكتب في DOM في هذه المرحلة <strong>أبدًا</strong>.</td>
+<td>استخدم هذه المرحلة للقراءة من الـ DOM. <strong>لا</strong> تكتب في الـ DOM في هذه المرحلة <strong>أبدًا</strong>.</td>
 </tr>
 
       </tbody>
     </table>
   </div>
   <p>يساعد استخدام هذه المراحل على منع إعادة حساب التخطيط المتكررة (layout thrashing)، ويضمن تنفيذ عمليات DOM الخاصة بك بطريقة آمنة وفعالة.</p>
-<p>يمكنك تحديد المراحل بتمرير كائن يحتوي على دالة رد نداء لكل مرحلة إلى <a href="api/core/afterRenderEffect"><code>afterRenderEffect</code></a>:</p>
+<p>يمكنك تحديد المراحل بتمرير كائن (object) يحتوي على callback لكل مرحلة إلى <a href="api/core/afterRenderEffect"><code>afterRenderEffect</code></a>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/afterRenderEffect">afterRenderEffect</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -214,14 +214,14 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-critical">
-        <p><strong>تحذير:</strong> إذا لم تحدد المرحلة، تُنفّذ <a href="api/core/afterRenderEffect"><code>afterRenderEffect</code></a> دوال رد النداء خلال مرحلة <code>mixedReadWrite</code>. وقد يؤدي ذلك إلى تدهور أداء التطبيق بالتسبب في عمليات إعادة تدفق إضافية في DOM.</p>
+        <p><strong>تحذير:</strong> إذا لم تحدد المرحلة، تُنفّذ <a href="api/core/afterRenderEffect"><code>afterRenderEffect</code></a> الـ callbacks خلال مرحلة <code>mixedReadWrite</code>. وقد يؤدي ذلك إلى تدهور أداء التطبيق بالتسبب في عمليات إعادة تدفق إضافية في الـ DOM.</p>
       </div>
       
   <h4 id="phase-executions">
     <a href="#phase-executions" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تنفيذ المراحل">تنفيذ المراحل</a>
   </h4>
-  <p>لا تستقبل دالة رد النداء لمرحلة <code>earlyRead</code> سوى دالة التنظيف. أما كل مرحلة لاحقة فتستقبل القيمة المُرجعة من دالة رد النداء للمرحلة السابقة على هيئة إشارة. ويمكنك استخدام ذلك لتنسيق العمل بين المراحل.</p>
-<p>تعمل التأثيرات بترتيب المراحل التالي:</p>
+  <p>لا يستقبل الـ callback الخاص بمرحلة <code>earlyRead</code> سوى دالة (function) التنظيف. أما كل مرحلة لاحقة فتستقبل القيمة المُرجعة من الـ callback الخاص بالمرحلة السابقة على هيئة Signal. ويمكنك استخدام ذلك لتنسيق العمل بين المراحل.</p>
+<p>تعمل الـ effects بترتيب المراحل التالي:</p>
 
     <ol class="docs-ordered-list">
       <li><code>earlyRead</code></li>
@@ -230,19 +230,19 @@
 <li><code>read</code></li>
 
     </ol>
-    <p>إذا عدّلت إحدى المراحل قيمة إشارة تتتبّعها <a href="api/core/afterRenderEffect"><code>afterRenderEffect</code></a>، فستُنفَّذ المراحل المتأثرة مرة أخرى.</p>
+    <p>إذا عدّلت إحدى المراحل قيمة signal يتتبّعه <a href="api/core/afterRenderEffect"><code>afterRenderEffect</code></a>، فستُنفَّذ المراحل المتأثرة مرة أخرى.</p>
 
   <h4 id="cleanup">
     <a href="#cleanup" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التنظيف">التنظيف</a>
   </h4>
-  <p>توفّر كل مرحلة دالة رد نداء للتنظيف بوصفها وسيطًا. وتُنفَّذ دوال رد النداء الخاصة بالتنظيف عند تدمير <a href="api/core/afterRenderEffect"><code>afterRenderEffect</code></a> أو قبل إعادة تشغيل تأثيرات المرحلة.</p>
+  <p>توفّر كل مرحلة callback للتنظيف بوصفه وسيطًا (argument). وتُنفَّذ الـ callbacks الخاصة بالتنظيف عند تدمير <a href="api/core/afterRenderEffect"><code>afterRenderEffect</code></a> أو قبل إعادة تشغيل الـ effects الخاصة بالمرحلة.</p>
 
   <h3 id="server-side-rendering-caveats">
-    <a href="#server-side-rendering-caveats" class="docs-anchor" tabindex="-1" aria-label="رابط إلى محاذير العرض من جهة الخادم">محاذير العرض من جهة الخادم</a>
+    <a href="#server-side-rendering-caveats" class="docs-anchor" tabindex="-1" aria-label="رابط إلى محاذير الـ server-side rendering">محاذير الـ server-side rendering</a>
   </h3>
-  <p>لا تعمل <a href="api/core/afterRenderEffect"><code>afterRenderEffect</code></a>، على غرار <a href="api/core/afterNextRender"><code>afterNextRender</code></a>/<a href="api/core/afterEveryRender"><code>afterEveryRender</code></a>، إلا على العميل.</p>
+  <p>لا تعمل <a href="api/core/afterRenderEffect"><code>afterRenderEffect</code></a>، على غرار <a href="api/core/afterNextRender"><code>afterNextRender</code></a>/<a href="api/core/afterEveryRender"><code>afterEveryRender</code></a>، إلا على العميل (client).</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> ليس من المضمون أن تكون المكوّنات قد خضعت <a href="guide/hydration">للترطيب (hydration)</a> قبل تنفيذ دالة رد النداء. لذا يجب أن تتوخى الحذر عند قراءة DOM والتخطيط أو الكتابة فيهما مباشرةً.</p>
+        <p><strong>ملاحظة:</strong> ليس من المضمون أن تكون الـ components قد خضعت لعملية <a href="guide/hydration">hydration</a> قبل تنفيذ الـ callback. لذا يجب أن تتوخى الحذر عند قراءة الـ DOM والتخطيط أو الكتابة فيهما مباشرةً.</p>
       </div>
       

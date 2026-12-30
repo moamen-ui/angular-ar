@@ -8,12 +8,12 @@
   </div>
     </header>
     <p>الإشعارات الفورية (push notifications) طريقة فعّالة لجذب المستخدمين إلى التفاعل.
-فبفضل قدرات عمال الخدمة (service workers)، يمكن توصيل الإشعارات إلى الجهاز حتى عندما لا يكون تطبيقك في الواجهة.</p>
-<p>يتيح عامل خدمة Angular عرض الإشعارات الفورية ومعالجة أحداث النقر على الإشعارات.</p>
+فبفضل قدرات الـ service workers، يمكن توصيل الإشعارات إلى الجهاز حتى عندما لا يكون تطبيقك في الواجهة.</p>
+<p>يتيح الـ service worker في Angular عرض الإشعارات الفورية ومعالجة أحداث (event) النقر على الإشعارات.</p>
 
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>مفيد:</strong> عند استخدام عامل خدمة Angular، تُعالَج التفاعلات مع الإشعارات الفورية باستخدام خدمة <a href="api/service-worker/SwPush"><code>SwPush</code></a>.
-لمعرفة المزيد عن واجهات المتصفح البرمجية المعنية، راجع <a href="https://developer.mozilla.org/docs/Web/API/Push_API" target="_blank">Push API</a> و<a href="https://developer.mozilla.org/docs/Web/API/Notifications_API/Using_the_Notifications_API" target="_blank">Using the Notifications API</a>.</p>
+        <p><strong>مفيد:</strong> عند استخدام الـ service worker في Angular، تُعالَج التفاعلات مع الإشعارات الفورية باستخدام الـ service <a href="api/service-worker/SwPush"><code>SwPush</code></a>.
+لمعرفة المزيد عن الـ APIs المعنية في المتصفح، راجع <a href="https://developer.mozilla.org/docs/Web/API/Push_API" target="_blank">Push API</a> و<a href="https://developer.mozilla.org/docs/Web/API/Notifications_API/Using_the_Notifications_API" target="_blank">Using the Notifications API</a>.</p>
       </div>
       
   <h2 id="notification-payload">
@@ -23,7 +23,7 @@
 راجع <a href="api/service-worker/SwPush"><code>SwPush</code></a> للاطلاع على الإرشادات.</p>
 
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>مفيد:</strong> في Chrome، يمكنك اختبار الإشعارات الفورية دون خادم خلفي.
+        <p><strong>مفيد:</strong> في Chrome، يمكنك اختبار الإشعارات الفورية دون backend.
 افتح Devtools -> Application -> Service Workers واستخدم حقل الإدخال <code>Push</code> لإرسال حمولة إشعار بصيغة JSON.</p>
       </div>
       
@@ -32,7 +32,7 @@
   </h2>
   <p>السلوك الافتراضي لحدث <code>notificationclick</code> هو إغلاق الإشعار وتنبيه <a href="api/service-worker/SwPush#notificationClicks"><code>SwPush.notificationClicks</code></a>.</p>
 <p>يمكنك تحديد عملية إضافية تُنفَّذ عند <code>notificationclick</code> بإضافة خاصية <code>onActionClick</code> إلى الكائن <code>data</code>، وتوفير إدخال <code>default</code>.
-ويفيد هذا بشكل خاص عندما لا يكون هناك أي عميل مفتوح وقت النقر على الإشعار.</p>
+ويفيد هذا بشكل خاص عندما لا يكون هناك أي عميل (client) مفتوح وقت النقر على الإشعار.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -49,7 +49,7 @@
   <h3 id="operations">
     <a href="#operations" class="docs-anchor" tabindex="-1" aria-label="رابط إلى العمليات">العمليات</a>
   </h3>
-  <p>يدعم عامل خدمة Angular العمليات التالية:</p>
+  <p>يدعم الـ service worker في Angular العمليات التالية:</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -67,7 +67,7 @@
 </tr>
 <tr>
 <td align="left"><code>focusLastFocusedOrOpen</code></td>
-<td align="left">ينقل التركيز إلى آخر عميل كان عليه التركيز. وإذا لم يكن هناك عميل مفتوح، فإنه يفتح علامة تبويب جديدة على الرابط المحدد.</td>
+<td align="left">ينقل التركيز إلى آخر عميل (client) كان عليه التركيز. وإذا لم يكن هناك عميل مفتوح، فإنه يفتح علامة تبويب جديدة على الرابط المحدد.</td>
 </tr>
 <tr>
 <td align="left"><code>navigateLastFocusedOrOpen</code></td>
@@ -75,7 +75,7 @@
 </tr>
 <tr>
 <td align="left"><code>sendRequest</code></td>
-<td align="left">يرسل طلب GET بسيطًا إلى الرابط المحدد.</td>
+<td align="left">يرسل طلب (request) GET بسيطًا إلى الرابط المحدد.</td>
 </tr>
 
       </tbody>
@@ -83,7 +83,7 @@
   </div>
   
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> تُفسَّر الروابط بالنسبة إلى نطاق تسجيل عامل الخدمة.<br />وإذا لم يحدد عنصر <code>onActionClick</code> قيمة <code>url</code>، فيُستخدم نطاق تسجيل عامل الخدمة.</p>
+        <p><strong>مهم:</strong> تُفسَّر الروابط بالنسبة إلى نطاق تسجيل الـ service worker.<br />وإذا لم يحدد عنصر <code>onActionClick</code> قيمة <code>url</code>، فيُستخدم نطاق تسجيل الـ service worker.</p>
       </div>
       
   <h3 id="actions">
@@ -118,22 +118,22 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> إذا لم يكن للإجراء إدخال <code>onActionClick</code> مقابل، فيُغلق الإشعار ويُنبَّه <a href="api/service-worker/SwPush#notificationClicks"><code>SwPush.notificationClicks</code></a> لدى العملاء الحاليين.</p>
+        <p><strong>مهم:</strong> إذا لم يكن للإجراء إدخال <code>onActionClick</code> مقابل، فيُغلق الإشعار ويُنبَّه <a href="api/service-worker/SwPush#notificationClicks"><code>SwPush.notificationClicks</code></a> لدى العملاء (client) الحاليين.</p>
       </div>
       
   <h2 id="more-on-angular-service-workers">
-    <a href="#more-on-angular-service-workers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المزيد عن عمال خدمة Angular">المزيد عن عمال خدمة Angular</a>
+    <a href="#more-on-angular-service-workers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المزيد عن الـ service workers في Angular">المزيد عن الـ service workers في Angular</a>
   </h2>
   <p>قد تهمك أيضًا المواضيع التالية:</p>
 
     <nav class="docs-pill-row">
       
     <a class="docs-pill" href="ecosystem/service-workers/communications">
-      التواصل مع عامل الخدمة
+      التواصل مع الـ service worker
     </a>
     
     <a class="docs-pill" href="ecosystem/service-workers/devops">
-      عمليات التطوير (DevOps) لعامل الخدمة
+      عمليات DevOps للـ service worker
     </a>
     
 

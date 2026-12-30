@@ -7,25 +7,25 @@
     <h1 tabindex="-1">استراتيجيات العرض في Angular</h1>
   </div>
     </header>
-    <p>يساعدك هذا الدليل على اختيار استراتيجية العرض (rendering) المناسبة للأجزاء المختلفة من تطبيق Angular الخاص بك.</p>
+    <p>يساعدك هذا الدليل على اختيار استراتيجية العرض (rendering) المناسبة للأجزاء المختلفة من تطبيق Angular.</p>
 
   <h2 id="what-are-rendering-strategies">
     <a href="#what-are-rendering-strategies" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ما استراتيجيات العرض؟">ما استراتيجيات العرض؟</a>
   </h2>
-  <p>تحدد استراتيجيات العرض متى وأين يُولَّد محتوى HTML لتطبيق Angular. وتقدم كل استراتيجية مفاضلة مختلفة بين أداء التحميل الأولي للصفحة، والتفاعلية، وإمكانيات تحسين محركات البحث (SEO)، واستهلاك موارد الخادم.</p>
+  <p>تحدد استراتيجيات العرض متى وأين يُولَّد محتوى HTML لتطبيق Angular. وتقدم كل استراتيجية مفاضلة مختلفة بين أداء التحميل الأولي للصفحة، والتفاعلية، وإمكانيات تحسين محركات البحث (SEO)، واستهلاك موارد الخادم (server).</p>
 <p>يدعم Angular ثلاث استراتيجيات عرض رئيسية:</p>
 
   <ul class="docs-list">
-    <li><strong>العرض من جهة العميل (CSR)</strong> - يُعرض المحتوى بالكامل في المتصفح</li>
-<li><strong>توليد المواقع الثابتة (SSG/العرض المسبق)</strong> - يُعرض المحتوى مسبقًا وقت البناء</li>
-<li><strong>العرض من جهة الخادم (SSR)</strong> - يُعرض المحتوى على الخادم عند الطلب الأولي للمسار</li>
+    <li><strong>الـ client-side rendering (CSR)</strong> - يُعرض المحتوى بالكامل في المتصفح</li>
+<li><strong>الـ static site generation (SSG/prerendering)</strong> - يُعرض المحتوى مسبقًا وقت البناء (build time)</li>
+<li><strong>الـ server-side rendering (SSR)</strong> - يُعرض المحتوى على الخادم عند الطلب (request) الأولي للـ route</li>
 
   </ul>
   
   <h2 id="client-side-rendering-csr">
-    <a href="#client-side-rendering-csr" class="docs-anchor" tabindex="-1" aria-label="رابط إلى العرض من جهة العميل (CSR)">العرض من جهة العميل (CSR)</a>
+    <a href="#client-side-rendering-csr" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ client-side rendering (CSR)">الـ client-side rendering (CSR)</a>
   </h2>
-  <p><strong>العرض من جهة العميل هو الوضع الافتراضي في Angular.</strong> يُعرض المحتوى بالكامل في المتصفح بعد تحميل JavaScript.</p>
+  <p><strong>الـ client-side rendering هو الوضع الافتراضي في Angular.</strong> يُعرض المحتوى بالكامل في المتصفح بعد تحميل JavaScript.</p>
 
   <h3 id="when-to-use-csr">
     <a href="#when-to-use-csr" class="docs-anchor" tabindex="-1" aria-label="رابط إلى متى تستخدم CSR">متى تستخدم CSR</a>
@@ -36,13 +36,13 @@
     <li>التطبيقات التفاعلية (لوحات المعلومات ولوحات الإدارة)</li>
 <li>التطبيقات الفورية (real-time)</li>
 <li>الأدوات الداخلية التي لا يهم فيها تحسين محركات البحث</li>
-<li>تطبيقات الصفحة الواحدة ذات الحالة المعقدة من جهة العميل</li>
+<li>تطبيقات الصفحة الواحدة ذات الحالة (state) المعقدة من جهة العميل (client)</li>
 
   </ul>
   <p><span class="docs-emoji">❌ حاول تجنبه متى أمكن في الحالات التالية:</span></p>
 
   <ul class="docs-list">
-    <li>المحتوى الموجَّه للعموم الذي يحتاج إلى تحسين محركات البحث</li>
+    <li>المحتوى المواجه للعموم الذي يحتاج إلى تحسين محركات البحث</li>
 <li>الصفحات التي يكون فيها أداء التحميل الأولي حاسمًا</li>
 
   </ul>
@@ -87,9 +87,9 @@
   </div>
   
   <h2 id="static-site-generation-ssg-prerendering">
-    <a href="#static-site-generation-ssg-prerendering" class="docs-anchor" tabindex="-1" aria-label="رابط إلى توليد المواقع الثابتة (SSG/العرض المسبق)">توليد المواقع الثابتة (SSG/العرض المسبق)</a>
+    <a href="#static-site-generation-ssg-prerendering" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ static site generation (SSG/prerendering)">الـ static site generation (SSG/prerendering)</a>
   </h2>
-  <p><strong>يعرض SSG الصفحات مسبقًا وقت البناء</strong> في ملفات HTML ثابتة. ويرسل الخادم HTML المبني سلفًا عند التحميل الأولي للصفحة. وبعد الترطيب (hydration)، يعمل تطبيقك بالكامل في المتصفح كتطبيق صفحة واحدة (SPA) تقليدي - فكل تنقل لاحق وتغيير للمسارات واستدعاء لواجهات API يحدث من جهة العميل دون عرض من الخادم.</p>
+  <p><strong>يعرض SSG الصفحات مسبقًا وقت البناء (build time)</strong> في ملفات HTML ثابتة. ويرسل الخادم (server) HTML المبني سلفًا عند التحميل الأولي للصفحة. وبعد الـ hydration، يعمل تطبيقك بالكامل في المتصفح كتطبيق صفحة واحدة (SPA) تقليدي - فكل تنقل لاحق وتغيير للـ routes واستدعاء لواجهات API يحدث من جهة العميل (client) دون عرض من الخادم.</p>
 
   <h3 id="when-to-use-ssg">
     <a href="#when-to-use-ssg" class="docs-anchor" tabindex="-1" aria-label="رابط إلى متى تستخدم SSG">متى تستخدم SSG</a>
@@ -136,7 +136,7 @@
 </tr>
 <tr>
 <td align="left"><strong>التفاعلية</strong></td>
-<td align="left">بعد اكتمال الترطيب</td>
+<td align="left">بعد اكتمال الـ hydration</td>
 </tr>
 <tr>
 <td align="left"><strong>متطلبات الخادم</strong></td>
@@ -154,13 +154,13 @@
       </tbody>
     </table>
   </div>
-  <p><span class="docs-emoji">📖 </span><strong>التنفيذ:</strong> انظر <a href="guide/ssr#customizing-build-time-prerendering-ssg">تخصيص العرض المسبق وقت البناء</a> في دليل SSR.</p>
+  <p><span class="docs-emoji">📖 </span><strong>التنفيذ:</strong> انظر <a href="guide/ssr#customizing-build-time-prerendering-ssg">تخصيص الـ prerendering وقت البناء (build time)</a> في دليل SSR.</p>
 
   <h2 id="server-side-rendering-ssr">
-    <a href="#server-side-rendering-ssr" class="docs-anchor" tabindex="-1" aria-label="رابط إلى العرض من جهة الخادم (SSR)">العرض من جهة الخادم (SSR)</a>
+    <a href="#server-side-rendering-ssr" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ server-side rendering (SSR)">الـ server-side rendering (SSR)</a>
   </h2>
-  <p><strong>يولّد SSR محتوى HTML على الخادم عند الطلب الأولي للمسار</strong>، فيوفر محتوى ديناميكيًا مع تحسين جيد لمحركات البحث. يعرض الخادم HTML ويرسله إلى العميل.</p>
-<p>وبمجرد أن يعرض العميل الصفحة، <a href="guide/hydration#what-is-hydration">يرطّب</a> Angular التطبيق، ثم يعمل بالكامل في المتصفح كتطبيق صفحة واحدة تقليدي - فكل تنقل لاحق وتغيير للمسارات واستدعاء لواجهات API يحدث من جهة العميل دون عرض إضافي من الخادم.</p>
+  <p><strong>يولّد SSR محتوى HTML على الخادم (server) عند الطلب (request) الأولي للـ route</strong>، فيوفر محتوى ديناميكيًا مع تحسين جيد لمحركات البحث. يعرض الخادم HTML ويرسله إلى العميل (client).</p>
+<p>وبمجرد أن يعرض العميل الصفحة، <a href="guide/hydration#what-is-hydration">يعمل Angular hydrate للتطبيق</a>، ثم يعمل بالكامل في المتصفح كتطبيق صفحة واحدة تقليدي - فكل تنقل لاحق وتغيير للـ routes واستدعاء لواجهات API يحدث من جهة العميل دون عرض إضافي من الخادم.</p>
 
   <h3 id="when-to-use-ssr">
     <a href="#when-to-use-ssr" class="docs-anchor" tabindex="-1" aria-label="رابط إلى متى تستخدم SSR">متى تستخدم SSR</a>
@@ -176,8 +176,8 @@
   <p><span class="docs-emoji">❌ حاول تجنبه متى أمكن في الحالات التالية:</span></p>
 
   <ul class="docs-list">
-    <li>المحتوى الثابت (استخدم SSG بدلًا منه)</li>
-<li>عندما تكون تكاليف الخادم مصدر قلق</li>
+    <li>المحتوى الثابت (static) (استخدم SSG بدلًا منه)</li>
+<li>عندما تكون تكاليف الخادم (server) مصدر قلق</li>
 
   </ul>
   
@@ -205,7 +205,7 @@
 </tr>
 <tr>
 <td align="left"><strong>التفاعلية</strong></td>
-<td align="left">تتأخر حتى الترطيب</td>
+<td align="left">تتأخر حتى الـ hydration</td>
 </tr>
 <tr>
 <td align="left"><strong>متطلبات الخادم</strong></td>
@@ -217,13 +217,13 @@
 </tr>
 <tr>
 <td align="left"><strong>تكاليف الخادم</strong></td>
-<td align="left">أعلى - يعرض عند الطلب الأولي للمسار</td>
+<td align="left">أعلى - يعرض عند الطلب الأولي للـ route</td>
 </tr>
 
       </tbody>
     </table>
   </div>
-  <p><span class="docs-emoji">📖 </span><strong>التنفيذ:</strong> انظر <a href="guide/ssr#server-routing">التوجيه من جهة الخادم</a> و<a href="guide/ssr#authoring-server-compatible-components">كتابة مكوّنات متوافقة مع الخادم</a> في دليل SSR.</p>
+  <p><span class="docs-emoji">📖 </span><strong>التنفيذ:</strong> انظر <a href="guide/ssr#server-routing">الـ server routing</a> و<a href="guide/ssr#authoring-server-compatible-components">كتابة components متوافقة مع الخادم (server)</a> في دليل SSR.</p>
 
   <h2 id="choosing-the-right-strategy">
     <a href="#choosing-the-right-strategy" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اختيار الاستراتيجية المناسبة">اختيار الاستراتيجية المناسبة</a>
@@ -247,12 +247,12 @@
         <tr>
 <td align="left"><strong>تحسين محركات البحث + محتوى ثابت</strong></td>
 <td align="left">SSG</td>
-<td align="left">HTML معروض مسبقًا، وأسرع تحميل</td>
+<td align="left">HTML ينتجه الـ prerendering، وأسرع تحميل</td>
 </tr>
 <tr>
 <td align="left"><strong>تحسين محركات البحث + محتوى ديناميكي</strong></td>
 <td align="left">SSR</td>
-<td align="left">محتوى حديث عند الطلب الأولي للمسار</td>
+<td align="left">محتوى حديث عند الطلب الأولي للـ route</td>
 </tr>
 <tr>
 <td align="left"><strong>تفاعلية دون تحسين محركات البحث</strong></td>
@@ -261,8 +261,8 @@
 </tr>
 <tr>
 <td align="left"><strong>متطلبات مختلطة</strong></td>
-<td align="left">هجين</td>
-<td align="left">استراتيجيات مختلفة لكل مسار</td>
+<td align="left">Hybrid</td>
+<td align="left">استراتيجيات مختلفة لكل route</td>
 </tr>
 
       </tbody>
@@ -270,22 +270,22 @@
   </div>
   
   <h2 id="making-ssr-ssg-interactive-with-hydration">
-    <a href="#making-ssr-ssg-interactive-with-hydration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى جعل SSR/SSG تفاعليًا بالترطيب">جعل SSR/SSG تفاعليًا بالترطيب</a>
+    <a href="#making-ssr-ssg-interactive-with-hydration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى جعل SSR/SSG تفاعليًا بالـ hydration">جعل SSR/SSG تفاعليًا بالـ hydration</a>
   </h2>
-  <p>عند استخدام SSR أو SSG، «يرطّب» Angular محتوى HTML المعروض على الخادم ليجعله تفاعليًا.</p>
+  <p>عند استخدام SSR أو SSG، يعمل Angular «hydrate» لمحتوى HTML المعروض على الخادم (server) ليجعله تفاعليًا.</p>
 <p><strong>الاستراتيجيات المتاحة:</strong></p>
 
   <ul class="docs-list">
-    <li><strong>الترطيب الكامل</strong> - يصبح التطبيق بأكمله تفاعليًا دفعة واحدة (الافتراضي)</li>
-<li><strong>الترطيب التدريجي</strong> - تصبح الأجزاء تفاعلية عند الحاجة (أداء أفضل)</li>
-<li><strong>إعادة تشغيل الأحداث</strong> - تلتقط النقرات التي تحدث قبل اكتمال الترطيب</li>
+    <li><strong>الـ hydration الكامل</strong> - يصبح التطبيق بأكمله تفاعليًا دفعة واحدة (الافتراضي)</li>
+<li><strong>الـ incremental hydration</strong> - تصبح الأجزاء تفاعلية عند الحاجة (أداء أفضل)</li>
+<li><strong>Event replay</strong> - يلتقط النقرات التي تحدث قبل اكتمال الـ hydration</li>
 
   </ul>
   <p><span class="docs-emoji">📖 </span><strong>لمعرفة المزيد:</strong></p>
 
   <ul class="docs-list">
-    <li><a href="guide/hydration">دليل الترطيب</a> - الإعداد الكامل للترطيب</li>
-<li><a href="guide/incremental-hydration">الترطيب التدريجي</a> - ترطيب متقدم باستخدام كتل <code>@defer</code></li>
+    <li><a href="guide/hydration">دليل الـ hydration</a> - الإعداد الكامل للـ hydration</li>
+<li><a href="guide/incremental-hydration">الـ incremental hydration</a> - hydration متقدم باستخدام كتل <code>@defer</code></li>
 
   </ul>
   
@@ -296,15 +296,15 @@
     <nav class="docs-pill-row">
       
     <a class="docs-pill" href="guide/ssr">
-      العرض من جهة الخادم
+      الـ server-side rendering
     </a>
     
     <a class="docs-pill" href="guide/hydration">
-      الترطيب
+      الـ hydration
     </a>
     
     <a class="docs-pill" href="guide/incremental-hydration">
-      الترطيب التدريجي
+      الـ incremental hydration
     </a>
     
 

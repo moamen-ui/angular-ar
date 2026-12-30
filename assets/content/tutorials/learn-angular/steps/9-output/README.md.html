@@ -4,24 +4,24 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">خصائص مُخرجات المكوّن</h1>
+    <h1 tabindex="-1">خصائص الـ output في الـ component</h1>
   </div>
     </header>
-    <p>قد يتطلب العمل مع المكوّنات (components) إخطار مكوّنات أخرى بأن شيئًا ما قد حدث. ربما نُقر زر، أو أُضيف عنصر إلى قائمة أو أُزيل منها، أو وقع تحديث مهم آخر. في هذه الحالة تحتاج المكوّنات إلى التواصل مع المكوّنات الأب.</p>
+    <p>قد يتطلب العمل مع الـ components إخطار components أخرى بأن شيئًا ما قد حدث. ربما نُقر زر، أو أُضيف عنصر إلى قائمة أو أُزيل منها، أو وقع تحديث مهم آخر. في هذه الحالة تحتاج الـ components إلى التواصل مع الـ component الأب (parent).</p>
 <p>يستخدم Angular الدالة <a href="api/core/output"><code>output()</code></a> لتفعيل هذا النوع من السلوك.</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> تعرّف على المزيد حول <a href="guide/components/outputs">الأحداث المخصصة في دليل المُخرجات</a>.</p>
+        <p><strong>ملاحظة:</strong> تعرّف على المزيد حول <a href="guide/components/outputs">الأحداث المخصصة في دليل الـ outputs</a>.</p>
       </div>
-      <p>في هذا النشاط، ستتعلم كيفية استخدام الدالة <a href="api/core/output"><code>output()</code></a> للتواصل مع المكوّنات.</p>
-<hr /><p>لإنشاء مسار التواصل من المكوّن الابن إلى المكوّن الأب، استخدم الدالة <a href="api/core/output"><code>output</code></a> لتهيئة خاصية في الصنف.</p>
+      <p>في هذا النشاط، ستتعلم كيفية استخدام الدالة <a href="api/core/output"><code>output()</code></a> للتواصل مع الـ components.</p>
+<hr /><p>لإنشاء مسار التواصل من الـ component الابن (child) إلى الـ component الأب، استخدم الدالة <a href="api/core/output"><code>output</code></a> لتهيئة خاصية (property) في الصنف (class).</p>
 <div class="docs-code" header="child.ts">
     <div class="docs-code-header"><h3>child.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">...</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  incrementCountEvent</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/output">output</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">number</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;();</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>يمكن للمكوّن الآن توليد أحداث يستطيع المكوّن الأب الاستماع إليها. أطلق الأحداث باستدعاء الدالة <code>emit</code>:</p>
+  </div><p>يمكن للـ component الآن توليد أحداث يستطيع الـ component الأب الاستماع إليها. أطلق الأحداث باستدعاء الدالة <code>emit</code>:</p>
 <div class="docs-code" header="child.ts">
     <div class="docs-code-header"><h3>child.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -32,7 +32,7 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.incrementCountEvent.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">emit</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.count);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>ستولّد الدالة emit حدثًا من النوع نفسه الذي يحدده المُخرج (<a href="api/core/output"><code>output</code></a>).</p>
+  </div><p>ستولّد الدالة (function) emit حدثًا من النوع نفسه الذي يحدده الـ <a href="api/core/output"><code>output</code></a>.</p>
 <p>حسنًا، حان دورك لتجرّب ذلك. أكمل الشيفرة باتباع المهام التالية:</p>
 
     <ol class="docs-steps">
@@ -44,7 +44,7 @@
     <a href="#add-an-output-property" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أضف خاصية output()">أضف خاصية <code>output()</code></a>
   </h3>
   
-      <p>حدّث <code>child.ts</code> بإضافة خاصية مُخرج باسم <code>addItemEvent</code>، وتأكد من ضبط نوع المُخرج على <code>string</code>.</p>
+      <p>حدّث <code>child.ts</code> بإضافة خاصية output باسم <code>addItemEvent</code>، وتأكد من ضبط نوع الـ output على <code>string</code>.</p>
 
     </li>
     
@@ -68,10 +68,10 @@
       <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="update-the-app-template">
-    <a href="#update-the-app-template" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حدّث قالب App">حدّث قالب <code>App</code></a>
+    <a href="#update-the-app-template" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حدّث الـ template الخاص بـ App">حدّث الـ template الخاص بـ <code>App</code></a>
   </h3>
   
-      <p>في <code>app.ts</code> حدّث القالب (template) ليستمع إلى الحدث المُطلَق بإضافة الشيفرة التالية:</p>
+      <p>في <code>app.ts</code> حدّث الـ template ليستمع إلى الحدث المُطلَق بإضافة الشيفرة التالية:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-child</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (addItemEvent)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"addItem($event)"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
@@ -80,5 +80,5 @@
     </li>
     
     </ol>
-    <p><span class="docs-emoji">رائع، لقد أكملت الآن أساسيات المكوّنات، وهذا إنجاز مبهر 👏</span></p>
+    <p><span class="docs-emoji">رائع، لقد أكملت الآن أساسيات الـ components، وهذا إنجاز مبهر 👏</span></p>
 <p>واصل التعلّم لتكتشف المزيد من ميزات Angular الرائعة.</p>

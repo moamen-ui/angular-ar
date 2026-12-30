@@ -4,32 +4,32 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">الترحيل إلى استعلامات الإشارات</h1>
+    <h1 tabindex="-1">الـ migration إلى الـ signal queries</h1>
   </div>
     </header>
-    <p>قدّم Angular واجهات برمجية محسّنة للاستعلامات، وتُعدّ
+    <p>قدّم Angular عددًا من الـ APIs المحسّنة للـ queries، وتُعدّ
 جاهزة للإنتاج بدءًا من الإصدار v19.
-اقرأ المزيد عن استعلامات الإشارات (signals) وفوائدها في <a href="guide/components/queries">الدليل المخصص</a>.</p>
-<p>لدعم الفرق الحالية التي تريد استخدام استعلامات الإشارات، يوفّر فريق Angular
-ترحيلًا (migration) آليًا يحوّل حقول الاستعلام الحالية المعتمدة على المزخرِفات إلى الواجهة البرمجية الجديدة.</p>
-<p>شغّل مخطط التوليد (schematic) بالأمر التالي:</p>
+اقرأ المزيد عن الـ signal queries وفوائدها في <a href="guide/components/queries">الدليل المخصص</a>.</p>
+<p>لدعم الفرق الحالية التي تريد استخدام الـ signal queries، يوفّر فريق Angular
+migration آليًا يحوّل حقول الـ query الحالية المعتمدة على الـ decorators إلى الـ API الجديد.</p>
+<p>شغّل الـ schematic بالأمر التالي:</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @angular/core:</span><a style="--shiki-light:#032F62;--shiki-dark:#9ECBFF" href="api/core/signal">signal</a><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">-queries-migration</span></span></code></pre>
-  </div><p>ويتوفر الترحيل أيضًا بوصفه <a href="https://code.visualstudio.com/docs/typescript/typescript-refactoring#_refactoring" target="_blank">إجراء إعادة هيكلة للشيفرة</a> في VSCode.
+  </div><p>ويتوفر الـ migration أيضًا بوصفه <a href="https://code.visualstudio.com/docs/typescript/typescript-refactoring#_refactoring" target="_blank">إجراء إعادة هيكلة للشيفرة</a> في VSCode.
 ثبّت أحدث إصدار من إضافة VSCode وانقر على حقل <a href="api/core/ViewChild"><code>@ViewChild</code></a> مثلًا.
 انظر المزيد من التفاصيل في القسم <a href="#vscode-extension">أدناه</a>.</p>
 
   <h2 id="what-does-the-migration-change">
-    <a href="#what-does-the-migration-change" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ما الذي يغيّره الترحيل؟">ما الذي يغيّره الترحيل؟</a>
+    <a href="#what-does-the-migration-change" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ما الذي يغيّره الـ migration؟">ما الذي يغيّره الـ migration؟</a>
   </h2>
   
     <ol class="docs-ordered-list">
-      <li>تُحدَّث أعضاء الصنف المعلَّمة بـ <a href="api/core/ViewChild"><code>@ViewChild()</code></a> و<a href="api/core/ViewChildren"><code>@ViewChildren</code></a> و<a href="api/core/ContentChild"><code>@ContentChild</code></a> و<a href="api/core/ContentChildren"><code>@ContentChildren</code></a>
-إلى ما يقابلها من الاستعلامات القائمة على الإشارات.</li>
-<li>تُحدَّث المراجع في تطبيقك إلى الاستعلامات المُرحَّلة لتستدعي الإشارة.
+      <li>تُحدَّث أعضاء الصنف (class) المعلَّمة بـ <a href="api/core/ViewChild"><code>@ViewChild()</code></a> و<a href="api/core/ViewChildren"><code>@ViewChildren</code></a> و<a href="api/core/ContentChild"><code>@ContentChild</code></a> و<a href="api/core/ContentChildren"><code>@ContentChildren</code></a>
+إلى ما يقابلها من الـ queries القائمة على الـ signals.</li>
+<li>تُحدَّث المراجع في تطبيقك إلى الـ queries المنقولة لتستدعي الـ signal.
   <ul class="docs-list">
-    <li>ويشمل ذلك المراجع في القوالب (templates)، أو ربط العنصر المضيف، أو شيفرة TypeScript.</li>
+    <li>ويشمل ذلك المراجع في الـ templates، أو الـ host bindings، أو شيفرة TypeScript.</li>
 
   </ul>
   </li>
@@ -74,27 +74,27 @@
   <h2 id="configuration-options">
     <a href="#configuration-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خيارات الإعداد">خيارات الإعداد</a>
   </h2>
-  <p>يدعم الترحيل بعض الخيارات لضبطه بدقة وفق احتياجاتك الخاصة.</p>
+  <p>يدعم الـ migration بعض الخيارات لضبطه بدقة وفق احتياجاتك الخاصة.</p>
 
   <h3 id="--path">
     <a href="#--path" class="docs-anchor" tabindex="-1" aria-label="رابط إلى --path"><code>--path</code></a>
   </h3>
-  <p>افتراضيًا، يحدّث الترحيل مساحة عمل (workspace) Angular CLI بأكملها.
-ويمكنك باستخدام هذا الخيار حصر الترحيل في مجلد فرعي محدد.</p>
+  <p>افتراضيًا، يحدّث الـ migration الـ workspace في Angular CLI بأكمله.
+ويمكنك باستخدام هذا الخيار حصر الـ migration في مجلد فرعي محدد.</p>
 
   <h3 id="--best-effort-mode">
     <a href="#--best-effort-mode" class="docs-anchor" tabindex="-1" aria-label="رابط إلى --best-effort-mode"><code>--best-effort-mode</code></a>
   </h3>
-  <p>افتراضيًا، يتخطى الترحيل الاستعلامات التي لا يمكن ترحيلها بأمان.
+  <p>افتراضيًا، يتخطى الـ migration الـ queries التي لا يمكن نقلها بأمان.
 إذ يحاول إعادة هيكلة الشيفرة بأكبر قدر ممكن من الأمان.</p>
-<p>وعند تفعيل الخيار <code>--best-effort-mode</code>، يحاول الترحيل بجرأة
-ترحيل أكبر قدر ممكن، حتى لو أدى ذلك إلى تعطّل عملية البناء لديك.</p>
+<p>وعند تفعيل الخيار <code>--best-effort-mode</code>، يحاول الـ migration بجرأة
+نقل أكبر قدر ممكن، حتى لو أدى ذلك إلى تعطّل عملية البناء لديك.</p>
 
   <h3 id="--insert-todos">
     <a href="#--insert-todos" class="docs-anchor" tabindex="-1" aria-label="رابط إلى --insert-todos"><code>--insert-todos</code></a>
   </h3>
-  <p>عند تفعيل هذا الخيار، يضيف الترحيل تعليقات TODO إلى الاستعلامات التي تعذّر ترحيلها.
-وتتضمن هذه التعليقات سبب تخطي الاستعلامات. على سبيل المثال:</p>
+  <p>عند تفعيل هذا الخيار، يضيف الـ migration تعليقات TODO إلى الـ queries التي تعذّر نقلها.
+وتتضمن هذه التعليقات سبب تخطي الـ queries. على سبيل المثال:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// TODO: Skipped for migration because:</span></span>
@@ -105,8 +105,8 @@
     <a href="#--analysis-dir" class="docs-anchor" tabindex="-1" aria-label="رابط إلى --analysis-dir"><code>--analysis-dir</code></a>
   </h3>
   <p>في المشاريع الكبيرة، يمكنك استخدام هذا الخيار لتقليل عدد الملفات التي يجري تحليلها.
-افتراضيًا، يحلّل الترحيل مساحة العمل بأكملها، بصرف النظر عن الخيار <code>--path</code>، وذلك
-لتحديث جميع المراجع المتأثرة بترحيل تصريح استعلام.</p>
+افتراضيًا، يحلّل الـ migration الـ workspace بأكمله، بصرف النظر عن الخيار <code>--path</code>، وذلك
+لتحديث جميع المراجع المتأثرة بالـ migration لتصريح الـ query.</p>
 <p>وبهذا الخيار، يمكنك حصر التحليل في مجلد فرعي. لاحظ أن هذا يعني أن أي
 مراجع خارج هذا المجلد تُتخطى دون تنبيه، وقد يؤدي ذلك إلى تعطّل عملية البناء لديك.</p>
 
@@ -116,13 +116,13 @@
   <p>
   <img src="assets/images/migrations/signal-queries-vscode.png" alt="لقطة شاشة لإضافة VSCode والنقر على حقل `@ViewChild`" class="docs-image" title="لقطة شاشة لإضافة VSCode والنقر على حقل `@ViewChild`.">
   </p>
-<p>يتوفر الترحيل بوصفه <a href="https://code.visualstudio.com/docs/typescript/typescript-refactoring#_refactoring" target="_blank">إجراء إعادة هيكلة للشيفرة</a> في VSCode.</p>
-<p>للاستفادة من الترحيل عبر VSCode، ثبّت أحدث إصدار من إضافة VSCode ثم انقر:</p>
+<p>يتوفر الـ migration بوصفه <a href="https://code.visualstudio.com/docs/typescript/typescript-refactoring#_refactoring" target="_blank">إجراء إعادة هيكلة للشيفرة</a> في VSCode.</p>
+<p>للاستفادة من الـ migration عبر VSCode، ثبّت أحدث إصدار من إضافة VSCode ثم انقر:</p>
 
   <ul class="docs-list">
     <li>على حقل <a href="api/core/ViewChild"><code>@ViewChild</code></a> أو <a href="api/core/ViewChildren"><code>@ViewChildren</code></a> أو <a href="api/core/ContentChild"><code>@ContentChild</code></a> أو <a href="api/core/ContentChildren"><code>@ContentChildren</code></a>.</li>
-<li>على موجّه/مكوّن</li>
+<li>على الـ directive أو الـ component</li>
 
   </ul>
   <p>بعد ذلك، انتظر ظهور زر إعادة الهيكلة في VSCode ذي المصباح الأصفر.
-وعبر هذا الزر يمكنك اختيار ترحيل استعلامات الإشارات.</p>
+وعبر هذا الزر يمكنك اختيار الـ migration الخاص بالـ signal queries.</p>

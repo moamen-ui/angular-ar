@@ -7,11 +7,11 @@
         
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">الموجّهات</h1>
+    <h1 tabindex="-1">الـ directives</h1>
   </div>
 
         <p><!-- markdownlint-disable-line -->
-تضيف الموجّهات (directives) سلوكًا إلى العناصر والمكوّنات في تطبيقات Angular الخاصة بك.</p>
+تضيف الـ directives سلوكًا إلى العناصر (element) والـ components في تطبيقات Angular.</p>
       </div>
 
       <!-- illustration -->
@@ -312,27 +312,27 @@
 
     </div>
   </div>
-  <p>يمكن للموجّه أن يغيّر مظهر العنصر، أو سلوكه، أو طريقة اندماجه في DOM. يأتي Angular مع عدة موجّهات مدمجة، ويمكنك كتابة موجّهاتك الخاصة.</p>
+  <p>يمكن للـ directive أن يغيّر مظهر العنصر، أو سلوكه، أو طريقة اندماجه في الـ DOM. يأتي Angular مع عدة directives مدمجة، ويمكنك كتابة الـ directives الخاصة بك.</p>
 
   <h2 id="when-to-use-a-directive">
-    <a href="#when-to-use-a-directive" class="docs-anchor" tabindex="-1" aria-label="رابط إلى متى تستخدم الموجّه">متى تستخدم الموجّه</a>
+    <a href="#when-to-use-a-directive" class="docs-anchor" tabindex="-1" aria-label="رابط إلى متى تستخدم الـ directive">متى تستخدم الـ directive</a>
   </h2>
-  <p>تكون الموجّهات في أقصى فعاليتها عندما تغلّف سلوكًا <strong>قابلًا لإعادة الاستخدام</strong> تريد تطبيقه على عنصر أو مكوّن (component) موجود.</p>
+  <p>تكون الـ directives في أقصى فعاليتها عندما تغلّف سلوكًا <strong>قابلًا لإعادة الاستخدام</strong> تريد تطبيقه على عنصر (element) أو component موجود.</p>
 <p>من الأمثلة الشائعة:</p>
 
   <ul class="docs-list">
     <li>تطبيق المظهر أو السلوك نفسه على عناصر كثيرة، مثل التركيز التلقائي أو التلميح (tooltip).</li>
-<li>القراءة من DOM الخاص بالعنصر المضيف (host element) أو من سماته أو أصناف CSS الخاصة به، أو الكتابة إليها.</li>
-<li>إضافة سلوك إلى مكوّن لا تملكه دون تغيير شيفرته المصدرية.</li>
+<li>القراءة من الـ DOM الخاص بالـ host element أو من سماته (attribute) أو أصناف CSS (CSS class) الخاصة به، أو الكتابة إليها.</li>
+<li>إضافة سلوك إلى component لا تملكه دون تغيير شيفرته المصدرية.</li>
 
   </ul>
-  <p>إذا احتجت إلى عرض ترميز خاص بك أو إدارة جزء من واجهة المستخدم له قالبه الخاص، فاستخدم <a href="guide/components">مكوّنًا</a>، وهو موجّه متخصص له قالبه (template) الخاص.</p>
+  <p>إذا احتجت إلى عرض ترميز خاص بك أو إدارة جزء من واجهة المستخدم له الـ template الخاص به، فاستخدم <a href="guide/components">component</a>، وهو directive متخصص له الـ template الخاص به.</p>
 
   <h2 id="a-quick-example">
     <a href="#a-quick-example" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مثال سريع">مثال سريع</a>
   </h2>
-  <p>لنفترض أنك تريد تمييز العناصر عندما يمرر المستخدم مؤشر الفأرة فوقها، بتغيير لون خلفيتها إلى الأصفر. بدلًا من تكرار منطق معالجة الأحداث نفسه على كل عنصر، يمكنك تغليف هذا السلوك في موجّه وتطبيقه حيثما احتجت إليه.</p>
-<p>يضبط الموجّه <code>appHighlight</code> التالي لون خلفية العنصر المضيف عند دخول مؤشر الفأرة، ويزيله عند خروجه:</p>
+  <p>لنفترض أنك تريد تمييز العناصر (element) عندما يمرر المستخدم مؤشر الفأرة فوقها، بتغيير لون خلفيتها إلى الأصفر. بدلًا من تكرار منطق معالجة الأحداث (event) نفسه على كل عنصر، يمكنك تغليف هذا السلوك في directive وتطبيقه حيثما احتجت إليه.</p>
+<p>يضبط الـ directive <code>appHighlight</code> التالي لون خلفية الـ host element عند دخول مؤشر الفأرة، ويزيله عند خروجه:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -348,39 +348,39 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> HighlightDirective</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  protected</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> isHovered</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>تستمع البيانات الوصفية (metadata) في <code>host</code> إلى أحداث الفأرة لتحديث الإشارة (signal) <code>isHovered</code>، وتربط نمط <code>background-color</code> للعنصر المضيف بقيمة الإشارة.</p>
-<p>طبّق الموجّه بإضافة محدِّده (selector) بوصفه سمة على عنصر:</p>
+  </div><p>يستمع الـ metadata في <code>host</code> إلى أحداث الفأرة لتحديث الـ signal <code>isHovered</code>، ويربط نمط <code>background-color</code> للـ host element بقيمة الـ signal.</p>
+<p>طبّق الـ directive بإضافة الـ selector الخاص به بوصفه سمة (attribute) على عنصر:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> appHighlight</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Highlight me!&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div><p>كل عنصر يحمل السمة <code>appHighlight</code> يكتسب سلوك التمرير نفسه، مع تعريف المنطق في مكان واحد.</p>
 
   <h2 id="types-of-directives">
-    <a href="#types-of-directives" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنواع الموجّهات">أنواع الموجّهات</a>
+    <a href="#types-of-directives" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنواع الـ directives">أنواع الـ directives</a>
   </h2>
-  <p>في Angular ثلاثة أنواع رئيسية من الموجّهات:</p>
+  <p>في Angular ثلاثة أنواع رئيسية من الـ directives:</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
       <thead>
         <tr>
-<th align="left">نوع الموجّه</th>
+<th align="left">نوع الـ directive</th>
 <th align="left">التفاصيل</th>
 </tr>
 
       </thead>
       <tbody>
         <tr>
-<td align="left"><a href="guide/components">المكوّنات</a></td>
-<td align="left">تعرّف واجهة مستخدم قابلة لإعادة الاستخدام لها قالبها الخاص.</td>
+<td align="left"><a href="guide/components">الـ components</a></td>
+<td align="left">تعرّف واجهة مستخدم قابلة لإعادة الاستخدام لها الـ template الخاص بها.</td>
 </tr>
 <tr>
-<td align="left"><a href="guide/directives/attribute-directives">موجّهات السمة</a></td>
-<td align="left">تغيّر مظهر أو سلوك عنصر أو مكوّن أو موجّه آخر.</td>
+<td align="left"><a href="guide/directives/attribute-directives">الـ attribute directives</a></td>
+<td align="left">تغيّر مظهر أو سلوك عنصر أو component أو directive آخر.</td>
 </tr>
 <tr>
-<td align="left"><a href="guide/directives/structural-directives">الموجّهات البنيوية</a></td>
-<td align="left">تغيّر تخطيط DOM بإضافة عناصر DOM وإزالتها.</td>
+<td align="left"><a href="guide/directives/structural-directives">الـ structural directives</a></td>
+<td align="left">تغيّر تخطيط الـ DOM بإضافة عناصر DOM وإزالتها.</td>
 </tr>
 
       </tbody>
@@ -390,20 +390,20 @@
   <h2 id="whats-next">
     <a href="#whats-next" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ما التالي">ما التالي</a>
   </h2>
-  <p>تعرّف أكثر على كل نوع من الموجّهات في الأدلة التالية.</p>
+  <p>تعرّف أكثر على كل نوع من الـ directives في الأدلة التالية.</p>
 
     <nav class="docs-pill-row">
       
     <a class="docs-pill" href="guide/directives/attribute-directives">
-      موجّهات السمة
+      الـ attribute directives
     </a>
     
     <a class="docs-pill" href="guide/directives/structural-directives">
-      الموجّهات البنيوية
+      الـ structural directives
     </a>
     
     <a class="docs-pill" href="guide/directives/directive-composition-api">
-      واجهة تركيب الموجّهات البرمجية
+      الـ directive composition API
     </a>
     
 

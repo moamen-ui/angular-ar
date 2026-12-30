@@ -4,12 +4,12 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">الترحيل إلى الدالة <code>inject</code></h1>
+    <h1 tabindex="-1">الـ migration إلى الدالة <code>inject</code></h1>
   </div>
     </header>
-    <p>توفّر دالة <a href="api/core/inject"><code>inject</code></a> في Angular أنواعًا أكثر دقة وتوافقًا أفضل مع المزخرِفات (decorators) القياسية، مقارنةً بالحقن (injection) عبر الدالة البانية.</p>
-<p>يحوّل مخطط التوليد (schematic) هذا الحقن القائم على الدالة البانية في أصنافك إلى استخدام دالة <a href="api/core/inject"><code>inject</code></a> بدلًا منه.</p>
-<p>شغّل المخطط بالأمر التالي:</p>
+    <p>توفّر دالة <a href="api/core/inject"><code>inject</code></a> في Angular أنواعًا (type) أكثر دقة وتوافقًا أفضل مع الـ decorators القياسية، مقارنةً بالحقن (injection) عبر الـ constructor.</p>
+<p>يحوّل هذا الـ schematic الحقن القائم على الـ constructor في أصنافك (class) إلى استخدام دالة <a href="api/core/inject"><code>inject</code></a> بدلًا منه.</p>
+<p>شغّل الـ schematic بالأمر التالي:</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @angular/core:inject</span></span></code></pre>
@@ -47,32 +47,32 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h2 id="migration-options">
-    <a href="#migration-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خيارات الترحيل">خيارات الترحيل</a>
+    <a href="#migration-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خيارات الـ migration">خيارات الـ migration</a>
   </h2>
-  <p>يتضمن الترحيل (migration) عدة خيارات لتخصيص ناتجه.</p>
+  <p>يتضمن الـ migration عدة خيارات لتخصيص ناتجه.</p>
 
   <h3 id="path">
     <a href="#path" class="docs-anchor" tabindex="-1" aria-label="رابط إلى path"><code>path</code></a>
   </h3>
-  <p>يحدد المسار الفرعي في مشروعك الذي يجب ترحيله. مرّر <code>.</code> أو اتركه فارغًا
-لترحيل المجلد بأكمله.</p>
+  <p>يحدد المسار الفرعي في مشروعك الذي يجب تطبيق الـ migration عليه. مرّر <code>.</code> أو اتركه فارغًا
+لتطبيق الـ migration على المجلد بأكمله.</p>
 
   <h3 id="migrateabstractclasses">
     <a href="#migrateabstractclasses" class="docs-anchor" tabindex="-1" aria-label="رابط إلى migrateAbstractClasses"><code>migrateAbstractClasses</code></a>
   </h3>
-  <p>لا يتحقق Angular من أن معاملات الأصناف المجردة قابلة للحقن. وهذا يعني أن
-الترحيل لا يستطيع ترحيلها إلى <a href="api/core/inject"><code>inject</code></a> على نحو موثوق دون المخاطرة بحدوث أعطال، ولهذا فهي
-معطّلة افتراضيًا. فعّل هذا الخيار إذا أردت ترحيل الأصناف المجردة، لكن لاحظ
+  <p>لا يتحقق Angular من أن معاملات (parameter) الأصناف (class) المجردة قابلة للحقن. وهذا يعني أن
+الـ migration لا يستطيع نقلها إلى <a href="api/core/inject"><code>inject</code></a> على نحو موثوق دون المخاطرة بحدوث أعطال، ولهذا فهي
+معطّلة افتراضيًا. فعّل هذا الخيار إذا أردت نقل الأصناف المجردة، لكن لاحظ
 أنك قد تضطر إلى <strong>إصلاح بعض الأعطال يدويًا</strong>.</p>
 
   <h3 id="backwardscompatibleconstructors">
     <a href="#backwardscompatibleconstructors" class="docs-anchor" tabindex="-1" aria-label="رابط إلى backwardsCompatibleConstructors"><code>backwardsCompatibleConstructors</code></a>
   </h3>
-  <p>افتراضيًا، يحاول الترحيل تنظيف الشيفرة قدر استطاعته، ويشمل ذلك حذف
-المعاملات من الدالة البانية، بل وحذف الدالة البانية كلها إذا لم تحتوِ على أي شيفرة.
-وقد يؤدي ذلك في بعض الحالات إلى أخطاء ترجمة برمجية (compile) عندما ترث أصناف ذات مزخرِفات Angular من
-أصناف أخرى ذات مزخرِفات Angular. وإذا فعّلت هذا الخيار، فسيولّد الترحيل
-توقيعًا إضافيًا للدالة البانية للحفاظ على التوافق مع الإصدارات السابقة، مقابل مزيد من الشيفرة.</p>
+  <p>افتراضيًا، يحاول الـ migration تنظيف الشيفرة قدر استطاعته، ويشمل ذلك حذف
+المعاملات (parameter) من الـ constructor، بل وحذف الـ constructor كله إذا لم يحتوِ على أي شيفرة.
+وقد يؤدي ذلك في بعض الحالات إلى أخطاء ترجمة برمجية (compile) عندما ترث أصناف (class) ذات decorators من Angular من
+أصناف أخرى ذات decorators من Angular. وإذا فعّلت هذا الخيار، فسيولّد الـ migration
+توقيعًا إضافيًا للـ constructor للحفاظ على التوافق مع الإصدارات السابقة، مقابل مزيد من الشيفرة.</p>
 
   <h4 id="backwards-compatible-constructors-before">
     <a href="#backwards-compatible-constructors-before" class="docs-anchor" tabindex="-1" aria-label="رابط إلى قبل">قبل</a>
@@ -108,11 +108,11 @@
   <h3 id="nonnullableoptional">
     <a href="#nonnullableoptional" class="docs-anchor" tabindex="-1" aria-label="رابط إلى nonNullableOptional"><code>nonNullableOptional</code></a>
   </h3>
-  <p>إذا فشل الحقن لمعامل يحمل المزخرِف <a href="api/core/Optional"><code>@Optional</code></a>، يُرجع Angular القيمة <code>null</code>، وهذا
-يعني أن النوع الحقيقي لأي معامل <a href="api/core/Optional"><code>@Optional</code></a> سيكون <code>| null</code>. لكن لأن المزخرِفات
+  <p>إذا فشل الحقن لمعامل (parameter) يحمل الـ decorator <a href="api/core/Optional"><code>@Optional</code></a>، يُرجع Angular القيمة <code>null</code>، وهذا
+يعني أن النوع (type) الحقيقي لأي معامل <a href="api/core/Optional"><code>@Optional</code></a> سيكون <code>| null</code>. لكن لأن الـ decorators
 لا تستطيع التأثير في أنواعها، فهناك كثير من الشيفرة القائمة التي نوعها غير صحيح. ويُصحَّح
-النوع في <code>inject()</code>، مما قد يؤدي إلى ظهور أخطاء ترجمة برمجية جديدة. وإذا فعّلت هذا الخيار،
-فسيضيف الترحيل تأكيد عدم الفراغ (non-null assertion) بعد استدعاء <code>inject()</code> ليطابق النوع القديم،
+النوع في <code>inject()</code>، مما قد يؤدي إلى ظهور أخطاء ترجمة برمجية (compile) جديدة. وإذا فعّلت هذا الخيار،
+فسيضيف الـ migration تأكيد عدم الفراغ (non-null assertion) بعد استدعاء <code>inject()</code> ليطابق النوع القديم،
 مقابل احتمال إخفاء أخطاء الأنواع.</p>
 
       <div class="docs-alert docs-alert-note">

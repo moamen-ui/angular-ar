@@ -1,0 +1,1 @@
+import{t as x}from"./chunk-DTReHxBr.js";import"./main-SMIEJPB6.js";export{x as FavoriteColorReactive};

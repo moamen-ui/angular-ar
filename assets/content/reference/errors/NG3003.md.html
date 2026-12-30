@@ -7,8 +7,8 @@
     <h1 tabindex="-1">اكتُشفت حلقة استيراد</h1>
   </div>
     </header>
-    <p>هناك مكوّن (component) أو موجّه (directive) أو أنبوب (pipe) يشير إليه هذا المكوّن، وستتطلب الإشارة إليه من المصرِّف (compiler) إضافة استيراد يؤدي إلى حلقة من الاستيرادات.
-على سبيل المثال، تصوّر سيناريو يشير فيه <code>Parent</code> إلى <code>Child</code> في قالبه (template):</p>
+    <p>هناك component أو directive أو pipe يشير إليه هذا الـ component، وسيتطلب ذلك من المصرِّف (compiler) إضافة استيراد يؤدي إلى حلقة من الاستيرادات.
+على سبيل المثال، تصوّر سيناريو يشير فيه <code>Parent</code> إلى <code>Child</code> في الـ template الخاص به:</p>
 <div class="docs-code" header="parent.ts">
     <div class="docs-code-header"><h3>parent.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -32,12 +32,12 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Child</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> parent</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(Parent);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>يوجد بالفعل استيراد من <code>child.ts</code> إلى <code>parent.ts</code>، لأن <code>Child</code> يشير إلى <code>Parent</code> في مُنشئه.
+  </div><p>يوجد بالفعل استيراد من <code>child.ts</code> إلى <code>parent.ts</code>، لأن <code>Child</code> يشير إلى <code>Parent</code> في الـ constructor الخاص به.
 </p>
 
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>مفيد:</strong> يحتوي قالب المكوّن الأب على <code>&lt;child&gt;&lt;/child&gt;</code>.
-لذا يجب أن تحتوي الشيفرة المولَّدة لهذا القالب على مرجع إلى الصنف (class) <code>Child</code>.
+        <p><strong>مفيد:</strong> يحتوي الـ template الخاص بالـ component الأب (parent) على <code>&lt;child&gt;&lt;/child&gt;</code>.
+لذا يجب أن تحتوي الشيفرة المولَّدة لهذا الـ template على مرجع إلى الصنف (class) <code>Child</code>.
 ولإنشاء هذا المرجع، سيتعين على المصرِّف إضافة استيراد من <code>parent.ts</code> إلى <code>child.ts</code>، مما يسبب حلقة استيراد:</p>
       </div>
       <div class="docs-code">
@@ -47,14 +47,14 @@
   <h2 id="remote-scoping">
     <a href="#remote-scoping" class="docs-anchor" tabindex="-1" aria-label="رابط إلى النطاق البعيد">النطاق البعيد</a>
   </h2>
-  <p>إذا كنت تستخدم NgModules، فلتجنّب إضافة استيرادات تُنشئ حلقات، تُضاف شيفرة إضافية إلى صنف <a href="api/core/NgModule"><code>NgModule</code></a> الذي صُرِّح فيه بالمكوّن الذي يربط التبعيات (dependency).</p>
+  <p>إذا كنت تستخدم NgModules، فلتجنّب إضافة استيرادات تُنشئ حلقات، تُضاف شيفرة إضافية إلى صنف <a href="api/core/NgModule"><code>NgModule</code></a> الذي صُرِّح فيه بالـ component الذي يربط الـ dependencies.</p>
 <p>ويُعرف هذا باسم «النطاق البعيد» (remote scoping).</p>
 
   <h2 id="libraries">
     <a href="#libraries" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المكتبات">المكتبات</a>
   </h2>
-  <p>للأسف، شيفرة «النطاق البعيد» ذات آثار جانبية (مما يمنع إزالة الشيفرة غير المستخدمة (tree shaking))، ولا يمكن استخدامها في المكتبات (library).
-لذا عند بناء المكتبات باستخدام الإعداد <code>&quot;compilationMode&quot;: &quot;partial&quot;</code>، سيؤدي أي مكوّن يتطلب استيرادًا دائريًا إلى إطلاق خطأ المصرِّف <code>NG3003</code> هذا.</p>
+  <p>للأسف، شيفرة «النطاق البعيد» ذات side effects (مما يمنع الـ tree shaking)، ولا يمكن استخدامها في المكتبات.
+لذا عند بناء المكتبات باستخدام الإعداد <code>&quot;compilationMode&quot;: &quot;partial&quot;</code>، سيؤدي أي component يتطلب استيرادًا دائريًا إلى إطلاق خطأ المصرِّف <code>NG3003</code> هذا.</p>
 
   <h2 id="debugging-the-error">
     <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تصحيح الخطأ">تصحيح الخطأ</a>
@@ -65,14 +65,14 @@
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>The component Child is used in the template but importing it would create a cycle:</span></span>
 <span class="line"><span>/parent.ts -&gt; /child.ts -&gt; /parent.ts</span></span></code></pre>
-  </div><p>استخدم ذلك لتحديد الكيفية التي يعود بها المكوّن أو الأنبوب أو الموجّه المشار إليه إلى الاعتماد على المكوّن الذي تجري ترجمته.
+  </div><p>استخدم ذلك لتحديد الكيفية التي يعود بها الـ component أو الـ pipe أو الـ directive المشار إليه إلى الاعتماد على الـ component الذي تجري ترجمته.
 إليك بعض الأفكار لإصلاح المشكلة:</p>
 
   <ul class="docs-list">
-    <li>حاول إعادة ترتيب تبعياتك لتجنّب الحلقة.
+    <li>حاول إعادة ترتيب الـ dependencies لتجنّب الحلقة.
 على سبيل المثال، استخدم واجهة وسيطة (interface) مخزّنة في ملف مستقل يمكن استيرادها في كلا الملفين المعتمدين دون التسبب في حلقة استيراد.</li>
-<li>انقل الأصناف التي يشير بعضها إلى بعض إلى الملف نفسه، لتجنّب أي استيرادات بينها.</li>
-<li>حوّل عبارات الاستيراد إلى استيرادات للأنواع فقط (باستخدام صياغة <code>import type</code>) إذا كانت التصريحات المستوردة تُستخدم بوصفها أنواعًا فقط، لأن استيرادات الأنواع فقط لا تسهم في الحلقات.</li>
+<li>انقل الأصناف (class) التي يشير بعضها إلى بعض إلى الملف نفسه، لتجنّب أي استيرادات بينها.</li>
+<li>حوّل عبارات (statement) الاستيراد إلى استيرادات للأنواع (type) فقط (باستخدام صياغة <code>import type</code>) إذا كانت التصريحات المستوردة تُستخدم بوصفها أنواعًا فقط، لأن استيرادات الأنواع فقط لا تسهم في الحلقات.</li>
 
   </ul>
   

@@ -1,0 +1,1 @@
+import{t as M}from"./chunk-DvSpF0UO.js";import"./main-SMIEJPB6.js";export{M as NameEditorComponent};

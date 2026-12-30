@@ -4,21 +4,21 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">تعارض في توليد معرّف المكوّن</h1>
+    <h1 tabindex="-1">تعارض في توليد معرّف الـ component</h1>
   </div>
     </header>
-    <p>عند إنشاء المكوّنات (components)، يولّد Angular معرّفًا فريدًا لكل مكوّن. يُولَّد هذا المعرّف باستخدام البيانات الوصفية (metadata) لمكوّن Angular، ومنها على سبيل المثال لا الحصر: المحدِّدات (selectors)، وعدد عمليات ربط العنصر المضيف، وأسماء خصائص الصنف، واستعلامات العرض والمحتوى. عندما تتطابق البيانات الوصفية لمكوّنين (وغالبًا ما يتشاركان المحدِّد نفسه)، يحدث تعارض في توليد المعرّف.</p>
-<p>تُستخدم معرّفات المكوّنات في Angular داخليًا:</p>
+    <p>عند إنشاء الـ components، يولّد Angular معرّفًا فريدًا لكل component. يُولَّد هذا المعرّف باستخدام الـ metadata الخاص بـ component في Angular، ومنها على سبيل المثال لا الحصر: الـ selectors، وعدد الـ host bindings، وأسماء خصائص (property) الصنف (class)، والـ view queries والـ content queries. عندما تتطابق الـ metadata لاثنين من الـ components (وغالبًا ما تتشارك الـ selector نفسه)، يحدث تعارض في توليد المعرّف.</p>
+<p>تُستخدم معرّفات الـ components في Angular داخليًا:</p>
 
   <ul class="docs-list">
-    <li>لإضافة توصيفات إلى عقد DOM من أجل تغليف التنسيقات</li>
-<li>أثناء <a href="guide/hydration">الترطيب (hydration)</a> لاستعادة حالة التطبيق بعد <a href="guide/ssr">العرض من جهة الخادم (SSR)</a>.</li>
+    <li>لإضافة توصيفات إلى عقد (node) DOM من أجل تغليف التنسيقات</li>
+<li>أثناء <a href="guide/hydration">الـ hydration</a> لاستعادة حالة (state) التطبيق بعد <a href="guide/ssr">الـ server-side rendering</a>.</li>
 
   </ul>
-  <p>لتجنّب المشكلات التي قد يسببها تعارض معرّفات المكوّنات، يُنصح بحلها كما هو موضح أدناه.</p>
+  <p>لتجنّب المشكلات التي قد يسببها تعارض معرّفات الـ components، يُنصح بحلها كما هو موضح أدناه.</p>
 
   <h2 id="example-of-a-component-id-collision">
-    <a href="#example-of-a-component-id-collision" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مثال على تعارض معرّف المكوّن">مثال على تعارض معرّف المكوّن</a>
+    <a href="#example-of-a-component-id-collision" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مثال على تعارض معرّف الـ component">مثال على تعارض معرّف الـ component</a>
   </h2>
   <div class="docs-code">
     
@@ -33,16 +33,16 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  template: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'empty-template'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> SomeMocked</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
-  </div><p>سيؤدي تعريف هذين المكوّنين إلى تعارض في توليد المعرّف، وسيظهر تحذير أثناء التطوير.</p>
+  </div><p>سيؤدي تعريف هذين الاثنين من الـ components إلى تعارض في توليد المعرّف، وسيظهر تحذير أثناء التطوير.</p>
 
   <h2 id="debugging-the-error">
     <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تصحيح الخطأ">تصحيح الخطأ</a>
   </h2>
-  <p>تتضمن رسالة التحذير اسمَي صنفَي المكوّنين اللذين تتعارض معرّفاتهما.</p>
+  <p>تتضمن رسالة التحذير أسماء الأصناف (class) الخاصة باثنين من الـ components تتعارض معرّفاتهما.</p>
 <p>يمكن حل المشكلة باستخدام أحد الحلول التالية:</p>
 
     <ol class="docs-ordered-list">
-      <li><p>غيّر محدِّد أحد المكوّنين. مثلًا باستخدام محدِّد زائف (pseudo-selector) بلا أثر مثل <code>:not()</code> مع اسم وسم مختلف.</p>
+      <li><p>غيّر الـ selector الخاص بأحد اثنين من الـ components. مثلًا باستخدام pseudo-selector بلا أثر مثل <code>:not()</code> مع اسم وسم مختلف.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -51,7 +51,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> SomeMocked</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
   </div></li>
-<li><p>أضف سمة مضيف إضافية إلى أحد المكوّنين.</p>
+<li><p>أضف سمة (attribute) مضيف إضافية إلى أحد اثنين من الـ components.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>

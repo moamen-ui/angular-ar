@@ -17,7 +17,7 @@
       <p>للإبلاغ عن ثغرة أمنية في Angular، استخدم خاصية الإبلاغ الخاص عن الثغرات في GitHub (GitHub Private Vulnerability Reporting) على المستودع المعني، حتى يمكن تنسيق الإصلاحات والنشرات الأمنية قبل الإفصاح العلني. لا تفتح بلاغات (issues) أو طلبات دمج عامة بشأن الثغرات الأمنية.</p>
 
   <ul class="docs-list">
-    <li>إطار العمل Angular (<code>angular/angular</code>): <a href="https://github.com/angular/angular/security/advisories/new" target="_blank">أبلغ عن ثغرة</a> (<a href="https://github.com/angular/angular/blob/main/SECURITY.md" target="_blank">سياسة الأمان</a>)</li>
+    <li>إطار العمل (framework) Angular (<code>angular/angular</code>): <a href="https://github.com/angular/angular/security/advisories/new" target="_blank">أبلغ عن ثغرة</a> (<a href="https://github.com/angular/angular/blob/main/SECURITY.md" target="_blank">سياسة الأمان</a>)</li>
 <li>Angular CLI و<code>@angular/ssr</code> (<code>angular/angular-cli</code>): <a href="https://github.com/angular/angular-cli/security/advisories/new" target="_blank">أبلغ عن ثغرة</a> (<a href="https://github.com/angular/angular-cli/blob/main/SECURITY.md" target="_blank">سياسة الأمان</a>)</li>
 <li>Angular Material وCDK وAria (<code>angular/components</code>): <a href="https://github.com/angular/components/security/advisories/new" target="_blank">أبلغ عن ثغرة</a> (<a href="https://github.com/angular/components/blob/main/SECURITY.md" target="_blank">سياسة الأمان</a>)</li>
 
@@ -35,39 +35,39 @@
     <ol class="docs-ordered-list">
       <li><strong>واكب أحدث إصدارات مكتبات Angular</strong> - تحصل مكتبات Angular على تحديثات منتظمة، وقد تصلح هذه التحديثات عيوبًا أمنية اكتُشفت في الإصدارات السابقة. راجع <a href="https://github.com/angular/angular/blob/main/CHANGELOG.md" target="_blank">سجل التغييرات</a> الخاص بـ Angular لمعرفة التحديثات المتعلقة بالأمان.</li>
 <li><strong>لا تعدّل نسختك من Angular</strong> - تميل الإصدارات الخاصة والمخصصة من Angular إلى التخلف عن الإصدار الحالي، وقد لا تتضمن إصلاحات وتحسينات أمنية مهمة. بدلًا من ذلك، شارك تحسيناتك على Angular مع المجتمع وقدّم طلب دمج.</li>
-<li><strong>تجنّب واجهات Angular البرمجية الموسومة في التوثيق بأنها "<em>Security Risk</em>"</strong> - لمزيد من المعلومات، راجع قسم <a href="#trusting-safe-values">الوثوق بالقيم الآمنة</a> في هذه الصفحة.</li>
+<li><strong>تجنّب الـ APIs الخاصة بـ Angular الموسومة في التوثيق بأنها "<em>Security Risk</em>"</strong> - لمزيد من المعلومات، راجع قسم <a href="#trusting-safe-values">الوثوق بالقيم الآمنة</a> في هذه الصفحة.</li>
 
     </ol>
     
   <h2 id="preventing-cross-site-scripting-xss">
     <a href="#preventing-cross-site-scripting-xss" class="docs-anchor" tabindex="-1" aria-label="رابط إلى منع البرمجة النصية العابرة للمواقع (XSS)">منع البرمجة النصية العابرة للمواقع (XSS)</a>
   </h2>
-  <p>تمكّن <a href="https://en.wikipedia.org/wiki/Cross-site_scripting" target="_blank">البرمجة النصية العابرة للمواقع (XSS)</a> المهاجمين من حقن شيفرة خبيثة في صفحات الويب.
+  <p>تمكّن <a href="https://en.wikipedia.org/wiki/Cross-site_scripting" target="_blank">البرمجة النصية العابرة للمواقع</a> المهاجمين من حقن شيفرة خبيثة في صفحات الويب.
 ويمكن لهذه الشيفرة بعدئذٍ، على سبيل المثال، أن تسرق بيانات المستخدم وبيانات تسجيل الدخول، أو أن تنفّذ إجراءات تنتحل شخصية المستخدم.
 وهذه واحدة من أكثر الهجمات شيوعًا على الويب.</p>
 <p>لصد هجمات XSS، يجب أن تمنع الشيفرة الخبيثة من دخول نموذج كائن المستند (DOM).
-على سبيل المثال، إذا تمكّن المهاجمون من خداعك لإدراج وسم <code>&lt;script&gt;</code> في DOM، فيمكنهم تشغيل أي شيفرة يريدونها على موقعك.
-ولا يقتصر الهجوم على وسوم <code>&lt;script&gt;</code>؛ فكثير من العناصر والخصائص في DOM تسمح بتنفيذ الشيفرة، مثل <code>&lt;img alt=&quot;&quot; onerror=&quot;...&quot;&gt;</code> و<code>&lt;a href=&quot;javascript:...&quot;&gt;</code>.
-إذا دخلت إلى DOM بيانات يتحكم فيها المهاجم، فتوقّع ثغرات أمنية.</p>
+على سبيل المثال، إذا تمكّن المهاجمون من خداعك لإدراج وسم <code>&lt;script&gt;</code> في الـ DOM، فيمكنهم تشغيل أي شيفرة يريدونها على موقعك.
+ولا يقتصر الهجوم على وسوم <code>&lt;script&gt;</code>؛ فكثير من العناصر (element) والخصائص (property) في الـ DOM تسمح بتنفيذ الشيفرة، مثل <code>&lt;img alt=&quot;&quot; onerror=&quot;...&quot;&gt;</code> و<code>&lt;a href=&quot;javascript:...&quot;&gt;</code>.
+إذا دخلت إلى الـ DOM بيانات يتحكم فيها المهاجم، فتوقّع ثغرات أمنية.</p>
 
   <h3 id="angulars-cross-site-scripting-security-model">
     <a href="#angulars-cross-site-scripting-security-model" class="docs-anchor" tabindex="-1" aria-label="رابط إلى نموذج الأمان في Angular ضد البرمجة النصية العابرة للمواقع">نموذج الأمان في Angular ضد البرمجة النصية العابرة للمواقع</a>
   </h3>
   <p>لصد ثغرات XSS بصورة منهجية، يعامل Angular جميع القيم على أنها غير موثوقة افتراضيًا.
-وعند إدراج قيمة في DOM من ربط (binding) في قالب (template) أو من الاستيفاء النصي (interpolation)، يعقّم Angular القيم غير الموثوقة ويُهرِّبها (escape).
+وعند إدراج قيمة في الـ DOM من الـ template binding أو الـ interpolation، يعقّم Angular القيم غير الموثوقة ويُهرِّبها (escape).
 إذا كانت القيمة قد عُقّمت مسبقًا خارج Angular وتُعدّ آمنة، فأبلغ Angular بذلك بوسم <a href="#trusting-safe-values">القيمة بأنها موثوقة</a>.</p>
-<p>وخلافًا للقيم المستخدمة في العرض، تُعدّ قوالب Angular موثوقة افتراضيًا، وينبغي معاملتها على أنها شيفرة قابلة للتنفيذ.
-لا تُنشئ القوالب أبدًا بدمج مُدخلات المستخدم مع صياغة القوالب.
+<p>وخلافًا للقيم المستخدمة في العرض، تُعدّ الـ templates في Angular موثوقة افتراضيًا، وينبغي معاملتها على أنها شيفرة قابلة للتنفيذ.
+لا تُنشئ الـ templates أبدًا بدمج مُدخلات المستخدم مع صياغة (syntax) الـ templates.
 فذلك يمكّن المهاجمين من <a href="https://en.wikipedia.org/wiki/Code_injection" target="_blank">حقن أي شيفرة يريدونها</a> في تطبيقك.
-لمنع هذه الثغرات، استخدم دائمًا <a href="#use-the-aot-template-compiler">مصرِّف القوالب المسبق (AOT)</a> الافتراضي في عمليات النشر الإنتاجية.</p>
+لمنع هذه الثغرات، استخدم دائمًا <a href="#use-the-aot-template-compiler">مصرِّف (compiler) الـ templates المسبق (AOT)</a> الافتراضي في عمليات النشر الإنتاجية.</p>
 <p>ويمكن توفير طبقة حماية إضافية باستخدام سياسة أمان المحتوى (Content security policy) والأنواع الموثوقة (Trusted Types).
-تعمل ميزتا منصة الويب هاتان على مستوى DOM، وهو أكثر الأماكن فاعلية لمنع مشكلات XSS. ففي هذا المستوى لا يمكن تجاوزهما باستخدام واجهات برمجية أخرى أدنى مستوى.
+تعمل ميزتا منصة الويب هاتان على مستوى الـ DOM، وهو أكثر الأماكن فاعلية لمنع مشكلات XSS. ففي هذا المستوى لا يمكن تجاوزهما باستخدام APIs أخرى أدنى مستوى.
 ولهذا السبب، يُنصح بشدة بالاستفادة من هاتين الميزتين. ولفعل ذلك، اضبط <a href="#content-security-policy">سياسة أمان المحتوى</a> للتطبيق وفعّل <a href="#enforcing-trusted-types">فرض الأنواع الموثوقة</a>.</p>
 
   <h3 id="sanitization-and-security-contexts">
     <a href="#sanitization-and-security-contexts" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التعقيم وسياقات الأمان">التعقيم وسياقات الأمان</a>
   </h3>
-  <p><em>التعقيم</em> هو فحص قيمة غير موثوقة وتحويلها إلى قيمة يكون إدراجها في DOM آمنًا.
+  <p><em>التعقيم</em> هو فحص قيمة غير موثوقة وتحويلها إلى قيمة يكون إدراجها في الـ DOM آمنًا.
 وفي كثير من الحالات، لا يغيّر التعقيم القيمة إطلاقًا.
 ويعتمد التعقيم على السياق.
 فعلى سبيل المثال، قد تكون قيمة غير ضارة في CSS خطيرة في عنوان URL.</p>
@@ -104,12 +104,12 @@
     </table>
   </div>
   <p>يعقّم Angular القيم غير الموثوقة الخاصة بـ HTML وعناوين URL. أما تعقيم عناوين URL للموارد فغير ممكن لأنها قد تحتوي على أي شيفرة كانت.
-وفي وضع التطوير، يطبع Angular تحذيرًا في وحدة التحكم عندما يضطر إلى تغيير قيمة أثناء التعقيم.</p>
+وفي وضع التطوير، يطبع Angular تحذيرًا في وحدة التحكم (console) عندما يضطر إلى تغيير قيمة أثناء التعقيم.</p>
 
   <h3 id="sanitization-example">
     <a href="#sanitization-example" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مثال على التعقيم">مثال على التعقيم</a>
   </h3>
-  <p>يربط القالب التالي قيمة <code>htmlSnippet</code> مرتين: مرةً باستيفائها داخل محتوى عنصر، ومرةً بربطها بالخاصية <code>innerHTML</code> لعنصر:</p>
+  <p>يربط الـ template التالي قيمة <code>htmlSnippet</code> مرتين: مرةً باستيفائها داخل محتوى عنصر (element)، ومرةً بربطها بالخاصية <code>innerHTML</code> لعنصر:</p>
 <div class="docs-code" path="adev/src/content/examples/security/src/app/inner-html-binding.component.html" header="inner-html-binding.component.html">
     <div class="docs-code-header"><h3>inner-html-binding.component.html</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h3</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Binding">Binding</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> innerHTML&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h3</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -118,7 +118,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Result of binding to innerHTML:&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"e2e-inner-html-bound"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [innerHTML]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"htmlSnippet"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div><p>يُهرَّب المحتوى المستوفى دائمًا؛ فلا يُفسَّر HTML، ويعرض المتصفح أقواس الزاوية في المحتوى النصي للعنصر.</p>
-<p>ولكي يُفسَّر HTML، اربطه بخاصية HTML مثل <code>innerHTML</code>.
+<p>ولكي يُفسَّر HTML، اربطه بخاصية (property) HTML مثل <code>innerHTML</code>.
 وانتبه إلى أن ربط قيمة قد يتحكم فيها مهاجم بـ <code>innerHTML</code> يسبب عادةً ثغرة XSS.
 فعلى سبيل المثال، يمكن تشغيل JavaScript بالطريقة التالية:</p>
 <div class="docs-code" path="adev/src/content/examples/security/src/app/inner-html-binding.component.ts" header="inner-html-binding.component.ts (class)">
@@ -130,12 +130,12 @@
   </div><p>يتعرّف Angular على القيمة بوصفها غير آمنة ويعقّمها تلقائيًا، فيزيل عنصر <code>script</code> لكنه يُبقي المحتوى الآمن مثل عنصر <code>&lt;b&gt;</code>.</p>
 <img alt="لقطة شاشة تعرض قيم HTML المستوفاة والمربوطة" src="assets/images/guide/security/binding-inner-html.png#small">
   <h3 id="direct-use-of-the-dom-apis-and-explicit-sanitization-calls">
-    <a href="#direct-use-of-the-dom-apis-and-explicit-sanitization-calls" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الاستخدام المباشر لواجهات DOM البرمجية واستدعاءات التعقيم الصريحة">الاستخدام المباشر لواجهات DOM البرمجية واستدعاءات التعقيم الصريحة</a>
+    <a href="#direct-use-of-the-dom-apis-and-explicit-sanitization-calls" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الاستخدام المباشر للـ DOM APIs واستدعاءات التعقيم الصريحة">الاستخدام المباشر للـ DOM APIs واستدعاءات التعقيم الصريحة</a>
   </h3>
-  <p>ما لم تفرض الأنواع الموثوقة، لا تحميك واجهات DOM البرمجية المدمجة في المتصفح تلقائيًا من الثغرات الأمنية.
-فعلى سبيل المثال، تحتوي <code>document</code>، والعقدة المتاحة عبر <a href="api/core/ElementRef"><code>ElementRef</code></a>، وكثير من الواجهات البرمجية التابعة لجهات خارجية، على دوال غير آمنة.
-وكذلك إذا تعاملت مع مكتبات أخرى تعدّل DOM، فالأرجح أنك لن تحصل على التعقيم التلقائي نفسه الذي توفره استيفاءات Angular النصية.
-تجنّب التعامل المباشر مع DOM واستخدم قوالب Angular بدلًا من ذلك حيثما أمكن.</p>
+  <p>ما لم تفرض الأنواع الموثوقة، لا تحميك الـ DOM APIs المدمجة في المتصفح تلقائيًا من الثغرات الأمنية.
+فعلى سبيل المثال، تحتوي <code>document</code>، والعقدة (node) المتاحة عبر <a href="api/core/ElementRef"><code>ElementRef</code></a>، وكثير من الـ APIs التابعة لجهات خارجية، على دوال (function) غير آمنة.
+وكذلك إذا تعاملت مع مكتبات أخرى تعدّل الـ DOM، فالأرجح أنك لن تحصل على التعقيم التلقائي نفسه الذي توفره الـ interpolations في Angular.
+تجنّب التعامل المباشر مع الـ DOM واستخدم الـ templates في Angular بدلًا من ذلك حيثما أمكن.</p>
 <p>وفي الحالات التي لا مفر فيها من ذلك، استخدم دوال التعقيم المدمجة في Angular.
 عقّم القيم غير الموثوقة باستخدام الدالة <a href="api/platform-browser/DomSanitizer#sanitize">DomSanitizer.sanitize</a> مع قيمة <a href="api/core/SecurityContext"><code>SecurityContext</code></a> المناسبة.
 وتقبل هذه الدالة أيضًا القيم التي وُسمت بأنها موثوقة باستخدام دوال <code>bypassSecurityTrust</code>، ولا تعقّمها، كما هو <a href="#trusting-safe-values">موصوف أدناه</a>.</p>
@@ -159,14 +159,14 @@
 
   </ul>
   <p>تذكّر أن كون القيمة آمنة يعتمد على السياق، لذا اختر السياق المناسب لاستخدامك المقصود للقيمة.
-تخيّل أن القالب التالي يحتاج إلى ربط عنوان URL باستدعاء <code>javascript:alert(...)</code>:</p>
+تخيّل أن الـ template التالي يحتاج إلى ربط عنوان URL باستدعاء <code>javascript:alert(...)</code>:</p>
 <div class="docs-code" path="adev/src/content/examples/security/src/app/bypass-security.component.html" header="bypass-security.component.html (URL)">
     <div class="docs-code-header"><h3>bypass-security.component.html (URL)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h4</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;An untrusted URL:&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h4</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"e2e-dangerous-url"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [href]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"dangerousUrl"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Click me&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h4</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;A trusted URL:&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h4</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"e2e-trusted-url"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [href]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"trustedUrl"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Click me&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">a</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>يعقّم Angular عنوان URL تلقائيًا في الأحوال العادية، ويعطّل الشيفرة الخطيرة، ويسجّل هذا الإجراء في وحدة التحكم في وضع التطوير.
+  </div><p>يعقّم Angular عنوان URL تلقائيًا في الأحوال العادية، ويعطّل الشيفرة الخطيرة، ويسجّل هذا الإجراء في وحدة التحكم (console) في وضع التطوير.
 ولمنع ذلك، سِم قيمة URL بأنها عنوان URL موثوق باستخدام استدعاء <code>bypassSecurityTrustUrl</code>:</p>
 <div class="docs-code" path="adev/src/content/examples/security/src/app/bypass-security.component.ts" header="bypass-security.component.ts (trust-url)">
     <div class="docs-code-header"><h3>bypass-security.component.ts (trust-url)</h3></div>
@@ -177,10 +177,10 @@
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // explicitly tell Angular to trust this value:</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.dangerousUrl </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'javascript:alert("Hi there")'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.trustedUrl </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.sanitizer.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">bypassSecurityTrustUrl</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.dangerousUrl);</span></span></code></pre>
-  </div><img alt="لقطة شاشة تعرض مربع تنبيه أُنشئ من عنوان URL موثوق" src="assets/images/guide/security/bypass-security-component.png#medium"><p>إذا احتجت إلى تحويل مُدخلات المستخدم إلى قيمة موثوقة، فاستخدم دالة في المكوّن (component).
-يتيح القالب التالي للمستخدمين إدخال معرّف مقطع فيديو على YouTube وتحميل الفيديو المقابل في <code>&lt;iframe&gt;</code>.
+  </div><img alt="لقطة شاشة تعرض مربع تنبيه أُنشئ من عنوان URL موثوق" src="assets/images/guide/security/bypass-security-component.png#medium"><p>إذا احتجت إلى تحويل مُدخلات المستخدم إلى قيمة موثوقة، فاستخدم دالة في الـ component.
+يتيح الـ template التالي للمستخدمين إدخال معرّف مقطع فيديو على YouTube وتحميل الفيديو المقابل في <code>&lt;iframe&gt;</code>.
 وتنتمي السمة <code>&lt;iframe src&gt;</code> إلى سياق أمان عناوين URL للموارد، لأن مصدرًا غير موثوق يمكنه، على سبيل المثال، تهريب تنزيلات ملفات قد يشغّلها مستخدمون لا يشكّون في شيء.
-ولمنع ذلك، استدعِ دالة في المكوّن لبناء عنوان URL موثوق للفيديو، مما يجعل Angular يسمح بالربط بـ <code>&lt;iframe src&gt;</code>:</p>
+ولمنع ذلك، استدعِ دالة في الـ component لبناء عنوان URL موثوق للفيديو، مما يجعل Angular يسمح بالربط بـ <code>&lt;iframe src&gt;</code>:</p>
 <div class="docs-code" path="adev/src/content/examples/security/src/app/bypass-security.component.html" header="bypass-security.component.html (iframe)">
     <div class="docs-code-header"><h3>bypass-security.component.html (iframe)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h4</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Resource">Resource</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> URL:&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">h4</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -216,19 +216,19 @@
     <a href="#content-security-policy" class="docs-anchor" tabindex="-1" aria-label="رابط إلى سياسة أمان المحتوى">سياسة أمان المحتوى</a>
   </h3>
   <p>سياسة أمان المحتوى (CSP) هي أسلوب دفاع متعدد الطبقات لمنع XSS.
-ولتفعيل CSP، اضبط خادم الويب لديك ليُرجع ترويسة HTTP مناسبة باسم <code>Content-Security-Policy</code>.
+ولتفعيل CSP، اضبط خادم (server) الويب لديك ليُرجع ترويسة HTTP مناسبة باسم <code>Content-Security-Policy</code>.
 اقرأ المزيد عن سياسة أمان المحتوى في <a href="https://developers.google.com/web/fundamentals/security/csp" target="_blank">دليل أساسيات الويب</a> على موقع Google Developers.</p>
 <p>الحد الأدنى من السياسة المطلوبة لتطبيق Angular جديد تمامًا هو:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>default-src 'self'; style-src 'self' 'nonce-randomNonceGoesHere'; script-src 'self' 'nonce-randomNonceGoesHere';</span></span></code></pre>
-  </div><p>عند تقديم تطبيق Angular، ينبغي أن يضمّن الخادم في ترويسة HTTP لكل طلب رقمًا يُستخدم لمرة واحدة (nonce) مولَّدًا عشوائيًا.
-ويجب أن تزوّد Angular بهذا الـ nonce حتى يتمكن إطار العمل من عرض عناصر <code>&lt;style&gt;</code>.
+  </div><p>عند تقديم تطبيق Angular، ينبغي أن يضمّن الخادم في ترويسة HTTP لكل طلب (request) رقمًا يُستخدم لمرة واحدة (nonce) مولَّدًا عشوائيًا.
+ويجب أن تزوّد Angular بهذا الـ nonce حتى يتمكن إطار العمل (framework) من عرض عناصر <code>&lt;style&gt;</code>.
 ويمكنك ضبط الـ nonce لـ Angular بإحدى الطرق التالية:</p>
 
     <ol class="docs-ordered-list">
-      <li>اضبط السمة <code>ngCspNonce</code> على عنصر التطبيق الجذري على الصورة <code>&lt;app ngCspNonce=&quot;randomNonceGoesHere&quot;&gt;&lt;/app&gt;</code>. استخدم هذا الأسلوب إذا كان لديك وصول إلى نظام قوالب من جهة الخادم يستطيع إضافة الـ nonce إلى الترويسة وإلى <code>index.html</code> معًا عند بناء الاستجابة.</li>
-<li>وفّر الـ nonce باستخدام رمز الحقن <a href="api/core/CSP_NONCE"><code>CSP_NONCE</code></a>. استخدم هذا الأسلوب إذا كان لديك وصول إلى الـ nonce في وقت التشغيل وتريد أن تتمكن من تخزين <code>index.html</code> مؤقتًا.</li>
+      <li>اضبط السمة <code>ngCspNonce</code> على عنصر (element) التطبيق الجذري على الصورة <code>&lt;app ngCspNonce=&quot;randomNonceGoesHere&quot;&gt;&lt;/app&gt;</code>. استخدم هذا الأسلوب إذا كان لديك وصول إلى نظام templating من جهة الخادم يستطيع إضافة الـ nonce إلى الترويسة وإلى <code>index.html</code> معًا عند بناء الاستجابة (response).</li>
+<li>وفّر الـ nonce باستخدام الـ injection token <a href="api/core/CSP_NONCE"><code>CSP_NONCE</code></a>. استخدم هذا الأسلوب إذا كان لديك وصول إلى الـ nonce في وقت التشغيل (runtime) وتريد أن تتمكن من حفظ <code>index.html</code> في الـ cache.</li>
 
     </ol>
     <div class="docs-code">
@@ -250,17 +250,17 @@
       <h3>قيم nonce فريدة</h3>
       <p>تأكد دائمًا من أن قيم nonce التي توفرها <strong>فريدة لكل طلب</strong> وأنها غير قابلة للتنبؤ أو التخمين.
 فإذا استطاع مهاجم التنبؤ بقيم nonce المستقبلية، أمكنه الالتفاف على وسائل الحماية التي توفرها CSP.</p>
-<p>ولا يُنصح عمومًا بتوليد الـ nonce على الخادم الأصلي عند استخدام شبكة توصيل محتوى (CDN)، لأن الاستجابات كثيرًا ما تُخزَّن مؤقتًا. فإذا ولّد الخادم nonce وخزّنت شبكة CDN استجابة HTML تلك مؤقتًا، فسيتلقى كل زائر لاحق القيمة "الفريدة" نفسها، مما يتيح للمهاجم اكتشاف القيمة الثابتة وتجاوز وسائل حماية CSP.</p>
+<p>ولا يُنصح عمومًا بتوليد الـ nonce على الخادم الأصلي عند استخدام شبكة توصيل محتوى (CDN)، لأن الاستجابات كثيرًا ما تُحفظ في الـ cache. فإذا ولّد الخادم nonce وحفظت شبكة CDN استجابة HTML تلك في الـ cache، فسيتلقى كل زائر لاحق القيمة "الفريدة" نفسها، مما يتيح للمهاجم اكتشاف القيمة الثابتة وتجاوز وسائل حماية CSP.</p>
 <p>وللحفاظ على سلامة خاصية "الاستخدام لمرة واحدة" في الـ nonce، يُفضَّل توليده في طبقة الحافة (Edge)، مثل شبكة CDN، قبيل تسليم المحتوى إلى المستخدم.</p>
 
     </div>
     
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> إذا أردت <a href="tools/cli/build#critical-css-inlining">تضمين CSS الحرج</a> لتطبيقك، فلا يمكنك استخدام الرمز <a href="api/core/CSP_NONCE"><code>CSP_NONCE</code></a>. اضبط بدلًا من ذلك السمة <code>ngCspNonce</code> على عنصر التطبيق الجذري (باستخدام الـ nonce نفسه في كلٍّ من <code>style-src</code> و<code>script-src</code>)، أو راجع <a href="#static-hosting-without-per-response-nonces">الاستضافة الثابتة دون nonce لكل استجابة</a> إذا لم تستطع توليد nonce لكل طلب (لا يحسب <code>security.autoCsp</code> قيم التجزئة إلا للنصوص البرمجية المضمّنة، لا للأنماط).</p>
+        <p><strong>ملاحظة:</strong> إذا أردت <a href="tools/cli/build#critical-css-inlining">تضمين CSS الحرج</a> لتطبيقك، فلا يمكنك استخدام الـ token <a href="api/core/CSP_NONCE"><code>CSP_NONCE</code></a>. اضبط بدلًا من ذلك السمة <code>ngCspNonce</code> على عنصر التطبيق الجذري (باستخدام الـ nonce نفسه في كلٍّ من <code>style-src</code> و<code>script-src</code>)، أو راجع <a href="#static-hosting-without-per-response-nonces">الاستضافة الثابتة دون nonce لكل استجابة</a> إذا لم تستطع توليد nonce لكل طلب (لا يحسب <code>security.autoCsp</code> قيم التجزئة إلا للنصوص البرمجية المضمّنة (inline)، لا للأنماط).</p>
       </div>
       
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> إذا كنت تستخدم العرض من جهة الخادم (SSR)، فاضبط السمة <code>ngCspNonce</code> على عنصر التطبيق الجذري بدلًا من الاعتماد على الرمز <a href="api/core/CSP_NONCE"><code>CSP_NONCE</code></a>. فالرمز لا ينطبق إلا على العناصر التي ينشئها Angular في وقت التشغيل، لا على النصوص البرمجية التي تضيفها Angular CLI إلى HTML في وقت البناء، مثل نص <a href="guide/hydration#capturing-and-replaying-events">إعادة تشغيل الأحداث</a>. ولاستخدام nonce فريد لكل طلب، اضبط <code>ngCspNonce</code> على قيمة نائبة، واجعل خادمك أو طبقة الحافة تستبدلها في كل استجابة بالـ nonce المأخوذ من ترويسة CSP.</p>
+        <p><strong>ملاحظة:</strong> إذا كنت تستخدم الـ server-side rendering (SSR)، فاضبط السمة <code>ngCspNonce</code> على عنصر التطبيق الجذري بدلًا من الاعتماد على الـ token <a href="api/core/CSP_NONCE"><code>CSP_NONCE</code></a>. فالـ token لا ينطبق إلا على العناصر التي ينشئها Angular في وقت التشغيل، لا على النصوص البرمجية التي تضيفها Angular CLI إلى HTML في وقت البناء (build time)، مثل نص <a href="guide/hydration#capturing-and-replaying-events">الـ event replay</a>. ولاستخدام nonce فريد لكل طلب، اضبط <code>ngCspNonce</code> على قيمة نائبة، واجعل خادمك أو طبقة الحافة تستبدلها في كل استجابة بالـ nonce المأخوذ من ترويسة CSP.</p>
       </div>
       <p>إذا لم تستطع توليد قيم nonce في مشروعك، فيمكنك السماح بالأنماط المضمّنة بإضافة <code>&#39;unsafe-inline&#39;</code> إلى قسم <code>style-src</code> في ترويسة CSP.</p>
 
@@ -296,19 +296,19 @@
   <h4 id="static-hosting-without-per-response-nonces">
     <a href="#static-hosting-without-per-response-nonces" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الاستضافة الثابتة دون nonce لكل استجابة">الاستضافة الثابتة دون nonce لكل استجابة</a>
   </h4>
-  <p>إذا كانت بيئة الاستضافة أو شبكة CDN لديك تستطيع استبدال رمز نائب في HTML المخزَّن مؤقتًا عند الحافة (مثلًا باستخدام SSI أو ESI أو دالة حافة)، فيمكنك بناء <code>index.html</code> بقيمة نائبة في <code>ngCspNonce</code> (مثل <code>&lt;app ngCspNonce=&quot;__CSP_NONCE__&quot;&gt;&lt;/app&gt;</code>) ثم استبدالها بـ nonce فريد في كل استجابة.</p>
-<p>أما إذا نشرت تطبيقك على مضيف ثابت يقدّم <code>index.html</code> دون تغيير ودون تحويل عند الحافة، فلا تكتب nonce ثابتًا في الشيفرة. واستخدم بدلًا من ذلك أحد الأساليب التالية:</p>
+  <p>إذا كانت بيئة الاستضافة أو شبكة CDN لديك تستطيع استبدال token نائب في HTML المحفوظ في الـ cache عند الحافة (مثلًا باستخدام SSI أو ESI أو دالة (function) حافة)، فيمكنك بناء <code>index.html</code> بقيمة نائبة في <code>ngCspNonce</code> (مثل <code>&lt;app ngCspNonce=&quot;__CSP_NONCE__&quot;&gt;&lt;/app&gt;</code>) ثم استبدالها بـ nonce فريد في كل استجابة (response).</p>
+<p>أما إذا نشرت تطبيقك على مضيف ثابت (static) يقدّم <code>index.html</code> دون تغيير ودون تحويل عند الحافة، فلا تكتب nonce ثابتًا في الشيفرة. واستخدم بدلًا من ذلك أحد الأساليب التالية:</p>
 
   <h5 id="hash-inline-scripts-with-autocsp">
     <a href="#hash-inline-scripts-with-autocsp" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حساب تجزئة النصوص البرمجية المضمّنة باستخدام autoCsp">حساب تجزئة النصوص البرمجية المضمّنة باستخدام <code>autoCsp</code></a>
   </h5>
-  <p>اضبط الخيار <code>security.autoCsp</code> على <code>true</code> في <a href="reference/configs/workspace-config#extra-build-and-test-options">إعدادات مساحة العمل</a>.
-يحسب Angular CLI في وقت البناء قيمة تجزئة (hash) لكل سكربت مضمّن في <code>index.html</code>، بما في ذلك السكربتات التي يضيفها تضمين CSS الحرج وسلامة الموارد الفرعية.
+  <p>اضبط الخيار <code>security.autoCsp</code> على <code>true</code> في <a href="reference/configs/workspace-config#extra-build-and-test-options">إعدادات الـ workspace</a>.
+يحسب Angular CLI في وقت البناء (build time) قيمة تجزئة (hash) لكل سكربت مضمّن (inline) في <code>index.html</code>، بما في ذلك السكربتات التي يضيفها تضمين CSS الحرج وسلامة الموارد الفرعية.
 ويستبدل CLI عناصر <code>&lt;script src&gt;</code> بسكربت للتحميل محسوبة تجزئته، ويضيف وسم <code>&lt;meta&gt;</code> في بداية <code>&lt;head&gt;</code>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>script-src 'strict-dynamic' 'sha256-...' https: 'unsafe-inline'; object-src 'none'; base-uri 'self';</span></span></code></pre>
-  </div><p>ولأن قيم التجزئة تعتمد على محتوى النصوص البرمجية فقط، يبقى <code>index.html</code> صالحًا لكل زائر ويمكن تخزينه مؤقتًا.
+  </div><p>ولأن قيم التجزئة تعتمد على محتوى النصوص البرمجية فقط، يبقى <code>index.html</code> صالحًا لكل زائر ويمكن حفظه في الـ cache.
 وتتجاهل المتصفحات التي تدعم قيم التجزئة و<code>&#39;strict-dynamic&#39;</code> المصدرين الاحتياطيين <code>https:</code> و<code>&#39;unsafe-inline&#39;</code>.</p>
 <p>للسياسة التي يولّدها <code>autoCsp</code> القيود التالية:</p>
 
@@ -316,14 +316,14 @@
     <li>لا تغطي سوى النصوص البرمجية. ويجب أن تضبط <code>style-src</code> على حدة.</li>
 <li>تتجاهل المتصفحات بعض التوجيهات، مثل <code>frame-ancestors</code> و<code>report-uri</code> و<code>sandbox</code>، عندما تظهر في وسم <code>&lt;meta&gt;</code>. أرسل هذه التوجيهات في ترويسة HTTP باسم <code>Content-Security-Policy</code>.</li>
 <li>عندما تكون للصفحة سياسات متعددة، يفرضها المتصفح جميعًا. فإذا كنت ترسل أيضًا ترويسة CSP، فاحذف <code>script-src</code> و<code>default-src</code> كليهما من الترويسة حتى لا يحجبا النصوص البرمجية المضمّنة ذات قيم التجزئة.</li>
-<li>لا يمكنك استخدام <code>autoCsp</code> مع العرض من جهة الخادم.</li>
+<li>لا يمكنك استخدام <code>autoCsp</code> مع الـ server-side rendering.</li>
 
   </ul>
   
   <h5 id="avoid-inline-scripts">
     <a href="#avoid-inline-scripts" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تجنّب النصوص البرمجية المضمّنة">تجنّب النصوص البرمجية المضمّنة</a>
   </h5>
-  <p>لا تضيف Angular CLI نصوصًا برمجية مضمّنة إلى <code>index.html</code> إلا لتضمين CSS الحرج ولسلامة الموارد الفرعية (التي تُصدر خريطة استيراد تحمل البيانات الوصفية للسلامة الخاصة باستيراد الوحدات الديناميكي).
+  <p>لا تضيف Angular CLI نصوصًا برمجية مضمّنة (inline) إلى <code>index.html</code> إلا لتضمين CSS الحرج ولسلامة الموارد الفرعية (التي تُصدر خريطة استيراد تحمل الـ metadata الخاص بالسلامة عند استيراد الـ modules ديناميكيًا).
 فإذا ضبطت <code>optimization.styles.inlineCritical</code> على <code>false</code> وتركت <code>subresourceIntegrity</code> معطّلًا، فلن يحتوي <code>index.html</code> على سكربتات مضمّنة. ويمكنك عندئذٍ ضبط ترويسة <code>Content-Security-Policy</code> بالقيمة <code>script-src &#39;self&#39;</code>.</p>
 
       <div class="docs-alert docs-alert-note">
@@ -333,8 +333,8 @@
   <h5 id="configure-styles-for-static-hosting">
     <a href="#configure-styles-for-static-hosting" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ضبط الأنماط للاستضافة الثابتة">ضبط الأنماط للاستضافة الثابتة</a>
   </h5>
-  <p>يُدرج Angular عناصر <code>&lt;style&gt;</code> لأنماط المكوّنات في وقت التشغيل، ويضيف تضمين CSS الحرج عنصر <code>&lt;style&gt;</code> إلى <code>index.html</code>.
-ولا يغطي <code>autoCsp</code> ولا تعطيل النصوص البرمجية المضمّنة هذه الأنماط. فمن دون nonce لكل استجابة، اسمح بها بإضافة <code>&#39;unsafe-inline&#39;</code> إلى <code>style-src</code>.
+  <p>يُدرج Angular عناصر <code>&lt;style&gt;</code> لأنماط الـ components في وقت التشغيل (runtime)، ويضيف تضمين CSS الحرج عنصر <code>&lt;style&gt;</code> إلى <code>index.html</code>.
+ولا يغطي <code>autoCsp</code> ولا تعطيل النصوص البرمجية المضمّنة (inline) هذه الأنماط. فمن دون nonce لكل استجابة (response)، اسمح بها بإضافة <code>&#39;unsafe-inline&#39;</code> إلى <code>style-src</code>.
 على سبيل المثال، إذا كان بناؤك يتجنب النصوص البرمجية المضمّنة، فاضبط مضيفك لإرسال الترويسة التالية:</p>
 <div class="docs-code">
     
@@ -356,7 +356,7 @@
 راجع <a href="https://caniuse.com/trusted-types" target="_blank">caniuse.com/trusted-types</a> لمعرفة دعم المتصفحات الحالي.</p>
 
     </div>
-    <p>لفرض الأنواع الموثوقة على تطبيقك، يجب أن تضبط خادم الويب الخاص بالتطبيق ليرسل ترويسات HTTP تتضمن إحدى سياسات Angular التالية:</p>
+    <p>لفرض الأنواع الموثوقة على تطبيقك، يجب أن تضبط خادم (server) الويب الخاص بالتطبيق ليرسل ترويسات HTTP تتضمن إحدى سياسات Angular التالية:</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -370,23 +370,23 @@
       <tbody>
         <tr>
 <td align="left"><code>angular</code></td>
-<td align="left">تُستخدم هذه السياسة في شيفرة داخلية في Angular خضعت لمراجعة أمنية، وهي مطلوبة ليعمل Angular عند فرض الأنواع الموثوقة. وتُعدّ أي قيم قوالب مضمّنة أو محتوى عقّمه Angular آمنة وفق هذه السياسة.</td>
+<td align="left">تُستخدم هذه السياسة في شيفرة داخلية في Angular خضعت لمراجعة أمنية، وهي مطلوبة ليعمل Angular عند فرض الأنواع الموثوقة. وتُعدّ أي قيم templates مضمّنة (inline) أو محتوى عقّمه Angular آمنة وفق هذه السياسة.</td>
 </tr>
 <tr>
 <td align="left"><code>angular#bundler</code></td>
-<td align="left">تستخدم هذه السياسة أداةُ التحزيم في Angular CLI عند إنشاء ملفات الأجزاء الكسولة.</td>
+<td align="left">يستخدم الـ bundler في Angular CLI هذه السياسة عند إنشاء ملفات الأجزاء التي تُحمَّل بأسلوب lazy.</td>
 </tr>
 <tr>
 <td align="left"><code>angular#unsafe-bypass</code></td>
-<td align="left">تُستخدم هذه السياسة للتطبيقات التي تستخدم أيًّا من دوال <a href="api/platform-browser/DomSanitizer">DomSanitizer</a> في Angular التي تتجاوز الأمان، مثل <code>bypassSecurityTrustHtml</code>. ويجب على أي تطبيق يستخدم هذه الدوال أن يفعّل هذه السياسة.</td>
+<td align="left">تُستخدم هذه السياسة للتطبيقات التي تستخدم أيًّا من دوال (function) <a href="api/platform-browser/DomSanitizer">DomSanitizer</a> في Angular التي تتجاوز الأمان، مثل <code>bypassSecurityTrustHtml</code>. ويجب على أي تطبيق يستخدم هذه الدوال أن يفعّل هذه السياسة.</td>
 </tr>
 <tr>
 <td align="left"><code>angular#unsafe-jit</code></td>
-<td align="left">يستخدم هذه السياسةَ <a href="api/core/Compiler">المصرِّف الفوري (JIT)</a>. ويجب أن تفعّلها إذا كان تطبيقك يتعامل مباشرة مع مصرِّف JIT أو يعمل في وضع JIT باستخدام <a href="api/platform-browser-dynamic/platformBrowserDynamic">platform browser dynamic</a>.</td>
+<td align="left">يستخدم هذه السياسةَ <a href="api/core/Compiler">المصرِّف (compiler) الفوري (JIT)</a>. ويجب أن تفعّلها إذا كان تطبيقك يتعامل مباشرة مع مصرِّف JIT أو يعمل في وضع JIT باستخدام <a href="api/platform-browser-dynamic/platformBrowserDynamic">platform browser dynamic</a>.</td>
 </tr>
 <tr>
 <td align="left"><code>angular#unsafe-upgrade</code></td>
-<td align="left">تستخدم هذه السياسةَ حزمة <a href="api/upgrade/static/UpgradeModule">@angular/upgrade</a>. ويجب أن تفعّلها إذا كان تطبيقك هجينًا مع AngularJS.</td>
+<td align="left">يستخدم الـ package <a href="api/upgrade/static/UpgradeModule">@angular/upgrade</a> هذه السياسة. ويجب أن تفعّلها إذا كان تطبيقك هجينًا مع AngularJS.</td>
 </tr>
 
       </tbody>
@@ -396,8 +396,8 @@
 
   <ul class="docs-list">
     <li>البنية التحتية التي تقدّم التطبيق في الإنتاج</li>
-<li>Angular CLI (<code>ng serve</code>)، باستخدام الخاصية <code>headers</code> في ملف <code>angular.json</code>، للتطوير المحلي والاختبار الشامل (end-to-end)</li>
-<li>Karma (<code>ng test</code>)، باستخدام الخاصية <code>customHeaders</code> في ملف <code>karma.config.js</code>، لاختبار الوحدات</li>
+<li>Angular CLI (<code>ng serve</code>)، باستخدام الخاصية <code>headers</code> في ملف <code>angular.json</code>، للتطوير المحلي والاختبار الشامل (end-to-end test)</li>
+<li>Karma (<code>ng test</code>)، باستخدام الخاصية <code>customHeaders</code> في ملف <code>karma.config.js</code>، لاختبار الوحدة (unit test)</li>
 
   </ul>
   <p>فيما يلي مثال على ترويسة مضبوطة خصيصًا للأنواع الموثوقة وAngular:</p>
@@ -414,7 +414,7 @@
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">Content-Security-Policy: trusted-types angular angular#unsafe-jit; require-trusted-types-for</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">'script';</span></span></code></pre>
-  </div><p>فيما يلي مثال على ترويسة مضبوطة خصيصًا للأنواع الموثوقة ولتطبيقات Angular التي تستخدم التحميل الكسول للوحدات:</p>
+  </div><p>فيما يلي مثال على ترويسة مضبوطة خصيصًا للأنواع الموثوقة ولتطبيقات Angular التي تستخدم الـ lazy loading للـ modules:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">Content-Security-Policy: trusted-types angular angular#bundler; require-trusted-types-for 'script';</span></span></code></pre>
@@ -427,33 +427,33 @@
     </div>
     
   <h3 id="use-the-aot-template-compiler">
-    <a href="#use-the-aot-template-compiler" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدم مصرِّف القوالب AOT">استخدم مصرِّف القوالب AOT</a>
+    <a href="#use-the-aot-template-compiler" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدم مصرِّف الـ templates AOT">استخدم مصرِّف الـ templates AOT</a>
   </h3>
-  <p>يمنع مصرِّف القوالب AOT فئة كاملة من الثغرات تُسمى حقن القوالب، ويحسّن أداء التطبيق تحسينًا كبيرًا.
-ومصرِّف القوالب AOT هو المصرِّف الافتراضي الذي تستخدمه تطبيقات Angular CLI، وينبغي أن تستخدمه في جميع عمليات النشر الإنتاجية.</p>
-<p>والبديل عن مصرِّف AOT هو مصرِّف JIT الذي يصرّف القوالب إلى شيفرة قوالب قابلة للتنفيذ داخل المتصفح في وقت التشغيل.
-ويثق Angular بشيفرة القوالب، لذا فإن توليد القوالب وترجمتها ديناميكيًا، ولا سيما القوالب التي تحتوي على بيانات المستخدم، يلتف على وسائل الحماية المدمجة في Angular. وهذا نمط أمني مضاد (anti-pattern).
+  <p>يمنع مصرِّف (compiler) الـ templates AOT فئة كاملة من الثغرات تُسمى حقن الـ template، ويحسّن أداء التطبيق تحسينًا كبيرًا.
+ومصرِّف الـ templates AOT هو المصرِّف الافتراضي الذي تستخدمه تطبيقات Angular CLI، وينبغي أن تستخدمه في جميع عمليات النشر الإنتاجية.</p>
+<p>والبديل عن مصرِّف AOT هو مصرِّف JIT الذي يصرّف الـ templates إلى شيفرة templates قابلة للتنفيذ داخل المتصفح في وقت التشغيل (runtime).
+ويثق Angular بشيفرة الـ templates، لذا فإن توليد الـ templates وترجمتها ديناميكيًا، ولا سيما الـ templates التي تحتوي على بيانات المستخدم، يلتف على وسائل الحماية المدمجة في Angular. وهذا نمط أمني مضاد (anti-pattern).
 للحصول على معلومات عن بناء النماذج ديناميكيًا بطريقة آمنة، راجع دليل <a href="guide/forms/dynamic-forms">النماذج الديناميكية</a>.</p>
 
   <h3 id="server-side-xss-protection">
     <a href="#server-side-xss-protection" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الحماية من XSS من جهة الخادم">الحماية من XSS من جهة الخادم</a>
   </h3>
-  <p>يكون HTML المبني على الخادم عرضة لهجمات الحقن.
-فحقن شيفرة القوالب في تطبيق Angular مماثل لحقن شيفرة قابلة للتنفيذ في التطبيق:
+  <p>يكون HTML المبني على الخادم (server) عرضة لهجمات الحقن.
+فحقن شيفرة الـ templates في تطبيق Angular مماثل لحقن شيفرة قابلة للتنفيذ في التطبيق:
 إذ يمنح المهاجم تحكمًا كاملًا في التطبيق.
-ولمنع ذلك، استخدم على الخادم لغة قوالب تُهرِّب القيم تلقائيًا لمنع ثغرات XSS.
-ولا تُنشئ قوالب Angular من جهة الخادم باستخدام لغة قوالب. فهذا ينطوي على خطر كبير يتمثل في إدخال ثغرات حقن القوالب.</p>
+ولمنع ذلك، استخدم على الخادم لغة templating تُهرِّب القيم تلقائيًا لمنع ثغرات XSS.
+ولا تُنشئ الـ templates في Angular من جهة الخادم باستخدام لغة templating. فهذا ينطوي على خطر كبير يتمثل في إدخال ثغرات حقن الـ template.</p>
 
   <h2 id="http-level-vulnerabilities">
     <a href="#http-level-vulnerabilities" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ثغرات على مستوى HTTP">ثغرات على مستوى HTTP</a>
   </h2>
   <p>يتضمن Angular دعمًا مدمجًا للمساعدة على منع ثغرتين شائعتين في HTTP، هما تزوير الطلبات عبر المواقع (CSRF أو XSRF) وتضمين النصوص البرمجية عبر المواقع (XSSI).
-ويجب الحد من كلتيهما على جهة الخادم في المقام الأول، لكن Angular يوفر أدوات مساعدة لتسهيل التكامل على جهة العميل.</p>
+ويجب الحد من كلتيهما على جهة الخادم (server) في المقام الأول، لكن Angular يوفر أدوات مساعدة لتسهيل التكامل على جهة العميل (client).</p>
 
   <h3 id="cross-site-request-forgery">
     <a href="#cross-site-request-forgery" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تزوير الطلبات عبر المواقع">تزوير الطلبات عبر المواقع</a>
   </h3>
-  <p>في تزوير الطلبات عبر المواقع (CSRF أو XSRF)، يخدع المهاجم المستخدم ليزور صفحة ويب مختلفة (مثل <code>evil.com</code>) تحتوي على شيفرة خبيثة. وترسل هذه الصفحة سرًا طلبًا خبيثًا إلى خادم الويب الخاص بالتطبيق (مثل <code>example-bank.com</code>).</p>
+  <p>في تزوير الطلبات عبر المواقع (CSRF أو XSRF)، يخدع المهاجم المستخدم ليزور صفحة ويب مختلفة (مثل <code>evil.com</code>) تحتوي على شيفرة خبيثة. وترسل هذه الصفحة سرًا طلبًا (request) خبيثًا إلى خادم (server) الويب الخاص بالتطبيق (مثل <code>example-bank.com</code>).</p>
 <p>افترض أن المستخدم مسجّل الدخول إلى التطبيق على <code>example-bank.com</code>.
 ثم يفتح رسالة بريد إلكتروني وينقر رابطًا إلى <code>evil.com</code>، فيُفتح في علامة تبويب جديدة.</p>
 <p>ترسل صفحة <code>evil.com</code> فورًا طلبًا خبيثًا إلى <code>example-bank.com</code>.
@@ -461,39 +461,39 @@
 ويرسل المتصفح تلقائيًا ملفات تعريف الارتباط (cookies) الخاصة بـ <code>example-bank.com</code>، ومنها ملف تعريف ارتباط المصادقة، مع هذا الطلب.</p>
 <p>فإذا كان خادم <code>example-bank.com</code> يفتقر إلى الحماية من XSRF، فلن يستطيع التمييز بين طلب مشروع من التطبيق والطلب المزوّر من <code>evil.com</code>.</p>
 <p>ولمنع ذلك، يجب أن يتأكد التطبيق من أن طلب المستخدم صادر من التطبيق الحقيقي، لا من موقع مختلف.
-ويجب أن يتعاون الخادم والعميل لإحباط هذا الهجوم.</p>
-<p>في أحد الأساليب الشائعة لمكافحة XSRF، يرسل خادم التطبيق رمز مصادقة أُنشئ عشوائيًا في ملف تعريف ارتباط.
-وتقرأ شيفرة العميل ملف تعريف الارتباط وتضيف ترويسة طلب مخصصة تحمل الرمز في جميع الطلبات التالية.
+ويجب أن يتعاون الخادم والعميل (client) لإحباط هذا الهجوم.</p>
+<p>في أحد الأساليب الشائعة لمكافحة XSRF، يرسل خادم التطبيق token مصادقة أُنشئ عشوائيًا في ملف تعريف ارتباط.
+وتقرأ شيفرة العميل ملف تعريف الارتباط وتضيف ترويسة طلب مخصصة تحمل الـ token في جميع الطلبات التالية.
 ويقارن الخادم قيمة ملف تعريف الارتباط المستلمة بقيمة ترويسة الطلب، ويرفض الطلب إذا كانت القيمتان مفقودتين أو غير متطابقتين.</p>
 <p>وهذا الأسلوب فعّال لأن جميع المتصفحات تطبّق <em>سياسة المصدر نفسه (same origin policy)</em>.
 فالشيفرة القادمة من الموقع الذي ضُبطت عليه ملفات تعريف الارتباط هي وحدها التي تستطيع قراءة ملفات تعريف الارتباط من ذلك الموقع وضبط ترويسات مخصصة على الطلبات المرسلة إليه.
-ويعني ذلك أن تطبيقك وحده يستطيع قراءة رمز ملف تعريف الارتباط هذا وضبط الترويسة المخصصة.
+ويعني ذلك أن تطبيقك وحده يستطيع قراءة الـ token الخاص بملف تعريف الارتباط هذا وضبط الترويسة المخصصة.
 أما الشيفرة الخبيثة على <code>evil.com</code> فلا تستطيع.</p>
 
   <h3 id="httpclient-xsrf-csrf-security">
     <a href="#httpclient-xsrf-csrf-security" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أمان XSRF/CSRF في HttpClient">أمان XSRF/CSRF في <code>HttpClient</code></a>
   </h3>
-  <p>يدعم <a href="api/common/http/HttpClient"><code>HttpClient</code></a> <a href="https://en.wikipedia.org/wiki/Cross-site_request_forgery#Cookie-to-header_token" target="_blank">آلية شائعة</a> تُستخدم لمنع هجمات XSRF. فعند تنفيذ طلبات HTTP، يقرأ معترِض (interceptor) رمزًا من ملف تعريف ارتباط، اسمه افتراضيًا <code>XSRF-TOKEN</code>، ويضبطه في ترويسة HTTP باسم <code>X-XSRF-TOKEN</code>. ولأن الشيفرة التي تعمل على نطاقك هي وحدها التي تستطيع قراءة ملف تعريف الارتباط، يمكن للواجهة الخلفية أن تتيقن من أن طلب HTTP جاء من تطبيق العميل الخاص بك لا من مهاجم.</p>
-<p>افتراضيًا، يرسل المعترِض هذه الترويسة مع جميع الطلبات التي تغيّر البيانات (مثل <code>POST</code>) إلى عناوين URL النسبية وعناوين المصدر نفسه، لكن ليس مع طلبات <code>GET</code> أو <code>HEAD</code> أو <code>QUERY</code>.</p>
+  <p>يدعم <a href="api/common/http/HttpClient"><code>HttpClient</code></a> <a href="https://en.wikipedia.org/wiki/Cross-site_request_forgery#Cookie-to-header_token" target="_blank">آلية شائعة</a> تُستخدم لمنع هجمات XSRF. فعند تنفيذ طلبات (request) HTTP، يقرأ الـ interceptor الـ token من ملف تعريف ارتباط، اسمه افتراضيًا <code>XSRF-TOKEN</code>، ويضبطه في ترويسة HTTP باسم <code>X-XSRF-TOKEN</code>. ولأن الشيفرة التي تعمل على نطاقك هي وحدها التي تستطيع قراءة ملف تعريف الارتباط، يمكن للـ backend أن يتيقن من أن طلب HTTP جاء من تطبيق العميل (client) الخاص بك لا من مهاجم.</p>
+<p>افتراضيًا، يرسل الـ interceptor هذه الترويسة مع جميع الطلبات التي تغيّر البيانات (مثل <code>POST</code>) إلى عناوين URL النسبية وعناوين المصدر نفسه، لكن ليس مع طلبات <code>GET</code> أو <code>HEAD</code> أو <code>QUERY</code>.</p>
 
     <div class="docs-callout docs-callout-helpful">
       <h3>لماذا لا تُحمى طلبات GET؟</h3>
-      <p>لا تلزم الحماية من CSRF إلا للطلبات التي يمكن أن تغيّر الحالة على الواجهة الخلفية. وهجمات CSRF بطبيعتها تعبر حدود النطاقات، وستمنع <a href="https://developer.mozilla.org/docs/Web/Security/Same-origin_policy" target="_blank">سياسة المصدر نفسه</a> في الويب الصفحة المهاجمة من الحصول على نتائج طلبات <code>GET</code> المصادَق عليها.</p>
+      <p>لا تلزم الحماية من CSRF إلا للطلبات التي يمكن أن تغيّر الحالة (state) على الـ backend. وهجمات CSRF بطبيعتها تعبر حدود النطاقات، وستمنع <a href="https://developer.mozilla.org/docs/Web/Security/Same-origin_policy" target="_blank">سياسة المصدر نفسه</a> في الويب الصفحة المهاجمة من الحصول على نتائج طلبات <code>GET</code> المصادَق عليها.</p>
 
     </div>
-    <p>للاستفادة من ذلك، يحتاج خادمك إلى ضبط رمز في ملف تعريف ارتباط جلسة يمكن لـ JavaScript قراءته باسم <code>XSRF-TOKEN</code>، إما عند تحميل الصفحة أو عند أول طلب GET. وفي الطلبات اللاحقة يستطيع الخادم التحقق من تطابق ملف تعريف الارتباط مع ترويسة HTTP <code>X-XSRF-TOKEN</code>، وبذلك يتأكد من أن الشيفرة التي تعمل على نطاقك هي وحدها التي يمكن أن تكون قد أرسلت الطلب. ويجب أن يكون الرمز فريدًا لكل مستخدم وأن يتمكن الخادم من التحقق منه؛ فهذا يمنع العميل من اختلاق رموزه الخاصة. ولمزيد من الأمان، اجعل الرمز خلاصة (digest) لملف تعريف ارتباط المصادقة الخاص بموقعك مع ملح (salt).</p>
+    <p>للاستفادة من ذلك، يحتاج خادمك (server) إلى ضبط token في ملف تعريف ارتباط جلسة يمكن لـ JavaScript قراءته باسم <code>XSRF-TOKEN</code>، إما عند تحميل الصفحة أو عند أول طلب GET. وفي الطلبات اللاحقة يستطيع الخادم التحقق من تطابق ملف تعريف الارتباط مع ترويسة HTTP <code>X-XSRF-TOKEN</code>، وبذلك يتأكد من أن الشيفرة التي تعمل على نطاقك هي وحدها التي يمكن أن تكون قد أرسلت الطلب. ويجب أن يكون الـ token فريدًا لكل مستخدم وأن يتمكن الخادم من التحقق منه؛ فهذا يمنع العميل من اختلاق الـ tokens الخاصة به. ولمزيد من الأمان، اجعل الـ token خلاصة (digest) لملف تعريف ارتباط المصادقة الخاص بموقعك مع ملح (salt).</p>
 <p>لمنع التعارض في البيئات التي تتشارك فيها عدة تطبيقات Angular النطاق أو النطاق الفرعي نفسه، امنح كل تطبيق اسمًا فريدًا لملف تعريف الارتباط.</p>
 
     <div class="docs-callout docs-callout-important">
       <h3>لا يدعم HttpClient سوى النصف الخاص بالعميل من نظام الحماية من XSRF</h3>
-      <p>يجب ضبط خدمة الواجهة الخلفية لديك لتعيين ملف تعريف الارتباط لصفحتك، وللتحقق من وجود الترويسة في جميع الطلبات المؤهلة. وإهمال ذلك يجعل الحماية الافتراضية في Angular بلا أثر.</p>
+      <p>يجب ضبط خدمة الـ backend لديك لتعيين ملف تعريف الارتباط لصفحتك، وللتحقق من وجود الترويسة في جميع الطلبات المؤهلة. وإهمال ذلك يجعل الحماية الافتراضية في Angular بلا أثر.</p>
 
     </div>
     
   <h3 id="configure-custom-cookie-header-names">
     <a href="#configure-custom-cookie-header-names" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ضبط أسماء مخصصة لملف تعريف الارتباط والترويسة">ضبط أسماء مخصصة لملف تعريف الارتباط والترويسة</a>
   </h3>
-  <p>إذا كانت خدمة الواجهة الخلفية لديك تستخدم أسماء مختلفة لملف تعريف الارتباط أو لترويسة رمز XSRF، فاستخدم <a href="api/common/http/withXsrfConfiguration"><code>withXsrfConfiguration</code></a> لتجاوز القيم الافتراضية.</p>
+  <p>إذا كانت خدمة الـ backend لديك تستخدم أسماء مختلفة لملف تعريف الارتباط أو لترويسة الـ XSRF token، فاستخدم <a href="api/common/http/withXsrfConfiguration"><code>withXsrfConfiguration</code></a> لتجاوز القيم الافتراضية.</p>
 <p>أضفه إلى استدعاء <a href="api/common/http/provideHttpClient"><code>provideHttpClient</code></a> على النحو التالي:</p>
 <div class="docs-code">
     
@@ -517,24 +517,24 @@
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> appConfig</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/ApplicationConfig">ApplicationConfig</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/http/provideHttpClient">provideHttpClient</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/http/withNoXsrfProtection">withNoXsrfProtection</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">())],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
-  </div><p>للحصول على معلومات عن CSRF لدى مشروع أمان تطبيقات الويب المفتوح (OWASP)، راجع <a href="https://owasp.org/www-community/attacks/csrf" target="_blank">تزوير الطلبات عبر المواقع (CSRF)</a> و<a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html" target="_blank">ورقة المرجع السريع لمنع تزوير الطلبات عبر المواقع (CSRF)</a>.
+  </div><p>للحصول على معلومات عن CSRF لدى مشروع أمان تطبيقات الويب المفتوح (OWASP)، راجع <a href="https://owasp.org/www-community/attacks/csrf" target="_blank">تزوير الطلبات عبر المواقع (CSRF)</a> و<a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html" target="_blank">ورقة المرجع السريع لمنع تزوير الطلبات عبر المواقع</a>.
 وتُعدّ ورقة جامعة Stanford البحثية <a href="https://seclab.stanford.edu/websec/csrf/csrf.pdf" target="_blank">Robust Defenses for Cross-Site Request Forgery</a> مصدرًا غنيًا بالتفاصيل.</p>
 <p>راجع أيضًا <a href="https://www.youtube.com/watch?v=9inczw6qtpY" title="Cross Site Request Funkery Securing Your Angular Apps From Evil Doers" target="_blank">محاضرة Dave Smith عن XSRF في AngularConnect 2016</a>.</p>
 
   <h3 id="cross-site-script-inclusion-xssi">
     <a href="#cross-site-script-inclusion-xssi" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تضمين النصوص البرمجية عبر المواقع (XSSI)">تضمين النصوص البرمجية عبر المواقع (XSSI)</a>
   </h3>
-  <p>يمكن لتضمين النصوص البرمجية عبر المواقع، المعروف أيضًا بثغرة JSON، أن يتيح لموقع المهاجم قراءة البيانات من واجهة برمجية تُرجع JSON.
-ويعمل الهجوم على المتصفحات القديمة بتجاوز دوال البناء (constructor) المدمجة لكائنات JavaScript، ثم تضمين عنوان URL للواجهة البرمجية باستخدام وسم <code>&lt;script&gt;</code>.</p>
+  <p>يمكن لتضمين النصوص البرمجية عبر المواقع، المعروف أيضًا بثغرة JSON، أن يتيح لموقع المهاجم قراءة البيانات من الـ API الذي يُرجع JSON.
+ويعمل الهجوم على المتصفحات القديمة بتجاوز الـ constructors المدمجة لكائنات (object) JavaScript، ثم تضمين عنوان URL للـ API باستخدام وسم <code>&lt;script&gt;</code>.</p>
 <p>ولا ينجح هذا الهجوم إلا إذا كان JSON المُرجَع قابلًا للتنفيذ بوصفه JavaScript.
-ويمكن للخوادم منع الهجوم بإضافة بادئة إلى جميع استجابات JSON لجعلها غير قابلة للتنفيذ، وجرى العرف على استخدام السلسلة النصية المعروفة <code>&quot;)]}&#39;,\n&quot;</code>.</p>
+ويمكن للخوادم (server) منع الهجوم بإضافة بادئة إلى جميع استجابات (response) JSON لجعلها غير قابلة للتنفيذ، وجرى العرف على استخدام السلسلة النصية (string) المعروفة <code>&quot;)]}&#39;,\n&quot;</code>.</p>
 <p>تتعرّف مكتبة <a href="api/common/http/HttpClient"><code>HttpClient</code></a> في Angular على هذا العرف وتزيل تلقائيًا السلسلة <code>&quot;)]}&#39;,\n&quot;</code> من جميع الاستجابات قبل متابعة تحليلها.</p>
 <p>لمزيد من المعلومات، راجع قسم XSSI في <a href="https://security.googleblog.com/2011/05/website-security-for-webmasters.html" target="_blank">منشور مدونة أمان الويب من Google</a>.</p>
 
   <h2 id="preventing-server-side-request-forgery-ssrf">
     <a href="#preventing-server-side-request-forgery-ssrf" class="docs-anchor" tabindex="-1" aria-label="رابط إلى منع تزوير الطلبات من جهة الخادم (SSRF)">منع تزوير الطلبات من جهة الخادم (SSRF)</a>
   </h2>
-  <p>يتضمن Angular تحققًا صارمًا من الترويسات <code>Host</code> و<code>Forwarded</code> و<code>X-Forwarded-Host</code> و<code>X-Forwarded-Proto</code> و<code>X-Forwarded-Prefix</code> و<code>X-Forwarded-Port</code> في مسار معالجة الطلبات، لمنع <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/SSRF" target="_blank">تزوير الطلبات من جهة الخادم (SSRF)</a> القائم على الترويسات.</p>
+  <p>يتضمن Angular تحققًا (validation) صارمًا من الترويسات <code>Host</code> و<code>Forwarded</code> و<code>X-Forwarded-Host</code> و<code>X-Forwarded-Proto</code> و<code>X-Forwarded-Prefix</code> و<code>X-Forwarded-Port</code> في مسار معالجة الطلبات (request)، لمنع <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/SSRF" target="_blank">تزوير الطلبات من جهة الخادم</a> القائم على الترويسات.</p>
 <p>قواعد التحقق هي:</p>
 
   <ul class="docs-list">
@@ -548,7 +548,7 @@
   <p>تؤدي الترويسات غير الصالحة إلى تسجيل خطأ، وتُزال من الطلب ترويسات الوكيل غير المسموح بها. أما الطلبات ذات أسماء المضيفين غير المعروفة فتنتج عنها استجابة <code>400 Bad Request</code>.</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> يتحقق معظم مزودي الخدمات السحابية ومزودي CDN تلقائيًا من هذه الترويسات قبل أن يصل الطلب إلى الخادم الأصلي للتطبيق. ويقلل هذا الترشيح المدمج سطح الهجوم الفعلي تقليلًا كبيرًا.</p>
+        <p><strong>ملاحظة:</strong> يتحقق معظم موفّري الخدمات السحابية وموفّري CDN تلقائيًا من هذه الترويسات قبل أن يصل الطلب إلى الخادم (server) الأصلي للتطبيق. ويقلل هذا الترشيح المدمج سطح الهجوم الفعلي تقليلًا كبيرًا.</p>
       </div>
       
   <h3 id="configuring-allowed-hosts">
@@ -590,7 +590,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> nodeAppEngine</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/ssr/node/AngularNodeAppEngine">AngularNodeAppEngine</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  allowedHosts: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'example.com'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'*.trusted-example.com'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>وفي نسخة Node.js، أي <a href="api/ssr/node/AngularNodeAppEngine"><code>AngularNodeAppEngine</code></a>، يمكنك أيضًا توفير متغير البيئة <code>NG_ALLOWED_HOSTS</code> (قائمة مفصولة بفواصل) للسماح بالمضيفين.</p>
+  </div><p>وفي نسخة Node.js، أي <a href="api/ssr/node/AngularNodeAppEngine"><code>AngularNodeAppEngine</code></a>، يمكنك أيضًا توفير متغير (variable) البيئة <code>NG_ALLOWED_HOSTS</code> (قائمة مفصولة بفواصل) للسماح بالمضيفين.</p>
 <div class="docs-code shell" hidedollar="true">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> NG_ALLOWED_HOSTS</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"example.com,*.trusted-example.com"</span></span></code></pre>
@@ -598,7 +598,7 @@
   <h4 id="restricting-ports">
     <a href="#restricting-ports" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تقييد المنافذ">تقييد المنافذ</a>
   </h4>
-  <p>يؤدي حذف المنفذ من إدخال في <code>allowedHosts</code> إلى السماح بالطلبات على أي منفذ لذلك المضيف. ولقصر الطلبات على منافذ محددة، ألحق <code>:port</code> بالإدخال:</p>
+  <p>يؤدي حذف المنفذ من إدخال في <code>allowedHosts</code> إلى السماح بالطلبات (request) على أي منفذ لذلك المضيف. ولقصر الطلبات على منافذ محددة، ألحق <code>:port</code> بالإدخال:</p>
 
   <ul class="docs-list">
     <li><code>example.com:443</code>: يسمح بـ <code>example.com</code> على المنفذ <code>443</code> فقط (بما في ذلك طلبات <code>https://example.com</code> الافتراضية).</li>
@@ -610,7 +610,7 @@
   </ul>
   
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> يمكنك استخدام <code>*</code> قيمةً في <code>allowedHosts</code> للسماح بجميع أسماء المضيفين، لكن هذا غير مستحسن عمومًا ويشكل خطرًا أمنيًا. فقبول أي ترويسة مضيف قد يعرّض تطبيقك لحقن ترويسة المضيف ولهجمات <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/SSRF" target="_blank">تزوير الطلبات من جهة الخادم (SSRF)</a>. وينبغي ألا يُستخدم هذا الإعداد إلا عندما يجري التحقق من ترويستي <code>Host</code> و<code>X-Forwarded-Host</code> في طبقة أخرى، مثل موازن الأحمال أو الوكيل العكسي. ولأمان أفضل، نوصي باستخدام قائمة صريحة بالمضيفين المسموح بهم كلما أمكن. راجع <a href="https://github.com/angular/angular-cli/security/advisories/GHSA-x288-3778-4hhx" target="_blank">GHSA-x288-3778-4hhx</a> لمزيد من التفاصيل.</p>
+        <p><strong>مهم:</strong> يمكنك استخدام <code>*</code> قيمةً في <code>allowedHosts</code> للسماح بجميع أسماء المضيفين، لكن هذا غير مستحسن عمومًا ويشكل خطرًا أمنيًا. فقبول أي ترويسة مضيف قد يعرّض تطبيقك لحقن ترويسة المضيف ولهجمات <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/SSRF" target="_blank">تزوير الطلبات من جهة الخادم (SSRF)</a>. وينبغي ألا يُستخدم هذا الإعداد إلا عندما يجري التحقق (validation) من ترويستي <code>Host</code> و<code>X-Forwarded-Host</code> في طبقة أخرى، مثل موازن الأحمال أو الوكيل العكسي. ولأمان أفضل، نوصي باستخدام قائمة صريحة بالمضيفين المسموح بهم كلما أمكن. راجع <a href="https://github.com/angular/angular-cli/security/advisories/GHSA-x288-3778-4hhx" target="_blank">GHSA-x288-3778-4hhx</a> لمزيد من التفاصيل.</p>
       </div>
       
   <h3 id="configuring-trusted-proxy-headers">
@@ -632,7 +632,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> nodeAppEngine</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/ssr/node/AngularNodeAppEngine">AngularNodeAppEngine</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  trustProxyHeaders: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Trust standard Forwarded and all X-Forwarded-* headers</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>وفي نسخة Node.js، أي <a href="api/ssr/node/AngularNodeAppEngine"><code>AngularNodeAppEngine</code></a>، يمكنك أيضًا توفير متغير البيئة <code>NG_TRUST_PROXY_HEADERS</code> (وقيمته قائمة ترويسات مفصولة بفواصل) للسماح باستخدام هذه الترويسات.</p>
+  </div><p>وفي نسخة Node.js، أي <a href="api/ssr/node/AngularNodeAppEngine"><code>AngularNodeAppEngine</code></a>، يمكنك أيضًا توفير متغير (variable) البيئة <code>NG_TRUST_PROXY_HEADERS</code> (وقيمته قائمة ترويسات مفصولة بفواصل) للسماح باستخدام هذه الترويسات.</p>
 <div class="docs-code shell" hidedollar="true">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> NG_TRUST_PROXY_HEADERS</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"X-FORWARDED-HOST,X-FORWARDED-PREFIX"</span></span></code></pre>
@@ -645,4 +645,4 @@
     <a href="#auditing-angular-applications" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تدقيق تطبيقات Angular">تدقيق تطبيقات Angular</a>
   </h2>
   <p>يجب أن تتبع تطبيقات Angular مبادئ الأمان نفسها التي تتبعها تطبيقات الويب العادية، ويجب تدقيقها على هذا الأساس.
-أما الواجهات البرمجية الخاصة بـ Angular التي ينبغي تدقيقها في المراجعة الأمنية، مثل دوال <a href="#trusting-safe-values"><em>bypassSecurityTrust</em></a>، فهي موسومة في التوثيق بأنها حساسة أمنيًا.</p>
+أما الـ APIs الخاصة بـ Angular التي ينبغي تدقيقها في المراجعة الأمنية، مثل دوال <a href="#trusting-safe-values"><em>bypassSecurityTrust</em></a>، فهي موسومة في التوثيق بأنها حساسة أمنيًا.</p>

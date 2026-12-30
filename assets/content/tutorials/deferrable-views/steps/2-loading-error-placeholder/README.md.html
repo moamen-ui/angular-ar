@@ -7,7 +7,7 @@
     <h1 tabindex="-1">كتل @loading و@error و@placeholder</h1>
   </div>
     </header>
-    <p>تتيح لك العروض المؤجلة (deferrable views) تحديد المحتوى الذي يظهر في حالات التحميل المختلفة.</p>
+    <p>تتيح لك الـ deferrable views تحديد المحتوى الذي يظهر في حالات (state) التحميل المختلفة.</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -21,11 +21,11 @@
       <tbody>
         <tr>
 <td><code>@placeholder</code></td>
-<td>افتراضيًا، لا تعرض كتل التأجيل أي محتوى قبل تفعيلها. و<code>@placeholder</code> كتلة اختيارية تحدّد المحتوى الذي يظهر قبل تحميل المحتوى المؤجل. وبعد اكتمال التحميل، يُحِلّ Angular المحتوى المؤجل محلّ العنصر النائب (placeholder). ومع أن هذه الكتلة اختيارية، يوصي فريق Angular بتضمين عنصر نائب دائمًا. <a href="guide/templates/defer">اعرف المزيد في التوثيق الكامل للعروض المؤجلة</a></td>
+<td>افتراضيًا، لا تعرض كتل التأجيل أي محتوى قبل تفعيلها. و<code>@placeholder</code> كتلة اختيارية تحدّد المحتوى الذي يظهر قبل تحميل المحتوى المؤجل. وبعد اكتمال التحميل، يُحِلّ Angular المحتوى المؤجل محلّ الـ placeholder. ومع أن هذه الكتلة اختيارية، يوصي فريق Angular بتضمين placeholder دائمًا. <a href="guide/templates/defer">اعرف المزيد في التوثيق الكامل للـ deferrable views</a></td>
 </tr>
 <tr>
 <td><code>@loading</code></td>
-<td>تتيح لك هذه الكتلة الاختيارية تحديد المحتوى الذي يظهر أثناء تحميل أي تبعيات مؤجلة.</td>
+<td>تتيح لك هذه الكتلة الاختيارية تحديد المحتوى الذي يظهر أثناء تحميل أي dependencies مؤجلة.</td>
 </tr>
 <tr>
 <td><code>@error</code></td>
@@ -35,8 +35,8 @@
       </tbody>
     </table>
   </div>
-  <p>تُحمَّل محتويات جميع الكتل الفرعية المذكورة أعلاه تحميلًا فوريًا (eagerly). إضافةً إلى ذلك، تتطلّب بعض الميزات وجود كتلة <code>@placeholder</code>.</p>
-<p>ستتعلّم في هذا النشاط كيف تستخدم الكتل <code>@loading</code> و<code>@error</code> و<code>@placeholder</code> لإدارة حالات العروض المؤجلة.</p>
+  <p>تُحمَّل محتويات جميع الكتل الفرعية المذكورة أعلاه بأسلوب eager. إضافةً إلى ذلك، تتطلّب بعض الميزات وجود كتلة <code>@placeholder</code>.</p>
+<p>ستتعلّم في هذا النشاط كيف تستخدم الكتل <code>@loading</code> و<code>@error</code> و<code>@placeholder</code> لإدارة حالات الـ deferrable views.</p>
 <hr>
     <ol class="docs-steps">
       
@@ -65,7 +65,7 @@
     <a href="#configure-the-placeholder-block" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اضبط كتلة @placeholder">اضبط كتلة <code>@placeholder</code></a>
   </h3>
   
-      <p>تقبل كتلة <code>@placeholder</code> معاملًا اختياريًا يحدّد أقل مدة (<code>minimum</code>) يجب أن يظهر خلالها هذا العنصر النائب. ويُحدَّد المعامل <code>minimum</code> بوحدات زمنية هي المللي ثانية (ms) أو الثانية (s). وهو موجود لمنع الوميض السريع لمحتوى العنصر النائب في حال جُلبت التبعيات المؤجلة بسرعة.</p>
+      <p>تقبل كتلة <code>@placeholder</code> معاملًا (parameter) اختياريًا يحدّد أقل مدة (<code>minimum</code>) يجب أن يظهر خلالها هذا الـ placeholder. ويُحدَّد المعامل <code>minimum</code> بوحدات زمنية هي المللي ثانية (ms) أو الثانية (s). وهو موجود لمنع الوميض السريع لمحتوى الـ placeholder في حال جُلبت الـ dependencies المؤجلة بسرعة.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@defer</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -83,15 +83,15 @@
     <a href="#add-loading-block" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أضف كتلة @loading">أضف كتلة <code>@loading</code></a>
   </h3>
   
-      <p>بعد ذلك أضف كتلة <code>@loading</code> إلى قالب المكوّن.</p>
+      <p>بعد ذلك أضف كتلة <code>@loading</code> إلى الـ template الخاص بالـ component.</p>
 <p>تقبل كتلة <code>@loading</code> معاملين اختياريين:</p>
 
   <ul class="docs-list">
     <li><code>minimum</code>: المدة التي يجب أن تظهر خلالها هذه الكتلة</li>
-<li><code>after</code>: المدة التي يجب انتظارها بعد بدء التحميل قبل عرض قالب التحميل</li>
+<li><code>after</code>: المدة التي يجب انتظارها بعد بدء التحميل قبل عرض الـ loading template</li>
 
   </ul>
-  <p>يُحدَّد كلا المعاملين بوحدات زمنية هي المللي ثانية (ms) أو الثانية (s).</p>
+  <p>يُحدَّد كلا المعاملين بوحدات زمنية هي المللي ثانية أو الثانية.</p>
 <p>حدّث ملف <code>app.ts</code> ليتضمّن كتلة <code>@loading</code> بمعامل <code>minimum</code> قيمته <code>1s</code>، إضافةً إلى معامل <code>after</code> بالقيمة 500ms لكتلة @loading.</p>
 <div class="docs-code">
     
@@ -132,4 +132,4 @@
     </li>
     
     </ol>
-    <p>تهانينا! أصبح لديك الآن فهم جيد للعروض المؤجلة. واصل عملك الرائع، ولنتعرّف تاليًا على المشغّلات.</p>
+    <p>تهانينا! أصبح لديك الآن فهم جيد للـ deferrable views. واصل عملك الرائع، ولنتعرّف تاليًا على الـ triggers.</p>

@@ -7,14 +7,14 @@
     <h1 tabindex="-1">إضافة إرسال النموذج</h1>
   </div>
     </header>
-    <p>أخيرًا، لنتعلم كيفية معالجة إرسال النموذج. ستتعلم كيف تستخدم الدالة <a href="api/forms/signals/submit"><code>submit()</code></a> لتنفيذ عمليات غير متزامنة عندما يكون النموذج صالحًا، وكيف تعطّل زر الإرسال عندما يحتوي النموذج على أخطاء.</p>
+    <p>أخيرًا، لنتعلم كيفية معالجة إرسال النموذج. ستتعلم كيف تستخدم الدالة <a href="api/forms/signals/submit"><code>submit()</code></a> لتنفيذ عمليات غير متزامنة (asynchronous) عندما يكون النموذج صالحًا، وكيف تعطّل زر الإرسال عندما يحتوي النموذج على أخطاء.</p>
 <p>في هذا النشاط، ستتعلم كيف:</p>
 
   <ul class="docs-list">
     <li>تستورد الدالة <a href="api/forms/signals/submit"><code>submit()</code></a></li>
-<li>تنشئ دالة لمعالجة الإرسال</li>
+<li>تنشئ دالة (function) لمعالجة الإرسال</li>
 <li>تستخدم <a href="api/forms/signals/submit"><code>submit()</code></a> لتشغيل المنطق فقط عندما يكون النموذج صالحًا</li>
-<li>تعطّل زر الإرسال بناءً على حالة النموذج</li>
+<li>تعطّل زر الإرسال بناءً على حالة (state) النموذج</li>
 
   </ul>
   <p>لنُكمل النموذج!</p>
@@ -42,7 +42,7 @@
     <a href="#add-the-onsubmit-method" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أضف الدالة onSubmit">أضف الدالة onSubmit</a>
   </h3>
   
-      <p>في صنف المكوّن (component)، أضف دالة <code>onSubmit()</code> تعالج إرسال النموذج:</p>
+      <p>في صنف (class) الـ component، أضف دالة <code>onSubmit()</code> تعالج إرسال النموذج:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">onSubmit</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(event: Event) {</span></span>
@@ -53,7 +53,7 @@
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // Add your login logic here</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>لا تشغّل الدالة <a href="api/forms/signals/submit"><code>submit()</code></a> دالة رد النداء (callback) غير المتزامنة إلا إذا كان النموذج صالحًا. كما تتولى تلقائيًا حالة إرسال النموذج.</p>
+  </div><p>لا تشغّل الدالة <a href="api/forms/signals/submit"><code>submit()</code></a> الـ callback غير المتزامن إلا إذا كان النموذج صالحًا. كما تتولى تلقائيًا حالة إرسال النموذج.</p>
 
     </li>
     
@@ -64,7 +64,7 @@
     <a href="#bind-the-submit-handler-to-the-form" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اربط معالج الإرسال بالنموذج">اربط معالج الإرسال بالنموذج</a>
   </h3>
   
-      <p>في القالب، اربط الدالة <code>onSubmit()</code> بحدث الإرسال (submit) في النموذج:</p>
+      <p>في الـ template، اربط الدالة <code>onSubmit()</code> بحدث الإرسال (event) في النموذج:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">form</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/signals/submit">submit</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"onSubmit($event)"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
@@ -82,10 +82,10 @@
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"<a href="api/forms/signals/submit">submit</a>"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [disabled]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"loginForm().invalid()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Log in&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>يمنع هذا الإرسال عندما يحتوي النموذج على أخطاء تحقق.</p>
+  </div><p>يمنع هذا الإرسال عندما يحتوي النموذج على أخطاء التحقق (validation).</p>
 
     </li>
     
     </ol>
-    <p>تهانينا! لقد بنيت نموذج تسجيل دخول كاملًا باستخدام نماذج الإشارات.</p>
+    <p>تهانينا! لقد بنيت نموذج تسجيل دخول كاملًا باستخدام Signal Forms.</p>
 <p>هل أنت مستعد لمراجعة ما تعلّمته واستكشاف الموضوعات المتقدمة؟ تابع إلى <a href="tutorials/signal-forms/6-next-steps">الخطوات التالية</a>!</p>

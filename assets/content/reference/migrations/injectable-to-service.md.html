@@ -4,12 +4,12 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">الترحيل من <code>@Injectable</code> إلى <code>@Service</code></h1>
+    <h1 tabindex="-1">الـ migration من <code>@Injectable</code> إلى <code>@Service</code></h1>
   </div>
     </header>
-    <p>يحوّل مخطط التوليد (schematic) هذا أصناف (classes) <a href="api/core/Injectable"><code>@Injectable</code></a> المؤهلة إلى المزخرِف (decorator) <a href="api/core/Service"><code>@Service</code></a>، وهو اختصار مريح لـ <code>@Injectable({providedIn: &#39;root&#39;})</code>.
-وهو متاح بدءًا من الإصدار v22.1، ولا يرحّل إلا الأصناف التي يُعدّ ترحيلها آمنًا.</p>
-<p>شغّل المخطط بالأمر التالي:</p>
+    <p>يحوّل هذا الـ schematic أصناف <a href="api/core/Injectable"><code>@Injectable</code></a> المؤهلة إلى الـ decorator <a href="api/core/Service"><code>@Service</code></a>، وهو اختصار مريح لـ <code>@Injectable({providedIn: &#39;root&#39;})</code>.
+وهو متاح بدءًا من الإصدار v22.1، ولا يشمل إلا الأصناف (class) التي يُعدّ تطبيق الـ migration عليها آمنًا.</p>
+<p>شغّل الـ schematic بالأمر التالي:</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @angular/core:service</span></span></code></pre>
@@ -34,7 +34,7 @@
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
-  </div><p>الصنف المصرَّح عنه دون خيارات لا يُوفَّر تلقائيًا، لذا يحافظ الترحيل (migration) على هذا السلوك باستخدام <code>autoProvided: false</code>.
+  </div><p>الصنف (class) المصرَّح عنه دون خيارات لا يُوفَّر تلقائيًا، لذا يحافظ الـ migration على هذا السلوك باستخدام <code>autoProvided: false</code>.
 وتظل مسؤولًا عن إضافته إلى مصفوفة <code>providers</code>، كما كان الحال سابقًا.</p>
 
   <h4 id="no-options-before">
@@ -65,8 +65,8 @@
   <h3 id="--path">
     <a href="#--path" class="docs-anchor" tabindex="-1" aria-label="رابط إلى --path"><code>--path</code></a>
   </h3>
-  <p>افتراضيًا، يحدّث الترحيل مساحة عمل (workspace) Angular CLI بأكملها، بما في ذلك ملفات الاختبار.
-ويمكنك باستخدام هذا الخيار حصر الترحيل في مجلد فرعي محدد.</p>
+  <p>افتراضيًا، يحدّث الـ migration الـ workspace في Angular CLI بأكمله، بما في ذلك ملفات الاختبار.
+ويمكنك باستخدام هذا الخيار حصر الـ migration في مجلد فرعي محدد.</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @angular/core:service</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --path</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> src/app/sub-component</span></span></code></pre>
@@ -74,16 +74,16 @@
   <h2 id="limitations">
     <a href="#limitations" class="docs-anchor" tabindex="-1" aria-label="رابط إلى القيود">القيود</a>
   </h2>
-  <p>لتجنّب إدخال أعطال إلى تطبيقك، يتخطى المخطط الصنف في الحالات التالية:</p>
+  <p>لتجنّب إدخال أعطال إلى تطبيقك، يتخطى الـ schematic الصنف (class) في الحالات التالية:</p>
 
   <ul class="docs-list">
-    <li>إذا كانت الدالة البانية للصنف، أو لأقرب صنف أب له يعرّف دالة بانية في شيفرتك المصدرية، تحقن (inject) تبعيات (dependencies).</li>
-<li>إذا كان المزخرِف <a href="api/core/Injectable"><code>@Injectable</code></a> يتلقى أي خيار غير <code>providedIn</code>.</li>
+    <li>إذا كان الصنف، أو أقرب صنف سلف له يعرّف constructor في شيفرتك المصدرية، يحقن الـ dependencies عبر الـ constructor.</li>
+<li>إذا كان الـ decorator <a href="api/core/Injectable"><code>@Injectable</code></a> يتلقى أي خيار غير <code>providedIn</code>.</li>
 <li>إذا كانت قيمة الخيار <code>providedIn</code> أي شيء غير <code>&#39;root&#39;</code>.</li>
 
   </ul>
-  <p>عندما يُرحَّل كل <a href="api/core/Injectable"><code>@Injectable</code></a> في ملف، يزيل الترحيل استيراد <a href="api/core/Injectable"><code>Injectable</code></a>.
-أما الملف الذي يحوي أصنافًا مُرحَّلة وأخرى متخطاة فيحتفظ بالاستيرادين معًا.</p>
-<p>إذا أبلغ الترحيل بأنه لم يعثر على أي ملفات لترحيلها، فهو لم يغيّر أي ملف.
-فإما أنه لم يجد صنف <a href="api/core/Injectable"><code>@Injectable</code></a> يمكنه تحويله، وإما أن الشيفرة مُرحَّلة بالفعل.
-ويُعدّ الحقن عبر الدالة البانية السبب الأكثر شيوعًا للتخطي، ويمكنك تشغيل <a href="reference/migrations/inject-function">الترحيل إلى الدالة <code>inject</code></a> أولًا، ثم تشغيل هذا الترحيل مرة أخرى.</p>
+  <p>عندما يُطبَّق الـ migration على كل <a href="api/core/Injectable"><code>@Injectable</code></a> في ملف، يزيل الـ migration استيراد <a href="api/core/Injectable"><code>Injectable</code></a>.
+أما الملف الذي يحوي أصنافًا طُبّق عليها الـ migration وأخرى متخطاة فيحتفظ بالاستيرادين معًا.</p>
+<p>إذا أبلغ الـ migration بأنه لم يعثر على أي ملفات يمكن تطبيقه عليها، فهو لم يغيّر أي ملف.
+فإما أنه لم يجد صنف <a href="api/core/Injectable"><code>@Injectable</code></a> يمكنه تحويله، وإما أن الـ migration طُبّق على الشيفرة بالفعل.
+ويُعدّ الحقن عبر الـ constructor السبب الأكثر شيوعًا للتخطي، ويمكنك تشغيل <a href="reference/migrations/inject-function">الـ migration إلى الدالة <code>inject</code></a> أولًا، ثم تشغيل هذا الـ migration مرة أخرى.</p>

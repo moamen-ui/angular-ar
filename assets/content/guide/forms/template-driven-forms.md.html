@@ -4,21 +4,21 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">بناء نموذج معتمد على القالب</h1>
+    <h1 tabindex="-1">بناء template-driven form</h1>
   </div>
     </header>
-    <p>يوضّح لك هذا الدرس التعليمي كيفية إنشاء نموذج (form) معتمد على القالب (template). ترتبط عناصر التحكم في النموذج بخصائص بيانات عليها تحقق من صحة الإدخال. ويساعد التحقق من صحة الإدخال على الحفاظ على سلامة البيانات، كما يساعد التنسيق على تحسين تجربة المستخدم.</p>
-<p>تستخدم النماذج المعتمدة على القالب <a href="guide/templates/two-way-binding">ربط البيانات ثنائي الاتجاه</a> لتحديث نموذج البيانات في المكوّن (component) عند إجراء تغييرات في القالب والعكس.</p>
+    <p>يوضّح لك هذا الدرس التعليمي كيفية إنشاء template-driven form. ترتبط الـ controls في النموذج بخصائص (property) بيانات عليها تحقق (validation) من صحة الإدخال. ويساعد التحقق من صحة الإدخال على الحفاظ على سلامة البيانات، كما يساعد التنسيق على تحسين تجربة المستخدم.</p>
+<p>تستخدم الـ template-driven forms <a href="guide/templates/two-way-binding">الـ two-way data binding</a> لتحديث نموذج البيانات في الـ component عند إجراء تغييرات في الـ template والعكس.</p>
 
     <div class="docs-callout docs-callout-helpful">
-      <h3>النماذج المعتمدة على القالب مقابل النماذج التفاعلية</h3>
-      <p>يدعم Angular أسلوبين في التصميم للنماذج التفاعلية مع المستخدم. تتيح لك النماذج المعتمدة على القالب استخدام موجّهات (directives) خاصة بالنماذج في قالب Angular. أما النماذج التفاعلية فتوفّر أسلوبًا يقوده نموذج البيانات لبناء النماذج.</p>
-<p>النماذج المعتمدة على القالب خيار ممتاز للنماذج الصغيرة أو البسيطة، في حين أن النماذج التفاعلية أكثر قابلية للتوسع ومناسبة للنماذج المعقدة. للمقارنة بين الأسلوبين، راجع <a href="guide/forms#choosing-an-approach">اختيار الطريقة</a></p>
+      <h3>الـ template-driven forms مقابل الـ reactive forms</h3>
+      <p>يدعم Angular أسلوبين في التصميم للنماذج التفاعلية مع المستخدم. تتيح لك الـ template-driven forms استخدام directives خاصة بالنماذج في الـ template الخاص بـ Angular. أما الـ reactive forms فتوفّر أسلوبًا يقوده نموذج البيانات لبناء النماذج.</p>
+<p>الـ template-driven forms خيار ممتاز للنماذج الصغيرة أو البسيطة، في حين أن الـ reactive forms أكثر قابلية للتوسع ومناسبة للنماذج المعقدة. للمقارنة بين الأسلوبين، راجع <a href="guide/forms#choosing-an-approach">اختيار الطريقة</a></p>
 
     </div>
-    <p>يمكنك بناء أي نوع تقريبًا من النماذج باستخدام قالب Angular: نماذج تسجيل الدخول، ونماذج الاتصال، وتقريبًا أي نموذج من نماذج الأعمال.
-يمكنك ترتيب عناصر التحكم بطريقة إبداعية وربطها بالبيانات في نموذج الكائنات لديك.
-ويمكنك تحديد قواعد التحقق من الصحة وعرض أخطاء التحقق، والسماح المشروط بالإدخال من عناصر تحكم معيّنة، وتشغيل الملاحظات المرئية المدمجة، وأكثر من ذلك بكثير.</p>
+    <p>يمكنك بناء أي نوع تقريبًا من النماذج باستخدام الـ template في Angular: نماذج تسجيل الدخول، ونماذج الاتصال، وتقريبًا أي نموذج من نماذج الأعمال.
+يمكنك ترتيب الـ controls بطريقة إبداعية وربطها بالبيانات في نموذج الكائنات (object) لديك.
+ويمكنك تحديد قواعد التحقق من الصحة وعرض أخطاء التحقق، والسماح المشروط بالإدخال من controls معيّنة، وتشغيل الملاحظات المرئية المدمجة، وأكثر من ذلك بكثير.</p>
 
   <h2 id="objectives">
     <a href="#objectives" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الأهداف">الأهداف</a>
@@ -26,24 +26,24 @@
   <p>يعلّمك هذا الدرس التعليمي كيفية القيام بما يلي:</p>
 
   <ul class="docs-list">
-    <li>بناء نموذج Angular باستخدام مكوّن وقالب</li>
-<li>استخدام <a href="api/forms/NgModel"><code>ngModel</code></a> لإنشاء ربط بيانات ثنائي الاتجاه لقراءة قيم عناصر تحكم الإدخال وكتابتها</li>
-<li>توفير ملاحظات مرئية باستخدام أصناف CSS خاصة تتتبّع حالة عناصر التحكم</li>
-<li>عرض أخطاء التحقق للمستخدمين، والسماح المشروط بالإدخال من عناصر تحكم النموذج بناءً على حالة النموذج</li>
-<li>مشاركة المعلومات بين عناصر HTML باستخدام <a href="guide/templates/variables#template-reference-variables">متغيرات مرجع القالب</a></li>
+    <li>بناء نموذج Angular باستخدام component وtemplate</li>
+<li>استخدام <a href="api/forms/NgModel"><code>ngModel</code></a> لإنشاء two-way data binding لقراءة قيم الـ controls الخاصة بالإدخال وكتابتها</li>
+<li>توفير ملاحظات مرئية باستخدام أصناف CSS (class) خاصة تتتبّع حالة (state) الـ controls</li>
+<li>عرض أخطاء التحقق (validation) للمستخدمين، والسماح المشروط بالإدخال من الـ form controls بناءً على حالة النموذج</li>
+<li>مشاركة المعلومات بين عناصر (element) HTML باستخدام <a href="guide/templates/variables#template-reference-variables">الـ template reference variables</a></li>
 
   </ul>
   
   <h2 id="build-a-template-driven-form">
-    <a href="#build-a-template-driven-form" class="docs-anchor" tabindex="-1" aria-label="رابط إلى بناء نموذج معتمد على القالب">بناء نموذج معتمد على القالب</a>
+    <a href="#build-a-template-driven-form" class="docs-anchor" tabindex="-1" aria-label="رابط إلى بناء template-driven form">بناء template-driven form</a>
   </h2>
-  <p>تعتمد النماذج المعتمدة على القالب على موجّهات معرَّفة في <a href="api/forms/FormsModule"><code>FormsModule</code></a>.</p>
+  <p>تعتمد الـ template-driven forms على directives معرَّفة في <a href="api/forms/FormsModule"><code>FormsModule</code></a>.</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
       <thead>
         <tr>
-<th align="left">الموجّهات</th>
+<th align="left">الـ directives</th>
 <th align="left">التفاصيل</th>
 </tr>
 
@@ -55,7 +55,7 @@
 </tr>
 <tr>
 <td align="left"><a href="api/forms/NgForm"><code>NgForm</code></a></td>
-<td align="left">ينشئ نسخة (instance) من <a href="api/forms/FormGroup"><code>FormGroup</code></a> على المستوى الأعلى ويربطها بعنصر <code>&lt;form&gt;</code> لتتبّع القيمة المجمّعة للنموذج وحالة التحقق. بمجرد استيرادك <a href="api/forms/FormsModule"><code>FormsModule</code></a>، يصبح هذا الموجّه فعّالًا افتراضيًا على جميع وسوم <code>&lt;form&gt;</code>. ولا تحتاج إلى إضافة محدِّد (selector) خاص.</td>
+<td align="left">ينشئ نسخة من <a href="api/forms/FormGroup"><code>FormGroup</code></a> على المستوى الأعلى ويربطها بعنصر <code>&lt;form&gt;</code> لتتبّع القيمة المجمّعة للنموذج وحالة التحقق. بمجرد استيرادك <a href="api/forms/FormsModule"><code>FormsModule</code></a>، يصبح هذا الـ directive فعّالًا افتراضيًا على جميع وسوم <code>&lt;form&gt;</code>. ولا تحتاج إلى إضافة selector خاص.</td>
 </tr>
 <tr>
 <td align="left"><a href="api/forms/NgModelGroup"><code>NgModelGroup</code></a></td>
@@ -79,22 +79,22 @@
 
   </ul>
   </li>
-<li>اربط عناصر تحكم النموذج بخصائص البيانات باستخدام الموجّه <a href="api/forms/NgModel"><code>ngModel</code></a> وصياغة ربط البيانات ثنائي الاتجاه.
+<li>اربط الـ controls في النموذج بخصائص (property) البيانات باستخدام الـ directive <a href="api/forms/NgModel"><code>ngModel</code></a> وصياغة (syntax) الـ two-way data binding.
   <ul class="docs-list">
-    <li>افحص كيف يُبلِغ <a href="api/forms/NgModel"><code>ngModel</code></a> عن حالات عنصر التحكم باستخدام أصناف CSS</li>
-<li>سمِّ عناصر التحكم لتكون متاحة لـ <a href="api/forms/NgModel"><code>ngModel</code></a></li>
+    <li>افحص كيف يُبلِغ <a href="api/forms/NgModel"><code>ngModel</code></a> عن حالات (state) الـ control باستخدام أصناف (class) CSS</li>
+<li>سمِّ الـ controls لتكون متاحة لـ <a href="api/forms/NgModel"><code>ngModel</code></a></li>
 
   </ul>
   </li>
-<li>تتبّع صحة الإدخال وحالة عنصر التحكم باستخدام <a href="api/forms/NgModel"><code>ngModel</code></a>.
+<li>تتبّع صحة الإدخال وحالة الـ control باستخدام <a href="api/forms/NgModel"><code>ngModel</code></a>.
   <ul class="docs-list">
     <li>أضف CSS مخصّصًا لتوفير ملاحظات مرئية عن الحالة</li>
-<li>أظهِر رسائل أخطاء التحقق وأخفِها</li>
+<li>أظهِر رسائل أخطاء التحقق (validation) وأخفِها</li>
 
   </ul>
   </li>
-<li>استجب لحدث النقر على زر HTML الأصلي بإضافة بيانات إلى نموذج البيانات.</li>
-<li>عالج إرسال النموذج باستخدام خاصية المُخرج <a href="api/forms/NgForm#ngSubmit"><code>ngSubmit</code></a> للنموذج.
+<li>استجب لحدث (event) النقر على زر HTML الأصلي بإضافة بيانات إلى نموذج البيانات.</li>
+<li>عالج إرسال النموذج باستخدام خاصية الـ output <a href="api/forms/NgForm#ngSubmit"><code>ngSubmit</code></a> للنموذج.
   <ul class="docs-list">
     <li>عطّل زر <strong>Submit</strong> إلى أن يصبح النموذج صالحًا</li>
 <li>بعد الإرسال، استبدل بالنموذج المكتمل محتوى مختلفًا في الصفحة</li>
@@ -148,7 +148,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>تعني قيمة <code>selector</code> للمكوّن وهي "app-actor-form" أنه يمكنك وضع هذا النموذج في قالب أب باستخدام الوسم <code>&lt;app-actor-form&gt;</code>.</p>
+  </div><p>تعني قيمة <code>selector</code> الخاصة بالـ component وهي "app-actor-form" أنه يمكنك وضع هذا النموذج في الـ template الأب (parent) باستخدام الوسم <code>&lt;app-actor-form&gt;</code>.</p>
 </li>
 <li><p>تنشئ الشيفرة التالية نسخة جديدة من ممثل، كي يعرض النموذج الأولي ممثلًا على سبيل المثال.</p>
 <div class="docs-code" path="adev/src/content/examples/forms/src/app/actor-form/actor-form.component.ts">
@@ -156,9 +156,9 @@
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> myActress</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Actor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">42</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Marilyn Monroe'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Singing'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'My actress is called '</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> +</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> myActress.name); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// "My actress is called Marilyn"</span></span></code></pre>
   </div><p>يستخدم هذا العرض التوضيحي بيانات وهمية لكل من <a href="api/core/model"><code>model</code></a> و<code>skills</code>.
-في تطبيق حقيقي، ستحقن خدمة بيانات للحصول على البيانات الحقيقية وحفظها، أو تكشف هذه الخصائص على شكل مُدخلات ومُخرجات.</p>
+في تطبيق حقيقي، ستحقن data service للحصول على البيانات الحقيقية وحفظها، أو تكشف هذه الخصائص (property) على شكل inputs وoutputs.</p>
 </li>
-<li><p>يفعّل المكوّن ميزة النماذج باستيراد الوحدة <a href="api/forms/FormsModule"><code>FormsModule</code></a>.</p>
+<li><p>يفعّل الـ component ميزة النماذج باستيراد الـ module <a href="api/forms/FormsModule"><code>FormsModule</code></a>.</p>
 <div class="docs-code" path="adev/src/content/examples/forms/src/app/actor-form/actor-form.component.ts">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -168,21 +168,21 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ActorFormComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span></code></pre>
   </div></li>
-<li><p>يُعرَض النموذج في تخطيط التطبيق الذي يعرّفه قالب المكوّن الجذر.</p>
+<li><p>يُعرَض النموذج في تخطيط التطبيق الذي يعرّفه الـ template الخاص بالـ root component.</p>
 <div class="docs-code" path="adev/src/content/examples/forms/src/app/app.component.html" header="app.component.html">
     <div class="docs-code-header"><h3>app.component.html</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-actor-form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
-  </div><p>يعرّف القالب الأولي تخطيط نموذج يضم مجموعتَي نموذج وزر إرسال.
-تقابل مجموعتا النموذج خاصيتين من نموذج بيانات Actor، وهما name وstudio.
-ولكل مجموعة تسمية ومربع لإدخال المستخدم.</p>
+  </div><p>يعرّف الـ template الأولي تخطيط نموذج يضم اثنين من الـ form groups وزر إرسال.
+تقابل الـ form groups خاصيتين من نموذج بيانات Actor، وهما name وstudio.
+ولكل form group تسمية ومربع لإدخال المستخدم.</p>
 
   <ul class="docs-list">
-    <li>يحمل عنصر التحكم <code>&lt;input&gt;</code> الخاص بـ <strong>Name</strong> السمة <code>required</code> في HTML5</li>
-<li>أما عنصر التحكم <code>&lt;input&gt;</code> الخاص بـ <strong>Studio</strong> فلا يحملها لأن <code>studio</code> اختياري</li>
+    <li>يحمل الـ control <code>&lt;input&gt;</code> الخاص بـ <strong>Name</strong> السمة <code>required</code> في HTML5</li>
+<li>أما الـ control <code>&lt;input&gt;</code> الخاص بـ <strong>Studio</strong> فلا يحملها لأن <code>studio</code> اختياري</li>
 
   </ul>
-  <p>يحمل زر <strong>Submit</strong> بعض الأصناف لأغراض التنسيق.
-في هذه المرحلة، يتكوّن تخطيط النموذج كله من HTML5 عادي، دون أي ربط أو موجّهات.</p>
+  <p>يحمل زر <strong>Submit</strong> بعض الأصناف (class) لأغراض التنسيق.
+في هذه المرحلة، يتكوّن تخطيط النموذج كله من HTML5 عادي، دون أي bindings أو directives.</p>
 </li>
 <li><p>يستخدم النموذج التجريبي بعض أصناف التنسيق من <a href="https://getbootstrap.com/css" target="_blank">Twitter Bootstrap</a>: وهي <code>container</code> و<code>form-group</code> و<code>form-control</code> و<code>btn</code>.
 ولاستخدام هذه التنسيقات، يستورد ملف أنماط التطبيق المكتبة.</p>
@@ -205,20 +205,20 @@
   </div></li>
 
     </ol>
-    <p>إذا شغّلت التطبيق الآن، فسترى قائمة المهارات في عنصر الاختيار.
-ولم تُربط عناصر الإدخال بعد بقيم البيانات أو الأحداث، لذا فهي لا تزال فارغة وليس لها أي سلوك.</p>
+    <p>إذا شغّلت التطبيق الآن، فسترى قائمة المهارات في عنصر (element) الاختيار.
+ولم تُربط عناصر الإدخال بعد بقيم البيانات أو الأحداث (event)، لذا فهي لا تزال فارغة وليس لها أي سلوك.</p>
 
   <h2 id="bind-input-controls-to-data-properties">
-    <a href="#bind-input-controls-to-data-properties" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ربط عناصر تحكم الإدخال بخصائص البيانات">ربط عناصر تحكم الإدخال بخصائص البيانات</a>
+    <a href="#bind-input-controls-to-data-properties" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ربط الـ controls الخاصة بالإدخال بخصائص البيانات">ربط الـ controls الخاصة بالإدخال بخصائص البيانات</a>
   </h2>
-  <p>الخطوة التالية هي ربط عناصر تحكم الإدخال بخصائص <code>Actor</code> المقابلة لها بربط البيانات ثنائي الاتجاه، بحيث تستجيب لإدخال المستخدم بتحديث نموذج البيانات، وتستجيب أيضًا للتغييرات البرمجية في البيانات بتحديث العرض.</p>
-<p>يتيح لك الموجّه <a href="api/forms/NgModel"><code>ngModel</code></a> المعلَن في <a href="api/forms/FormsModule"><code>FormsModule</code></a> ربط عناصر التحكم في نموذجك المعتمد على القالب بخصائص نموذج البيانات.
-وعندما تضمّن الموجّه باستخدام صياغة ربط البيانات ثنائي الاتجاه <code>[(ngModel)]</code>، يستطيع Angular تتبّع قيمة عنصر التحكم وتفاعل المستخدم معه، ويُبقي العرض (view) متزامنًا مع النموذج.</p>
+  <p>الخطوة التالية هي ربط الـ controls الخاصة بالإدخال بخصائص <code>Actor</code> المقابلة لها بالـ two-way data binding، بحيث تستجيب لإدخال المستخدم بتحديث نموذج البيانات، وتستجيب أيضًا للتغييرات البرمجية في البيانات بتحديث العرض.</p>
+<p>يتيح لك الـ directive <a href="api/forms/NgModel"><code>ngModel</code></a> المصرَّح عنه في <a href="api/forms/FormsModule"><code>FormsModule</code></a> ربط الـ controls في الـ template-driven form بخصائص (property) نموذج البيانات.
+وعندما تضمّن الـ directive باستخدام صياغة (syntax) الـ two-way data binding <code>[(ngModel)]</code>، يستطيع Angular تتبّع قيمة الـ control وتفاعل المستخدم معه، ويُبقي الـ view متزامنًا مع النموذج.</p>
 
     <ol class="docs-ordered-list">
-      <li>عدّل ملف القالب <code>actor-form.component.html</code>.</li>
+      <li>عدّل ملف الـ template <code>actor-form.component.html</code>.</li>
 <li>ابحث عن الوسم <code>&lt;input&gt;</code> المجاور للتسمية <strong>Name</strong>.</li>
-<li>أضف الموجّه <a href="api/forms/NgModel"><code>ngModel</code></a> باستخدام صياغة ربط البيانات ثنائي الاتجاه <code>[(ngModel)]=&quot;...&quot;</code>.</li>
+<li>أضف الـ directive <a href="api/forms/NgModel"><code>ngModel</code></a> باستخدام صياغة الـ two-way data binding <code>[(ngModel)]=&quot;...&quot;</code>.</li>
 
     </ol>
     <div class="docs-code" path="adev/src/content/examples/forms/src/app/actor-form/actor-form.component.html" header="actor-form.component.html (excerpt)">
@@ -227,23 +227,23 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">TODO: remove this: {{ </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/model">model</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.name }}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>مفيد:</strong> يحتوي هذا المثال على استيفاء نصي (interpolation) تشخيصي مؤقت بعد كل وسم إدخال، وهو <code>{{model.name}}</code>، لعرض قيمة البيانات الحالية للخاصية المقابلة. ويذكّرك التعليق بإزالة أسطر التشخيص بعد أن تنتهي من ملاحظة ربط البيانات ثنائي الاتجاه أثناء عمله.</p>
+        <p><strong>مفيد:</strong> يحتوي هذا المثال على interpolation تشخيصي مؤقت بعد كل وسم إدخال، وهو <code>{{model.name}}</code>، لعرض قيمة البيانات الحالية للخاصية المقابلة. ويذكّرك التعليق بإزالة أسطر التشخيص بعد أن تنتهي من ملاحظة الـ two-way data binding أثناء عمله.</p>
       </div>
       
   <h3 id="access-the-overall-form-status">
     <a href="#access-the-overall-form-status" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الوصول إلى حالة النموذج الإجمالية">الوصول إلى حالة النموذج الإجمالية</a>
   </h3>
-  <p>عندما استوردت <a href="api/forms/FormsModule"><code>FormsModule</code></a> في مكوّنك، أنشأ Angular تلقائيًا موجّه <a href="api/forms/NgForm">NgForm</a> وأرفقه بالوسم <code>&lt;form&gt;</code> في القالب (لأن <a href="api/forms/NgForm"><code>NgForm</code></a> له المحدِّد <code>form</code> الذي يطابق عناصر <code>&lt;form&gt;</code>).</p>
-<p>للوصول إلى <a href="api/forms/NgForm"><code>NgForm</code></a> وحالة النموذج الإجمالية، صرّح عن <a href="guide/templates/variables#template-reference-variables">متغير مرجع القالب</a>.</p>
+  <p>عندما استوردت <a href="api/forms/FormsModule"><code>FormsModule</code></a> في الـ component، أنشأ Angular تلقائيًا الـ directive <a href="api/forms/NgForm">NgForm</a> وأرفقه بالوسم <code>&lt;form&gt;</code> في الـ template (لأن <a href="api/forms/NgForm"><code>NgForm</code></a> له الـ selector <code>form</code> الذي يطابق عناصر <code>&lt;form&gt;</code>).</p>
+<p>للوصول إلى <a href="api/forms/NgForm"><code>NgForm</code></a> وحالة النموذج الإجمالية، صرّح عن <a href="guide/templates/variables#template-reference-variables">template reference variable</a>.</p>
 
     <ol class="docs-ordered-list">
-      <li><p>عدّل ملف القالب <code>actor-form.component.html</code>.</p>
+      <li><p>عدّل ملف الـ template <code>actor-form.component.html</code>.</p>
 </li>
-<li><p>حدّث الوسم <code>&lt;form&gt;</code> بمتغير مرجع القالب <code>#actorForm</code>، واضبط قيمته كما يلي.</p>
+<li><p>حدّث الوسم <code>&lt;form&gt;</code> بـ template reference variable <code>#actorForm</code>، واضبط قيمته كما يلي.</p>
 <div class="docs-code" path="adev/src/content/examples/forms/src/app/actor-form/actor-form.component.html" header="actor-form.component.html (excerpt)">
     <div class="docs-code-header"><h3>actor-form.component.html (excerpt)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">form</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> #actorForm</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"<a href="api/forms/NgForm">ngForm</a>"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>أصبح متغير القالب <code>actorForm</code> الآن مرجعًا إلى نسخة الموجّه <a href="api/forms/NgForm"><code>NgForm</code></a> التي تتحكم في النموذج ككل.</p>
+  </div><p>أصبح المتغير <code>actorForm</code> في الـ template الآن مرجعًا إلى نسخة الـ directive <a href="api/forms/NgForm"><code>NgForm</code></a> التي تتحكم في النموذج ككل.</p>
 </li>
 <li><p>شغّل التطبيق.</p>
 </li>
@@ -255,20 +255,20 @@
     <p>يوضّح سطر التشخيص الذي يعرض القيم المستوفاة أن القيم تتدفق فعلًا من مربع الإدخال إلى النموذج ثم تعود مرة أخرى.</p>
 
   <h3 id="naming-control-elements">
-    <a href="#naming-control-elements" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تسمية عناصر التحكم">تسمية عناصر التحكم</a>
+    <a href="#naming-control-elements" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تسمية الـ controls">تسمية الـ controls</a>
   </h3>
-  <p>عندما تستخدم <code>[(ngModel)]</code> على عنصر، يجب أن تعرّف سمة <code>name</code> لذلك العنصر.
-يستخدم Angular الاسم المعيَّن لتسجيل العنصر لدى الموجّه <a href="api/forms/NgForm"><code>NgForm</code></a> المرفق بالعنصر الأب <code>&lt;form&gt;</code>.</p>
+  <p>عندما تستخدم <code>[(ngModel)]</code> على عنصر (element)، يجب أن تعرّف سمة <code>name</code> لذلك العنصر.
+يستخدم Angular الاسم المعيَّن لتسجيل العنصر لدى الـ directive <a href="api/forms/NgForm"><code>NgForm</code></a> المرفق بالعنصر الأب <code>&lt;form&gt;</code>.</p>
 <p>أضاف المثال سمة <code>name</code> إلى العنصر <code>&lt;input&gt;</code> وضبطها على "name"، وهو أمر منطقي لاسم الممثل.
 تفي أي قيمة فريدة بالغرض، لكن استخدام اسم وصفي مفيد.</p>
 
     <ol class="docs-ordered-list">
-      <li>أضف عمليات ربط <code>[(ngModel)]</code> وسمات <code>name</code> مشابهة إلى <strong>Studio</strong> و<strong>Skill</strong>.</li>
+      <li>أضف bindings <code>[(ngModel)]</code> وسمات <code>name</code> مشابهة إلى <strong>Studio</strong> و<strong>Skill</strong>.</li>
 <li>يمكنك الآن إزالة رسائل التشخيص التي تعرض القيم المستوفاة.</li>
-<li>للتأكد من أن ربط البيانات ثنائي الاتجاه يعمل مع نموذج الممثل بأكمله، أضف ربطًا نصيًا جديدًا باستخدام الأنبوب (pipe) <a href="api/common/JsonPipe"><code>json</code></a> في أعلى قالب المكوّن، يحوّل البيانات إلى سلسلة نصية.</li>
+<li>للتأكد من أن الـ two-way data binding يعمل مع نموذج الممثل بأكمله، أضف binding نصيًا جديدًا باستخدام الـ pipe <a href="api/common/JsonPipe"><code>json</code></a> في أعلى الـ template الخاص بالـ component، يحوّل البيانات إلى سلسلة نصية (string).</li>
 
     </ol>
-    <p>بعد هذه التعديلات، ينبغي أن يبدو قالب النموذج كما يلي:</p>
+    <p>بعد هذه التعديلات، ينبغي أن يبدو الـ template الخاص بالنموذج كما يلي:</p>
 <div class="docs-code" path="adev/src/content/examples/forms/src/app/actor-form/actor-form.component.html" header="actor-form.component.html (excerpt)">
     <div class="docs-code-header"><h3>actor-form.component.html (excerpt)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{{ </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/model">model</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">|</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> json</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> }}</span></span>
@@ -307,26 +307,26 @@
 
   <ul class="docs-list">
     <li><p>لكل عنصر <code>&lt;input&gt;</code> خاصية <code>id</code>.
-تستخدمها سمة <code>for</code> في العنصر <code>&lt;label&gt;</code> لمطابقة التسمية مع عنصر تحكم الإدخال الخاص بها.
+تستخدمها سمة <code>for</code> في العنصر <code>&lt;label&gt;</code> لمطابقة التسمية مع الـ control الخاص بها.
 وهذه <a href="https://developer.mozilla.org/docs/Web/HTML/Element/label" target="_blank">ميزة قياسية في HTML</a>.</p>
 </li>
-<li><p>لكل عنصر <code>&lt;input&gt;</code> أيضًا خاصية <code>name</code> المطلوبة التي يستخدمها Angular لتسجيل عنصر التحكم لدى النموذج.</p>
+<li><p>لكل عنصر <code>&lt;input&gt;</code> أيضًا خاصية <code>name</code> المطلوبة التي يستخدمها Angular لتسجيل الـ control لدى النموذج.</p>
 </li>
 
   </ul>
-  <p>بعد أن تلاحظ التأثيرات، يمكنك حذف الربط النصي <code>{{ model | json }}</code>.</p>
+  <p>بعد أن تلاحظ التأثيرات، يمكنك حذف الـ binding النصي <code>{{ model | json }}</code>.</p>
 
   <h2 id="track-form-states">
     <a href="#track-form-states" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تتبّع حالات النموذج">تتبّع حالات النموذج</a>
   </h2>
-  <p>يطبّق Angular الصنف <code>ng-submitted</code> على عناصر <code>form</code> بعد إرسال النموذج. ويمكن استخدام هذا الصنف لتغيير تنسيق النموذج بعد إرساله.</p>
+  <p>يطبّق Angular الصنف <code>ng-submitted</code> على عناصر <code>form</code> بعد إرسال النموذج. ويمكن استخدام هذا الصنف (class) لتغيير تنسيق النموذج بعد إرساله.</p>
 
   <h2 id="track-control-states">
-    <a href="#track-control-states" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تتبّع حالات عنصر التحكم">تتبّع حالات عنصر التحكم</a>
+    <a href="#track-control-states" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تتبّع حالات الـ control">تتبّع حالات الـ control</a>
   </h2>
-  <p>تؤدي إضافة الموجّه <a href="api/forms/NgModel"><code>NgModel</code></a> إلى عنصر تحكم إلى إضافة أسماء أصناف إليه تصف حالته.
-ويمكن استخدام هذه الأصناف لتغيير تنسيق عنصر التحكم بناءً على حالته.</p>
-<p>يصف الجدول التالي أسماء الأصناف التي يطبّقها Angular بناءً على حالة عنصر التحكم.</p>
+  <p>تؤدي إضافة الـ directive <a href="api/forms/NgModel"><code>NgModel</code></a> إلى control إلى إضافة أسماء أصناف (class) إليه تصف حالته.
+ويمكن استخدام هذه الأصناف لتغيير تنسيق الـ control بناءً على حالته.</p>
+<p>يصف الجدول التالي أسماء الأصناف التي يطبّقها Angular بناءً على حالة (state) الـ control.</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -340,17 +340,17 @@
       </thead>
       <tbody>
         <tr>
-<td align="left">تمت زيارة عنصر التحكم.</td>
+<td align="left">تمت زيارة الـ control.</td>
 <td align="left"><code>ng-touched</code></td>
 <td align="left"><code>ng-untouched</code></td>
 </tr>
 <tr>
-<td align="left">تغيّرت قيمة عنصر التحكم.</td>
+<td align="left">تغيّرت قيمة الـ control.</td>
 <td align="left"><code>ng-dirty</code></td>
 <td align="left"><code>ng-pristine</code></td>
 </tr>
 <tr>
-<td align="left">قيمة عنصر التحكم صالحة.</td>
+<td align="left">قيمة الـ control صالحة.</td>
 <td align="left"><code>ng-valid</code></td>
 <td align="left"><code>ng-invalid</code></td>
 </tr>
@@ -358,19 +358,19 @@
       </tbody>
     </table>
   </div>
-  <p>يطبّق Angular أيضًا الصنف <code>ng-submitted</code> على عناصر <code>form</code> عند الإرسال، لكن ليس على عناصر التحكم داخل العنصر <code>form</code>.</p>
-<p>تستخدم أصناف CSS هذه لتعريف تنسيقات عنصر التحكم بناءً على حالته.</p>
+  <p>يطبّق Angular أيضًا الصنف <code>ng-submitted</code> على عناصر <code>form</code> عند الإرسال، لكن ليس على الـ controls داخل العنصر <code>form</code>.</p>
+<p>تستخدم أصناف CSS هذه لتعريف تنسيقات الـ control بناءً على حالته.</p>
 
   <h3 id="observe-control-states">
-    <a href="#observe-control-states" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ملاحظة حالات عنصر التحكم">ملاحظة حالات عنصر التحكم</a>
+    <a href="#observe-control-states" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ملاحظة حالات الـ control">ملاحظة حالات الـ control</a>
   </h3>
-  <p>لترى كيف يضيف إطار العمل الأصناف ويزيلها، افتح أدوات المطوّر في المتصفح وافحص العنصر <code>&lt;input&gt;</code> الذي يمثل اسم الممثل.</p>
+  <p>لترى كيف يضيف إطار العمل (framework) الأصناف (class) ويزيلها، افتح أدوات المطوّر في المتصفح وافحص العنصر <code>&lt;input&gt;</code> الذي يمثل اسم الممثل.</p>
 
     <ol class="docs-ordered-list">
       <li><p>باستخدام أدوات المطوّر في متصفحك، ابحث عن العنصر <code>&lt;input&gt;</code> المقابل لمربع الإدخال <strong>Name</strong>.
-يمكنك أن ترى أن للعنصر عدة أصناف CSS إضافة إلى "form-control".</p>
+يمكنك أن ترى أن للعنصر (element) عدة أصناف CSS إضافة إلى "form-control".</p>
 </li>
-<li><p>عند فتحه أول مرة، تشير الأصناف إلى أن له قيمة صالحة، وأن القيمة لم تتغير منذ الإنشاء أو إعادة التعيين، وأن عنصر التحكم لم تتم زيارته منذ الإنشاء أو إعادة التعيين.</p>
+<li><p>عند فتحه أول مرة، تشير الأصناف إلى أن له قيمة صالحة، وأن القيمة لم تتغير منذ الإنشاء أو إعادة التعيين، وأن الـ control لم تتم زيارته منذ الإنشاء أو إعادة التعيين.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"form-control ng-untouched ng-pristine ng-valid"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
@@ -382,7 +382,7 @@
 تشير الأصناف إلى أنه لم يُلمَس (untouched)، وأنه على حالته الأصلية (pristine)، وصالح (valid).</p>
 </li>
 <li><p>انقر داخل مربع الاسم، ثم انقر خارجه.
-تمت الآن زيارة عنصر التحكم، ويحمل العنصر الصنف <code>ng-touched</code> بدلًا من الصنف <code>ng-untouched</code>.</p>
+تمت الآن زيارة الـ control، ويحمل العنصر الصنف <code>ng-touched</code> بدلًا من الصنف <code>ng-untouched</code>.</p>
 </li>
 <li><p>أضف شرطات مائلة إلى نهاية الاسم.
 أصبح الآن ملموسًا (touched) ومعدَّلًا (dirty).</p>
@@ -400,14 +400,14 @@
     <a href="#create-visual-feedback-for-states" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء ملاحظات مرئية للحالات">إنشاء ملاحظات مرئية للحالات</a>
   </h3>
   <p>الثنائي <code>ng-valid</code>/<code>ng-invalid</code> مثير للاهتمام بشكل خاص، لأنك تريد إرسال
-إشارة مرئية قوية عندما تكون القيم غير صالحة.
+تنبيه مرئي قوي عندما تكون القيم غير صالحة.
 وتريد أيضًا تمييز الحقول المطلوبة.</p>
 <p>يمكنك تمييز الحقول المطلوبة والبيانات غير الصالحة في الوقت نفسه بشريط ملوّن
 على يسار مربع الإدخال.</p>
 <p>لتغيير المظهر بهذه الطريقة، اتبع الخطوات التالية.</p>
 
     <ol class="docs-ordered-list">
-      <li><p>أضف تعريفات لأصناف CSS من نوع <code>ng-*</code>.</p>
+      <li><p>أضف تعريفات لأصناف CSS (class) من نوع <code>ng-*</code>.</p>
 </li>
 <li><p>أضف تعريفات الأصناف هذه إلى ملف <code>forms.css</code> جديد.</p>
 </li>
@@ -435,7 +435,7 @@
   </h3>
   <p>مربع الإدخال <strong>Name</strong> مطلوب، ويؤدي مسحه إلى تحويل الشريط إلى اللون الأحمر.
 يشير ذلك إلى وجود خطأ ما، لكن المستخدم لا يعرف ما الخطأ أو ما الذي ينبغي فعله حياله.
-يمكنك تقديم رسالة مفيدة بفحص حالة عنصر التحكم والاستجابة لها.</p>
+يمكنك تقديم رسالة مفيدة بفحص حالة (state) الـ control والاستجابة لها.</p>
 <p>مربع الاختيار <strong>Skill</strong> مطلوب أيضًا، لكنه لا يحتاج إلى هذا النوع من معالجة الأخطاء لأن مربع الاختيار يقيّد الاختيار مسبقًا بالقيم الصالحة.</p>
 <p>لتعريف رسالة خطأ وعرضها عند الاقتضاء، اتبع الخطوات التالية.</p>
 
@@ -448,8 +448,8 @@
     <a href="#add-a-local-reference-to-the-input" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أضف مرجعًا محليًا إلى حقل الإدخال">أضف مرجعًا محليًا إلى حقل الإدخال</a>
   </h3>
   
-      <p>وسّع الوسم <code>input</code> بمتغير مرجع قالب يمكنك استخدامه للوصول إلى عنصر تحكم Angular الخاص بمربع الإدخال من داخل القالب. في المثال، المتغير هو <code>#name=&quot;ngModel&quot;</code>.</p>
-<p>يُضبط متغير مرجع القالب (<code>#name</code>) على <code>&quot;ngModel&quot;</code> لأن هذه هي قيمة الخاصية <a href="api/core/Directive#exportAs"><code>NgModel.exportAs</code></a>. تخبر هذه الخاصية Angular بكيفية ربط متغير مرجعي بموجّه.</p>
+      <p>وسّع الوسم <code>input</code> بـ template reference variable يمكنك استخدامه للوصول إلى الـ control في Angular الخاص بمربع الإدخال من داخل الـ template. في المثال، المتغير (variable) هو <code>#name=&quot;ngModel&quot;</code>.</p>
+<p>يُضبط الـ template reference variable (<code>#name</code>) على <code>&quot;ngModel&quot;</code> لأن هذه هي قيمة الخاصية <a href="api/core/Directive#exportAs"><code>NgModel.exportAs</code></a>. تخبر هذه الخاصية (property) Angular بكيفية ربط template reference variable بـ directive.</p>
 
     </li>
     
@@ -471,7 +471,7 @@
     <a href="#make-the-error-message-conditional" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اجعل رسالة الخطأ مشروطة">اجعل رسالة الخطأ مشروطة</a>
   </h3>
   
-      <p>أظهِر رسالة الخطأ أو أخفِها بربط خصائص عنصر التحكم <code>name</code> بالخاصية <code>hidden</code> في عنصر <code>&lt;div&gt;</code> الخاص بالرسالة.</p>
+      <p>أظهِر رسالة الخطأ أو أخفِها بربط خصائص الـ control <code>name</code> بالخاصية <code>hidden</code> في عنصر <code>&lt;div&gt;</code> الخاص بالرسالة.</p>
 
     </li>
     <div class="docs-code" path="adev/src/content/examples/forms/src/app/actor-form/actor-form.component.html" header="actor-form.component.html (hidden-error-msg)">
@@ -508,12 +508,12 @@
     
     <div class="docs-callout docs-callout-helpful">
       <h3>توضيح حالة "pristine"</h3>
-      <p>في هذا المثال، تُخفي الرسالة عندما يكون عنصر التحكم إما صالحًا أو على حالته الأصلية (<em>pristine</em>).
+      <p>في هذا المثال، تُخفي الرسالة عندما يكون الـ control إما صالحًا أو على حالته الأصلية (<em>pristine</em>).
 وتعني pristine أن المستخدم لم يغيّر القيمة منذ عرضها في هذا النموذج.
 إذا تجاهلت حالة <code>pristine</code>، فلن تُخفي الرسالة إلا عندما تكون القيمة صالحة.
-وإذا وصلت إلى هذا المكوّن بممثل جديد فارغ أو بممثل غير صالح، فسترى رسالة الخطأ فورًا، قبل أن تفعل أي شيء.</p>
+وإذا وصلت إلى هذا الـ component بممثل جديد فارغ أو بممثل غير صالح، فسترى رسالة الخطأ فورًا، قبل أن تفعل أي شيء.</p>
 <p>قد ترغب في ألّا تظهر الرسالة إلا عندما يجري المستخدم تغييرًا غير صالح.
-ويحقق إخفاء الرسالة ما دام عنصر التحكم في حالة <code>pristine</code> هذا الهدف.
+ويحقق إخفاء الرسالة ما دام الـ control في حالة <code>pristine</code> هذا الهدف.
 وسترى أهمية هذا الاختيار عندما تضيف ممثلًا جديدًا إلى النموذج في الخطوة التالية.</p>
 
     </div>
@@ -521,13 +521,13 @@
   <h2 id="add-a-new-actor">
     <a href="#add-a-new-actor" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة ممثل جديد">إضافة ممثل جديد</a>
   </h2>
-  <p>يوضّح هذا التمرين كيف يمكنك الاستجابة لحدث النقر على زر HTML الأصلي بإضافة بيانات إلى نموذج البيانات.
+  <p>يوضّح هذا التمرين كيف يمكنك الاستجابة لحدث (event) النقر على زر HTML الأصلي بإضافة بيانات إلى نموذج البيانات.
 ولكي يتمكن مستخدمو النموذج من إضافة ممثل جديد، ستضيف زر <strong>New Actor</strong> يستجيب لحدث النقر.</p>
 
     <ol class="docs-ordered-list">
-      <li><p>في القالب، ضع عنصر <code>&lt;button&gt;</code> بعنوان "New Actor" في أسفل النموذج.</p>
+      <li><p>في الـ template، ضع عنصر <code>&lt;button&gt;</code> بعنوان "New Actor" في أسفل النموذج.</p>
 </li>
-<li><p>في ملف المكوّن، أضف دالة إنشاء الممثل إلى نموذج بيانات الممثل.</p>
+<li><p>في ملف الـ component، أضف دالة إنشاء الممثل إلى نموذج بيانات الممثل.</p>
 <div class="docs-code" path="adev/src/content/examples/forms/src/app/actor-form/actor-form.component.ts" header="actor-form.component.ts (New Actor method)">
     <div class="docs-code-header"><h3>actor-form.component.ts (New Actor method)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">newActor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
@@ -548,13 +548,13 @@
 <p>يعرض التطبيق الآن رسالة الخطأ <code>Name is required</code>، لأن مربع الإدخال لم يعد على حالته الأصلية.
 فالنموذج يتذكر أنك أدخلت اسمًا قبل النقر على <strong>New Actor</strong>.</p>
 </li>
-<li><p>لاستعادة الحالة الأصلية لعناصر تحكم النموذج، امسح جميع العلامات (flags) برمجيًا باستدعاء الدالة <code>reset()</code> الخاصة بالنموذج بعد استدعاء الدالة <code>newActor()</code>.</p>
+<li><p>لاستعادة الحالة (state) الأصلية للـ form controls، امسح جميع العلامات (flags) برمجيًا باستدعاء الدالة <code>reset()</code> الخاصة بالنموذج بعد استدعاء الدالة <code>newActor()</code>.</p>
 <div class="docs-code" path="adev/src/content/examples/forms/src/app/actor-form/actor-form.component.html" header="actor-form.component.html (Reset the form)">
     <div class="docs-code-header"><h3>actor-form.component.html (Reset the form)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"button"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"btn btn-default"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (click)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"newActor(); actorForm.reset()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  New Actor</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>الآن يؤدي النقر على <strong>New Actor</strong> إلى إعادة تعيين كل من النموذج وعلامات عناصر التحكم فيه.</p>
+  </div><p>الآن يؤدي النقر على <strong>New Actor</strong> إلى إعادة تعيين كل من النموذج وعلامات الـ controls فيه.</p>
 </li>
 
     </ol>
@@ -563,7 +563,7 @@
     <a href="#submit-the-form-with-ngsubmit" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إرسال النموذج باستخدام ngSubmit">إرسال النموذج باستخدام <code>ngSubmit</code></a>
   </h2>
   <p>ينبغي أن يتمكن المستخدم من إرسال هذا النموذج بعد ملئه.
-لا يفعل زر <strong>Submit</strong> في أسفل النموذج شيئًا من تلقاء نفسه، لكنه يطلق حدث إرسال النموذج بسبب نوعه (<code>type=&quot;submit&quot;</code>).</p>
+لا يفعل زر <strong>Submit</strong> في أسفل النموذج شيئًا من تلقاء نفسه، لكنه يطلق حدث (event) إرسال النموذج بسبب نوعه (<code>type=&quot;submit&quot;</code>).</p>
 <p>للاستجابة لهذا الحدث، اتبع الخطوات التالية.</p>
 
     <ol class="docs-steps">
@@ -575,7 +575,7 @@
     <a href="#listen-to-ngonsubmit" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استمع إلى ngOnSubmit">استمع إلى ngOnSubmit</a>
   </h3>
   
-      <p>اربط خاصية الحدث <a href="api/forms/NgForm#ngSubmit"><code>ngSubmit</code></a> للنموذج بالدالة <code>onSubmit()</code> في مكوّن actor-form.</p>
+      <p>اربط خاصية الحدث (event property) <a href="api/forms/NgForm#ngSubmit"><code>ngSubmit</code></a> للنموذج بالدالة <code>onSubmit()</code> في الـ actor-form component.</p>
 <div class="docs-code" path="adev/src/content/examples/forms/src/app/actor-form/actor-form.component.html" header="actor-form.component.html (ngSubmit)">
     <div class="docs-code-header"><h3>actor-form.component.html (ngSubmit)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">form</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (ngSubmit)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"onSubmit()"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> #actorForm</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"<a href="api/forms/NgForm">ngForm</a>"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
@@ -589,7 +589,7 @@
     <a href="#bind-the-disabled-property" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اربط الخاصية disabled">اربط الخاصية disabled</a>
   </h3>
   
-      <p>استخدم متغير مرجع القالب <code>#actorForm</code> للوصول إلى النموذج الذي يحتوي على زر <strong>Submit</strong> وأنشئ ربط حدث.</p>
+      <p>استخدم الـ template reference variable <code>#actorForm</code> للوصول إلى النموذج الذي يحتوي على زر <strong>Submit</strong> وأنشئ event binding.</p>
 <p>ستربط خاصية النموذج التي تشير إلى صحته الإجمالية بالخاصية <code>disabled</code> لزر <strong>Submit</strong>.</p>
 <div class="docs-code" path="adev/src/content/examples/forms/src/app/actor-form/actor-form.component.html" header="actor-form.component.html (submit-button)">
     <div class="docs-code-header"><h3>actor-form.component.html (submit-button)</h3></div>
@@ -618,8 +618,8 @@
   </h3>
   
       <p>يخالف هذا قاعدة "required"، لذا تظهر رسالة الخطأ، ولاحظ أنه يعطّل أيضًا زر <strong>Submit</strong>.</p>
-<p>لم تكن بحاجة إلى ربط حالة تفعيل الزر بصحة النموذج صراحةً.
-فقد فعلت <a href="api/forms/FormsModule"><code>FormsModule</code></a> ذلك تلقائيًا عندما عرّفت متغير مرجع قالب على عنصر النموذج المعزَّز، ثم أشرت إلى ذلك المتغير في عنصر تحكم الزر.</p>
+<p>لم تكن بحاجة إلى ربط حالة (state) تفعيل الزر بصحة النموذج صراحةً.
+فقد فعل <a href="api/forms/FormsModule"><code>FormsModule</code></a> ذلك تلقائيًا عندما عرّفت template reference variable على عنصر (element) النموذج المعزَّز، ثم أشرت إلى ذلك المتغير (variable) في الـ control الخاص بالزر.</p>
 
     </li>
     
@@ -628,7 +628,7 @@
   <h3 id="respond-to-form-submission">
     <a href="#respond-to-form-submission" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الاستجابة لإرسال النموذج">الاستجابة لإرسال النموذج</a>
   </h3>
-  <p>لعرض استجابة لإرسال النموذج، يمكنك إخفاء منطقة إدخال البيانات وعرض شيء آخر مكانها.</p>
+  <p>لعرض استجابة (response) لإرسال النموذج، يمكنك إخفاء منطقة إدخال البيانات وعرض شيء آخر مكانها.</p>
 
     <ol class="docs-steps">
       
@@ -668,7 +668,7 @@
     <a href="#add-the-submitted-state" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أضف حالة الإرسال">أضف حالة الإرسال</a>
   </h3>
   
-      <p>لعرض شيء آخر عندما يكون النموذج في حالة الإرسال، أضف شيفرة HTML التالية أسفل الغلاف <code>&lt;div&gt;</code> الجديد.</p>
+      <p>لعرض شيء آخر عندما يكون النموذج في حالة (state) الإرسال، أضف شيفرة HTML التالية أسفل الغلاف <code>&lt;div&gt;</code> الجديد.</p>
 <div class="docs-code" path="adev/src/content/examples/forms/src/app/actor-form/actor-form.component.html" header="actor-form.component.html (excerpt)">
     <div class="docs-code-header"><h3>actor-form.component.html (excerpt)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [hidden]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"!submitted"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -688,8 +688,8 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">br</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"button"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"btn btn-primary"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (click)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"submitted = false"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Edit&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>لا يظهر هذا العنصر <code>&lt;div&gt;</code>، الذي يعرض ممثلًا للقراءة فقط باستخدام عمليات ربط الاستيفاء النصي، إلا عندما يكون المكوّن في حالة الإرسال.</p>
-<p>يتضمن العرض البديل زر <em>Edit</em> يرتبط حدث النقر عليه بتعبير يمسح العلامة <code>submitted</code>.</p>
+  </div><p>لا يظهر هذا العنصر <code>&lt;div&gt;</code>، الذي يعرض ممثلًا للقراءة فقط باستخدام interpolation bindings، إلا عندما يكون الـ component في حالة الإرسال.</p>
+<p>يتضمن العرض البديل زر <em>Edit</em> يرتبط حدث (event) النقر عليه بتعبير (expression) يمسح العلامة <code>submitted</code>.</p>
 
     </li>
     
@@ -710,18 +710,18 @@
     <a href="#summary" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الخلاصة">الخلاصة</a>
   </h2>
   <p>يستفيد نموذج Angular الذي نوقش في هذه الصفحة من
-ميزات إطار العمل التالية لدعم تعديل البيانات والتحقق من صحتها وغير ذلك.</p>
+ميزات إطار العمل (framework) التالية لدعم تعديل البيانات والتحقق (validation) من صحتها وغير ذلك.</p>
 
   <ul class="docs-list">
-    <li>قالب نموذج HTML في Angular</li>
-<li>صنف مكوّن النموذج مع المزخرِف (decorator) <a href="api/core/Component"><code>@Component</code></a></li>
-<li>معالجة إرسال النموذج بالربط بخاصية الحدث <a href="api/forms/NgForm#ngSubmit"><code>NgForm.ngSubmit</code></a></li>
-<li>متغيرات مرجع القالب مثل <code>#actorForm</code> و<code>#name</code></li>
-<li>صياغة <code>[(ngModel)]</code> لربط البيانات ثنائي الاتجاه</li>
-<li>استخدام سمات <code>name</code> للتحقق من الصحة وتتبّع تغييرات عناصر النموذج</li>
-<li>تشير الخاصية <code>valid</code> للمتغير المرجعي على عناصر تحكم الإدخال إلى ما إذا كان عنصر التحكم صالحًا أو ينبغي أن يعرض رسائل خطأ</li>
-<li>التحكم في حالة تفعيل زر <strong>Submit</strong> بالربط بصحة <a href="api/forms/NgForm"><code>NgForm</code></a></li>
-<li>أصناف CSS مخصّصة توفّر للمستخدمين ملاحظات مرئية حول عناصر التحكم غير الصالحة</li>
+    <li>الـ template الخاص بنموذج HTML في Angular</li>
+<li>صنف (class) الـ component الخاص بالنموذج مع الـ decorator <a href="api/core/Component"><code>@Component</code></a></li>
+<li>معالجة إرسال النموذج بالربط بخاصية (property) الحدث <a href="api/forms/NgForm#ngSubmit"><code>NgForm.ngSubmit</code></a></li>
+<li>الـ template reference variables مثل <code>#actorForm</code> و<code>#name</code></li>
+<li>صياغة <code>[(ngModel)]</code> للـ two-way data binding</li>
+<li>استخدام سمات <code>name</code> للتحقق من الصحة وتتبّع تغييرات عناصر (element) النموذج</li>
+<li>تشير الخاصية <code>valid</code> للمتغير (variable) المرجعي على الـ controls الخاصة بالإدخال إلى ما إذا كان الـ control صالحًا أو ينبغي أن يعرض رسائل خطأ</li>
+<li>التحكم في حالة (state) تفعيل زر <strong>Submit</strong> بالربط بصحة <a href="api/forms/NgForm"><code>NgForm</code></a></li>
+<li>أصناف CSS مخصّصة توفّر للمستخدمين ملاحظات مرئية حول الـ controls غير الصالحة</li>
 
   </ul>
   <p>إليك شيفرة الإصدار النهائي من التطبيق:</p>

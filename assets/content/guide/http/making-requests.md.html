@@ -7,37 +7,37 @@
     <h1 tabindex="-1">إرسال طلبات HTTP</h1>
   </div>
     </header>
-    <p>يحتوي <a href="api/common/http/HttpClient"><code>HttpClient</code></a> على دوال تقابل أفعال HTTP المختلفة المستخدمة في إرسال الطلبات، سواء لتحميل البيانات أو لإجراء تعديلات على الخادم. يُرجع كل دالة <a href="https://rxjs.dev/guide/observable" target="_blank">كائن <code>Observable</code> من RxJS</a>، وعند الاشتراك فيه (subscribe) يُرسل الطلب ثم يُصدر النتائج عندما يستجيب الخادم.</p>
+    <p>يحتوي <a href="api/common/http/HttpClient"><code>HttpClient</code></a> على دوال (function) تقابل أفعال HTTP المختلفة المستخدمة في إرسال الطلبات (request)، سواء لتحميل البيانات أو لإجراء تعديلات على الخادم (server). تُرجع كل دالة <a href="https://rxjs.dev/guide/observable" target="_blank">كائن <code>Observable</code> من RxJS</a>، وعند عمل subscribe فيه يُرسل الطلب ثم يُصدر النتائج عندما يستجيب الخادم.</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> يمكن الاشتراك في كائنات <code>Observable</code> التي ينشئها <a href="api/common/http/HttpClient"><code>HttpClient</code></a> أي عدد من المرات، وسيُرسَل طلب جديد إلى الواجهة الخلفية مع كل اشتراك.</p>
+        <p><strong>ملاحظة:</strong> يمكن عمل subscribe في كائنات <code>Observable</code> التي ينشئها <a href="api/common/http/HttpClient"><code>HttpClient</code></a> أي عدد من المرات، وسيُرسَل طلب جديد إلى الـ backend مع كل subscription.</p>
       </div>
-      <p>من خلال كائن خيارات يُمرَّر إلى دالة الطلب، يمكن ضبط خصائص متعددة للطلب ولنوع الاستجابة المُرجَعة.</p>
+      <p>من خلال كائن (object) خيارات يُمرَّر إلى دالة الطلب، يمكن ضبط خصائص (property) متعددة للطلب ولنوع الاستجابة (response) المُرجَعة.</p>
 
   <h2 id="fetching-json-data">
     <a href="#fetching-json-data" class="docs-anchor" tabindex="-1" aria-label="رابط إلى جلب بيانات JSON">جلب بيانات JSON</a>
   </h2>
-  <p>كثيرًا ما يتطلب جلب البيانات من الواجهة الخلفية إرسال طلب GET باستخدام الدالة <a href="api/common/http/HttpClient#get"><code>HttpClient.get()</code></a>. يأخذ هذه الدالة وسيطين: عنوان URL لنقطة النهاية (سلسلة نصية) الذي ستجلب منه، وكائن <em>خيارات اختياري</em> لضبط الطلب.</p>
-<p>على سبيل المثال، لجلب بيانات الإعدادات من واجهة برمجية مفترضة باستخدام الدالة <a href="api/common/http/HttpClient#get"><code>HttpClient.get()</code></a>:</p>
+  <p>كثيرًا ما يتطلب جلب البيانات من الـ backend إرسال طلب (request) GET باستخدام الدالة <a href="api/common/http/HttpClient#get"><code>HttpClient.get()</code></a>. تأخذ هذه الدالة وسيطين (argument): عنوان URL لنقطة النهاية من نوع سلسلة نصية (string) الذي ستجلب منه، وكائن (object) <em>خيارات اختياري</em> لضبط الطلب.</p>
+<p>على سبيل المثال، لجلب بيانات الإعدادات من API مفترض باستخدام الدالة <a href="api/common/http/HttpClient#get"><code>HttpClient.get()</code></a>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">http.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Config</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/api/config'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">subscribe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">((</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">config</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // process the configuration.</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>لاحظ وسيط النوع العام (generic) الذي يحدد أن البيانات المُرجَعة من الخادم ستكون من النوع <code>Config</code>. هذا الوسيط اختياري، وإذا حذفته فسيكون نوع البيانات المُرجَعة <code>Object</code>.</p>
+  </div><p>لاحظ وسيط النوع الـ generic الذي يحدد أن البيانات المُرجَعة من الخادم (server) ستكون من النوع <code>Config</code>. هذا الوسيط اختياري، وإذا حذفته فسيكون نوع البيانات المُرجَعة <code>Object</code>.</p>
 
       <div class="docs-alert docs-alert-tip">
-        <p><strong>نصيحة:</strong> عند التعامل مع بيانات غير مؤكدة البنية وقد تحتوي على قيم <code>undefined</code> أو <code>null</code>، فكّر في استخدام النوع <code>unknown</code> بدلًا من <code>Object</code> نوعًا للاستجابة.</p>
+        <p><strong>نصيحة:</strong> عند التعامل مع بيانات غير مؤكدة البنية وقد تحتوي على قيم <code>undefined</code> أو <code>null</code>، فكّر في استخدام النوع <code>unknown</code> بدلًا من <code>Object</code> نوعًا للاستجابة (response).</p>
       </div>
       
       <div class="docs-alert docs-alert-critical">
-        <p><strong>تحذير:</strong> النوع العام في دوال الطلب هو <strong>تأكيد</strong> (assertion) على نوع البيانات المُرجَعة من الخادم. لا يتحقق <a href="api/common/http/HttpClient"><code>HttpClient</code></a> من أن البيانات المُرجَعة فعليًا تطابق هذا النوع.</p>
+        <p><strong>تحذير:</strong> النوع الـ generic في دوال الطلب هو <strong>تأكيد</strong> (assertion) على نوع البيانات المُرجَعة من الخادم. لا يتحقق <a href="api/common/http/HttpClient"><code>HttpClient</code></a> من أن البيانات المُرجَعة فعليًا تطابق هذا النوع.</p>
       </div>
       
   <h2 id="fetching-other-types-of-data">
     <a href="#fetching-other-types-of-data" class="docs-anchor" tabindex="-1" aria-label="رابط إلى جلب أنواع أخرى من البيانات">جلب أنواع أخرى من البيانات</a>
   </h2>
-  <p>يفترض <a href="api/common/http/HttpClient"><code>HttpClient</code></a> افتراضيًا أن الخوادم ستُرجع بيانات JSON. عند التعامل مع واجهة برمجية لا تستخدم JSON، يمكنك إخبار <a href="api/common/http/HttpClient"><code>HttpClient</code></a> بنوع الاستجابة المتوقع عند إرسال الطلب. يتم ذلك باستخدام الخيار <code>responseType</code>.</p>
+  <p>يفترض <a href="api/common/http/HttpClient"><code>HttpClient</code></a> افتراضيًا أن الخوادم ستُرجع بيانات JSON. عند التعامل مع API لا يستخدم JSON، يمكنك إخبار <a href="api/common/http/HttpClient"><code>HttpClient</code></a> بنوع الاستجابة (response) المتوقع عند إرسال الطلب (request). يتم ذلك باستخدام الخيار <code>responseType</code>.</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -51,7 +51,7 @@
       <tbody>
         <tr>
 <td><code>&#39;json&#39;</code> (الافتراضي)</td>
-<td>بيانات JSON من النوع العام المحدد</td>
+<td>بيانات JSON من النوع الـ generic المحدد</td>
 </tr>
 <tr>
 <td><code>&#39;text&#39;</code></td>
@@ -63,7 +63,7 @@
 </tr>
 <tr>
 <td><code>&#39;blob&#39;</code></td>
-<td>نسخة (instance) من <a href="https://developer.mozilla.org/docs/Web/API/Blob" target="_blank"><code>Blob</code></a></td>
+<td>نسخة من <a href="https://developer.mozilla.org/docs/Web/API/Blob" target="_blank"><code>Blob</code></a></td>
 </tr>
 
       </tbody>
@@ -79,21 +79,21 @@
     <div class="docs-callout docs-callout-important">
       <h3>قيمة حرفية للخيار <code>responseType</code></h3>
       <p>بما أن قيمة <code>responseType</code> تؤثر في النوع الذي يُرجعه <a href="api/common/http/HttpClient"><code>HttpClient</code></a>، يجب أن يكون نوعها حرفيًا (literal) وليس من النوع <code>string</code>.</p>
-<p>يحدث هذا تلقائيًا إذا كان كائن الخيارات المُمرَّر إلى دالة الطلب كائنًا حرفيًا، لكن إذا استخرجت خيارات الطلب إلى متغير أو دالة مساعدة، فقد تحتاج إلى تحديدها صراحةً على أنها قيمة حرفية، مثل <code>responseType: &#39;text&#39; as const</code>.</p>
+<p>يحدث هذا تلقائيًا إذا كان كائن (object) الخيارات المُمرَّر إلى دالة الطلب كائنًا حرفيًا، لكن إذا استخرجت خيارات الطلب إلى متغير (variable) أو دالة مساعدة، فقد تحتاج إلى تحديدها صراحةً على أنها قيمة حرفية، مثل <code>responseType: &#39;text&#39; as const</code>.</p>
 
     </div>
     
   <h2 id="mutating-server-state">
     <a href="#mutating-server-state" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعديل حالة الخادم">تعديل حالة الخادم</a>
   </h2>
-  <p>كثيرًا ما تتطلب الواجهات البرمجية للخادم التي تُجري تعديلات إرسال طلبات POST بمتن طلب (request body) يحدد الحالة الجديدة أو التغيير المطلوب.</p>
-<p>يعمل الدالة <a href="api/common/http/HttpClient#post"><code>HttpClient.post()</code></a> بطريقة مشابهة لـ <code>get()</code>، ويقبل وسيطًا إضافيًا هو <code>body</code> قبل خياراته:</p>
+  <p>كثيرًا ما تتطلب الـ APIs الخاصة بالخادم (server) التي تُجري تعديلات إرسال طلبات POST بمتن طلب (request body) يحدد الحالة (state) الجديدة أو التغيير المطلوب.</p>
+<p>تعمل الدالة <a href="api/common/http/HttpClient#post"><code>HttpClient.post()</code></a> بطريقة مشابهة لـ <code>get()</code>، وتقبل وسيطًا (argument) إضافيًا هو <code>body</code> قبل خياراته:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">http.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">post</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Config</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/api/config'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, newConfig).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">subscribe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">((</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">config</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Updated config:'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, config);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>يمكن تقديم أنواع كثيرة من القيم بوصفها <code>body</code> للطلب، وسيتولى <a href="api/common/http/HttpClient"><code>HttpClient</code></a> تحويلها إلى صيغة نقلها (serialization) وفقًا لذلك:</p>
+  </div><p>يمكن تقديم أنواع كثيرة من القيم بوصفها <code>body</code> للطلب، وسيتولى <a href="api/common/http/HttpClient"><code>HttpClient</code></a> إجراء الـ serialization لها وفقًا لذلك:</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -141,8 +141,8 @@
   <h2 id="setting-url-parameters">
     <a href="#setting-url-parameters" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعيين معاملات URL">تعيين معاملات URL</a>
   </h2>
-  <p>حدد معاملات الطلب التي يجب تضمينها في عنوان URL للطلب باستخدام الخيار <code>params</code>.</p>
-<p>تمرير كائن حرفي هو أبسط طريقة لضبط معاملات URL:</p>
+  <p>حدد معاملات (parameter) الطلب (request) التي يجب تضمينها في عنوان URL للطلب باستخدام الخيار <code>params</code>.</p>
+<p>تمرير كائن (object) حرفي هو أبسط طريقة لضبط معاملات URL:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">http</span></span>
@@ -152,10 +152,10 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  .</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">subscribe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">((</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">config</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // ...</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span></code></pre>
-  </div><p>وبدلًا من ذلك، مرّر نسخة من <a href="api/common/http/HttpParams"><code>HttpParams</code></a> إذا احتجت إلى تحكم أكبر في بناء المعاملات أو تحويلها إلى صيغة النقل.</p>
+  </div><p>وبدلًا من ذلك، مرّر نسخة من <a href="api/common/http/HttpParams"><code>HttpParams</code></a> إذا احتجت إلى تحكم أكبر في بناء المعاملات أو إجراء الـ serialization لها.</p>
 
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> نسخ <a href="api/common/http/HttpParams"><code>HttpParams</code></a> <em>غير قابلة للتغيير</em> (immutable) ولا يمكن تعديلها مباشرةً. وبدلًا من ذلك، تُرجع دوال التعديل مثل <code>append()</code> نسخة جديدة من <a href="api/common/http/HttpParams"><code>HttpParams</code></a> مطبَّقًا عليها التعديل.</p>
+        <p><strong>مهم:</strong> نسخ <a href="api/common/http/HttpParams"><code>HttpParams</code></a> هي <em>immutable</em> ولا يمكن تعديلها مباشرةً. وبدلًا من ذلك، تُرجع دوال التعديل مثل <code>append()</code> نسخة جديدة من <a href="api/common/http/HttpParams"><code>HttpParams</code></a> مطبَّقًا عليها التعديل.</p>
       </div>
       <div class="docs-code">
     
@@ -173,7 +173,7 @@
   <h3 id="custom-parameter-encoding">
     <a href="#custom-parameter-encoding" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ترميز مخصص للمعاملات">ترميز مخصص للمعاملات</a>
   </h3>
-  <p>يستخدم <a href="api/common/http/HttpParams"><code>HttpParams</code></a> افتراضيًا المرمِّز المدمج <a href="api/common/http/HttpUrlEncodingCodec"><code>HttpUrlEncodingCodec</code></a> لترميز مفاتيح المعاملات وقيمها وفك ترميزها.</p>
+  <p>يستخدم <a href="api/common/http/HttpParams"><code>HttpParams</code></a> افتراضيًا المرمِّز المدمج <a href="api/common/http/HttpUrlEncodingCodec"><code>HttpUrlEncodingCodec</code></a> لترميز مفاتيح المعاملات (parameter) وقيمها وفك ترميزها.</p>
 <p>يمكنك تقديم تنفيذك الخاص للواجهة <a href="api/common/http/HttpParameterCodec"><code>HttpParameterCodec</code></a> لتخصيص طريقة الترميز وفك الترميز.</p>
 <div class="docs-code">
     
@@ -215,8 +215,8 @@
   <h2 id="setting-request-headers">
     <a href="#setting-request-headers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعيين ترويسات الطلب">تعيين ترويسات الطلب</a>
   </h2>
-  <p>حدد ترويسات الطلب التي يجب تضمينها فيه باستخدام الخيار <code>headers</code>.</p>
-<p>تمرير كائن حرفي هو أبسط طريقة لضبط ترويسات الطلب:</p>
+  <p>حدد ترويسات الطلب (request) التي يجب تضمينها فيه باستخدام الخيار <code>headers</code>.</p>
+<p>تمرير كائن (object) حرفي هو أبسط طريقة لضبط ترويسات الطلب:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">http</span></span>
@@ -231,7 +231,7 @@
   </div><p>وبدلًا من ذلك، مرّر نسخة من <a href="api/common/http/HttpHeaders"><code>HttpHeaders</code></a> إذا احتجت إلى تحكم أكبر في بناء الترويسات.</p>
 
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> نسخ <a href="api/common/http/HttpHeaders"><code>HttpHeaders</code></a> <em>غير قابلة للتغيير</em> ولا يمكن تعديلها مباشرةً. وبدلًا من ذلك، تُرجع دوال التعديل مثل <code>append()</code> نسخة جديدة من <a href="api/common/http/HttpHeaders"><code>HttpHeaders</code></a> مطبَّقًا عليها التعديل.</p>
+        <p><strong>مهم:</strong> نسخ <a href="api/common/http/HttpHeaders"><code>HttpHeaders</code></a> هي <em>immutable</em> ولا يمكن تعديلها مباشرةً. وبدلًا من ذلك، تُرجع دوال التعديل مثل <code>append()</code> نسخة جديدة من <a href="api/common/http/HttpHeaders"><code>HttpHeaders</code></a> مطبَّقًا عليها التعديل.</p>
       </div>
       <div class="docs-code">
     
@@ -248,7 +248,7 @@
   <h2 id="interacting-with-the-server-response-events">
     <a href="#interacting-with-the-server-response-events" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التعامل مع أحداث استجابة الخادم">التعامل مع أحداث استجابة الخادم</a>
   </h2>
-  <p>للتسهيل، يُرجع <a href="api/common/http/HttpClient"><code>HttpClient</code></a> افتراضيًا كائن <code>Observable</code> للبيانات التي يُرجعها الخادم (متن الاستجابة). وقد ترغب أحيانًا في فحص الاستجابة الفعلية، مثلًا للحصول على ترويسات استجابة محددة.</p>
+  <p>للتسهيل، يُرجع <a href="api/common/http/HttpClient"><code>HttpClient</code></a> افتراضيًا كائن <code>Observable</code> للبيانات التي يُرجعها الخادم (server)، وهي متن الاستجابة (response). وقد ترغب أحيانًا في فحص الاستجابة الفعلية، مثلًا للحصول على ترويسات استجابة محددة.</p>
 <p>للوصول إلى الاستجابة كاملةً، اضبط الخيار <code>observe</code> على <code>&#39;response&#39;</code>:</p>
 <div class="docs-code">
     
@@ -260,20 +260,20 @@
     <div class="docs-callout docs-callout-important">
       <h3>قيمة حرفية للخيار <code>observe</code></h3>
       <p>بما أن قيمة <code>observe</code> تؤثر في النوع الذي يُرجعه <a href="api/common/http/HttpClient"><code>HttpClient</code></a>، يجب أن يكون نوعها حرفيًا وليس من النوع <code>string</code>.</p>
-<p>يحدث هذا تلقائيًا إذا كان كائن الخيارات المُمرَّر إلى دالة الطلب كائنًا حرفيًا، لكن إذا استخرجت خيارات الطلب إلى متغير أو دالة مساعدة، فقد تحتاج إلى تحديدها صراحةً على أنها قيمة حرفية، مثل <code>observe: &#39;response&#39; as const</code>.</p>
+<p>يحدث هذا تلقائيًا إذا كان كائن (object) الخيارات المُمرَّر إلى دالة الطلب كائنًا حرفيًا، لكن إذا استخرجت خيارات الطلب (request) إلى متغير (variable) أو دالة مساعدة، فقد تحتاج إلى تحديدها صراحةً على أنها قيمة حرفية، مثل <code>observe: &#39;response&#39; as const</code>.</p>
 
     </div>
     
   <h2 id="receiving-raw-progress-events">
     <a href="#receiving-raw-progress-events" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استقبال أحداث التقدم الخام">استقبال أحداث التقدم الخام</a>
   </h2>
-  <p>إضافةً إلى متن الاستجابة أو كائن الاستجابة، يمكن لـ <a href="api/common/http/HttpClient"><code>HttpClient</code></a> أيضًا أن يُرجع تدفقًا من <em>الأحداث</em> الخام المقابلة للحظات محددة في دورة حياة الطلب. تشمل هذه الأحداث لحظة إرسال الطلب، ولحظة وصول ترويسة الاستجابة، ولحظة اكتمال المتن. ويمكن أن تتضمن هذه الأحداث أيضًا <em>أحداث التقدم</em> (progress events) التي تُبلِّغ عن حالة الرفع والتنزيل لمتون الطلبات أو الاستجابات الكبيرة.</p>
+  <p>إضافةً إلى متن الاستجابة (response) أو كائن (object) الاستجابة، يمكن لـ <a href="api/common/http/HttpClient"><code>HttpClient</code></a> أيضًا أن يُرجع stream من <em>الأحداث</em> (event) الخام المقابلة للحظات محددة في دورة حياة (lifecycle) الطلب (request). تشمل هذه الأحداث لحظة إرسال الطلب، ولحظة وصول ترويسة الاستجابة، ولحظة اكتمال المتن. ويمكن أن تتضمن هذه الأحداث أيضًا <em>أحداث التقدم</em> (progress events) التي تُبلِّغ عن حالة الرفع والتنزيل لمتون الطلبات أو الاستجابات الكبيرة.</p>
 <p>أحداث التقدم معطلة افتراضيًا (لأن لها كلفة على الأداء)، لكن يمكن تفعيلها بالخيارين <code>reportUploadProgress</code> و<code>reportDownloadProgress</code>.</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> الواجهة الخلفية الافتراضية لـ <a href="api/common/http/HttpClient"><code>HttpClient</code></a> المبنية على fetch لا تدعم أحداث تقدم <em>الرفع</em>، وترمي خطأً إذا عيّنت <code>reportUploadProgress</code>. إذا كان تطبيقك يحتاج إلى أحداث تقدم الرفع، فهيّئ <a href="api/common/http/HttpClient"><code>HttpClient</code></a> باستخدام <a href="api/common/http/withXhr"><code>withXhr()</code></a> داخل <code>provideHttpClient(...)</code>.</p>
+        <p><strong>ملاحظة:</strong> الـ backend الافتراضي لـ <a href="api/common/http/HttpClient"><code>HttpClient</code></a> المبني على fetch لا يدعم أحداث تقدم <em>الرفع</em>، ويرمي خطأً إذا عيّنت <code>reportUploadProgress</code>. إذا كان تطبيقك يحتاج إلى أحداث تقدم الرفع، فهيّئ <a href="api/common/http/HttpClient"><code>HttpClient</code></a> باستخدام <a href="api/common/http/withXhr"><code>withXhr()</code></a> داخل <code>provideHttpClient(...)</code>.</p>
       </div>
-      <p>لمراقبة تدفق الأحداث، اضبط الخيار <code>observe</code> على <code>&#39;events&#39;</code>:</p>
+      <p>لمراقبة الـ stream الخاص بالأحداث، اضبط الخيار <code>observe</code> على <code>&#39;events&#39;</code>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">http</span></span>
@@ -300,10 +300,10 @@
     <div class="docs-callout docs-callout-important">
       <h3>قيمة حرفية للخيار <code>observe</code></h3>
       <p>بما أن قيمة <code>observe</code> تؤثر في النوع الذي يُرجعه <a href="api/common/http/HttpClient"><code>HttpClient</code></a>، يجب أن يكون نوعها حرفيًا وليس من النوع <code>string</code>.</p>
-<p>يحدث هذا تلقائيًا إذا كان كائن الخيارات المُمرَّر إلى دالة الطلب كائنًا حرفيًا، لكن إذا استخرجت خيارات الطلب إلى متغير أو دالة مساعدة، فقد تحتاج إلى تحديدها صراحةً على أنها قيمة حرفية، مثل <code>observe: &#39;events&#39; as const</code>.</p>
+<p>يحدث هذا تلقائيًا إذا كان كائن الخيارات المُمرَّر إلى دالة الطلب كائنًا حرفيًا، لكن إذا استخرجت خيارات الطلب إلى متغير (variable) أو دالة مساعدة، فقد تحتاج إلى تحديدها صراحةً على أنها قيمة حرفية، مثل <code>observe: &#39;events&#39; as const</code>.</p>
 
     </div>
-    <p>لكل <a href="api/common/http/HttpEvent"><code>HttpEvent</code></a> يُبلَّغ عنه في تدفق الأحداث خاصية <code>type</code> تميّز ما يمثله الحدث:</p>
+    <p>لكل <a href="api/common/http/HttpEvent"><code>HttpEvent</code></a> يُبلَّغ عنه في الـ stream الخاص بالأحداث خاصية <code>type</code> تميّز ما يمثله الحدث:</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -337,7 +337,7 @@
 </tr>
 <tr>
 <td><a href="api/common/http/HttpEventType#User"><code>HttpEventType.User</code></a></td>
-<td>حدث مخصص من معترِض HTTP (interceptor).</td>
+<td>حدث مخصص من الـ interceptor الخاص بـ HTTP.</td>
 </tr>
 
       </tbody>
@@ -350,23 +350,23 @@
   <p>هناك ثلاث حالات يمكن أن يفشل فيها طلب HTTP:</p>
 
   <ul class="docs-list">
-    <li>أن يمنع خطأ في الشبكة أو الاتصال وصول الطلب إلى خادم الواجهة الخلفية.</li>
-<li>ألا يتلقى الطلب استجابة في الوقت المناسب عند تعيين خيار المهلة (timeout).</li>
-<li>أن تستلم الواجهة الخلفية الطلب لكنها تفشل في معالجته، فتُرجع استجابة خطأ.</li>
+    <li>أن يمنع خطأ في الشبكة أو الاتصال وصول الطلب (request) إلى خادم (server) الـ backend.</li>
+<li>ألا يتلقى الطلب استجابة (response) في الوقت المناسب عند تعيين خيار المهلة (timeout).</li>
+<li>أن يستلم الـ backend الطلب لكنه يفشل في معالجته، فيُرجع استجابة خطأ.</li>
 
   </ul>
-  <p>يلتقط <a href="api/common/http/HttpClient"><code>HttpClient</code></a> جميع أنواع الأخطاء المذكورة أعلاه في كائن <a href="api/common/http/HttpErrorResponse"><code>HttpErrorResponse</code></a> ويُرجعه عبر قناة الخطأ في <code>Observable</code>. تحمل أخطاء الشبكة وانتهاء المهلة رمز حالة <code>status</code> قيمته <code>0</code>. في حالة انتهاء المهلة يكون <code>error</code> كائن <code>DOMException</code> اسمه <code>TimeoutError</code>؛ وفي أخطاء الشبكة يكون هو الخطأ الذي ترميه <code>fetch</code> (أو <a href="https://developer.mozilla.org/docs/Web/API/ProgressEvent" target="_blank"><code>ProgressEvent</code></a> عند استخدام <a href="api/common/http/withXhr"><code>withXhr()</code></a>). أما أخطاء الواجهة الخلفية فتحمل رمز الحالة <code>status</code> الفاشل الذي أرجعته الواجهة الخلفية، وتكون استجابة الخطأ هي <code>error</code>. افحص الاستجابة لتحديد سبب الخطأ والإجراء المناسب للتعامل معه.</p>
-<p>توفر <a href="https://rxjs.dev/" target="_blank">مكتبة RxJS</a> عدة معاملات (operators) يمكن أن تفيد في معالجة الأخطاء.</p>
-<p>يمكنك استخدام المعامل <code>catchError</code> لتحويل استجابة الخطأ إلى قيمة لواجهة المستخدم. يمكن لهذه القيمة أن تخبر الواجهة بعرض صفحة خطأ أو قيمة خطأ، وأن تلتقط سبب الخطأ عند الحاجة.</p>
-<p>قد تتسبب أحيانًا أخطاء عابرة، مثل انقطاع الشبكة، في فشل الطلب على نحو غير متوقع، ويكفي إعادة المحاولة لينجح. يوفر RxJS عدة معاملات <em>لإعادة المحاولة</em> تعيد الاشتراك تلقائيًا في كائن <code>Observable</code> فاشل وفق شروط معينة. على سبيل المثال، يحاول المعامل <code>retry()</code> إعادة الاشتراك تلقائيًا عددًا محددًا من المرات.</p>
+  <p>يلتقط <a href="api/common/http/HttpClient"><code>HttpClient</code></a> جميع أنواع الأخطاء المذكورة أعلاه في كائن <a href="api/common/http/HttpErrorResponse"><code>HttpErrorResponse</code></a> ويُرجعه عبر قناة الخطأ في <code>Observable</code>. تحمل أخطاء الشبكة وانتهاء المهلة رمز حالة <code>status</code> قيمته <code>0</code>. في حالة انتهاء المهلة يكون <code>error</code> كائن <code>DOMException</code> اسمه <code>TimeoutError</code>؛ وفي أخطاء الشبكة يكون هو الخطأ الذي ترميه <code>fetch</code> (أو <a href="https://developer.mozilla.org/docs/Web/API/ProgressEvent" target="_blank"><code>ProgressEvent</code></a> عند استخدام <a href="api/common/http/withXhr"><code>withXhr()</code></a>). أما أخطاء الـ backend فتحمل رمز الحالة <code>status</code> الفاشل الذي أرجعه الـ backend، وتكون استجابة الخطأ هي <code>error</code>. افحص الاستجابة لتحديد سبب الخطأ والإجراء المناسب للتعامل معه.</p>
+<p>توفر <a href="https://rxjs.dev/" target="_blank">مكتبة RxJS</a> عدة operators يمكن أن تفيد في معالجة الأخطاء.</p>
+<p>يمكنك استخدام الـ operator <code>catchError</code> لتحويل استجابة الخطأ إلى قيمة لواجهة المستخدم. يمكن لهذه القيمة أن تخبر الواجهة بعرض صفحة خطأ أو قيمة خطأ، وأن تلتقط سبب الخطأ عند الحاجة.</p>
+<p>قد تتسبب أحيانًا أخطاء عابرة، مثل انقطاع الشبكة، في فشل الطلب على نحو غير متوقع، ويكفي إعادة المحاولة لينجح. يوفر RxJS عدة operators <em>لإعادة المحاولة</em> تعيد عمل subscribe تلقائيًا في كائن <code>Observable</code> فاشل وفق شروط معينة. على سبيل المثال، يحاول الـ operator <code>retry()</code> إعادة عمل subscribe تلقائيًا عددًا محددًا من المرات.</p>
 
   <h3 id="timeouts">
     <a href="#timeouts" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المهلات">المهلات</a>
   </h3>
-  <p>لتعيين مهلة لطلب ما، يمكنك ضبط الخيار <code>timeout</code> على عدد من الملي ثانية مع خيارات الطلب الأخرى. إذا لم يكتمل طلب الواجهة الخلفية خلال الوقت المحدد، فسيُلغى الطلب ويُصدَر خطأ.</p>
+  <p>لتعيين مهلة لطلب (request) ما، يمكنك ضبط الخيار <code>timeout</code> على عدد من الملي ثانية مع خيارات الطلب الأخرى. إذا لم يكتمل طلب الـ backend خلال الوقت المحدد، فسيُلغى الطلب ويُصدَر خطأ.</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> تنطبق المهلة على طلب HTTP المرسل إلى الواجهة الخلفية نفسه فقط. وهي ليست مهلة لسلسلة معالجة الطلب بأكملها. لذلك لا يتأثر هذا الخيار بأي تأخير تسببه المعترِضات.</p>
+        <p><strong>ملاحظة:</strong> تنطبق المهلة على طلب HTTP المرسل إلى الـ backend نفسه فقط. وهي ليست مهلة لسلسلة معالجة الطلب بأكملها. لذلك لا يتأثر هذا الخيار بأي تأخير تسببه الـ interceptors.</p>
       </div>
       <div class="docs-code">
     
@@ -386,17 +386,17 @@
   <h2 id="advanced-fetch-options">
     <a href="#advanced-fetch-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خيارات fetch المتقدمة">خيارات fetch المتقدمة</a>
   </h2>
-  <p>يدعم <a href="api/common/http/HttpClient"><code>HttpClient</code></a> في Angular خيارات متقدمة من واجهة fetch البرمجية يمكنها تحسين الأداء وتجربة المستخدم. تتوفر هذه الخيارات عند استخدام الواجهة الخلفية المبنية على fetch، وهي الافتراضية.</p>
+  <p>يدعم <a href="api/common/http/HttpClient"><code>HttpClient</code></a> في Angular خيارات متقدمة من fetch API يمكنها تحسين الأداء وتجربة المستخدم. تتوفر هذه الخيارات عند استخدام الـ backend المبني على fetch، وهو الافتراضي.</p>
 
   <h3 id="fetch-options">
     <a href="#fetch-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خيارات fetch">خيارات fetch</a>
   </h3>
-  <p>توفر الخيارات التالية تحكمًا دقيقًا في سلوك الطلب عند استخدام الواجهة الخلفية المبنية على fetch.</p>
+  <p>توفر الخيارات التالية تحكمًا دقيقًا في سلوك الطلب (request) عند استخدام الـ backend المبني على fetch.</p>
 
   <h4 id="keep-alive-connections">
     <a href="#keep-alive-connections" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اتصالات Keep-alive">اتصالات Keep-alive</a>
   </h4>
-  <p>يسمح الخيار <code>keepalive</code> للطلب بأن يستمر بعد إغلاق الصفحة التي بدأته. ويفيد هذا خصوصًا في طلبات التحليلات أو التسجيل التي يجب أن تكتمل حتى لو غادر المستخدم الصفحة.</p>
+  <p>يسمح الخيار <code>keepalive</code> للطلب (request) بأن يستمر بعد إغلاق الصفحة التي بدأته. ويفيد هذا خصوصًا في طلبات التحليلات أو التسجيل التي يجب أن تكتمل حتى لو غادر المستخدم الصفحة.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">http</span></span>
@@ -406,9 +406,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  .</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">subscribe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span></code></pre>
   </div>
   <h4 id="http-caching-control">
-    <a href="#http-caching-control" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحكم في التخزين المؤقت لـ HTTP">التحكم في التخزين المؤقت لـ HTTP</a>
+    <a href="#http-caching-control" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحكم في الـ caching الخاص بـ HTTP">التحكم في الـ caching الخاص بـ HTTP</a>
   </h4>
-  <p>يتحكم الخيار <code>cache</code> في طريقة تعامل الطلب مع ذاكرة HTTP المؤقتة في المتصفح، ويمكنه تحسين أداء الطلبات المتكررة تحسينًا ملحوظًا.</p>
+  <p>يتحكم الخيار <code>cache</code> في طريقة تعامل الطلب (request) مع الـ cache الخاص بـ HTTP في المتصفح، ويمكنه تحسين أداء الطلبات المتكررة تحسينًا ملحوظًا.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">//  Use cached response regardless of freshness</span></span>
@@ -441,7 +441,7 @@
   <h4 id="request-priority-for-core-web-vitals">
     <a href="#request-priority-for-core-web-vitals" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أولوية الطلب من أجل Core Web Vitals">أولوية الطلب من أجل Core Web Vitals</a>
   </h4>
-  <p>يتيح لك الخيار <code>priority</code> الإشارة إلى الأهمية النسبية للطلب، مما يساعد المتصفحات على تحسين تحميل الموارد للحصول على درجات أفضل في Core Web Vitals.</p>
+  <p>يتيح لك الخيار <code>priority</code> الإشارة إلى الأهمية النسبية للطلب (request)، مما يساعد المتصفحات على تحسين تحميل الموارد للحصول على درجات أفضل في Core Web Vitals.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// High priority for critical resources</span></span>
@@ -486,7 +486,7 @@
   <h4 id="request-mode">
     <a href="#request-mode" class="docs-anchor" tabindex="-1" aria-label="رابط إلى وضع الطلب">وضع الطلب</a>
   </h4>
-  <p>يتحكم الخيار <code>mode</code> في طريقة تعامل الطلب مع الطلبات عبر الأصول (cross-origin)، ويحدد نوع الاستجابة.</p>
+  <p>يتحكم الخيار <code>mode</code> في طريقة تعامل الطلب (request) مع الطلبات عبر الأصول (cross-origin)، ويحدد نوع الاستجابة (response).</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Same-origin requests only</span></span>
@@ -529,13 +529,13 @@
       </div>
       
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> أثناء SSR على Node.js، يستخدم <a href="api/common/http/HttpClient"><code>HttpClient</code></a> <a href="https://nodejs.org/api/globals.html#fetch" target="_blank">تنفيذ Fetch المبني على Undici</a> في Node.js. <a href="https://undici.nodejs.org/#cors" target="_blank">لا يفرض Undici فحوصات CORS الخاصة بالمتصفح</a>، لذا فإن <code>mode: &#39;same-origin&#39;</code> لا يقيّد الطلبات من جهة الخادم. تحقق من عناوين URL التي يؤثر فيها المستخدم بمقارنتها بقائمة المسموح بها.</p>
+        <p><strong>مهم:</strong> أثناء SSR على Node.js، يستخدم <a href="api/common/http/HttpClient"><code>HttpClient</code></a> <a href="https://nodejs.org/api/globals.html#fetch" target="_blank">تنفيذ Fetch المبني على Undici</a> في Node.js. <a href="https://undici.nodejs.org/#cors" target="_blank">لا يفرض Undici فحوصات CORS الخاصة بالمتصفح</a>، لذا فإن <code>mode: &#39;same-origin&#39;</code> لا يقيّد الطلبات من جهة الخادم (server). تحقق من عناوين URL التي يؤثر فيها المستخدم بمقارنتها بقائمة المسموح بها.</p>
       </div>
       
   <h4 id="redirect-handling">
     <a href="#redirect-handling" class="docs-anchor" tabindex="-1" aria-label="رابط إلى معالجة إعادة التوجيه">معالجة إعادة التوجيه</a>
   </h4>
-  <p>يحدد الخيار <code>redirect</code> كيفية التعامل مع استجابات إعادة التوجيه من الخادم.</p>
+  <p>يحدد الخيار <code>redirect</code> كيفية التعامل مع استجابات (response) إعادة التوجيه من الخادم (server).</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Follow redirects automatically (default behavior)</span></span>
@@ -585,7 +585,7 @@
   <h4 id="credentials-handling">
     <a href="#credentials-handling" class="docs-anchor" tabindex="-1" aria-label="رابط إلى معالجة بيانات الاعتماد">معالجة بيانات الاعتماد</a>
   </h4>
-  <p>يتحكم الخيار <code>credentials</code> في إرسال ملفات تعريف الارتباط (cookies) وترويسات التفويض وبيانات الاعتماد الأخرى مع الطلبات عبر الأصول. وهذا مهم خصوصًا في سيناريوهات المصادقة.</p>
+  <p>يتحكم الخيار <code>credentials</code> في إرسال ملفات تعريف الارتباط (cookies) وترويسات التفويض وبيانات الاعتماد الأخرى مع الطلبات (request) عبر الأصول. وهذا مهم خصوصًا في سيناريوهات المصادقة.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Include credentials for cross-origin requests</span></span>
@@ -657,7 +657,7 @@
   <h4 id="referrer">
     <a href="#referrer" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المُحيل">المُحيل</a>
   </h4>
-  <p>يتيح لك الخيار <code>referrer</code> التحكم في معلومات المُحيل (referrer) المرسلة مع الطلب. وهذا مهم لاعتبارات الخصوصية والأمان.</p>
+  <p>يتيح لك الخيار <code>referrer</code> التحكم في معلومات المُحيل (referrer) المرسلة مع الطلب (request). وهذا مهم لاعتبارات الخصوصية والأمان.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Send a specific referrer URL</span></span>
@@ -680,7 +680,7 @@
   </div><p>يقبل الخيار <code>referrer</code>:</p>
 
   <ul class="docs-list">
-    <li>سلسلة نصية لعنوان URL صالح: تعيّن عنوان URL المحدد للمُحيل المراد إرساله</li>
+    <li>سلسلة نصية (string) لعنوان URL صالح: تعيّن عنوان URL المحدد للمُحيل المراد إرساله</li>
 <li>سلسلة نصية فارغة <code>&#39;&#39;</code>: لا ترسل أي معلومات عن المُحيل</li>
 <li><code>&#39;about:client&#39;</code>: يستخدم المُحيل الافتراضي (عنوان URL للصفحة الحالية)</li>
 
@@ -693,7 +693,7 @@
   <h4 id="referrer-policy">
     <a href="#referrer-policy" class="docs-anchor" tabindex="-1" aria-label="رابط إلى سياسة المُحيل">سياسة المُحيل</a>
   </h4>
-  <p>يتحكم الخيار <code>referrerPolicy</code> في مقدار معلومات المُحيل (أي عنوان URL للصفحة التي ترسل الطلب) المرسلة مع طلب HTTP. يؤثر هذا الإعداد في الخصوصية والتحليلات معًا، ويتيح لك الموازنة بين ظهور البيانات واعتبارات الأمان.</p>
+  <p>يتحكم الخيار <code>referrerPolicy</code> في مقدار معلومات المُحيل (أي عنوان URL للصفحة التي ترسل الطلب) المرسلة مع طلب (request) HTTP. يؤثر هذا الإعداد في الخصوصية والتحليلات معًا، ويتيح لك الموازنة بين ظهور البيانات واعتبارات الأمان.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Send no referrer information regardless of the current page</span></span>
@@ -730,7 +730,7 @@
   <h4 id="integrity">
     <a href="#integrity" class="docs-anchor" tabindex="-1" aria-label="رابط إلى السلامة">السلامة</a>
   </h4>
-  <p>يتيح لك الخيار <code>integrity</code> التحقق من أن الاستجابة لم يُعبث بها، وذلك بتقديم تجزئة تشفيرية (hash) للمحتوى المتوقع. ويفيد هذا خصوصًا عند تحميل السكربتات أو الموارد الأخرى من شبكات توصيل المحتوى (CDN).</p>
+  <p>يتيح لك الخيار <code>integrity</code> التحقق من أن الاستجابة (response) لم يُعبث بها، وذلك بتقديم تجزئة تشفيرية (hash) للمحتوى المتوقع. ويفيد هذا خصوصًا عند تحميل السكربتات أو الموارد الأخرى من شبكات توصيل المحتوى (CDN).</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Verify response integrity with SHA-256 hash</span></span>
@@ -744,7 +744,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> يتطلب الخيار <code>integrity</code> تطابقًا تامًا بين محتوى الاستجابة والتجزئة المقدمة. إذا لم يتطابق المحتوى، فسيفشل الطلب بخطأ شبكة.</p>
+        <p><strong>مهم:</strong> يتطلب الخيار <code>integrity</code> تطابقًا تامًا بين محتوى الاستجابة والتجزئة المقدمة. إذا لم يتطابق المحتوى، فسيفشل الطلب (request) بخطأ شبكة.</p>
       </div>
       
       <div class="docs-alert docs-alert-critical">
@@ -758,28 +758,28 @@
   <h2 id="http-observables">
     <a href="#http-observables" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كائنات Observable في HTTP">كائنات <code>Observable</code> في HTTP</a>
   </h2>
-  <p>ينشئ كل دالة طلب في <a href="api/common/http/HttpClient"><code>HttpClient</code></a> كائن <code>Observable</code> لنوع الاستجابة المطلوب ويُرجعه. ومن المهم فهم طريقة عمل هذه الكائنات عند استخدام <a href="api/common/http/HttpClient"><code>HttpClient</code></a>.</p>
-<p>ينتج <a href="api/common/http/HttpClient"><code>HttpClient</code></a> ما يسميه RxJS كائنات <code>Observable</code> "باردة" (cold)، أي أنه لا يحدث أي طلب فعلي حتى يُشترك في كائن <code>Observable</code>. عندئذ فقط يُرسَل الطلب فعلًا إلى الخادم. والاشتراك في كائن <code>Observable</code> نفسه عدة مرات يؤدي إلى إرسال عدة طلبات إلى الواجهة الخلفية. وكل اشتراك مستقل عن غيره.</p>
+  <p>تنشئ كل دالة طلب (request) في <a href="api/common/http/HttpClient"><code>HttpClient</code></a> كائن <code>Observable</code> لنوع الاستجابة (response) المطلوب وتُرجعه. ومن المهم فهم طريقة عمل هذه الكائنات عند استخدام <a href="api/common/http/HttpClient"><code>HttpClient</code></a>.</p>
+<p>ينتج <a href="api/common/http/HttpClient"><code>HttpClient</code></a> ما يسميه RxJS كائنات <code>Observable</code> "باردة" (cold)، أي أنه لا يحدث أي طلب فعلي حتى تعمل subscribe في كائن <code>Observable</code>. عندئذ فقط يُرسَل الطلب فعلًا إلى الخادم (server). وعمل subscribe في كائن <code>Observable</code> نفسه عدة مرات يؤدي إلى إرسال عدة طلبات إلى الـ backend. وكل subscription مستقل عن غيره.</p>
 
       <div class="docs-alert docs-alert-tip">
         <p><strong>نصيحة:</strong> يمكنك اعتبار كائنات <code>Observable</code> الخاصة بـ <a href="api/common/http/HttpClient"><code>HttpClient</code></a> <em>مخططات أولية</em> لطلبات الخادم الفعلية.</p>
       </div>
-      <p>بعد الاشتراك، يؤدي إلغاء الاشتراك إلى إلغاء الطلب الجاري. وهذا مفيد جدًا إذا كان الاشتراك في <code>Observable</code> يتم عبر الأنبوب (pipe) <code>async</code>، لأنه سيلغي الطلب تلقائيًا إذا غادر المستخدم الصفحة الحالية. وإضافةً إلى ذلك، إذا استخدمت <code>Observable</code> مع أحد معاملات الدمج في RxJS مثل <code>switchMap</code>، فإن هذا الإلغاء سيتخلص من أي طلبات قديمة.</p>
-<p>بعد وصول الاستجابة، تكتمل عادةً كائنات <code>Observable</code> الصادرة عن <a href="api/common/http/HttpClient"><code>HttpClient</code></a> (مع أن المعترِضات قد تؤثر في ذلك).</p>
-<p>وبسبب الاكتمال التلقائي، لا يوجد عادةً خطر تسرب للذاكرة إذا لم تُنظَّف اشتراكات <a href="api/common/http/HttpClient"><code>HttpClient</code></a>. ولكن، كما هو الحال مع أي عملية غير متزامنة، نوصي بشدة بتنظيف الاشتراكات عند تدمير المكوّن (component) الذي يستخدمها، وإلا فقد تعمل دالة رد النداء (callback) الخاصة بالاشتراك وتواجه أخطاء عند محاولتها التعامل مع المكوّن المدمَّر.</p>
+      <p>بعد عمل subscribe، يؤدي عمل unsubscribe إلى إلغاء الطلب الجاري. وهذا مفيد جدًا إذا كنت تعمل subscribe في <code>Observable</code> عبر الـ pipe <code>async</code>، لأنه سيلغي الطلب تلقائيًا إذا غادر المستخدم الصفحة الحالية. وإضافةً إلى ذلك، إذا استخدمت <code>Observable</code> مع أحد معاملات الدمج في RxJS مثل <code>switchMap</code>، فإن هذا الإلغاء سيتخلص من أي طلبات قديمة.</p>
+<p>بعد وصول الاستجابة، تكتمل عادةً كائنات <code>Observable</code> الصادرة عن <a href="api/common/http/HttpClient"><code>HttpClient</code></a> (مع أن الـ interceptors قد تؤثر في ذلك).</p>
+<p>وبسبب الاكتمال التلقائي، لا يوجد عادةً خطر تسرب للذاكرة إذا لم تُنظَّف الـ subscriptions الخاصة بـ <a href="api/common/http/HttpClient"><code>HttpClient</code></a>. ولكن، كما هو الحال مع أي عملية غير متزامنة، نوصي بشدة بتنظيف الـ subscriptions عند تدمير الـ component الذي يستخدمها، وإلا فقد يعمل الـ callback الخاص بالـ subscription ويواجه أخطاء عند محاولته التعامل مع الـ component المدمَّر.</p>
 
       <div class="docs-alert docs-alert-tip">
-        <p><strong>نصيحة:</strong> استخدام الأنبوب <code>async</code> أو العملية <a href="api/core/rxjs-interop/toSignal"><code>toSignal</code></a> للاشتراك في كائنات <code>Observable</code> يضمن التخلص من الاشتراكات على نحو صحيح.</p>
+        <p><strong>نصيحة:</strong> استخدام الـ pipe <code>async</code> أو العملية <a href="api/core/rxjs-interop/toSignal"><code>toSignal</code></a> لعمل subscribe في كائنات <code>Observable</code> يضمن التخلص من الـ subscriptions على نحو صحيح.</p>
       </div>
       
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> عند تدمير الحاقن (injector) الذي يوفر <a href="api/common/http/HttpClient"><code>HttpClient</code></a> (مع استخدام الواجهة الخلفية الافتراضية المبنية على fetch)، كأن يُلغى طلب SSR أو يُدمَّر <a href="api/core/EnvironmentInjector"><code>EnvironmentInjector</code></a> فرعي، يلغي Angular الطلبات الجارية دون إصدار <code>complete</code> أو <code>error</code>. إذا كنت تنتظر طلبًا باستخدام <code>await</code> مع <code>firstValueFrom</code> أو <code>lastValueFrom</code>، فسيبقى الـ <code>Promise</code> المُرجَع دون تسوية، ولن تُنفَّذ أي كتلة <code>finally</code> تالية. لتجنب تسريب موارد خارجية مثل الأقفال أو الاتصالات، سجّل عملية التنظيف باستخدام <a href="api/core/DestroyRef#onDestroy"><code>DestroyRef.onDestroy()</code></a>، أو مرّر <a href="ecosystem/rxjs-interop/take-until-destroyed"><code>takeUntilDestroyed()</code></a> عبر <code>pipe</code> قبل تحويل <code>Observable</code> إلى <code>Promise</code>.</p>
+        <p><strong>مهم:</strong> عند تدمير الـ injector الذي يوفّر <a href="api/common/http/HttpClient"><code>HttpClient</code></a> (مع استخدام الـ backend الافتراضي المبني على fetch)، كأن يُلغى طلب SSR أو يُدمَّر <a href="api/core/EnvironmentInjector"><code>EnvironmentInjector</code></a> فرعي، يلغي Angular الطلبات الجارية دون إصدار <code>complete</code> أو <code>error</code>. إذا كنت تنتظر طلبًا باستخدام <code>await</code> مع <code>firstValueFrom</code> أو <code>lastValueFrom</code>، فسيبقى الـ <code>Promise</code> المُرجَع دون تسوية، ولن تُنفَّذ أي كتلة <code>finally</code> تالية. لتجنب تسريب موارد خارجية مثل الأقفال أو الاتصالات، سجّل عملية التنظيف باستخدام <a href="api/core/DestroyRef#onDestroy"><code>DestroyRef.onDestroy()</code></a>، أو مرّر <a href="ecosystem/rxjs-interop/take-until-destroyed"><code>takeUntilDestroyed()</code></a> عبر <code>pipe</code> قبل تحويل <code>Observable</code> إلى <code>Promise</code>.</p>
       </div>
       
   <h2 id="best-practices">
     <a href="#best-practices" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أفضل الممارسات">أفضل الممارسات</a>
   </h2>
-  <p>مع أنه يمكن حقن <a href="api/common/http/HttpClient"><code>HttpClient</code></a> واستخدامه مباشرةً من المكوّنات، فإننا نوصي عمومًا بإنشاء خدمات (services) قابلة لإعادة الاستخدام والحقن تعزل منطق الوصول إلى البيانات وتغلّفه. على سبيل المثال، تغلّف الخدمة <code>UserService</code> هذه منطق طلب بيانات مستخدم بواسطة معرّفه (id):</p>
+  <p>مع أنه يمكن حقن <a href="api/common/http/HttpClient"><code>HttpClient</code></a> واستخدامه مباشرةً من الـ components، فإننا نوصي عمومًا بإنشاء services قابلة لإعادة الاستخدام والحقن تعزل منطق الوصول إلى البيانات وتغلّفه. على سبيل المثال، يغلّف الـ service <code>UserService</code> هذا منطق طلب (request) بيانات مستخدم بواسطة معرّفه (id):</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
@@ -790,7 +790,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.http.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">User</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`/api/user/${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">id</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>داخل المكوّن، يمكنك الجمع بين <code>@if</code> والأنبوب <code>async</code> لعرض واجهة المستخدم الخاصة بالبيانات فقط بعد انتهاء تحميلها:</p>
+  </div><p>داخل الـ component، يمكنك الجمع بين <code>@if</code> والـ pipe <code>async</code> لعرض واجهة المستخدم الخاصة بالبيانات فقط بعد انتهاء تحميلها:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/common/AsyncPipe">AsyncPipe</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/common'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>

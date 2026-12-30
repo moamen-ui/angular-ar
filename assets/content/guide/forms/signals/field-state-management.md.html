@@ -7,17 +7,17 @@
     <h1 tabindex="-1">إدارة حالة الحقل</h1>
   </div>
     </header>
-    <p>تتيح لك حالة الحقل (field state) في نماذج الإشارات (Signal Forms) التفاعل مع أفعال المستخدم، إذ توفّر إشارات (signals) تفاعلية لحالة التحقق (مثل <code>valid</code> و<code>invalid</code> و<code>errors</code>)، ولتتبّع التفاعل (مثل <code>touched</code> و<code>dirty</code>)، وللإتاحة (مثل <code>disabled</code> و<code>hidden</code>).</p>
+    <p>تتيح لك حالة الحقل (field state) في Signal Forms التفاعل مع أفعال المستخدم، إذ توفّر signals تفاعلية لحالة التحقق (validation) (مثل <code>valid</code> و<code>invalid</code> و<code>errors</code>)، ولتتبّع التفاعل (مثل <code>touched</code> و<code>dirty</code>)، وللإتاحة (مثل <code>disabled</code> و<code>hidden</code>).</p>
 
   <h2 id="understanding-field-state">
     <a href="#understanding-field-state" class="docs-anchor" tabindex="-1" aria-label="رابط إلى فهم حالة الحقل">فهم حالة الحقل</a>
   </h2>
-  <p>عندما تنشئ نموذجًا (form) بالدالة <a href="api/forms/signals/form"><code>form()</code></a>، فإنها تُرجع <strong>شجرة الحقول</strong> (field tree)، وهي بنية كائنية تطابق نموذج البيانات (form model) لديك. ويمكنك الوصول إلى كل حقل في الشجرة بصيغة النقطة (مثل <a href="api/forms/signals/FieldTree"><code>form.email</code></a>).</p>
+  <p>عندما تنشئ نموذجًا بالدالة <a href="api/forms/signals/form"><code>form()</code></a>، فإنها تُرجع <strong>شجرة الحقول</strong> (field tree)، وهي بنية كائنية تطابق الـ form model لديك. ويمكنك الوصول إلى كل حقل في الشجرة بصيغة النقطة (مثل <a href="api/forms/signals/FieldTree"><code>form.email</code></a>).</p>
 
   <h3 id="accessing-field-state">
     <a href="#accessing-field-state" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الوصول إلى حالة الحقل">الوصول إلى حالة الحقل</a>
   </h3>
-  <p>عندما تستدعي أي حقل في شجرة الحقول بوصفه دالة (مثل <a href="api/forms/signals/FieldState"><code>form.email()</code></a>)، فإنه يُرجع كائن <a href="api/forms/signals/FieldState"><code>FieldState</code></a> يحتوي على إشارات تفاعلية تتتبّع حالة التحقق والتفاعل والإتاحة للحقل. فمثلًا، تخبرك الإشارة <code>invalid()</code> بما إذا كان في الحقل أخطاء تحقق:</p>
+  <p>عندما تستدعي أي حقل في شجرة الحقول بوصفه دالة (function) (مثل <a href="api/forms/signals/FieldState"><code>form.email()</code></a>)، فإنه يُرجع كائن <a href="api/forms/signals/FieldState"><code>FieldState</code></a> يحتوي على signals تفاعلية تتتبّع حالة (state) التحقق (validation) والتفاعل والإتاحة للحقل. فمثلًا، يخبرك الـ signal <code>invalid()</code> بما إذا كان في الحقل أخطاء تحقق:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -50,24 +50,24 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    email</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.email, {message: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Enter a valid email address'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>في هذا المثال، يفحص القالب (template) قيمة <code>registrationForm.email().invalid()</code> ليقرر هل يعرض رسالة خطأ.</p>
+  </div><p>في هذا المثال، يفحص الـ template قيمة <code>registrationForm.email().invalid()</code> ليقرر هل يعرض رسالة خطأ.</p>
 
   <h3 id="field-state-signals">
-    <a href="#field-state-signals" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إشارات حالة الحقل">إشارات حالة الحقل</a>
+    <a href="#field-state-signals" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ signals الخاصة بحالة الحقل">الـ signals الخاصة بحالة الحقل</a>
   </h3>
-  <p>أكثر الإشارات استخدامًا هي <code>value()</code>، وهي <a href="api/core/WritableSignal"><code>WritableSignal</code></a> تتيح الوصول إلى القيمة الحالية للحقل:</p>
+  <p>الـ signal الأكثر استخدامًا هو <code>value()</code>، وهو <a href="api/core/WritableSignal"><code>WritableSignal</code></a> يتيح الوصول إلى القيمة الحالية للحقل:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> emailValue</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> registrationForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">email</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">value</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(emailValue); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Current email string</span></span></code></pre>
-  </div><p>إلى جانب <code>value()</code>، تتضمّن حالة الحقل إشارات للتحقق وتتبّع التفاعل والتحكم في الإتاحة:</p>
+  </div><p>إلى جانب <code>value()</code>، تتضمّن حالة الحقل (field state) signals للتحقق (validation) وتتبّع التفاعل والتحكم في الإتاحة:</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
       <thead>
         <tr>
 <th>الفئة</th>
-<th>الإشارة</th>
+<th>الـ signal</th>
 <th>الوصف</th>
 </tr>
 
@@ -76,7 +76,7 @@
         <tr>
 <td><strong><a href="#validation-state">التحقق</a></strong></td>
 <td><code>valid()</code></td>
-<td>الحقل يجتاز جميع قواعد التحقق وليس له مدقِّقات (validators) معلّقة</td>
+<td>الحقل يجتاز جميع قواعد التحقق وليس له validators معلّقة</td>
 </tr>
 <tr>
 <td></td>
@@ -101,7 +101,7 @@
 <tr>
 <td></td>
 <td><code>dirty()</code></td>
-<td>عدّل المستخدم الحقل (إذا كان تفاعليًا)، حتى لو طابقت القيمة الحالة الأولية</td>
+<td>عدّل المستخدم الحقل (إذا كان تفاعليًا)، حتى لو طابقت القيمة الحالة الابتدائية</td>
 </tr>
 <tr>
 <td><strong><a href="#availability-state">الإتاحة</a></strong></td>
@@ -111,7 +111,7 @@
 <tr>
 <td></td>
 <td><a href="api/forms/signals/hidden"><code>hidden()</code></a></td>
-<td>تشير إلى أنه ينبغي إخفاء الحقل، ولا يؤثر في حالة النموذج الأب؛ ويُتحكَّم في ظهوره في القالب باستخدام <code>@if</code></td>
+<td>يشير إلى أنه ينبغي إخفاء الحقل، ولا يؤثر في حالة النموذج الأب؛ ويُتحكَّم في ظهوره في الـ template باستخدام <code>@if</code></td>
 </tr>
 <tr>
 <td></td>
@@ -122,21 +122,21 @@
       </tbody>
     </table>
   </div>
-  <p>تمكّنك هذه الإشارات من بناء تجارب نماذج متجاوبة تتفاعل مع سلوك المستخدم. وتستعرض الأقسام التالية كل فئة بالتفصيل.</p>
+  <p>تمكّنك هذه الـ signals من بناء تجارب نماذج متجاوبة تتفاعل مع سلوك المستخدم. وتستعرض الأقسام التالية كل فئة بالتفصيل.</p>
 
   <h2 id="validation-state">
     <a href="#validation-state" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حالة التحقق">حالة التحقق</a>
   </h2>
-  <p>تخبرك إشارات حالة التحقق بما إذا كان الحقل صالحًا وبالأخطاء التي يحتوي عليها.</p>
+  <p>تخبرك الـ signals الخاصة بحالة التحقق (validation state) بما إذا كان الحقل صالحًا وبالأخطاء التي يحتوي عليها.</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> يركّز هذا الدليل على <strong>استخدام</strong> حالة التحقق في قوالبك ومنطقك (مثل قراءة <code>valid()</code> و<code>invalid()</code> و<code>errors()</code> لعرض الملاحظات للمستخدم). وللاطلاع على كيفية <strong>تعريف</strong> قواعد التحقق وإنشاء مدقِّقات مخصصة، راجع <a href="guide/forms/signals/validation">دليل التحقق</a>.</p>
+        <p><strong>ملاحظة:</strong> يركّز هذا الدليل على <strong>استخدام</strong> حالة التحقق في الـ templates والمنطق (مثل قراءة <code>valid()</code> و<code>invalid()</code> و<code>errors()</code> لعرض الملاحظات للمستخدم). وللاطلاع على كيفية <strong>تعريف</strong> قواعد التحقق وإنشاء validators مخصصة، راجع <a href="guide/forms/signals/validation">دليل التحقق</a>.</p>
       </div>
       
   <h3 id="checking-validity">
     <a href="#checking-validity" class="docs-anchor" tabindex="-1" aria-label="رابط إلى فحص الصلاحية">فحص الصلاحية</a>
   </h3>
-  <p>استخدم <code>valid()</code> و<code>invalid()</code> لفحص حالة التحقق:</p>
+  <p>استخدم <code>valid()</code> و<code>invalid()</code> لفحص حالة التحقق (validation):</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -160,7 +160,7 @@
     <table>
       <thead>
         <tr>
-<th>الإشارة</th>
+<th>الـ signal</th>
 <th>تُرجع <code>true</code> عندما</th>
 </tr>
 
@@ -168,7 +168,7 @@
       <tbody>
         <tr>
 <td><code>valid()</code></td>
-<td>يجتاز الحقل جميع قواعد التحقق وليس له مدقِّقات معلّقة</td>
+<td>يجتاز الحقل جميع قواعد التحقق وليس له validators معلّقة</td>
 </tr>
 <tr>
 <td><code>invalid()</code></td>
@@ -183,7 +183,7 @@
   <h3 id="reading-validation-errors">
     <a href="#reading-validation-errors" class="docs-anchor" tabindex="-1" aria-label="رابط إلى قراءة أخطاء التحقق">قراءة أخطاء التحقق</a>
   </h3>
-  <p>يمكنك الوصول إلى مصفوفة أخطاء التحقق باستخدام <code>errors()</code>، أو إلى خطأ بعينه باستخدام <code>getError()</code>. ويحتوي كل كائن خطأ على:</p>
+  <p>يمكنك الوصول إلى مصفوفة (array) أخطاء التحقق (validation) باستخدام <code>errors()</code>، أو إلى خطأ بعينه باستخدام <code>getError()</code>. ويحتوي كل كائن (object) خطأ على:</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -213,9 +213,9 @@
   </div>
   
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> الخاصية <code>message</code> اختيارية. يمكن للمدقِّقات توفير رسائل خطأ مخصصة، لكن إذا لم تُحدَّد فقد تحتاج إلى ربط قيم <code>kind</code> للأخطاء برسائل من عندك.</p>
+        <p><strong>ملاحظة:</strong> الخاصية <code>message</code> اختيارية. يمكن للـ validators توفير رسائل خطأ مخصصة، لكن إذا لم تُحدَّد فقد تحتاج إلى ربط قيم <code>kind</code> للأخطاء برسائل من عندك.</p>
       </div>
-      <p>إليك مثالًا على كيفية عرض الأخطاء في قالبك اعتمادًا على مصفوفة أخطاء التحقق:</p>
+      <p>إليك مثالًا على كيفية عرض الأخطاء في الـ template اعتمادًا على مصفوفة أخطاء التحقق:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -232,7 +232,7 @@
 <span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  `</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span></code></pre>
   </div><p>يمرّ هذا الأسلوب على جميع أخطاء الحقل، ويعرض للمستخدم رسالة كل خطأ.</p>
-<p>وإليك مثالًا على كيفية عرض خطأ في قالبك باستخدام <code>getError()</code>:</p>
+<p>وإليك مثالًا على كيفية عرض خطأ في الـ template باستخدام <code>getError()</code>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -246,12 +246,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
 <span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  `</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span></code></pre>
-  </div><p>تقبل <code>getError()</code> أي سلسلة نصية بوصفها <code>kind</code> للخطأ، وتتعرّف على أنواع أخطاء التحقق المدمجة (مثل "required" و"email" و"minLength").</p>
+  </div><p>تقبل <code>getError()</code> أي سلسلة نصية (string) بوصفها <code>kind</code> للخطأ، وتتعرّف على أنواع أخطاء التحقق المدمجة (مثل "required" و"email" و"minLength").</p>
 
   <h3 id="pending-validation">
     <a href="#pending-validation" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحقق المعلّق">التحقق المعلّق</a>
   </h3>
-  <p>تشير الإشارة <code>pending()</code> إلى أن التحقق غير المتزامن قيد التنفيذ:</p>
+  <p>يشير الـ signal <code>pending()</code> إلى أن التحقق (validation) غير المتزامن قيد التنفيذ:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -267,18 +267,18 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
 <span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  `</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span></code></pre>
-  </div><p>تمكّنك هذه الإشارة من عرض حالات التحميل أثناء تنفيذ التحقق غير المتزامن.</p>
+  </div><p>يمكّنك هذا الـ signal من عرض حالات التحميل (loading state) أثناء تنفيذ التحقق غير المتزامن.</p>
 
   <h2 id="interaction-state">
     <a href="#interaction-state" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حالة التفاعل">حالة التفاعل</a>
   </h2>
-  <p>تتتبّع حالة التفاعل ما إذا كان المستخدمون قد تفاعلوا مع الحقول، مما يتيح أنماطًا مثل «اعرض الأخطاء فقط بعد أن يلمس المستخدم الحقل».</p>
+  <p>تتتبّع حالة التفاعل (interaction state) ما إذا كان المستخدمون قد تفاعلوا مع الحقول، مما يتيح أنماطًا مثل «اعرض الأخطاء فقط بعد أن يلمس المستخدم الحقل».</p>
 
   <h3 id="touched-state">
-    <a href="#touched-state" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حالة اللمس (touched)">حالة اللمس (touched)</a>
+    <a href="#touched-state" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حالة اللمس">حالة اللمس</a>
   </h3>
-  <p>تتتبّع الإشارة <code>touched()</code> ما إذا كان المستخدم قد ركّز على حقل ثم غادره، أو ما إذا كان الحقل قد وُسم بأنه ملموس برمجيًا. الحقول التفاعلية وحدها يمكن أن تصبح ملموسة؛ أما الحقول المخفية والمعطَّلة والمخصصة للقراءة فقط فلا تصبح ملموسة نتيجة تفاعلات المستخدم أو <code>markAsTouched()</code>.</p>
-<p>عندما تحتاج إلى إجراء على مستوى قسم لإظهار أخطاء التحقق داخله، استدعِ <code>markAsTouched()</code> على حقل القسم. القيمة الافتراضية لـ <code>skipDescendants</code> هي <code>false</code>، ولذلك يسم الاستدعاء حقل القسم وكل حقل متفرع منه بأنه ملموس.</p>
+  <p>يتتبّع الـ signal <code>touched()</code> ما إذا كان المستخدم قد ركّز على حقل ثم غادره، أو ما إذا كان الحقل قد وُسم بأنه ملموس برمجيًا. الحقول التفاعلية وحدها يمكن أن تصبح ملموسة؛ أما الحقول المخفية والمعطَّلة والمخصصة للقراءة فقط فلا تصبح ملموسة نتيجة تفاعلات المستخدم أو <code>markAsTouched()</code>.</p>
+<p>عندما تحتاج إلى إجراء على مستوى قسم لإظهار أخطاء التحقق (validation) داخله، استدعِ <code>markAsTouched()</code> على حقل القسم. القيمة الافتراضية لـ <code>skipDescendants</code> هي <code>false</code>، ولذلك يسم الاستدعاء حقل القسم وكل حقل متفرع منه بأنه ملموس.</p>
 <p>فمثلًا، يمكن لعملية إتمام الشراء أن تتحقق من قسم الشحن قبل السماح للمستخدم بالانتقال إلى الخطوة التالية:</p>
 <div class="docs-code">
     
@@ -337,17 +337,17 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.showPayment.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">set</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>عندما تستدعي <code>continueToPayment()</code> الدالة <code>markAsTouched()</code> على <code>checkoutForm.shipping()</code>، فإنها تستخدم السلوك الافتراضي <code>skipDescendants: false</code>. يسم Angular كلًا من <code>shipping</code> و<code>shipping.name</code> و<code>shipping.address</code> بأنها ملموسة، فتظهر رسائل الخطأ الخاضعة للشرط <code>touched() &amp;&amp; invalid()</code> في الحقول الأبناء قبل إرسال النموذج كله.</p>
+  </div><p>عندما تستدعي <code>continueToPayment()</code> الدالة <code>markAsTouched()</code> على <code>checkoutForm.shipping()</code>، فإنها تستخدم السلوك الافتراضي <code>skipDescendants: false</code>. يسم Angular كلًا من <code>shipping</code> و<code>shipping.name</code> و<code>shipping.address</code> بأنها ملموسة، فتظهر رسائل الخطأ الخاضعة للشرط <code>touched() &amp;&amp; invalid()</code> في الحقول الأبناء (child) قبل إرسال النموذج كله.</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> مرّر <code>{skipDescendants: true}</code> فقط عندما ينبغي أن يصبح الحقل الذي يُستدعى عليه ملموسًا دون تغيير حالة اللمس للحقول المتفرعة منه.</p>
+        <p><strong>ملاحظة:</strong> مرّر <code>{skipDescendants: true}</code> فقط عندما ينبغي أن يصبح الحقل الذي يُستدعى عليه ملموسًا دون تغيير حالة اللمس (touched state) للحقول المتفرعة منه.</p>
       </div>
       
   <h3 id="dirty-state">
-    <a href="#dirty-state" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حالة التعديل (dirty)">حالة التعديل (dirty)</a>
+    <a href="#dirty-state" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حالة التعديل">حالة التعديل</a>
   </h3>
-  <p>كثيرًا ما تحتاج النماذج إلى اكتشاف ما إذا كانت البيانات قد تغيرت فعلًا، مثلًا لتنبيه المستخدمين إلى وجود تغييرات غير محفوظة، أو لتفعيل زر الحفظ عند الحاجة فقط. تتتبّع الإشارة <code>dirty()</code> ما إذا كان المستخدم قد عدّل الحقل.</p>
-<p>تصبح قيمة الإشارة <code>dirty()</code> هي <code>true</code> عندما يعدّل المستخدم قيمة حقل تفاعلي، وتبقى <code>true</code> حتى لو أُعيدت القيمة لتطابق القيمة الأولية:</p>
+  <p>كثيرًا ما تحتاج النماذج إلى اكتشاف ما إذا كانت البيانات قد تغيرت فعلًا، مثلًا لتنبيه المستخدمين إلى وجود تغييرات غير محفوظة، أو لتفعيل زر الحفظ عند الحاجة فقط. يتتبّع الـ signal <code>dirty()</code> ما إذا كان المستخدم قد عدّل الحقل.</p>
+<p>تصبح قيمة الـ signal <code>dirty()</code> هي <code>true</code> عندما يعدّل المستخدم قيمة حقل تفاعلي، وتبقى <code>true</code> حتى لو أُعيدت القيمة لتطابق القيمة الأولية:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -371,13 +371,13 @@
   <h3 id="touched-vs-dirty">
     <a href="#touched-vs-dirty" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اللمس مقابل التعديل">اللمس مقابل التعديل</a>
   </h3>
-  <p>تتتبّع هاتان الإشارتان نوعين مختلفين من حالة التفاعل:</p>
+  <p>تتتبّع هذه الـ signals نوعين مختلفين من حالة التفاعل (interaction state):</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
       <thead>
         <tr>
-<th>الإشارة</th>
+<th>الـ signal</th>
 <th>متى تصبح true</th>
 </tr>
 
@@ -427,12 +427,12 @@
   <h2 id="availability-state">
     <a href="#availability-state" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حالة الإتاحة">حالة الإتاحة</a>
   </h2>
-  <p>تتحكم إشارات حالة الإتاحة فيما إذا كانت الحقول تفاعلية أو قابلة للتعديل أو مرئية. والحقول المعطَّلة والمخفية والمخصصة للقراءة فقط غير تفاعلية، فلا تؤثر في كون نموذجها الأب صالحًا أو ملموسًا أو معدَّلًا.</p>
+  <p>تتحكم الـ signals الخاصة بحالة الإتاحة (availability state) فيما إذا كانت الحقول تفاعلية أو قابلة للتعديل أو مرئية. والحقول المعطَّلة والمخفية والمخصصة للقراءة فقط غير تفاعلية، فلا تؤثر في كون نموذجها الأب (parent) صالحًا أو ملموسًا أو معدَّلًا.</p>
 
   <h3 id="disabled-fields">
     <a href="#disabled-fields" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الحقول المعطَّلة">الحقول المعطَّلة</a>
   </h3>
-  <p>تشير الإشارة <a href="api/forms/signals/disabled"><code>disabled()</code></a> إلى ما إذا كان الحقل يقبل إدخال المستخدم. تظهر الحقول المعطَّلة في واجهة المستخدم، لكن المستخدمين لا يستطيعون التفاعل معها.</p>
+  <p>يشير الـ signal <a href="api/forms/signals/disabled"><code>disabled()</code></a> إلى ما إذا كان الحقل يقبل إدخال المستخدم. تظهر الحقول المعطَّلة في واجهة المستخدم، لكن المستخدمين لا يستطيعون التفاعل معها.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -464,21 +464,21 @@
   </div><p>في هذا المثال، نستخدم <code>valueOf(schemaPath.total)</code> لفحص قيمة الحقل <code>total</code> وتحديد ما إذا كان ينبغي تعطيل <code>couponCode</code>.</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> معامل دالة رد نداء المخطط (<code>schemaPath</code> في هذه الأمثلة) كائن من النوع <a href="api/forms/signals/SchemaPathTree"><code>SchemaPathTree</code></a> يوفّر مسارات إلى جميع الحقول في نموذجك. ويمكنك تسمية هذا المعامل بأي اسم تريده.</p>
+        <p><strong>ملاحظة:</strong> معامل (parameter) الـ callback الخاص بالـ schema (<code>schemaPath</code> في هذه الأمثلة) كائن (object) من النوع <a href="api/forms/signals/SchemaPathTree"><code>SchemaPathTree</code></a> يوفّر مسارات إلى جميع الحقول في نموذجك. ويمكنك تسمية هذا المعامل بأي اسم تريده.</p>
       </div>
       <p>عند تعريف قواعد مثل <a href="api/forms/signals/disabled"><code>disabled()</code></a> أو <a href="api/forms/signals/hidden"><code>hidden()</code></a> أو <a href="api/forms/signals/readonly"><code>readonly()</code></a>، تتلقى دالة <code>when</code> كائن <a href="api/forms/signals/FieldContext"><code>FieldContext</code></a> يُفكَّك (destructure) عادةً (مثل <code>({valueOf})</code>). ومن الدوال الشائعة الاستخدام في قواعد التحقق:</p>
 
   <ul class="docs-list">
     <li><code>valueOf(schemaPath.otherField)</code> - تقرأ قيمة حقل آخر في النموذج</li>
-<li><code>value()</code> - إشارة تحتوي على قيمة الحقل الذي تُطبَّق عليه القاعدة</li>
+<li><code>value()</code> - signal يحتوي على قيمة الحقل الذي تُطبَّق عليه القاعدة</li>
 
   </ul>
-  <p>لا تسهم الحقول المعطَّلة في حالة التحقق للنموذج الأب. فحتى لو كان الحقل المعطَّل سيُعدّ غير صالح، يظل بإمكان النموذج الأب أن يكون صالحًا. تؤثر الحالة <a href="api/forms/signals/disabled"><code>disabled()</code></a> في التفاعل والتحقق، لكنها لا تغيّر قيمة الحقل.</p>
+  <p>لا تسهم الحقول المعطَّلة في حالة التحقق (validation state) للنموذج الأب (parent). فحتى لو كان الحقل المعطَّل سيُعدّ غير صالح، يظل بإمكان النموذج الأب أن يكون صالحًا. تؤثر الحالة <a href="api/forms/signals/disabled"><code>disabled()</code></a> في التفاعل والتحقق، لكنها لا تغيّر قيمة الحقل.</p>
 
   <h3 id="hidden-fields">
     <a href="#hidden-fields" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الحقول المخفية">الحقول المخفية</a>
   </h3>
-  <p>تشير الإشارة <a href="api/forms/signals/hidden"><code>hidden()</code></a> إلى ما إذا كان الحقل مخفيًا بحسب شرط. استخدم <a href="api/forms/signals/hidden"><code>hidden()</code></a> مع <code>@if</code> لإظهار الحقول أو إخفائها وفق شروط:</p>
+  <p>يشير الـ signal <a href="api/forms/signals/hidden"><code>hidden()</code></a> إلى ما إذا كان الحقل مخفيًا بحسب شرط. استخدم <a href="api/forms/signals/hidden"><code>hidden()</code></a> مع <code>@if</code> لإظهار الحقول أو إخفائها وفق شروط:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -511,12 +511,12 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    hidden</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.publicUrl, {</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">when</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: ({</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">valueOf</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> !</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">valueOf</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.isPublic)});</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>لا تشارك الحقول المخفية في التحقق. فإذا كان هناك حقل مطلوب مخفي، فلن يمنع إرسال النموذج. تؤثر الحالة <a href="api/forms/signals/hidden"><code>hidden()</code></a> في الإتاحة والتحقق، لكنها لا تغيّر قيمة الحقل.</p>
+  </div><p>لا تشارك الحقول المخفية في التحقق (validation). فإذا كان هناك حقل مطلوب مخفي، فلن يمنع إرسال النموذج. تؤثر الحالة <a href="api/forms/signals/hidden"><code>hidden()</code></a> في الإتاحة والتحقق، لكنها لا تغيّر قيمة الحقل.</p>
 
   <h3 id="readonly-fields">
     <a href="#readonly-fields" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حقول القراءة فقط">حقول القراءة فقط</a>
   </h3>
-  <p>تشير الإشارة <a href="api/forms/signals/readonly"><code>readonly()</code></a> إلى ما إذا كان الحقل للقراءة فقط. تعرض هذه الحقول قيمتها، لكن المستخدمين لا يستطيعون تعديلها:</p>
+  <p>يشير الـ signal <a href="api/forms/signals/readonly"><code>readonly()</code></a> إلى ما إذا كان الحقل للقراءة فقط. تعرض هذه الحقول قيمتها، لكن المستخدمين لا يستطيعون تعديلها:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -549,9 +549,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> يربط الموجّه (directive) <code>[formField]</code> تلقائيًا السمة <code>readonly</code> بناءً على حالة <a href="api/forms/signals/readonly"><code>readonly()</code></a> للحقل، فلا تحتاج إلى إضافة <code>[readonly]=&quot;field().readonly()&quot;</code> يدويًا.</p>
+        <p><strong>ملاحظة:</strong> يربط الـ directive <code>[formField]</code> تلقائيًا السمة <code>readonly</code> بناءً على حالة <a href="api/forms/signals/readonly"><code>readonly()</code></a> للحقل، فلا تحتاج إلى إضافة <code>[readonly]=&quot;field().readonly()&quot;</code> يدويًا.</p>
       </div>
-      <p>ومثل الحقول المعطَّلة والمخفية، فإن حقول القراءة فقط غير تفاعلية ولا تؤثر في حالة النموذج الأب. تؤثر الحالة <a href="api/forms/signals/readonly"><code>readonly()</code></a> في قابلية التعديل والتحقق، لكنها لا تغيّر قيمة الحقل.</p>
+      <p>ومثل الحقول المعطَّلة والمخفية، فإن حقول القراءة فقط غير تفاعلية ولا تؤثر في حالة (state) النموذج الأب (parent). تؤثر الحالة <a href="api/forms/signals/readonly"><code>readonly()</code></a> في قابلية التعديل والتحقق (validation)، لكنها لا تغيّر قيمة الحقل.</p>
 
   <h3 id="when-to-use-each">
     <a href="#when-to-use-each" class="docs-anchor" tabindex="-1" aria-label="رابط إلى متى تستخدم كلًا منها">متى تستخدم كلًا منها</a>
@@ -599,7 +599,7 @@
   <h2 id="form-level-state">
     <a href="#form-level-state" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الحالة على مستوى النموذج">الحالة على مستوى النموذج</a>
   </h2>
-  <p>النموذج الجذر هو أيضًا حقل في شجرة الحقول. فعندما تستدعيه بوصفه دالة، يُرجع هو أيضًا كائن <a href="api/forms/signals/FieldState"><code>FieldState</code></a> يجمّع حالة جميع الحقول الأبناء.</p>
+  <p>النموذج الجذر هو أيضًا حقل في شجرة الحقول. فعندما تستدعيه بوصفه دالة (function)، يُرجع هو أيضًا كائن <a href="api/forms/signals/FieldState"><code>FieldState</code></a> يجمّع حالة (state) جميع الحقول الأبناء (child).</p>
 
   <h3 id="accessing-form-state">
     <a href="#accessing-form-state" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الوصول إلى حالة النموذج">الوصول إلى حالة النموذج</a>
@@ -627,18 +627,18 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.password);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>في هذا المثال، لا يكون النموذج صالحًا إلا عندما تكون جميع الحقول الأبناء صالحة. ويتيح لك ذلك تفعيل أزرار الإرسال أو تعطيلها بناءً على صلاحية النموذج ككل.</p>
+  </div><p>في هذا المثال، لا يكون النموذج صالحًا إلا عندما تكون جميع الحقول الأبناء (child) صالحة. ويتيح لك ذلك تفعيل أزرار الإرسال أو تعطيلها بناءً على صلاحية النموذج ككل.</p>
 
   <h3 id="form-level-signals">
-    <a href="#form-level-signals" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الإشارات على مستوى النموذج">الإشارات على مستوى النموذج</a>
+    <a href="#form-level-signals" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ signals على مستوى النموذج">الـ signals على مستوى النموذج</a>
   </h3>
-  <p>بما أن النموذج الجذر حقل، فلديه الإشارات نفسها (مثل <code>valid()</code> و<code>invalid()</code> و<code>touched()</code> و<code>dirty()</code> وغيرها).</p>
+  <p>بما أن النموذج الجذر حقل، فلديه الـ signals نفسها (مثل <code>valid()</code> و<code>invalid()</code> و<code>touched()</code> و<code>dirty()</code> وغيرها).</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
       <thead>
         <tr>
-<th>الإشارة</th>
+<th>الـ signal</th>
 <th>السلوك على مستوى النموذج</th>
 </tr>
 
@@ -646,7 +646,7 @@
       <tbody>
         <tr>
 <td><code>valid()</code></td>
-<td>جميع الحقول التفاعلية صالحة ولا توجد مدقِّقات معلّقة</td>
+<td>جميع الحقول التفاعلية صالحة ولا توجد validators معلّقة</td>
 </tr>
 <tr>
 <td><code>invalid()</code></td>
@@ -672,7 +672,7 @@
   <h3 id="when-to-use-form-level-vs-field-level">
     <a href="#when-to-use-form-level-vs-field-level" class="docs-anchor" tabindex="-1" aria-label="رابط إلى متى تستخدم مستوى النموذج ومتى مستوى الحقل">متى تستخدم مستوى النموذج ومتى مستوى الحقل</a>
   </h3>
-  <p><strong>استخدم الحالة على مستوى النموذج من أجل:</strong></p>
+  <p><strong>استخدم الحالة (state) على مستوى النموذج من أجل:</strong></p>
 
   <ul class="docs-list">
     <li>تفعيل زر الإرسال أو تعطيله</li>
@@ -686,7 +686,7 @@
   <ul class="docs-list">
     <li>رسائل الخطأ الخاصة بكل حقل</li>
 <li>التنسيق الخاص بحقل معين</li>
-<li>ملاحظات التحقق لكل حقل</li>
+<li>ملاحظات التحقق (validation) لكل حقل</li>
 <li>الإتاحة المشروطة للحقول</li>
 
   </ul>
@@ -694,12 +694,12 @@
   <h2 id="state-propagation">
     <a href="#state-propagation" class="docs-anchor" tabindex="-1" aria-label="رابط إلى انتشار الحالة">انتشار الحالة</a>
   </h2>
-  <p>تنتشر حالة الحقل من الحقول الأبناء صعودًا عبر مجموعات الحقول الآباء وصولًا إلى النموذج الجذر.</p>
+  <p>تنتشر حالة الحقل (field state) من الحقول الأبناء (child) صعودًا عبر مجموعات الحقول الآباء (parent) وصولًا إلى النموذج الجذر.</p>
 
   <h3 id="how-child-state-affects-parent-forms">
     <a href="#how-child-state-affects-parent-forms" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كيف تؤثر حالة الأبناء في النماذج الآباء">كيف تؤثر حالة الأبناء في النماذج الآباء</a>
   </h3>
-  <p>عندما يصبح حقل ابن غير صالح، تصبح مجموعة الحقول الأب غير صالحة، وكذلك النموذج الجذر. وعندما يصبح ابن ملموسًا أو معدَّلًا، ينعكس هذا التغيير على مجموعة الحقول الأب وعلى النموذج الجذر. ويتيح لك هذا التجميع فحص الصلاحية على أي مستوى، سواء حقلًا أو النموذج بأكمله.</p>
+  <p>عندما يصبح حقل ابن (child) غير صالح، تصبح مجموعة الحقول الأب (parent) غير صالحة، وكذلك النموذج الجذر. وعندما يصبح ابن ملموسًا أو معدَّلًا، ينعكس هذا التغيير على مجموعة الحقول الأب وعلى النموذج الجذر. ويتيح لك هذا التجميع فحص الصلاحية على أي مستوى، سواء حقلًا أو النموذج بأكمله.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> userModel</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -723,7 +723,7 @@
   <h3 id="hidden-disabled-and-readonly-fields">
     <a href="#hidden-disabled-and-readonly-fields" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الحقول المخفية والمعطَّلة وحقول القراءة فقط">الحقول المخفية والمعطَّلة وحقول القراءة فقط</a>
   </h3>
-  <p>الحقول المخفية والمعطَّلة وحقول القراءة فقط غير تفاعلية ولا تؤثر في حالة النموذج الأب:</p>
+  <p>الحقول المخفية والمعطَّلة وحقول القراءة فقط غير تفاعلية ولا تؤثر في حالة (state) النموذج الأب (parent):</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> orderModel</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -736,12 +736,12 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  hidden</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.shippingAddress, {</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">when</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: ({</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">valueOf</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> !</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">valueOf</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.requiresShipping)});</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div><p>في هذا المثال، عندما يكون <code>shippingAddress</code> مخفيًا، فإنه لا يؤثر في صلاحية النموذج. ونتيجةً لذلك، يمكن أن يكون النموذج صالحًا حتى لو كان <code>shippingAddress</code> فارغًا ومطلوبًا.</p>
-<p>يمنع هذا السلوك الحقول المخفية أو المعطَّلة أو المخصصة للقراءة فقط من حجب إرسال النموذج أو التأثير في حالة التحقق واللمس والتعديل.</p>
+<p>يمنع هذا السلوك الحقول المخفية أو المعطَّلة أو المخصصة للقراءة فقط من حجب إرسال النموذج أو التأثير في حالة التحقق (validation) واللمس والتعديل.</p>
 
   <h2 id="using-state-in-templates">
-    <a href="#using-state-in-templates" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام الحالة في القوالب">استخدام الحالة في القوالب</a>
+    <a href="#using-state-in-templates" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام الحالة في الـ templates">استخدام الحالة في الـ templates</a>
   </h2>
-  <p>تندمج إشارات حالة الحقل بسلاسة مع قوالب Angular، مما يتيح تجارب نماذج تفاعلية دون معالجة يدوية للأحداث.</p>
+  <p>تندمج الـ signals الخاصة بحالة الحقل (field state) بسلاسة مع الـ templates في Angular، مما يتيح تجارب نماذج تفاعلية دون معالجة يدوية للأحداث (event).</p>
 
   <h3 id="conditional-error-display">
     <a href="#conditional-error-display" class="docs-anchor" tabindex="-1" aria-label="رابط إلى العرض المشروط للأخطاء">العرض المشروط للأخطاء</a>
@@ -778,7 +778,7 @@
   <h3 id="conditional-field-availability">
     <a href="#conditional-field-availability" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الإتاحة المشروطة للحقول">الإتاحة المشروطة للحقول</a>
   </h3>
-  <p>استخدم الإشارة <a href="api/forms/signals/hidden"><code>hidden()</code></a> مع <code>@if</code> لإظهار الحقول أو إخفائها بحسب شرط:</p>
+  <p>استخدم الـ signal <a href="api/forms/signals/hidden"><code>hidden()</code></a> مع <code>@if</code> لإظهار الحقول أو إخفائها بحسب شرط:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -813,12 +813,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>لا تشارك الحقول المخفية في التحقق، مما يسمح بإرسال النموذج حتى لو كان الحقل المخفي سيُعدّ غير صالح لولا إخفاؤه.</p>
+  </div><p>لا تشارك الحقول المخفية في التحقق (validation)، مما يسمح بإرسال النموذج حتى لو كان الحقل المخفي سيُعدّ غير صالح لولا إخفاؤه.</p>
 
   <h3 id="tracking-values-for-array-fields">
     <a href="#tracking-values-for-array-fields" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تتبّع القيم لحقول المصفوفات">تتبّع القيم لحقول المصفوفات</a>
   </h3>
-  <p>في نماذج الإشارات، ينبغي أن تتتبّع كتلة <code>@for</code> التي تمرّ على مجموعة من الحقول العناصرَ بحسب هوية الحقل.</p>
+  <p>في الـ signal forms، ينبغي أن تتتبّع كتلة <code>@for</code> التي تمرّ على مجموعة من الحقول العناصرَ بحسب هوية الحقل.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -833,18 +833,18 @@
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  formModel</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({emails: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'john.doe@mail.com'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'max.musterman@mail.com'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]});</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  form</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.formModel);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>يتتبّع نظام النماذج بالفعل قيم نموذج البيانات داخل المصفوفة، ويحافظ تلقائيًا على هوية ثابتة للحقول التي ينشئها.</p>
-<p>عندما يتغير عنصر، فقد يمثل كيانًا منطقيًا جديدًا حتى لو بدت بعض خصائصه كما هي. ويضمن التتبّع بحسب الهوية أن يعامله إطار العمل بوصفه عنصرًا مستقلًا بدلًا من إعادة استخدام عناصر واجهة موجودة. وهذا يمنع مشاركة العناصر ذات الحالة، مثل عناصر الإدخال في النماذج، بشكل خاطئ، ويُبقي الربط متوافقًا مع الجزء الصحيح من نموذج البيانات.</p>
+  </div><p>يتتبّع نظام النماذج بالفعل قيم نموذج البيانات داخل المصفوفة (array)، ويحافظ تلقائيًا على هوية ثابتة للحقول التي ينشئها.</p>
+<p>عندما يتغير عنصر، فقد يمثل كيانًا منطقيًا جديدًا حتى لو بدت بعض خصائصه (property) كما هي. ويضمن التتبّع بحسب الهوية أن يعامله إطار العمل (framework) بوصفه عنصرًا مستقلًا بدلًا من إعادة استخدام عناصر (element) واجهة موجودة. وهذا يمنع مشاركة العناصر ذات الحالة، مثل عناصر الإدخال في النماذج، بشكل خاطئ، ويُبقي الـ bindings متوافقة مع الجزء الصحيح من نموذج البيانات.</p>
 
   <h2 id="using-field-state-in-component-logic">
-    <a href="#using-field-state-in-component-logic" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام حالة الحقل في منطق المكوّن">استخدام حالة الحقل في منطق المكوّن</a>
+    <a href="#using-field-state-in-component-logic" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام حالة الحقل في منطق الـ component">استخدام حالة الحقل في منطق الـ component</a>
   </h2>
-  <p>تعمل إشارات حالة الحقل مع العناصر التفاعلية الأساسية في Angular، مثل <a href="api/core/computed"><code>computed()</code></a> و<a href="api/core/effect"><code>effect()</code></a>، لبناء منطق متقدم للنماذج.</p>
+  <p>تعمل الـ signals الخاصة بحالة الحقل (field state) مع العناصر التفاعلية الأساسية في Angular، مثل <a href="api/core/computed"><code>computed()</code></a> و<a href="api/core/effect"><code>effect()</code></a>، لبناء منطق متقدم للنماذج.</p>
 
   <h3 id="validation-checks-before-submission">
     <a href="#validation-checks-before-submission" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحقق قبل الإرسال">التحقق قبل الإرسال</a>
   </h3>
-  <p>افحص صلاحية النموذج في دوال المكوّن (component):</p>
+  <p>افحص صلاحية النموذج في دوال الـ component:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Registration</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -873,12 +873,12 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    await</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.api.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">register</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(data);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>يضمن ذلك ألا تصل إلى API لديك إلا البيانات الصالحة التي اكتمل التحقق منها.</p>
+  </div><p>يضمن ذلك ألا تصل إلى الـ API لديك إلا البيانات الصالحة التي اكتمل التحقق (validation) منها.</p>
 
   <h3 id="derived-state-with-computed">
     <a href="#derived-state-with-computed" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الحالة المشتقة باستخدام computed">الحالة المشتقة باستخدام computed</a>
   </h3>
-  <p>أنشئ إشارات محسوبة (computed signals) بناءً على حالة الحقل، لتتحدّث تلقائيًا عند تغيّر حالة الحقل التي تعتمد عليها:</p>
+  <p>أنشئ computed signals بناءً على حالة الحقل (field state)، لتتحدّث تلقائيًا عند تغيّر حالة الحقل التي تعتمد عليها:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Password</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -905,12 +905,12 @@
   <h3 id="programmatic-state-changes">
     <a href="#programmatic-state-changes" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تغيير الحالة برمجيًا">تغيير الحالة برمجيًا</a>
   </h3>
-  <p>مع أن حالة الحقل تتحدّث عادةً عبر تفاعلات المستخدم (الكتابة، والتركيز، والمغادرة)، فإنك تحتاج أحيانًا إلى التحكم فيها برمجيًا. ومن السيناريوهات الشائعة إرسال النماذج وإعادة تعيينها.</p>
+  <p>مع أن حالة الحقل (field state) تتحدّث عادةً عبر تفاعلات المستخدم (الكتابة، والتركيز، والمغادرة)، فإنك تحتاج أحيانًا إلى التحكم فيها برمجيًا. ومن السيناريوهات الشائعة إرسال النماذج وإعادة تعيينها.</p>
 
   <h4 id="form-submission">
     <a href="#form-submission" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إرسال النموذج">إرسال النموذج</a>
   </h4>
-  <p>توفّر نماذج الإشارات الموجّه <a href="api/forms/signals/FormRoot"><code>FormRoot</code></a> الذي يبسّط إرسال النموذج. فهو يمنع تلقائيًا سلوك المتصفح الافتراضي عند إرسال النموذج، ويضبط السمة <code>novalidate</code> على العنصر <code>&lt;form&gt;</code>.</p>
+  <p>يوفّر Signal Forms الـ directive <a href="api/forms/signals/FormRoot"><code>FormRoot</code></a> الذي يبسّط إرسال النموذج. فهو يمنع تلقائيًا سلوك المتصفح الافتراضي عند إرسال النموذج، ويضبط السمة <code>novalidate</code> على العنصر <code>&lt;form&gt;</code>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/signals/FormField">FormField</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/signals/FormRoot">FormRoot</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, form, required, email} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -949,13 +949,13 @@
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // Send data to server</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>عندما تستخدم <a href="api/forms/signals/FormRoot"><code>FormRoot</code></a> مع نموذج له خيار <code>submission</code>، فإن إرسال النموذج يستدعي تلقائيًا الدالة <a href="api/forms/signals/submit"><code>submit()</code></a>، التي تسم جميع الحقول بأنها ملموسة (فتظهر أخطاء التحقق)، وتنفّذ دالة رد النداء <code>action</code> التي حددتها إذا كان النموذج صالحًا.</p>
-<p>يمكنك أيضًا إرسال النموذج يدويًا، دون استخدام الموجّه، باستدعاء <code>submit(this.registrationForm)</code>. وعند استدعاء الدالة <a href="api/forms/signals/submit"><code>submit</code></a> صراحةً بهذه الطريقة، يمكنك تمرير <a href="api/forms/signals/FormSubmitOptions"><code>FormSubmitOptions</code></a> لتجاوز منطق <code>submission</code> الافتراضي للنموذج: <code>submit(this.registrationForm, {action: () =&gt; /* ... */ })</code>.</p>
+  </div><p>عندما تستخدم <a href="api/forms/signals/FormRoot"><code>FormRoot</code></a> مع نموذج له خيار <code>submission</code>، فإن إرسال النموذج يستدعي تلقائيًا الدالة <a href="api/forms/signals/submit"><code>submit()</code></a>، التي تسم جميع الحقول بأنها ملموسة (فتظهر أخطاء التحقق)، وتنفّذ الـ callback <code>action</code> الذي حددته إذا كان النموذج صالحًا.</p>
+<p>يمكنك أيضًا إرسال النموذج يدويًا، دون استخدام الـ directive، باستدعاء <code>submit(this.registrationForm)</code>. وعند استدعاء الدالة <a href="api/forms/signals/submit"><code>submit</code></a> صراحةً بهذه الطريقة، يمكنك تمرير <a href="api/forms/signals/FormSubmitOptions"><code>FormSubmitOptions</code></a> لتجاوز منطق <code>submission</code> الافتراضي للنموذج: <code>submit(this.registrationForm, {action: () =&gt; /* ... */ })</code>.</p>
 
   <h4 id="resetting-forms-after-submission">
     <a href="#resetting-forms-after-submission" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعادة تعيين النماذج بعد الإرسال">إعادة تعيين النماذج بعد الإرسال</a>
   </h4>
-  <p>بعد إرسال النموذج بنجاح، قد ترغب في إعادته إلى حالته الأولية، مع مسح سجلّ تفاعل المستخدم وقيم الحقول معًا. تمسح الدالة <code>reset()</code> علامتي اللمس والتعديل. ويمكنك أيضًا تمرير قيمة اختيارية إلى <code>reset()</code> لتحديث نموذج البيانات:</p>
+  <p>بعد إرسال النموذج بنجاح، قد ترغب في إعادته إلى حالته الابتدائية (initial state)، مع مسح سجلّ تفاعل المستخدم وقيم الحقول معًا. تمسح الدالة <code>reset()</code> علامتي اللمس والتعديل. ويمكنك أيضًا تمرير قيمة اختيارية إلى <code>reset()</code> لتحديث نموذج البيانات:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Contact</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -971,12 +971,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>يضمن ذلك أن يكون النموذج جاهزًا لإدخال جديد دون عرض رسائل خطأ قديمة أو مؤشرات على حالة التعديل.</p>
+  </div><p>يضمن ذلك أن يكون النموذج جاهزًا لإدخال جديد دون عرض رسائل خطأ قديمة أو مؤشرات على حالة التعديل (dirty state).</p>
 
   <h2 id="styling-based-on-validation-state">
     <a href="#styling-based-on-validation-state" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التنسيق بناءً على حالة التحقق">التنسيق بناءً على حالة التحقق</a>
   </h2>
-  <p>يمكنك تطبيق أنماط مخصصة على نموذجك بربط أصناف CSS بناءً على حالة التحقق:</p>
+  <p>يمكنك تطبيق أنماط مخصصة على نموذجك بربط أصناف CSS (CSS class) بناءً على حالة التحقق (validation state):</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -1013,10 +1013,10 @@
   </div><p>يضمن فحص <code>touched()</code> مع حالة التحقق ألا تظهر الأنماط إلا بعد أن يتفاعل المستخدم مع الحقل.</p>
 
   <h2 id="focus-a-form-control-bound-to-a-form-field">
-    <a href="#focus-a-form-control-bound-to-a-form-field" class="docs-anchor" tabindex="-1" aria-label="رابط إلى نقل التركيز إلى عنصر تحكم مرتبط بحقل النموذج">نقل التركيز إلى عنصر تحكم مرتبط بحقل النموذج</a>
+    <a href="#focus-a-form-control-bound-to-a-form-field" class="docs-anchor" tabindex="-1" aria-label="رابط إلى نقل التركيز إلى الـ form control المرتبط بحقل النموذج">نقل التركيز إلى الـ form control المرتبط بحقل النموذج</a>
   </h2>
-  <p>توفّر نماذج الإشارات في Angular الدالة <code>focusBoundControl()</code> على حالة الحقل، وهي تتيح لك نقل <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus" target="_blank">التركيز</a> برمجيًا إلى عنصر التحكم المرتبط بحقل معين في النموذج.</p>
-<p>من حالات الاستخدام الشائعة تحسين إمكانية الوصول عند إرسال النموذج: فعندما يكون النموذج غير صالح، اعرض رسائل الخطأ وانقل التركيز تلقائيًا إلى أول حقل غير صالح، لإرشاد المستخدم إلى تصحيحه.</p>
+  <p>يوفّر Angular Signal Forms الدالة <code>focusBoundControl()</code> على حالة الحقل (field state)، وهي تتيح لك نقل <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus" target="_blank">التركيز</a> برمجيًا إلى الـ form control المرتبط بحقل معين في النموذج.</p>
+<p>من حالات الاستخدام الشائعة تحسين إمكانية الوصول (accessibility) عند إرسال النموذج: فعندما يكون النموذج غير صالح، اعرض رسائل الخطأ وانقل التركيز تلقائيًا إلى أول حقل غير صالح، لإرشاد المستخدم إلى تصحيحه.</p>
 
   <h3 id="basic-usage">
     <a href="#basic-usage" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الاستخدام الأساسي">الاستخدام الأساسي</a>
@@ -1033,7 +1033,7 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.password);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>لنقل التركيز إلى عنصر التحكم المرتبط بالحقل <code>email</code>:</p>
+  </div><p>لنقل التركيز إلى الـ control المرتبط بالحقل <code>email</code>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">registrationForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">email</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">focusBoundControl</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span></code></pre>
@@ -1041,7 +1041,7 @@
   <h3 id="preventing-scroll">
     <a href="#preventing-scroll" class="docs-anchor" tabindex="-1" aria-label="رابط إلى منع التمرير">منع التمرير</a>
   </h3>
-  <p>إذا كان عنصر التحكم المستهدف خارج نافذة العرض (viewport) وأردت نقل التركيز إليه دون التسبب في تمرير الصفحة، فيمكنك ضبط الخيار <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus#preventscroll" target="_blank">preventScroll</a> على <code>true</code> عند استدعاء الدالة <code>focusBoundControl()</code>.</p>
+  <p>إذا كان الـ control المستهدف خارج نافذة العرض (viewport) وأردت نقل التركيز إليه دون التسبب في تمرير الصفحة، فيمكنك ضبط الخيار <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/focus#preventscroll" target="_blank">preventScroll</a> على <code>true</code> عند استدعاء الدالة <code>focusBoundControl()</code>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">registrationForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">email</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">focusBoundControl</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({preventScroll: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
@@ -1062,10 +1062,10 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h3 id="custom-controls">
-    <a href="#custom-controls" class="docs-anchor" tabindex="-1" aria-label="رابط إلى عناصر التحكم المخصصة">عناصر التحكم المخصصة</a>
+    <a href="#custom-controls" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ controls المخصصة">الـ controls المخصصة</a>
   </h3>
-  <p>افتراضيًا، يؤدي استدعاء <code>focusBoundControl()</code> على عنصر تحكم مخصص إلى نقل التركيز إلى العنصر المضيف (host element) لعنصر التحكم، وهو عادةً لا يستطيع استقبال التركيز. وقد يحتوي عنصر التحكم المخصص على عدة عناصر إدخال أصلية. فمثلًا، قد يحتوي منتقي التاريخ على حقول منفصلة لليوم والشهر والسنة. ولذلك لا يستطيع Angular تحديد العنصر الذي ينبغي أن يستقبل التركيز، أو الإجراء الذي ينبغي تنفيذه.</p>
-<p>لدعم التركيز البرمجي في عنصر تحكم مخصص، نفّذ دالة <code>focus()</code>. فعندما تُستدعى <code>focusBoundControl()</code> على حالة الحقل المرتبطة بعنصر تحكم مخصص، يستدعي Angular دالة <code>focus()</code> الخاصة بعنصر التحكم إن وُجدت.</p>
+  <p>افتراضيًا، يؤدي استدعاء <code>focusBoundControl()</code> على control مخصص إلى نقل التركيز إلى الـ host element الخاص بالـ control، وهو عادةً لا يستطيع استقبال التركيز. وقد يحتوي الـ control المخصص على عدة عناصر إدخال أصلية. فمثلًا، قد يحتوي منتقي التاريخ على حقول منفصلة لليوم والشهر والسنة. ولذلك لا يستطيع Angular تحديد العنصر (element) الذي ينبغي أن يستقبل التركيز، أو الإجراء الذي ينبغي تنفيذه.</p>
+<p>لدعم التركيز البرمجي في control مخصص، نفّذ دالة <code>focus()</code>. فعندما تُستدعى <code>focusBoundControl()</code> على حالة الحقل (field state) المرتبطة بـ control مخصص، يستدعي Angular دالة <code>focus()</code> الخاصة بالـ control إن وُجدت.</p>
 <p>لنفترض وجود عنصر إدخال مخصص لكلمة المرور:</p>
 <div class="docs-code">
     
@@ -1089,12 +1089,12 @@
   <h2 id="next-steps">
     <a href="#next-steps" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الخطوات التالية">الخطوات التالية</a>
   </h2>
-  <p>غطّى هذا الدليل التعامل مع حالة التحقق والإتاحة، وتتبّع التفاعل، وانتشار حالة الحقل. وتستكشف الأدلة ذات الصلة جوانب أخرى من نماذج الإشارات:</p>
+  <p>غطّى هذا الدليل التعامل مع حالة التحقق (validation) والإتاحة، وتتبّع التفاعل، وانتشار حالة الحقل (field state). وتستكشف الأدلة ذات الصلة جوانب أخرى من Signal Forms:</p>
 
     <nav class="docs-pill-row">
       
     <a class="docs-pill" href="guide/forms/signals/models">
-      نماذج البيانات
+      الـ form models
     </a>
     
     <a class="docs-pill" href="guide/forms/signals/validation">
@@ -1102,7 +1102,7 @@
     </a>
     
     <a class="docs-pill" href="guide/forms/signals/custom-controls">
-      عناصر التحكم المخصصة
+      الـ controls المخصصة
     </a>
     
   <!-- <docs-pill href="guide/forms/signals/arrays" title="Working with Arrays" /> -->

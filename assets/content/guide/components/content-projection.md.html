@@ -4,15 +4,15 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">إسقاط المحتوى باستخدام ng-content</h1>
+    <h1 tabindex="-1">الـ content projection باستخدام ng-content</h1>
   </div>
     </header>
     
       <div class="docs-alert docs-alert-tip">
         <p><strong>نصيحة:</strong> يفترض هذا الدليل أنك قرأت <a href="essentials">دليل الأساسيات</a>. اقرأه أولًا إن كنت جديدًا على Angular.</p>
       </div>
-      <p>كثيرًا ما تحتاج إلى إنشاء مكوّنات (components) تعمل حاويات لأنواع مختلفة من المحتوى. على
-سبيل المثال، قد ترغب في إنشاء مكوّن بطاقة مخصص:</p>
+      <p>كثيرًا ما تحتاج إلى إنشاء components تعمل حاويات لأنواع (type) مختلفة من المحتوى. على
+سبيل المثال، قد ترغب في إنشاء component مخصص للبطاقة:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -38,8 +38,8 @@
 <a href="https://developer.mozilla.org/docs/Web/HTML/Element/slot" target="_blank">للعنصر الأصلي <code>&lt;slot&gt;</code></a>،
 لكن مع بعض الوظائف الخاصة بـ Angular.</p>
       </div>
-      <p>عندما تستخدم مكوّنًا يحتوي على <code>&lt;ng-content&gt;</code>، تُعرض أي عناصر أبناء للعنصر المضيف (host element) للمكوّن،
-أو <strong>تُسقَط</strong> (content projection)، في موضع <code>&lt;ng-content&gt;</code> ذلك:</p>
+      <p>عندما تستخدم component يحتوي على <code>&lt;ng-content&gt;</code>، تُعرض أي عناصر (element) أبناء (child) للـ host element الخاص بالـ component،
+أو <strong>تُسقَط</strong>، في موضع <code>&lt;ng-content&gt;</code> ذلك:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// <a href="api/core/Component">Component</a> source</span></span>
@@ -68,26 +68,26 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;This is the projected content&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">custom-card</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>يطلق Angular على أي عناصر أبناء لمكوّن تُمرَّر بهذه الطريقة اسم <strong>محتوى</strong> ذلك المكوّن. وهذا
-يختلف عن <strong>عرض</strong> (view) المكوّن، الذي يشير إلى العناصر المعرَّفة في قالب (template)
-المكوّن.</p>
-<p><strong>العنصر <code>&lt;ng-content&gt;</code> ليس مكوّنًا ولا عنصر DOM</strong>. إنه عنصر نائب خاص
-يخبر Angular بمكان عرض المحتوى. يعالج مصرِّف Angular
-جميع عناصر <code>&lt;ng-content&gt;</code> في وقت البناء. لا يمكنك إدراج <code>&lt;ng-content&gt;</code> أو إزالته أو تعديله في
-وقت التشغيل. ولا يمكنك إضافة موجّهات (directives) أو أنماط أو سمات اعتباطية إلى <code>&lt;ng-content&gt;</code>.</p>
+  </div><p>يطلق Angular على أي عناصر أبناء لـ component تُمرَّر بهذه الطريقة اسم <strong>محتوى</strong> ذلك الـ component. وهذا
+يختلف عن <strong>الـ view</strong> الخاص بالـ component، الذي يشير إلى العناصر المعرَّفة في الـ template
+الخاص به.</p>
+<p><strong>العنصر <code>&lt;ng-content&gt;</code> ليس component ولا عنصر DOM</strong>. إنه عنصر نائب خاص
+يخبر Angular بمكان عرض المحتوى. يعالج مصرِّف (compiler) Angular
+جميع عناصر <code>&lt;ng-content&gt;</code> في وقت البناء (build time). لا يمكنك إدراج <code>&lt;ng-content&gt;</code> أو إزالته أو تعديله في
+وقت التشغيل (runtime). ولا يمكنك إضافة directives أو أنماط أو سمات (attribute) اعتباطية إلى <code>&lt;ng-content&gt;</code>.</p>
 
       <div class="docs-alert docs-alert-important">
         <p><strong>مهم:</strong> ينبغي ألا تضمّن <code>&lt;ng-content&gt;</code> بشكل شرطي باستخدام <code>@if</code> أو <code>@for</code> أو <code>@switch</code>. فـ Angular ينشئ دائمًا
-نسخًا وعقد DOM للمحتوى المعروض في العنصر النائب <code>&lt;ng-content&gt;</code>، حتى لو
-كان ذلك العنصر النائب <code>&lt;ng-content&gt;</code> مخفيًا. للعرض الشرطي لمحتوى المكوّن،
-راجع <a href="api/core/ng-template">أجزاء القوالب</a>.</p>
+نسخًا وعقد (node) DOM للمحتوى المعروض في العنصر النائب <code>&lt;ng-content&gt;</code>، حتى لو
+كان ذلك العنصر النائب <code>&lt;ng-content&gt;</code> مخفيًا. للعرض الشرطي لمحتوى الـ component،
+راجع <a href="api/core/ng-template">أجزاء الـ templates</a>.</p>
       </div>
       
   <h2 id="multiple-content-placeholders">
     <a href="#multiple-content-placeholders" class="docs-anchor" tabindex="-1" aria-label="رابط إلى عناصر نائبة متعددة للمحتوى">عناصر نائبة متعددة للمحتوى</a>
   </h2>
-  <p>يدعم Angular إسقاط عدة عناصر مختلفة في عناصر نائبة <code>&lt;ng-content&gt;</code> مختلفة
-بناءً على محدِّد CSS. بتوسيع مثال البطاقة أعلاه، يمكنك إنشاء عنصرين نائبين
+  <p>يدعم Angular إسقاط عدة عناصر (element) مختلفة في عناصر نائبة <code>&lt;ng-content&gt;</code> مختلفة
+بناءً على الـ CSS selector. بتوسيع مثال البطاقة أعلاه، يمكنك إنشاء عنصرين نائبين
 لعنوان البطاقة ومتنها باستخدام السمة <code>select</code>:</p>
 <div class="docs-code">
     
@@ -140,12 +140,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">card-body</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Welcome to the example&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">card-body</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">custom-card</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>يدعم العنصر النائب <code>&lt;ng-content&gt;</code> محدِّدات CSS نفسها التي تدعمها
-<a href="guide/components/selectors">محدِّدات المكوّنات</a>.</p>
+  </div><p>يدعم العنصر النائب <code>&lt;ng-content&gt;</code> الـ CSS selectors نفسها التي تدعمها
+<a href="guide/components/selectors">الـ selectors الخاصة بالـ components</a>.</p>
 
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> عند استخدام محدِّد سمة أو صنف CSS، يجب ضبطه بشكل ثابت، أي <code>class=&quot;within&quot;</code>.
-لن يرى محدِّد <code>select</code> عمليات الربط الديناميكي مثل <code>[class.within]=&quot;isWithin()&quot;</code>.</p>
+        <p><strong>مهم:</strong> عند استخدام selector من نوع سمة (attribute) أو صنف CSS (CSS class)، يجب ضبطه بشكل ثابت (static)، أي <code>class=&quot;within&quot;</code>.
+لن يرى الـ selector <code>select</code> عمليات الـ binding الديناميكي مثل <code>[class.within]=&quot;isWithin()&quot;</code>.</p>
       </div>
       <p>إذا ضمّنت عنصرًا نائبًا <code>&lt;ng-content&gt;</code> واحدًا أو أكثر بسمة <code>select</code>
 وعنصرًا نائبًا <code>&lt;ng-content&gt;</code> واحدًا دون سمة <code>select</code>، فإن الأخير يلتقط جميع العناصر التي
@@ -178,13 +178,13 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Welcome to the example&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">custom-card</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>إذا لم يتضمن المكوّن عنصرًا نائبًا <code>&lt;ng-content&gt;</code> دون سمة <code>select</code>، فإن أي
-عناصر لا تطابق أحد العناصر النائبة للمكوّن لا تُعرض في DOM.</p>
+  </div><p>إذا لم يتضمن الـ component عنصرًا نائبًا <code>&lt;ng-content&gt;</code> دون سمة <code>select</code>، فإن أي
+عناصر لا تطابق أحد العناصر النائبة للـ component لا تُعرض في الـ DOM.</p>
 
   <h2 id="fallback-content">
     <a href="#fallback-content" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المحتوى الاحتياطي">المحتوى الاحتياطي</a>
   </h2>
-  <p>يمكن لـ Angular إظهار <em>محتوى احتياطي</em> للعنصر النائب <code>&lt;ng-content&gt;</code> في مكوّن ما إذا لم يكن لذلك المكوّن أي محتوى ابن مطابق. يمكنك تحديد المحتوى الاحتياطي بإضافة محتوى ابن إلى العنصر <code>&lt;ng-content&gt;</code> نفسه.</p>
+  <p>يمكن لـ Angular إظهار <em>محتوى احتياطي</em> للعنصر النائب <code>&lt;ng-content&gt;</code> في component ما إذا لم يكن لذلك الـ component أي محتوى ابن (child) مطابق. يمكنك تحديد المحتوى الاحتياطي بإضافة محتوى ابن إلى العنصر <code>&lt;ng-content&gt;</code> نفسه.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- </span><a style="--shiki-light:#6A737D;--shiki-dark:#6A737D" href="api/core/Component">Component</a><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"> template --&gt;</span></span>
@@ -214,8 +214,8 @@
   <h2 id="aliasing-content-for-projection">
     <a href="#aliasing-content-for-projection" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعطاء المحتوى اسمًا مستعارًا للإسقاط">إعطاء المحتوى اسمًا مستعارًا للإسقاط</a>
   </h2>
-  <p>يدعم Angular سمة خاصة هي <code>ngProjectAs</code>، تتيح لك تحديد محدِّد CSS على
-أي عنصر. كلما فُحص عنصر يحمل <code>ngProjectAs</code> مقابل عنصر نائب <code>&lt;ng-content&gt;</code>،
+  <p>يدعم Angular سمة (attribute) خاصة هي <code>ngProjectAs</code>، تتيح لك تحديد CSS selector على
+أي عنصر (element). كلما فُحص عنصر يحمل <code>ngProjectAs</code> مقابل عنصر نائب <code>&lt;ng-content&gt;</code>،
 يقارن Angular بقيمة <code>ngProjectAs</code> بدلًا من هوية العنصر:</p>
 <div class="docs-code">
     
@@ -243,17 +243,17 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Welcome to the example&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">custom-card</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>لا تدعم <code>ngProjectAs</code> إلا القيم الثابتة، ولا يمكن ربطها بتعبيرات ديناميكية.</p>
+  </div><p>لا تدعم <code>ngProjectAs</code> إلا القيم الثابتة، ولا يمكن ربطها بتعبيرات (expression) ديناميكية.</p>
 
   <h2 id="caveats">
     <a href="#caveats" class="docs-anchor" tabindex="-1" aria-label="رابط إلى محاذير">محاذير</a>
   </h2>
   
   <h3 id="projected-content-lives-in-the-parents-view">
-    <a href="#projected-content-lives-in-the-parents-view" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المحتوى المُسقَط ينتمي إلى عرض المكوّن الأب">المحتوى المُسقَط ينتمي إلى عرض المكوّن الأب</a>
+    <a href="#projected-content-lives-in-the-parents-view" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المحتوى المُسقَط ينتمي إلى الـ view الخاص بالـ component الأب">المحتوى المُسقَط ينتمي إلى الـ view الخاص بالـ component الأب</a>
   </h3>
-  <p>على الرغم من أن المحتوى المُسقَط <em>يُعرض</em> داخل المكوّن المستقبِل، فإنه يظل مملوكًا للمكوّن الذي أعلنه. يتتبعه Angular بوصفه جزءًا من عرض الأب، وهذا له أثران جانبيان يجدر بك معرفتهما.</p>
-<p><strong>كشف التغييرات (change detection):</strong> يُفحص المحتوى المُسقَط عندما يُجري <em>الأب</em> كشف التغييرات. إذا كان المكوّن المستقبِل يستخدم <code>OnPush</code>، يمكن لـ Angular تخطي فحص قالب ذلك المكوّن نفسه، لكنه لن يتخطى المحتوى المُسقَط، لأنه ينتمي إلى الأب.</p>
+  <p>على الرغم من أن المحتوى المُسقَط <em>يُعرض</em> داخل الـ component المستقبِل، فإنه يظل مملوكًا للـ component الذي صرّح عنه. يتتبعه Angular بوصفه جزءًا من الـ view الخاص بالـ component الأب (parent)، وهذا له أثران جانبيان يجدر بك معرفتهما.</p>
+<p><strong>الـ change detection:</strong> يُفحص المحتوى المُسقَط عندما يُجري <em>الأب</em> الـ change detection. إذا كان الـ component المستقبِل يستخدم <code>OnPush</code>، يمكن لـ Angular تخطي فحص الـ template الخاص بذلك الـ component نفسه، لكنه لن يتخطى المحتوى المُسقَط، لأنه ينتمي إلى الأب.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- Parent template (default change detection) --&gt;</span></span>
@@ -261,11 +261,11 @@
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  &lt;!-- Still checked on every parent cycle, OnPush doesn't help here --&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">expensive-component</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">onpush-wrapper</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p><strong>حقن التبعيات (dependency injection):</strong> يحصل المحتوى المُسقَط على تبعياته من حاقن (injector) الأب، لا من <code>viewProviders</code> الخاصة بالمكوّن المستقبِل. راجع <a href="guide/di/hierarchical-dependency-injection">المزوّدات وviewProviders</a> للتفاصيل.</p>
+  </div><p><strong>الـ dependency injection:</strong> يحصل المحتوى المُسقَط على الـ dependencies الخاصة به من الـ injector الخاص بالـ component الأب، لا من <code>viewProviders</code> الخاصة بالـ component المستقبِل. راجع <a href="guide/di/hierarchical-dependency-injection">الـ providers وviewProviders</a> للتفاصيل.</p>
 
   <h3 id="some-library-components-dont-support-projected-children">
-    <a href="#some-library-components-dont-support-projected-children" class="docs-anchor" tabindex="-1" aria-label="رابط إلى بعض مكوّنات المكتبات لا تدعم الأبناء المُسقَطين">بعض مكوّنات المكتبات لا تدعم الأبناء المُسقَطين</a>
+    <a href="#some-library-components-dont-support-projected-children" class="docs-anchor" tabindex="-1" aria-label="رابط إلى بعض الـ components في المكتبات لا تدعم الأبناء المُسقَطين">بعض الـ components في المكتبات لا تدعم الأبناء المُسقَطين</a>
   </h3>
-  <p>بعض المكوّنات، مثل قوائم الأوامر (menus) وعلامات التبويب والقوائم (lists)، تستخدم <a href="api/core/ContentChildren"><code>ContentChildren</code></a> للعثور على أبنائها وربط سلوك مثل التنقل بلوحة المفاتيح أو إدارة التركيز أو سمات ARIA. وقد كُتبت على افتراض أنها تملك أبناءها مباشرةً، لذا فإن إسقاط محتوى خارجي فيها كثيرًا ما يسبب أعطالًا يصعب ملاحظتها.</p>
-<p>على سبيل المثال، تغليف عناصر <code>&lt;mat-menu-item&gt;</code> بطبقة إضافية وإسقاطها في <code>&lt;mat-menu&gt;</code> قد يعطّل دون أي تنبيه التنقل بلوحة المفاتيح ودعم قارئ الشاشة. يظل الاستعلام يعثر على العناصر، لكن الإعداد الداخلي الذي يجعلها تفاعلية قد لا يعمل بشكل صحيح عندما تأتي العناصر من سياق عرض مختلف.</p>
-<p>إذا كان مكوّن مكتبة يدير سلوك أبنائه، فراجع توثيقه قبل اللجوء إلى إسقاط المحتوى، فقد لا يكون مدعومًا.</p>
+  <p>بعض الـ components، مثل قوائم الأوامر (menus) وعلامات التبويب والقوائم (lists)، تستخدم <a href="api/core/ContentChildren"><code>ContentChildren</code></a> للعثور على أبنائها (child) وربط سلوك مثل التنقل بلوحة المفاتيح أو إدارة التركيز أو سمات (attribute) ARIA. وقد كُتبت على افتراض أنها تملك أبناءها مباشرةً، لذا فإن الـ content projection لمحتوى خارجي فيها كثيرًا ما يسبب أعطالًا يصعب ملاحظتها.</p>
+<p>على سبيل المثال، تغليف عناصر <code>&lt;mat-menu-item&gt;</code> بطبقة إضافية وإسقاطها في <code>&lt;mat-menu&gt;</code> قد يعطّل دون أي تنبيه التنقل بلوحة المفاتيح ودعم قارئ الشاشة. يظل الـ query يعثر على العناصر (element)، لكن الإعداد الداخلي الذي يجعلها تفاعلية قد لا يعمل بشكل صحيح عندما تأتي العناصر من سياق view مختلف.</p>
+<p>إذا كان component من مكتبة يدير سلوك أبنائه، فراجع توثيقه قبل اللجوء إلى الـ content projection، فقد لا يكون مدعومًا.</p>

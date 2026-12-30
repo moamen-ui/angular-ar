@@ -7,15 +7,15 @@
     <h1 tabindex="-1">البدء مع NgOptimizedImage</h1>
   </div>
     </header>
-    <p>يُسهّل الموجّه (directive) <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> اعتماد أفضل ممارسات الأداء في تحميل الصور.</p>
-<p>يضمن هذا الموجّه إعطاء الأولوية لتحميل صورة <a href="https://web.dev/lcp" target="_blank">أكبر رسم للمحتوى (LCP)</a> عن طريق:</p>
+    <p>يُسهّل الـ directive <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> اعتماد أفضل ممارسات الأداء في تحميل الصور.</p>
+<p>يضمن هذا الـ directive إعطاء الأولوية لتحميل صورة <a href="https://web.dev/lcp" target="_blank">أكبر رسم للمحتوى (LCP)</a> عن طريق:</p>
 
   <ul class="docs-list">
-    <li>ضبط السمة (attribute) <code>fetchpriority</code> تلقائيًا على الوسم <code>&lt;img&gt;</code></li>
-<li>تحميل الصور الأخرى تحميلًا كسولًا (lazy loading) افتراضيًا</li>
+    <li>ضبط السمة <code>fetchpriority</code> تلقائيًا على الوسم <code>&lt;img&gt;</code></li>
+<li>تطبيق الـ lazy loading على الصور الأخرى افتراضيًا</li>
 <li>توليد وسم رابط preconnect تلقائيًا في رأس المستند (head)</li>
 <li>توليد السمة <code>srcset</code> تلقائيًا</li>
-<li>توليد <a href="https://developer.mozilla.org/docs/Web/HTML/Link_types/preload" target="_blank">تلميح تحميل مسبق (preload hint)</a> إذا كان التطبيق يستخدم العرض من جهة الخادم (SSR)</li>
+<li>توليد <a href="https://developer.mozilla.org/docs/Web/HTML/Link_types/preload" target="_blank">تلميح تحميل مسبق (preload hint)</a> إذا كان التطبيق يستخدم الـ SSR</li>
 
   </ul>
   <p>إلى جانب تحسين تحميل صورة LCP، يفرض <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> عددًا من أفضل الممارسات المتعلقة بالصور، مثل:</p>
@@ -30,7 +30,7 @@
   <p>إذا كنت تستخدم صورة خلفية في CSS، <a href="#how-to-migrate-your-background-image">فابدأ من هنا</a>.</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> مع أن الموجّه <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> أصبح ميزة مستقرة في الإصدار 15 من Angular، فقد نُقل إلى الإصدارات السابقة، وهو متاح أيضًا ميزةً مستقرة في الإصدارين 13.4.0 و14.3.0.</p>
+        <p><strong>ملاحظة:</strong> مع أن الـ directive <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> أصبح ميزة مستقرة (stable) في الإصدار 15 من Angular، فقد نُقل إلى الإصدارات السابقة، وهو متاح أيضًا ميزةً مستقرة في الإصدارين 13.4.0 و14.3.0.</p>
       </div>
       
   <h2 id="getting-started">
@@ -43,14 +43,14 @@
       <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="import-ngoptimizedimage-directive">
-    <a href="#import-ngoptimizedimage-directive" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استيراد الموجّه NgOptimizedImage">استيراد الموجّه <code>NgOptimizedImage</code></a>
+    <a href="#import-ngoptimizedimage-directive" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استيراد الـ directive NgOptimizedImage">استيراد الـ directive <code>NgOptimizedImage</code></a>
   </h3>
   
-      <p>استورد الموجّه <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> من <code>@angular/common</code>:</p>
+      <p>استورد الـ directive <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> من <code>@angular/common</code>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/common/NgOptimizedImage">NgOptimizedImage</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/common'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
-  </div><p>ثم أضفه إلى المصفوفة <code>imports</code> في مكوّن (component) مستقل أو في NgModule:</p>
+  </div><p>ثم أضفه إلى المصفوفة <code>imports</code> في الـ standalone component أو في NgModule:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">imports</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
@@ -76,10 +76,10 @@
       <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="enable-the-directive">
-    <a href="#enable-the-directive" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تفعيل الموجّه">تفعيل الموجّه</a>
+    <a href="#enable-the-directive" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تفعيل الـ directive">تفعيل الـ directive</a>
   </h3>
   
-      <p>لتفعيل الموجّه <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a>، استبدل السمة <code>src</code> في صورتك بالسمة <a href="api/common/NgOptimizedImage"><code>ngSrc</code></a>.</p>
+      <p>لتفعيل الـ directive <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a>، استبدل السمة <code>src</code> في صورتك بالسمة <a href="api/common/NgOptimizedImage"><code>ngSrc</code></a>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"cat.jpg"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
@@ -102,8 +102,8 @@
 
   <ul class="docs-list">
     <li>يضبط <code>fetchpriority=high</code> (اقرأ المزيد عن تلميحات الأولوية <a href="https://web.dev/priority-hints" target="_blank">هنا</a>)</li>
-<li>يضبط <code>loading=eager</code> (اقرأ المزيد عن التحميل الكسول الأصلي في المتصفح <a href="https://web.dev/browser-level-image-lazy-loading" target="_blank">هنا</a>)</li>
-<li>يولّد تلقائيًا <a href="https://developer.mozilla.org/docs/Web/HTML/Link_types/preload" target="_blank">عنصر رابط للتحميل المسبق</a> عند <a href="guide/ssr">العرض على الخادم</a>.</li>
+<li>يضبط <code>loading=eager</code> (اقرأ المزيد عن الـ lazy loading الأصلي في المتصفح <a href="https://web.dev/browser-level-image-lazy-loading" target="_blank">هنا</a>)</li>
+<li>يولّد تلقائيًا <a href="https://developer.mozilla.org/docs/Web/HTML/Link_types/preload" target="_blank">عنصر (element) رابط للتحميل المسبق</a> عند <a href="guide/ssr">الـ server-side rendering</a>.</li>
 
   </ul>
   <p>يعرض Angular تحذيرًا أثناء التطوير إذا كان عنصر LCP صورة لا تحمل السمة <code>priority</code>. قد يختلف عنصر LCP في الصفحة بناءً على عدة عوامل، منها أبعاد شاشة المستخدم، لذلك قد تحتوي الصفحة على عدة صور ينبغي تمييزها بالسمة <code>priority</code>. انظر <a href="https://web.dev/css-web-vitals/#images-and-largest-contentful-paint-lcp" target="_blank">CSS لمؤشرات Web Vitals</a> لمزيد من التفاصيل.</p>
@@ -121,11 +121,11 @@
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"cat.jpg"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> width</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"400"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> height</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"200"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
-  </div><p>في <strong>الصور المتجاوبة</strong> (وهي الصور التي نسّقتها لتكبر وتصغر بحسب نافذة العرض (viewport))، يجب أن تكون قيمتا السمتين <code>width</code> و<code>height</code> هما الحجم الأصلي لملف الصورة. ومن المهم أيضًا في الصور المتجاوبة <a href="#responsive-images">ضبط قيمة لـ <code>sizes</code>.</a></p>
+  </div><p>في <strong>الصور المتجاوبة</strong> (وهي الصور التي نسّقتها لتكبر وتصغر بحسب الـ viewport)، يجب أن تكون قيمتا السمتين <code>width</code> و<code>height</code> هما الحجم الأصلي لملف الصورة. ومن المهم أيضًا في الصور المتجاوبة <a href="#responsive-images">ضبط قيمة لـ <code>sizes</code>.</a></p>
 <p>أما <strong>الصور ثابتة الحجم</strong>، فيجب أن تعبّر السمتان <code>width</code> و<code>height</code> عن الحجم المطلوب للصورة عند عرضها. ويجب أن تطابق نسبة العرض إلى الارتفاع في هاتين السمتين دائمًا النسبة الأصلية للصورة.</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> إذا كنت لا تعرف أحجام صورك، ففكّر في استخدام «وضع التعبئة» لترث الصورة حجم الحاوية الأم، كما هو موضح أدناه.</p>
+        <p><strong>ملاحظة:</strong> إذا كنت لا تعرف أحجام صورك، ففكّر في استخدام «وضع التعبئة» لترث الصورة حجم الحاوية الأب (parent)، كما هو موضح أدناه.</p>
       </div>
       
     </li>
@@ -135,28 +135,28 @@
   <h2 id="using-fill-mode">
     <a href="#using-fill-mode" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام وضع fill">استخدام وضع <code>fill</code></a>
   </h2>
-  <p>في الحالات التي تريد فيها أن تملأ الصورة العنصر الحاوي لها، يمكنك استخدام السمة <code>fill</code>. وهذا مفيد غالبًا عندما تريد الحصول على سلوك «صورة الخلفية». وقد يفيدك أيضًا عندما لا تعرف عرض صورتك وارتفاعها بدقة، لكن لديك حاوية أم معروفة الحجم تريد أن تلائم صورتك داخلها (انظر «object-fit» أدناه).</p>
+  <p>في الحالات التي تريد فيها أن تملأ الصورة العنصر (element) الحاوي لها، يمكنك استخدام السمة <code>fill</code>. وهذا مفيد غالبًا عندما تريد الحصول على سلوك «صورة الخلفية». وقد يفيدك أيضًا عندما لا تعرف عرض صورتك وارتفاعها بدقة، لكن لديك حاوية أب (parent) معروفة الحجم تريد أن تلائم صورتك داخلها (انظر «object-fit» أدناه).</p>
 <p>عند إضافة السمة <code>fill</code> إلى صورتك، لا تحتاج إلى <code>width</code> و<code>height</code> ولا ينبغي أن تضيفهما، كما في هذا المثال:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"cat.jpg"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> fill</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
-  </div><p>يمكنك استخدام خاصية CSS <a href="https://developer.mozilla.org/docs/Web/CSS/object-fit" target="_blank">object-fit</a> لتغيير الطريقة التي تملأ بها الصورة حاويتها. إذا نسّقت صورتك باستخدام <code>object-fit: &quot;contain&quot;</code>، فستحافظ الصورة على نسبة أبعادها وتظهر مع أشرطة فارغة (letterboxing) لتلائم العنصر. وإذا ضبطت <code>object-fit: &quot;cover&quot;</code>، فسيحتفظ العنصر بنسبة أبعاده وتملؤه الصورة بالكامل، وقد يُقتطع بعض المحتوى.</p>
+  </div><p>يمكنك استخدام خاصية (property) CSS <a href="https://developer.mozilla.org/docs/Web/CSS/object-fit" target="_blank">object-fit</a> لتغيير الطريقة التي تملأ بها الصورة حاويتها. إذا نسّقت صورتك باستخدام <code>object-fit: &quot;contain&quot;</code>، فستحافظ الصورة على نسبة أبعادها وتظهر مع أشرطة فارغة (letterboxing) لتلائم العنصر. وإذا ضبطت <code>object-fit: &quot;cover&quot;</code>، فسيحتفظ العنصر بنسبة أبعاده وتملؤه الصورة بالكامل، وقد يُقتطع بعض المحتوى.</p>
 <p>شاهد أمثلة مرئية لما سبق في <a href="https://developer.mozilla.org/docs/Web/CSS/object-fit" target="_blank">توثيق object-fit على MDN.</a></p>
-<p>يمكنك أيضًا تنسيق صورتك باستخدام <a href="https://developer.mozilla.org/docs/Web/CSS/object-position" target="_blank">الخاصية (property) object-position</a> لضبط موضعها داخل العنصر الحاوي لها.</p>
+<p>يمكنك أيضًا تنسيق صورتك باستخدام <a href="https://developer.mozilla.org/docs/Web/CSS/object-position" target="_blank">الخاصية object-position</a> لضبط موضعها داخل العنصر الحاوي لها.</p>
 
       <div class="docs-alert docs-alert-important">
         <p><strong>مهم:</strong> لكي تُعرض صورة «fill» بشكل صحيح، <strong>يجب</strong> تنسيق العنصر الأب لها باستخدام <code>position: &quot;relative&quot;</code> أو <code>position: &quot;fixed&quot;</code> أو <code>position: &quot;absolute&quot;</code>.</p>
       </div>
       
   <h2 id="how-to-migrate-your-background-image">
-    <a href="#how-to-migrate-your-background-image" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كيفية ترحيل صورة الخلفية">كيفية ترحيل صورة الخلفية</a>
+    <a href="#how-to-migrate-your-background-image" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كيفية نقل صورة الخلفية">كيفية نقل صورة الخلفية</a>
   </h2>
-  <p>فيما يلي خطوات بسيطة للترحيل (migration) من <code>background-image</code> إلى <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a>. وسنشير في هذه الخطوات إلى العنصر الذي له صورة خلفية باسم «العنصر الحاوي»:</p>
+  <p>فيما يلي خطوات بسيطة للانتقال من <code>background-image</code> إلى <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a>. وسنشير في هذه الخطوات إلى العنصر (element) الذي له صورة خلفية باسم «العنصر الحاوي»:</p>
 
     <ol class="docs-ordered-list">
       <li>أزل نمط <code>background-image</code> من العنصر الحاوي.</li>
 <li>تأكد من أن العنصر الحاوي يحمل <code>position: &quot;relative&quot;</code> أو <code>position: &quot;fixed&quot;</code> أو <code>position: &quot;absolute&quot;</code>.</li>
-<li>أنشئ عنصر صورة جديدًا ابنًا للعنصر الحاوي، مستخدمًا <a href="api/common/NgOptimizedImage"><code>ngSrc</code></a> لتفعيل الموجّه <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a>.</li>
+<li>أنشئ عنصر صورة جديدًا ابنًا (child) للعنصر الحاوي، مستخدمًا <a href="api/common/NgOptimizedImage"><code>ngSrc</code></a> لتفعيل الـ directive <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a>.</li>
 <li>أعطِ ذلك العنصر السمة <code>fill</code>. لا تضف <code>height</code> و<code>width</code>.</li>
 <li>إذا كنت تعتقد أن هذه الصورة قد تكون <a href="https://web.dev/lcp/" target="_blank">عنصر LCP</a> لديك، فأضف السمة <code>priority</code> إلى عنصر الصورة.</li>
 
@@ -164,18 +164,18 @@
     <p>يمكنك ضبط طريقة ملء صورة الخلفية للحاوية كما هو موضح في قسم <a href="#using-fill-mode">استخدام وضع التعبئة</a>.</p>
 
   <h2 id="using-placeholders">
-    <a href="#using-placeholders" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام العناصر النائبة">استخدام العناصر النائبة</a>
+    <a href="#using-placeholders" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام الـ placeholders">استخدام الـ placeholders</a>
   </h2>
   
   <h3 id="automatic-placeholders">
-    <a href="#automatic-placeholders" class="docs-anchor" tabindex="-1" aria-label="رابط إلى العناصر النائبة التلقائية">العناصر النائبة التلقائية</a>
+    <a href="#automatic-placeholders" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ placeholders التلقائية">الـ placeholders التلقائية</a>
   </h3>
-  <p>يستطيع NgOptimizedImage عرض عنصر نائب (placeholder) منخفض الدقة تلقائيًا لصورتك إذا كنت تستخدم CDN أو مضيف صور يوفّر تغيير حجم الصور تلقائيًا. استفد من هذه الميزة بإضافة السمة <code>placeholder</code> إلى صورتك:</p>
+  <p>يستطيع NgOptimizedImage عرض placeholder منخفض الدقة تلقائيًا لصورتك إذا كنت تستخدم CDN أو مضيف صور يوفّر تغيير حجم الصور تلقائيًا. استفد من هذه الميزة بإضافة السمة <code>placeholder</code> إلى صورتك:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"cat.jpg"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> width</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"400"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> height</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"200"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> placeholder</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
-  </div><p>تؤدي إضافة هذه السمة إلى طلب نسخة ثانية أصغر من الصورة تلقائيًا باستخدام دالة تحميل الصور التي حددتها. وتُطبَّق هذه الصورة الصغيرة بوصفها نمط <code>background-image</code> مع تمويه CSS ريثما تُحمَّل صورتك. وإذا لم تُوفَّر دالة تحميل صور، فلا يمكن توليد صورة نائبة وسيُطلق خطأ.</p>
-<p>العرض الافتراضي للعناصر النائبة المولّدة هو 30px. يمكنك تغيير هذا الحجم بتحديد قيمة بالبكسل في المزوّد (provider) <a href="api/common/IMAGE_CONFIG"><code>IMAGE_CONFIG</code></a>، كما يظهر أدناه:</p>
+  </div><p>تؤدي إضافة هذه السمة (attribute) إلى طلب (request) نسخة ثانية أصغر من الصورة تلقائيًا باستخدام دالة تحميل الصور التي حددتها. وتُطبَّق هذه الصورة الصغيرة بوصفها نمط <code>background-image</code> مع تمويه CSS ريثما تُحمَّل صورتك. وإذا لم تُوفَّر دالة تحميل صور، فلا يمكن توليد صورة placeholder وسيُرمى خطأ.</p>
+<p>العرض الافتراضي للـ placeholders المولّدة هو 30px. يمكنك تغيير هذا الحجم بتحديد قيمة بالبكسل في الـ provider <a href="api/common/IMAGE_CONFIG"><code>IMAGE_CONFIG</code></a>، كما يظهر أدناه:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">providers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
@@ -186,21 +186,21 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span></code></pre>
-  </div><p>إذا أردت حوافَّ حادة حول عنصرك النائب المموّه، فيمكنك تغليف صورتك بعنصر <code>&lt;div&gt;</code> حاوٍ يحمل النمط <code>overflow: hidden</code>. وطالما كان حجم <code>&lt;div&gt;</code> مساويًا لحجم الصورة (مثلًا باستخدام النمط <code>width: fit-content</code>)، فستُخفى «الحواف الضبابية» للعنصر النائب.</p>
+  </div><p>إذا أردت حوافَّ حادة حول الـ placeholder المموّه، فيمكنك تغليف صورتك بعنصر <code>&lt;div&gt;</code> حاوٍ يحمل النمط <code>overflow: hidden</code>. وطالما كان حجم <code>&lt;div&gt;</code> مساويًا لحجم الصورة (مثلًا باستخدام النمط <code>width: fit-content</code>)، فستُخفى «الحواف الضبابية» للـ placeholder.</p>
 
   <h3 id="data-url-placeholders">
-    <a href="#data-url-placeholders" class="docs-anchor" tabindex="-1" aria-label="رابط إلى العناصر النائبة باستخدام Data URL">العناصر النائبة باستخدام Data URL</a>
+    <a href="#data-url-placeholders" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ placeholders باستخدام Data URL">الـ placeholders باستخدام Data URL</a>
   </h3>
-  <p>يمكنك أيضًا تحديد عنصر نائب باستخدام <a href="https://developer.mozilla.org/docs/Web/HTTP/Basics_of_HTTP/Data_URLs" target="_blank">data URL</a> بترميز base64 دون دالة تحميل صور. صياغة data url هي <code>data:image/[imagetype];[data]</code>، حيث <code>[imagetype]</code> هو تنسيق الصورة، مثل <code>png</code>، و<code>[data]</code> هو ترميز base64 للصورة. ويمكن إجراء هذا الترميز باستخدام سطر الأوامر أو JavaScript. للاطلاع على أوامر محددة، انظر <a href="https://developer.mozilla.org/docs/Web/HTTP/Basics_of_HTTP/Data_URLs#encoding_data_into_base64_format" target="_blank">توثيق MDN</a>. يظهر أدناه مثال على عنصر نائب من نوع data URL ببيانات مقتطعة:</p>
+  <p>يمكنك أيضًا تحديد placeholder باستخدام <a href="https://developer.mozilla.org/docs/Web/HTTP/Basics_of_HTTP/Data_URLs" target="_blank">data URL</a> بترميز base64 دون دالة تحميل صور. صيغة data url هي <code>data:image/[imagetype];[data]</code>، حيث <code>[imagetype]</code> هو تنسيق الصورة، مثل <code>png</code>، و<code>[data]</code> هو ترميز base64 للصورة. ويمكن إجراء هذا الترميز باستخدام سطر الأوامر أو JavaScript. للاطلاع على أوامر محددة، انظر <a href="https://developer.mozilla.org/docs/Web/HTTP/Basics_of_HTTP/Data_URLs#encoding_data_into_base64_format" target="_blank">توثيق MDN</a>. يظهر أدناه مثال على placeholder من نوع data URL ببيانات مقتطعة:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"cat.jpg"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> width</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"400"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> height</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"200"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> placeholder</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"data:image/png;base64,iVBORw0K..."</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
-  </div><p>لكنّ عناوين data URL الكبيرة تزيد حجم حزم (bundles) تطبيق Angular وتبطئ تحميل الصفحة. إذا تعذّر عليك استخدام دالة تحميل صور، فيوصي فريق Angular بإبقاء صور base64 النائبة أصغر من 4KB واستخدامها حصرًا مع الصور المهمة. وإلى جانب تصغير أبعاد العنصر النائب، فكّر في تغيير تنسيقات الصور أو المعاملات المستخدمة عند حفظها. ففي الدقة المنخفضة جدًا، قد يكون لهذه المعاملات أثر كبير في حجم الملف.</p>
+  </div><p>لكنّ عناوين data URL الكبيرة تزيد حجم الـ bundles الخاصة بتطبيق Angular وتبطئ تحميل الصفحة. إذا تعذّر عليك استخدام دالة تحميل صور، فيوصي فريق Angular بإبقاء صور الـ placeholder بترميز base64 أصغر من 4KB واستخدامها حصرًا مع الصور المهمة. وإلى جانب تصغير أبعاد الـ placeholder، فكّر في تغيير تنسيقات الصور أو المعاملات (parameter) المستخدمة عند حفظها. ففي الدقة المنخفضة جدًا، قد يكون لهذه المعاملات أثر كبير في حجم الملف.</p>
 
   <h3 id="non-blurred-placeholders">
-    <a href="#non-blurred-placeholders" class="docs-anchor" tabindex="-1" aria-label="رابط إلى العناصر النائبة غير المموّهة">العناصر النائبة غير المموّهة</a>
+    <a href="#non-blurred-placeholders" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ placeholders غير المموّهة">الـ placeholders غير المموّهة</a>
   </h3>
-  <p>يطبّق NgOptimizedImage افتراضيًا تأثير تمويه CSS على العناصر النائبة للصور. لعرض عنصر نائب دون تمويه، مرّر الوسيط <code>placeholderConfig</code> بكائن يتضمن الخاصية <code>blur</code> مضبوطة على false. على سبيل المثال:</p>
+  <p>يطبّق NgOptimizedImage افتراضيًا تأثير تمويه CSS على الـ placeholders الخاصة بالصور. لعرض placeholder دون تمويه، مرّر الوسيط <code>placeholderConfig</code> بكائن (object) يتضمن الخاصية <code>blur</code> مضبوطة على false. على سبيل المثال:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"cat.jpg"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> width</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"400"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> height</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"200"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> placeholder</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [placeholderConfig]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"{blur: false}"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
@@ -210,7 +210,7 @@
   </h2>
   <p>بحسب تنسيق الصورة، قد تؤدي إضافة السمتين <code>width</code> و<code>height</code> إلى عرض الصورة بشكل مختلف. ويحذّرك <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> إذا أدى تنسيق صورتك إلى عرضها بنسبة أبعاد مشوهة.</p>
 <p>يمكنك عادةً إصلاح ذلك بإضافة <code>height: auto</code> أو <code>width: auto</code> إلى أنماط صورتك. لمزيد من المعلومات، انظر <a href="https://web.dev/patterns/web-vitals-patterns/images/img-tag" target="_blank">مقالة web.dev عن الوسم <code>&lt;img&gt;</code></a>.</p>
-<p>إذا كانت السمتان <code>width</code> و<code>height</code> على الصورة تمنعانك من ضبط حجمها بالطريقة التي تريدها باستخدام CSS، ففكّر في استخدام وضع <code>fill</code> بدلًا من ذلك، ونسّق العنصر الأب للصورة.</p>
+<p>إذا كانت السمتان <code>width</code> و<code>height</code> على الصورة تمنعانك من ضبط حجمها بالطريقة التي تريدها باستخدام CSS، ففكّر في استخدام وضع <code>fill</code> بدلًا من ذلك، ونسّق العنصر (element) الأب (parent) للصورة.</p>
 
   <h2 id="performance-features">
     <a href="#performance-features" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ميزات الأداء">ميزات الأداء</a>
@@ -221,11 +221,11 @@
     <a href="#add-resource-hints" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة تلميحات الموارد">إضافة تلميحات الموارد</a>
   </h3>
   <p>يضمن <a href="https://web.dev/preconnect-and-dns-prefetch" target="_blank">تلميح المورد <code>preconnect</code></a> الخاص بمصدر صورك تحميل صورة LCP بأسرع ما يمكن.</p>
-<p>تُولَّد روابط preconnect تلقائيًا للنطاقات المقدَّمة وسيطًا إلى <a href="#optional-set-up-a-loader">دالة التحميل</a>. وإذا تعذّر التعرف تلقائيًا على مصدر الصورة، ولم يُكتشف رابط preconnect لصورة LCP، فسيحذّرك <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> أثناء التطوير. وفي هذه الحالة، ينبغي أن تضيف تلميح المورد يدويًا إلى <code>index.html</code>. أضف داخل <code>&lt;head&gt;</code> في المستند وسم <code>link</code> يحمل <code>rel=&quot;preconnect&quot;</code>، كما يظهر أدناه:</p>
+<p>تُولَّد روابط preconnect تلقائيًا للنطاقات المقدَّمة وسيطًا (argument) إلى <a href="#optional-set-up-a-loader">دالة التحميل</a>. وإذا تعذّر التعرف تلقائيًا على مصدر الصورة، ولم يُكتشف رابط preconnect لصورة LCP، فسيحذّرك <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> أثناء التطوير. وفي هذه الحالة، ينبغي أن تضيف تلميح المورد يدويًا إلى <code>index.html</code>. أضف داخل <code>&lt;head&gt;</code> في المستند وسم <code>link</code> يحمل <code>rel=&quot;preconnect&quot;</code>، كما يظهر أدناه:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">link</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> rel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"preconnect"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> href</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"https://my.cdn.origin"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
-  </div><p>لتعطيل تحذيرات preconnect، احقن (inject) الرمز <a href="api/common/PRECONNECT_CHECK_BLOCKLIST"><code>PRECONNECT_CHECK_BLOCKLIST</code></a>:</p>
+  </div><p>لتعطيل تحذيرات preconnect، احقن الـ token <a href="api/common/PRECONNECT_CHECK_BLOCKLIST"><code>PRECONNECT_CHECK_BLOCKLIST</code></a>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">providers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
@@ -236,7 +236,7 @@
   <h3 id="request-images-at-the-correct-size-with-automatic-srcset">
     <a href="#request-images-at-the-correct-size-with-automatic-srcset" class="docs-anchor" tabindex="-1" aria-label="رابط إلى طلب الصور بالحجم الصحيح باستخدام srcset التلقائي">طلب الصور بالحجم الصحيح باستخدام <code>srcset</code> التلقائي</a>
   </h3>
-  <p>يضمن تعريف <a href="https://developer.mozilla.org/docs/Web/API/HTMLImageElement/srcset" target="_blank">السمة <code>srcset</code></a> أن يطلب المتصفح صورة بالحجم المناسب لنافذة العرض لدى المستخدم، فلا يضيع الوقت في تنزيل صورة كبيرة أكثر من اللازم. ويولّد <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> سمة <code>srcset</code> مناسبة للصورة، بناءً على وجود <a href="https://developer.mozilla.org/docs/Web/API/HTMLImageElement/sizes" target="_blank">السمة <code>sizes</code></a> على وسم الصورة وقيمتها.</p>
+  <p>يضمن تعريف <a href="https://developer.mozilla.org/docs/Web/API/HTMLImageElement/srcset" target="_blank">السمة <code>srcset</code></a> أن يطلب المتصفح صورة بالحجم المناسب للـ viewport لدى المستخدم، فلا يضيع الوقت في تنزيل صورة كبيرة أكثر من اللازم. ويولّد <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> سمة <code>srcset</code> مناسبة للصورة، بناءً على وجود <a href="https://developer.mozilla.org/docs/Web/API/HTMLImageElement/sizes" target="_blank">السمة <code>sizes</code></a> على وسم الصورة وقيمتها.</p>
 
   <h4 id="fixed-size-images">
     <a href="#fixed-size-images" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الصور ثابتة الحجم">الصور ثابتة الحجم</a>
@@ -250,13 +250,13 @@
   <h4 id="responsive-images">
     <a href="#responsive-images" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الصور المتجاوبة">الصور المتجاوبة</a>
   </h4>
-  <p>إذا كان ينبغي أن تكون صورتك متجاوبة (أي تكبر وتصغر بحسب حجم نافذة العرض)، فستحتاج إلى تعريف <a href="https://developer.mozilla.org/docs/Web/API/HTMLImageElement/sizes" target="_blank">السمة <code>sizes</code></a> لتوليد <code>srcset</code>.</p>
-<p>إذا لم يسبق لك استخدام <code>sizes</code>، فمن المناسب أن تبدأ بضبطها استنادًا إلى عرض نافذة العرض. على سبيل المثال، إذا كانت CSS لديك تجعل الصورة تملأ 100% من عرض نافذة العرض، فاضبط <code>sizes</code> على <code>100vw</code>، وسيختار المتصفح من <code>srcset</code> الصورة الأقرب إلى عرض نافذة العرض (بعد مراعاة كثافة البكسل). وإذا كان من المرجح أن تشغل صورتك نصف الشاشة فقط (مثلًا: في شريط جانبي)، فاضبط <code>sizes</code> على <code>50vw</code> لضمان أن يختار المتصفح صورة أصغر. وهكذا.</p>
+  <p>إذا كان ينبغي أن تكون صورتك متجاوبة (أي تكبر وتصغر بحسب حجم الـ viewport)، فستحتاج إلى تعريف <a href="https://developer.mozilla.org/docs/Web/API/HTMLImageElement/sizes" target="_blank">السمة <code>sizes</code></a> لتوليد <code>srcset</code>.</p>
+<p>إذا لم يسبق لك استخدام <code>sizes</code>، فمن المناسب أن تبدأ بضبطها استنادًا إلى عرض الـ viewport. على سبيل المثال، إذا كانت CSS لديك تجعل الصورة تملأ 100% من عرض الـ viewport، فاضبط <code>sizes</code> على <code>100vw</code>، وسيختار المتصفح من <code>srcset</code> الصورة الأقرب إلى عرض الـ viewport (بعد مراعاة كثافة البكسل). وإذا كان من المرجح أن تشغل صورتك نصف الشاشة فقط (مثلًا: في شريط جانبي)، فاضبط <code>sizes</code> على <code>50vw</code> لضمان أن يختار المتصفح صورة أصغر. وهكذا.</p>
 <p>إذا وجدت أن ما سبق لا يغطي سلوك الصورة الذي تريده، فانظر توثيق <a href="#advanced-sizes-values">قيم sizes المتقدمة</a>.</p>
-<p>لاحظ أنه في الصور المحمّلة تحميلًا كسولًا، يضيف <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> تلقائيًا <code>&quot;auto&quot;</code> إلى بداية قيمة <code>sizes</code> التي قدمتها. وهذا تحسين يزيد دقة اختيار srcset في المتصفحات التي تدعم <code>sizes=&quot;auto&quot;</code>، وتتجاهله المتصفحات التي لا تدعمه. أما الصور التي لا تُحمَّل تحميلًا كسولًا، مثل الصور ذات <code>priority</code>، فتحتفظ بقيمة <code>sizes</code> كما قدمتها.</p>
+<p>لاحظ أنه في الصور التي تُحمَّل بأسلوب lazy، يضيف <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> تلقائيًا <code>&quot;auto&quot;</code> إلى بداية قيمة <code>sizes</code> التي قدمتها. وهذا تحسين يزيد دقة اختيار srcset في المتصفحات التي تدعم <code>sizes=&quot;auto&quot;</code>، وتتجاهله المتصفحات التي لا تدعمه. أما الصور التي لا تُحمَّل بأسلوب lazy، مثل الصور ذات <code>priority</code>، فتحتفظ بقيمة <code>sizes</code> كما قدمتها.</p>
 <p>نقاط التوقف المتجاوبة الافتراضية هي:</p>
 <p><code>[16, 32, 48, 64, 96, 128, 256, 384, 640, 750, 828, 1080, 1200, 1920, 2048, 3840]</code></p>
-<p>إذا أردت تخصيص نقاط التوقف هذه، فيمكنك ذلك باستخدام المزوّد <a href="api/common/IMAGE_CONFIG"><code>IMAGE_CONFIG</code></a>:</p>
+<p>إذا أردت تخصيص نقاط التوقف هذه، فيمكنك ذلك باستخدام الـ provider <a href="api/common/IMAGE_CONFIG"><code>IMAGE_CONFIG</code></a>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">providers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
@@ -271,7 +271,7 @@
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"hero.jpg"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ngSrcset</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"100w, 200w, 300w"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
-  </div><p>إذا كانت السمة <code>ngSrcset</code> موجودة، فإن <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> يولّد <code>srcset</code> ويضبطها بناءً على الأحجام المضمّنة. لا تضمّن أسماء ملفات الصور في <code>ngSrcset</code>، فالموجّه يستنتج هذه المعلومة من <a href="api/common/NgOptimizedImage"><code>ngSrc</code></a>. ويدعم الموجّه واصفات العرض (مثل <code>100w</code>) وواصفات الكثافة (مثل <code>1x</code>).</p>
+  </div><p>إذا كانت السمة <code>ngSrcset</code> موجودة، فإن <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> يولّد <code>srcset</code> ويضبطها بناءً على الأحجام المضمّنة. لا تضمّن أسماء ملفات الصور في <code>ngSrcset</code>، فالـ directive يستنتج هذه المعلومة من <a href="api/common/NgOptimizedImage"><code>ngSrc</code></a>. ويدعم الـ directive واصفات العرض (مثل <code>100w</code>) وواصفات الكثافة (مثل <code>1x</code>).</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"hero.jpg"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ngSrcset</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"100w, 200w, 300w"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> sizes</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"50vw"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
@@ -283,7 +283,7 @@
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"about.jpg"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> disableOptimizedSrcset</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
-  </div><p>يمكنك أيضًا الجمع بين <code>disableOptimizedSrcset</code> وربط (binding) <code>[srcset]</code> معرَّف مسبقًا، كأن تُرجع الواجهة الخلفية لديك عناوين URL للصور موقّعة مسبقًا. يمرّر <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> قيمة <code>[srcset]</code> كما هي إلى العنصر <code>&lt;img&gt;</code>، ويستخدمها في <code>imagesrcset</code> ضمن وسوم <code>&lt;link&gt;</code> للتحميل المسبق من جهة الخادم للصور ذات <code>priority</code>:</p>
+  </div><p>يمكنك أيضًا الجمع بين <code>disableOptimizedSrcset</code> والـ binding <code>[srcset]</code> المعرَّف مسبقًا، كأن يُرجع الـ backend لديك عناوين URL للصور موقّعة مسبقًا. يمرّر <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> قيمة <code>[srcset]</code> كما هي إلى العنصر <code>&lt;img&gt;</code>، ويستخدمها في <code>imagesrcset</code> ضمن وسوم <code>&lt;link&gt;</code> للتحميل المسبق من جهة الخادم (server) للصور ذات <code>priority</code>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span></span>
@@ -296,9 +296,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/&gt;</span></span></code></pre>
   </div>
   <h3 id="disabling-image-lazy-loading">
-    <a href="#disabling-image-lazy-loading" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعطيل التحميل الكسول للصور">تعطيل التحميل الكسول للصور</a>
+    <a href="#disabling-image-lazy-loading" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعطيل الـ lazy loading للصور">تعطيل الـ lazy loading للصور</a>
   </h3>
-  <p>يضبط <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> افتراضيًا <code>loading=lazy</code> لجميع الصور غير المميزة بالسمة <code>priority</code>. يمكنك تعطيل هذا السلوك للصور التي ليست ذات أولوية بضبط السمة <code>loading</code>. وتقبل هذه السمة القيم: <code>eager</code> و<code>auto</code> و<code>lazy</code>. <a href="https://developer.mozilla.org/docs/Web/API/HTMLImageElement/loading#value" target="_blank">انظر توثيق سمة <code>loading</code> القياسية للصور للتفاصيل</a>.</p>
+  <p>يضبط <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> افتراضيًا <code>loading=lazy</code> لجميع الصور غير المميزة بالسمة <code>priority</code>. يمكنك تعطيل هذا السلوك للصور التي ليست ذات أولوية بضبط السمة <code>loading</code>. وتقبل هذه السمة (attribute) القيم: <code>eager</code> و<code>auto</code> و<code>lazy</code>. <a href="https://developer.mozilla.org/docs/Web/API/HTMLImageElement/loading#value" target="_blank">انظر توثيق سمة <code>loading</code> القياسية للصور للتفاصيل</a>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"cat.jpg"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> width</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"400"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> height</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"200"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> loading</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"eager"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
@@ -307,7 +307,7 @@
     <a href="#controlling-image-decoding" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحكم في فك ترميز الصور">التحكم في فك ترميز الصور</a>
   </h3>
   <p>يضبط <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> افتراضيًا <code>decoding=&quot;auto&quot;</code> لجميع الصور. وهذا يتيح للمتصفح تحديد الوقت الأمثل لفك ترميز الصورة بعد جلبها. وعندما تُميَّز الصورة بالسمة <code>priority</code>، يضبط Angular تلقائيًا <code>decoding=&quot;sync&quot;</code> لضمان فك ترميز الصورة ورسمها في أبكر وقت ممكن، ما يساعد على تحسين أداء <strong>أكبر رسم للمحتوى (LCP)</strong>.</p>
-<p>يمكنك تجاوز (override) القيمة الافتراضية <code>auto</code> للصور التي ليست ذات أولوية بضبط السمة <code>decoding</code> صراحةً. أما الصور ذات الأولوية فتستخدم <code>decoding=&quot;sync&quot;</code> دائمًا.<br><a href="https://developer.mozilla.org/docs/Web/HTML/Element/img#decoding" target="_blank">انظر توثيق سمة <code>decoding</code> القياسية للصور للتفاصيل</a>.</p>
+<p>يمكنك تجاوز القيمة الافتراضية <code>auto</code> للصور التي ليست ذات أولوية بضبط السمة <code>decoding</code> صراحةً. أما الصور ذات الأولوية فتستخدم <code>decoding=&quot;sync&quot;</code> دائمًا.<br><a href="https://developer.mozilla.org/docs/Web/HTML/Element/img#decoding" target="_blank">انظر توثيق سمة <code>decoding</code> القياسية للصور للتفاصيل</a>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- Default: decoding is 'auto' --&gt;</span></span>
@@ -333,7 +333,7 @@
   <h3 id="advanced-sizes-values">
     <a href="#advanced-sizes-values" class="docs-anchor" tabindex="-1" aria-label="رابط إلى قيم 'sizes' المتقدمة">قيم 'sizes' المتقدمة</a>
   </h3>
-  <p>قد ترغب في عرض الصور بقيم عرض متفاوتة على الشاشات المختلفة الأحجام. ومن الأمثلة الشائعة على هذا النمط تخطيط قائم على شبكة أو أعمدة يعرض عمودًا واحدًا على الأجهزة المحمولة، وعمودين على الأجهزة الأكبر. يمكنك التعبير عن هذا السلوك في السمة <code>sizes</code> باستخدام صياغة «استعلام الوسائط» (media query)، على النحو التالي:</p>
+  <p>قد ترغب في عرض الصور بقيم عرض متفاوتة على الشاشات المختلفة الأحجام. ومن الأمثلة الشائعة على هذا النمط تخطيط قائم على شبكة أو أعمدة يعرض عمودًا واحدًا على الأجهزة المحمولة، وعمودين على الأجهزة الأكبر. يمكنك التعبير عن هذا السلوك في السمة <code>sizes</code> باستخدام صياغة (syntax) «استعلام الوسائط» (media query)، على النحو التالي:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"cat.jpg"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> width</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"400"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> height</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"200"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> sizes</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"(max-width: 768px) 100vw, 50vw"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
@@ -343,7 +343,7 @@
   <h2 id="configuring-an-image-loader-for-ngoptimizedimage">
     <a href="#configuring-an-image-loader-for-ngoptimizedimage" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعداد دالة تحميل الصور لـ NgOptimizedImage">إعداد دالة تحميل الصور لـ <code>NgOptimizedImage</code></a>
   </h2>
-  <p>«دالة التحميل» (loader) دالة تولّد <a href="https://web.dev/image-cdns/#how-image-cdns-use-urls-to-indicate-optimization-options" target="_blank">عنوان URL لتحويل الصورة</a> لملف صورة معين. وعند الاقتضاء، يضبط <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> تحويلات الحجم والتنسيق وجودة الصورة.</p>
+  <p>«دالة التحميل» (loader) دالة (function) تولّد <a href="https://web.dev/image-cdns/#how-image-cdns-use-urls-to-indicate-optimization-options" target="_blank">عنوان URL لتحويل الصورة</a> لملف صورة معين. وعند الاقتضاء، يضبط <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> تحويلات الحجم والتنسيق وجودة الصورة.</p>
 <p>يوفّر <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> دالة تحميل عامة لا تطبّق أي تحويلات، ودوال تحميل لخدمات صور مختلفة من أطراف ثالثة. ويدعم أيضًا كتابة دالة تحميل مخصصة خاصة بك.</p>
 
   <div class="docs-table docs-scroll-track-transparent">
@@ -362,7 +362,7 @@
 </tr>
 <tr>
 <td align="left">دوال التحميل لخدمات صور الأطراف الثالثة</td>
-<td align="left">يتبع عنوان URL الذي ترجعه دوال التحميل لخدمات صور الأطراف الثالثة أعراف واجهة البرمجة التي تستخدمها خدمة الصور المعنية.</td>
+<td align="left">يتبع عنوان URL الذي ترجعه دوال التحميل لخدمات صور الأطراف الثالثة أعراف الـ API التي تستخدمها خدمة الصور المعنية.</td>
 </tr>
 <tr>
 <td align="left">دوال التحميل المخصصة</td>
@@ -379,7 +379,7 @@
       <thead>
         <tr>
 <th align="left">خدمة الصور</th>
-<th align="left">واجهة Angular البرمجية</th>
+<th align="left">الـ API في Angular</th>
 <th align="left">التوثيق</th>
 </tr>
 
@@ -419,13 +419,13 @@
   <h3 id="built-in-loaders">
     <a href="#built-in-loaders" class="docs-anchor" tabindex="-1" aria-label="رابط إلى دوال التحميل المدمجة">دوال التحميل المدمجة</a>
   </h3>
-  <p>لاستخدام دالة تحميل موجودة لإحدى <strong>خدمات صور الأطراف الثالثة</strong>، أضف دالة إنشاء المزوّد الخاصة بالخدمة التي اخترتها إلى المصفوفة <code>providers</code>. في المثال أدناه، تُستخدم دالة تحميل Imgix:</p>
+  <p>لاستخدام دالة تحميل موجودة لإحدى <strong>خدمات صور الأطراف الثالثة</strong>، أضف الـ provider factory الخاص بالخدمة التي اخترتها إلى المصفوفة <code>providers</code>. في المثال أدناه، تُستخدم دالة تحميل Imgix:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">providers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/provideImgixLoader">provideImgixLoader</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'https://my.base.url/'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span></code></pre>
-  </div><p>ينبغي تمرير عنوان URL الأساسي لملفات صورك وسيطًا إلى دالة إنشاء المزوّد. وفي معظم المواقع، ينبغي أن يطابق هذا العنوان أحد الأنماط التالية:</p>
+  </div><p>ينبغي تمرير عنوان URL الأساسي لملفات صورك وسيطًا (argument) إلى الـ provider factory. وفي معظم المواقع، ينبغي أن يطابق هذا العنوان أحد الأنماط التالية:</p>
 
   <ul class="docs-list">
     <li><a href="https://yoursite.yourcdn.com" target="_blank">https://yoursite.yourcdn.com</a></li>
@@ -433,12 +433,12 @@
 <li><a href="https://subdomain.yourcdn.com/yoursite" target="_blank">https://subdomain.yourcdn.com/yoursite</a></li>
 
   </ul>
-  <p>يمكنك معرفة المزيد عن بنية عنوان URL الأساسي في توثيق مزوّد CDN المعني.</p>
+  <p>يمكنك معرفة المزيد عن بنية عنوان URL الأساسي في توثيق الشركة التي تقدّم خدمة CDN المعنية.</p>
 
   <h3 id="custom-loaders">
     <a href="#custom-loaders" class="docs-anchor" tabindex="-1" aria-label="رابط إلى دوال التحميل المخصصة">دوال التحميل المخصصة</a>
   </h3>
-  <p>لاستخدام <strong>دالة تحميل مخصصة</strong>، قدّم دالة التحميل قيمةً لرمز حقن التبعيات (DI) <a href="api/common/IMAGE_LOADER"><code>IMAGE_LOADER</code></a>. في المثال أدناه، ترجع دالة التحميل المخصصة عنوان URL يبدأ بـ <code>https://example.com</code> ويتضمن <code>src</code> و<code>width</code> و<code>height</code> بوصفها معاملات URL.</p>
+  <p>لاستخدام <strong>دالة تحميل مخصصة</strong>، قدّم دالة (function) التحميل قيمةً للـ DI token <a href="api/common/IMAGE_LOADER"><code>IMAGE_LOADER</code></a>. في المثال أدناه، ترجع دالة التحميل المخصصة عنوان URL يبدأ بـ <code>https://example.com</code> ويتضمن <code>src</code> و<code>width</code> و<code>height</code> بوصفها معاملات (parameter) URL.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">providers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
@@ -449,28 +449,28 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span></code></pre>
-  </div><p>تأخذ دالة التحميل للموجّه <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> كائنًا من النوع <a href="api/common/ImageLoaderConfig"><code>ImageLoaderConfig</code></a> (من <code>@angular/common</code>) وسيطًا لها، وترجع عنوان URL المطلق لملف الصورة. ويحتوي الكائن <a href="api/common/ImageLoaderConfig"><code>ImageLoaderConfig</code></a> على الخاصية <code>src</code>، والخصائص الاختيارية <code>width</code> و<code>height</code> و<code>loaderParams</code>.</p>
+  </div><p>تأخذ دالة التحميل الخاصة بالـ directive <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a> كائنًا (object) من النوع <a href="api/common/ImageLoaderConfig"><code>ImageLoaderConfig</code></a> (من <code>@angular/common</code>) وسيطًا (argument) لها، وترجع عنوان URL المطلق لملف الصورة. ويحتوي الكائن <a href="api/common/ImageLoaderConfig"><code>ImageLoaderConfig</code></a> على الخاصية <code>src</code>، والخصائص (property) الاختيارية <code>width</code> و<code>height</code> و<code>loaderParams</code>.</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> مع أن الخاصية <code>width</code> قد لا تكون موجودة دائمًا، فإنه يجب على دالة التحميل المخصصة استخدامها لدعم طلب الصور بقيم عرض مختلفة، كي تعمل <code>ngSrcset</code> بشكل صحيح.</p>
+        <p><strong>ملاحظة:</strong> مع أن الخاصية <code>width</code> قد لا تكون موجودة دائمًا، فإنه يجب على دالة التحميل المخصصة استخدامها لدعم طلب (request) الصور بقيم عرض مختلفة، كي تعمل <code>ngSrcset</code> بشكل صحيح.</p>
       </div>
       
   <h3 id="the-loaderparams-property">
     <a href="#the-loaderparams-property" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الخاصية loaderParams">الخاصية <code>loaderParams</code></a>
   </h3>
-  <p>هناك سمة إضافية يدعمها الموجّه <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a>، تُسمى <code>loaderParams</code>، وقد صُممت خصيصًا لدعم استخدام دوال التحميل المخصصة. تقبل السمة <code>loaderParams</code> قيمةً عبارة عن كائن بأي خصائص، ولا تفعل شيئًا بمفردها. وتُضاف البيانات في <code>loaderParams</code> إلى الكائن <a href="api/common/ImageLoaderConfig"><code>ImageLoaderConfig</code></a> الممرَّر إلى دالة التحميل المخصصة، ويمكن استخدامها للتحكم في سلوك دالة التحميل.</p>
+  <p>هناك سمة (attribute) إضافية يدعمها الـ directive <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a>، تُسمى <code>loaderParams</code>، وقد صُممت خصيصًا لدعم استخدام دوال التحميل المخصصة. تقبل السمة <code>loaderParams</code> قيمةً عبارة عن كائن (object) بأي خصائص (property)، ولا تفعل شيئًا بمفردها. وتُضاف البيانات في <code>loaderParams</code> إلى الكائن <a href="api/common/ImageLoaderConfig"><code>ImageLoaderConfig</code></a> الممرَّر إلى دالة التحميل المخصصة، ويمكن استخدامها للتحكم في سلوك دالة التحميل.</p>
 <p>من الاستخدامات الشائعة لـ <code>loaderParams</code> التحكم في الميزات المتقدمة لـ CDN الصور.</p>
 
   <h3 id="using-the-transform-property-with-built-in-loaders">
     <a href="#using-the-transform-property-with-built-in-loaders" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام الخاصية transform مع دوال التحميل المدمجة">استخدام الخاصية <code>transform</code> مع دوال التحميل المدمجة</a>
   </h3>
-  <p>تدعم دوال التحميل المدمجة لكل من Cloudinary وCloudflare وImageKit وImgix خاصية خاصة اسمها <code>transform</code> ضمن <code>loaderParams</code>. وتتيح لك هذه الخاصية تطبيق تحويلات مخصصة على الصور يوفرها CDN الذي تستخدمه.</p>
+  <p>تدعم دوال التحميل المدمجة لكل من Cloudinary وCloudflare وImageKit وImgix خاصية (property) خاصة اسمها <code>transform</code> ضمن <code>loaderParams</code>. وتتيح لك هذه الخاصية تطبيق تحويلات مخصصة على الصور يوفرها CDN الذي تستخدمه.</p>
 <p>تقبل الخاصية <code>transform</code> صيغتين:</p>
 
   <h4 id="string-format">
-    <a href="#string-format" class="docs-anchor" tabindex="-1" aria-label="رابط إلى صياغة السلسلة النصية">صياغة السلسلة النصية</a>
+    <a href="#string-format" class="docs-anchor" tabindex="-1" aria-label="رابط إلى صيغة السلسلة النصية">صيغة السلسلة النصية</a>
   </h4>
-  <p>قدّم التحويلات في سلسلة نصية مفصولة بفواصل باستخدام صياغة التحويل الخاصة بـ CDN لديك:</p>
+  <p>قدّم التحويلات في سلسلة نصية (string) مفصولة بفواصل باستخدام صياغة (syntax) التحويل الخاصة بـ CDN لديك:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span></span>
@@ -481,9 +481,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/&gt;</span></span></code></pre>
   </div>
   <h4 id="object-format">
-    <a href="#object-format" class="docs-anchor" tabindex="-1" aria-label="رابط إلى صياغة الكائن">صياغة الكائن</a>
+    <a href="#object-format" class="docs-anchor" tabindex="-1" aria-label="رابط إلى صيغة الكائن">صيغة الكائن</a>
   </h4>
-  <p>قدّم التحويلات في صورة كائن من أزواج المفتاح والقيمة.</p>
+  <p>قدّم التحويلات في صورة كائن (object) من أزواج المفتاح والقيمة.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span></span>
@@ -494,13 +494,13 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/&gt;</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> دالة تحميل Netlify لا تدعم الخاصية <code>transform</code>، لأن CDN الصور الخاص بـ Netlify لا يوفر معاملات تحويل مخصصة.</p>
+        <p><strong>ملاحظة:</strong> دالة تحميل Netlify لا تدعم الخاصية <code>transform</code>، لأن CDN الصور الخاص بـ Netlify لا يوفر معاملات (parameter) تحويل مخصصة.</p>
       </div>
       
   <h3 id="example-custom-loader">
     <a href="#example-custom-loader" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مثال على دالة تحميل مخصصة">مثال على دالة تحميل مخصصة</a>
   </h3>
-  <p>فيما يلي مثال على دالة تحميل مخصصة. تدمج هذه الدالة <code>src</code> و<code>width</code> و<code>height</code>، وتستخدم <code>loaderParams</code> للتحكم في ميزة مخصصة في CDN للزوايا المستديرة:</p>
+  <p>فيما يلي مثال على دالة (function) تحميل مخصصة. تدمج هذه الدالة <code>src</code> و<code>width</code> و<code>height</code>، وتستخدم <code>loaderParams</code> للتحكم في ميزة مخصصة في CDN للزوايا المستديرة:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> myCustomLoader</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">config</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/ImageLoaderConfig">ImageLoaderConfig</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -517,7 +517,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> url </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">+</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> queryParams.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">join</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'&amp;'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
-  </div><p>لاحظ أننا في المثال أعلاه ابتكرنا اسم الخاصية 'roundedCorners' للتحكم في ميزة من ميزات دالة التحميل المخصصة. ويمكننا بعد ذلك استخدام هذه الميزة عند إنشاء صورة، على النحو التالي:</p>
+  </div><p>لاحظ أننا في المثال أعلاه ابتكرنا اسم الخاصية (property) 'roundedCorners' للتحكم في ميزة من ميزات دالة التحميل المخصصة. ويمكننا بعد ذلك استخدام هذه الميزة عند إنشاء صورة، على النحو التالي:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/NgOptimizedImage">ngSrc</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"profile.jpg"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> width</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"300"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> height</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"300"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [loaderParams]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"{roundedCorners: true}"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
@@ -529,8 +529,8 @@
   <h3 id="does-ngoptimizedimage-support-the-background-image-css-property">
     <a href="#does-ngoptimizedimage-support-the-background-image-css-property" class="docs-anchor" tabindex="-1" aria-label="رابط إلى هل يدعم NgOptimizedImage خاصية CSS background-image؟">هل يدعم NgOptimizedImage خاصية CSS <code>background-image</code>؟</a>
   </h3>
-  <p>لا يدعم NgOptimizedImage خاصية CSS <code>background-image</code> مباشرةً، لكنه مصمم لاستيعاب حالة استخدام صورةٍ خلفيةً لعنصر آخر بسهولة.</p>
-<p>للاطلاع على خطوات الترحيل من <code>background-image</code> إلى <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a>، انظر قسم <a href="#how-to-migrate-your-background-image">كيفية ترحيل صورة الخلفية</a> أعلاه.</p>
+  <p>لا يدعم NgOptimizedImage خاصية (property) CSS <code>background-image</code> مباشرةً، لكنه مصمم لاستيعاب حالة استخدام صورةٍ خلفيةً لعنصر (element) آخر بسهولة.</p>
+<p>للاطلاع على خطوات الـ migration من <code>background-image</code> إلى <a href="api/common/NgOptimizedImage"><code>NgOptimizedImage</code></a>، انظر قسم <a href="#how-to-migrate-your-background-image">كيفية نقل صورة الخلفية</a> أعلاه.</p>
 
   <h3 id="why-cant-i-use-src-with-ngoptimizedimage">
     <a href="#why-cant-i-use-src-with-ngoptimizedimage" class="docs-anchor" tabindex="-1" aria-label="رابط إلى لماذا لا يمكنني استخدام src مع NgOptimizedImage؟">لماذا لا يمكنني استخدام <code>src</code> مع <code>NgOptimizedImage</code>؟</a>
@@ -540,24 +540,24 @@
   <h3 id="why-is-a-preconnect-element-not-being-generated-for-my-image-domain">
     <a href="#why-is-a-preconnect-element-not-being-generated-for-my-image-domain" class="docs-anchor" tabindex="-1" aria-label="رابط إلى لماذا لا يُولَّد عنصر preconnect لنطاق صوري؟">لماذا لا يُولَّد عنصر preconnect لنطاق صوري؟</a>
   </h3>
-  <p>يُولَّد preconnect بناءً على التحليل الثابت لتطبيقك. وهذا يعني أنه يجب تضمين نطاق الصور مباشرةً في معامل دالة التحميل، كما في المثال التالي:</p>
+  <p>يُولَّد preconnect بناءً على التحليل الثابت (static) لتطبيقك. وهذا يعني أنه يجب تضمين نطاق الصور مباشرةً في معامل (parameter) دالة التحميل، كما في المثال التالي:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">providers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/provideImgixLoader">provideImgixLoader</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'https://my.base.url/'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span></code></pre>
-  </div><p>إذا استخدمت متغيرًا لتمرير سلسلة النطاق إلى دالة التحميل، أو لم تكن تستخدم دالة تحميل، فلن يتمكن التحليل الثابت من التعرف على النطاق، ولن يُولَّد أي رابط preconnect. وفي هذه الحالة، ينبغي أن تضيف رابط preconnect يدويًا إلى رأس المستند، كما هو <a href="#add-resource-hints">موضح أعلاه</a>.</p>
+  </div><p>إذا استخدمت متغيرًا (variable) لتمرير سلسلة النطاق إلى دالة التحميل، أو لم تكن تستخدم دالة تحميل، فلن يتمكن التحليل الثابت من التعرف على النطاق، ولن يُولَّد أي رابط preconnect. وفي هذه الحالة، ينبغي أن تضيف رابط preconnect يدويًا إلى رأس المستند، كما هو <a href="#add-resource-hints">موضح أعلاه</a>.</p>
 
   <h3 id="can-i-use-two-different-image-domains-in-the-same-page">
     <a href="#can-i-use-two-different-image-domains-in-the-same-page" class="docs-anchor" tabindex="-1" aria-label="رابط إلى هل يمكنني استخدام نطاقين مختلفين للصور في الصفحة نفسها؟">هل يمكنني استخدام نطاقين مختلفين للصور في الصفحة نفسها؟</a>
   </h3>
-  <p>صُمم نمط المزوّد الخاص بـ <a href="#configuring-an-image-loader-for-ngoptimizedimage">دوال تحميل الصور</a> ليكون أبسط ما يمكن في حالة الاستخدام الشائعة التي يُستخدم فيها CDN واحد للصور داخل المكوّن. ومع ذلك، يظل من الممكن جدًا إدارة عدة شبكات CDN للصور باستخدام مزوّد واحد.</p>
+  <p>صُمم نمط الـ provider الخاص بـ <a href="#configuring-an-image-loader-for-ngoptimizedimage">دوال تحميل الصور</a> ليكون أبسط ما يمكن في حالة الاستخدام الشائعة التي يُستخدم فيها CDN واحد للصور داخل الـ component. ومع ذلك، يظل من الممكن جدًا إدارة عدة شبكات CDN للصور باستخدام provider واحد.</p>
 <p>لتحقيق ذلك، نوصي بكتابة <a href="#custom-loaders">دالة تحميل صور مخصصة</a> تستخدم <a href="#the-loaderparams-property">الخاصية <code>loaderParams</code></a> لتمرير علامة تحدد CDN الصور الذي ينبغي استخدامه، ثم تستدعي دالة التحميل المناسبة بناءً على تلك العلامة.</p>
 
   <h3 id="can-you-add-a-new-built-in-loader-for-my-preferred-cdn">
     <a href="#can-you-add-a-new-built-in-loader-for-my-preferred-cdn" class="docs-anchor" tabindex="-1" aria-label="رابط إلى هل يمكنكم إضافة دالة تحميل مدمجة جديدة لـ CDN المفضل لدي؟">هل يمكنكم إضافة دالة تحميل مدمجة جديدة لـ CDN المفضل لدي؟</a>
   </h3>
-  <p>لأسباب تتعلق بالصيانة، لا نخطط حاليًا لدعم دوال تحميل مدمجة إضافية في مستودع Angular. وعوضًا عن ذلك، نشجّع المطورين على نشر أي دوال تحميل صور إضافية في صورة حزم من أطراف ثالثة.</p>
+  <p>لأسباب تتعلق بالصيانة، لا نخطط حاليًا لدعم دوال تحميل مدمجة إضافية في مستودع Angular. وعوضًا عن ذلك، نشجّع المطورين على نشر أي دوال تحميل صور إضافية في صورة packages من أطراف ثالثة.</p>
 
   <h3 id="can-i-use-this-with-the-picture-tag">
     <a href="#can-i-use-this-with-the-picture-tag" class="docs-anchor" tabindex="-1" aria-label="رابط إلى هل يمكنني استخدام هذا مع الوسم &lt;picture&gt;؟">هل يمكنني استخدام هذا مع الوسم <code>&lt;picture&gt;</code>؟</a>
@@ -576,12 +576,12 @@
 </li>
 <li><p>بمجرد توفر نتيجة التحليل، حدد «LCP» في قسم التوقيتات.</p>
 </li>
-<li><p>ينبغي أن يظهر عنصر ملخّص في اللوحة السفلية. يمكنك العثور على عنصر LCP في صف «related node». وسيؤدي النقر عليه إلى إظهار العنصر في لوحة Elements.</p>
+<li><p>ينبغي أن يظهر عنصر ملخّص في اللوحة السفلية. يمكنك العثور على عنصر (element) LCP في صف «related node». وسيؤدي النقر عليه إلى إظهار العنصر في لوحة Elements.</p>
 </li>
 
     </ol>
     <img alt="LCP في Chrome DevTools" src="assets/images/guide/image-optimization/devtools-lcp.png">
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> لا يحدد هذا إلا عنصر LCP ضمن نافذة العرض للصفحة التي تختبرها. ويوصى أيضًا باستخدام محاكاة الأجهزة المحمولة لتحديد عنصر LCP في الشاشات الأصغر.</p>
+        <p><strong>ملاحظة:</strong> لا يحدد هذا إلا عنصر LCP ضمن الـ viewport للصفحة التي تختبرها. ويوصى أيضًا باستخدام محاكاة الأجهزة المحمولة لتحديد عنصر LCP في الشاشات الأصغر.</p>
       </div>
       

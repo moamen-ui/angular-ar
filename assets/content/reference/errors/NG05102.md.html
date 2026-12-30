@@ -7,7 +7,7 @@
     <h1 tabindex="-1">هدف حدث غير مدعوم</h1>
   </div>
     </header>
-    <p>لا يتعرّف Angular إلا على ثلاث قيم نصية بوصفها أهدافًا عامة للأحداث (events): <code>&#39;window&#39;</code> و<code>&#39;document&#39;</code> و<code>&#39;body&#39;</code>. إذا مررت أي قيمة أخرى بوصفها هدفًا نصيًا عند تسجيل مستمع (listener) حدث عام، فلن يتمكن Angular من تحليلها وسيرمي هذا الخطأ.</p>
+    <p>لا يتعرّف Angular إلا على ثلاث قيم نصية (string) بوصفها أهدافًا عامة للأحداث (events): <code>&#39;window&#39;</code> و<code>&#39;document&#39;</code> و<code>&#39;body&#39;</code>. إذا مررت أي قيمة أخرى بوصفها هدفًا نصيًا عند تسجيل مستمع (listener) حدث عام، فلن يتمكن Angular من تحليلها وسيرمي هذا الخطأ.</p>
 
   <h2 id="debugging-the-error">
     <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تصحيح الخطأ">تصحيح الخطأ</a>
@@ -23,7 +23,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  @</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/HostListener">HostListener</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'windw:resize'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// typo — should be 'window'</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  onResize</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {}</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>وينطبق الأمر نفسه عند استدعاء <a href="api/core/Renderer2#listen"><code>Renderer2.listen()</code></a> مباشرةً بسلسلة نصية لا يعرفها Angular:</p>
+  </div><p>وينطبق الأمر نفسه عند استدعاء <a href="api/core/Renderer2#listen"><code>Renderer2.listen()</code></a> مباشرةً بسلسلة نصية (string) لا يعرفها Angular:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.renderer.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">listen</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'global'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'click'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, handler); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// 'global' is not supported</span></span></code></pre>
@@ -31,7 +31,7 @@
   <h2 id="fixing-the-error">
     <a href="#fixing-the-error" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إصلاح الخطأ">إصلاح الخطأ</a>
   </h2>
-  <p>صحّح الهدف إلى إحدى السلاسل الثلاث المدعومة، أو مرّر عنصر DOM فعليًا بدلًا من سلسلة نصية:</p>
+  <p>صحّح الهدف إلى إحدى السلاسل (string) الثلاث المدعومة، أو مرّر عنصر DOM فعليًا بدلًا من سلسلة نصية:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>

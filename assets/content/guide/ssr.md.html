@@ -4,40 +4,40 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">العرض من جهة الخادم والعرض الهجين</h1>
+    <h1 tabindex="-1">الـ server-side rendering والـ hybrid rendering</h1>
   </div>
     </header>
-    <p>يقدّم Angular جميع التطبيقات افتراضيًا على أنها تطبيقات تُعرض من جهة العميل (CSR). ومع أن هذا النهج يقدّم حمولة أولية خفيفة، فإنه ينطوي على مقايضات، منها بطء أوقات التحميل، وتدني مقاييس الأداء، وارتفاع الطلب على الموارد، لأن جهاز المستخدم هو الذي يُجري معظم العمليات الحسابية. ولهذا تحقق تطبيقات كثيرة تحسينات كبيرة في الأداء بدمج العرض من جهة الخادم (server-side rendering أو SSR) ضمن استراتيجية عرض هجينة.</p>
+    <p>يقدّم Angular جميع التطبيقات افتراضيًا على أنها تطبيقات تعتمد الـ client-side rendering (CSR). ومع أن هذا النهج يقدّم حمولة أولية خفيفة، فإنه ينطوي على مقايضات، منها بطء أوقات التحميل، وتدني مقاييس الأداء، وارتفاع الطلب على الموارد، لأن جهاز المستخدم هو الذي يُجري معظم العمليات الحسابية. ولهذا تحقق تطبيقات كثيرة تحسينات كبيرة في الأداء بدمج الـ server-side rendering (SSR) ضمن استراتيجية الـ hybrid rendering.</p>
 
   <h2 id="what-is-hybrid-rendering">
-    <a href="#what-is-hybrid-rendering" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ما العرض الهجين؟">ما العرض الهجين؟</a>
+    <a href="#what-is-hybrid-rendering" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ما الـ hybrid rendering؟">ما الـ hybrid rendering؟</a>
   </h2>
-  <p>يتيح العرض الهجين (hybrid rendering) للمطورين الاستفادة من مزايا العرض من جهة الخادم (SSR)، والعرض المسبق (pre-rendering، ويُعرف أيضًا بـ «توليد المواقع الثابتة» أو SSG)، والعرض من جهة العميل (CSR)، لتحسين تطبيق Angular الخاص بك. ويمنحك تحكمًا دقيقًا في كيفية عرض الأجزاء المختلفة من تطبيقك لتمنح مستخدميك أفضل تجربة ممكنة.</p>
+  <p>يتيح الـ hybrid rendering للمطورين الاستفادة من مزايا الـ server-side rendering (SSR)، والـ prerendering (ويُعرف أيضًا بـ «static site generation» أو SSG)، والـ client-side rendering (CSR)، لتحسين تطبيق Angular. ويمنحك تحكمًا دقيقًا في كيفية عرض الأجزاء المختلفة من تطبيقك لتمنح مستخدميك أفضل تجربة ممكنة.</p>
 
   <h2 id="setting-up-hybrid-rendering">
-    <a href="#setting-up-hybrid-rendering" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعداد العرض الهجين">إعداد العرض الهجين</a>
+    <a href="#setting-up-hybrid-rendering" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعداد الـ hybrid rendering">إعداد الـ hybrid rendering</a>
   </h2>
-  <p>يمكنك إنشاء مشروع <strong>جديد</strong> يعتمد العرض الهجين باستخدام خيار العرض من جهة الخادم (أي <code>--ssr</code>) مع أمر <code>ng new</code> في Angular CLI:</p>
+  <p>يمكنك إنشاء مشروع <strong>جديد</strong> يعتمد الـ hybrid rendering باستخدام خيار سطر الأوامر (flag) الخاص بالـ server-side rendering (أي <code>--ssr</code>) مع أمر <code>ng new</code> في Angular CLI:</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> new</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --ssr</span></span></code></pre>
-  </div><p>ويمكنك أيضًا تفعيل العرض الهجين بإضافة العرض من جهة الخادم إلى مشروع موجود باستخدام أمر <code>ng add</code>:</p>
+  </div><p>ويمكنك أيضًا تفعيل الـ hybrid rendering بإضافة الـ server-side rendering إلى مشروع موجود باستخدام أمر <code>ng add</code>:</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> add</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @angular/ssr</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> يعرض Angular افتراضيًا تطبيقك بأكمله مسبقًا ويولّد ملف خادم. لتعطيل ذلك وإنشاء تطبيق ثابت بالكامل، اضبط <code>outputMode</code> على <code>static</code>. ولتفعيل SSR، حدّث مسارات (routes) الخادم لتستخدم <a href="api/ssr/RenderMode#Server"><code>RenderMode.Server</code></a>. لمزيد من التفاصيل، راجع <a href="#server-routing"><code>Server routing</code></a> و<a href="#generate-a-fully-static-application"><code>Generate a fully static application</code></a>.</p>
+        <p><strong>ملاحظة:</strong> يُجري Angular افتراضيًا الـ prerendering لتطبيقك بأكمله ويولّد ملف خادم (server). لتعطيل ذلك وإنشاء تطبيق ثابت (static) بالكامل، اضبط <code>outputMode</code> على <code>static</code>. ولتفعيل SSR، حدّث الـ server routes لتستخدم <a href="api/ssr/RenderMode#Server"><code>RenderMode.Server</code></a>. لمزيد من التفاصيل، راجع <a href="#server-routing"><code>Server routing</code></a> و<a href="#generate-a-fully-static-application"><code>Generate a fully static application</code></a>.</p>
       </div>
       
   <h2 id="server-routing">
-    <a href="#server-routing" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التوجيه على الخادم">التوجيه على الخادم</a>
+    <a href="#server-routing" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ routing على الخادم">الـ routing على الخادم</a>
   </h2>
   
   <h3 id="configuring-server-routes">
-    <a href="#configuring-server-routes" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعداد مسارات الخادم">إعداد مسارات الخادم</a>
+    <a href="#configuring-server-routes" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعداد الـ routes الخاصة بالخادم">إعداد الـ routes الخاصة بالخادم</a>
   </h3>
-  <p>يمكنك إنشاء إعداد لمسارات الخادم بالتصريح عن مصفوفة من كائنات <a href="api/ssr/ServerRoute" title="API reference"><code>ServerRoute</code></a>. ويوجد هذا الإعداد عادةً في ملف اسمه <code>app.routes.server.ts</code>.</p>
+  <p>يمكنك إنشاء إعداد للـ routes الخاصة بالخادم (server) بالتصريح عن مصفوفة (array) من كائنات <a href="api/ssr/ServerRoute" title="API reference"><code>ServerRoute</code></a>. ويوجد هذا الإعداد عادةً في ملف اسمه <code>app.routes.server.ts</code>.</p>
 <div class="docs-code" header="app.routes.server.ts">
     <div class="docs-code-header"><h3>app.routes.server.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/ssr/RenderMode">RenderMode</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/ssr/ServerRoute">ServerRoute</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/ssr'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -73,7 +73,7 @@
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    // ... other providers ...</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
-  </div><p>عند استخدام <a href="ecosystem/service-workers/app-shell">نمط App shell</a>، يجب أن تحدد المكوّن (component) الذي سيُستخدم بوصفه هيكل التطبيق (app shell) للمسارات المعروضة من جهة العميل. ولفعل ذلك، استخدم ميزة <a href="api/ssr/withAppShell" title="API reference"><code>withAppShell</code></a>:</p>
+  </div><p>عند استخدام <a href="ecosystem/service-workers/app-shell">نمط App shell</a>، يجب أن تحدد الـ component الذي سيُستخدم بوصفه هيكل التطبيق (app shell) للـ routes المعروضة بأسلوب الـ client-side rendering. ولفعل ذلك، استخدم ميزة <a href="api/ssr/withAppShell" title="API reference"><code>withAppShell</code></a>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {provideServerRendering, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/ssr/withRoutes">withRoutes</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/ssr/withAppShell">withAppShell</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/ssr'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -90,7 +90,7 @@
   <h3 id="rendering-modes">
     <a href="#rendering-modes" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أوضاع العرض">أوضاع العرض</a>
   </h3>
-  <p>يتيح لك إعداد التوجيه على الخادم تحديد كيفية عرض كل مسار في تطبيقك بضبط <a href="api/ssr/RenderMode" title="API reference"><code>RenderMode</code></a>:</p>
+  <p>يتيح لك إعداد الـ routing على الخادم (server) تحديد كيفية عرض كل route في تطبيقك بضبط <a href="api/ssr/RenderMode" title="API reference"><code>RenderMode</code></a>:</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -104,7 +104,7 @@
       <tbody>
         <tr>
 <td><strong>Server (SSR)</strong></td>
-<td>يعرض التطبيق على الخادم مع كل طلب، ويرسل إلى المتصفح صفحة HTML مكتملة المحتوى.</td>
+<td>يعرض التطبيق على الخادم مع كل طلب (request)، ويرسل إلى المتصفح صفحة HTML مكتملة المحتوى.</td>
 </tr>
 <tr>
 <td><strong>Client (CSR)</strong></td>
@@ -112,7 +112,7 @@
 </tr>
 <tr>
 <td><strong>Prerender (SSG)</strong></td>
-<td>يعرض التطبيق مسبقًا في وقت البناء (build)، ويولّد ملفات HTML ثابتة لكل مسار.</td>
+<td>يُجري الـ prerendering للتطبيق في وقت البناء (build time)، ويولّد ملفات HTML ثابتة لكل route.</td>
 </tr>
 
       </tbody>
@@ -125,40 +125,40 @@
   <p>لكل وضع عرض مزاياه وعيوبه. ويمكنك اختيار أوضاع العرض بحسب الاحتياجات الخاصة بتطبيقك.</p>
 
   <h5 id="client-side-rendering-csr">
-    <a href="#client-side-rendering-csr" class="docs-anchor" tabindex="-1" aria-label="رابط إلى العرض من جهة العميل (CSR)">العرض من جهة العميل (CSR)</a>
+    <a href="#client-side-rendering-csr" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ client-side rendering (CSR)">الـ client-side rendering (CSR)</a>
   </h5>
-  <p>يتميز العرض من جهة العميل بأبسط نموذج تطوير، إذ يمكنك كتابة شيفرة (code) تفترض أنها تعمل دائمًا في متصفح ويب. ويتيح لك ذلك استخدام مجموعة واسعة من مكتبات جهة العميل التي تفترض هي الأخرى أنها تعمل في متصفح.</p>
-<p>وأداء العرض من جهة العميل أسوأ عمومًا من أوضاع العرض الأخرى، إذ يجب تنزيل شيفرة JavaScript الخاصة بصفحتك وتحليلها وتنفيذها قبل أن يرى المستخدم أي محتوى معروض. وإذا كانت صفحتك تجلب مزيدًا من البيانات من الخادم أثناء عرضها، فعلى المستخدمين أيضًا انتظار تلك الطلبات الإضافية قبل أن يتمكنوا من رؤية المحتوى كاملًا.</p>
-<p>وإذا كانت صفحتك تُفهرس بواسطة زواحف محركات البحث، فقد يؤثر العرض من جهة العميل سلبًا في تحسين محركات البحث (SEO)، لأن لزواحف البحث حدودًا لمقدار JavaScript الذي تنفّذه عند فهرسة صفحة.</p>
-<p>وعند العرض من جهة العميل، لا يحتاج الخادم إلى أي عمل لعرض الصفحة سوى تقديم أصول JavaScript الثابتة. ويمكنك أخذ هذا العامل في الحسبان إذا كانت تكلفة الخادم تهمك.</p>
-<p>ويمكن للتطبيقات التي تدعم تجارب قابلة للتثبيت وتعمل دون اتصال باستخدام <a href="https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API" target="_blank">عاملي الخدمة (service workers)</a> أن تعتمد على العرض من جهة العميل دون حاجة إلى التواصل مع خادم.</p>
+  <p>يتميز الـ client-side rendering بأبسط نموذج تطوير، إذ يمكنك كتابة شيفرة تفترض أنها تعمل دائمًا في متصفح ويب. ويتيح لك ذلك استخدام مجموعة واسعة من مكتبات جهة العميل (client) التي تفترض هي الأخرى أنها تعمل في متصفح.</p>
+<p>وأداء الـ client-side rendering أسوأ عمومًا من أوضاع العرض الأخرى، إذ يجب تنزيل شيفرة JavaScript الخاصة بصفحتك وتحليلها وتنفيذها قبل أن يرى المستخدم أي محتوى معروض. وإذا كانت صفحتك تجلب مزيدًا من البيانات من الخادم (server) أثناء عرضها، فعلى المستخدمين أيضًا انتظار تلك الطلبات (request) الإضافية قبل أن يتمكنوا من رؤية المحتوى كاملًا.</p>
+<p>وإذا كانت صفحتك تُفهرس بواسطة زواحف محركات البحث، فقد يؤثر الـ client-side rendering سلبًا في تحسين محركات البحث (SEO)، لأن لزواحف البحث حدودًا لمقدار JavaScript الذي تنفّذه عند فهرسة صفحة.</p>
+<p>وعند الـ client-side rendering، لا يحتاج الخادم إلى أي عمل لعرض الصفحة سوى تقديم أصول JavaScript الثابتة. ويمكنك أخذ هذا العامل في الحسبان إذا كانت تكلفة الخادم تهمك.</p>
+<p>ويمكن للتطبيقات التي تدعم تجارب قابلة للتثبيت وتعمل دون اتصال باستخدام <a href="https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API" target="_blank">الـ service workers</a> أن تعتمد على الـ client-side rendering دون حاجة إلى التواصل مع خادم.</p>
 
   <h5 id="server-side-rendering-ssr">
-    <a href="#server-side-rendering-ssr" class="docs-anchor" tabindex="-1" aria-label="رابط إلى العرض من جهة الخادم (SSR)">العرض من جهة الخادم (SSR)</a>
+    <a href="#server-side-rendering-ssr" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ server-side rendering (SSR)">الـ server-side rendering (SSR)</a>
   </h5>
-  <p>يوفّر العرض من جهة الخادم تحميلًا أسرع للصفحات من العرض من جهة العميل. فبدلًا من انتظار تنزيل JavaScript وتشغيلها، يعرض الخادم مستند HTML مباشرة عند استقباله طلبًا من المتصفح. ولا يشعر المستخدم إلا بالتأخير اللازم للخادم كي يجلب البيانات ويعرض الصفحة المطلوبة. ويلغي هذا الوضع أيضًا الحاجة إلى طلبات شبكة إضافية من المتصفح، لأن شيفرتك تستطيع جلب البيانات أثناء العرض على الخادم.</p>
-<p>ويتمتع العرض من جهة الخادم عمومًا بتحسين ممتاز لمحركات البحث (SEO)، لأن زواحف البحث تستقبل مستند HTML معروضًا بالكامل.</p>
-<p>ويتطلب العرض من جهة الخادم أن تكتب شيفرة لا تعتمد اعتمادًا صارمًا على واجهات برمجة المتصفح، ويقيّد اختيارك لمكتبات JavaScript التي تفترض أنها تعمل في متصفح.</p>
-<p>وعند العرض من جهة الخادم، يشغّل خادمك Angular لإنتاج استجابة HTML لكل طلب، وقد يزيد ذلك من تكاليف استضافة الخادم.</p>
+  <p>يوفّر الـ server-side rendering تحميلًا أسرع للصفحات من الـ client-side rendering. فبدلًا من انتظار تنزيل JavaScript وتشغيلها، يعرض الخادم (server) مستند HTML مباشرة عند استقباله طلبًا (request) من المتصفح. ولا يشعر المستخدم إلا بالتأخير اللازم للخادم كي يجلب البيانات ويعرض الصفحة المطلوبة. ويلغي هذا الوضع أيضًا الحاجة إلى طلبات شبكة إضافية من المتصفح، لأن شيفرتك تستطيع جلب البيانات أثناء العرض على الخادم.</p>
+<p>ويتمتع الـ server-side rendering عمومًا بتحسين ممتاز لمحركات البحث (SEO)، لأن زواحف البحث تستقبل مستند HTML معروضًا بالكامل.</p>
+<p>ويتطلب الـ server-side rendering أن تكتب شيفرة لا تعتمد اعتمادًا صارمًا على الـ APIs الخاصة بالمتصفح، ويقيّد اختيارك لمكتبات JavaScript التي تفترض أنها تعمل في متصفح.</p>
+<p>وعند الـ server-side rendering، يشغّل خادمك Angular لإنتاج استجابة (response) HTML لكل طلب، وقد يزيد ذلك من تكاليف استضافة الخادم.</p>
 
   <h5 id="build-time-prerendering">
-    <a href="#build-time-prerendering" class="docs-anchor" tabindex="-1" aria-label="رابط إلى العرض المسبق في وقت البناء">العرض المسبق في وقت البناء</a>
+    <a href="#build-time-prerendering" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ prerendering في وقت البناء">الـ prerendering في وقت البناء</a>
   </h5>
-  <p>يوفّر العرض المسبق تحميلًا أسرع للصفحات من العرض من جهة العميل ومن العرض من جهة الخادم معًا. ولأن العرض المسبق ينشئ مستندات HTML في <em>وقت البناء</em>، يستطيع الخادم الرد على الطلبات مباشرةً بمستند HTML الثابت دون أي عمل إضافي.</p>
-<p>ويتطلب العرض المسبق أن تكون كل المعلومات اللازمة لعرض الصفحة متاحة في <em>وقت البناء</em>. ويعني ذلك أن الصفحات المعروضة مسبقًا لا يمكن أن تتضمن أي بيانات تخص المستخدم المحدد الذي يحمّل الصفحة. ولذلك يفيد العرض المسبق أساسًا في الصفحات المتطابقة لدى جميع مستخدمي تطبيقك.</p>
-<p>ولأن العرض المسبق يحدث في وقت البناء، فقد يضيف وقتًا ملحوظًا إلى بناء نسخ الإنتاج. وقد يؤثر استخدام <a href="api/ssr/ServerRoutePrerenderWithParams#getPrerenderParams" title="API reference"><code>getPrerenderParams</code></a> لإنتاج عدد كبير من مستندات HTML في الحجم الكلي لملفات عمليات النشر، مما يؤدي إلى بطء النشر.</p>
-<p>ويتمتع العرض المسبق عمومًا بتحسين ممتاز لمحركات البحث (SEO)، لأن زواحف البحث تستقبل مستند HTML معروضًا بالكامل.</p>
-<p>ويتطلب العرض المسبق أن تكتب شيفرة لا تعتمد اعتمادًا صارمًا على واجهات برمجة المتصفح، ويقيّد اختيارك لمكتبات JavaScript التي تفترض أنها تعمل في متصفح.</p>
-<p>ولا يكلف العرض المسبق إلا عبئًا ضئيلًا جدًا على الخادم لكل طلب، لأن خادمك يرد بمستندات HTML ثابتة. كما يسهل تخزين الملفات الثابتة مؤقتًا في شبكات توصيل المحتوى (CDNs) والمتصفحات وطبقات التخزين المؤقت الوسيطة، فتصبح عمليات تحميل الصفحات اللاحقة أسرع. ويمكن أيضًا نشر المواقع الثابتة بالكامل عبر CDN أو خادم ملفات ثابتة فقط، فلا تعود بحاجة إلى صيانة بيئة تشغيل خادم مخصصة لتطبيقك. ويعزز هذا قابلية التوسع بنقل العمل بعيدًا عن خادم ويب التطبيق، مما يجعله مفيدًا بشكل خاص للتطبيقات ذات الزيارات الكثيفة.</p>
+  <p>يوفّر الـ prerendering تحميلًا أسرع للصفحات من الـ client-side rendering ومن الـ server-side rendering معًا. ولأن الـ prerendering ينشئ مستندات HTML في <em>وقت البناء (build time)</em>، يستطيع الخادم (server) الرد على الطلبات (request) مباشرةً بمستند HTML الثابت (static) دون أي عمل إضافي.</p>
+<p>ويتطلب الـ prerendering أن تكون كل المعلومات اللازمة لعرض الصفحة متاحة في <em>وقت البناء</em>. ويعني ذلك أن الصفحات التي ينتجها الـ prerendering لا يمكن أن تتضمن أي بيانات تخص المستخدم المحدد الذي يحمّل الصفحة. ولذلك يفيد الـ prerendering أساسًا في الصفحات المتطابقة لدى جميع مستخدمي تطبيقك.</p>
+<p>ولأن الـ prerendering يحدث في وقت البناء، فقد يضيف وقتًا ملحوظًا إلى بناء نسخ الإنتاج. وقد يؤثر استخدام <a href="api/ssr/ServerRoutePrerenderWithParams#getPrerenderParams" title="API reference"><code>getPrerenderParams</code></a> لإنتاج عدد كبير من مستندات HTML في الحجم الكلي لملفات عمليات النشر، مما يؤدي إلى بطء النشر.</p>
+<p>ويتمتع الـ prerendering عمومًا بتحسين ممتاز لمحركات البحث (SEO)، لأن زواحف البحث تستقبل مستند HTML معروضًا بالكامل.</p>
+<p>ويتطلب الـ prerendering أن تكتب شيفرة لا تعتمد اعتمادًا صارمًا على الـ APIs الخاصة بالمتصفح، ويقيّد اختيارك لمكتبات JavaScript التي تفترض أنها تعمل في متصفح.</p>
+<p>ولا يكلف الـ prerendering إلا عبئًا ضئيلًا جدًا على الخادم لكل طلب، لأن خادمك يرد بمستندات HTML ثابتة. كما يسهل حفظ الملفات الثابتة في الـ cache لدى شبكات توصيل المحتوى (CDNs) والمتصفحات وطبقات الـ caching الوسيطة، فتصبح عمليات تحميل الصفحات اللاحقة أسرع. ويمكن أيضًا نشر المواقع الثابتة بالكامل عبر CDN أو خادم ملفات ثابتة فقط، فلا تعود بحاجة إلى صيانة بيئة تشغيل خادم مخصصة لتطبيقك. ويعزز هذا قابلية التوسع بنقل العمل بعيدًا عن خادم ويب التطبيق، مما يجعله مفيدًا بشكل خاص للتطبيقات ذات الزيارات الكثيفة.</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> عند استخدام عامل خدمة Angular، يُعرض الطلب الأول على الخادم، أما جميع الطلبات اللاحقة فيتولاها عامل الخدمة وتُعرض من جهة العميل.</p>
+        <p><strong>ملاحظة:</strong> عند استخدام الـ service worker في Angular، يُعرض الطلب الأول على الخادم، أما جميع الطلبات اللاحقة فيتولاها الـ service worker وتُعرض من جهة العميل (client).</p>
       </div>
       
   <h3 id="setting-headers-and-status-codes">
     <a href="#setting-headers-and-status-codes" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ضبط الترويسات ورموز الحالة">ضبط الترويسات ورموز الحالة</a>
   </h3>
-  <p>يمكنك ضبط ترويسات (headers) ورموز حالة مخصصة لمسارات خادم منفردة باستخدام خاصيتي <code>headers</code> و<code>status</code> في إعداد <a href="api/ssr/ServerRoute"><code>ServerRoute</code></a>.</p>
+  <p>يمكنك ضبط ترويسات (headers) ورموز حالة مخصصة للـ routes المنفردة على الخادم (server) باستخدام خاصيتي <code>headers</code> و<code>status</code> في إعداد <a href="api/ssr/ServerRoute"><code>ServerRoute</code></a>.</p>
 <div class="docs-code" header="app.routes.server.ts">
     <div class="docs-code-header"><h3>app.routes.server.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/ssr/RenderMode">RenderMode</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/ssr/ServerRoute">ServerRoute</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/ssr'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -176,26 +176,26 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
   </div>
   <h3 id="redirects">
-    <a href="#redirects" class="docs-anchor" tabindex="-1" aria-label="رابط إلى عمليات إعادة التوجيه">عمليات إعادة التوجيه</a>
+    <a href="#redirects" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ redirects">الـ redirects</a>
   </h3>
-  <p>يتعامل Angular مع عمليات إعادة التوجيه المحددة بالخاصية <a href="api/router/Route#redirectTo" title="API reference"><code>redirectTo</code></a> في إعدادات المسارات بطريقة مختلفة على جهة الخادم.</p>
-<p><strong>العرض من جهة الخادم (SSR)</strong>
-تُنفَّذ عمليات إعادة التوجيه باستخدام إعادة التوجيه القياسية في HTTP (مثل 301 و302) ضمن عملية العرض من جهة الخادم.</p>
-<p><strong>العرض المسبق (SSG)</strong>
-تُطبَّق عمليات إعادة التوجيه على أنها «إعادة توجيه ناعمة» باستخدام وسوم <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meta#refresh" target="_blank"><code>&lt;meta http-equiv=&quot;refresh&quot;&gt;</code></a> في HTML المعروض مسبقًا.</p>
+  <p>يتعامل Angular مع الـ redirects المحددة بالخاصية <a href="api/router/Route#redirectTo" title="API reference"><code>redirectTo</code></a> في إعدادات الـ routes بطريقة مختلفة على جهة الخادم (server).</p>
+<p><strong>الـ server-side rendering (SSR)</strong>
+تُنفَّذ الـ redirects باستخدام الـ redirects القياسية في HTTP (مثل 301 و302) ضمن عملية الـ server-side rendering.</p>
+<p><strong>الـ prerendering (SSG)</strong>
+تُطبَّق الـ redirects على أنها «soft redirects» باستخدام وسوم <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meta#refresh" target="_blank"><code>&lt;meta http-equiv=&quot;refresh&quot;&gt;</code></a> في HTML الذي ينتجه الـ prerendering.</p>
 
   <h3 id="customizing-build-time-prerendering-ssg">
-    <a href="#customizing-build-time-prerendering-ssg" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تخصيص العرض المسبق في وقت البناء (SSG)">تخصيص العرض المسبق في وقت البناء (SSG)</a>
+    <a href="#customizing-build-time-prerendering-ssg" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تخصيص الـ prerendering في وقت البناء (SSG)">تخصيص الـ prerendering في وقت البناء (SSG)</a>
   </h3>
-  <p>عند استخدام <a href="api/ssr/RenderMode#Prerender" title="API reference"><code>RenderMode.Prerender</code></a>، يمكنك تحديد عدة خيارات إعداد لتخصيص عملية العرض المسبق والتقديم.</p>
+  <p>عند استخدام <a href="api/ssr/RenderMode#Prerender" title="API reference"><code>RenderMode.Prerender</code></a>، يمكنك تحديد عدة خيارات إعداد لتخصيص عملية الـ prerendering والتقديم.</p>
 
   <h4 id="parameterized-routes">
-    <a href="#parameterized-routes" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المسارات ذات المعاملات">المسارات ذات المعاملات</a>
+    <a href="#parameterized-routes" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ routes ذات المعاملات">الـ routes ذات المعاملات</a>
   </h4>
-  <p>لكل مسار يستخدم <a href="api/ssr/RenderMode#Prerender" title="API reference"><code>RenderMode.Prerender</code></a>، يمكنك تحديد دالة <a href="api/ssr/ServerRoutePrerenderWithParams#getPrerenderParams" title="API reference"><code>getPrerenderParams</code></a>. وتتيح لك هذه الدالة التحكم في المعاملات المحددة التي تنتج مستندات منفصلة معروضة مسبقًا.</p>
-<p>تُرجع الدالة <a href="api/ssr/ServerRoutePrerenderWithParams#getPrerenderParams" title="API reference"><code>getPrerenderParams</code></a> كائن <code>Promise</code> يُنجَز بمصفوفة من الكائنات. وكل كائن هو خريطة مفتاح وقيمة تربط اسم معامل المسار بقيمته. فمثلًا، إذا عرّفت مسارًا مثل <code>post/:id</code>، يمكن أن تُرجع <code>getPrerenderParams </code> المصفوفة <code>[{id: &#39;123&#39;}, {id: &#39;456&#39;}]</code>، وبذلك تُعرض مستندات منفصلة لكل من <code>post/123</code> و<code>post/456</code>.</p>
-<p>يمكن لجسم <a href="api/ssr/ServerRoutePrerenderWithParams#getPrerenderParams" title="API reference"><code>getPrerenderParams</code></a> أن يستخدم دالة <a href="api/core/inject" title="API reference"><code>inject</code></a> في Angular لحقن التبعيات (dependencies) وتنفيذ أي عمل لتحديد المسارات التي ستُعرض مسبقًا. ويشمل ذلك عادةً إرسال طلبات لجلب البيانات اللازمة لبناء مصفوفة قيم المعاملات.</p>
-<p>يمكنك أيضًا استخدام هذه الدالة مع المسارات الشاملة (catch-all)، مثل <code>/**</code>، وفيها يكون اسم المعامل <code>&quot;**&quot;</code> وتكون القيمة المُرجعة هي أجزاء المسار، مثل <code>foo/bar</code>. ويمكن دمجها مع معاملات أخرى (مثل <code>/post/:id/**</code>) للتعامل مع إعدادات مسارات أكثر تعقيدًا.</p>
+  <p>لكل route يستخدم <a href="api/ssr/RenderMode#Prerender" title="API reference"><code>RenderMode.Prerender</code></a>، يمكنك تحديد دالة <a href="api/ssr/ServerRoutePrerenderWithParams#getPrerenderParams" title="API reference"><code>getPrerenderParams</code></a>. وتتيح لك هذه الدالة (function) التحكم في المعاملات (parameter) المحددة التي تنتج مستندات منفصلة ينتجها الـ prerendering.</p>
+<p>تُرجع الدالة <a href="api/ssr/ServerRoutePrerenderWithParams#getPrerenderParams" title="API reference"><code>getPrerenderParams</code></a> كائن <code>Promise</code> يُنجَز بمصفوفة (array) من الكائنات (object). وكل كائن هو خريطة مفتاح وقيمة تربط اسم الـ route parameter بقيمته. فمثلًا، إذا عرّفت route مثل <code>post/:id</code>، يمكن أن تُرجع <code>getPrerenderParams </code> المصفوفة <code>[{id: &#39;123&#39;}, {id: &#39;456&#39;}]</code>، وبذلك تُعرض مستندات منفصلة لكل من <code>post/123</code> و<code>post/456</code>.</p>
+<p>يمكن لجسم <a href="api/ssr/ServerRoutePrerenderWithParams#getPrerenderParams" title="API reference"><code>getPrerenderParams</code></a> أن يستخدم دالة <a href="api/core/inject" title="API reference"><code>inject</code></a> في Angular لحقن الـ dependencies وتنفيذ أي عمل لتحديد الـ routes التي سيُجري Angular الـ prerendering لها. ويشمل ذلك عادةً إرسال طلبات (request) لجلب البيانات اللازمة لبناء مصفوفة قيم المعاملات.</p>
+<p>يمكنك أيضًا استخدام هذه الدالة مع الـ routes الشاملة (catch-all)، مثل <code>/**</code>، وفيها يكون اسم المعامل <code>&quot;**&quot;</code> وتكون القيمة المُرجعة هي أجزاء المسار، مثل <code>foo/bar</code>. ويمكن دمجها مع معاملات أخرى (مثل <code>/post/:id/**</code>) للتعامل مع إعدادات أكثر تعقيدًا للـ routes.</p>
 <div class="docs-code" header="app.routes.server.ts">
     <div class="docs-code-header"><h3>app.routes.server.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/ssr/RenderMode">RenderMode</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/ssr/ServerRoute">ServerRoute</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/ssr'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -223,22 +223,22 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
-  </div><p>ولأن <a href="api/ssr/ServerRoutePrerenderWithParams#getPrerenderParams" title="API reference"><code>getPrerenderParams</code></a> تنطبق حصرًا على <a href="api/ssr/RenderMode#Prerender" title="API reference"><code>RenderMode.Prerender</code></a>، فإن هذه الدالة تعمل دائمًا في <em>وقت البناء</em>. ويجب ألا تعتمد <code>getPrerenderParams</code> في الحصول على البيانات على أي واجهات برمجية خاصة بالمتصفح أو بالخادم.</p>
+  </div><p>ولأن <a href="api/ssr/ServerRoutePrerenderWithParams#getPrerenderParams" title="API reference"><code>getPrerenderParams</code></a> تنطبق حصرًا على <a href="api/ssr/RenderMode#Prerender" title="API reference"><code>RenderMode.Prerender</code></a>، فإن هذه الدالة تعمل دائمًا في <em>وقت البناء (build time)</em>. ويجب ألا تعتمد <code>getPrerenderParams</code> في الحصول على البيانات على أي APIs خاصة بالمتصفح أو بالخادم (server).</p>
 
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> عند استخدام <a href="api/core/inject" title="API reference"><code>inject</code></a> داخل <code>getPrerenderParams</code>، تذكّر أن <code>inject</code> يجب أن تُستخدم بشكل متزامن. فلا يمكن استدعاؤها داخل دوال رد نداء (callbacks) غير متزامنة أو بعد أي عبارة <code>await</code>. لمزيد من المعلومات، راجع <a href="api/core/runInInjectionContext"><code>runInInjectionContext</code></a>.</p>
+        <p><strong>مهم:</strong> عند استخدام <a href="api/core/inject" title="API reference"><code>inject</code></a> داخل <code>getPrerenderParams</code>، تذكّر أن <code>inject</code> يجب أن تُستخدم بشكل متزامن (synchronous). فلا يمكن استدعاؤها داخل الـ callbacks غير المتزامنة (asynchronous) أو بعد أي عبارة <code>await</code>. لمزيد من المعلومات، راجع <a href="api/core/runInInjectionContext"><code>runInInjectionContext</code></a>.</p>
       </div>
       
   <h4 id="fallback-strategies">
     <a href="#fallback-strategies" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استراتيجيات البديل الاحتياطي">استراتيجيات البديل الاحتياطي</a>
   </h4>
-  <p>عند استخدام وضع <a href="api/ssr/RenderMode#Prerender" title="API reference"><code>RenderMode.Prerender</code></a>، يمكنك تحديد استراتيجية بديلة (fallback) للتعامل مع طلبات المسارات التي لم تُعرض مسبقًا.</p>
+  <p>عند استخدام وضع <a href="api/ssr/RenderMode#Prerender" title="API reference"><code>RenderMode.Prerender</code></a>، يمكنك تحديد استراتيجية بديلة (fallback) للتعامل مع طلبات (request) المسارات التي لم يُجرَ لها الـ prerendering.</p>
 <p>استراتيجيات البديل المتاحة هي:</p>
 
   <ul class="docs-list">
-    <li><strong>Server:</strong> يرجع إلى العرض من جهة الخادم. وهذا هو السلوك <strong>الافتراضي</strong> إذا لم تُحدد خاصية <code>fallback</code>.</li>
-<li><strong>Client:</strong> يرجع إلى العرض من جهة العميل.</li>
-<li><strong>None:</strong> لا يوجد بديل. لن يتعامل Angular مع طلبات المسارات التي لم تُعرض مسبقًا.</li>
+    <li><strong>Server:</strong> يرجع إلى الـ server-side rendering. وهذا هو السلوك <strong>الافتراضي</strong> إذا لم تُحدد خاصية <code>fallback</code>.</li>
+<li><strong>Client:</strong> يرجع إلى الـ client-side rendering.</li>
+<li><strong>None:</strong> لا يوجد بديل. لن يتعامل Angular مع طلبات المسارات التي لم يُجرَ لها الـ prerendering.</li>
 
   </ul>
   <div class="docs-code" header="app.routes.server.ts">
@@ -260,10 +260,10 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
   </div>
   <h2 id="authoring-server-compatible-components">
-    <a href="#authoring-server-compatible-components" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كتابة مكوّنات متوافقة مع الخادم">كتابة مكوّنات متوافقة مع الخادم</a>
+    <a href="#authoring-server-compatible-components" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كتابة components متوافقة مع الخادم">كتابة components متوافقة مع الخادم</a>
   </h2>
-  <p>قد لا تتوفر على الخادم بعض الواجهات البرمجية والإمكانات الشائعة في المتصفح. فلا تستطيع التطبيقات استخدام الكائنات العامة الخاصة بالمتصفح مثل <code>window</code> أو <code>document</code> أو <code>navigator</code> أو <code>location</code>، ولا بعض خصائص <code>HTMLElement</code>.</p>
-<p>وعمومًا، ينبغي ألا تُنفَّذ الشيفرة المعتمدة على رموز خاصة بالمتصفح إلا في المتصفح، لا على الخادم. ويمكن فرض ذلك عبر خطّافي دورة الحياة <a href="api/core/afterEveryRender"><code>afterEveryRender</code></a> و<a href="api/core/afterNextRender"><code>afterNextRender</code></a>. فهما لا يُنفَّذان إلا في المتصفح، ويُتخطَّيان على الخادم.</p>
+  <p>قد لا تتوفر على الخادم (server) بعض الـ APIs والإمكانات الشائعة في المتصفح. فلا تستطيع التطبيقات استخدام الكائنات (object) العامة الخاصة بالمتصفح مثل <code>window</code> أو <code>document</code> أو <code>navigator</code> أو <code>location</code>، ولا بعض خصائص <code>HTMLElement</code>.</p>
+<p>وعمومًا، ينبغي ألا تُنفَّذ الشيفرة المعتمدة على رموز خاصة بالمتصفح إلا في المتصفح، لا على الخادم. ويمكن فرض ذلك عبر الـ lifecycle hooks <a href="api/core/afterEveryRender"><code>afterEveryRender</code></a> و<a href="api/core/afterNextRender"><code>afterNextRender</code></a>. فهي لا تُنفَّذ إلا في المتصفح، وتُتخطَّى على الخادم.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/ElementRef">ElementRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/viewChild">viewChild</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/afterNextRender">afterNextRender</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -284,24 +284,24 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> فضّل <a href="guide/ssr#providing-platform-specific-implementations">المزوّدات (providers) الخاصة بكل منصة</a> على عمليات التحقق في وقت التشغيل باستخدام <a href="api/common/isPlatformBrowser"><code>isPlatformBrowser</code></a> أو <a href="api/common/isPlatformServer"><code>isPlatformServer</code></a>.</p>
+        <p><strong>ملاحظة:</strong> فضّل <a href="guide/ssr#providing-platform-specific-implementations">الـ providers الخاصة بكل منصة</a> على عمليات التحقق في وقت التشغيل (runtime) باستخدام <a href="api/common/isPlatformBrowser"><code>isPlatformBrowser</code></a> أو <a href="api/common/isPlatformServer"><code>isPlatformServer</code></a>.</p>
       </div>
       
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> تجنّب استخدام <a href="api/common/isPlatformBrowser"><code>isPlatformBrowser</code></a> في القوالب (templates) مع <code>@if</code> أو غيرها من الشروط لعرض محتوى مختلف على الخادم والعميل. فهذا يسبب عدم تطابق في الترطيب (hydration) وإزاحات في التخطيط، مما يؤثر سلبًا في تجربة المستخدم وفي <a href="https://web.dev/learn-core-web-vitals/" target="_blank">Core Web Vitals</a>. استخدم بدلًا من ذلك <a href="api/core/afterNextRender"><code>afterNextRender</code></a> للتهيئة الخاصة بالمتصفح، وأبقِ المحتوى المعروض متسقًا عبر المنصات.</p>
+        <p><strong>مهم:</strong> تجنّب استخدام <a href="api/common/isPlatformBrowser"><code>isPlatformBrowser</code></a> في الـ templates مع <code>@if</code> أو غيرها من الشروط لعرض محتوى مختلف على الخادم والعميل (client). فهذا يسبب عدم تطابق في الـ hydration وإزاحات في التخطيط، مما يؤثر سلبًا في تجربة المستخدم وفي <a href="https://web.dev/learn-core-web-vitals/" target="_blank">Core Web Vitals</a>. استخدم بدلًا من ذلك <a href="api/core/afterNextRender"><code>afterNextRender</code></a> للتهيئة الخاصة بالمتصفح، وأبقِ المحتوى المعروض متسقًا عبر المنصات.</p>
       </div>
       
   <h2 id="setting-providers-on-the-server">
-    <a href="#setting-providers-on-the-server" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ضبط المزوّدات على الخادم">ضبط المزوّدات على الخادم</a>
+    <a href="#setting-providers-on-the-server" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ضبط الـ providers على الخادم">ضبط الـ providers على الخادم</a>
   </h2>
-  <p>على جهة الخادم، تُضبط قيم المزوّدات في المستوى الأعلى مرة واحدة عند تحليل شيفرة التطبيق وتقييمها أول مرة.
-ويعني ذلك أن المزوّدات المضبوطة باستخدام <code>useValue</code> ستحتفظ بقيمتها عبر طلبات متعددة، إلى أن يُعاد تشغيل تطبيق الخادم.</p>
-<p>إذا أردت توليد قيمة جديدة لكل طلب، فاستخدم مزوّد مصنع (factory provider) مع <code>useFactory</code>. ستعمل دالة المصنع مع كل طلب وارد، مما يضمن إنشاء قيمة جديدة وإسنادها إلى الرمز (token) في كل مرة.</p>
+  <p>على جهة الخادم (server)، تُضبط قيم الـ providers في المستوى الأعلى مرة واحدة عند تحليل شيفرة التطبيق وتقييمها أول مرة.
+ويعني ذلك أن الـ providers المضبوطة باستخدام <code>useValue</code> ستحتفظ بقيمتها عبر طلبات (request) متعددة، إلى أن يُعاد تشغيل تطبيق الخادم.</p>
+<p>إذا أردت توليد قيمة جديدة لكل طلب، فاستخدم الـ factory provider مع <code>useFactory</code>. سيعمل الـ factory مع كل طلب وارد، مما يضمن إنشاء قيمة جديدة وإسنادها إلى الـ token في كل مرة.</p>
 
   <h2 id="providing-platform-specific-implementations">
     <a href="#providing-platform-specific-implementations" class="docs-anchor" tabindex="-1" aria-label="رابط إلى توفير تنفيذات خاصة بكل منصة">توفير تنفيذات خاصة بكل منصة</a>
   </h2>
-  <p>عندما يحتاج تطبيقك إلى سلوك مختلف في المتصفح وعلى الخادم، وفّر تنفيذًا منفصلًا للخدمة (service) لكل منصة. ويجمع هذا النهج منطق المنصة في خدمات مخصصة.</p>
+  <p>عندما يحتاج تطبيقك إلى سلوك مختلف في المتصفح وعلى الخادم (server)، وفّر تنفيذًا منفصلًا للـ service لكل منصة. ويجمع هذا النهج منطق المنصة في services مخصصة.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> abstract</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AnalyticsService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -337,7 +337,7 @@
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> serverConfig</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/ApplicationConfig">ApplicationConfig</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [{provide: AnalyticsService, useClass: ServerAnalyticsService}],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
-  </div><p>احقن الخدمة واستخدمها في مكوّناتك:</p>
+  </div><p>احقن الـ service واستخدمه في الـ components:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
@@ -350,9 +350,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h2 id="accessing-document-via-di">
-    <a href="#accessing-document-via-di" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الوصول إلى Document عبر حقن التبعيات">الوصول إلى Document عبر حقن التبعيات</a>
+    <a href="#accessing-document-via-di" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الوصول إلى Document عبر الـ dependency injection">الوصول إلى Document عبر الـ dependency injection</a>
   </h2>
-  <p>عند العمل مع العرض من جهة الخادم، ينبغي أن تتجنب الإشارة المباشرة إلى الكائنات العامة الخاصة بالمتصفح مثل <code>document</code>. استخدم بدلًا من ذلك الرمز <a href="api/core/DOCUMENT"><code>DOCUMENT</code></a> للوصول إلى كائن المستند بطريقة لا ترتبط بمنصة معينة.</p>
+  <p>عند العمل مع الـ server-side rendering، ينبغي أن تتجنب الرجوع المباشر إلى الكائنات (object) العامة الخاصة بالمتصفح مثل <code>document</code>. استخدم بدلًا من ذلك الـ token <a href="api/core/DOCUMENT"><code>DOCUMENT</code></a> للوصول إلى كائن المستند بطريقة لا ترتبط بمنصة معينة.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {inject, DOCUMENT, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -372,18 +372,18 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>مفيد:</strong> لإدارة وسوم meta، يوفّر Angular الخدمة <a href="api/platform-browser/Meta"><code>Meta</code></a>.</p>
+        <p><strong>مفيد:</strong> لإدارة وسوم meta، يوفّر Angular الـ service <a href="api/platform-browser/Meta"><code>Meta</code></a>.</p>
       </div>
       
   <h2 id="accessing-request-and-response-via-di">
-    <a href="#accessing-request-and-response-via-di" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الوصول إلى الطلب والاستجابة عبر حقن التبعيات">الوصول إلى الطلب والاستجابة عبر حقن التبعيات</a>
+    <a href="#accessing-request-and-response-via-di" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الوصول إلى الطلب والاستجابة عبر الـ dependency injection">الوصول إلى الطلب والاستجابة عبر الـ dependency injection</a>
   </h2>
-  <p>توفّر الحزمة <code>@angular/core</code> عدة رموز للتفاعل مع بيئة العرض من جهة الخادم. وتمنحك هذه الرموز إمكانية الوصول إلى معلومات وكائنات مهمة داخل تطبيق Angular الخاص بك أثناء SSR.</p>
+  <p>يوفّر الـ package <code>@angular/core</code> عدة tokens للتفاعل مع بيئة الـ server-side rendering. وتمنحك هذه الـ tokens إمكانية الوصول إلى معلومات وكائنات مهمة داخل تطبيق Angular أثناء SSR.</p>
 
   <ul class="docs-list">
-    <li><strong><a href="api/core/REQUEST" title="API reference"><code>REQUEST</code></a>:</strong> يتيح الوصول إلى كائن الطلب الحالي، وهو من نوع <a href="https://developer.mozilla.org/en-US/docs/Web/API/Request" target="_blank"><code>Request</code></a> من Web API. ويتيح لك ذلك الوصول إلى الترويسات وملفات تعريف الارتباط (cookies) ومعلومات الطلب الأخرى.</li>
-<li><strong><a href="api/core/RESPONSE_INIT" title="API reference"><code>RESPONSE_INIT</code></a>:</strong> يتيح الوصول إلى خيارات إعداد الاستجابة، وهي من نوع <a href="https://developer.mozilla.org/en-US/docs/Web/API/Response/Response#parameters" target="_blank"><code>ResponseInit</code></a> من Web API. ويتيح لك ذلك ضبط ترويسات الاستجابة ورمز حالتها ديناميكيًا. استخدم هذا الرمز لضبط الترويسات أو رموز الحالة التي يلزم تحديدها في وقت التشغيل.</li>
-<li><strong><a href="api/core/REQUEST_CONTEXT" title="API reference"><code>REQUEST_CONTEXT</code></a>:</strong> يتيح الوصول إلى سياق إضافي مرتبط بالطلب الحالي. ويمكن تمرير هذا السياق بوصفه المعامل الثاني للدالة <a href="api/ssr/AngularAppEngine#handle" title="API reference"><code>handle</code></a>. ويُستخدم هذا عادةً لتوفير معلومات إضافية مرتبطة بالطلب ليست جزءًا من Web API القياسية.</li>
+    <li><strong><a href="api/core/REQUEST" title="API reference"><code>REQUEST</code></a>:</strong> يتيح الوصول إلى كائن (object) الطلب (request) الحالي، وهو من نوع <a href="https://developer.mozilla.org/en-US/docs/Web/API/Request" target="_blank"><code>Request</code></a> من Web API. ويتيح لك ذلك الوصول إلى الترويسات وملفات تعريف الارتباط (cookies) ومعلومات الطلب الأخرى.</li>
+<li><strong><a href="api/core/RESPONSE_INIT" title="API reference"><code>RESPONSE_INIT</code></a>:</strong> يتيح الوصول إلى خيارات إعداد الاستجابة (response)، وهي من نوع <a href="https://developer.mozilla.org/en-US/docs/Web/API/Response/Response#parameters" target="_blank"><code>ResponseInit</code></a> من Web API. ويتيح لك ذلك ضبط ترويسات الاستجابة ورمز حالتها ديناميكيًا. استخدم هذا الـ token لضبط الترويسات أو رموز الحالة التي يلزم تحديدها في وقت التشغيل (runtime).</li>
+<li><strong><a href="api/core/REQUEST_CONTEXT" title="API reference"><code>REQUEST_CONTEXT</code></a>:</strong> يتيح الوصول إلى سياق إضافي مرتبط بالطلب الحالي. ويمكن تمرير هذا السياق بوصفه المعامل (parameter) الثاني للدالة <a href="api/ssr/AngularAppEngine#handle" title="API reference"><code>handle</code></a>. ويُستخدم هذا عادةً لتوفير معلومات إضافية مرتبطة بالطلب ليست جزءًا من Web API القياسي.</li>
 
   </ul>
   <div class="docs-code">
@@ -403,18 +403,18 @@
   </div><!-- UL is used below as otherwise the list will not be include as part of the note. -->
 <!-- prettier-ignore-start -->
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> ستكون قيمة الرموز المذكورة أعلاه <code>null</code> في الحالات التالية:<ul class="docs-list"></p>
+        <p><strong>مهم:</strong> ستكون قيمة الـ tokens المذكورة أعلاه <code>null</code> في الحالات التالية:<ul class="docs-list"></p>
       </div>
         <li>أثناء عمليات البناء.</li>
   <li>عندما يُعرض التطبيق في المتصفح (CSR).</li>
-  <li>عند توليد المواقع الثابتة (SSG).</li>
-  <li>أثناء استخراج المسارات في بيئة التطوير (وقت الطلب).</li>
+  <li>عند تنفيذ الـ static site generation (SSG).</li>
+  <li>أثناء استخراج الـ routes في بيئة التطوير (وقت الطلب).</li>
 </ul><!-- prettier-ignore-end -->
   <h2 id="generate-a-fully-static-application">
     <a href="#generate-a-fully-static-application" class="docs-anchor" tabindex="-1" aria-label="رابط إلى توليد تطبيق ثابت بالكامل">توليد تطبيق ثابت بالكامل</a>
   </h2>
-  <p>يعرض Angular افتراضيًا تطبيقك بأكمله مسبقًا ويولّد ملف خادم للتعامل مع الطلبات. ويتيح ذلك لتطبيقك تقديم محتوى معروض مسبقًا للمستخدمين. ولكن إذا كنت تفضّل موقعًا ثابتًا بالكامل من دون خادم، فيمكنك إلغاء هذا السلوك بضبط <code>outputMode</code> على <code>static</code> في ملف الإعداد <code>angular.json</code>.</p>
-<p>عند ضبط <code>outputMode</code> على <code>static</code>، يولّد Angular ملفات HTML معروضة مسبقًا لكل مسار في وقت البناء، لكنه لا يولّد ملف خادم ولا يتطلب خادم Node.js لتقديم التطبيق. ويفيد هذا في النشر لدى مزودي الاستضافة الثابتة حيث لا تحتاج إلى خادم خلفي.</p>
+  <p>يُجري Angular افتراضيًا الـ prerendering لتطبيقك بأكمله ويولّد ملف خادم (server) للتعامل مع الطلبات (request). ويتيح ذلك لتطبيقك تقديم محتوى ينتجه الـ prerendering للمستخدمين. ولكن إذا كنت تفضّل موقعًا ثابتًا (static) بالكامل من دون خادم، فيمكنك إلغاء هذا السلوك بضبط <code>outputMode</code> على <code>static</code> في ملف الإعداد <code>angular.json</code>.</p>
+<p>عند ضبط <code>outputMode</code> على <code>static</code>، يولّد Angular ملفات HTML ينتجها الـ prerendering لكل route في وقت البناء (build time)، لكنه لا يولّد ملف خادم ولا يتطلب خادم Node.js لتقديم التطبيق. ويفيد هذا في النشر لدى جهات الاستضافة الثابتة حيث لا تحتاج إلى خادم backend.</p>
 <p>لإعداد ذلك، حدّث ملف <code>angular.json</code> على النحو التالي:</p>
 <div class="docs-code">
     
@@ -433,16 +433,16 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h3 id="prerendered-file-output-format">
-    <a href="#prerendered-file-output-format" class="docs-anchor" tabindex="-1" aria-label="رابط إلى صيغة ملفات الإخراج المعروضة مسبقًا">صيغة ملفات الإخراج المعروضة مسبقًا</a>
+    <a href="#prerendered-file-output-format" class="docs-anchor" tabindex="-1" aria-label="رابط إلى صيغة ملفات الإخراج التي ينتجها الـ prerendering">صيغة ملفات الإخراج التي ينتجها الـ prerendering</a>
   </h3>
-  <p>تتحكم الخاصية <code>format</code> التابعة للخيار <code>prerender</code> في بنية الملفات التي يكتبها Angular لكل مسار معروض مسبقًا. فبالنسبة إلى المسار <code>about</code>:</p>
+  <p>تتحكم الخاصية <code>format</code> التابعة للخيار <code>prerender</code> في بنية الملفات التي يكتبها Angular لكل route يُجري له الـ prerendering. فبالنسبة إلى route مساره <code>about</code>:</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
       <thead>
         <tr>
 <th><code>format</code></th>
-<th>الملف المعروض مسبقًا</th>
+<th>الملف الذي ينتجه الـ prerendering</th>
 </tr>
 
       </thead>
@@ -459,7 +459,7 @@
       </tbody>
     </table>
   </div>
-  <p>بحسب مزود الاستضافة الثابتة لديك، يمكنك ضبط <code>format</code> على <code>&quot;file&quot;</code> إذا كان مضيفك يتطلب ملفات <code>&lt;route&gt;.html</code> لتقديم المسارات دون إعادة التوجيه إلى عنوان ينتهي بشرطة مائلة.</p>
+  <p>بحسب جهة الاستضافة الثابتة لديك، يمكنك ضبط <code>format</code> على <code>&quot;file&quot;</code> إذا كان مضيفك يتطلب ملفات <code>&lt;route&gt;.html</code> لتقديم الـ routes دون عمل redirect إلى عنوان ينتهي بشرطة مائلة.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -480,18 +480,18 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> لا يُؤخذ خيار <code>format</code> في الحسبان إلا عندما لا ينتج البناء خادمًا.</p>
+        <p><strong>ملاحظة:</strong> لا يُؤخذ خيار <code>format</code> في الحسبان إلا عندما لا ينتج البناء خادمًا (server).</p>
       </div>
       
   <h2 id="caching-data-when-using-httpclient">
-    <a href="#caching-data-when-using-httpclient" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تخزين البيانات مؤقتًا عند استخدام HttpClient">تخزين البيانات مؤقتًا عند استخدام HttpClient</a>
+    <a href="#caching-data-when-using-httpclient" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ caching للبيانات عند استخدام HttpClient">الـ caching للبيانات عند استخدام HttpClient</a>
   </h2>
-  <p>يخزّن <a href="api/common/http/HttpClient"><code>HttpClient</code></a> طلبات الشبكة الصادرة مؤقتًا عند تشغيله على الخادم. وتُسلسَل هذه المعلومات وتُنقل إلى المتصفح ضمن HTML الأولي المرسل من الخادم. وفي المتصفح، يتحقق <a href="api/common/http/HttpClient"><code>HttpClient</code></a> مما إذا كانت لديه بيانات في الذاكرة المؤقتة، فإن وجدها أعاد استخدامها بدلًا من إرسال طلب HTTP جديد أثناء العرض الأولي للتطبيق. ويتوقف <a href="api/common/http/HttpClient"><code>HttpClient</code></a> عن استخدام الذاكرة المؤقتة بمجرد أن يصبح التطبيق <a href="api/core/ApplicationRef#isStable">مستقرًا</a> أثناء تشغيله في المتصفح.</p>
+  <p>يحفظ <a href="api/common/http/HttpClient"><code>HttpClient</code></a> طلبات (request) الشبكة الصادرة في الـ cache عند تشغيله على الخادم (server). ويُجرى الـ serialization لهذه المعلومات وتُنقل إلى المتصفح ضمن HTML الأولي المرسل من الخادم. وفي المتصفح، يتحقق <a href="api/common/http/HttpClient"><code>HttpClient</code></a> مما إذا كانت لديه بيانات في الـ cache، فإن وجدها أعاد استخدامها بدلًا من إرسال طلب HTTP جديد أثناء العرض الأولي للتطبيق. ويتوقف <a href="api/common/http/HttpClient"><code>HttpClient</code></a> عن استخدام الـ cache بمجرد أن يصبح التطبيق <a href="api/core/ApplicationRef#isStable">مستقرًا (stable)</a> أثناء تشغيله في المتصفح.</p>
 
   <h3 id="configuring-the-response-body-size-limit">
     <a href="#configuring-the-response-body-size-limit" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ضبط حد حجم جسم الاستجابة">ضبط حد حجم جسم الاستجابة</a>
   </h3>
-  <p>عندما يستخدم <a href="api/common/http/HttpClient"><code>HttpClient</code></a> الواجهة الخلفية الافتراضية المعتمدة على fetch أثناء العرض من جهة الخادم، يقيّد Angular كل جسم استجابة بحد 1 MB. ويمنع هذا الحد الخادم من تخزين استجابات كبيرة غير متوقعة في الذاكرة أثناء العرض. وإذا تجاوزت استجابة الحد المضبوط، يفشل الطلب مع الخطأ <a href="errors/NG02825">NG02825</a>.</p>
+  <p>عندما يستخدم <a href="api/common/http/HttpClient"><code>HttpClient</code></a> الـ backend الافتراضي المعتمد على fetch أثناء الـ server-side rendering، يقيّد Angular كل جسم استجابة (response) بحد 1 MB. ويمنع هذا الحد الخادم (server) من تخزين استجابات كبيرة غير متوقعة في الذاكرة أثناء العرض. وإذا تجاوزت استجابة الحد المضبوط، يفشل الطلب (request) مع الخطأ <a href="errors/NG02825">NG02825</a>.</p>
 <p>إذا كان تطبيقك يحتاج إلى جلب استجابات أكبر أثناء العرض على الخادم، فاضبط <code>maxResponseBodySize</code> في خيارات <code>provideServerRendering</code>:</p>
 <div class="docs-code">
     
@@ -509,7 +509,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
-  </div><p>يُضبط <code>maxResponseBodySize</code> بوحدة البايت، ويسري بشكل عام على طلبات <a href="api/common/http/HttpClient"><code>HttpClient</code></a> من جهة الخادم التي تستخدم الواجهة الخلفية المعتمدة على fetch.</p>
+  </div><p>يُضبط <code>maxResponseBodySize</code> بوحدة البايت، ويسري بشكل عام على طلبات <a href="api/common/http/HttpClient"><code>HttpClient</code></a> من جهة الخادم التي تستخدم الـ backend المعتمد على fetch.</p>
 
       <div class="docs-alert docs-alert-important">
         <p><strong>مهم:</strong> أبقِ هذا الحد صغيرًا بالقدر الذي يسمح به تطبيقك. فزيادته تتيح لطلبات جهة الخادم تخزين أجسام استجابة أكبر في الذاكرة، مما قد يزيد استهلاك الذاكرة وخطر هجمات حجب الخدمة (denial-of-service). ويُفضَّل نقل التنزيلات الكبيرة خارج العرض على الخادم.</p>
@@ -520,10 +520,10 @@
       </div>
       
   <h3 id="configuring-the-caching-options">
-    <a href="#configuring-the-caching-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ضبط خيارات التخزين المؤقت">ضبط خيارات التخزين المؤقت</a>
+    <a href="#configuring-the-caching-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ضبط خيارات الـ caching">ضبط خيارات الـ caching</a>
   </h3>
-  <p>يمكنك تخصيص كيفية تخزين Angular لاستجابات HTTP مؤقتًا أثناء العرض من جهة الخادم (SSR) وإعادة استخدامها أثناء الترطيب بضبط <a href="api/common/http/HttpTransferCacheOptions"><code>HttpTransferCacheOptions</code></a>.<br>ويُوفَّر هذا الإعداد بشكل عام باستخدام <a href="api/platform-browser/withHttpTransferCacheOptions"><code>withHttpTransferCacheOptions</code></a> داخل <a href="api/platform-browser/provideClientHydration"><code>provideClientHydration()</code></a>.</p>
-<p>يخزّن <a href="api/common/http/HttpClient"><code>HttpClient</code></a> افتراضيًا جميع طلبات <code>HEAD</code> و<code>QUERY</code> و<code>GET</code> التي لا تحتوي على ترويسات <code>Authorization</code> أو <code>Proxy-Authorization</code> أو <code>Cookie</code>، ولا تُرسل مع <code>withCredentials</code> أو مع أوضاع <code>credentials</code> في Fetch API التي يمكنها إرسال بيانات الاعتماد. ويتخطى Angular أيضًا ذاكرة النقل المؤقتة (transfer cache) عندما يتضمن الطلب أو الاستجابة توجيهات <code>Cache-Control</code> تمنع التخزين المؤقت (<code>no-store</code> أو <code>no-cache</code> أو <code>private</code>)، أو عندما يُضبط خيار <code>cache</code> في Fetch API على <code>no-store</code> أو <code>no-cache</code>. وتُتخطى كذلك الاستجابات التي تحمل ترويسة <code>Set-Cookie</code>. ويمكنك تجاوز إعدادات تصفية الطلبات باستخدام <a href="api/platform-browser/withHttpTransferCacheOptions"><code>withHttpTransferCacheOptions</code></a> في إعداد الترطيب.</p>
+  <p>يمكنك تخصيص كيفية حفظ Angular لاستجابات (response) HTTP في الـ cache أثناء الـ server-side rendering (SSR) وإعادة استخدامها أثناء الـ hydration بضبط <a href="api/common/http/HttpTransferCacheOptions"><code>HttpTransferCacheOptions</code></a>.<br>ويُوفَّر هذا الإعداد بشكل عام باستخدام <a href="api/platform-browser/withHttpTransferCacheOptions"><code>withHttpTransferCacheOptions</code></a> داخل <a href="api/platform-browser/provideClientHydration"><code>provideClientHydration()</code></a>.</p>
+<p>يحفظ <a href="api/common/http/HttpClient"><code>HttpClient</code></a> افتراضيًا في الـ cache جميع طلبات <code>HEAD</code> و<code>QUERY</code> و<code>GET</code> التي لا تحتوي على ترويسات <code>Authorization</code> أو <code>Proxy-Authorization</code> أو <code>Cookie</code>، ولا تُرسل مع <code>withCredentials</code> أو مع أوضاع <code>credentials</code> في Fetch API التي يمكنها إرسال بيانات الاعتماد. ويتخطى Angular أيضًا الـ transfer cache عندما يتضمن الطلب (request) أو الاستجابة توجيهات <code>Cache-Control</code> تمنع الـ caching (<code>no-store</code> أو <code>no-cache</code> أو <code>private</code>)، أو عندما يُضبط خيار <code>cache</code> في Fetch API على <code>no-store</code> أو <code>no-cache</code>. وتُتخطى كذلك الاستجابات التي تحمل ترويسة <code>Set-Cookie</code>. ويمكنك تجاوز إعدادات تصفية الطلبات باستخدام <a href="api/platform-browser/withHttpTransferCacheOptions"><code>withHttpTransferCacheOptions</code></a> في إعداد الـ hydration.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -548,7 +548,7 @@
   <h3 id="includeheaders">
     <a href="#includeheaders" class="docs-anchor" tabindex="-1" aria-label="رابط إلى includeHeaders"><code>includeHeaders</code></a>
   </h3>
-  <p>يحدد ترويسات استجابة الخادم التي يجب تضمينها في العناصر المخزنة مؤقتًا.<br>لا تُضمَّن أي ترويسات افتراضيًا.</p>
+  <p>يحدد ترويسات استجابة (response) الخادم (server) التي يجب تضمينها في العناصر المحفوظة في الـ cache.<br>لا تُضمَّن أي ترويسات افتراضيًا.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/platform-browser/withHttpTransferCacheOptions">withHttpTransferCacheOptions</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -556,72 +556,72 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> تجنّب تضمين الترويسات الحساسة مثل رموز المصادقة. فقد تسرّب هذه بيانات خاصة بمستخدم معين بين الطلبات.</p>
+        <p><strong>مهم:</strong> تجنّب تضمين الترويسات الحساسة مثل الـ tokens الخاصة بالمصادقة. فقد تسرّب هذه الترويسات بيانات خاصة بمستخدم معين بين الطلبات (request).</p>
       </div>
-      <p>تضمين <code>Cache-Control</code> في <code>includeHeaders</code> لا يفعل سوى إتاحة تلك الترويسة في الاستجابة المرطَّبة. فـ Angular يقيّم أصلًا ترويسات <code>Cache-Control</code> تلقائيًا عندما يقرر ما إذا كان الطلب أو الاستجابة مؤهلًا لذاكرة النقل المؤقتة.</p>
+      <p>تضمين <code>Cache-Control</code> في <code>includeHeaders</code> لا يفعل سوى إتاحة تلك الترويسة في الاستجابة بعد الـ hydration. فـ Angular يقيّم أصلًا ترويسات <code>Cache-Control</code> تلقائيًا عندما يقرر ما إذا كان الطلب أو الاستجابة مؤهلًا للـ transfer cache.</p>
 
   <h3 id="includepostrequests">
     <a href="#includepostrequests" class="docs-anchor" tabindex="-1" aria-label="رابط إلى includePostRequests"><code>includePostRequests</code></a>
   </h3>
-  <p>لا تُخزَّن مؤقتًا افتراضيًا إلا طلبات <code>GET</code> و<code>QUERY</code> و<code>HEAD</code>.<br>ويمكنك تفعيل التخزين المؤقت لطلبات <code>POST</code> عندما تُستخدم بوصفها عمليات قراءة، مثل استعلامات GraphQL.</p>
+  <p>لا تُحفظ في الـ cache افتراضيًا إلا طلبات <code>GET</code> و<code>QUERY</code> و<code>HEAD</code>.<br>ويمكنك تفعيل الـ caching لطلبات <code>POST</code> عندما تُستخدم بوصفها عمليات قراءة، مثل استعلامات GraphQL.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/platform-browser/withHttpTransferCacheOptions">withHttpTransferCacheOptions</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  includePostRequests: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>لا تستخدم هذا إلا عندما تكون طلبات <code>POST</code> <strong>متكافئة التكرار (idempotent)</strong> ويكون من الآمن إعادة استخدامها بين العرض على الخادم والعرض على العميل. والطلبات ذات الأجسام من نوع <code>ArrayBuffer</code> أو <code>Blob</code> أو <code>FormData</code> لا تُخزَّن مؤقتًا أبدًا.</p>
+  </div><p>لا تستخدم هذا إلا عندما تكون طلبات <code>POST</code> <strong>متكافئة التكرار (idempotent)</strong> ويكون من الآمن إعادة استخدامها بين العرض على الخادم (server) والعرض على العميل (client). والطلبات (request) ذات الأجسام من نوع <code>ArrayBuffer</code> أو <code>Blob</code> أو <code>FormData</code> لا تُحفظ في الـ cache أبدًا.</p>
 
   <h3 id="includerequestswithauthheaders">
     <a href="#includerequestswithauthheaders" class="docs-anchor" tabindex="-1" aria-label="رابط إلى includeRequestsWithAuthHeaders"><code>includeRequestsWithAuthHeaders</code></a>
   </h3>
-  <p>يحدد ما إذا كانت الطلبات التي تحتوي على ترويسات <code>Authorization</code> أو <code>Proxy‑Authorization</code> أو <code>Cookie</code> مؤهلة للتخزين المؤقت.<br>تُستبعد هذه افتراضيًا لمنع تخزين الاستجابات الخاصة بمستخدم معين.</p>
+  <p>يحدد ما إذا كانت الطلبات (request) التي تحتوي على ترويسات <code>Authorization</code> أو <code>Proxy‑Authorization</code> أو <code>Cookie</code> مؤهلة للـ caching.<br>تُستبعد هذه افتراضيًا لمنع حفظ الاستجابات (response) الخاصة بمستخدم معين في الـ cache.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/platform-browser/withHttpTransferCacheOptions">withHttpTransferCacheOptions</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  includeRequestsWithAuthHeaders: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>لا تفعّله إلا عندما <strong>لا</strong> تؤثر ترويسات المصادقة في محتوى الاستجابة (مثل الرموز العامة لواجهات برمجة التحليلات).</p>
+  </div><p>لا تفعّله إلا عندما <strong>لا</strong> تؤثر ترويسات المصادقة في محتوى الاستجابة (مثل الـ tokens العامة للـ APIs الخاصة بالتحليلات).</p>
 
   <h3 id="includerequestswithcredentials">
     <a href="#includerequestswithcredentials" class="docs-anchor" tabindex="-1" aria-label="رابط إلى includeRequestsWithCredentials"><code>includeRequestsWithCredentials</code></a>
   </h3>
-  <p>يحدد ما إذا كانت الطلبات المرسلة باستخدام <code>withCredentials</code> أو أوضاع <code>credentials</code> في Fetch API (<code>include</code> أو <code>same-origin</code>) مؤهلة للتخزين المؤقت.<br>تُستبعد هذه افتراضيًا لمنع تخزين الاستجابات الخاصة بمستخدم معين.</p>
+  <p>يحدد ما إذا كانت الطلبات (request) المرسلة باستخدام <code>withCredentials</code> أو أوضاع <code>credentials</code> في Fetch API (<code>include</code> أو <code>same-origin</code>) مؤهلة للـ caching.<br>تُستبعد هذه افتراضيًا لمنع حفظ الاستجابات (response) الخاصة بمستخدم معين في الـ cache.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/platform-browser/withHttpTransferCacheOptions">withHttpTransferCacheOptions</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  includeRequestsWithCredentials: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>لا تفعّله إلا عندما تُرجع الطلبات المرسلة ببيانات اعتماد استجابات يكون من الآمن تخزينها مؤقتًا.</p>
+  </div><p>لا تفعّله إلا عندما تُرجع الطلبات المرسلة ببيانات اعتماد استجابات يكون من الآمن حفظها في الـ cache.</p>
 
   <h3 id="includenoncacheablerequests">
     <a href="#includenoncacheablerequests" class="docs-anchor" tabindex="-1" aria-label="رابط إلى includeNonCacheableRequests"><code>includeNonCacheableRequests</code></a>
   </h3>
-  <p>يحدد ما إذا كانت الطلبات والاستجابات التي تحتوي على توجيهات <code>Cache-Control</code> تمنع التخزين المؤقت (<code>no-store</code> أو <code>no-cache</code> أو <code>private</code>)، أو الاستجابات التي تحمل ترويسة <code>Set-Cookie</code>، أو الطلبات التي تستخدم خيارات <code>cache</code> في Fetch API (<code>no-store</code> أو <code>no-cache</code>)، مؤهلة للتخزين المؤقت.<br>تُستبعد هذه افتراضيًا احترامًا لضوابط التخزين المؤقت في HTTP.</p>
+  <p>يحدد ما إذا كانت الطلبات (request) والاستجابات (response) التي تحتوي على توجيهات <code>Cache-Control</code> تمنع الـ caching (<code>no-store</code> أو <code>no-cache</code> أو <code>private</code>)، أو الاستجابات التي تحمل ترويسة <code>Set-Cookie</code>، أو الطلبات التي تستخدم خيارات <code>cache</code> في Fetch API (<code>no-store</code> أو <code>no-cache</code>)، مؤهلة للـ caching.<br>تُستبعد هذه افتراضيًا احترامًا لضوابط الـ caching في HTTP.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/platform-browser/withHttpTransferCacheOptions">withHttpTransferCacheOptions</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  includeNonCacheableRequests: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>لا تفعّله إلا عندما تحتاج إلى تجاوز قيود التحكم في التخزين المؤقت لأغراض التخزين المؤقت للنقل.</p>
+  </div><p>لا تفعّله إلا عندما تحتاج إلى تجاوز قيود الـ cache-control لأغراض الـ transfer caching.</p>
 
   <h3 id="perrequest-overrides">
     <a href="#perrequest-overrides" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التجاوزات لكل طلب">التجاوزات لكل طلب</a>
   </h3>
-  <p>يمكنك تجاوز سلوك التخزين المؤقت لطلب معين باستخدام خيار الطلب <code>transferCache</code>.</p>
+  <p>يمكنك تجاوز سلوك الـ caching لطلب (request) معين باستخدام خيار الطلب <code>transferCache</code>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Include specific headers for this request</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">http.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/api/profile'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, {transferCache: {includeHeaders: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'CustomHeader'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]}});</span></span></code></pre>
   </div>
   <h3 id="disabling-caching">
-    <a href="#disabling-caching" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعطيل التخزين المؤقت">تعطيل التخزين المؤقت</a>
+    <a href="#disabling-caching" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعطيل الـ caching">تعطيل الـ caching</a>
   </h3>
-  <p>يمكنك تعطيل التخزين المؤقت لطلبات HTTP المرسلة من الخادم إما بشكل عام أو لكل طلب على حدة.</p>
+  <p>يمكنك تعطيل الـ caching لطلبات (request) HTTP المرسلة من الخادم (server) إما بشكل عام أو لكل طلب على حدة.</p>
 
   <h4 id="globally">
     <a href="#globally" class="docs-anchor" tabindex="-1" aria-label="رابط إلى بشكل عام">بشكل عام</a>
   </h4>
-  <p>لتعطيل التخزين المؤقت لجميع الطلبات في تطبيقك، استخدم ميزة <a href="api/platform-browser/withNoHttpTransferCache"><code>withNoHttpTransferCache</code></a>:</p>
+  <p>لتعطيل الـ caching لجميع الطلبات (request) في تطبيقك، استخدم ميزة <a href="api/platform-browser/withNoHttpTransferCache"><code>withNoHttpTransferCache</code></a>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -637,7 +637,7 @@
   <h4 id="filtering">
     <a href="#filtering" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التصفية">التصفية</a>
   </h4>
-  <p>يمكنك أيضًا تعطيل التخزين المؤقت انتقائيًا لطلبات معينة باستخدام الخيار <a href="api/common/http/HttpTransferCacheOptions"><code>filter</code></a> في <a href="api/platform-browser/withHttpTransferCacheOptions"><code>withHttpTransferCacheOptions</code></a>. فمثلًا، يمكنك تعطيل التخزين المؤقت لنقطة نهاية محددة في واجهة برمجية:</p>
+  <p>يمكنك أيضًا تعطيل الـ caching انتقائيًا لطلبات (request) معينة باستخدام الخيار <a href="api/common/http/HttpTransferCacheOptions"><code>filter</code></a> في <a href="api/platform-browser/withHttpTransferCacheOptions"><code>withHttpTransferCacheOptions</code></a>. فمثلًا، يمكنك تعطيل الـ caching لنقطة نهاية محددة في الـ API:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -660,14 +660,14 @@
   <h4 id="per-request">
     <a href="#per-request" class="docs-anchor" tabindex="-1" aria-label="رابط إلى لكل طلب">لكل طلب</a>
   </h4>
-  <p>لتعطيل التخزين المؤقت لطلب منفرد، يمكنك تحديد الخيار <a href="api/common/http/HttpRequest#transferCache"><code>transferCache</code></a> في <a href="api/common/http/HttpRequest"><code>HttpRequest</code></a>.</p>
+  <p>لتعطيل الـ caching لطلب (request) منفرد، يمكنك تحديد الخيار <a href="api/common/http/HttpRequest#transferCache"><code>transferCache</code></a> في <a href="api/common/http/HttpRequest"><code>HttpRequest</code></a>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">httpClient.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/api/sensitive-data'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, {transferCache: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>لا يخزّن <code>HttpTransferCache</code> الطلبات أو الاستجابات التي ترفض التخزين المؤقت صراحةً. فيتخطى Angular التخزين في ذاكرة النقل المؤقتة عندما يتضمن الطلب ترويسة <code>Cache-Control</code> بقيمة <code>no-store</code> أو <code>no-cache</code> أو <code>private</code>، أو عندما يستخدم الطلب خيار <code>cache</code> في Fetch API مضبوطًا على <code>no-store</code> أو <code>no-cache</code>. ولا تُخزَّن أيضًا في ذاكرة النقل المؤقتة الاستجابات التي تحمل <code>Cache-Control: no-store</code> أو <code>Cache-Control: no-cache</code> أو <code>Cache-Control: private</code>. وكذلك لا تُخزَّن الاستجابات التي تتضمن ترويسة <code>Set-Cookie</code>، لأنها تحمل عادةً حالة خاصة بمستخدم معين.</p>
+  </div><p>لا يحفظ <code>HttpTransferCache</code> في الـ cache الطلبات أو الاستجابات (response) التي ترفض الـ caching صراحةً. فيتخطى Angular الحفظ في الـ transfer cache عندما يتضمن الطلب ترويسة <code>Cache-Control</code> بقيمة <code>no-store</code> أو <code>no-cache</code> أو <code>private</code>، أو عندما يستخدم الطلب خيار <code>cache</code> في Fetch API مضبوطًا على <code>no-store</code> أو <code>no-cache</code>. ولا تُحفظ أيضًا في الـ transfer cache الاستجابات التي تحمل <code>Cache-Control: no-store</code> أو <code>Cache-Control: no-cache</code> أو <code>Cache-Control: private</code>. وكذلك لا تُحفظ الاستجابات التي تتضمن ترويسة <code>Set-Cookie</code>، لأنها تحمل عادةً حالة (state) خاصة بمستخدم معين.</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> إذا كان تطبيقك يستخدم أصول HTTP (origins) مختلفة لإجراء استدعاءات الواجهة البرمجية على الخادم وعلى العميل، فإن الرمز <a href="api/common/http/HTTP_TRANSFER_CACHE_ORIGIN_MAP"><code>HTTP_TRANSFER_CACHE_ORIGIN_MAP</code></a> يتيح لك إنشاء تعيين بين تلك الأصول، بحيث تتمكن ميزة <code>HttpTransferCache</code> من التعرف على تلك الطلبات على أنها الطلبات نفسها، وإعادة استخدام البيانات المخزنة على الخادم أثناء الترطيب على العميل.</p>
+        <p><strong>ملاحظة:</strong> إذا كان تطبيقك يستخدم أصول HTTP (origins) مختلفة لإجراء استدعاءات الـ API على الخادم (server) وعلى العميل (client)، فإن الـ token <a href="api/common/http/HTTP_TRANSFER_CACHE_ORIGIN_MAP"><code>HTTP_TRANSFER_CACHE_ORIGIN_MAP</code></a> يتيح لك إنشاء تعيين بين تلك الأصول، بحيث تتمكن ميزة <code>HttpTransferCache</code> من التعرف على تلك الطلبات على أنها الطلبات نفسها، وإعادة استخدام البيانات المحفوظة في الـ cache على الخادم أثناء الـ hydration على العميل.</p>
       </div>
       
   <h2 id="configuring-a-server">
@@ -677,7 +677,7 @@
   <h3 id="nodejs">
     <a href="#nodejs" class="docs-anchor" tabindex="-1" aria-label="رابط إلى Node.js">Node.js</a>
   </h3>
-  <p>توسّع <code>@angular/ssr/node</code> الحزمة <code>@angular/ssr</code> خصيصًا لبيئات Node.js. وتوفّر واجهات برمجية تسهّل تنفيذ العرض من جهة الخادم داخل تطبيق Node.js الخاص بك. للحصول على قائمة كاملة بالدوال وأمثلة الاستخدام، راجع <a href="api/ssr/node/AngularNodeAppEngine">مرجع API الخاص بـ <code>@angular/ssr/node</code></a>.</p>
+  <p>توسّع <code>@angular/ssr/node</code> الـ package <code>@angular/ssr</code> خصيصًا لبيئات Node.js. وتوفّر APIs تسهّل تنفيذ الـ server-side rendering داخل تطبيق Node.js. للحصول على قائمة كاملة بالدوال (function) وأمثلة الاستخدام، راجع <a href="api/ssr/node/AngularNodeAppEngine">مرجع API الخاص بـ <code>@angular/ssr/node</code></a>.</p>
 <div class="docs-code" header="server.ts">
     <div class="docs-code-header"><h3>server.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -711,7 +711,7 @@
   <h3 id="non-nodejs">
     <a href="#non-nodejs" class="docs-anchor" tabindex="-1" aria-label="رابط إلى بيئات غير Node.js">بيئات غير Node.js</a>
   </h3>
-  <p>توفّر <code>@angular/ssr</code> الواجهات البرمجية الأساسية لعرض تطبيق Angular من جهة الخادم على منصات غير Node.js. وتعتمد على كائني <a href="https://developer.mozilla.org/en-US/docs/Web/API/Request" target="_blank"><code>Request</code></a> و<a href="https://developer.mozilla.org/en-US/docs/Web/API/Response" target="_blank"><code>Response</code></a> القياسيين من Web API، مما يمكّنك من دمج Angular SSR في بيئات خوادم متنوعة. للحصول على معلومات مفصلة وأمثلة، راجع <a href="api/ssr/AngularAppEngine">مرجع API الخاص بـ <code>@angular/ssr</code></a>.</p>
+  <p>توفّر <code>@angular/ssr</code> الـ APIs الأساسية لتنفيذ الـ server-side rendering لتطبيق Angular على منصات غير Node.js. وتعتمد على كائني <a href="https://developer.mozilla.org/en-US/docs/Web/API/Request" target="_blank"><code>Request</code></a> و<a href="https://developer.mozilla.org/en-US/docs/Web/API/Response" target="_blank"><code>Response</code></a> القياسيين من Web API، مما يمكّنك من دمج Angular SSR في بيئات خوادم (server) متنوعة. للحصول على معلومات مفصلة وأمثلة، راجع <a href="api/ssr/AngularAppEngine">مرجع API الخاص بـ <code>@angular/ssr</code></a>.</p>
 <div class="docs-code" header="server.ts">
     <div class="docs-code-header"><h3>server.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/ssr/AngularAppEngine">AngularAppEngine</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/ssr/createRequestHandler">createRequestHandler</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/ssr'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>

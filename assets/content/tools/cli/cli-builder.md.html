@@ -4,23 +4,23 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">أدوات البناء في Angular CLI</h1>
+    <h1 tabindex="-1">الـ builders في Angular CLI</h1>
   </div>
     </header>
-    <p>ينفّذ عدد من أوامر Angular CLI عملية معقدة على شيفرتك، مثل بناء تطبيقك أو اختباره أو تشغيله على خادم.
-تستخدم هذه الأوامر أداة داخلية تسمى Architect لتشغيل <em>أدوات بناء CLI</em> (builders)، التي تستدعي بدورها أداة أخرى (أداة تحزيم (bundler)، أو مشغّل اختبارات، أو خادمًا) لإنجاز المهمة المطلوبة.
-ويمكن لأدوات البناء المخصصة أن تنفّذ مهمة جديدة كليًا، أو أن تغيّر أداة الطرف الثالث التي يستخدمها أمر موجود.</p>
-<p>يشرح هذا المستند كيف تتكامل أدوات بناء CLI مع ملف إعدادات مساحة العمل (workspace)، ويبيّن كيف يمكنك إنشاء أداة بناء خاصة بك.</p>
+    <p>ينفّذ عدد من أوامر Angular CLI عملية معقدة على شيفرتك، مثل بناء تطبيقك أو اختباره أو تشغيله على خادم (server).
+تستخدم هذه الأوامر أداة داخلية تسمى Architect لتشغيل <em>CLI builders</em>، التي تستدعي بدورها أداة أخرى (bundler، أو test runner، أو خادمًا) لإنجاز المهمة المطلوبة.
+ويمكن للـ builders المخصصة أن تنفّذ مهمة جديدة كليًا، أو أن تغيّر أداة الطرف الثالث التي يستخدمها أمر موجود.</p>
+<p>يشرح هذا المستند كيف تتكامل الـ CLI builders مع ملف إعدادات الـ workspace، ويبيّن كيف يمكنك إنشاء builder خاص بك.</p>
 
       <div class="docs-alert docs-alert-helpful">
         <p><strong>مفيد:</strong> تجد شيفرة الأمثلة المستخدمة هنا في <a href="https://github.com/mgechev/cli-builders-demo" target="_blank">مستودع GitHub</a> هذا.</p>
       </div>
       
   <h2 id="cli-builders">
-    <a href="#cli-builders" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أدوات بناء CLI">أدوات بناء CLI</a>
+    <a href="#cli-builders" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ CLI builders">الـ CLI builders</a>
   </h2>
-  <p>تفوّض أداة Architect الداخلية العمل إلى دوال معالجة تسمى <em>أدوات البناء</em>.
-تستقبل دالة معالج أداة البناء وسيطين:</p>
+  <p>تفوّض أداة Architect الداخلية العمل إلى دوال معالجة (handler function) تسمى <em>builders</em>.
+تستقبل دالة معالج الـ builder وسيطين (argument):</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -44,25 +44,25 @@
       </tbody>
     </table>
   </div>
-  <p>الفصل بين المسؤوليات هنا هو نفسه المتّبع في <a href="tools/cli/schematics-authoring">مخططات التوليد (schematics)</a>، التي تُستخدم لأوامر CLI الأخرى التي تمس شيفرتك (مثل <code>ng generate</code>).</p>
+  <p>الفصل بين المسؤوليات هنا هو نفسه المتّبع في <a href="tools/cli/schematics-authoring">الـ schematics</a>، التي تُستخدم لأوامر CLI الأخرى التي تمس شيفرتك (مثل <code>ng generate</code>).</p>
 
   <ul class="docs-list">
-    <li>يأتي الكائن <code>options</code> من خيارات مستخدم CLI وإعداداته، بينما توفّر واجهة CLI Builder API الكائن <code>context</code> تلقائيًا.</li>
+    <li>يأتي الكائن <code>options</code> من خيارات مستخدم CLI وإعداداته، بينما يوفّر الـ CLI Builder API الكائن <code>context</code> تلقائيًا.</li>
 <li>إضافةً إلى معلومات السياق، يتيح الكائن <code>context</code> أيضًا الوصول إلى دالة للجدولة هي <code>context.scheduleTarget()</code>.
-ينفّذ المجدول دالة معالج أداة البناء بإعدادات هدف (target) معيّنة.</li>
+ينفّذ المجدول دالة معالج الـ builder بإعدادات هدف (target) معيّنة.</li>
 
   </ul>
-  <p>يمكن أن تكون دالة معالج أداة البناء متزامنة (تُرجع قيمة)، أو غير متزامنة (تُرجع <code>Promise</code>)، أو أن تراقب وتُرجع عدة قيم (تُرجع <code>Observable</code>).
+  <p>يمكن أن تكون دالة معالج الـ builder متزامنة (synchronous) وتُرجع قيمة، أو غير متزامنة (asynchronous) وتُرجع <code>Promise</code>، أو أن تراقب وتُرجع عدة قيم بإرجاع <code>Observable</code>.
 يجب أن تكون القيم المُرجعة دائمًا من النوع <code>BuilderOutput</code>.
-يحتوي هذا الكائن على حقل منطقي <code>success</code> وحقل اختياري <code>error</code> يمكن أن يتضمن رسالة خطأ.</p>
-<p>يوفّر Angular بعض أدوات البناء التي يستخدمها CLI لأوامر مثل <code>ng build</code> و<code>ng test</code>.
-يمكنك العثور على إعدادات الأهداف الافتراضية لهذه الأدوات وغيرها من أدوات بناء CLI المدمجة، وضبطها، في قسم "architect" من <a href="reference/configs/workspace-config">ملف إعدادات مساحة العمل</a>، وهو <code>angular.json</code>.
-كما يمكنك توسيع Angular وتخصيصه بإنشاء أدوات بناء خاصة بك، تستطيع تشغيلها مباشرةً باستخدام <a href="cli/run">أمر <code>ng run</code> في CLI</a>.</p>
+يحتوي هذا الكائن (object) على حقل منطقي (boolean) <code>success</code> وحقل اختياري <code>error</code> يمكن أن يتضمن رسالة خطأ.</p>
+<p>يوفّر Angular بعض الـ builders التي يستخدمها الـ CLI لأوامر مثل <code>ng build</code> و<code>ng test</code>.
+يمكنك العثور على إعدادات الأهداف الافتراضية لهذه الـ builders وغيرها من الـ CLI builders المدمجة، وضبطها، في قسم "architect" من <a href="reference/configs/workspace-config">ملف إعدادات الـ workspace</a>، وهو <code>angular.json</code>.
+كما يمكنك توسيع Angular وتخصيصه بإنشاء builders خاصة بك، تستطيع تشغيلها مباشرةً باستخدام <a href="cli/run">أمر <code>ng run</code> في الـ CLI</a>.</p>
 
   <h3 id="builder-project-structure">
-    <a href="#builder-project-structure" class="docs-anchor" tabindex="-1" aria-label="رابط إلى بنية مشروع أداة البناء">بنية مشروع أداة البناء</a>
+    <a href="#builder-project-structure" class="docs-anchor" tabindex="-1" aria-label="رابط إلى بنية مشروع الـ builder">بنية مشروع الـ builder</a>
   </h3>
-  <p>توجد أداة البناء في مجلد "مشروع" تشبه بنيته مساحة عمل Angular، مع ملفات إعدادات عامة في المستوى الأعلى، وإعدادات أكثر تحديدًا في مجلد مصدر يحتوي على ملفات الشيفرة التي تعرّف السلوك.
+  <p>يوجد الـ builder في مجلد "مشروع" تشبه بنيته الـ workspace في Angular، مع ملفات إعدادات عامة في المستوى الأعلى، وإعدادات أكثر تحديدًا في مجلد مصدر يحتوي على ملفات الشيفرة التي تعرّف السلوك.
 على سبيل المثال، قد يحتوي مجلدك <code>my-builder</code> على الملفات التالية.</p>
 
   <div class="docs-table docs-scroll-track-transparent">
@@ -77,7 +77,7 @@
       <tbody>
         <tr>
 <td align="left"><code>src/my-builder.ts</code></td>
-<td align="left">الملف المصدري الرئيسي لتعريف أداة البناء.</td>
+<td align="left">الملف المصدري الرئيسي لتعريف الـ builder.</td>
 </tr>
 <tr>
 <td align="left"><code>src/my-builder.spec.ts</code></td>
@@ -85,15 +85,15 @@
 </tr>
 <tr>
 <td align="left"><code>src/schema.json</code></td>
-<td align="left">تعريف خيارات مُدخلات أداة البناء.</td>
+<td align="left">تعريف خيارات مُدخلات الـ builder.</td>
 </tr>
 <tr>
 <td align="left"><code>builders.json</code></td>
-<td align="left">تعريف أدوات البناء.</td>
+<td align="left">تعريف الـ builders.</td>
 </tr>
 <tr>
 <td align="left"><code>package.json</code></td>
-<td align="left">التبعيات. راجع <a href="https://docs.npmjs.com/files/package.json" target="_blank">https://docs.npmjs.com/files/package.json</a>.</td>
+<td align="left">الـ dependencies. راجع <a href="https://docs.npmjs.com/files/package.json" target="_blank">https://docs.npmjs.com/files/package.json</a>.</td>
 </tr>
 <tr>
 <td align="left"><code>tsconfig.json</code></td>
@@ -103,15 +103,15 @@
       </tbody>
     </table>
   </div>
-  <p>يمكن نشر أدوات البناء على <code>npm</code>، راجع <a href="tools/libraries/creating-libraries">نشر مكتبتك</a>.</p>
+  <p>يمكن نشر الـ builders على <code>npm</code>، راجع <a href="tools/libraries/creating-libraries">نشر مكتبتك</a>.</p>
 
   <h2 id="creating-a-builder">
-    <a href="#creating-a-builder" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء أداة بناء">إنشاء أداة بناء</a>
+    <a href="#creating-a-builder" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء builder">إنشاء builder</a>
   </h2>
-  <p>على سبيل المثال، أنشئ أداة بناء تنسخ ملفًا إلى موقع جديد.
-لإنشاء أداة بناء، استخدم دالة <code>createBuilder()</code> من CLI Builder، وأرجع كائنًا من النوع <code>Promise&lt;BuilderOutput&gt;</code>.</p>
-<div class="docs-code" path="adev/src/content/examples/cli-builder/src/my-builder.ts" header="src/my-builder.ts (هيكل أداة البناء)">
-    <div class="docs-code-header"><h3>src/my-builder.ts (هيكل أداة البناء)</h3></div>
+  <p>على سبيل المثال، أنشئ builder ينسخ ملفًا إلى موقع جديد.
+لإنشاء builder، استخدم دالة <code>createBuilder()</code> من CLI Builder، وأرجع كائنًا (object) من النوع <code>Promise&lt;BuilderOutput&gt;</code>.</p>
+<div class="docs-code" path="adev/src/content/examples/cli-builder/src/my-builder.ts" header="src/my-builder.ts (هيكل الـ builder)">
+    <div class="docs-code-header"><h3>src/my-builder.ts (هيكل الـ builder)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {BuilderContext, BuilderOutput, createBuilder} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular-devkit/architect'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {JsonObject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular-devkit/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
@@ -124,11 +124,11 @@
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">async</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> function</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> copyFileBuilder</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">options</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Options</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">context</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> BuilderContext</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Promise</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">BuilderOutput</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>لنُضِف الآن بعض المنطق إليها.
-تستخرج الشيفرة التالية مساري الملف المصدر والملف الوجهة من خيارات المستخدم، وتنسخ الملف من المصدر إلى الوجهة (باستخدام <a href="https://nodejs.org/api/fs.html#fs_fspromises_copyfile_src_dest_mode" target="_blank">نسخة Promise من دالة Node.js المدمجة <code>copyFile()</code></a>).
+  </div><p>لنُضِف الآن بعض المنطق إليه.
+تستخرج الشيفرة التالية مساري الملف المصدر والملف الوجهة من خيارات المستخدم، وتنسخ الملف من المصدر إلى الوجهة (باستخدام <a href="https://nodejs.org/api/fs.html#fs_fspromises_copyfile_src_dest_mode" target="_blank">نسخة Promise من الدالة المدمجة <code>copyFile()</code> في Node.js</a>).
 وإذا فشلت عملية النسخ، تُرجع خطأً مع رسالة عن المشكلة الكامنة.</p>
-<div class="docs-code" path="adev/src/content/examples/cli-builder/src/my-builder.ts" header="src/my-builder.ts (أداة البناء)">
-    <div class="docs-code-header"><h3>src/my-builder.ts (أداة البناء)</h3></div>
+<div class="docs-code" path="adev/src/content/examples/cli-builder/src/my-builder.ts" header="src/my-builder.ts (الـ builder)">
+    <div class="docs-code-header"><h3>src/my-builder.ts (الـ builder)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {BuilderContext, BuilderOutput, createBuilder} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular-devkit/architect'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {JsonObject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular-devkit/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {promises </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">as</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> fs} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'fs'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -156,10 +156,10 @@
     <a href="#handling-output" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التعامل مع المخرجات">التعامل مع المخرجات</a>
   </h3>
   <p>افتراضيًا، لا تطبع <code>copyFile()</code> أي شيء في المخرج القياسي للعملية أو مخرج الأخطاء.
-وإذا حدث خطأ، فقد يصعب فهم ما كانت أداة البناء تحاول فعله بالضبط عند وقوع المشكلة.
-أضف سياقًا إضافيًا بتسجيل معلومات إضافية باستخدام واجهة <code>Logger</code>.
-ويسمح ذلك أيضًا بتنفيذ أداة البناء نفسها في عملية منفصلة، حتى لو كان المخرج القياسي ومخرج الأخطاء معطّلين.</p>
-<p>يمكنك الحصول على نسخة (instance) من <code>Logger</code> من السياق.</p>
+وإذا حدث خطأ، فقد يصعب فهم ما كان الـ builder يحاول فعله بالضبط عند وقوع المشكلة.
+أضف سياقًا إضافيًا بتسجيل معلومات إضافية باستخدام الـ <code>Logger</code> API.
+ويسمح ذلك أيضًا بتنفيذ الـ builder نفسه في عملية منفصلة، حتى لو كان المخرج القياسي ومخرج الأخطاء معطّلين.</p>
+<p>يمكنك الحصول على نسخة من <code>Logger</code> من السياق.</p>
 <div class="docs-code" path="adev/src/content/examples/cli-builder/src/my-builder.ts" header="src/my-builder.ts (التعامل مع المخرجات)">
     <div class="docs-code-header"><h3>src/my-builder.ts (التعامل مع المخرجات)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">try</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -175,17 +175,17 @@
   <h3 id="progress-and-status-reporting">
     <a href="#progress-and-status-reporting" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الإبلاغ عن التقدم والحالة">الإبلاغ عن التقدم والحالة</a>
   </h3>
-  <p>تتضمن واجهة CLI Builder API أدوات للإبلاغ عن التقدم والحالة، ويمكنها أن تقدّم تلميحات لبعض الدوال والواجهات.</p>
-<p>للإبلاغ عن التقدم، استخدم الدالة <code>context.reportProgress()</code>، التي تستقبل وسائط هي قيمة حالية، وقيمة إجمالية اختيارية، ونص الحالة.
+  <p>يتضمن الـ CLI Builder API أدوات للإبلاغ عن التقدم والحالة، ويمكنه أن يقدّم تلميحات لبعض الدوال (function) والواجهات (interface).</p>
+<p>للإبلاغ عن التقدم، استخدم الدالة <code>context.reportProgress()</code>، التي تستقبل وسائط (argument) هي قيمة حالية، وقيمة إجمالية اختيارية، وسلسلة الحالة النصية (string).
 يمكن أن يكون الإجمالي أي رقم. فعلى سبيل المثال، إذا كنت تعرف عدد الملفات التي عليك معالجتها، فيمكن أن يكون الإجمالي عدد الملفات، والقيمة الحالية عدد ما عولج منها حتى الآن.
-يبقى نص الحالة دون تغيير ما لم تمرّر قيمة نصية جديدة.</p>
-<p>في مثالنا، إما أن تكون عملية النسخ قد انتهت أو ما تزال قيد التنفيذ، ولذلك لا حاجة إلى تقرير عن التقدم، لكن يمكنك الإبلاغ عن الحالة كي تعرف أداة البناء الأم التي استدعت أداتنا ما يجري.
-استخدم الدالة <code>context.reportStatus()</code> لتوليد نص حالة بأي طول.</p>
+تبقى سلسلة الحالة النصية دون تغيير ما لم تمرّر قيمة نصية جديدة.</p>
+<p>في مثالنا، إما أن تكون عملية النسخ قد انتهت أو ما تزال قيد التنفيذ، ولذلك لا حاجة إلى تقرير عن التقدم، لكن يمكنك الإبلاغ عن الحالة كي يعرف الـ builder الأب (parent) الذي استدعى الـ builder الخاص بنا ما يجري.
+استخدم الدالة <code>context.reportStatus()</code> لتوليد سلسلة حالة نصية بأي طول.</p>
 
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>مفيد:</strong> لا يوجد ما يضمن عرض النص الطويل كاملًا؛ فقد يُقتطع ليلائم واجهة المستخدم التي تعرضه.</p>
+        <p><strong>مفيد:</strong> لا يوجد ما يضمن عرض السلسلة النصية الطويلة كاملةً؛ فقد تُقتطع لتلائم واجهة المستخدم التي تعرضها.</p>
       </div>
-      <p>مرّر نصًا فارغًا لإزالة الحالة.</p>
+      <p>مرّر سلسلة نصية فارغة لإزالة الحالة.</p>
 <div class="docs-code" path="adev/src/content/examples/cli-builder/src/my-builder.ts" header="src/my-builder.ts (الإبلاغ عن التقدم)">
     <div class="docs-code-header"><h3>src/my-builder.ts (الإبلاغ عن التقدم)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">context.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">reportStatus</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`Copying ${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">options</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">source</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">} to ${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">options</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">.</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">destination</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}.`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
@@ -203,19 +203,19 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {success: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
   </div>
   <h2 id="builder-input">
-    <a href="#builder-input" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مُدخلات أداة البناء">مُدخلات أداة البناء</a>
+    <a href="#builder-input" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مُدخلات الـ builder">مُدخلات الـ builder</a>
   </h2>
-  <p>يمكنك استدعاء أداة البناء بشكل غير مباشر عبر أمر CLI مثل <code>ng build</code>، أو مباشرةً باستخدام أمر <code>ng run</code> في Angular CLI.
+  <p>يمكنك استدعاء الـ builder بشكل غير مباشر عبر أمر CLI مثل <code>ng build</code>، أو مباشرةً باستخدام أمر <code>ng run</code> في Angular CLI.
 وفي كلتا الحالتين، يجب أن تقدّم المُدخلات المطلوبة، لكن يمكنك ترك المُدخلات الأخرى تأخذ قيمها الافتراضية المضبوطة مسبقًا من أجل <em>هدف</em> معيّن، أو المحددة بواسطة <a href="tools/cli/environments">إعدادات</a>، أو المعيّنة في سطر الأوامر.</p>
 
   <h3 id="input-validation">
     <a href="#input-validation" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحقق من المُدخلات">التحقق من المُدخلات</a>
   </h3>
-  <p>تعرّف مُدخلات أداة البناء في بنية JSON (schema) مرتبطة بتلك الأداة.
-وعلى غرار مخططات التوليد، تجمع أداة Architect قيم المُدخلات بعد تحديدها في كائن <code>options</code>، وتتحقق من أنواعها وفق بنية JSON قبل تمريرها إلى دالة أداة البناء.</p>
-<p>في مثال أداة البناء لدينا، ينبغي أن يكون <code>options</code> كائنًا من النوع <code>JsonObject</code> بمفتاحين:
-<code>source</code> و<code>destination</code>، وكل منهما نص.</p>
-<p>يمكنك تقديم بنية JSON التالية للتحقق من نوع هاتين القيمتين.</p>
+  <p>تعرّف مُدخلات الـ builder في JSON schema مرتبط بذلك الـ builder.
+وعلى غرار الـ schematics، تجمع أداة Architect قيم المُدخلات بعد تحديدها في كائن <code>options</code>، وتتحقق من أنواعها (type) وفق الـ schema قبل تمريرها إلى الدالة (function) الخاصة بالـ builder.</p>
+<p>في مثال الـ builder لدينا، ينبغي أن يكون <code>options</code> كائنًا (object) من النوع <code>JsonObject</code> بمفتاحين:
+<code>source</code> و<code>destination</code>، وكل منهما سلسلة نصية (string).</p>
+<p>يمكنك تقديم الـ schema التالي للتحقق (validation) من نوع هاتين القيمتين.</p>
 <div class="docs-code" header="schema.json">
     <div class="docs-code-header"><h3>schema.json</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -232,14 +232,14 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>مفيد:</strong> القيمة <code>$schema</code> معرِّف وليست رابطًا، ولا يتعرف عليها Angular CLI إلا مع <code>http</code>. يؤدي استخدام <code>https</code> إلى فشل أداة البناء بخطأ عند تحميل بنية JSON.</p>
+        <p><strong>مفيد:</strong> القيمة <code>$schema</code> معرِّف وليست رابطًا، ولا يتعرف عليها Angular CLI إلا مع <code>http</code>. يؤدي استخدام <code>https</code> إلى فشل الـ builder بخطأ عند تحميل الـ schema.</p>
       </div>
       
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>مفيد:</strong> هذا مثال مبسّط، لكن استخدام بنية JSON للتحقق يمكن أن يكون قويًا جدًا.
+        <p><strong>مفيد:</strong> هذا مثال مبسّط، لكن استخدام الـ schema للتحقق يمكن أن يكون قويًا جدًا.
 لمزيد من المعلومات، راجع <a href="https://json-schema.org" target="_blank">موقع JSON Schema</a>.</p>
       </div>
-      <p>لربط تنفيذ أداة البناء لدينا ببنيتها (schema) واسمها، عليك إنشاء ملف <em>تعريف لأداة البناء</em>، ويمكنك الإشارة إليه في <code>package.json</code>.</p>
+      <p>لربط تنفيذ الـ builder لدينا بالـ schema الخاص به واسمه، عليك إنشاء ملف <em>تعريف الـ builder</em>، ويمكنك أن تشير إليه في <code>package.json</code>.</p>
 <p>أنشئ ملفًا باسم <code>builders.json</code> يكون على هذا النحو:</p>
 <div class="docs-code" header="builders.json">
     <div class="docs-code-header"><h3>builders.json</h3></div>
@@ -252,7 +252,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>في ملف <code>package.json</code>، أضف المفتاح <code>builders</code> الذي يخبر أداة Architect بمكان ملف تعريف أداة البناء.</p>
+  </div><p>في ملف <code>package.json</code>، أضف المفتاح <code>builders</code> الذي يخبر أداة Architect بمكان ملف تعريف الـ builder.</p>
 <div class="docs-code" header="package.json">
     <div class="docs-code-header"><h3>package.json</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -261,8 +261,8 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "description"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"Builder for copying files"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "builders"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"builders.json"</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>الاسم الرسمي لأداة البناء لدينا الآن هو <code>@example/copy-file:copy</code>.
-الجزء الأول منه هو اسم الحزمة، والجزء الثاني هو اسم أداة البناء كما هو محدد في ملف <code>builders.json</code>.</p>
+  </div><p>الاسم الرسمي للـ builder لدينا الآن هو <code>@example/copy-file:copy</code>.
+الجزء الأول منه هو اسم الـ package، والجزء الثاني هو اسم الـ builder كما هو محدد في ملف <code>builders.json</code>.</p>
 <p>يمكن الوصول إلى هاتين القيمتين عبر <code>options.source</code> و<code>options.destination</code>.</p>
 <div class="docs-code" path="adev/src/content/examples/cli-builder/src/my-builder.ts" header="src/my-builder.ts (الإبلاغ عن الحالة)">
     <div class="docs-code-header"><h3>src/my-builder.ts (الإبلاغ عن الحالة)</h3></div>
@@ -271,12 +271,12 @@
   <h3 id="target-configuration">
     <a href="#target-configuration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعدادات الهدف">إعدادات الهدف</a>
   </h3>
-  <p>يجب أن يكون لأداة البناء هدف معرَّف يربطها بإعدادات مُدخلات محددة وبمشروع.</p>
+  <p>يجب أن يكون للـ builder هدف معرَّف يربطه بإعدادات مُدخلات محددة وبمشروع.</p>
 <p>تُعرَّف الأهداف في <a href="reference/configs/workspace-config">ملف إعدادات CLI</a>، وهو <code>angular.json</code>.
-يحدد الهدف أداة البناء المطلوب استخدامها، وإعدادات خياراتها الافتراضية، وإعدادات بديلة مسماة.
+يحدد الهدف الـ builder المطلوب استخدامه، وإعدادات خياراته الافتراضية، وإعدادات بديلة مسماة.
 وتستخدم أداة Architect في Angular CLI تعريف الهدف لتحديد خيارات المُدخلات في كل تشغيل.</p>
-<p>يحتوي ملف <code>angular.json</code> على قسم لكل مشروع، ويضبط قسم "architect" في كل مشروع أهداف أدوات البناء التي تستخدمها أوامر CLI مثل 'build' و'test' و'serve'.
-فافتراضيًا، على سبيل المثال، يشغّل الأمر <code>ng build</code> أداة البناء <code>@angular/build:application</code> لتنفيذ مهمة البناء، ويمرّر إليها قيم الخيارات الافتراضية المحددة للهدف <code>build</code> في <code>angular.json</code>.</p>
+<p>يحتوي ملف <code>angular.json</code> على قسم لكل مشروع، ويضبط قسم "architect" في كل مشروع أهداف الـ builders التي تستخدمها أوامر CLI مثل 'build' و'test' و'serve'.
+فافتراضيًا، على سبيل المثال، يشغّل الأمر <code>ng build</code> الـ builder <code>@angular/build:application</code> لتنفيذ مهمة البناء، ويمرّر إليه قيم الخيارات الافتراضية المحددة للهدف <code>build</code> في <code>angular.json</code>.</p>
 <div class="docs-code" header="angular.json">
     <div class="docs-code-header"><h3>angular.json</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -308,14 +308,14 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>يمرّر الأمر إلى أداة البناء مجموعة الخيارات الافتراضية المحددة في قسم "options".
-وإذا مرّرت الراية <code>--configuration=production</code>، فإنه يستخدم قيم التجاوز المحددة في إعدادات <code>production</code>.
+  </div><p>يمرّر الأمر إلى الـ builder مجموعة الخيارات الافتراضية المحددة في قسم "options".
+وإذا مرّرت خيار سطر الأوامر (flag) <code>--configuration=production</code>، فإنه يستخدم قيم التجاوز المحددة في إعدادات <code>production</code>.
 ويمكنك تحديد تجاوزات إضافية للخيارات كلًا على حدة في سطر الأوامر.</p>
 
   <h4 id="target-strings">
-    <a href="#target-strings" class="docs-anchor" tabindex="-1" aria-label="رابط إلى نصوص الأهداف">نصوص الأهداف</a>
+    <a href="#target-strings" class="docs-anchor" tabindex="-1" aria-label="رابط إلى السلاسل النصية للأهداف">السلاسل النصية للأهداف</a>
   </h4>
-  <p>يأخذ أمر CLI العام <code>ng run</code> وسيطه الأول على شكل نص هدف بالصيغة التالية.</p>
+  <p>يأخذ أمر CLI العام <code>ng run</code> وسيطه (argument) الأول على شكل سلسلة نصية (string) للهدف بالصيغة التالية.</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">project:target[:configuration]</span></span></code></pre>
@@ -336,7 +336,7 @@
 </tr>
 <tr>
 <td align="left">target</td>
-<td align="left">إعدادات أداة بناء مسماة من قسم <code>architect</code> في ملف <code>angular.json</code>.</td>
+<td align="left">إعدادات builder مسماة من قسم <code>architect</code> في ملف <code>angular.json</code>.</td>
 </tr>
 <tr>
 <td align="left">configuration</td>
@@ -346,14 +346,14 @@
       </tbody>
     </table>
   </div>
-  <p>إذا كانت أداة البناء لديك تستدعي أداة بناء أخرى، فقد تحتاج إلى قراءة نص هدف ممرَّر.
-حلّل هذا النص إلى كائن باستخدام الدالة المساعدة <code>targetFromTargetString()</code> من <code>@angular-devkit/architect</code>.</p>
+  <p>إذا كان الـ builder لديك يستدعي builder آخر، فقد تحتاج إلى قراءة سلسلة نصية للهدف ممرَّرة.
+حلّل هذه السلسلة النصية إلى كائن (object) باستخدام الدالة المساعدة <code>targetFromTargetString()</code> من <code>@angular-devkit/architect</code>.</p>
 
   <h2 id="building-the-builder">
-    <a href="#building-the-builder" class="docs-anchor" tabindex="-1" aria-label="رابط إلى بناء أداة البناء">بناء أداة البناء</a>
+    <a href="#building-the-builder" class="docs-anchor" tabindex="-1" aria-label="رابط إلى بناء الـ builder">بناء الـ builder</a>
   </h2>
-  <p>يشير <code>implementation</code> في <code>builders.json</code> إلى <code>./dist/my-builder.js</code>، ولذلك يجب تصريف (compile) شيفرة TypeScript المصدرية إلى JavaScript قبل أن تتمكن أداة البناء من العمل.
-ثبّت <code>@angular-devkit/architect</code> و<code>@angular-devkit/core</code>، اللتين تستوردهما أداة البناء، تبعياتٍ لها، وثبّت <code>typescript</code> و<code>@types/node</code> تبعياتِ تطوير.</p>
+  <p>يشير <code>implementation</code> في <code>builders.json</code> إلى <code>./dist/my-builder.js</code>، ولذلك يجب تصريف (compile) شيفرة TypeScript المصدرية إلى JavaScript قبل أن يتمكن الـ builder من العمل.
+ثبّت <code>@angular-devkit/architect</code> و<code>@angular-devkit/core</code>، اللتين يستوردهما الـ builder، بوصفهما dependencies للـ builder، وثبّت <code>typescript</code> و<code>@types/node</code> بوصفهما development dependencies.</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> install</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @angular-devkit/architect</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @angular-devkit/core</span></span>
@@ -375,29 +375,29 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "include"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"src/**/*.ts"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">],</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  "exclude"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"src/**/*.spec.ts"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>ثم صرِّف أداة البناء من داخل مجلدها.</p>
+  </div><p>ثم صرِّف الـ builder من داخل مجلده.</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">npx</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> tsc</span></span></code></pre>
-  </div><p>أعد تصريف أداة البناء بعد كل تغيير.
+  </div><p>أعد تصريف الـ builder بعد كل تغيير.
 إذا لم يكن <code>dist/my-builder.js</code> موجودًا، يفشل <code>ng run</code> بالخطأ <code>Cannot find module</code>.</p>
 
   <h2 id="schedule-and-run">
     <a href="#schedule-and-run" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الجدولة والتشغيل">الجدولة والتشغيل</a>
   </h2>
-  <p>تشغّل أداة Architect أدوات البناء بشكل غير متزامن.
-لاستدعاء أداة بناء، تجدول مهمة تُشغَّل عند اكتمال تحديد جميع الإعدادات.</p>
-<p>لا تُنفَّذ دالة أداة البناء إلا بعد أن يُرجع المجدول كائن التحكم <code>BuilderRun</code>.
-وعادةً ما يجدول CLI المهام باستدعاء الدالة <code>context.scheduleTarget()</code>، ثم يحدد خيارات المُدخلات باستخدام تعريف الهدف في ملف <code>angular.json</code>.</p>
-<p>تحدد أداة Architect خيارات المُدخلات لهدف معيّن بأخذ كائن الخيارات الافتراضية، ثم الكتابة فوقه بالقيم من الإعدادات، ثم الكتابة فوقه أيضًا بالقيم من كائن التجاوزات الممرَّر إلى <code>context.scheduleTarget()</code>.
-وفي Angular CLI، يُبنى كائن التجاوزات من وسائط سطر الأوامر.</p>
-<p>تتحقق Architect من قيم الخيارات الناتجة وفق بنية JSON الخاصة بأداة البناء.
-وإذا كانت المُدخلات صالحة، تنشئ Architect السياق وتنفّذ أداة البناء.</p>
-<p>لمزيد من المعلومات، راجع <a href="reference/configs/workspace-config">إعدادات مساحة العمل</a>.</p>
+  <p>تشغّل أداة Architect الـ builders بشكل غير متزامن (asynchronous).
+لاستدعاء builder، تجدول مهمة تُشغَّل عند اكتمال تحديد جميع الإعدادات.</p>
+<p>لا تُنفَّذ الدالة (function) الخاصة بالـ builder إلا بعد أن يُرجع المجدول كائن التحكم <code>BuilderRun</code>.
+وعادةً ما يجدول الـ CLI المهام باستدعاء الدالة <code>context.scheduleTarget()</code>، ثم يحدد خيارات المُدخلات باستخدام تعريف الهدف في ملف <code>angular.json</code>.</p>
+<p>تحدد أداة Architect خيارات المُدخلات لهدف معيّن بأخذ كائن (object) الخيارات الافتراضية، ثم الكتابة فوقه بالقيم من الإعدادات، ثم الكتابة فوقه أيضًا بالقيم من كائن التجاوزات الممرَّر إلى <code>context.scheduleTarget()</code>.
+وفي Angular CLI، يُبنى كائن التجاوزات من وسائط (argument) سطر الأوامر.</p>
+<p>تُجري Architect التحقق (validation) من قيم الخيارات الناتجة وفق الـ schema الخاص بالـ builder.
+وإذا كانت المُدخلات صالحة، تنشئ Architect السياق وتنفّذ الـ builder.</p>
+<p>لمزيد من المعلومات، راجع <a href="reference/configs/workspace-config">إعدادات الـ workspace</a>.</p>
 
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>مفيد:</strong> يمكنك أيضًا استدعاء أداة بناء مباشرةً من أداة بناء أخرى أو من اختبار، باستدعاء <code>context.scheduleBuilder()</code>.
-تمرّر كائن <code>options</code> إلى الدالة مباشرةً، ويجري التحقق من قيم هذه الخيارات وفق بنية JSON الخاصة بأداة البناء دون أي تعديل إضافي.</p>
+        <p><strong>مفيد:</strong> يمكنك أيضًا استدعاء builder مباشرةً من builder آخر أو من اختبار، باستدعاء <code>context.scheduleBuilder()</code>.
+تمرّر كائن <code>options</code> إلى الدالة مباشرةً، ويجري التحقق من قيم هذه الخيارات وفق الـ schema الخاص بالـ builder دون أي تعديل إضافي.</p>
       </div>
       <p>الدالة <code>context.scheduleTarget()</code> هي وحدها التي تحدد الإعدادات والتجاوزات عبر ملف <code>angular.json</code>.</p>
 
@@ -405,12 +405,12 @@
     <a href="#default-architect-configuration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعدادات architect الافتراضية">إعدادات architect الافتراضية</a>
   </h3>
   <p>لننشئ ملف <code>angular.json</code> بسيطًا يضع إعدادات الأهداف في سياقها.</p>
-<p>يمكنك نشر أداة البناء على npm (راجع <a href="tools/libraries/creating-libraries#publishing-your-library">نشر مكتبتك</a>)، ثم تثبيتها باستخدام الأمر التالي:</p>
+<p>يمكنك نشر الـ builder على npm (راجع <a href="tools/libraries/creating-libraries#publishing-your-library">نشر مكتبتك</a>)، ثم تثبيته باستخدام الأمر التالي:</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> install</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @example/copy-file</span></span></code></pre>
-  </div><p>لتجربة أداة البناء دون نشرها، راجع <a href="#using-an-unpublished-builder">استخدام أداة بناء غير منشورة</a>.</p>
-<p>إذا أنشأت مشروعًا جديدًا باستخدام <code>ng new builder-test</code>، فسيكون ملف <code>angular.json</code> المولَّد شبيهًا بهذا، مع إعدادات أدوات البناء الافتراضية فقط.</p>
+  </div><p>لتجربة الـ builder دون نشره، راجع <a href="#using-an-unpublished-builder">استخدام builder غير منشور</a>.</p>
+<p>إذا أنشأت مشروعًا جديدًا باستخدام <code>ng new builder-test</code>، فسيكون ملف <code>angular.json</code> المولَّد شبيهًا بهذا، مع إعدادات الـ builders الافتراضية فقط.</p>
 <div class="docs-code" header="angular.json">
     <div class="docs-code-header"><h3>angular.json</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -440,13 +440,13 @@
   <h3 id="adding-a-target">
     <a href="#adding-a-target" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة هدف">إضافة هدف</a>
   </h3>
-  <p>أضف هدفًا جديدًا يشغّل أداة البناء لدينا لنسخ ملف.
-يطلب هذا الهدف من أداة البناء نسخ الملف <code>package.json</code>.</p>
+  <p>أضف هدفًا جديدًا يشغّل الـ builder لدينا لنسخ ملف.
+يطلب هذا الهدف من الـ builder نسخ الملف <code>package.json</code>.</p>
 
   <ul class="docs-list">
     <li>سنضيف قسم هدف جديدًا إلى الكائن <code>architect</code> في مشروعنا</li>
-<li>يستخدم الهدف المسمى <code>copy-package</code> أداة البناء لدينا، <code>@example/copy-file:copy</code>. إذا لم تكن أداة البناء منشورة على npm، فراجع <a href="#using-an-unpublished-builder">استخدام أداة بناء غير منشورة</a>.</li>
-<li>يوفّر كائن الخيارات قيمًا افتراضية للمُدخلين اللذين عرّفتهما.
+<li>يستخدم الهدف المسمى <code>copy-package</code> الـ builder لدينا، <code>@example/copy-file:copy</code>. إذا لم يكن الـ builder منشورًا على npm، فراجع <a href="#using-an-unpublished-builder">استخدام builder غير منشور</a>.</li>
+<li>يوفّر كائن (object) الخيارات قيمًا افتراضية للمُدخلين اللذين عرّفتهما.
   <ul class="docs-list">
     <li><code>source</code> - الملف الموجود الذي تنسخه.</li>
 <li><code>destination</code> - المسار الذي تريد النسخ إليه.</li>
@@ -475,14 +475,14 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h3 id="running-the-builder">
-    <a href="#running-the-builder" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تشغيل أداة البناء">تشغيل أداة البناء</a>
+    <a href="#running-the-builder" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تشغيل الـ builder">تشغيل الـ builder</a>
   </h3>
-  <p>لتشغيل أداة البناء لدينا بالإعدادات الافتراضية للهدف الجديد، استخدم أمر CLI التالي.</p>
+  <p>لتشغيل الـ builder لدينا بالإعدادات الافتراضية للهدف الجديد، استخدم أمر CLI التالي.</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> run</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> builder-test:copy-package</span></span></code></pre>
   </div><p>ينسخ هذا الأمر الملف <code>package.json</code> إلى <code>package-copy.json</code>.</p>
-<p>استخدم وسائط سطر الأوامر لتجاوز القيم الافتراضية المضبوطة.
+<p>استخدم وسائط (argument) سطر الأوامر لتجاوز القيم الافتراضية المضبوطة.
 على سبيل المثال، للتشغيل بقيمة مختلفة لـ <code>destination</code>، استخدم أمر CLI التالي.</p>
 <div class="docs-code shell">
     
@@ -491,16 +491,16 @@
 ولأنك لم تتجاوز الخيار <em>source</em>، فسيظل النسخ من الملف الافتراضي <code>package.json</code>.</p>
 
   <h3 id="using-an-unpublished-builder">
-    <a href="#using-an-unpublished-builder" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام أداة بناء غير منشورة">استخدام أداة بناء غير منشورة</a>
+    <a href="#using-an-unpublished-builder" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام builder غير منشور">استخدام builder غير منشور</a>
   </h3>
-  <p>لا يلزمك نشر أداة البناء لتجربتها.
-بعد <a href="#building-the-builder">تصريفها</a>، يمكنك استخدامها من مجلد محلي بإحدى الطريقتين التاليتين.</p>
+  <p>لا يلزمك نشر الـ builder لتجربته.
+بعد <a href="#building-the-builder">تصريفه</a>، يمكنك استخدامه من مجلد محلي بإحدى الطريقتين التاليتين.</p>
 
   <h4 id="reference-the-folder-of-the-builder">
-    <a href="#reference-the-folder-of-the-builder" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الإشارة إلى مجلد أداة البناء">الإشارة إلى مجلد أداة البناء</a>
+    <a href="#reference-the-folder-of-the-builder" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الإشارة إلى مجلد الـ builder">الإشارة إلى مجلد الـ builder</a>
   </h4>
-  <p>استخدم مسارًا نسبيًا (يبدأ بـ <code>./</code> أو <code>../</code>) من جذر مساحة العمل إلى المجلد الذي يحتوي على <code>package.json</code> الخاص بأداة البناء، بدلًا من اسم الحزمة.
-لأداة بناء في المجلد <code>my-builder</code>، يكون الهدف على هذا النحو.</p>
+  <p>استخدم مسارًا نسبيًا (يبدأ بـ <code>./</code> أو <code>../</code>) من جذر الـ workspace إلى المجلد الذي يحتوي على <code>package.json</code> الخاص بالـ builder، بدلًا من اسم الـ package.
+لـ builder في المجلد <code>my-builder</code>، يكون الهدف على هذا النحو.</p>
 <div class="docs-code" header="angular.json">
     <div class="docs-code-header"><h3>angular.json</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -520,22 +520,22 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h4 id="install-the-builder-from-its-folder">
-    <a href="#install-the-builder-from-its-folder" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تثبيت أداة البناء من مجلدها">تثبيت أداة البناء من مجلدها</a>
+    <a href="#install-the-builder-from-its-folder" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تثبيت الـ builder من مجلده">تثبيت الـ builder من مجلده</a>
   </h4>
-  <p>ثبّتها باستخدام <code>npm</code>، وأشر إليها باسم حزمتها كما لو كانت منشورة.</p>
+  <p>ثبّته باستخدام <code>npm</code>، وأشر إليه باسم الـ package الخاص به كما لو كان منشورًا.</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> install</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --save-dev</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ./my-builder</span></span></code></pre>
   </div><p>يستخدم الهدف بعد ذلك <code>&quot;builder&quot;: &quot;@example/copy-file:copy&quot;</code>، كما هو موضح في <a href="#adding-a-target">إضافة هدف</a>.</p>
-<p>وفي الحالتين، شغّل أداة البناء باستخدام <code>ng run builder-test:copy-package</code>.</p>
+<p>وفي الحالتين، شغّل الـ builder باستخدام <code>ng run builder-test:copy-package</code>.</p>
 
   <h2 id="testing-a-builder">
-    <a href="#testing-a-builder" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اختبار أداة البناء">اختبار أداة البناء</a>
+    <a href="#testing-a-builder" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اختبار الـ builder">اختبار الـ builder</a>
   </h2>
-  <p>استخدم اختبارات التكامل لأداة البناء، بحيث تستطيع استخدام مجدول Architect لإنشاء سياق، كما في هذا <a href="https://github.com/mgechev/cli-builders-demo" target="_blank">المثال</a>.
-في مجلد مصدر أداة البناء، أنشئ ملف اختبار جديدًا <code>my-builder.spec.ts</code>. ينشئ الاختبار نسخًا جديدة من <code>JsonSchemaRegistry</code> (للتحقق من بنية JSON)، و<code>TestingArchitectHost</code> (تنفيذ لـ <code>ArchitectHost</code> داخل الذاكرة)، و<code>Architect</code>.</p>
-<p>إليك مثالًا على اختبار يشغّل أداة بناء نسخ الملفات.
-يستخدم الاختبار أداة البناء لنسخ الملف <code>package.json</code>، ويتحقق من أن محتويات الملف المنسوخ مطابقة للملف المصدر.</p>
+  <p>استخدم اختبارات التكامل (integration test) للـ builder، بحيث تستطيع استخدام مجدول Architect لإنشاء سياق، كما في هذا <a href="https://github.com/mgechev/cli-builders-demo" target="_blank">المثال</a>.
+في مجلد مصدر الـ builder، أنشئ ملف اختبار جديدًا <code>my-builder.spec.ts</code>. ينشئ الاختبار نسخًا جديدة من <code>JsonSchemaRegistry</code> (للتحقق من الـ schema)، و<code>TestingArchitectHost</code> (تنفيذ لـ <code>ArchitectHost</code> داخل الذاكرة)، و<code>Architect</code>.</p>
+<p>إليك مثالًا على اختبار يشغّل builder نسخ الملفات.
+يستخدم الاختبار الـ builder لنسخ الملف <code>package.json</code>، ويتحقق من أن محتويات الملف المنسوخ مطابقة للملف المصدر.</p>
 <div class="docs-code" path="adev/src/content/examples/cli-builder/src/my-builder.spec.ts" header="src/my-builder.spec.ts">
     <div class="docs-code-header"><h3>src/my-builder.spec.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {Architect} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular-devkit/architect'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -585,30 +585,30 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>مفيد:</strong> عند تشغيل هذا الاختبار في مستودعك، ستحتاج إلى الحزمة <a href="https://github.com/TypeStrong/ts-node" target="_blank"><code>ts-node</code></a>.
+        <p><strong>مفيد:</strong> عند تشغيل هذا الاختبار في مستودعك، ستحتاج إلى الـ package <a href="https://github.com/TypeStrong/ts-node" target="_blank"><code>ts-node</code></a>.
 ويمكنك تجنّب ذلك بإعادة تسمية <code>my-builder.spec.ts</code> إلى <code>my-builder.spec.js</code>.</p>
       </div>
       
   <h3 id="watch-mode">
     <a href="#watch-mode" class="docs-anchor" tabindex="-1" aria-label="رابط إلى وضع المراقبة">وضع المراقبة</a>
   </h3>
-  <p>تعمل معظم أدوات البناء مرة واحدة ثم تُرجع نتيجتها. غير أن هذا السلوك لا يتوافق تمامًا مع أداة بناء تراقب التغييرات (مثل خادم التطوير على سبيل المثال).
+  <p>تعمل معظم الـ builders مرة واحدة ثم تُرجع نتيجتها. غير أن هذا السلوك لا يتوافق تمامًا مع builder يراقب التغييرات (مثل خادم التطوير على سبيل المثال).
 تستطيع Architect دعم وضع المراقبة، لكن هناك بعض الأمور التي يجب الانتباه إليها.</p>
 
   <ul class="docs-list">
-    <li><p>لاستخدام دالة معالج أداة البناء في وضع المراقبة، ينبغي أن تُرجع <code>Observable</code>.
-تشترك Architect في <code>Observable</code> إلى أن يكتمل، وقد تعيد استخدامه إذا جُدولت أداة البناء مرة أخرى بالوسائط نفسها.</p>
+    <li><p>لاستخدام دالة معالج الـ builder (handler function) في وضع المراقبة، ينبغي أن تُرجع <code>Observable</code>.
+تعمل Architect subscribe في <code>Observable</code> إلى أن يكتمل، وقد تعيد استخدامه إذا جُدول الـ builder مرة أخرى بالوسائط (argument) نفسها.</p>
 </li>
-<li><p>ينبغي أن تُصدر أداة البناء دائمًا كائن <code>BuilderOutput</code> بعد كل تنفيذ.
-وبعد تنفيذها، يمكنها الدخول في وضع المراقبة، إلى أن يحفّزها حدث خارجي.
-وإذا حفّزها حدث لإعادة التشغيل، فينبغي أن تنفّذ أداة البناء الدالة <code>context.reportRunning()</code> لإبلاغ Architect بأنها تعمل من جديد.
-وهذا يمنع Architect من إيقاف أداة البناء إذا كان هناك تشغيل آخر مجدول.</p>
+<li><p>ينبغي أن يُصدر الـ builder دائمًا كائن <code>BuilderOutput</code> بعد كل تنفيذ.
+وبعد تنفيذه، يمكنه الدخول في وضع المراقبة، إلى أن يُطلقه حدث (event) خارجي.
+وإذا أطلقه حدث لإعادة التشغيل، فينبغي أن ينفّذ الـ builder الدالة <code>context.reportRunning()</code> لإبلاغ Architect بأنه يعمل من جديد.
+وهذا يمنع Architect من إيقاف الـ builder إذا كان هناك تشغيل آخر مجدول.</p>
 </li>
 
   </ul>
-  <p>عندما تستدعي أداة البناء <code>BuilderRun.stop()</code> للخروج من وضع المراقبة، تلغي Architect اشتراكها في <code>Observable</code> الخاص بأداة البناء، وتستدعي منطق الإنهاء في الأداة للتنظيف.
+  <p>عندما يستدعي الـ builder <code>BuilderRun.stop()</code> للخروج من وضع المراقبة، تلغي Architect الـ subscription في <code>Observable</code> الخاص بالـ builder، وتستدعي منطق الإنهاء في الـ builder للتنظيف.
 ويسمح هذا السلوك أيضًا بإيقاف عمليات البناء طويلة التشغيل وتنظيفها.</p>
-<p>وعمومًا، إذا كانت أداة البناء لديك تراقب حدثًا خارجيًا، فينبغي أن تقسّم التشغيل إلى ثلاث مراحل.</p>
+<p>وعمومًا، إذا كان الـ builder لديك يراقب حدثًا خارجيًا، فينبغي أن تقسّم التشغيل إلى ثلاث مراحل.</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -622,15 +622,15 @@
       <tbody>
         <tr>
 <td align="left">التشغيل</td>
-<td align="left">المهمة التي يجري تنفيذها، مثل استدعاء مصرِّف (compiler). تنتهي هذه المرحلة عندما يفرغ المصرِّف من عمله وتُصدر أداة البناء كائن <code>BuilderOutput</code>.</td>
+<td align="left">المهمة التي يجري تنفيذها، مثل استدعاء مصرِّف (compiler). تنتهي هذه المرحلة عندما يفرغ المصرِّف من عمله ويُصدر الـ builder كائن <code>BuilderOutput</code>.</td>
 </tr>
 <tr>
 <td align="left">المراقبة</td>
-<td align="left">بين تشغيلين، تُراقَب سلسلة أحداث خارجية. على سبيل المثال، راقب نظام الملفات لرصد أي تغييرات. تنتهي هذه المرحلة عندما يُعاد تشغيل المصرِّف، ويُستدعى <code>context.reportRunning()</code>.</td>
+<td align="left">بين تشغيلين، يُراقَب stream من الأحداث الخارجية. على سبيل المثال، راقب نظام الملفات لرصد أي تغييرات. تنتهي هذه المرحلة عندما يُعاد تشغيل المصرِّف، ويُستدعى <code>context.reportRunning()</code>.</td>
 </tr>
 <tr>
 <td align="left">الاكتمال</td>
-<td align="left">إما أن تكون المهمة قد اكتملت تمامًا، كمصرِّف يحتاج إلى العمل عددًا من المرات، أو أن تشغيل أداة البناء قد أُوقف (باستخدام <code>BuilderRun.stop()</code>). تنفّذ Architect منطق الإنهاء وتلغي اشتراكها في <code>Observable</code> الخاص بأداة البناء.</td>
+<td align="left">إما أن تكون المهمة قد اكتملت تمامًا، كمصرِّف يحتاج إلى العمل عددًا من المرات، أو أن تشغيل الـ builder قد أُوقف (باستخدام <code>BuilderRun.stop()</code>). تنفّذ Architect منطق الإنهاء وتلغي الـ subscription في <code>Observable</code> الخاص بالـ builder.</td>
 </tr>
 
       </tbody>
@@ -640,13 +640,13 @@
   <h2 id="summary">
     <a href="#summary" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ملخص">ملخص</a>
   </h2>
-  <p>توفّر واجهة CLI Builder API وسيلة لتغيير سلوك Angular CLI باستخدام أدوات البناء لتنفيذ منطق مخصص.</p>
+  <p>يوفّر الـ CLI Builder API وسيلة لتغيير سلوك Angular CLI باستخدام الـ builders لتنفيذ منطق مخصص.</p>
 
   <ul class="docs-list">
-    <li>يمكن أن تكون أدوات البناء متزامنة أو غير متزامنة، وأن تُنفَّذ مرة واحدة أو تراقب أحداثًا خارجية، ويمكنها جدولة أدوات بناء أو أهداف أخرى.</li>
-<li>لأدوات البناء قيم خيارات افتراضية محددة في ملف الإعدادات <code>angular.json</code>، يمكن الكتابة فوقها بإعدادات بديلة للهدف، ثم الكتابة فوقها أيضًا برايات سطر الأوامر</li>
-<li>يوصي فريق Angular باستخدام اختبارات التكامل لاختبار أدوات بناء Architect. استخدم اختبارات الوحدة للتحقق من المنطق الذي تنفّذه أداة البناء.</li>
-<li>إذا كانت أداة البناء لديك تُرجع <code>Observable</code>، فينبغي أن تنظّف أداة البناء في منطق الإنهاء الخاص بكائن <code>Observable</code> ذاك.</li>
+    <li>يمكن أن تكون الـ builders متزامنة (synchronous) أو غير متزامنة (asynchronous)، وأن تُنفَّذ مرة واحدة أو تراقب أحداثًا (event) خارجية، ويمكنها جدولة builders أو أهداف أخرى.</li>
+<li>للـ builders قيم خيارات افتراضية محددة في ملف الإعدادات <code>angular.json</code>، يمكن الكتابة فوقها بإعدادات بديلة للهدف، ثم الكتابة فوقها أيضًا بخيارات سطر الأوامر (flag)</li>
+<li>يوصي فريق Angular باستخدام اختبارات التكامل (integration test) لاختبار الـ Architect builders. استخدم اختبارات الوحدة (unit test) للتحقق (validation) من المنطق الذي ينفّذه الـ builder.</li>
+<li>إذا كان الـ builder لديك يُرجع <code>Observable</code>، فينبغي أن ينظّف الـ builder في منطق الإنهاء الخاص بكائن <code>Observable</code> ذاك.</li>
 
   </ul>
   

@@ -4,7 +4,7 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">استخدام أدوات تسخير المكوّنات في الاختبارات</h1>
+    <h1 tabindex="-1">استخدام الـ component harnesses في الاختبارات</h1>
   </div>
     </header>
     
@@ -13,35 +13,35 @@
   </h2>
   
       <div class="docs-alert docs-alert-tip">
-        <p><strong>نصيحة:</strong> يفترض هذا الدليل أنك قرأت بالفعل <a href="guide/testing/component-harnesses-overview">الدليل العام لأدوات تسخير المكوّنات (component harnesses)</a>. اقرأه أولًا إذا لم يسبق لك استخدام أدوات تسخير المكوّنات.</p>
+        <p><strong>نصيحة:</strong> يفترض هذا الدليل أنك قرأت بالفعل <a href="guide/testing/component-harnesses-overview">الدليل العام للـ component harnesses</a>. اقرأه أولًا إذا لم يسبق لك استخدام الـ component harnesses.</p>
       </div>
       
   <h3 id="cdk-installation">
     <a href="#cdk-installation" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تثبيت CDK">تثبيت CDK</a>
   </h3>
-  <p><a href="https://material.angular.dev/cdk/categories" target="_blank">Component Dev Kit (CDK)</a> مجموعة من السلوكيات الأولية لبناء المكوّنات. لاستخدام أدوات تسخير المكوّنات، ثبّت أولًا <code>@angular/cdk</code> من npm. يمكنك القيام بذلك من الطرفية باستخدام Angular CLI:</p>
+  <p><a href="https://material.angular.dev/cdk/categories" target="_blank">Component Dev Kit (CDK)</a> مجموعة من السلوكيات الأولية لبناء الـ components. لاستخدام الـ component harnesses، ثبّت أولًا <code>@angular/cdk</code> من npm. يمكنك القيام بذلك من الطرفية باستخدام Angular CLI:</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> add</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @angular/cdk</span></span></code></pre>
   </div>
   <h2 id="test-harness-environments-and-loaders">
-    <a href="#test-harness-environments-and-loaders" class="docs-anchor" tabindex="-1" aria-label="رابط إلى بيئات أدوات تسخير الاختبار ومحمِّلاتها">بيئات أدوات تسخير الاختبار ومحمِّلاتها</a>
+    <a href="#test-harness-environments-and-loaders" class="docs-anchor" tabindex="-1" aria-label="رابط إلى بيئات الـ test harness ومحمِّلاتها">بيئات الـ test harness ومحمِّلاتها</a>
   </h2>
-  <p>يمكنك استخدام أدوات تسخير اختبار المكوّنات (test harnesses) في بيئات اختبار مختلفة. تدعم Angular CDK بيئتين مدمجتين:</p>
+  <p>يمكنك استخدام الـ component test harnesses في بيئات اختبار مختلفة. يدعم Angular CDK بيئتين مدمجتين:</p>
 
   <ul class="docs-list">
-    <li>اختبارات الوحدة باستخدام <a href="api/core/testing/TestBed"><code>TestBed</code></a> في Angular</li>
-<li>الاختبارات من طرف إلى طرف (end-to-end) باستخدام <a href="https://developer.mozilla.org/en-US/docs/Web/WebDriver" target="_blank">WebDriver</a></li>
+    <li>اختبارات الوحدة (unit test) باستخدام <a href="api/core/testing/TestBed"><code>TestBed</code></a> في Angular</li>
+<li>الاختبارات الشاملة (end-to-end test) باستخدام <a href="https://developer.mozilla.org/en-US/docs/Web/WebDriver" target="_blank">WebDriver</a></li>
 
   </ul>
-  <p>توفر كل بيئة <strong>محمِّل أدوات التسخير</strong> (harness loader). ينشئ المحمِّل نسخ (instances) أدوات التسخير التي تستخدمها في اختباراتك. انظر أدناه للاطلاع على إرشادات أكثر تحديدًا حول بيئات الاختبار المدعومة.</p>
-<p>تتطلب بيئات الاختبار الإضافية روابط مخصصة. راجع <a href="guide/testing/component-harnesses-testing-environments">دليل إضافة دعم أدوات التسخير لبيئات اختبار إضافية</a> لمزيد من المعلومات.</p>
+  <p>توفر كل بيئة <strong>محمِّل الـ harness</strong> (harness loader). ينشئ المحمِّل نسخ الـ harnesses التي تستخدمها في اختباراتك. انظر أدناه للاطلاع على إرشادات أكثر تحديدًا حول بيئات الاختبار المدعومة.</p>
+<p>تتطلب بيئات الاختبار الإضافية bindings مخصصة. راجع <a href="guide/testing/component-harnesses-testing-environments">دليل إضافة دعم الـ harnesses لبيئات اختبار إضافية</a> لمزيد من المعلومات.</p>
 
   <h3 id="using-the-loader-from-testbedharnessenvironment-for-unit-tests">
     <a href="#using-the-loader-from-testbedharnessenvironment-for-unit-tests" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام المحمِّل من TestbedHarnessEnvironment لاختبارات الوحدة">استخدام المحمِّل من <code>TestbedHarnessEnvironment</code> لاختبارات الوحدة</a>
   </h3>
-  <p>في اختبارات الوحدة، يمكنك إنشاء محمِّل أدوات تسخير من <a href="api/cdk/testing/testbed/TestbedHarnessEnvironment">TestbedHarnessEnvironment</a>. تستخدم هذه البيئة <a href="api/core/testing/ComponentFixture">fixture للمكوّن</a> أنشأتها <a href="api/core/testing/TestBed"><code>TestBed</code></a> في Angular.</p>
-<p>لإنشاء محمِّل أدوات تسخير جذره العنصر الجذر لـ fixture، استخدم الدالة <code>loader()</code>:</p>
+  <p>في اختبارات الوحدة (unit test)، يمكنك إنشاء محمِّل الـ harness (harness loader) من <a href="api/cdk/testing/testbed/TestbedHarnessEnvironment">TestbedHarnessEnvironment</a>. تستخدم هذه البيئة <a href="api/core/testing/ComponentFixture">الـ component fixture</a> الذي أنشأه <a href="api/core/testing/TestBed"><code>TestBed</code></a> في Angular.</p>
+<p>لإنشاء محمِّل الـ harness جذره العنصر (element) الجذر للـ fixture، استخدم الدالة <code>loader()</code>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> fixture</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/testing/TestBed">TestBed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/createComponent">createComponent</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(MyComponent);</span></span>
@@ -52,14 +52,14 @@
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Use the loader to get harness instances</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> myComponentHarness</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> await</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> loader.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">getHarness</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(MyComponent);</span></span></code></pre>
-  </div><p>لإنشاء محمِّل لأدوات تسخير العناصر التي تقع خارج fixture، استخدم الدالة <code>documentRootLoader()</code>. على سبيل المثال، غالبًا ما تُلحق الشيفرة التي تعرض عنصرًا عائمًا أو نافذة منبثقة عناصر DOM مباشرةً بجسم المستند، مثل الخدمة <code>Overlay</code> في Angular CDK.</p>
-<p>يمكنك أيضًا إنشاء محمِّل أدوات تسخير مباشرةً باستخدام <code>harnessForFixture()</code> للحصول على أداة تسخير للعنصر الجذر لتلك fixture مباشرةً.</p>
+  </div><p>لإنشاء محمِّل للـ harnesses الخاصة بالعناصر التي تقع خارج الـ fixture، استخدم الدالة <code>documentRootLoader()</code>. على سبيل المثال، غالبًا ما تُلحق الشيفرة التي تعرض عنصرًا عائمًا أو نافذة منبثقة عناصر DOM مباشرةً بجسم المستند، مثل الـ service <code>Overlay</code> في Angular CDK.</p>
+<p>يمكنك أيضًا إنشاء محمِّل الـ harness مباشرةً باستخدام <code>harnessForFixture()</code> للحصول على harness للعنصر الجذر لذلك الـ fixture مباشرةً.</p>
 
   <h3 id="using-the-loader-from-seleniumwebdriverharnessenvironment-for-end-to-end-tests">
-    <a href="#using-the-loader-from-seleniumwebdriverharnessenvironment-for-end-to-end-tests" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام المحمِّل من SeleniumWebDriverHarnessEnvironment للاختبارات من طرف إلى طرف">استخدام المحمِّل من <code>SeleniumWebDriverHarnessEnvironment</code> للاختبارات من طرف إلى طرف</a>
+    <a href="#using-the-loader-from-seleniumwebdriverharnessenvironment-for-end-to-end-tests" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام المحمِّل من SeleniumWebDriverHarnessEnvironment للاختبارات الشاملة">استخدام المحمِّل من <code>SeleniumWebDriverHarnessEnvironment</code> للاختبارات الشاملة</a>
   </h3>
-  <p>في الاختبارات من طرف إلى طرف القائمة على WebDriver، يمكنك إنشاء محمِّل أدوات تسخير باستخدام <a href="api/cdk/testing/selenium-webdriver/SeleniumWebDriverHarnessEnvironment"><code>SeleniumWebDriverHarnessEnvironment</code></a>.</p>
-<p>استخدم الدالة <code>loader()</code> للحصول على نسخة محمِّل أدوات التسخير لمستند HTML الحالي، وجذره العنصر الجذر للمستند. تستخدم هذه البيئة عميل WebDriver.</p>
+  <p>في الاختبارات الشاملة (end-to-end test) القائمة على WebDriver، يمكنك إنشاء محمِّل الـ harness (harness loader) باستخدام <a href="api/cdk/testing/selenium-webdriver/SeleniumWebDriverHarnessEnvironment"><code>SeleniumWebDriverHarnessEnvironment</code></a>.</p>
+<p>استخدم الدالة <code>loader()</code> للحصول على نسخة محمِّل الـ harness لمستند HTML الحالي، وجذره العنصر (element) الجذر للمستند. تستخدم هذه البيئة عميل (client) WebDriver.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">let</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> wd</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> webdriver</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">WebDriver</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> getMyWebDriverClient</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
@@ -68,9 +68,9 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> myComponentHarness</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> await</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> loader.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">getHarness</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(MyComponent);</span></span></code></pre>
   </div>
   <h2 id="using-a-harness-loader">
-    <a href="#using-a-harness-loader" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام محمِّل أدوات التسخير">استخدام محمِّل أدوات التسخير</a>
+    <a href="#using-a-harness-loader" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام محمِّل الـ harness">استخدام محمِّل الـ harness</a>
   </h2>
-  <p>تقابل نسخ محمِّل أدوات التسخير عنصر DOM محددًا، وتُستخدم لإنشاء نسخ أدوات تسخير المكوّنات للعناصر الواقعة تحت ذلك العنصر.</p>
+  <p>تقابل نسخ محمِّل الـ harness (harness loader) عنصر DOM محددًا، وتُستخدم لإنشاء نسخ الـ component harnesses للعناصر (element) الواقعة تحت ذلك العنصر.</p>
 <p>للحصول على <a href="api/cdk/testing/ComponentHarness"><code>ComponentHarness</code></a> لأول نسخة من العنصر، استخدم الدالة <code>getHarness()</code>. وللحصول على جميع نسخ <a href="api/cdk/testing/ComponentHarness"><code>ComponentHarness</code></a>، استخدم الدالة <code>getAllHarnesses()</code>.</p>
 <div class="docs-code">
     
@@ -79,23 +79,23 @@
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Get harnesses for all instances of the element</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> myComponentHarnesses</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> await</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> loader.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">getAllHarnesses</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(MyComponent);</span></span></code></pre>
-  </div><p>إضافةً إلى <code>getHarness</code> و<code>getAllHarnesses</code>، لدى <a href="api/cdk/testing/HarnessLoader"><code>HarnessLoader</code></a> عدة دوال مفيدة أخرى للاستعلام عن أدوات التسخير:</p>
+  </div><p>إضافةً إلى <code>getHarness</code> و<code>getAllHarnesses</code>، لدى <a href="api/cdk/testing/HarnessLoader"><code>HarnessLoader</code></a> عدة دوال (function) مفيدة أخرى للاستعلام عن الـ harnesses:</p>
 
   <ul class="docs-list">
-    <li><code>getHarnessAtIndex(...)</code>: تحصل على أداة التسخير لمكوّن يطابق المعايير المعطاة عند فهرس محدد.</li>
-<li><code>countHarnesses(...)</code>: تحسب عدد نسخ المكوّن التي تطابق المعايير المعطاة.</li>
-<li><code>hasHarness(...)</code>: تتحقق مما إذا كانت نسخة واحدة على الأقل من المكوّن تطابق المعايير المعطاة.</li>
+    <li><code>getHarnessAtIndex(...)</code>: تحصل على الـ harness لـ component يطابق المعايير المعطاة عند فهرس محدد.</li>
+<li><code>countHarnesses(...)</code>: تحسب عدد نسخ الـ component التي تطابق المعايير المعطاة.</li>
+<li><code>hasHarness(...)</code>: تتحقق مما إذا كانت نسخة واحدة على الأقل من الـ component تطابق المعايير المعطاة.</li>
 
   </ul>
-  <p>على سبيل المثال، لنفترض وجود مكوّن زر حوار قابل لإعادة الاستخدام يفتح مربع حوار عند النقر. يحتوي على المكوّنات التالية، ولكل منها أداة تسخير مقابلة:</p>
+  <p>على سبيل المثال، لنفترض وجود component زر dialog قابل لإعادة الاستخدام يفتح dialog عند النقر. يحتوي على الـ components التالية، ولكل منها harness مقابل:</p>
 
   <ul class="docs-list">
-    <li><code>MyDialogButton</code> (يجمع بين <code>MyButton</code> و<code>MyDialog</code> بواجهة برمجية مريحة)</li>
-<li><code>MyButton</code> (مكوّن زر قياسي)</li>
-<li><code>MyDialog</code> (مربع حوار يُلحقه <code>MyDialogButton</code> بـ <code>document.body</code> عند النقر)</li>
+    <li><code>MyDialogButton</code> (يجمع بين <code>MyButton</code> و<code>MyDialog</code> بـ API مريح)</li>
+<li><code>MyButton</code> (component زر قياسي)</li>
+<li><code>MyDialog</code> (dialog يُلحقه <code>MyDialogButton</code> بـ <code>document.body</code> عند النقر)</li>
 
   </ul>
-  <p>يحمّل الاختبار التالي أدوات تسخير لكل من هذه المكوّنات:</p>
+  <p>يحمّل الاختبار التالي الـ harnesses لكل من هذه الـ components:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">let</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> fixture</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/testing/ComponentFixture">ComponentFixture</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">MyDialogButton</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;;</span></span>
@@ -129,14 +129,14 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
   <h3 id="harness-behavior-in-different-environments">
-    <a href="#harness-behavior-in-different-environments" class="docs-anchor" tabindex="-1" aria-label="رابط إلى سلوك أدوات التسخير في البيئات المختلفة">سلوك أدوات التسخير في البيئات المختلفة</a>
+    <a href="#harness-behavior-in-different-environments" class="docs-anchor" tabindex="-1" aria-label="رابط إلى سلوك الـ harnesses في البيئات المختلفة">سلوك الـ harnesses في البيئات المختلفة</a>
   </h3>
-  <p>قد لا تتصرف أدوات التسخير بالطريقة نفسها تمامًا في جميع البيئات. فبعض الفروق لا مفر منها بين تفاعل المستخدم الحقيقي والأحداث المحاكاة المولّدة في اختبارات الوحدة. تبذل Angular CDK أقصى جهدها لتوحيد السلوك قدر الإمكان.</p>
+  <p>قد لا تتصرف الـ harnesses بالطريقة نفسها تمامًا في جميع البيئات. فبعض الفروق لا مفر منها بين تفاعل المستخدم الحقيقي والأحداث (event) المحاكاة المولّدة في اختبارات الوحدة (unit test). يبذل Angular CDK أقصى جهده لتوحيد السلوك قدر الإمكان.</p>
 
   <h3 id="interacting-with-child-elements">
     <a href="#interacting-with-child-elements" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التفاعل مع العناصر الأبناء">التفاعل مع العناصر الأبناء</a>
   </h3>
-  <p>للتفاعل مع العناصر الواقعة تحت العنصر الجذر لمحمِّل أدوات التسخير هذا، استخدم نسخة <a href="api/cdk/testing/HarnessLoader"><code>HarnessLoader</code></a> الخاصة بعنصر ابن. لأول نسخة من العنصر الابن، استخدم الدالة <code>getChildLoader()</code>. ولجميع نسخ العنصر الابن، استخدم الدالة <code>getAllChildLoaders()</code>.</p>
+  <p>للتفاعل مع العناصر (element) الواقعة تحت العنصر الجذر لمحمِّل الـ harness (harness loader) هذا، استخدم نسخة <a href="api/cdk/testing/HarnessLoader"><code>HarnessLoader</code></a> الخاصة بعنصر ابن (child). لأول نسخة من العنصر الابن، استخدم الدالة <code>getChildLoader()</code>. ولجميع نسخ العنصر الابن، استخدم الدالة <code>getAllChildLoaders()</code>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> myComponentHarness</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> await</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> loader.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">getHarness</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(MyComponent);</span></span>
@@ -148,17 +148,17 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> allChildLoaders</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> await</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> loader.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">getAllChildLoaders</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'.child'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
   </div>
   <h3 id="filtering-harnesses">
-    <a href="#filtering-harnesses" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تصفية أدوات التسخير">تصفية أدوات التسخير</a>
+    <a href="#filtering-harnesses" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تصفية الـ harnesses">تصفية الـ harnesses</a>
   </h3>
-  <p>عندما تحتوي الصفحة على نسخ متعددة من مكوّن معين، قد ترغب في التصفية بناءً على خاصية ما للمكوّن للحصول على نسخة محددة منه. ويمكنك لهذا الغرض استخدام <strong>شرط أداة التسخير</strong> (harness predicate)، وهو صنف يُستخدم لربط صنف <a href="api/cdk/testing/ComponentHarness"><code>ComponentHarness</code></a> بدوال شرط يمكن استخدامها لتصفية نسخ المكوّن.</p>
-<p>عندما تطلب أداة تسخير من <a href="api/cdk/testing/HarnessLoader"><code>HarnessLoader</code></a>، فأنت في الواقع تقدم HarnessQuery. ويمكن أن يكون الاستعلام أحد شيئين:</p>
+  <p>عندما تحتوي الصفحة على نسخ متعددة من component معين، قد ترغب في التصفية بناءً على خاصية (property) ما للـ component للحصول على نسخة محددة منه. ويمكنك لهذا الغرض استخدام <strong>شرط الـ harness</strong> (harness predicate)، وهو صنف (class) يُستخدم لربط صنف <a href="api/cdk/testing/ComponentHarness"><code>ComponentHarness</code></a> بدوال (function) شرط يمكن استخدامها لتصفية نسخ الـ component.</p>
+<p>عندما تطلب harness من <a href="api/cdk/testing/HarnessLoader"><code>HarnessLoader</code></a>، فأنت في الواقع تقدم HarnessQuery. ويمكن أن يكون الاستعلام أحد شيئين:</p>
 
   <ul class="docs-list">
-    <li>دالة البناء (constructor) لأداة تسخير. وهذه تحصل على أداة التسخير تلك فحسب</li>
-<li><a href="api/cdk/testing/HarnessPredicate"><code>HarnessPredicate</code></a>، وتحصل على أدوات التسخير المصفّاة بناءً على شرط واحد أو أكثر</li>
+    <li>الـ constructor لـ harness. وهذا يحصل على ذلك الـ harness فحسب</li>
+<li><a href="api/cdk/testing/HarnessPredicate"><code>HarnessPredicate</code></a>، وتحصل على الـ harnesses المصفّاة بناءً على شرط واحد أو أكثر</li>
 
   </ul>
-  <p>تدعم <a href="api/cdk/testing/HarnessPredicate"><code>HarnessPredicate</code></a> بعض عوامل التصفية الأساسية (selector وancestor) التي تعمل على أي شيء يرث من <a href="api/cdk/testing/ComponentHarness"><code>ComponentHarness</code></a>.</p>
+  <p>تدعم <a href="api/cdk/testing/HarnessPredicate"><code>HarnessPredicate</code></a> بعض عوامل التصفية الأساسية (الـ selector والـ ancestor) التي تعمل على أي شيء يرث من <a href="api/cdk/testing/ComponentHarness"><code>ComponentHarness</code></a>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Example of loading a MyButtonComponentHarness with a harness predicate</span></span>
@@ -166,19 +166,19 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'[disabled]'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> disabledButton</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> await</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> loader.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">getHarness</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(disabledButtonPredicate);</span></span></code></pre>
-  </div><p>ومع ذلك، من الشائع أن تنفّذ أدوات التسخير دالة ثابتة <code>with()</code> تقبل خيارات تصفية خاصة بالمكوّن وتعيد <a href="api/cdk/testing/HarnessPredicate"><code>HarnessPredicate</code></a>.</p>
+  </div><p>ومع ذلك، من الشائع أن تنفّذ الـ harnesses دالة ثابتة (static) <code>with()</code> تقبل خيارات تصفية خاصة بالـ component وتعيد <a href="api/cdk/testing/HarnessPredicate"><code>HarnessPredicate</code></a>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Example of loading a MyButtonComponentHarness with a specific selector</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> button</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> await</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> loader.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">getHarness</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(MyButtonComponentHarness.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">with</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'btn'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}));</span></span></code></pre>
-  </div><p>لمزيد من التفاصيل، راجع توثيق أداة التسخير المعنية، لأن خيارات التصفية الإضافية خاصة بكل تنفيذ لأداة تسخير.</p>
+  </div><p>لمزيد من التفاصيل، راجع توثيق الـ harness المعني، لأن خيارات التصفية الإضافية خاصة بكل تنفيذ لـ harness.</p>
 
   <h2 id="using-test-harness-apis">
-    <a href="#using-test-harness-apis" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام واجهات أدوات تسخير الاختبار البرمجية">استخدام واجهات أدوات تسخير الاختبار البرمجية</a>
+    <a href="#using-test-harness-apis" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام الـ APIs الخاصة بالـ test harness">استخدام الـ APIs الخاصة بالـ test harness</a>
   </h2>
-  <p>مع أن كل أداة تسخير تعرّف واجهة برمجية خاصة بمكوّنها المقابل، فإنها تشترك جميعها في صنف أساسي مشترك، هو <a href="api/cdk/testing/ComponentHarness">ComponentHarness</a>. يعرّف هذا الصنف الأساسي خاصية ثابتة، <code>hostSelector</code>، تطابق صنف أداة التسخير مع نسخ المكوّن في DOM.</p>
-<p>وفيما عدا ذلك، تكون الواجهة البرمجية لأي أداة تسخير خاصة بمكوّنها المقابل؛ ارجع إلى توثيق المكوّن لمعرفة كيفية استخدام أداة تسخير معينة.</p>
-<p>على سبيل المثال، فيما يلي اختبار لمكوّن يستخدم <a href="https://material.angular.dev/components/slider/api#MatSliderHarness" target="_blank">أداة تسخير مكوّن شريط التمرير في Angular Material</a>:</p>
+  <p>مع أن كل harness يعرّف API خاصًا بالـ component المقابل له، فإنها تشترك جميعها في صنف (class) أساسي مشترك، هو <a href="api/cdk/testing/ComponentHarness">ComponentHarness</a>. يعرّف هذا الصنف الأساسي خاصية (property) ثابتة (static)، <code>hostSelector</code>، تطابق صنف الـ harness مع نسخ الـ component في الـ DOM.</p>
+<p>وفيما عدا ذلك، يكون الـ API لأي harness خاصًا بالـ component المقابل له؛ ارجع إلى توثيق الـ component لمعرفة كيفية استخدام harness معين.</p>
+<p>على سبيل المثال، فيما يلي اختبار لـ component يستخدم <a href="https://material.angular.dev/components/slider/api#MatSliderHarness" target="_blank">الـ harness الخاص بـ component شريط التمرير في Angular Material</a>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">it</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'should get value of slider thumb'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">async</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -188,10 +188,10 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
   <h2 id="interop-with-angular-change-detection">
-    <a href="#interop-with-angular-change-detection" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التكامل مع كشف التغييرات في Angular">التكامل مع كشف التغييرات في Angular</a>
+    <a href="#interop-with-angular-change-detection" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التكامل مع الـ change detection في Angular">التكامل مع الـ change detection في Angular</a>
   </h2>
-  <p>افتراضيًا، تشغّل أدوات تسخير الاختبار <a href="best-practices/runtime-performance">كشف التغييرات</a> (change detection) في Angular قبل قراءة حالة (state) عنصر DOM وبعد التفاعل معه.</p>
-<p>قد تحتاج أحيانًا إلى تحكم أدق في كشف التغييرات داخل اختباراتك، مثل التحقق من حالة مكوّن بينما لا تزال عملية غير متزامنة (async) معلقة. في هذه الحالات، استخدم الدالة <a href="api/cdk/testing/manualChangeDetection"><code>manualChangeDetection</code></a> لتعطيل المعالجة التلقائية لكشف التغييرات ضمن كتلة من الشيفرة.</p>
+  <p>افتراضيًا، تشغّل الـ test harnesses <a href="best-practices/runtime-performance">الـ change detection</a> في Angular قبل قراءة حالة (state) عنصر (element) DOM وبعد التفاعل معه.</p>
+<p>قد تحتاج أحيانًا إلى تحكم أدق في الـ change detection داخل اختباراتك، مثل التحقق من حالة component بينما لا تزال عملية غير متزامنة (asynchronous) معلقة. في هذه الحالات، استخدم الدالة <a href="api/cdk/testing/manualChangeDetection"><code>manualChangeDetection</code></a> لتعطيل المعالجة التلقائية للـ change detection ضمن كتلة من الشيفرة.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">it</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'checks state while async action is in progress'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">async</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -206,16 +206,16 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    expect</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">isProgressSpinnerVisible</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toBe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>جميع دوال أدوات التسخير تقريبًا غير متزامنة، وتعيد <code>Promise</code> لدعم ما يلي:</p>
+  </div><p>جميع دوال (function) الـ harnesses تقريبًا غير متزامنة، وتعيد <code>Promise</code> لدعم ما يلي:</p>
 
   <ul class="docs-list">
-    <li>دعم اختبارات الوحدة</li>
-<li>دعم الاختبارات من طرف إلى طرف</li>
+    <li>دعم اختبارات الوحدة (unit test)</li>
+<li>دعم الاختبارات الشاملة (end-to-end test)</li>
 <li>عزل الاختبارات عن التغييرات في السلوك غير المتزامن</li>
 
   </ul>
-  <p>يوصي فريق Angular باستخدام <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function" target="_blank">await</a> لتحسين قابلية قراءة الاختبار. يوقف استدعاء <code>await</code> تنفيذ اختبارك حتى تُحل <code>Promise</code> المرتبطة.</p>
-<p>أحيانًا قد ترغب في تنفيذ عدة إجراءات في الوقت نفسه والانتظار حتى تكتمل جميعها بدلًا من تنفيذ كل إجراء بالتتابع. على سبيل المثال، قراءة خصائص متعددة لمكوّن واحد. في هذه الحالات، استخدم الدالة <a href="api/cdk/testing/parallel"><code>parallel</code></a> لتنفيذ العمليات بالتوازي. تعمل الدالة parallel على نحو مشابه لـ <code>Promise.all</code>، مع تحسين عمليات التحقق الخاصة بكشف التغييرات أيضًا.</p>
+  <p>يوصي فريق Angular باستخدام <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function" target="_blank">await</a> لتحسين قابلية قراءة الاختبار. يوقف استدعاء <code>await</code> تنفيذ اختبارك حتى يُحل <code>Promise</code> المرتبط.</p>
+<p>أحيانًا قد ترغب في تنفيذ عدة إجراءات في الوقت نفسه والانتظار حتى تكتمل جميعها بدلًا من تنفيذ كل إجراء بالتتابع. على سبيل المثال، قراءة خصائص (property) متعددة لـ component واحد. في هذه الحالات، استخدم الدالة <a href="api/cdk/testing/parallel"><code>parallel</code></a> لتنفيذ العمليات بالتوازي. تعمل الدالة parallel على نحو مشابه لـ <code>Promise.all</code>، مع تحسين عمليات التحقق الخاصة بالـ change detection أيضًا.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">it</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'reads properties in parallel'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">async</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>

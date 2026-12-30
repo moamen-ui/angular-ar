@@ -7,19 +7,19 @@
     <h1 tabindex="-1">WebMCP</h1>
   </div>
     </header>
-    <p>WebMCP هو <a href="https://github.com/webmachinelearning/webmcp/" target="_blank">معيار ويب مقترح</a> يمكّن تطبيقات الويب من إتاحة أدوات منظَّمة مباشرةً لوكلاء الذكاء الاصطناعي (AI agents) الذين يعملون بشكل أصيل داخل المتصفح. تتيح الأدوات التي يعرّفها التطبيق لمساعدي الذكاء الاصطناعي التفاعل معه مباشرةً، مما يمنح الوكيل قدرات إضافية ويقلل الحاجة إلى التفاعل مع DOM.</p>
-<p>فمثلًا، قد يوفر تطبيق لتسجيل مستخدم جديد أداة WebMCP لوكيل الذكاء الاصطناعي في المتصفح ليُنشئ المستخدم مباشرةً، بدلًا من أن يُضطر الوكيل إلى المرور بواجهة معالج (wizard) معقدة عبر التفاعل مع DOM.</p>
-<p>يوفر Angular دعمًا تجريبيًا لـ WebMCP، مما يتيح لك بسهولة تسجيل أدوات مرتبطة بدورة حياة حقن التبعيات (dependency injection) في تطبيقك، وتحويل نماذج الإشارات (Signal Forms) لديك تلقائيًا إلى أدوات جاهزة للذكاء الاصطناعي.</p>
+    <p>WebMCP هو <a href="https://github.com/webmachinelearning/webmcp/" target="_blank">معيار ويب مقترح</a> يمكّن تطبيقات الويب من إتاحة أدوات منظَّمة مباشرةً لوكلاء الذكاء الاصطناعي (AI agents) الذين يعملون بشكل أصيل داخل المتصفح. تتيح الأدوات التي يعرّفها التطبيق لمساعدي الذكاء الاصطناعي التفاعل معه مباشرةً، مما يمنح الوكيل قدرات إضافية ويقلل الحاجة إلى التفاعل مع الـ DOM.</p>
+<p>فمثلًا، قد يوفر تطبيق لتسجيل مستخدم جديد أداة WebMCP لوكيل الذكاء الاصطناعي في المتصفح ليُنشئ المستخدم مباشرةً، بدلًا من أن يُضطر الوكيل إلى المرور بواجهة معالج (wizard) معقدة عبر التفاعل مع الـ DOM.</p>
+<p>يوفر Angular دعمًا تجريبيًا (experimental) لـ WebMCP، مما يتيح لك بسهولة تسجيل أدوات مرتبطة بدورة حياة (lifecycle) الـ dependency injection في تطبيقك، وتحويل Signal Forms لديك تلقائيًا إلى أدوات جاهزة للذكاء الاصطناعي.</p>
 
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> مواصفة WebMCP في مرحلة مبكرة جدًا من دورة حياتها وتخضع لتغييرات متكررة. ولذلك فإن دعم WebMCP في Angular حاليًا <a href="reference/releases#experimental"><strong>تجريبي</strong></a>. وواجهات برمجية عرضة للتغيير حتى خارج الإصدارات الرئيسية.</p>
+        <p><strong>مهم:</strong> مواصفة WebMCP في مرحلة مبكرة جدًا من دورة حياتها وتخضع لتغييرات متكررة. ولذلك فإن دعم WebMCP في Angular حاليًا <a href="reference/releases#experimental"><strong>تجريبي</strong></a>. والـ APIs عرضة للتغيير حتى خارج الإصدارات الرئيسية.</p>
       </div>
       
   <h2 id="provide-tools-for-the-application">
     <a href="#provide-tools-for-the-application" class="docs-anchor" tabindex="-1" aria-label="رابط إلى توفير الأدوات للتطبيق">توفير الأدوات للتطبيق</a>
   </h2>
-  <p>استخدم <a href="api/core/provideExperimentalWebMcpTools"><code>provideExperimentalWebMcpTools</code></a> في إعدادات تطبيقك لتسجيل أدوات طوال دورة حياة التطبيق. تُسجَّل الأدوات الموفَّرة بهذه الطريقة تلقائيًا عند تهيئة التطبيق، ويُلغى تسجيلها عند تدمير التطبيق.</p>
-<p>تُستدعى دالة رد النداء (callback) <code>execute</code> في سياق الحقن الخاص بـ <a href="api/core/Injector"><code>Injector</code></a> المرتبط، مما يعني أنه يمكنك استخدام <a href="api/core/inject"><code>inject</code></a> لحقن الخدمات (services) مباشرةً.</p>
+  <p>استخدم <a href="api/core/provideExperimentalWebMcpTools"><code>provideExperimentalWebMcpTools</code></a> في إعدادات تطبيقك لتسجيل أدوات طوال دورة حياة (lifecycle) التطبيق. تُسجَّل الأدوات الموفَّرة بهذه الطريقة تلقائيًا عند تهيئة التطبيق، ويُلغى تسجيلها عند تدمير التطبيق.</p>
+<p>يُستدعى الـ callback <code>execute</code> في الـ injection context الخاص بـ <a href="api/core/Injector"><code>Injector</code></a> المرتبط، مما يعني أنه يمكنك استخدام <a href="api/core/inject"><code>inject</code></a> لحقن الـ services مباشرةً.</p>
 <div class="docs-code" header="main.ts">
     <div class="docs-code-header"><h3>main.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/provideExperimentalWebMcpTools">provideExperimentalWebMcpTools</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -52,7 +52,7 @@
   <h3 id="define-tool-parameters">
     <a href="#define-tool-parameters" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعريف معاملات الأداة">تعريف معاملات الأداة</a>
   </h3>
-  <p>عندما تتطلب الأداة مدخلات من مساعد الذكاء الاصطناعي، عرّف الوسائط المتوقعة داخل <code>inputSchema</code> باستخدام صياغة <a href="https://json-schema.org/" target="_blank">JSON Schema</a>. يستنتج Angular تلقائيًا أنواع المعاملات الممررة إلى دالة رد النداء <code>execute</code> لديك بناءً على تعريف المخطط.</p>
+  <p>عندما تتطلب الأداة مدخلات من مساعد الذكاء الاصطناعي، عرّف الوسائط (argument) المتوقعة داخل <code>inputSchema</code> باستخدام صياغة (syntax) <a href="https://json-schema.org/" target="_blank">JSON Schema</a>. يستنتج Angular تلقائيًا أنواع (type) المعاملات (parameter) الممررة إلى الـ callback <code>execute</code> لديك بناءً على تعريف المخطط.</p>
 <div class="docs-code" header="main.ts">
     <div class="docs-code-header"><h3>main.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/provideExperimentalWebMcpTools">provideExperimentalWebMcpTools</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -116,13 +116,13 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-tip">
-        <p><strong>نصيحة:</strong> استخدم <code>required: [&#39;param1&#39;, &#39;param2&#39;, ...]</code> لإزالة <code>undefined</code> من أنواع تلك المعاملات، واستخدم <code>additionalProperties: false</code> لقصر نوع كائن الوسائط على هذه المعاملات فقط.</p>
+        <p><strong>نصيحة:</strong> استخدم <code>required: [&#39;param1&#39;, &#39;param2&#39;, ...]</code> لإزالة <code>undefined</code> من أنواع تلك المعاملات، واستخدم <code>additionalProperties: false</code> لقصر نوع كائن (object) الوسائط على هذه المعاملات فقط.</p>
       </div>
       
   <h2 id="provide-tools-for-a-route">
-    <a href="#provide-tools-for-a-route" class="docs-anchor" tabindex="-1" aria-label="رابط إلى توفير الأدوات لمسار">توفير الأدوات لمسار</a>
+    <a href="#provide-tools-for-a-route" class="docs-anchor" tabindex="-1" aria-label="رابط إلى توفير الأدوات للـ route">توفير الأدوات للـ route</a>
   </h2>
-  <p>عند بناء تطبيقات معقدة، قد تريد إتاحة أدوات معينة فقط عندما يعرض المستخدم مسارات (routes) محددة. ويمكنك تحقيق ذلك بتوفير الأدوات مباشرةً في تعريفات المسارات.</p>
+  <p>عند بناء تطبيقات معقدة، قد تريد إتاحة أدوات معينة فقط عندما يعرض المستخدم routes محددة. ويمكنك تحقيق ذلك بتوفير الأدوات مباشرةً في تعريفات الـ routes.</p>
 <div class="docs-code" header="routes.ts">
     <div class="docs-code-header"><h3>routes.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/provideExperimentalWebMcpTools">provideExperimentalWebMcpTools</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -147,7 +147,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> عند تسجيل أدوات لمسار معين، فكّر في إعداد الموجِّه (Router) لاستخدام <a href="api/router/withAutoCleanupInjectors"><code>withAutoCleanupInjectors</code></a> لضمان <em>إلغاء تسجيل</em> الأدوات تلقائيًا عندما ينتقل المستخدم بعيدًا عن المسار. ومن دون هذا الخيار، ستظل أدوات WebMCP المصرَّح عنها في المسارات متاحة لوكلاء الذكاء الاصطناعي حتى بعد انتقال المستخدم إلى مسار مختلف.</p>
+        <p><strong>ملاحظة:</strong> عند تسجيل أدوات لـ route معين، فكّر في إعداد الـ router لاستخدام <a href="api/router/withAutoCleanupInjectors"><code>withAutoCleanupInjectors</code></a> لضمان <em>إلغاء تسجيل</em> الأدوات تلقائيًا عندما ينتقل المستخدم بعيدًا عن الـ route. ومن دون هذا الخيار، ستظل أدوات WebMCP المصرَّح عنها في الـ routes متاحة لوكلاء الذكاء الاصطناعي حتى بعد انتقال المستخدم إلى route مختلف.</p>
       </div>
       <div class="docs-code" header="app.config.ts">
     <div class="docs-code-header"><h3>app.config.ts</h3></div>
@@ -160,9 +160,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
   </div>
   <h2 id="provide-tools-within-services">
-    <a href="#provide-tools-within-services" class="docs-anchor" tabindex="-1" aria-label="رابط إلى توفير الأدوات داخل الخدمات">توفير الأدوات داخل الخدمات</a>
+    <a href="#provide-tools-within-services" class="docs-anchor" tabindex="-1" aria-label="رابط إلى توفير الأدوات داخل الـ services">توفير الأدوات داخل الـ services</a>
   </h2>
-  <p>في حالات الاستخدام الديناميكية، تسجّل الدالة <a href="api/core/declareExperimentalWebMcpTool"><code>declareExperimentalWebMcpTool</code></a> أداةً مباشرةً داخل سياق حقن، وتلغي تسجيلها تلقائيًا عند تدمير ذلك السياق.</p>
+  <p>في حالات الاستخدام الديناميكية، تسجّل الدالة <a href="api/core/declareExperimentalWebMcpTool"><code>declareExperimentalWebMcpTool</code></a> أداةً مباشرةً داخل injection context، وتلغي تسجيلها تلقائيًا عند تدمير ذلك الـ injection context.</p>
 <div class="docs-code" header="counter.ts">
     <div class="docs-code-header"><h3>counter.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/declareExperimentalWebMcpTool">declareExperimentalWebMcpTool</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -181,17 +181,17 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>مع أن <a href="api/core/declareExperimentalWebMcpTool"><code>declareExperimentalWebMcpTool</code></a> تعمل في أي سياق حقن، احذر من <a href="#name-collisions">تعارض الأسماء</a> ويُفضَّل استخدامها في الخدمات الجذرية.</p>
+  </div><p>مع أن <a href="api/core/declareExperimentalWebMcpTool"><code>declareExperimentalWebMcpTool</code></a> تعمل في أي injection context، احذر من <a href="#name-collisions">تعارض الأسماء</a> ويُفضَّل استخدامها في الـ root services.</p>
 
   <h2 id="implicit-tools-in-signal-forms">
-    <a href="#implicit-tools-in-signal-forms" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الأدوات الضمنية في نماذج الإشارات">الأدوات الضمنية في نماذج الإشارات</a>
+    <a href="#implicit-tools-in-signal-forms" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الأدوات الضمنية في Signal Forms">الأدوات الضمنية في Signal Forms</a>
   </h2>
-  <p>يمكنك إنشاء أداة WebMCP ضمنيًا من <a href="essentials/signal-forms">نموذج إشارات</a> (Signal Form) موجود في Angular بأقل قدر من الإعداد. يحوّل Angular نماذج البيانات في نماذجك إلى أدوات WebMCP غنية، ويدعم بذلك عمليًا النماذج شديدة الديناميكية دون أن تحتاج إلى كتابة مخططات JSON أو معالجات أحداث يدويًا.</p>
+  <p>يمكنك إنشاء أداة WebMCP ضمنيًا من <a href="essentials/signal-forms">Signal Form</a> موجود في Angular بأقل قدر من الإعداد. يحوّل Angular الـ form models لديك إلى أدوات WebMCP غنية، ويدعم بذلك عمليًا النماذج شديدة الديناميكية دون أن تحتاج إلى كتابة مخططات JSON أو معالجات أحداث (event handler) يدويًا.</p>
 
   <h3 id="enable-the-webmcp-forms-feature">
     <a href="#enable-the-webmcp-forms-feature" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تفعيل ميزة نماذج WebMCP">تفعيل ميزة نماذج WebMCP</a>
   </h3>
-  <p>أولًا، أضف <a href="api/forms/signals/provideExperimentalWebMcpForms"><code>provideExperimentalWebMcpForms</code></a> إلى مزوّدات (providers) تطبيقك الجذري:</p>
+  <p>أولًا، أضف <a href="api/forms/signals/provideExperimentalWebMcpForms"><code>provideExperimentalWebMcpForms</code></a> إلى الـ providers الجذرية لتطبيقك:</p>
 <div class="docs-code" header="main.ts">
     <div class="docs-code-header"><h3>main.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/platform-browser'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -203,9 +203,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
   <h3 id="opt-in-a-signal-form">
-    <a href="#opt-in-a-signal-form" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تفعيل الأداة في نموذج إشارات">تفعيل الأداة في نموذج إشارات</a>
+    <a href="#opt-in-a-signal-form" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تفعيل الأداة في الـ Signal Form">تفعيل الأداة في الـ Signal Form</a>
   </h3>
-  <p>ثانيًا، عند تعريف نموذج إشارات باستخدام <a href="api/forms/signals/form"><code>form</code></a>، مرّر خيار الإعداد <code>experimentalWebMcpTool</code> لتفعيل أداة WebMCP ضمنية. سيفحص Angular نموذج البيانات الخاص بنموذجك ويولّد تلقائيًا مخطط JSON لوكلاء الذكاء الاصطناعي المتصلين.</p>
+  <p>ثانيًا، عند تعريف Signal Form باستخدام <a href="api/forms/signals/form"><code>form</code></a>، مرّر خيار الإعداد <code>experimentalWebMcpTool</code> لتفعيل أداة WebMCP ضمنية. سيفحص Angular نموذج البيانات الخاص بنموذجك ويولّد تلقائيًا مخطط JSON لوكلاء الذكاء الاصطناعي المتصلين.</p>
 <div class="docs-code" header="user-registration.ts">
     <div class="docs-code-header"><h3>user-registration.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -247,25 +247,25 @@
   </div><p>في هذا المثال، يولّد Angular أداة WebMCP بمخطط JSON:</p>
 
     <ol class="docs-ordered-list">
-      <li>يتضمن <code>firstName</code> و<code>lastName</code> و<code>age</code> و<code>hobbies</code> بوصفها معاملات مستنتجة من القيمة الأولية للإشارة <a href="api/core/model"><code>model</code></a>.</li>
-<li>يعرّف <code>firstName</code> و<code>lastName</code> حقلين <em>مطلوبين</em> كما يُستنتج من المدقِّق (validator) <a href="api/forms/signals/required"><code>required</code></a>.</li>
-<li>يعرّف <code>hobbies</code> مصفوفةً من السلاسل النصية، مما يتيح للوكيل تقديم أي عدد من الهوايات.</li>
+      <li>يتضمن <code>firstName</code> و<code>lastName</code> و<code>age</code> و<code>hobbies</code> بوصفها معاملات (parameter) مستنتجة من القيمة الأولية للـ signal <a href="api/core/model"><code>model</code></a>.</li>
+<li>يعرّف <code>firstName</code> و<code>lastName</code> حقلين <em>مطلوبين</em> كما يُستنتج من الـ validator <a href="api/forms/signals/required"><code>required</code></a>.</li>
+<li>يعرّف <code>hobbies</code> مصفوفةً (array) من السلاسل النصية، مما يتيح للوكيل تقديم أي عدد من الهوايات.</li>
 
     </ol>
-    <p>إضافةً إلى استنتاج مخطط المدخلات، يربط Angular أداة WebMCP أيضًا بمنطق التحقق في النموذج ومعالج الإرسال. وهذا يعني أن الوكيل سيلاحظ أي أخطاء تحقق تنتج عن مدخلاته، أو أي إخفاقات تحدث أثناء الإرسال، مما يتيح له تصحيح نفسه وربما إعادة المحاولة.</p>
+    <p>إضافةً إلى استنتاج مخطط المدخلات، يربط Angular أداة WebMCP أيضًا بمنطق التحقق (validation) في النموذج ومعالج (handler) الإرسال. وهذا يعني أن الوكيل سيلاحظ أي أخطاء تحقق تنتج عن مدخلاته، أو أي إخفاقات تحدث أثناء الإرسال، مما يتيح له تصحيح نفسه وربما إعادة المحاولة.</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> افتراضيًا، لا تمنع المدقِّقات غير المتزامنة الإرسال: إذ يُنفَّذ إجراء الإرسال قبل أن تنتهي، فلا تُبلَّغ أخطاؤها إلى الوكيل. عالج عمليات التحقق هذه داخل إجراء الإرسال بدلًا من ذلك.</p>
+        <p><strong>ملاحظة:</strong> افتراضيًا، لا تمنع الـ validators غير المتزامنة (asynchronous) الإرسال: إذ يُنفَّذ إجراء الإرسال قبل أن تنتهي، فلا تُبلَّغ أخطاؤها إلى الوكيل. عالج عمليات التحقق هذه داخل إجراء الإرسال بدلًا من ذلك.</p>
       </div>
       
   <h4 id="constraints">
     <a href="#constraints" class="docs-anchor" tabindex="-1" aria-label="رابط إلى القيود">القيود</a>
   </h4>
-  <p>يستنتج Angular مخطط WebMCP من القيمة الأولية لنموذج البيانات الخاص بنموذجك. ويتطلب ذلك:</p>
+  <p>يستنتج Angular مخطط WebMCP من القيمة الأولية للـ form model لديك. ويتطلب ذلك:</p>
 
   <ul class="docs-list">
     <li>قيمًا أولية محددة (<code>&#39;&#39;</code> و<code>0</code> و<code>false</code>): لا يستطيع Angular استنتاج أنواع البيانات من <code>null</code> أو <code>undefined</code>.</li>
-<li>مصفوفات غير فارغة (<code>[&#39;Hello!&#39;]</code>): لا يستطيع Angular استنتاج أنواع البيانات من مصفوفة فارغة، ويتطلب قيمة أولية واحدة على الأقل.</li>
+<li>مصفوفات (array) غير فارغة (<code>[&#39;Hello!&#39;]</code>): لا يستطيع Angular استنتاج أنواع البيانات من مصفوفة فارغة، ويتطلب قيمة أولية واحدة على الأقل.</li>
 
   </ul>
   
@@ -277,20 +277,20 @@
   <h3 id="name-collisions">
     <a href="#name-collisions" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعارض الأسماء">تعارض الأسماء</a>
   </h3>
-  <p>يتطلب WebMCP أن يكون لكل أداة اسم فريد، وسيرمي خطأً إذا سُجِّل اسم الأداة نفسه عدة مرات. وهذا يعني أن استدعاء <a href="api/core/declareExperimentalWebMcpTool"><code>declareExperimentalWebMcpTool</code></a> أو <a href="api/core/provideExperimentalWebMcpTools"><code>provideExperimentalWebMcpTools</code></a> في سياق قد تُسجَّل فيه عدة مرات (مثل الدالة البانية لمكوّن (component)) قد يؤدي إلى أخطاء وقت التشغيل.</p>
-<p>يُفضَّل وضع الأدوات في مزوّدات التطبيق أو مزوّدات المسارات أو الخدمات الجذرية حيثما أمكن. وعند وضع الأدوات على مكوّن، بما في ذلك <a href="#implicit-tools-in-signal-forms">الأدوات الضمنية في نماذج الإشارات</a>، تأكد من أن ذلك المكوّن لا يُعرض على الصفحة إلا <em>مرة واحدة</em> على الأكثر في أي وقت.</p>
+  <p>يتطلب WebMCP أن يكون لكل أداة اسم فريد، وسيرمي خطأً إذا سُجِّل اسم الأداة نفسه عدة مرات. وهذا يعني أن استدعاء <a href="api/core/declareExperimentalWebMcpTool"><code>declareExperimentalWebMcpTool</code></a> أو <a href="api/core/provideExperimentalWebMcpTools"><code>provideExperimentalWebMcpTools</code></a> في سياق قد تُسجَّل فيه عدة مرات (مثل الـ constructor في الـ component) قد يؤدي إلى أخطاء وقت التشغيل (runtime).</p>
+<p>يُفضَّل وضع الأدوات في الـ providers الخاصة بالتطبيق أو بالـ routes، أو في الـ services الموجودة في الـ root حيثما أمكن. وعند وضع الأدوات على component، بما في ذلك <a href="#implicit-tools-in-signal-forms">الأدوات الضمنية في Signal Forms</a>، تأكد من أن ذلك الـ component لا يُعرض على الصفحة إلا <em>مرة واحدة</em> على الأكثر في أي وقت.</p>
 
   <h3 id="validate-tool-inputs">
     <a href="#validate-tool-inputs" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحقق من مدخلات الأداة">التحقق من مدخلات الأداة</a>
   </h3>
-  <p>لا يوفر Angular أي تحقق ضمني من أن المدخلات التي يقدمها الوكيل تطابق فعلًا مخطط JSON المعرَّف. فكّر في التحقق صراحةً من وسائط الدالة <code>execute</code> قبل استخدامها لضمان الموثوقية.</p>
+  <p>لا يوفر Angular أي تحقق (validation) ضمني من أن المدخلات التي يقدمها الوكيل تطابق فعلًا مخطط JSON المعرَّف. فكّر في التحقق صراحةً من وسائط (argument) الدالة <code>execute</code> قبل استخدامها لضمان الموثوقية.</p>
 
   <h3 id="define-explicit-output-schemas">
     <a href="#define-explicit-output-schemas" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعريف مخططات مخرجات صريحة">تعريف مخططات مخرجات صريحة</a>
   </h3>
-  <p>لجعل تنفيذ الأداة قابلًا للتنبؤ قدر الإمكان بالنسبة إلى وكيل الذكاء الاصطناعي، عرّف <code>outputSchema</code> صراحةً وتأكد من أن دالة <code>execute</code> لديك تُرجع كائنًا يطابقه بدقة. لا يتحقق Angular تلقائيًا من أن المحتوى المُرجَع يطابق <code>outputSchema</code> المعرَّف. تأكد من أن بياناتك تطابق <code>outputSchema</code>، أو فكّر في التحقق منها وقت التشغيل لتجنب إرباك الوكيل بمعلومات غير متسقة.</p>
+  <p>لجعل تنفيذ الأداة قابلًا للتنبؤ قدر الإمكان بالنسبة إلى وكيل الذكاء الاصطناعي، عرّف <code>outputSchema</code> صراحةً وتأكد من أن دالة <code>execute</code> لديك تُرجع كائنًا (object) يطابقه بدقة. لا يتحقق Angular تلقائيًا من أن المحتوى المُرجَع يطابق <code>outputSchema</code> المعرَّف. تأكد من أن بياناتك تطابق <code>outputSchema</code>، أو فكّر في التحقق (validation) منها وقت التشغيل (runtime) لتجنب إرباك الوكيل بمعلومات غير متسقة.</p>
 
   <h3 id="testing">
     <a href="#testing" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الاختبار">الاختبار</a>
   </h3>
-  <p>فكّر في استخدام تنفيذ محاكٍ لـ WebMCP مثل <a href="https://www.npmjs.com/package/@mcp-b/webmcp-polyfill" target="_blank"><code>@mcp-b/webmcp-polyfill</code></a> لكتابة اختبارات وحدة فعّالة لأدواتك.</p>
+  <p>فكّر في استخدام تنفيذ mock لـ WebMCP مثل <a href="https://www.npmjs.com/package/@mcp-b/webmcp-polyfill" target="_blank"><code>@mcp-b/webmcp-polyfill</code></a> لكتابة اختبارات وحدة (unit test) فعّالة لأدواتك.</p>

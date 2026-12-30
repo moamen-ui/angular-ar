@@ -4,73 +4,73 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">عمليات التطوير (DevOps) لعامل الخدمة</h1>
+    <h1 tabindex="-1">عمليات DevOps للـ service worker</h1>
   </div>
     </header>
-    <p>هذه الصفحة مرجع لنشر تطبيقات الإنتاج التي تستخدم عامل الخدمة (service worker) في Angular ودعمها.
-وتشرح كيف يندرج عامل خدمة Angular ضمن بيئة الإنتاج الأوسع، وسلوك عامل الخدمة في ظروف مختلفة، والموارد وآليات الأمان المتاحة.</p>
+    <p>هذه الصفحة مرجع لنشر تطبيقات الإنتاج التي تستخدم الـ service worker في Angular ودعمها.
+وتشرح كيف يندرج الـ service worker في Angular ضمن بيئة الإنتاج الأوسع، وسلوك الـ service worker في ظروف مختلفة، والموارد وآليات الأمان المتاحة.</p>
 
   <h2 id="service-worker-and-caching-of-application-resources">
-    <a href="#service-worker-and-caching-of-application-resources" class="docs-anchor" tabindex="-1" aria-label="رابط إلى عامل الخدمة والتخزين المؤقت لموارد التطبيق">عامل الخدمة والتخزين المؤقت لموارد التطبيق</a>
+    <a href="#service-worker-and-caching-of-application-resources" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ service worker والـ caching لموارد التطبيق">الـ service worker والـ caching لموارد التطبيق</a>
   </h2>
-  <p>تخيّل عامل خدمة Angular كذاكرة تخزين مؤقت أمامية، أو كخادم طرفي في شبكة توصيل المحتوى (CDN)، مثبت في متصفح الويب لدى المستخدم النهائي.
-يستجيب عامل الخدمة للطلبات التي يرسلها تطبيق Angular للحصول على الموارد أو البيانات من ذاكرة تخزين مؤقت محلية، دون الحاجة إلى انتظار الشبكة.
-ومثل أي ذاكرة تخزين مؤقت، له قواعد تحدد كيف تنتهي صلاحية المحتوى وكيف يُحدَّث.</p>
+  <p>تخيّل الـ service worker في Angular كـ cache أمامي، أو كخادم طرفي في شبكة توصيل المحتوى (CDN)، مثبت في متصفح الويب لدى المستخدم النهائي.
+يستجيب الـ service worker للطلبات (request) التي يرسلها تطبيق Angular للحصول على الموارد أو البيانات من cache محلي، دون الحاجة إلى انتظار الشبكة.
+ومثل أي cache، له قواعد تحدد كيف تنتهي صلاحية المحتوى وكيف يُحدَّث.</p>
 
   <h3 id="application-versions">
     <a href="#application-versions" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إصدارات التطبيق">إصدارات التطبيق</a>
   </h3>
-  <p>في سياق عامل خدمة Angular، «الإصدار» هو مجموعة من الموارد التي تمثل بناءً محددًا لتطبيق Angular.
-كلما نُشر بناء جديد للتطبيق، يعامل عامل الخدمة ذلك البناء على أنه إصدار جديد من التطبيق.
+  <p>في سياق الـ service worker في Angular، «الإصدار» هو مجموعة من الموارد التي تمثل بناءً محددًا لتطبيق Angular.
+كلما نُشر بناء جديد للتطبيق، يعامل الـ service worker ذلك البناء على أنه إصدار جديد من التطبيق.
 وينطبق هذا حتى لو حُدِّث ملف واحد فقط.
-وفي أي وقت، قد تكون لدى عامل الخدمة عدة إصدارات من التطبيق في ذاكرة التخزين المؤقت، وقد يقدّمها كلها في آن واحد.
+وفي أي وقت، قد تكون لدى الـ service worker عدة إصدارات من التطبيق في الـ cache، وقد يقدّمها كلها في آن واحد.
 لمزيد من المعلومات، راجع قسم <a href="#application-tabs">علامات تبويب التطبيق</a>.</p>
-<p>للحفاظ على سلامة التطبيق، يجمع عامل خدمة Angular كل الملفات معًا في إصدار واحد.
+<p>للحفاظ على سلامة التطبيق، يجمع الـ service worker في Angular كل الملفات معًا في إصدار واحد.
 تشمل الملفات المجمّعة في الإصدار عادةً ملفات HTML وJS وCSS.
 وتجميع هذه الملفات ضروري للسلامة، لأن ملفات HTML وJS وCSS كثيرًا ما يشير بعضها إلى بعض وتعتمد على محتوى محدد.
 على سبيل المثال، قد يحتوي ملف <code>index.html</code> على وسم <code>&lt;script&gt;</code> يشير إلى <code>bundle.js</code>، وقد يحاول استدعاء دالة <code>startApp()</code> من داخل ذلك السكربت.
 وكلما قُدِّم هذا الإصدار من <code>index.html</code>، يجب أن يُقدَّم معه ملف <code>bundle.js</code> المقابل له.
 افترض مثلًا أن اسم الدالة <code>startApp()</code> تغيّر إلى <code>runApp()</code> في الملفين كليهما.
-في هذه الحالة، لا يصح تقديم ملف <code>index.html</code> القديم، الذي يستدعي <code>startApp()</code>، مع الحزمة الجديدة التي تعرّف <code>runApp()</code>.</p>
-<p>تزداد أهمية سلامة الملفات هذه بشكل خاص عند التحميل الكسول.
-قد تشير حزمة JS إلى العديد من الأجزاء (chunks) المحمّلة تحميلًا كسولًا، وأسماء ملفات هذه الأجزاء فريدة لكل بناء محدد للتطبيق.
-فإذا حاول تطبيق قيد التشغيل بالإصدار <code>X</code> تحميل جزء كسول، بينما كان الخادم قد انتقل بالفعل إلى الإصدار <code>X + 1</code>، فإن عملية التحميل الكسول تفشل.</p>
+في هذه الحالة، لا يصح تقديم ملف <code>index.html</code> القديم، الذي يستدعي <code>startApp()</code>، مع الـ bundle الجديد الذي يعرّف <code>runApp()</code>.</p>
+<p>تزداد أهمية سلامة الملفات هذه بشكل خاص عند استخدام الـ lazy loading.
+قد يشير الـ bundle الخاص بـ JS إلى العديد من الأجزاء (chunks) المحمّلة بأسلوب lazy، وأسماء ملفات هذه الأجزاء فريدة لكل بناء محدد للتطبيق.
+فإذا حاول تطبيق قيد التشغيل بالإصدار <code>X</code> تحميل جزء بأسلوب lazy، بينما كان الخادم (server) قد انتقل بالفعل إلى الإصدار <code>X + 1</code>، فإن عملية الـ lazy loading تفشل.</p>
 <p>يتحدد معرّف إصدار التطبيق بمحتويات جميع الموارد، ويتغير إذا تغير أي منها.
 وعمليًا، يتحدد الإصدار بمحتويات ملف <code>ngsw.json</code>، الذي يتضمن قيم التجزئة (hashes) لكل المحتوى المعروف.
-فإذا تغير أي من الملفات المخزنة مؤقتًا، تتغير قيمة تجزئة الملف في <code>ngsw.json</code>. ويدفع هذا التغيير عامل خدمة Angular إلى معاملة مجموعة الملفات النشطة على أنها إصدار جديد.</p>
+فإذا تغير أي من الملفات المحفوظة في الـ cache، تتغير قيمة تجزئة الملف في <code>ngsw.json</code>. ويدفع هذا التغيير الـ service worker في Angular إلى معاملة مجموعة الملفات النشطة على أنها إصدار جديد.</p>
 
       <div class="docs-alert docs-alert-helpful">
         <p><strong>مفيد:</strong> تنشئ عملية البناء ملف البيان (manifest)، وهو <code>ngsw.json</code>، باستخدام المعلومات الموجودة في <code>ngsw-config.json</code>.</p>
       </div>
-      <p>بفضل سلوك إدارة الإصدارات في عامل خدمة Angular، يستطيع خادم التطبيق أن يضمن حصول تطبيق Angular دائمًا على مجموعة متسقة من الملفات.</p>
+      <p>بفضل سلوك إدارة الإصدارات في الـ service worker في Angular، يستطيع خادم التطبيق أن يضمن حصول تطبيق Angular دائمًا على مجموعة متسقة من الملفات.</p>
 
   <h4 id="update-checks">
     <a href="#update-checks" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحقق من التحديثات">التحقق من التحديثات</a>
   </h4>
-  <p>في كل مرة يفتح المستخدم التطبيق أو يعيد تحميله، يتحقق عامل خدمة Angular من وجود تحديثات للتطبيق بالبحث عن تحديثات لبيان <code>ngsw.json</code>.
-وإذا عُثر على تحديث، يُنزَّل ويُخزَّن مؤقتًا تلقائيًا، ثم يُقدَّم في المرة التالية التي يُحمَّل فيها التطبيق.</p>
+  <p>في كل مرة يفتح المستخدم التطبيق أو يعيد تحميله، يتحقق الـ service worker في Angular من وجود تحديثات للتطبيق بالبحث عن تحديثات لبيان <code>ngsw.json</code>.
+وإذا عُثر على تحديث، يُنزَّل ويُحفَظ في الـ cache تلقائيًا، ثم يُقدَّم في المرة التالية التي يُحمَّل فيها التطبيق.</p>
 
   <h3 id="resource-integrity">
     <a href="#resource-integrity" class="docs-anchor" tabindex="-1" aria-label="رابط إلى سلامة الموارد">سلامة الموارد</a>
   </h3>
-  <p>من الآثار الجانبية المحتملة للتخزين المؤقت الطويل أن يُخزَّن، دون قصد، مورد غير صالح.
-في ذاكرة التخزين المؤقت العادية لبروتوكول HTTP، يحدّ التحديث القسري للصفحة أو انتهاء صلاحية الذاكرة من الآثار السلبية لتخزين ملف غير صالح.
-أما عامل الخدمة فيتجاهل هذه القيود، ويخزّن فعليًا التطبيق بأكمله تخزينًا مؤقتًا طويل الأمد.
-ومن المهم أن يحصل عامل الخدمة على المحتوى الصحيح، لذلك يحتفظ بقيم تجزئة الموارد للحفاظ على سلامتها.</p>
+  <p>من الآثار الجانبية المحتملة لحفظ الموارد في الـ cache لمدة طويلة أن يُحفَظ، دون قصد، مورد غير صالح.
+في الـ HTTP cache العادي، يحدّ التحديث القسري للصفحة أو انتهاء صلاحية الـ cache من الآثار السلبية لحفظ ملف غير صالح في الـ cache.
+أما الـ service worker فيتجاهل هذه القيود، ويحفظ فعليًا التطبيق بأكمله في الـ cache لمدة طويلة.
+ومن المهم أن يحصل الـ service worker على المحتوى الصحيح، لذلك يحتفظ بقيم تجزئة الموارد للحفاظ على سلامتها.</p>
 
   <h4 id="hashed-content">
     <a href="#hashed-content" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المحتوى ذو قيم التجزئة">المحتوى ذو قيم التجزئة</a>
   </h4>
-  <p>لضمان سلامة الموارد، يتحقق عامل خدمة Angular من قيم التجزئة لجميع الموارد التي لديه قيمة تجزئة لها.
+  <p>لضمان سلامة الموارد، يتحقق الـ service worker في Angular من قيم التجزئة لجميع الموارد التي لديه قيمة تجزئة لها.
 وفي التطبيق المنشأ باستخدام <a href="tools/cli">Angular CLI</a>، يشمل ذلك كل ما في المجلد <code>dist</code> مما يغطيه إعداد المستخدم <code>src/ngsw-config.json</code>.</p>
-<p>إذا فشل التحقق من ملف معين، يحاول عامل خدمة Angular جلب المحتوى من جديد باستخدام معامل URL لكسر التخزين المؤقت ("cache-busting")، وذلك لمنع التخزين المؤقت في المتصفح أو في الطبقات الوسيطة.
-وإذا فشل التحقق من هذا المحتوى أيضًا، يعتبر عامل الخدمة إصدار التطبيق بأكمله غير صالح ويتوقف عن تقديم التطبيق.
-وعند الضرورة، يدخل عامل الخدمة في الوضع الآمن، حيث تعود الطلبات إلى الشبكة. فعامل الخدمة لا يستخدم ذاكرة التخزين المؤقت الخاصة به إذا كان هناك خطر كبير في تقديم محتوى معطوب أو قديم أو غير صالح.</p>
+<p>إذا فشل التحقق (validation) من ملف معين، يحاول الـ service worker في Angular جلب المحتوى من جديد باستخدام معامل (parameter) URL لكسر الـ caching ("cache-busting")، وذلك لمنع الـ caching في المتصفح أو في الطبقات الوسيطة.
+وإذا فشل التحقق من هذا المحتوى أيضًا، يعتبر الـ service worker إصدار التطبيق بأكمله غير صالح ويتوقف عن تقديم التطبيق.
+وعند الضرورة، يدخل الـ service worker في الوضع الآمن، حيث تعود الطلبات (request) إلى الشبكة. فالـ service worker لا يستخدم الـ cache الخاص به إذا كان هناك خطر كبير في تقديم محتوى معطوب أو قديم أو غير صالح.</p>
 <p>يمكن أن يحدث عدم تطابق قيم التجزئة لأسباب متنوعة:</p>
 
   <ul class="docs-list">
-    <li>قد تقدّم طبقات التخزين المؤقت الواقعة بين الخادم الأصلي والمستخدم النهائي محتوى قديمًا</li>
-<li>قد يؤدي النشر غير الذري (non-atomic) إلى أن يرى عامل خدمة Angular محتوى محدَّثًا جزئيًا</li>
+    <li>قد تقدّم طبقات الـ caching الواقعة بين الخادم (server) الأصلي والمستخدم النهائي محتوى قديمًا</li>
+<li>قد يؤدي النشر غير الذري (non-atomic) إلى أن يرى الـ service worker في Angular محتوى محدَّثًا جزئيًا</li>
 <li>قد تؤدي أخطاء أثناء عملية البناء إلى تحديث الموارد دون تحديث <code>ngsw.json</code>.
 وقد يحدث العكس أيضًا، فيُحدَّث <code>ngsw.json</code> دون تحديث الموارد.</li>
 
@@ -80,94 +80,94 @@
     <a href="#unhashed-content" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المحتوى بلا قيم تجزئة">المحتوى بلا قيم تجزئة</a>
   </h4>
   <p>الموارد الوحيدة التي لها قيم تجزئة في بيان <code>ngsw.json</code> هي الموارد التي كانت موجودة في المجلد <code>dist</code> وقت بناء البيان.
-أما الموارد الأخرى، ولا سيما المحمّلة من شبكات توصيل المحتوى (CDN)، فيكون محتواها غير معروف وقت البناء أو يُحدَّث بوتيرة أعلى من وتيرة نشر التطبيق.</p>
-<p>إذا لم تكن لدى عامل خدمة Angular قيمة تجزئة للتحقق من صلاحية مورد ما، فإنه يخزّن محتواه مؤقتًا رغم ذلك. وفي الوقت نفسه، يلتزم بترويسات التخزين المؤقت في HTTP باتباع سياسة <em>stale while revalidate</em> (تقديم النسخة القديمة أثناء إعادة التحقق).
-يستمر عامل خدمة Angular في تقديم المورد حتى بعد أن تشير ترويسات التخزين المؤقت في HTTP
+أما الموارد الأخرى، ولا سيما المحمّلة من شبكات توصيل المحتوى (CDN)، فيكون محتواها غير معروف وقت البناء (build time) أو يُحدَّث بوتيرة أعلى من وتيرة نشر التطبيق.</p>
+<p>إذا لم تكن لدى الـ service worker في Angular قيمة تجزئة للتحقق من صلاحية مورد ما، فإنه يحفظ محتواه في الـ cache رغم ذلك. وفي الوقت نفسه، يلتزم بترويسات الـ caching في HTTP باتباع سياسة <em>stale while revalidate</em> (تقديم النسخة القديمة أثناء إعادة التحقق).
+يستمر الـ service worker في Angular في تقديم المورد حتى بعد أن تشير ترويسات الـ caching في HTTP
 إلى أنه لم يعد صالحًا. وفي الوقت نفسه، يحاول تحديث المورد منتهي الصلاحية في الخلفية.
-وبهذه الطريقة، لا تبقى الموارد المعطوبة التي لا قيم تجزئة لها في ذاكرة التخزين المؤقت بعد انقضاء مدة صلاحيتها المضبوطة.</p>
+وبهذه الطريقة، لا تبقى الموارد المعطوبة التي لا قيم تجزئة لها في الـ cache بعد انقضاء مدة صلاحيتها المضبوطة.</p>
 
   <h3 id="application-tabs">
     <a href="#application-tabs" class="docs-anchor" tabindex="-1" aria-label="رابط إلى علامات تبويب التطبيق">علامات تبويب التطبيق</a>
   </h3>
   <p>قد يكون تغيّر إصدار الموارد التي يتلقاها التطبيق فجأة أو دون تحذير أمرًا يسبب له مشكلات.
 راجع قسم <a href="#application-versions">إصدارات التطبيق</a> للاطلاع على وصف لهذه المشكلات.</p>
-<p>يقدم عامل خدمة Angular ضمانًا: يستمر التطبيق قيد التشغيل في تشغيل الإصدار نفسه من التطبيق.
+<p>يقدم الـ service worker في Angular ضمانًا: يستمر التطبيق قيد التشغيل في تشغيل الإصدار نفسه من التطبيق.
 وإذا فُتحت نسخة (instance) أخرى من التطبيق في علامة تبويب جديدة في متصفح الويب، فسيُقدَّم لها أحدث إصدار من التطبيق.
 ونتيجة لذلك، قد تشغّل علامة التبويب الجديدة إصدارًا من التطبيق يختلف عن إصدار علامة التبويب الأصلية.</p>
 
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> هذا الضمان <strong>أقوى</strong> مما يوفره نموذج نشر الويب المعتاد. فمن دون عامل خدمة، لا يوجد ضمان بأن الشيفرة المحمّلة تحميلًا كسولًا تنتمي إلى الإصدار نفسه الذي تنتمي إليه الشيفرة الأولية للتطبيق.</p>
+        <p><strong>مهم:</strong> هذا الضمان <strong>أقوى</strong> مما يوفره نموذج نشر الويب المعتاد. فمن دون service worker، لا يوجد ضمان بأن الشيفرة المحمّلة بأسلوب lazy تنتمي إلى الإصدار نفسه الذي تنتمي إليه الشيفرة الأولية للتطبيق.</p>
       </div>
-      <p>قد يغيّر عامل خدمة Angular إصدار تطبيق قيد التشغيل في حالات الخطأ مثل:</p>
+      <p>قد يغيّر الـ service worker في Angular إصدار تطبيق قيد التشغيل في حالات الخطأ مثل:</p>
 
   <ul class="docs-list">
     <li>أن يصبح الإصدار الحالي غير صالح بسبب فشل التحقق من قيمة تجزئة.</li>
-<li>أن يتسبب خطأ لا صلة له بذلك في دخول عامل الخدمة في الوضع الآمن وتعطيله مؤقتًا.</li>
+<li>أن يتسبب خطأ لا صلة له بذلك في دخول الـ service worker في الوضع الآمن وتعطيله مؤقتًا.</li>
 
   </ul>
-  <p>ينظّف عامل خدمة Angular إصدارات التطبيق عندما لا تستخدمها أي علامة تبويب.</p>
-<p>ومن الأسباب الأخرى التي قد تجعل عامل خدمة Angular يغيّر إصدار تطبيق قيد التشغيل أحداثٌ عادية:</p>
+  <p>ينظّف الـ service worker في Angular إصدارات التطبيق عندما لا تستخدمها أي علامة تبويب.</p>
+<p>ومن الأسباب الأخرى التي قد تجعل الـ service worker في Angular يغيّر إصدار تطبيق قيد التشغيل أحداثٌ (event) عادية:</p>
 
   <ul class="docs-list">
     <li>إعادة تحميل الصفحة أو تحديثها.</li>
-<li>طلب الصفحة تفعيل تحديث فورًا باستخدام خدمة <a href="api/service-worker/SwUpdate"><code>SwUpdate</code></a>.</li>
+<li>طلب (request) الصفحة تفعيل تحديث فورًا باستخدام الـ service <a href="api/service-worker/SwUpdate"><code>SwUpdate</code></a>.</li>
 
   </ul>
   
   <h3 id="service-worker-updates">
-    <a href="#service-worker-updates" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تحديثات عامل الخدمة">تحديثات عامل الخدمة</a>
+    <a href="#service-worker-updates" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تحديثات الـ service worker">تحديثات الـ service worker</a>
   </h3>
-  <p>عامل خدمة Angular هو سكربت صغير يعمل في متصفحات الويب.
-ومن وقت لآخر، يُحدَّث عامل الخدمة بإصلاحات للأخطاء وتحسينات في الميزات.</p>
-<p>يُنزَّل عامل خدمة Angular عند فتح التطبيق أول مرة، وعند الوصول إلى التطبيق بعد فترة من عدم النشاط.
-وإذا تغير عامل الخدمة، يُحدَّث في الخلفية.</p>
-<p>معظم تحديثات عامل خدمة Angular شفافة بالنسبة إلى التطبيق. تظل ذاكرات التخزين المؤقت القديمة صالحة ويستمر تقديم المحتوى بشكل طبيعي.
-وأحيانًا، قد يتطلب إصلاح خطأ أو إضافة ميزة في عامل خدمة Angular إبطال ذاكرات التخزين المؤقت القديمة.
-وفي هذه الحالة، يحدّث عامل الخدمة التطبيق من الشبكة بشكل شفاف.</p>
+  <p>الـ service worker في Angular هو سكربت صغير يعمل في متصفحات الويب.
+ومن وقت لآخر، يُحدَّث الـ service worker بإصلاحات للأخطاء وتحسينات في الميزات.</p>
+<p>يُنزَّل الـ service worker في Angular عند فتح التطبيق أول مرة، وعند الوصول إلى التطبيق بعد فترة من عدم النشاط.
+وإذا تغير الـ service worker، يُحدَّث في الخلفية.</p>
+<p>معظم تحديثات الـ service worker في Angular شفافة بالنسبة إلى التطبيق. تظل الـ caches القديمة صالحة ويستمر تقديم المحتوى بشكل طبيعي.
+وأحيانًا، قد يتطلب إصلاح خطأ أو إضافة ميزة في الـ service worker في Angular إبطال الـ caches القديمة.
+وفي هذه الحالة، يحدّث الـ service worker التطبيق من الشبكة بشكل شفاف.</p>
 
   <h4 id="updating-the-service-worker-when-only-its-response-headers-change">
-    <a href="#updating-the-service-worker-when-only-its-response-headers-change" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تحديث عامل الخدمة عند تغيّر ترويسات استجابته فقط">تحديث عامل الخدمة عند تغيّر ترويسات استجابته فقط</a>
+    <a href="#updating-the-service-worker-when-only-its-response-headers-change" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تحديث الـ service worker عند تغيّر ترويسات استجابته فقط">تحديث الـ service worker عند تغيّر ترويسات استجابته فقط</a>
   </h4>
-  <p>لا تثبّت المتصفحات عامل خدمة جديدًا إلا عندما يختلف سكربت عامل الخدمة، ولو ببايت واحد، عن المثبَّت.
-وبما أن <code>ngsw-worker.js</code> يكون عادةً متطابقًا بين عمليات البناء، فإن تغيير ترويسات الاستجابة التي يرسلها الخادم معه فقط، مثل <code>Content-Security-Policy</code>، لا يؤدي إلى تحديث عامل الخدمة المثبَّت.
-ويستمر عامل الخدمة في العمل بالترويسات التي ثُبِّت بها.</p>
-<p>لجعل المتصفحات تثبّت عامل الخدمة من جديد، سجّله برابط سكربت يحمل رقم إصدار، وغيّر رقم الإصدار كلما تغيرت تلك الترويسات:</p>
+  <p>لا تثبّت المتصفحات service worker جديدًا إلا عندما يختلف سكربت الـ service worker، ولو ببايت واحد، عن المثبَّت.
+وبما أن <code>ngsw-worker.js</code> يكون عادةً متطابقًا بين عمليات البناء، فإن تغيير ترويسات الاستجابة (response) التي يرسلها الخادم (server) معه فقط، مثل <code>Content-Security-Policy</code>، لا يؤدي إلى تحديث الـ service worker المثبَّت.
+ويستمر الـ service worker في العمل بالترويسات التي ثُبِّت بها.</p>
+<p>لجعل المتصفحات تثبّت الـ service worker من جديد، سجّله برابط سكربت يحمل رقم إصدار، وغيّر رقم الإصدار كلما تغيرت تلك الترويسات:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/service-worker/provideServiceWorker">provideServiceWorker</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'ngsw-worker.js?v=2'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  enabled: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/isDevMode">isDevMode</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  registrationStrategy: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'registerWhenStable:30000'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>يؤدي تسجيل رابط سكربت مختلف إلى أن يجلب المتصفح عامل الخدمة ويثبّته من جديد، حتى لو لم يتغير محتواه.
-يحدد عامل خدمة Angular ذاكرات التخزين المؤقت الخاصة به وملف <code>ngsw.json</code> بالنسبة إلى نطاق تسجيله، لا إلى رابط السكربت، لذلك لا يؤثر معامل الاستعلام في المحتوى المخزن مؤقتًا.</p>
+  </div><p>يؤدي تسجيل رابط سكربت مختلف إلى أن يجلب المتصفح الـ service worker ويثبّته من جديد، حتى لو لم يتغير محتواه.
+يحدد الـ service worker في Angular الـ caches الخاصة به وملف <code>ngsw.json</code> بالنسبة إلى نطاق تسجيله، لا إلى رابط السكربت، لذلك لا يؤثر الـ query parameter في المحتوى المحفوظ في الـ cache.</p>
 
   <h3 id="bypassing-the-service-worker">
-    <a href="#bypassing-the-service-worker" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تجاوز عامل الخدمة">تجاوز عامل الخدمة</a>
+    <a href="#bypassing-the-service-worker" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تجاوز الـ service worker">تجاوز الـ service worker</a>
   </h3>
-  <p>في بعض الحالات، قد ترغب في تجاوز عامل الخدمة تمامًا وترك المتصفح يعالج الطلب.
-ومن أمثلة ذلك أن تعتمد على ميزة غير مدعومة حاليًا في عمال الخدمة، مثل <a href="https://github.com/w3c/ServiceWorker/issues/1141" target="_blank">الإبلاغ عن تقدّم رفع الملفات</a>.</p>
-<p>لتجاوز عامل الخدمة، عيّن <code>ngsw-bypass</code> كترويسة طلب، أو كمعامل استعلام.
-تُتجاهل قيمة الترويسة أو معامل الاستعلام، ويمكن أن تكون فارغة أو محذوفة.</p>
+  <p>في بعض الحالات، قد ترغب في تجاوز الـ service worker تمامًا وترك المتصفح يعالج الطلب (request).
+ومن أمثلة ذلك أن تعتمد على ميزة غير مدعومة حاليًا في الـ service workers، مثل <a href="https://github.com/w3c/ServiceWorker/issues/1141" target="_blank">الإبلاغ عن تقدّم رفع الملفات</a>.</p>
+<p>لتجاوز الـ service worker، عيّن <code>ngsw-bypass</code> كترويسة طلب، أو كـ query parameter.
+تُتجاهل قيمة الترويسة أو الـ query parameter، ويمكن أن تكون فارغة أو محذوفة.</p>
 
   <h3 id="service-worker-requests-when-the-server-cant-be-reached">
-    <a href="#service-worker-requests-when-the-server-cant-be-reached" class="docs-anchor" tabindex="-1" aria-label="رابط إلى طلبات عامل الخدمة عندما يتعذر الوصول إلى الخادم">طلبات عامل الخدمة عندما يتعذر الوصول إلى الخادم</a>
+    <a href="#service-worker-requests-when-the-server-cant-be-reached" class="docs-anchor" tabindex="-1" aria-label="رابط إلى طلبات الـ service worker عندما يتعذر الوصول إلى الخادم">طلبات الـ service worker عندما يتعذر الوصول إلى الخادم</a>
   </h3>
-  <p>يعالج عامل الخدمة كل الطلبات ما لم <a href="#bypassing-the-service-worker">يُتجاوز عامل الخدمة صراحةً</a>.
-وهو إما يُرجع استجابة مخزنة مؤقتًا، أو يرسل الطلب إلى الخادم، بحسب حالة ذاكرة التخزين المؤقت وإعداداتها.
-لا يخزّن عامل الخدمة مؤقتًا إلا استجابات الطلبات التي لا تغيّر البيانات، مثل <code>GET</code> و<code>HEAD</code>.</p>
-<p>إذا تلقى عامل الخدمة خطأً من الخادم أو لم يتلقَّ استجابة، فإنه يُرجع حالة خطأ تشير إلى نتيجة الاستدعاء.
-فعلى سبيل المثال، إذا لم يتلقَّ عامل الخدمة استجابة، فإنه ينشئ حالة <a href="https://developer.mozilla.org/docs/Web/HTTP/Status/504" target="_blank">504 Gateway Timeout</a> ليعيدها. وقد تُعاد الحالة <code>504</code> في هذا المثال لأن الخادم غير متصل أو لأن العميل مقطوع الاتصال.</p>
+  <p>يعالج الـ service worker كل الطلبات (request) ما لم <a href="#bypassing-the-service-worker">يُتجاوز الـ service worker صراحةً</a>.
+وهو إما يُرجع استجابة (response) محفوظة في الـ cache، أو يرسل الطلب إلى الخادم (server)، بحسب حالة (state) الـ cache وإعداداته.
+لا يحفظ الـ service worker في الـ cache إلا استجابات الطلبات التي لا تغيّر البيانات، مثل <code>GET</code> و<code>HEAD</code>.</p>
+<p>إذا تلقى الـ service worker خطأً من الخادم أو لم يتلقَّ استجابة، فإنه يُرجع حالة خطأ تشير إلى نتيجة الاستدعاء.
+فعلى سبيل المثال، إذا لم يتلقَّ الـ service worker استجابة، فإنه ينشئ حالة <a href="https://developer.mozilla.org/docs/Web/HTTP/Status/504" target="_blank">504 Gateway Timeout</a> ليعيدها. وقد تُعاد الحالة <code>504</code> في هذا المثال لأن الخادم غير متصل أو لأن العميل (client) مقطوع الاتصال.</p>
 
   <h2 id="debugging-the-angular-service-worker">
-    <a href="#debugging-the-angular-service-worker" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تصحيح أخطاء عامل خدمة Angular">تصحيح أخطاء عامل خدمة Angular</a>
+    <a href="#debugging-the-angular-service-worker" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تصحيح أخطاء الـ service worker في Angular">تصحيح أخطاء الـ service worker في Angular</a>
   </h2>
-  <p>قد يكون من الضروري أحيانًا فحص عامل خدمة Angular وهو قيد التشغيل، للتحقيق في المشكلات أو لمعرفة ما إذا كان يعمل كما صُمِّم.
-توفر المتصفحات أدوات مدمجة لتصحيح أخطاء عمال الخدمة، ويتضمن عامل خدمة Angular نفسه ميزات مفيدة لتصحيح الأخطاء.</p>
+  <p>قد يكون من الضروري أحيانًا فحص الـ service worker في Angular وهو قيد التشغيل، للتحقيق في المشكلات أو لمعرفة ما إذا كان يعمل كما صُمِّم.
+توفر المتصفحات أدوات مدمجة لتصحيح أخطاء الـ service workers، ويتضمن الـ service worker في Angular نفسه ميزات مفيدة لتصحيح الأخطاء.</p>
 
   <h3 id="locating-and-analyzing-debugging-information">
     <a href="#locating-and-analyzing-debugging-information" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تحديد معلومات التصحيح وتحليلها">تحديد معلومات التصحيح وتحليلها</a>
   </h3>
-  <p>يعرض عامل خدمة Angular معلومات التصحيح ضمن المجلد الظاهري <code>ngsw/</code>.
+  <p>يعرض الـ service worker في Angular معلومات التصحيح ضمن المجلد الظاهري <code>ngsw/</code>.
 وحاليًا، الرابط الوحيد المتاح هو <code>ngsw/state</code>.
 إليك مثالًا على محتويات صفحة التصحيح هذه:</p>
 <div class="docs-code shell" hidecopy="true">
@@ -193,13 +193,13 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Debug</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> log:</span></span></code></pre>
   </div>
   <h4 id="driver-state">
-    <a href="#driver-state" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حالة المشغّل (Driver state)">حالة المشغّل (Driver state)</a>
+    <a href="#driver-state" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حالة المشغّل">حالة المشغّل</a>
   </h4>
-  <p>يشير السطر الأول إلى حالة المشغّل:</p>
+  <p>يشير السطر الأول إلى حالة (state) المشغّل:</p>
 <div class="docs-code shell" hidecopy="true">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Driver</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> state:</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> NORMAL</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ((nominal))</span></span></code></pre>
-  </div><p>تشير <code>NORMAL</code> إلى أن عامل الخدمة يعمل بشكل طبيعي وليس في حالة متدهورة.</p>
+  </div><p>تشير <code>NORMAL</code> إلى أن الـ service worker يعمل بشكل طبيعي وليس في حالة متدهورة.</p>
 <p>هناك حالتان متدهورتان محتملتان:</p>
 
   <div class="docs-table docs-scroll-track-transparent">
@@ -214,20 +214,20 @@
       <tbody>
         <tr>
 <td align="left"><code>EXISTING_CLIENTS_ONLY</code></td>
-<td align="left">ليست لدى عامل الخدمة نسخة سليمة من أحدث إصدار معروف للتطبيق. الإصدارات القديمة المخزنة مؤقتًا آمنة للاستخدام، لذلك تستمر علامات التبويب الحالية في العمل من ذاكرة التخزين المؤقت، أما التحميلات الجديدة للتطبيق فتُقدَّم من الشبكة. سيحاول عامل الخدمة التعافي من هذه الحالة عند اكتشاف إصدار جديد من التطبيق وتثبيته. ويحدث ذلك عندما يتوفر ملف <code>ngsw.json</code> جديد.</td>
+<td align="left">ليست لدى الـ service worker نسخة سليمة من أحدث إصدار معروف للتطبيق. الإصدارات القديمة المحفوظة في الـ cache آمنة للاستخدام، لذلك تستمر علامات التبويب الحالية في العمل من الـ cache، أما التحميلات الجديدة للتطبيق فتُقدَّم من الشبكة. سيحاول الـ service worker التعافي من هذه الحالة عند اكتشاف إصدار جديد من التطبيق وتثبيته. ويحدث ذلك عندما يتوفر ملف <code>ngsw.json</code> جديد.</td>
 </tr>
 <tr>
 <td align="left"><code>SAFE_MODE</code></td>
-<td align="left">لا يستطيع عامل الخدمة ضمان أمان استخدام البيانات المخزنة مؤقتًا. فإما أن خطأً غير متوقع قد حدث، أو أن جميع الإصدارات المخزنة مؤقتًا غير صالحة. ستُقدَّم كل حركة البيانات من الشبكة، مع تشغيل أقل قدر ممكن من شيفرة عامل الخدمة.</td>
+<td align="left">لا يستطيع الـ service worker ضمان أمان استخدام البيانات المحفوظة في الـ cache. فإما أن خطأً غير متوقع قد حدث، أو أن جميع الإصدارات المحفوظة في الـ cache غير صالحة. ستُقدَّم كل حركة البيانات من الشبكة، مع تشغيل أقل قدر ممكن من شيفرة الـ service worker.</td>
 </tr>
 
       </tbody>
     </table>
   </div>
   <p>وفي الحالتين كلتيهما، يبيّن التعليق الموجود بين قوسين
-الخطأ الذي تسبب في دخول عامل الخدمة في الحالة المتدهورة.</p>
+الخطأ الذي تسبب في دخول الـ service worker في الحالة المتدهورة.</p>
 <p>الحالتان مؤقتتان؛ فهما لا تُحفظان إلا طوال عمر <a href="https://developer.mozilla.org/docs/Web/API/ServiceWorkerGlobalScope" target="_blank">نسخة ServiceWorker</a>.
-ينهي المتصفح أحيانًا عامل خدمة خاملًا لتوفير الذاكرة وقدرة المعالج، وينشئ نسخة جديدة من عامل الخدمة استجابةً لأحداث الشبكة.
+ينهي المتصفح أحيانًا service worker خاملًا لتوفير الذاكرة وقدرة المعالج، وينشئ نسخة جديدة من الـ service worker استجابةً لأحداث (event) الشبكة.
 وتبدأ النسخة الجديدة في وضع <code>NORMAL</code>، بغض النظر عن حالة النسخة السابقة.</p>
 
   <h4 id="latest-manifest-hash">
@@ -236,7 +236,7 @@
   <div class="docs-code shell" hidecopy="true">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Latest</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> manifest</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> hash:</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> eea7f5f464f90789b621170af5a569d6be077e5c</span></span></code></pre>
-  </div><p>هذه هي قيمة تجزئة SHA1 لأحدث إصدار من التطبيق يعرفه عامل الخدمة.</p>
+  </div><p>هذه هي قيمة تجزئة SHA1 لأحدث إصدار من التطبيق يعرفه الـ service worker.</p>
 
   <h4 id="last-update-check">
     <a href="#last-update-check" class="docs-anchor" tabindex="-1" aria-label="رابط إلى آخر تحقق من التحديثات">آخر تحقق من التحديثات</a>
@@ -244,8 +244,8 @@
   <div class="docs-code shell" hidecopy="true">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Last</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> update</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> check:</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> never</span></span></code></pre>
-  </div><p>يشير هذا إلى آخر مرة تحقق فيها عامل الخدمة من وجود إصدار جديد، أو تحديث، للتطبيق.
-وتشير <code>never</code> إلى أن عامل الخدمة لم يتحقق من وجود تحديث قط.</p>
+  </div><p>يشير هذا إلى آخر مرة تحقق فيها الـ service worker من وجود إصدار جديد، أو تحديث، للتطبيق.
+وتشير <code>never</code> إلى أن الـ service worker لم يتحقق من وجود تحديث قط.</p>
 <p>في ملف التصحيح في هذا المثال، يكون التحقق من التحديثات مجدولًا حاليًا، كما يوضح القسم التالي.</p>
 
   <h4 id="version">
@@ -256,10 +256,10 @@
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">===</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> </span><a style="--shiki-light:#032F62;--shiki-dark:#9ECBFF" href="api/core/Version">Version</a><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> eea7f5f464f90789b621170af5a569d6be077e5c</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ===</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Clients:</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 7b79a015-69af-4d3d-9ae6-95ba90c79486,</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 5bc08295-aaf2-42f3-a4cc-9e4ef9100f65</span></span></code></pre>
-  </div><p>في هذا المثال، لدى عامل الخدمة إصدار واحد من التطبيق مخزن مؤقتًا، ويُستخدم لخدمة علامتي تبويب مختلفتين.</p>
+  </div><p>في هذا المثال، لدى الـ service worker إصدار واحد من التطبيق محفوظ في الـ cache، ويُستخدم لخدمة علامتي تبويب مختلفتين.</p>
 
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>مفيد:</strong> قيمة تجزئة هذا الإصدار هي «قيمة تجزئة أحدث بيان» المذكورة أعلاه. وكلا العميلين على أحدث إصدار. ويُدرج كل عميل بمعرّفه من واجهة <code>Clients</code> البرمجية في المتصفح.</p>
+        <p><strong>مفيد:</strong> قيمة تجزئة هذا الإصدار هي «قيمة تجزئة أحدث بيان» المذكورة أعلاه. وكلا العميلين (client) على أحدث إصدار. ويُدرج كل عميل بمعرّفه من الـ <code>Clients</code> API في المتصفح.</p>
       </div>
       
   <h4 id="idle-task-queue">
@@ -273,10 +273,10 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Task</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> queue:</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">-</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> init</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> post-load</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (update, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">cleanup</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span></code></pre>
-  </div><p>قائمة انتظار المهام الخاملة (Idle Task Queue) هي قائمة انتظار بجميع المهام المعلقة التي تجري في الخلفية داخل عامل الخدمة.
+  </div><p>قائمة انتظار المهام الخاملة (Idle Task Queue) هي قائمة انتظار بجميع المهام المعلقة التي تجري في الخلفية داخل الـ service worker.
 وإذا كانت في القائمة أي مهام، فإنها تُدرج مع وصف لها.
-في هذا المثال، لدى عامل الخدمة مهمة واحدة مجدولة من هذا النوع، وهي عملية لاحقة للتهيئة تتضمن التحقق من التحديثات وتنظيف ذاكرات التخزين المؤقت القديمة.</p>
-<p>يعطي عدّادا آخر نبضة وآخر تشغيل (tick/run) الوقت المنقضي منذ وقوع أحداث معينة تتعلق بقائمة المهام الخاملة.
+في هذا المثال، لدى الـ service worker مهمة واحدة مجدولة من هذا النوع، وهي عملية لاحقة للتهيئة تتضمن التحقق من التحديثات وتنظيف الـ caches القديمة.</p>
+<p>يعطي عدّادا آخر نبضة وآخر تشغيل (tick/run) الوقت المنقضي منذ وقوع أحداث (event) معينة تتعلق بقائمة المهام الخاملة.
 يُظهر العدّاد "Last update run" آخر مرة نُفِّذت فيها المهام الخاملة فعليًا.
 ويُظهر "Last update tick" الوقت المنقضي منذ آخر حدث قد تُعالج القائمة بعده.</p>
 
@@ -286,79 +286,79 @@
   <div class="docs-code shell" hidecopy="true">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Debug</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> log:</span></span></code></pre>
-  </div><p>تُسجَّل هنا الأخطاء التي تحدث داخل عامل الخدمة.</p>
+  </div><p>تُسجَّل هنا الأخطاء التي تحدث داخل الـ service worker.</p>
 
   <h3 id="developer-tools">
     <a href="#developer-tools" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أدوات المطورين">أدوات المطورين</a>
   </h3>
-  <p>توفر متصفحات مثل Chrome أدوات للمطورين للتفاعل مع عمال الخدمة.
+  <p>توفر متصفحات مثل Chrome أدوات للمطورين للتفاعل مع الـ service workers.
 يمكن أن تكون هذه الأدوات قوية عند استخدامها بشكل صحيح، لكن هناك بعض الأمور التي ينبغي مراعاتها.</p>
 
   <ul class="docs-list">
-    <li><p>عند استخدام أدوات المطورين، يبقى عامل الخدمة قيد التشغيل في الخلفية ولا يُعاد تشغيله أبدًا.
+    <li><p>عند استخدام أدوات المطورين، يبقى الـ service worker قيد التشغيل في الخلفية ولا يُعاد تشغيله أبدًا.
 وقد يجعل ذلك السلوك أثناء فتح أدوات المطورين (Dev Tools) مختلفًا عن السلوك الذي قد يراه المستخدم.</p>
 </li>
-<li><p>إذا نظرت في عارض Cache Storage، فغالبًا ما تكون ذاكرة التخزين المؤقت المعروضة قديمة.
-انقر بزر الفأرة الأيمن على عنوان Cache Storage وحدّث ذاكرات التخزين المؤقت.</p>
+<li><p>إذا نظرت في عارض Cache Storage، فغالبًا ما يكون الـ cache المعروض قديمًا.
+انقر بزر الفأرة الأيمن على عنوان Cache Storage وحدّث الـ caches.</p>
 </li>
-<li><p>يؤدي إيقاف عامل الخدمة وتشغيله من لوحة Service Worker إلى التحقق من التحديثات</p>
+<li><p>يؤدي إيقاف الـ service worker وتشغيله من لوحة Service Worker إلى التحقق من التحديثات</p>
 </li>
 
   </ul>
   
   <h2 id="service-worker-safety">
-    <a href="#service-worker-safety" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أمان عامل الخدمة">أمان عامل الخدمة</a>
+    <a href="#service-worker-safety" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أمان الـ service worker">أمان الـ service worker</a>
   </h2>
-  <p>قد تتسبب الأخطاء أو الإعدادات المعطوبة في أن يتصرف عامل خدمة Angular بطرق غير متوقعة.
-وفي حال حدوث ذلك، يحتوي عامل خدمة Angular على عدة آليات أمان احتياطية لحالة احتياج المسؤول إلى تعطيل عامل الخدمة بسرعة.</p>
+  <p>قد تتسبب الأخطاء أو الإعدادات المعطوبة في أن يتصرف الـ service worker في Angular بطرق غير متوقعة.
+وفي حال حدوث ذلك، يحتوي الـ service worker في Angular على عدة آليات أمان احتياطية لحالة احتياج المسؤول إلى تعطيل الـ service worker بسرعة.</p>
 
   <h3 id="fail-safe">
     <a href="#fail-safe" class="docs-anchor" tabindex="-1" aria-label="رابط إلى آلية الأمان الاحتياطية">آلية الأمان الاحتياطية</a>
   </h3>
-  <p>لتعطيل عامل الخدمة، أعد تسمية ملف <code>ngsw.json</code> أو احذفه.
-فعندما يعيد طلب عامل الخدمة للملف <code>ngsw.json</code> الحالة <code>404</code>، يحذف عامل الخدمة جميع ذاكرات التخزين المؤقت الخاصة به ويلغي تسجيل نفسه، أي أنه يدمّر نفسه ذاتيًا.</p>
+  <p>لتعطيل الـ service worker، أعد تسمية ملف <code>ngsw.json</code> أو احذفه.
+فعندما يعيد طلب (request) الـ service worker للملف <code>ngsw.json</code> الحالة <code>404</code>، يحذف الـ service worker جميع الـ caches الخاصة به ويلغي تسجيل نفسه، أي أنه يدمّر نفسه ذاتيًا.</p>
 
   <h3 id="safety-worker">
     <a href="#safety-worker" class="docs-anchor" tabindex="-1" aria-label="رابط إلى عامل الأمان">عامل الأمان</a>
   </h3>
-  <!-- vale Angular.Google_Acronyms = NO --><p>تتضمن حزمة npm <code>@angular/service-worker</code> أيضًا سكربتًا صغيرًا هو <code>safety-worker.js</code>.
-وعند تحميله، يلغي تسجيل نفسه من المتصفح ويحذف ذاكرات التخزين المؤقت لعامل الخدمة.
-يمكن استخدام هذا السكربت كملاذ أخير للتخلص من عمال الخدمة غير المرغوب فيهم المثبتين بالفعل في صفحات العملاء.</p>
+  <!-- vale Angular.Google_Acronyms = NO --><p>يتضمن الـ package <code>@angular/service-worker</code> من npm أيضًا سكربتًا صغيرًا هو <code>safety-worker.js</code>.
+وعند تحميله، يلغي تسجيل نفسه من المتصفح ويحذف الـ caches الخاصة بالـ service worker.
+يمكن استخدام هذا السكربت كملاذ أخير للتخلص من الـ service workers غير المرغوب فيها المثبتة بالفعل في صفحات العملاء (client).</p>
 <!-- vale Angular.Google_Acronyms = YES -->
       <div class="docs-alert docs-alert-critical">
-        <p><strong>تحذير:</strong> لا يمكنك تسجيل هذا العامل مباشرةً، لأن العملاء القدامى ذوي الحالة المخزنة مؤقتًا قد لا يرون ملف <code>index.html</code> الجديد الذي يثبّت سكربت العامل المختلف.</p>
+        <p><strong>تحذير:</strong> لا يمكنك تسجيل هذا العامل مباشرةً، لأن العملاء القدامى ذوي الحالة (state) المحفوظة في الـ cache قد لا يرون ملف <code>index.html</code> الجديد الذي يثبّت سكربت العامل المختلف.</p>
       </div>
-      <p>بدلًا من ذلك، يجب أن تقدّم محتويات <code>safety-worker.js</code> على رابط سكربت عامل الخدمة الذي تحاول إلغاء تسجيله. ويجب أن تستمر في ذلك حتى تتأكد من أن جميع المستخدمين قد ألغوا تسجيل العامل القديم بنجاح.
-وفي معظم المواقع، يعني هذا أن عليك تقديم عامل الأمان على رابط عامل الخدمة القديم إلى الأبد.
-يمكن استخدام هذا السكربت لتعطيل <code>@angular/service-worker</code> وحذف ذاكرات التخزين المؤقت المقابلة. كما يزيل أي عمال خدمة آخرين ربما قُدِّموا في السابق على موقعك.</p>
+      <p>بدلًا من ذلك، يجب أن تقدّم محتويات <code>safety-worker.js</code> على رابط سكربت الـ service worker الذي تحاول إلغاء تسجيله. ويجب أن تستمر في ذلك حتى تتأكد من أن جميع المستخدمين قد ألغوا تسجيل العامل القديم بنجاح.
+وفي معظم المواقع، يعني هذا أن عليك تقديم عامل الأمان على رابط الـ service worker القديم إلى الأبد.
+يمكن استخدام هذا السكربت لتعطيل <code>@angular/service-worker</code> وحذف الـ caches المقابلة. كما يزيل أي service workers أخرى ربما قُدِّمت في السابق على موقعك.</p>
 
   <h3 id="changing-your-applications-location">
     <a href="#changing-your-applications-location" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تغيير موقع تطبيقك">تغيير موقع تطبيقك</a>
   </h3>
   
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> لا يعمل عمال الخدمة خلف إعادة التوجيه.
+        <p><strong>مهم:</strong> لا تعمل الـ service workers خلف إعادة التوجيه.
 ربما صادفت من قبل الخطأ <code>The script resource is behind a redirect, which is disallowed</code>.</p>
       </div>
       <p>قد يمثل هذا مشكلة إذا اضطررت إلى تغيير موقع تطبيقك.
 فإذا أعددت إعادة توجيه من الموقع القديم، مثل <code>example.com</code>، إلى الموقع الجديد، وهو <code>www.example.com</code> في هذا المثال، فإن العامل يتوقف عن العمل.
-كما أن إعادة التوجيه لن تحدث أصلًا للمستخدمين الذين يحمّلون الموقع بالكامل من عامل الخدمة.
-يحاول العامل القديم، الذي سُجِّل في <code>example.com</code>، أن يُحدِّث نفسه فيرسل طلبًا إلى الموقع القديم <code>example.com</code>. ويُعاد توجيه هذا الطلب إلى الموقع الجديد <code>www.example.com</code> فينشأ الخطأ: <code>The script resource is behind a redirect, which is disallowed</code>.</p>
+كما أن إعادة التوجيه لن تحدث أصلًا للمستخدمين الذين يحمّلون الموقع بالكامل من الـ service worker.
+يحاول العامل القديم، الذي سُجِّل في <code>example.com</code>، أن يُحدِّث نفسه فيرسل طلبًا (request) إلى الموقع القديم <code>example.com</code>. ويُعاد توجيه هذا الطلب إلى الموقع الجديد <code>www.example.com</code> فينشأ الخطأ: <code>The script resource is behind a redirect, which is disallowed</code>.</p>
 <p>لمعالجة ذلك، قد تحتاج إلى تعطيل العامل القديم باستخدام إحدى الطريقتين السابقتين: <a href="#fail-safe">آلية الأمان الاحتياطية</a> أو <a href="#safety-worker">عامل الأمان</a>.</p>
 
   <h2 id="more-on-angular-service-workers">
-    <a href="#more-on-angular-service-workers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المزيد عن عمال خدمة Angular">المزيد عن عمال خدمة Angular</a>
+    <a href="#more-on-angular-service-workers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المزيد عن الـ service workers في Angular">المزيد عن الـ service workers في Angular</a>
   </h2>
   <p>قد تهمك أيضًا المواضيع التالية:</p>
 
     <nav class="docs-pill-row">
       
     <a class="docs-pill" href="ecosystem/service-workers/config">
-      ملف الإعدادات
+      ملف الإعداد
     </a>
     
     <a class="docs-pill" href="ecosystem/service-workers/communications">
-      التواصل مع عامل الخدمة
+      التواصل مع الـ service worker
     </a>
     
 

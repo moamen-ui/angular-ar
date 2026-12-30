@@ -4,33 +4,33 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">صيغة حزم Angular</h1>
+    <h1 tabindex="-1">صيغة الـ package في Angular</h1>
   </div>
     </header>
-    <p>يصف هذا المستند صيغة حزم Angular (Angular Package Format، واختصارها APF).
-APF مواصفة خاصة بـ Angular لبنية حزم npm وصيغتها، وتستخدمها جميع حزم Angular الرسمية (<code>@angular/core</code> و<code>@angular/material</code> وغيرهما) ومعظم مكتبات Angular الخارجية.</p>
-<p>تتيح APF للحزمة أن تعمل بسلاسة في معظم السيناريوهات الشائعة التي تستخدم Angular.
-الحزم التي تستخدم APF متوافقة مع الأدوات التي يقدمها فريق Angular، ومع منظومة JavaScript الأوسع.
-يُوصى بأن يتبع مطورو المكتبات الخارجية صيغة حزم npm نفسها.</p>
+    <p>يصف هذا المستند صيغة الـ package في Angular (Angular Package Format، واختصارها APF).
+APF مواصفة خاصة بـ Angular لبنية الـ npm packages وصيغتها، وتستخدمها جميع الـ packages الرسمية في Angular (<code>@angular/core</code> و<code>@angular/material</code> وغيرهما) ومعظم مكتبات Angular الخارجية.</p>
+<p>تتيح APF للـ package أن يعمل بسلاسة في معظم السيناريوهات الشائعة التي تستخدم Angular.
+الـ packages التي تستخدم APF متوافقة مع الأدوات التي يقدمها فريق Angular، ومع منظومة JavaScript الأوسع.
+يُوصى بأن يتبع مطورو المكتبات الخارجية صيغة الـ npm package نفسها.</p>
 
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>مفيد:</strong> تُرقَّم إصدارات APF مع بقية Angular، ويحسّن كل إصدار رئيسي صيغة الحزم.
+        <p><strong>مفيد:</strong> تُرقَّم إصدارات APF مع بقية Angular، ويحسّن كل إصدار رئيسي صيغة الـ package.
 يمكنك العثور على إصدارات المواصفة السابقة لـ v13 في <a href="https://docs.google.com/document/d/1CZC2rcpxffTDfRDs6p1cfbmKNLA6x5O-NtkJglDaBVs/preview" target="_blank">مستند Google</a> هذا.</p>
       </div>
       
   <h2 id="why-specify-a-package-format">
-    <a href="#why-specify-a-package-format" class="docs-anchor" tabindex="-1" aria-label="رابط إلى لماذا نحدد صيغة للحزم؟">لماذا نحدد صيغة للحزم؟</a>
+    <a href="#why-specify-a-package-format" class="docs-anchor" tabindex="-1" aria-label="رابط إلى لماذا نحدد صيغة للـ package؟">لماذا نحدد صيغة للـ package؟</a>
   </h2>
-  <p>في بيئة JavaScript اليوم، يستهلك المطورون الحزم بطرق مختلفة كثيرة، وباستخدام سلاسل أدوات مختلفة كثيرة (webpack وRollup وRolldown وesbuild وغيرها).
+  <p>في بيئة JavaScript اليوم، يستهلك المطورون الـ packages بطرق مختلفة كثيرة، وباستخدام سلاسل أدوات مختلفة كثيرة (webpack وRollup وRolldown وesbuild وغيرها).
 قد تفهم هذه الأدوات مُدخلات مختلفة وتتطلبها؛ فبعضها قد يستطيع معالجة أحدث إصدار من لغة ES، بينما قد يستفيد بعضها الآخر من استهلاك إصدار أقدم من ES مباشرةً.</p>
-<p>تدعم صيغة توزيع Angular جميع أدوات التطوير وأساليب العمل الشائعة، وتركّز إضافةً إلى ذلك على التحسينات التي تؤدي إما إلى تصغير حجم ما يُنقل من التطبيق، وإما إلى تسريع دورة التطوير المتكررة (وقت البناء).</p>
-<p>يمكن للمطورين الاعتماد على Angular CLI لإنتاج حزم بصيغة حزم Angular.
+<p>تدعم صيغة توزيع Angular جميع أدوات التطوير وأساليب العمل الشائعة، وتركّز إضافةً إلى ذلك على التحسينات التي تؤدي إما إلى تصغير حجم ما يُنقل من التطبيق، وإما إلى تسريع دورة التطوير المتكررة، أي وقت البناء (build time).</p>
+<p>يمكن للمطورين الاعتماد على Angular CLI لإنتاج packages بصيغة الـ package في Angular.
 راجع دليل <a href="tools/libraries/creating-libraries">إنشاء المكتبات</a> لمزيد من التفاصيل.</p>
 
   <h2 id="file-layout">
     <a href="#file-layout" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تخطيط الملفات">تخطيط الملفات</a>
   </h2>
-  <p>يوضح المثال التالي نسخة مبسطة من تخطيط ملفات الحزمة <code>@angular/core</code>، مع شرح لكل ملف في الحزمة.</p>
+  <p>يوضح المثال التالي نسخة مبسطة من تخطيط ملفات الـ package <code>@angular/core</code>، مع شرح لكل ملف في الـ package.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">node_modules/@angular/core</span></span>
@@ -58,11 +58,11 @@ APF مواصفة خاصة بـ Angular لبنية حزم npm وصيغتها، و
       <tbody>
         <tr>
 <td align="left"><code>README.md</code></td>
-<td align="left">ملف README الخاص بالحزمة، وتستخدمه واجهة الويب في npmjs.</td>
+<td align="left">ملف README الخاص بالـ package، وتستخدمه واجهة الويب في npmjs.</td>
 </tr>
 <tr>
 <td align="left"><code>package.json</code></td>
-<td align="left">ملف <code>package.json</code> الأساسي، ويصف الحزمة نفسها وجميع نقاط الدخول (entry points) وصيغ الشيفرة المتاحة. يحتوي هذا الملف على ربط "exports" الذي تستخدمه بيئات التشغيل والأدوات لتحليل الوحدات (module resolution).</td>
+<td align="left">ملف <code>package.json</code> الأساسي، ويصف الـ package نفسه وجميع نقاط الدخول (entry points) وصيغ الشيفرة المتاحة. يحتوي هذا الملف على ربط "exports" الذي تستخدمه بيئات التشغيل والأدوات لتنفيذ الـ module resolution.</td>
 </tr>
 <tr>
 <td align="left"><code>fesm2022/</code> <br /> &nbsp;&nbsp;─ <code>core.mjs</code> <br /> &nbsp;&nbsp;─ <code>core.mjs.map</code> <br /> &nbsp;&nbsp;─ <code>testing.mjs</code> <br /> &nbsp;&nbsp;─ <code>testing.mjs.map</code></td>
@@ -70,7 +70,7 @@ APF مواصفة خاصة بـ Angular لبنية حزم npm وصيغتها، و
 </tr>
 <tr>
 <td align="left"><code>types/</code> <br /> &nbsp;&nbsp;─ <code>core.d.ts</code> <br /> &nbsp;&nbsp;─ <code>testing.d.ts</code></td>
-<td align="left">تعريفات أنواع TypeScript المحزَّمة لجميع نقاط الدخول العامة.</td>
+<td align="left">تعريفات أنواع TypeScript التي عُمل لها bundle لجميع نقاط الدخول العامة.</td>
 </tr>
 
       </tbody>
@@ -80,17 +80,17 @@ APF مواصفة خاصة بـ Angular لبنية حزم npm وصيغتها، و
   <h3 id="packagejson">
     <a href="#packagejson" class="docs-anchor" tabindex="-1" aria-label="رابط إلى package.json"><code>package.json</code></a>
   </h3>
-  <p>يحتوي ملف <code>package.json</code> الأساسي على بيانات وصفية مهمة للحزمة، منها ما يلي:</p>
+  <p>يحتوي ملف <code>package.json</code> الأساسي على metadata مهمة للـ package، منها ما يلي:</p>
 
   <ul class="docs-list">
-    <li><p><a href="#esm-declaration">يصرّح</a> بأن الحزمة بصيغة وحدات EcmaScript (ESM)</p>
+    <li><p><a href="#esm-declaration">يصرّح</a> بأن الـ package بصيغة EcmaScript modules (ESM)</p>
 </li>
 <li><p>يحتوي على الحقل <code>&quot;exports&quot;</code> الذي يعرّف صيغ الشيفرة المصدرية المتاحة لجميع نقاط الدخول</p>
 </li>
 <li><p>يحتوي على <a href="#legacy-resolution-keys">مفاتيح</a> تعرّف صيغ الشيفرة المصدرية المتاحة لنقطة الدخول الأساسية <code>@angular/core</code>، للأدوات التي لا تفهم <code>&quot;exports&quot;</code>.
-تُعد هذه المفاتيح مهملة، وقد تُزال مع انتشار دعم <code>&quot;exports&quot;</code> في المنظومة.</p>
+تُعد هذه المفاتيح مهملة (deprecated)، وقد تُزال مع انتشار دعم <code>&quot;exports&quot;</code> في المنظومة.</p>
 </li>
-<li><p>يصرّح بما إذا كانت الحزمة تحتوي على <a href="#side-effects">آثار جانبية (side effects)</a></p>
+<li><p>يصرّح بما إذا كان الـ package يحتوي على <a href="#side-effects">side effects</a></p>
 </li>
 
   </ul>
@@ -104,7 +104,7 @@ APF مواصفة خاصة بـ Angular لبنية حزم npm وصيغتها، و
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
 <span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  "type"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"module"</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>يُعلِم هذا أدوات التحليل (resolvers) بأن الشيفرة داخل الحزمة تستخدم وحدات EcmaScript، لا وحدات CommonJS.</p>
+  </div><p>يُعلِم هذا الـ resolvers بأن الشيفرة داخل الـ package تستخدم EcmaScript modules، لا CommonJS modules.</p>
 
   <h3 id="exports">
     <a href="#exports" class="docs-anchor" tabindex="-1" aria-label="رابط إلى &quot;exports&quot;"><code>&quot;exports&quot;</code></a>
@@ -143,7 +143,7 @@ APF مواصفة خاصة بـ Angular لبنية حزم npm وصيغتها، و
       <tbody>
         <tr>
 <td align="left">تعريفات الأنواع (ملفات <code>.d.ts</code>)</td>
-<td align="left">يستخدم TypeScript ملفات <code>.d.ts</code> عند الاعتماد على حزمة معينة.</td>
+<td align="left">يستخدم TypeScript ملفات <code>.d.ts</code> عند الاعتماد على package معين.</td>
 </tr>
 <tr>
 <td align="left"><code>default</code></td>
@@ -154,13 +154,13 @@ APF مواصفة خاصة بـ Angular لبنية حزم npm وصيغتها، و
     </table>
   </div>
   <p>يمكن للأدوات التي تعرف هذه المفاتيح أن تختار من <code>&quot;exports&quot;</code> صيغة الشيفرة المفضَّلة لديها.</p>
-<p>قد ترغب أيضًا في كشف ملفات ثابتة إضافية، مثل Sass mixins أو CSS المصرَّفة مسبقًا، لا تُعد جزءًا من نقاط الدخول القائمة على JavaScript.</p>
+<p>قد ترغب أيضًا في كشف ملفات ثابتة (static) إضافية، مثل Sass mixins أو CSS المصرَّفة مسبقًا، لا تُعد جزءًا من نقاط الدخول القائمة على JavaScript.</p>
 <p>لمزيد من المعلومات، راجع <a href="tools/libraries/creating-libraries#managing-assets-in-a-library">إدارة الأصول في المكتبة</a>.</p>
 
   <h3 id="legacy-resolution-keys">
-    <a href="#legacy-resolution-keys" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مفاتيح التحليل القديمة">مفاتيح التحليل القديمة</a>
+    <a href="#legacy-resolution-keys" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مفاتيح الـ module resolution القديمة">مفاتيح الـ module resolution القديمة</a>
   </h3>
-  <p>إضافةً إلى <code>&quot;exports&quot;</code>، يعرّف ملف <code>package.json</code> في المستوى الأعلى أيضًا مفاتيح قديمة لتحليل الوحدات، لأدوات التحليل التي لا تدعم <code>&quot;exports&quot;</code>.
+  <p>إضافةً إلى <code>&quot;exports&quot;</code>، يعرّف ملف <code>package.json</code> في المستوى الأعلى أيضًا مفاتيح قديمة لـ module resolution، للـ resolvers التي لا تدعم <code>&quot;exports&quot;</code>.
 وهذه المفاتيح بالنسبة إلى <code>@angular/core</code> هي:</p>
 <div class="docs-code">
     
@@ -168,55 +168,55 @@ APF مواصفة خاصة بـ Angular لبنية حزم npm وصيغتها، و
 <span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  "module"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"./fesm2022/core.mjs"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  "typings"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"./types/core.d.ts"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>كما يظهر في المقطع السابق، يمكن لأداة تحليل الوحدات استخدام هذه المفاتيح لتحميل صيغة شيفرة معينة.</p>
+  </div><p>كما يظهر في المقطع السابق، يمكن لـ module resolver استخدام هذه المفاتيح لتحميل صيغة شيفرة معينة.</p>
 
   <h3 id="side-effects">
-    <a href="#side-effects" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الآثار الجانبية">الآثار الجانبية</a>
+    <a href="#side-effects" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ side effects">الـ side effects</a>
   </h3>
-  <p>الوظيفة الأخيرة لملف <code>package.json</code> هي التصريح بما إذا كانت للحزمة <a href="#sideeffects-flag">آثار جانبية</a>.</p>
+  <p>الوظيفة الأخيرة لملف <code>package.json</code> هي التصريح بما إذا كانت للـ package <a href="#sideeffects-flag">side effects</a>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
 <span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  "sideEffects"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>ينبغي ألا تعتمد معظم حزم Angular على آثار جانبية في المستوى الأعلى، ولذلك ينبغي أن تتضمن هذا التصريح.</p>
+  </div><p>ينبغي ألا تعتمد معظم الـ packages في Angular على side effects في المستوى الأعلى، ولذلك ينبغي أن تتضمن هذا التصريح.</p>
 
   <h3 id="entrypoints-and-code-splitting">
     <a href="#entrypoints-and-code-splitting" class="docs-anchor" tabindex="-1" aria-label="رابط إلى نقاط الدخول وتقسيم الشيفرة">نقاط الدخول وتقسيم الشيفرة</a>
   </h3>
-  <p>تحتوي الحزم المبنية بصيغة حزم Angular على نقطة دخول أساسية واحدة، وصفر أو أكثر من نقاط الدخول الثانوية (مثل <code>@angular/common/http</code>).
+  <p>تحتوي الـ packages المبنية بصيغة Angular Package Format على نقطة دخول أساسية واحدة، وصفر أو أكثر من نقاط الدخول الثانوية (مثل <code>@angular/common/http</code>).
 تؤدي نقاط الدخول عدة وظائف.</p>
 
     <ol class="docs-ordered-list">
-      <li><p>تعرّف محدِّدات الوحدات (module specifiers) التي يستورد منها المستخدمون الشيفرة (مثل <code>@angular/core</code> و<code>@angular/core/testing</code>).</p>
+      <li><p>تعرّف الـ module specifiers التي يستورد منها المستخدمون الشيفرة (مثل <code>@angular/core</code> و<code>@angular/core/testing</code>).</p>
 <p>يرى المستخدمون عادةً أن نقاط الدخول هذه مجموعات متمايزة من الرموز (symbols)، لكل منها أغراض أو قدرات مختلفة.</p>
 <p>وقد تُستخدم نقاط دخول معينة لأغراض خاصة فقط، مثل الاختبار.
-ويمكن فصل مثل هذه الواجهات البرمجية عن نقطة الدخول الأساسية لتقليل احتمال استخدامها عن طريق الخطأ أو بشكل غير صحيح.</p>
+ويمكن فصل مثل هذه الـ APIs عن نقطة الدخول الأساسية لتقليل احتمال استخدامها عن طريق الخطأ أو بشكل غير صحيح.</p>
 </li>
-<li><p>تعرّف مستوى الدقة الذي يمكن عنده تحميل الشيفرة تحميلًا كسولًا.</p>
-<p>كثير من أدوات البناء الحديثة لا تستطيع «تقسيم الشيفرة» (code splitting) (أي التحميل الكسول) إلا على مستوى وحدة ES.
-تستخدم صيغة حزم Angular في المقام الأول وحدة ES «مسطَّحة» واحدة لكل نقطة دخول. ويعني ذلك أن معظم أدوات البناء لا تستطيع تقسيم الشيفرة ذات نقطة الدخول الواحدة إلى عدة قطع (chunks) في الناتج.</p>
+<li><p>تعرّف مستوى الدقة الذي يمكن عنده تحميل الشيفرة بأسلوب lazy.</p>
+<p>كثير من أدوات البناء الحديثة لا تستطيع «تقسيم الشيفرة» (code splitting) (أي الـ lazy loading) إلا على مستوى الـ ES module.
+تستخدم Angular Package Format في المقام الأول ES module «مسطَّحًا» واحدًا لكل نقطة دخول. ويعني ذلك أن معظم أدوات البناء لا تستطيع تقسيم الشيفرة ذات نقطة الدخول الواحدة إلى عدة قطع (chunks) في الناتج.</p>
 </li>
 
     </ol>
-    <p>القاعدة العامة لحزم APF هي استخدام نقاط الدخول لأصغر مجموعات ممكنة من الشيفرة المترابطة منطقيًا.
-فمثلًا، تنشر حزمة Angular Material كل مكوّن منطقي أو مجموعة مكوّنات على هيئة نقطة دخول منفصلة: واحدة لـ Button وواحدة لـ Tabs وهكذا.
-يتيح هذا تحميل كل مكوّن من Material تحميلًا كسولًا على حدة، إذا رغبت في ذلك.</p>
+    <p>القاعدة العامة للـ packages التي تتبع APF هي استخدام نقاط الدخول لأصغر مجموعات ممكنة من الشيفرة المترابطة منطقيًا.
+فمثلًا، ينشر الـ package الخاص بـ Angular Material كل component منطقي أو مجموعة من الـ components على هيئة نقطة دخول منفصلة: واحدة لـ Button وواحدة لـ Tabs وهكذا.
+يتيح هذا تحميل كل component من Material بأسلوب lazy على حدة، إذا رغبت في ذلك.</p>
 <p>لا تحتاج كل المكتبات إلى هذه الدقة.
 ينبغي أن تُنشر معظم المكتبات ذات الغرض المنطقي الواحد بنقطة دخول واحدة.
-فمثلًا، تستخدم <code>@angular/core</code> نقطة دخول واحدة لوقت التشغيل، لأن وقت تشغيل Angular يُستخدم عمومًا بوصفه كيانًا واحدًا.</p>
+فمثلًا، يستخدم <code>@angular/core</code> نقطة دخول واحدة لوقت التشغيل (runtime)، لأن وقت تشغيل Angular يُستخدم عمومًا بوصفه كيانًا واحدًا.</p>
 
   <h4 id="resolution-of-secondary-entry-points">
-    <a href="#resolution-of-secondary-entry-points" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تحليل نقاط الدخول الثانوية">تحليل نقاط الدخول الثانوية</a>
+    <a href="#resolution-of-secondary-entry-points" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ module resolution لنقاط الدخول الثانوية">الـ module resolution لنقاط الدخول الثانوية</a>
   </h4>
-  <p>تعتمد أدوات تحليل الوحدات على الحقل <code>&quot;exports&quot;</code> في ملف <code>package.json</code> الخاص بالحزمة للوصول إلى نقاط الدخول الثانوية.</p>
+  <p>تعتمد الـ module resolvers على الحقل <code>&quot;exports&quot;</code> في ملف <code>package.json</code> الخاص بالـ package للوصول إلى نقاط الدخول الثانوية.</p>
 <p>لمعرفة كيفية ضبط نقاط الدخول الثانوية في مكتبة، راجع <a href="tools/libraries/creating-libraries#entry-points">نقاط الدخول</a>.</p>
 
   <h3 id="readmemd">
     <a href="#readmemd" class="docs-anchor" tabindex="-1" aria-label="رابط إلى README.md">README.md</a>
   </h3>
-  <p>ملف README بصيغة Markdown، ويُستخدم لعرض وصف الحزمة على npm وGitHub.</p>
-<p>مثال على محتوى README للحزمة @angular/core:</p>
+  <p>ملف README بصيغة Markdown، ويُستخدم لعرض وصف الـ package على npm وGitHub.</p>
+<p>مثال على محتوى README للـ package @angular/core:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">Angular </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">&amp;equals;&amp;equals;&amp;equals;&amp;equals;&amp;equals;&amp;equals;&amp;equals;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> The sources for this package are in</span></span>
@@ -224,16 +224,16 @@ APF مواصفة خاصة بـ Angular لبنية حزم npm وصيغتها، و
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">against that repo. License: MIT</span></span></code></pre>
   </div>
   <h2 id="library-compilation-and-package-optimizations">
-    <a href="#library-compilation-and-package-optimizations" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التصريف للمكتبات وتحسينات الحزم">التصريف للمكتبات وتحسينات الحزم</a>
+    <a href="#library-compilation-and-package-optimizations" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التصريف للمكتبات وتحسينات الـ packages">التصريف للمكتبات وتحسينات الـ packages</a>
   </h2>
-  <p>يصف هذا القسم عملية التصريف (compilation) للمكتبات، والتحسينات التي تُطبَّق على حزمة npm قبل نشر الناتج في سجل.</p>
+  <p>يصف هذا القسم عملية التصريف (compilation) للمكتبات، والتحسينات التي تُطبَّق على الـ npm package قبل نشر الناتج في سجل.</p>
 
   <h3 id="partial-compilation">
     <a href="#partial-compilation" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التصريف الجزئي">التصريف الجزئي</a>
   </h3>
-  <p>يجب أن تُنشر المكتبات المبنية بصيغة حزم Angular في وضع «التصريف الجزئي» (partial compilation).
-وهو وضع تصريف في <code>ngc</code> ينتج شيفرة Angular مصرَّفة غير مرتبطة بإصدار معين من وقت تشغيل Angular، خلافًا للتصريف الكامل المستخدم للتطبيقات، الذي يجب فيه أن يتطابق إصدارا مصرِّف (compiler) Angular ووقت التشغيل تمامًا.</p>
-<p>لتصريف شيفرة Angular تصريفًا جزئيًا، استخدم الراية <code>compilationMode</code> في الخاصية <code>angularCompilerOptions</code> في ملف <code>tsconfig.json</code>:</p>
+  <p>يجب أن تُنشر المكتبات المبنية بصيغة Angular Package Format في وضع «التصريف الجزئي» (partial compilation).
+وهو وضع تصريف في <code>ngc</code> ينتج شيفرة Angular مصرَّفة غير مرتبطة بإصدار معين من وقت تشغيل (runtime) Angular، خلافًا للتصريف الكامل المستخدم للتطبيقات، الذي يجب فيه أن يتطابق إصدارا مصرِّف (compiler) Angular ووقت التشغيل تمامًا.</p>
+<p>لتصريف شيفرة Angular تصريفًا جزئيًا، استخدم الخيار <code>compilationMode</code> في الخاصية <code>angularCompilerOptions</code> في ملف <code>tsconfig.json</code>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -246,68 +246,68 @@ APF مواصفة خاصة بـ Angular لبنية حزم npm وصيغتها، و
 <p>إذا كان مسار البناء لديك لا يستخدم Angular CLI، فراجع دليل <a href="tools/libraries/creating-libraries#consuming-partial-ivy-code-outside-the-angular-cli">استهلاك شيفرة partial-Ivy خارج Angular CLI</a>.</p>
 
   <h3 id="flattening-of-es-modules">
-    <a href="#flattening-of-es-modules" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تسطيح وحدات ES">تسطيح وحدات ES</a>
+    <a href="#flattening-of-es-modules" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تسطيح الـ ES modules">تسطيح الـ ES modules</a>
   </h3>
-  <p>تنص صيغة حزم Angular على نشر الشيفرة بصيغة وحدات ES «المسطَّحة».
-يقلل هذا بدرجة كبيرة من وقت بناء تطبيقات Angular، ومن وقت تنزيل حزمة التطبيق النهائية وتحليلها.
+  <p>تنص Angular Package Format على نشر الشيفرة بصيغة ES module «مسطَّح».
+يقلل هذا بدرجة كبيرة من وقت بناء (build time) تطبيقات Angular، ومن وقت تنزيل الـ bundle النهائي للتطبيق وتحليله.
 اطّلع على المقال الممتاز <a href="https://nolanlawson.com/2016/08/15/the-cost-of-small-modules" target="_blank">"The cost of small modules"</a> بقلم Nolan Lawson.</p>
-<p>FESM صيغة ملفات تُنشأ بتسطيح جميع وحدات ES التي يمكن الوصول إليها من نقطة دخول في وحدة ES واحدة.
-وتتكوّن بتتبع جميع الاستيرادات من حزمة ونسخ تلك الشيفرة في ملف واحد، مع الحفاظ على جميع صادرات ES العامة وإزالة جميع الاستيرادات الخاصة.
+<p>FESM صيغة ملفات تُنشأ بتسطيح جميع الـ ES modules التي يمكن الوصول إليها من نقطة دخول في ES module واحد.
+وتتكوّن بتتبع جميع الاستيرادات من package ونسخ تلك الشيفرة في ملف واحد، مع الحفاظ على جميع صادرات ES العامة وإزالة جميع الاستيرادات الخاصة.
 لكن في بعض الحالات، قد تعتمد FESM على قطع مشتركة بين عدة نقاط دخول.</p>
 <p>الاسم المختصر FESM، ويُنطق <em>phe-som</em>، يمكن أن يتبعه رقم، مثل FESM2022.
-يشير الرقم إلى مستوى لغة JavaScript داخل الوحدة.
-وعليه فإن ملف FESM2022 هو ESM+ES2022، ويتضمن عبارات import/export وشيفرة ES2022 مصدرية.</p>
-<p>عند البناء باستخدام Angular CLI (<code>@angular/build:library</code>)، تصرّف أداة البناء مكتبتك باستخدام <code>ngc</code>، وتستخدم Rolldown لتحزيم كل نقطة دخول مباشرةً في وحدات ES2022 مسطَّحة في المجلد <code>fesm2022/</code>.</p>
+يشير الرقم إلى مستوى لغة JavaScript داخل الـ module.
+وعليه فإن ملف FESM2022 هو ESM+ES2022، ويتضمن عبارات (statements) import/export وشيفرة ES2022 مصدرية.</p>
+<p>عند البناء باستخدام Angular CLI (<code>@angular/build:library</code>)، يصرّف الـ builder مكتبتك باستخدام <code>ngc</code>، ويستخدم Rolldown لعمل bundle لكل نقطة دخول مباشرةً في ES2022 modules مسطَّحة في المجلد <code>fesm2022/</code>.</p>
 
   <h3 id="sideeffects-flag">
-    <a href="#sideeffects-flag" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الراية &quot;sideEffects&quot;">الراية "sideEffects"</a>
+    <a href="#sideeffects-flag" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الخيار &quot;sideEffects&quot;">الخيار "sideEffects"</a>
   </h3>
-  <p>افتراضيًا، لوحدات EcmaScript آثار جانبية: فالاستيراد من وحدة يضمن تشغيل أي شيفرة في المستوى الأعلى من تلك الوحدة.
-وكثيرًا ما يكون هذا غير مرغوب، لأن معظم الشيفرة ذات الآثار الجانبية في الوحدات المعتادة ليست ذات آثار جانبية فعلًا، بل تؤثر في رموز معينة فقط.
-فإذا لم تُستورد تلك الرموز ولم تُستخدم، فغالبًا ما يُرغب في إزالتها ضمن عملية تحسين تُعرف بإزالة الشيفرة غير المستخدمة (tree shaking)، ويمكن للشيفرة ذات الآثار الجانبية أن تمنع ذلك.</p>
-<p>تدعم أدوات بناء مثل webpack رايةً تتيح للحزم التصريح بأنها لا تعتمد على شيفرة ذات آثار جانبية في المستوى الأعلى من وحداتها، ما يمنح الأدوات حرية أكبر في إزالة الشيفرة غير المستخدمة من الحزمة.
-ينبغي أن تكون النتيجة النهائية لهذه التحسينات حزمة أصغر حجمًا وتوزيعًا أفضل للشيفرة في قطع الحزمة بعد تقسيم الشيفرة.
-يمكن لهذا التحسين أن يعطّل شيفرتك إذا كانت تحتوي على آثار جانبية غير محلية، غير أن هذا ليس شائعًا في تطبيقات Angular، وهو في العادة علامة على تصميم سيئ.
-والتوصية هي أن تعلن جميع الحزم خلوّها من الآثار الجانبية بضبط الخاصية <code>sideEffects</code> على <code>false</code>، وأن يتبع المطورون <a href="style-guide">دليل أسلوب Angular</a> الذي يؤدي بطبيعته إلى شيفرة خالية من الآثار الجانبية غير المحلية.</p>
-<p>لمزيد من المعلومات: <a href="https://github.com/webpack/webpack/tree/main/examples/side-effects" target="_blank">توثيق webpack عن الآثار الجانبية</a></p>
+  <p>افتراضيًا، تُعد EcmaScript modules ذات side effects: فالاستيراد من module يضمن تشغيل أي شيفرة في المستوى الأعلى من ذلك الـ module.
+وكثيرًا ما يكون هذا غير مرغوب، لأن معظم الشيفرة ذات الـ side effects في الـ modules المعتادة ليست ذات side effects فعلًا، بل تؤثر في رموز معينة فقط.
+فإذا لم تُستورد تلك الرموز ولم تُستخدم، فغالبًا ما يُرغب في إزالتها ضمن عملية تحسين تُعرف بالـ tree shaking، ويمكن للشيفرة ذات الـ side effects أن تمنع ذلك.</p>
+<p>تدعم أدوات بناء مثل webpack خيارًا يتيح للـ packages التصريح بأنها لا تعتمد على شيفرة ذات side effects في المستوى الأعلى من الـ modules الخاصة بها، ما يمنح الأدوات حرية أكبر في عمل tree shaking للشيفرة من الـ package.
+ينبغي أن تكون النتيجة النهائية لهذه التحسينات حجمًا أصغر للـ bundle وتوزيعًا أفضل للشيفرة في قطع الـ bundle بعد تقسيم الشيفرة.
+يمكن لهذا التحسين أن يعطّل شيفرتك إذا كانت تحتوي على side effects غير محلية، غير أن هذا ليس شائعًا في تطبيقات Angular، وهو في العادة علامة على تصميم سيئ.
+والتوصية هي أن تصرّح جميع الـ packages خلوّها من الـ side effects بضبط الخاصية <code>sideEffects</code> على <code>false</code>، وأن يتبع المطورون <a href="style-guide">دليل أسلوب Angular</a> الذي يؤدي بطبيعته إلى شيفرة خالية من الـ side effects غير المحلية.</p>
+<p>لمزيد من المعلومات: <a href="https://github.com/webpack/webpack/tree/main/examples/side-effects" target="_blank">توثيق webpack عن الـ side effects</a></p>
 
   <h3 id="es2022-language-level">
     <a href="#es2022-language-level" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مستوى لغة ES2022">مستوى لغة ES2022</a>
   </h3>
   <p>مستوى لغة ES2022 هو الآن مستوى اللغة الافتراضي الذي يستهلكه Angular CLI وغيره من الأدوات.
-يخفض Angular CLI مستوى لغة الحزمة أثناء بناء التطبيق إلى مستوى تدعمه جميع المتصفحات المستهدفة.</p>
+يخفض Angular CLI مستوى لغة الـ bundle أثناء بناء التطبيق إلى مستوى تدعمه جميع المتصفحات المستهدفة.</p>
 
   <h3 id="flattening-of-type-definitions-dts-bundling">
-    <a href="#flattening-of-type-definitions-dts-bundling" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تسطيح تعريفات الأنواع (تحزيم .d.ts)">تسطيح تعريفات الأنواع (تحزيم <code>.d.ts</code>)</a>
+    <a href="#flattening-of-type-definitions-dts-bundling" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تسطيح تعريفات الأنواع (الـ bundling لملفات .d.ts)">تسطيح تعريفات الأنواع (الـ bundling لملفات <code>.d.ts</code>)</a>
   </h3>
-  <p>ابتداءً من APF v8، يُوصى بتحزيم تعريفات TypeScript.
-يمكن لتحزيم تعريفات الأنواع أن يسرّع التصريف لدى المستخدمين بدرجة كبيرة، وخصوصًا إذا كانت في مكتبتك ملفات <code>.ts</code> مصدرية منفردة كثيرة.</p>
-<p>يستخدم Angular الإضافة <a href="https://github.com/sxzz/rolldown-plugin-dts" target="_blank"><code>rolldown-plugin-dts</code></a> لتسطيح ملفات <code>.d.ts</code> (باستخدام <code>rolldown</code>، بطريقة مشابهة لإنشاء ملفات FESM).</p>
-<p>استخدام rolldown لتحزيم <code>.d.ts</code> مفيد لأنه يدعم تقسيم الشيفرة بين نقاط الدخول.
+  <p>ابتداءً من APF v8، يُوصى بعمل bundling لتعريفات TypeScript.
+يمكن للـ bundling الخاص بتعريفات الأنواع أن يسرّع التصريف لدى المستخدمين بدرجة كبيرة، وخصوصًا إذا كانت في مكتبتك ملفات <code>.ts</code> مصدرية منفردة كثيرة.</p>
+<p>يستخدم Angular الـ plugin <a href="https://github.com/sxzz/rolldown-plugin-dts" target="_blank"><code>rolldown-plugin-dts</code></a> لتسطيح ملفات <code>.d.ts</code> (باستخدام <code>rolldown</code>، بطريقة مشابهة لإنشاء ملفات FESM).</p>
+<p>استخدام rolldown لعمل bundling لملفات <code>.d.ts</code> مفيد لأنه يدعم تقسيم الشيفرة بين نقاط الدخول.
 فمثلًا، إذا كانت لديك عدة نقاط دخول تعتمد على النوع المشترك نفسه، فسيُنشأ ملف <code>.d.ts</code> مشترك إلى جانب ملفات <code>.d.ts</code> المسطَّحة الأكبر.
 وهذا مرغوب فيه، ويجنّبك تكرار الأنواع.</p>
 
   <h3 id="tslib">
     <a href="#tslib" class="docs-anchor" tabindex="-1" aria-label="رابط إلى Tslib">Tslib</a>
   </h3>
-  <p>ابتداءً من APF v10، يُوصى بإدراج <code>tslib</code> تبعيةً مباشرة لمكتبتك كلما كان ناتجها المصرَّف يستورد دوال مساعدة لوقت التشغيل من <code>tslib</code>.
+  <p>ابتداءً من APF v10، يُوصى بإدراج <code>tslib</code> كـ dependency مباشر لمكتبتك كلما كان ناتجها المصرَّف يستورد دوال مساعدة لوقت التشغيل (runtime) من <code>tslib</code>.
 وذلك لأن إصدار <code>tslib</code> مرتبط بإصدار TypeScript المستخدم لتصريف مكتبتك.
-عند البناء باستخدام <code>@angular/build:library</code>، تضيف أداة البناء <code>tslib</code> تلقائيًا إلى <code>dependencies</code> في ملف <code>package.json</code> المولَّد إذا كانت الشيفرة المصرَّفة تستورد <code>tslib</code>.</p>
+عند البناء باستخدام <code>@angular/build:library</code>، يضيف الـ builder <code>tslib</code> تلقائيًا إلى <code>dependencies</code> في ملف <code>package.json</code> المولَّد إذا كانت الشيفرة المصرَّفة تستورد <code>tslib</code>.</p>
 
   <h2 id="examples">
     <a href="#examples" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أمثلة">أمثلة</a>
   </h2>
-  <p>حزم npm الخاصة بإطار العمل Angular مرجع جيد لحزم المكتبات المتوافقة مع APF.
-تصفّح تخطيط الملفات وحزمة npm على UNPKG:</p>
+  <p>الـ npm packages الخاصة بإطار العمل (framework) Angular مرجع جيد لـ packages المكتبات المتوافقة مع APF.
+تصفّح تخطيط الملفات والـ npm package على UNPKG:</p>
 
     <nav class="docs-pill-row">
       
     <a class="docs-pill" href="https://app.unpkg.com/@angular/core@latest" target="_blank">
-      حزمة @angular/core
+      الـ package @angular/core
     </a>
     
     <a class="docs-pill" href="https://app.unpkg.com/@angular/material@latest" target="_blank">
-      حزمة @angular/material
+      الـ package @angular/material
     </a>
     
 
@@ -320,97 +320,97 @@ APF مواصفة خاصة بـ Angular لبنية حزم npm وصيغتها، و
 وفي هذا القسم تعريفاتها جميعًا لمزيد من الوضوح.</p>
 
   <h3 id="package">
-    <a href="#package" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الحزمة (Package)">الحزمة (Package)</a>
+    <a href="#package" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ package">الـ package</a>
   </h3>
   <p>أصغر مجموعة من الملفات تُنشر على npm وتُثبَّت معًا، مثل <code>@angular/core</code>.
-تتضمن هذه الحزمة ملف بيان (manifest) يسمى package.json، وشيفرة مصدرية مصرَّفة، وملفات تعريف أنواع typescript، وخرائط المصدر، وبيانات وصفية، وغير ذلك.
-تُثبَّت الحزمة باستخدام <code>npm install @angular/core</code>.</p>
+يتضمن هذا الـ package ملف بيان (manifest) يسمى package.json، وشيفرة مصدرية مصرَّفة، وملفات تعريف أنواع typescript، وخرائط المصدر، وmetadata، وغير ذلك.
+يُثبَّت الـ package باستخدام <code>npm install @angular/core</code>.</p>
 
   <h3 id="symbol">
-    <a href="#symbol" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الرمز (Symbol)">الرمز (Symbol)</a>
+    <a href="#symbol" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الرمز">الرمز</a>
   </h3>
-  <p>صنف (class) أو دالة أو ثابت أو متغير موجود في وحدة، ويُجعل اختياريًا مرئيًا للعالم الخارجي عبر تصدير من الوحدة.</p>
+  <p>صنف (class) أو دالة (function) أو ثابت (constant) أو متغير (variable) موجود في module، ويُجعل اختياريًا مرئيًا للعالم الخارجي عبر تصدير من الـ module.</p>
 
   <h3 id="module">
-    <a href="#module" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الوحدة (Module)">الوحدة (Module)</a>
+    <a href="#module" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ module">الـ module</a>
   </h3>
-  <p>اختصار لوحدات ECMAScript.
-وهي ملف يحتوي على عبارات تستورد الرموز وتصدّرها.
-وهذا مطابق لتعريف الوحدات في مواصفة ECMAScript.</p>
+  <p>اختصار لـ ECMAScript Modules.
+وهي ملف يحتوي على عبارات (statements) تستورد الرموز وتصدّرها.
+وهذا مطابق لتعريف الـ modules في مواصفة ECMAScript.</p>
 
   <h3 id="esm">
     <a href="#esm" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ESM">ESM</a>
   </h3>
-  <p>اختصار لوحدات ECMAScript (انظر أعلاه).</p>
+  <p>اختصار لـ ECMAScript Modules (انظر أعلاه).</p>
 
   <h3 id="fesm">
     <a href="#fesm" class="docs-anchor" tabindex="-1" aria-label="رابط إلى FESM">FESM</a>
   </h3>
-  <p>اختصار لوحدات ES المسطَّحة (Flattened ES Modules)، وهي صيغة ملفات تُنشأ بتسطيح جميع وحدات ES التي يمكن الوصول إليها من نقطة دخول في وحدة ES واحدة.
+  <p>اختصار لـ Flattened ES Modules، وهي صيغة ملفات تُنشأ بتسطيح جميع الـ ES Modules التي يمكن الوصول إليها من نقطة دخول في ES Module واحد.
 لاحظ أن FESM تكون عادةً ملفًا واحدًا، لكنها قد تعتمد على قطعة مشتركة مع ملفات FESM أخرى.</p>
 
   <h3 id="module-id">
-    <a href="#module-id" class="docs-anchor" tabindex="-1" aria-label="رابط إلى معرِّف الوحدة (Module ID)">معرِّف الوحدة (Module ID)</a>
+    <a href="#module-id" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ module ID">الـ module ID</a>
   </h3>
-  <p>معرِّف الوحدة المستخدم في عبارات الاستيراد (مثل <code>@angular/core</code>).
-كثيرًا ما يقابل المعرِّف مسارًا في نظام الملفات مباشرةً، لكن الأمر ليس كذلك دائمًا بسبب تعدد استراتيجيات تحليل الوحدات.</p>
+  <p>معرِّف الـ module المستخدم في عبارات (statements) الاستيراد (مثل <code>@angular/core</code>).
+كثيرًا ما يقابل المعرِّف مسارًا في نظام الملفات مباشرةً، لكن الأمر ليس كذلك دائمًا بسبب تعدد استراتيجيات الـ module resolution.</p>
 
   <h3 id="module-specifier">
-    <a href="#module-specifier" class="docs-anchor" tabindex="-1" aria-label="رابط إلى محدِّد الوحدة (Module specifier)">محدِّد الوحدة (Module specifier)</a>
+    <a href="#module-specifier" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ module specifier">الـ module specifier</a>
   </h3>
-  <p>معرِّف وحدة (انظر أعلاه).</p>
+  <p>معرِّف module (انظر أعلاه).</p>
 
   <h3 id="module-resolution-strategy">
-    <a href="#module-resolution-strategy" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استراتيجية تحليل الوحدات (Module resolution strategy)">استراتيجية تحليل الوحدات (Module resolution strategy)</a>
+    <a href="#module-resolution-strategy" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ module resolution strategy">الـ module resolution strategy</a>
   </h3>
-  <p>خوارزمية تُستخدم لتحويل معرِّفات الوحدات إلى مسارات في نظام الملفات.
-لدى Node.js استراتيجية محددة جيدًا وواسعة الاستخدام، ويدعم TypeScript عدة استراتيجيات لتحليل الوحدات، ولدى <a href="https://developers.google.com/closure/compiler" target="_blank">Closure Compiler</a> استراتيجية أخرى كذلك.</p>
+  <p>خوارزمية تُستخدم لتحويل الـ module IDs إلى مسارات في نظام الملفات.
+لدى Node.js استراتيجية محددة جيدًا وواسعة الاستخدام، ويدعم TypeScript عدة استراتيجيات لـ module resolution، ولدى <a href="https://developers.google.com/closure/compiler" target="_blank">Closure Compiler</a> استراتيجية أخرى كذلك.</p>
 
   <h3 id="module-format">
-    <a href="#module-format" class="docs-anchor" tabindex="-1" aria-label="رابط إلى صيغة الوحدة (Module format)">صيغة الوحدة (Module format)</a>
+    <a href="#module-format" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ module format">الـ module format</a>
   </h3>
-  <p>مواصفة لصياغة الوحدات تشمل على الأقل صياغة الاستيراد من ملف والتصدير منه.
-ومن صيغ الوحدات الشائعة CommonJS (CJS، وتُستخدم عادةً في تطبيقات Node.js) ووحدات ECMAScript (ESM).
-تشير صيغة الوحدة إلى طريقة تحزيم الوحدات المنفردة فقط، لا إلى ميزات لغة JavaScript المستخدمة في محتوى الوحدة.
-ولهذا السبب، كثيرًا ما يستخدم فريق Angular محدِّد مستوى اللغة لاحقةً لصيغة الوحدة، (فمثلًا، تعني ESM+ES2022 أن الوحدة بصيغة ESM وتحتوي على شيفرة ES2022).</p>
+  <p>مواصفة لصياغة (syntax) الـ modules تشمل على الأقل صياغة الاستيراد من ملف والتصدير منه.
+ومن صيغ الـ modules الشائعة CommonJS (CJS، وتُستخدم عادةً في تطبيقات Node.js) وECMAScript Modules (ESM).
+تشير صيغة الـ module إلى طريقة تغليف الـ modules المنفردة فقط، لا إلى ميزات لغة JavaScript المستخدمة في محتوى الـ module.
+ولهذا السبب، كثيرًا ما يستخدم فريق Angular محدِّد مستوى اللغة لاحقةً لصيغة الـ module، (فمثلًا، تعني ESM+ES2022 أن الـ module بصيغة ESM وتحتوي على شيفرة ES2022).</p>
 
   <h3 id="bundle">
-    <a href="#bundle" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الحزمة المجمَّعة (Bundle)">الحزمة المجمَّعة (Bundle)</a>
+    <a href="#bundle" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ bundle">الـ bundle</a>
   </h3>
-  <p>ناتج على هيئة ملف JS واحد، تنتجه أداة بناء (مثل <a href="https://webpack.js.org" target="_blank">webpack</a> أو <a href="https://rollupjs.org" target="_blank">Rollup</a>)، ويحتوي على رموز مصدرها وحدة واحدة أو أكثر.
-الحزم المجمَّعة حل التفافي خاص بالمتصفحات يقلل من الضغط على الشبكة الذي كان سيحدث لو بدأت المتصفحات بتنزيل مئات الملفات، إن لم يكن عشرات الآلاف منها.
-لا يستخدم Node.js الحزم المجمَّعة عادةً.
+  <p>ناتج على هيئة ملف JS واحد، تنتجه أداة بناء (مثل <a href="https://webpack.js.org" target="_blank">webpack</a> أو <a href="https://rollupjs.org" target="_blank">Rollup</a>)، ويحتوي على رموز مصدرها module واحد أو أكثر.
+الـ bundles حل التفافي خاص بالمتصفحات يقلل من الضغط على الشبكة الذي كان سيحدث لو بدأت المتصفحات بتنزيل مئات الملفات، إن لم يكن عشرات الآلاف منها.
+لا يستخدم Node.js الـ bundles عادةً.
 ومن صيغها الشائعة UMD وSystem.register.</p>
 
   <h3 id="language-level">
-    <a href="#language-level" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مستوى اللغة (Language level)">مستوى اللغة (Language level)</a>
+    <a href="#language-level" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مستوى اللغة">مستوى اللغة</a>
   </h3>
   <p>لغة الشيفرة (ES2022).
-وهو مستقل عن صيغة الوحدة.</p>
+وهو مستقل عن صيغة الـ module.</p>
 
   <h3 id="entry-point">
-    <a href="#entry-point" class="docs-anchor" tabindex="-1" aria-label="رابط إلى نقطة الدخول (Entry point)">نقطة الدخول (Entry point)</a>
+    <a href="#entry-point" class="docs-anchor" tabindex="-1" aria-label="رابط إلى نقطة الدخول">نقطة الدخول</a>
   </h3>
-  <p>وحدة يُقصد أن يستوردها المستخدم.
-يُشار إليها بمعرِّف وحدة فريد، وتصدّر الواجهة البرمجية العامة المشار إليها بذلك المعرِّف.
+  <p>هي module يُقصد أن يستورده المستخدم.
+يُشار إليه بمعرِّف module فريد، ويصدّر الـ API العام المشار إليه بذلك المعرِّف.
 ومن أمثلتها <code>@angular/core</code> أو <code>@angular/core/testing</code>.
-كلتا نقطتي الدخول موجودتان في الحزمة <code>@angular/core</code>، لكنهما تصدّران رموزًا مختلفة.
-ويمكن أن تحتوي الحزمة على نقاط دخول كثيرة.</p>
+كلتا نقطتي الدخول موجودتان في الـ package <code>@angular/core</code>، لكنهما تصدّران رموزًا مختلفة.
+ويمكن أن يحتوي الـ package على نقاط دخول كثيرة.</p>
 
   <h3 id="deep-import">
-    <a href="#deep-import" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الاستيراد العميق (Deep import)">الاستيراد العميق (Deep import)</a>
+    <a href="#deep-import" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الاستيراد العميق">الاستيراد العميق</a>
   </h3>
-  <p>عملية جلب رموز من وحدات ليست نقاط دخول.
-تُعد معرِّفات هذه الوحدات عادةً واجهات برمجية خاصة، يمكن أن تتغير خلال عمر المشروع أو أثناء تجميع (bundle) الحزمة المعنية.</p>
+  <p>عملية جلب رموز من modules ليست نقاط دخول.
+تُعد معرِّفات هذه الـ modules عادةً APIs خاصة، يمكن أن تتغير خلال عمر المشروع أو أثناء إنشاء الـ bundle الخاص بالـ package المعني.</p>
 
   <h3 id="top-level-import">
-    <a href="#top-level-import" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استيراد المستوى الأعلى (Top-Level import)">استيراد المستوى الأعلى (Top-Level import)</a>
+    <a href="#top-level-import" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استيراد المستوى الأعلى">استيراد المستوى الأعلى</a>
   </h3>
   <p>استيراد آتٍ من نقطة دخول.
-استيرادات المستوى الأعلى المتاحة هي ما يعرّف الواجهة البرمجية العامة، وتُكشف في وحدات "@angular/name"، مثل <code>@angular/core</code> أو <code>@angular/common</code>.</p>
+استيرادات المستوى الأعلى المتاحة هي ما يعرّف الـ API العام، وتُكشف في الـ modules "@angular/name"، مثل <code>@angular/core</code> أو <code>@angular/common</code>.</p>
 
   <h3 id="tree-shaking">
-    <a href="#tree-shaking" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إزالة الشيفرة غير المستخدمة (Tree-shaking)">إزالة الشيفرة غير المستخدمة (Tree-shaking)</a>
+    <a href="#tree-shaking" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ tree shaking">الـ tree shaking</a>
   </h3>
   <p>عملية تحديد الشيفرة التي لا يستخدمها التطبيق وإزالتها، وتُعرف أيضًا بإزالة الشيفرة الميتة (dead code elimination).
 وهي تحسين شامل يُنفَّذ على مستوى التطبيق باستخدام أدوات مثل <a href="https://rollupjs.org" target="_blank">Rollup</a> أو <a href="https://rolldown.rs/" target="_blank">Rolldown</a> أو <a href="https://developers.google.com/closure/compiler" target="_blank">Closure Compiler</a> أو <a href="https://github.com/terser/terser" target="_blank">Terser</a>.</p>
@@ -418,9 +418,9 @@ APF مواصفة خاصة بـ Angular لبنية حزم npm وصيغتها، و
   <h3 id="aot-compiler">
     <a href="#aot-compiler" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مصرِّف AOT">مصرِّف AOT</a>
   </h3>
-  <p>المصرِّف المسبق (Ahead of Time) الخاص بـ Angular.</p>
+  <p>المصرِّف (compiler) المسبق (Ahead of Time) الخاص بـ Angular.</p>
 
   <h3 id="flattened-type-definitions">
-    <a href="#flattened-type-definitions" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعريفات الأنواع المسطَّحة (Flattened type definitions)">تعريفات الأنواع المسطَّحة (Flattened type definitions)</a>
+    <a href="#flattened-type-definitions" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعريفات الأنواع المسطَّحة">تعريفات الأنواع المسطَّحة</a>
   </h3>
-  <p>تعريفات TypeScript المحزَّمة التي تُولَّد باستخدام أدوات مثل <a href="https://api-extractor.com" target="_blank">API Extractor</a> أو <a href="https://github.com/sxzz/rolldown-plugin-dts" target="_blank"><code>rolldown-plugin-dts</code></a>.</p>
+  <p>تعريفات TypeScript التي عُمل لها bundle، والمولَّدة باستخدام أدوات مثل <a href="https://api-extractor.com" target="_blank">API Extractor</a> أو <a href="https://github.com/sxzz/rolldown-plugin-dts" target="_blank"><code>rolldown-plugin-dts</code></a>.</p>

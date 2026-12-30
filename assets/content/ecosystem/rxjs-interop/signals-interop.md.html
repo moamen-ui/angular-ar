@@ -4,15 +4,15 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">التكامل بين RxJS وإشارات Angular</h1>
+    <h1 tabindex="-1">التكامل بين RxJS والـ signals في Angular</h1>
   </div>
     </header>
-    <p>توفر الحزمة <code>@angular/core/rxjs-interop</code> واجهات برمجية تساعدك على دمج RxJS مع إشارات Angular (signals).</p>
+    <p>توفر الحزمة <code>@angular/core/rxjs-interop</code> APIs تساعدك على دمج RxJS مع الـ signals في Angular.</p>
 
   <h2 id="create-a-signal-from-an-rxjs-observable-with-tosignal">
-    <a href="#create-a-signal-from-an-rxjs-observable-with-tosignal" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء إشارة من RxJS Observable باستخدام toSignal">إنشاء إشارة من RxJS Observable باستخدام <code>toSignal</code></a>
+    <a href="#create-a-signal-from-an-rxjs-observable-with-tosignal" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء signal من RxJS Observable باستخدام toSignal">إنشاء signal من RxJS Observable باستخدام <code>toSignal</code></a>
   </h2>
-  <p>استخدم الدالة <a href="api/core/rxjs-interop/toSignal"><code>toSignal</code></a> لإنشاء إشارة تتتبع قيمة كائن قابل للمراقبة (Observable). وهي تسلك سلوكًا مشابهًا للأنبوب (pipe) <code>async</code> في القوالب (templates)، لكنها أكثر مرونة ويمكن استخدامها في أي مكان من التطبيق.</p>
+  <p>استخدم الدالة <a href="api/core/rxjs-interop/toSignal"><code>toSignal</code></a> لإنشاء signal يتتبع قيمة Observable. وهي تسلك سلوكًا مشابهًا للـ pipe <code>async</code> في الـ templates، لكنها أكثر مرونة ويمكن استخدامها في أي مكان من التطبيق.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -29,49 +29,49 @@
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Get a `Signal` representing the `counterObservable`'s value.</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  counter</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/rxjs-interop/toSignal">toSignal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.counterObservable, {initialValue: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>مثل الأنبوب <code>async</code>، تشترك <a href="api/core/rxjs-interop/toSignal"><code>toSignal</code></a> في الكائن القابل للمراقبة فورًا، مما قد يؤدي إلى آثار جانبية. ويُلغى الاشتراك الذي تنشئه <a href="api/core/rxjs-interop/toSignal"><code>toSignal</code></a> من الكائن القابل للمراقبة المعطى تلقائيًا عند تدمير المكوّن (component) أو الخدمة (service) التي استدعت <a href="api/core/rxjs-interop/toSignal"><code>toSignal</code></a>.</p>
+  </div><p>مثل الـ pipe <code>async</code>، تعمل <a href="api/core/rxjs-interop/toSignal"><code>toSignal</code></a> subscribe في الـ Observable فورًا، مما قد يؤدي إلى side effects. ويُلغى الـ subscription الذي تنشئه <a href="api/core/rxjs-interop/toSignal"><code>toSignal</code></a> من الـ Observable المعطى تلقائيًا عند تدمير الـ component أو الـ service الذي استدعى <a href="api/core/rxjs-interop/toSignal"><code>toSignal</code></a>.</p>
 
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> تنشئ <a href="api/core/rxjs-interop/toSignal"><code>toSignal</code></a> اشتراكًا. تجنّب استدعاءها مرارًا للكائن القابل للمراقبة نفسه، وأعد استخدام الإشارة التي تُرجعها بدلًا من ذلك.</p>
+        <p><strong>مهم:</strong> تنشئ <a href="api/core/rxjs-interop/toSignal"><code>toSignal</code></a> subscription. تجنّب استدعاءها مرارًا للـ Observable نفسه، وأعد استخدام الـ signal الذي تُرجعه بدلًا من ذلك.</p>
       </div>
       
   <h3 id="injection-context">
-    <a href="#injection-context" class="docs-anchor" tabindex="-1" aria-label="رابط إلى سياق الحقن">سياق الحقن</a>
+    <a href="#injection-context" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ injection context">الـ injection context</a>
   </h3>
-  <p>تحتاج <a href="api/core/rxjs-interop/toSignal"><code>toSignal</code></a> افتراضيًا إلى العمل في <a href="guide/di/dependency-injection-context">سياق حقن (injection context)</a>، مثلًا أثناء إنشاء مكوّن أو خدمة. إذا لم يكن سياق الحقن متاحًا، فيمكنك تحديد <a href="api/core/Injector"><code>Injector</code></a> المراد استخدامه يدويًا بدلًا من ذلك.</p>
+  <p>تحتاج <a href="api/core/rxjs-interop/toSignal"><code>toSignal</code></a> افتراضيًا إلى العمل في <a href="guide/di/dependency-injection-context">injection context</a>، مثلًا أثناء إنشاء الـ component أو الـ service. إذا لم يكن الـ injection context متاحًا، فيمكنك تحديد <a href="api/core/Injector"><code>Injector</code></a> المراد استخدامه يدويًا بدلًا من ذلك.</p>
 
   <h3 id="initial-values">
     <a href="#initial-values" class="docs-anchor" tabindex="-1" aria-label="رابط إلى القيم الأولية">القيم الأولية</a>
   </h3>
-  <p>قد لا تنتج الكائنات القابلة للمراقبة قيمة بشكل متزامن عند الاشتراك، لكن الإشارات تتطلب دائمًا قيمة حالية. وهناك عدة طرق للتعامل مع هذه القيمة "الأولية" لإشارات <a href="api/core/rxjs-interop/toSignal"><code>toSignal</code></a>.</p>
+  <p>قد لا تنتج الـ Observables قيمة بشكل متزامن (synchronous) عند الـ subscription، لكن الـ signals تتطلب دائمًا قيمة حالية. وهناك عدة طرق للتعامل مع هذه القيمة "الأولية" للـ signals التي تنشئها <a href="api/core/rxjs-interop/toSignal"><code>toSignal</code></a>.</p>
 
   <h4 id="the-initialvalue-option">
     <a href="#the-initialvalue-option" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الخيار initialValue">الخيار <code>initialValue</code></a>
   </h4>
-  <p>كما في المثال أعلاه، يمكنك تحديد خيار <code>initialValue</code> بالقيمة التي ينبغي أن تُرجعها الإشارة قبل أن يطلق الكائن القابل للمراقبة قيمة لأول مرة.</p>
+  <p>كما في المثال أعلاه، يمكنك تحديد خيار <code>initialValue</code> بالقيمة التي ينبغي أن يُرجعها الـ signal قبل أن يُصدر الـ Observable قيمة لأول مرة.</p>
 
   <h4 id="undefined-initial-values">
     <a href="#undefined-initial-values" class="docs-anchor" tabindex="-1" aria-label="رابط إلى القيم الأولية undefined">القيم الأولية <code>undefined</code></a>
   </h4>
-  <p>إذا لم تقدّم <code>initialValue</code>، فستُرجع الإشارة الناتجة <code>undefined</code> إلى أن يطلق الكائن القابل للمراقبة قيمة. وهذا مشابه لسلوك الأنبوب <code>async</code> في إرجاع <code>null</code>.</p>
+  <p>إذا لم تقدّم <code>initialValue</code>، فسيُرجع الـ signal الناتج <code>undefined</code> إلى أن يُصدر الـ Observable قيمة. وهذا مشابه لسلوك الـ pipe <code>async</code> في إرجاع <code>null</code>.</p>
 
   <h4 id="the-requiresync-option">
     <a href="#the-requiresync-option" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الخيار requireSync">الخيار <code>requireSync</code></a>
   </h4>
-  <p>بعض الكائنات القابلة للمراقبة، مثل <code>BehaviorSubject</code>، من المضمون أن تطلق قيمها بشكل متزامن. في هذه الحالات يمكنك تحديد الخيار <code>requireSync: true</code>.</p>
-<p>عندما يكون <code>requireSync</code> هو <code>true</code>، تفرض <a href="api/core/rxjs-interop/toSignal"><code>toSignal</code></a> أن يطلق الكائن القابل للمراقبة قيمة بشكل متزامن عند الاشتراك. ويضمن ذلك أن للإشارة قيمة دائمًا، ولا يلزم نوع <code>undefined</code> ولا قيمة أولية.</p>
+  <p>بعض الـ Observables، مثل <code>BehaviorSubject</code>، من المضمون أن تطلق قيمها بشكل متزامن (synchronous). في هذه الحالات يمكنك تحديد الخيار <code>requireSync: true</code>.</p>
+<p>عندما يكون <code>requireSync</code> هو <code>true</code>، تفرض <a href="api/core/rxjs-interop/toSignal"><code>toSignal</code></a> أن يُصدر الـ Observable قيمة بشكل متزامن عند الـ subscription. ويضمن ذلك أن للـ signal قيمة دائمًا، ولا يلزم نوع <code>undefined</code> ولا قيمة أولية.</p>
 
   <h3 id="manualcleanup">
     <a href="#manualcleanup" class="docs-anchor" tabindex="-1" aria-label="رابط إلى manualCleanup"><code>manualCleanup</code></a>
   </h3>
-  <p>افتراضيًا، تلغي <a href="api/core/rxjs-interop/toSignal"><code>toSignal</code></a> الاشتراك من الكائن القابل للمراقبة تلقائيًا عند تدمير المكوّن أو الخدمة التي أنشأتها.</p>
-<p>لتجاوز هذا السلوك، يمكنك تمرير الخيار <code>manualCleanup</code>. ويمكنك استخدام هذا الإعداد مع الكائنات القابلة للمراقبة التي تكتمل من تلقاء نفسها.</p>
+  <p>افتراضيًا، تلغي <a href="api/core/rxjs-interop/toSignal"><code>toSignal</code></a> الـ subscription من الـ Observable تلقائيًا عند تدمير الـ component أو الـ service الذي أنشأها.</p>
+<p>لتجاوز هذا السلوك، يمكنك تمرير الخيار <code>manualCleanup</code>. ويمكنك استخدام هذا الإعداد مع الـ Observables التي تكتمل من تلقاء نفسها.</p>
 
   <h4 id="custom-equality-comparison">
     <a href="#custom-equality-comparison" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مقارنة مساواة مخصصة">مقارنة مساواة مخصصة</a>
   </h4>
-  <p>قد تطلق بعض الكائنات القابلة للمراقبة قيمًا <strong>متساوية</strong> رغم اختلافها في المرجع أو في تفاصيل طفيفة. يتيح لك الخيار <code>equal</code> تعريف <strong>دالة مساواة مخصصة</strong> لتحديد متى ينبغي اعتبار قيمتين متتاليتين متطابقتين.</p>
-<p>عندما تُعدّ قيمتان أطلقهما الكائن متساويتين، فإن الإشارة الناتجة <strong>لا تتحدث</strong>. ويمنع ذلك الحسابات المكررة أو تحديثات DOM أو إعادة تشغيل التأثيرات دون داعٍ.</p>
+  <p>قد تطلق بعض الـ Observables قيمًا <strong>متساوية</strong> رغم اختلافها في المرجع أو في تفاصيل طفيفة. يتيح لك الخيار <code>equal</code> تعريف <strong>دالة (function) مساواة مخصصة</strong> لتحديد متى ينبغي اعتبار قيمتين متتاليتين متطابقتين.</p>
+<p>عندما تُعدّ قيمتان أطلقهما الـ Observable متساويتين، فإن الـ signal الناتج <strong>لا يتحدث</strong>. ويمنع ذلك الحسابات المكررة أو تحديثات الـ DOM أو إعادة تشغيل الـ effects دون داعٍ.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -94,13 +94,13 @@
   <h3 id="error-and-completion">
     <a href="#error-and-completion" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الأخطاء والاكتمال">الأخطاء والاكتمال</a>
   </h3>
-  <p>إذا أنتج كائن قابل للمراقبة مستخدم في <a href="api/core/rxjs-interop/toSignal"><code>toSignal</code></a> خطأ، فسيُرمى ذلك الخطأ عند قراءة الإشارة.</p>
-<p>إذا اكتمل كائن قابل للمراقبة مستخدم في <a href="api/core/rxjs-interop/toSignal"><code>toSignal</code></a>، فستستمر الإشارة في إرجاع آخر قيمة أُطلقت قبل الاكتمال.</p>
+  <p>إذا أنتج Observable مستخدم في <a href="api/core/rxjs-interop/toSignal"><code>toSignal</code></a> خطأ، فسيُرمى ذلك الخطأ عند قراءة الـ signal.</p>
+<p>إذا اكتمل Observable مستخدم في <a href="api/core/rxjs-interop/toSignal"><code>toSignal</code></a>، فسيستمر الـ signal في إرجاع آخر قيمة أُطلقت قبل الاكتمال.</p>
 
   <h2 id="create-an-rxjs-observable-from-a-signal-with-toobservable">
-    <a href="#create-an-rxjs-observable-from-a-signal-with-toobservable" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء RxJS Observable من إشارة باستخدام toObservable">إنشاء RxJS Observable من إشارة باستخدام <code>toObservable</code></a>
+    <a href="#create-an-rxjs-observable-from-a-signal-with-toobservable" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء RxJS Observable من signal باستخدام toObservable">إنشاء RxJS Observable من signal باستخدام <code>toObservable</code></a>
   </h2>
-  <p>استخدم الأداة المساعدة <a href="api/core/rxjs-interop/toObservable"><code>toObservable</code></a> لإنشاء <code>Observable</code> يتتبع قيمة إشارة. تُراقَب قيمة الإشارة بتأثير (effect) يرسل القيمة إلى الكائن القابل للمراقبة عندما تتغير.</p>
+  <p>استخدم الأداة المساعدة <a href="api/core/rxjs-interop/toObservable"><code>toObservable</code></a> لإنشاء <code>Observable</code> يتتبع قيمة signal. تُراقَب قيمة الـ signal بواسطة الـ effect الذي يرسل القيمة إلى الـ Observable عندما تتغير.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Signal">Signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -114,18 +114,18 @@
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  results$</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.query$.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">pipe</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">switchMap</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">((</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">query</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.http.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/search?q='</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> +</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> query)));</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>مع تغيّر الإشارة <code>query</code>، يطلق الكائن القابل للمراقبة <code>query$</code> أحدث استعلام ويبدأ طلب HTTP جديدًا.</p>
+  </div><p>مع تغيّر الـ signal <code>query</code>، يُصدر الـ Observable <code>query$</code> أحدث استعلام ويبدأ طلب HTTP (request) جديدًا.</p>
 
   <h3 id="injection-context-to-observable">
-    <a href="#injection-context-to-observable" class="docs-anchor" tabindex="-1" aria-label="رابط إلى سياق الحقن">سياق الحقن</a>
+    <a href="#injection-context-to-observable" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ injection context">الـ injection context</a>
   </h3>
-  <p>تحتاج <a href="api/core/rxjs-interop/toObservable"><code>toObservable</code></a> افتراضيًا إلى العمل في <a href="guide/di/dependency-injection-context">سياق حقن</a>، مثلًا أثناء إنشاء مكوّن أو خدمة. إذا لم يكن سياق الحقن متاحًا، فيمكنك تحديد <a href="api/core/Injector"><code>Injector</code></a> المراد استخدامه يدويًا بدلًا من ذلك.</p>
+  <p>تحتاج <a href="api/core/rxjs-interop/toObservable"><code>toObservable</code></a> افتراضيًا إلى العمل في <a href="guide/di/dependency-injection-context">injection context</a>، مثلًا أثناء إنشاء الـ component أو الـ service. إذا لم يكن الـ injection context متاحًا، فيمكنك تحديد <a href="api/core/Injector"><code>Injector</code></a> المراد استخدامه يدويًا بدلًا من ذلك.</p>
 
   <h3 id="timing-of-toobservable">
     <a href="#timing-of-toobservable" class="docs-anchor" tabindex="-1" aria-label="رابط إلى توقيت toObservable">توقيت <code>toObservable</code></a>
   </h3>
-  <p>تستخدم <a href="api/core/rxjs-interop/toObservable"><code>toObservable</code></a> تأثيرًا لتتبع قيمة الإشارة في <code>ReplaySubject</code>. عند الاشتراك، قد تُطلق القيمة الأولى (إن توفرت) بشكل متزامن، وتكون جميع القيم اللاحقة غير متزامنة.</p>
-<p>بخلاف الكائنات القابلة للمراقبة، لا توفر الإشارات أبدًا إشعارًا متزامنًا بالتغييرات. حتى لو حدّثت قيمة إشارة عدة مرات، فلن تطلق <a href="api/core/rxjs-interop/toObservable"><code>toObservable</code></a> القيمة إلا بعد أن تستقر الإشارة.</p>
+  <p>تستخدم <a href="api/core/rxjs-interop/toObservable"><code>toObservable</code></a> الـ effect لتتبع قيمة الـ signal في <code>ReplaySubject</code>. عند الـ subscription، قد تُصدَر القيمة الأولى (إن توفرت) بشكل متزامن (synchronous)، وتكون جميع القيم اللاحقة غير متزامنة.</p>
+<p>بخلاف الـ Observables، لا توفر الـ signals أبدًا إشعارًا متزامنًا بالتغييرات. حتى لو حدّثت قيمة signal عدة مرات، فلن تطلق <a href="api/core/rxjs-interop/toObservable"><code>toObservable</code></a> القيمة إلا بعد أن يستقر الـ signal.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> obs$</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/rxjs-interop/toObservable">toObservable</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(mySignal);</span></span>
@@ -139,7 +139,7 @@
   <h2 id="using-rxresource-for-async-data">
     <a href="#using-rxresource-for-async-data" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام rxResource للبيانات غير المتزامنة">استخدام <code>rxResource</code> للبيانات غير المتزامنة</a>
   </h2>
-  <p>تمنحك <a href="guide/signals/resource">دالة <code>resource</code></a> في Angular طريقة لدمج البيانات غير المتزامنة (async) في شيفرة تطبيقك القائمة على الإشارات. وبناءً على هذا النمط، تتيح لك <a href="api/core/rxjs-interop/rxResource"><code>rxResource</code></a> تعريف مورد يكون مصدر بياناته معرَّفًا بدلالة <code>Observable</code> من RxJS. وبدلًا من قبول دالة <code>loader</code>، تقبل <a href="api/core/rxjs-interop/rxResource"><code>rxResource</code></a> دالة <code>stream</code> تُرجع <code>Observable</code> من RxJS.</p>
+  <p>تمنحك <a href="guide/signals/resource">دالة <code>resource</code></a> في Angular طريقة لدمج البيانات غير المتزامنة (async) في شيفرة تطبيقك القائمة على الـ signals. وبناءً على هذا النمط، تتيح لك <a href="api/core/rxjs-interop/rxResource"><code>rxResource</code></a> تعريف resource يكون مصدر بياناته معرَّفًا بدلالة <code>Observable</code> من RxJS. وبدلًا من قبول دالة <code>loader</code>، تقبل <a href="api/core/rxjs-interop/rxResource"><code>rxResource</code></a> دالة <code>stream</code> تُرجع <code>Observable</code> من RxJS.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject, input} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -160,6 +160,6 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    stream</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: ({</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">params</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.userData.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">load</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(params.userId),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>تقبل الخاصية <code>stream</code> دالة مصنع (factory function) لـ <code>Observable</code> من RxJS. تُمرَّر إلى دالة المصنع هذه قيمة <code>params</code> الخاصة بالمورد، وتُرجع <code>Observable</code>. ويستدعي المورد دالة المصنع هذه في كل مرة ينتج فيها حساب <code>params</code> قيمة جديدة. راجع <a href="guide/signals/resource#resource-loaders">محمّلات الموارد</a> لمزيد من التفاصيل عن المعاملات الممررة إلى دالة المصنع.</p>
-<p>وفي جميع النواحي الأخرى، تسلك <a href="api/core/rxjs-interop/rxResource"><code>rxResource</code></a> سلوك <a href="api/core/resource"><code>resource</code></a> وتوفر الواجهات البرمجية نفسها لتحديد المعاملات وقراءة القيم والتحقق من حالة التحميل وفحص الأخطاء.</p>
-<p>يجب أن يطلق <code>Observable</code> المُرجَع من <code>stream</code> دائمًا قيمة أو خطأ قبل أن يكتمل؛ راجع <a href="errors/NG0991"><code>NG0991</code></a> لمعرفة ما يحدث خلاف ذلك وكيفية تجنبه.</p>
+  </div><p>تقبل الخاصية <code>stream</code> دالة (function) factory لـ <code>Observable</code> من RxJS. تُمرَّر إلى دالة الـ factory هذه قيمة <code>params</code> الخاصة بالـ resource، وتُرجع <code>Observable</code>. ويستدعي الـ resource دالة الـ factory هذه في كل مرة ينتج فيها حساب <code>params</code> قيمة جديدة. راجع <a href="guide/signals/resource#resource-loaders">محمّلات الـ resources</a> لمزيد من التفاصيل عن المعاملات (parameter) الممررة إلى دالة الـ factory.</p>
+<p>وفي جميع النواحي الأخرى، تسلك <a href="api/core/rxjs-interop/rxResource"><code>rxResource</code></a> سلوك <a href="api/core/resource"><code>resource</code></a> وتوفر الـ APIs نفسها لتحديد المعاملات وقراءة القيم والتحقق من حالة (state) التحميل وفحص الأخطاء.</p>
+<p>يجب أن يُصدر <code>Observable</code> المُرجَع من <code>stream</code> دائمًا قيمة أو خطأ قبل أن يكتمل؛ راجع <a href="errors/NG0991"><code>NG0991</code></a> لمعرفة ما يحدث خلاف ذلك وكيفية تجنبه.</p>

@@ -4,11 +4,11 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">استخدام الإشارات مع الخدمات</h1>
+    <h1 tabindex="-1">استخدام الـ signals مع الـ services</h1>
   </div>
     </header>
-    <p>بعد أن تعلّمت <a href="tutorials/signals/6-two-way-binding-with-model-signals">الربط ثنائي الاتجاه باستخدام إشارات النموذج (model signals)</a>، لنستكشف كيفية استخدام الإشارات مع خدمات (services) Angular. الخدمات مثالية لمشاركة الحالة التفاعلية بين عدة مكوّنات، وتجعل الإشارات ذلك أقوى بتوفير كشف تلقائي للتغييرات وأنماط تفاعلية واضحة.</p>
-<p>في هذا النشاط، ستتعلم كيف تنشئ مخزنًا لسلة التسوق باستخدام الإشارات يتيح لمكوّن عرض السلة أن يستجيب لتغيّرات الحالة تلقائيًا.</p>
+    <p>بعد أن تعلّمت <a href="tutorials/signals/6-two-way-binding-with-model-signals">الـ two-way binding باستخدام الـ model signals</a>، لنستكشف كيفية استخدام الـ signals مع الـ services في Angular. الـ services مثالية لمشاركة الحالة (state) التفاعلية (reactive) بين عدة components، وتجعل الـ signals ذلك أقوى بتوفير change detection تلقائي وأنماط تفاعلية واضحة.</p>
+<p>في هذا النشاط، ستتعلم كيف تنشئ مخزنًا لسلة التسوق باستخدام الـ signals يتيح للـ component الخاص بعرض السلة أن يستجيب لتغيّرات الحالة تلقائيًا.</p>
 <hr />
     <ol class="docs-steps">
       
@@ -16,10 +16,10 @@
       <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="add-cart-store-signals">
-    <a href="#add-cart-store-signals" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أضف إشارات مخزن السلة">أضف إشارات مخزن السلة</a>
+    <a href="#add-cart-store-signals" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أضف signals مخزن السلة">أضف signals مخزن السلة</a>
   </h3>
   
-      <p>أضف إشارات للقراءة فقط وإشارات محسوبة لجعل حالة السلة تفاعلية في <code>cart-store.ts</code>.</p>
+      <p>أضف signals للقراءة فقط وcomputed signals لجعل حالة السلة تفاعلية في <code>cart-store.ts</code>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Add the computed import</span></span>
@@ -38,7 +38,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">readonly totalPrice </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/computed">computed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  return</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">items</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">reduce</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">((</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">sum</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">item</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> sum </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">+</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> item.price </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">*</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> item.quantity, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>تتيح هذه الإشارات للمكوّنات الوصول بشكل تفاعلي إلى بيانات السلة والمجاميع المحسوبة. وتمنع الدالة <code>asReadonly()</code> الشيفرة الخارجية من تعديل عناصر السلة مباشرة، بينما تنشئ <a href="api/core/computed"><code>computed()</code></a> حالة مشتقة تتحدّث تلقائيًا عند تغيّر الإشارة المصدر.</p>
+  </div><p>تتيح هذه الـ signals للـ components الوصول بشكل تفاعلي إلى بيانات السلة والمجاميع المحسوبة. وتمنع الدالة <code>asReadonly()</code> الشيفرة الخارجية من تعديل عناصر السلة مباشرة، بينما تنشئ <a href="api/core/computed"><code>computed()</code></a> حالة مشتقة تتحدّث تلقائيًا عند تغيّر الـ signal المصدر.</p>
 
     </li>
     
@@ -49,7 +49,7 @@
     <a href="#complete-the-quantity-update-methods" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أكمل دوال تحديث الكمية">أكمل دوال تحديث الكمية</a>
   </h3>
   
-      <p>يستخدم مكوّن عرض السلة في <code>cart-display.ts</code> إشارات مخزن السلة في قالبه مسبقًا. أكمل دوال تحديث الكمية لتعديل عناصر السلة:</p>
+      <p>يستخدم الـ component الخاص بعرض السلة في <code>cart-display.ts</code> الـ signals الخاصة بمخزن السلة في الـ template مسبقًا. أكمل دوال تحديث الكمية لتعديل عناصر السلة:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">increaseQuantity</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(id: string) {</span></span>
@@ -67,7 +67,7 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.cartStore.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">updateQuantity</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(id, currentItem.quantity </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">-</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>تقرأ هذه الدوال حالة السلة الحالية باستخدام <code>cartItems()</code> وتحدّث الكميات عبر دوال المخزن. وتتحدّث واجهة المستخدم تلقائيًا عند تغيّر الإشارات!</p>
+  </div><p>تقرأ هذه الدوال حالة السلة الحالية باستخدام <code>cartItems()</code> وتحدّث الكميات عبر دوال المخزن. وتتحدّث واجهة المستخدم تلقائيًا عند تغيّر الـ signals!</p>
 
     </li>
     
@@ -75,10 +75,10 @@
       <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="update-the-main-app-component">
-    <a href="#update-the-main-app-component" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حدّث مكوّن التطبيق الرئيسي">حدّث مكوّن التطبيق الرئيسي</a>
+    <a href="#update-the-main-app-component" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حدّث الـ component الرئيسي للتطبيق">حدّث الـ component الرئيسي للتطبيق</a>
   </h3>
   
-      <p>حدّث مكوّن التطبيق الرئيسي في <code>app.ts</code> ليستخدم خدمة السلة ويعرض مكوّن السلة.</p>
+      <p>حدّث الـ component الرئيسي للتطبيق في <code>app.ts</code> ليستخدم الـ service الخاص بالسلة ويعرض الـ component الخاص بالسلة.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -111,13 +111,13 @@
     </li>
     
     </ol>
-    <p>ممتاز! لقد تعلّمت الآن كيف تستخدم الإشارات مع الخدمات. مفاهيم أساسية ينبغي تذكّرها:</p>
+    <p>ممتاز! لقد تعلّمت الآن كيف تستخدم الـ signals مع الـ services. مفاهيم أساسية ينبغي تذكّرها:</p>
 
   <ul class="docs-list">
-    <li><strong>إشارات على مستوى الخدمة</strong>: يمكن للخدمات استخدام الإشارات لإدارة الحالة التفاعلية</li>
-<li><strong>حقن التبعيات (dependency injection)</strong>: استخدم <code>inject()</code> للوصول من المكوّنات إلى الخدمات التي تحتوي على إشارات</li>
-<li><strong>الإشارات المحسوبة في الخدمات</strong>: أنشئ حالة مشتقة تتحدّث تلقائيًا</li>
-<li><strong>الإشارات للقراءة فقط</strong>: اكشف نسخًا للقراءة فقط من الإشارات لمنع التعديلات الخارجية</li>
+    <li><strong>الـ signals على مستوى الـ service</strong>: يمكن للـ services استخدام الـ signals لإدارة الحالة التفاعلية</li>
+<li><strong>الـ dependency injection</strong>: استخدم <code>inject()</code> للوصول من الـ components إلى الـ services التي تحتوي على signals</li>
+<li><strong>الـ computed signals في الـ services</strong>: أنشئ حالة مشتقة تتحدّث تلقائيًا</li>
+<li><strong>الـ signals للقراءة فقط</strong>: اكشف نسخًا للقراءة فقط من الـ signals لمنع التعديل الخارجي للقيمة نفسها (mutation)</li>
 
   </ul>
-  <p>في الدرس التالي، ستتعرّف على <a href="tutorials/signals/8-using-signals-with-directives">كيفية استخدام الإشارات مع الموجّهات</a>!</p>
+  <p>في الدرس التالي، ستتعرّف على <a href="tutorials/signals/8-using-signals-with-directives">كيفية استخدام الـ signals مع الـ directives</a>!</p>

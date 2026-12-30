@@ -4,16 +4,16 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">تصميم نموذج البيانات (form model)</h1>
+    <h1 tabindex="-1">تصميم الـ form model</h1>
   </div>
     </header>
-    <p>تتبع نماذج الإشارات (Signal Forms) أسلوبًا يقوده نموذج البيانات، إذ تشتق حالة النموذج (form) وبنيته مباشرة من نموذج البيانات الذي تقدّمه. ولأنه الأساس الذي يقوم عليه النموذج بأكمله، فمن المهم أن تبدأ بنموذج بيانات جيد التصميم. يستعرض هذا الدليل أفضل الممارسات لتصميم نماذج البيانات.</p>
+    <p>يتبع Signal Forms أسلوبًا يقوده الـ form model، إذ يشتق حالة (state) النموذج وبنيته مباشرة من الـ form model الذي تقدّمه. ولأنه الأساس الذي يقوم عليه النموذج بأكمله، فمن المهم أن تبدأ بـ form model جيد التصميم. يستعرض هذا الدليل أفضل الممارسات لتصميم الـ form models.</p>
 
   <h2 id="form-model-vs-domain-model">
-    <a href="#form-model-vs-domain-model" class="docs-anchor" tabindex="-1" aria-label="رابط إلى نموذج البيانات مقابل نموذج المجال">نموذج البيانات مقابل نموذج المجال</a>
+    <a href="#form-model-vs-domain-model" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ form model مقابل نموذج المجال">الـ form model مقابل نموذج المجال</a>
   </h2>
   <p>تُستخدم النماذج لجمع مدخلات المستخدم. ويُرجَّح أن يكون في تطبيقك نموذج مجال (domain model) يمثّل هذه المدخلات بطريقة محسَّنة لمنطق العمل أو للتخزين. غير أنه كثيرًا ما يكون <em>مختلفًا</em> عن الطريقة التي نريد بها نمذجة البيانات في النموذج.</p>
-<p>يمثّل نموذج البيانات مدخلات المستخدم الخام كما تظهر في واجهة المستخدم. فمثلًا، قد تطلب من المستخدم في أحد النماذج اختيار تاريخ وفترة زمنية لموعد في حقلي إدخال منفصلين، حتى لو كان نموذج المجال يمثّلهما بكائن <code>Date</code> واحد في JavaScript.</p>
+<p>يمثّل الـ form model مدخلات المستخدم الخام كما تظهر في واجهة المستخدم. فمثلًا، قد تطلب من المستخدم في أحد النماذج اختيار تاريخ وفترة زمنية لموعد في حقلي إدخال منفصلين، حتى لو كان نموذج المجال يمثّلهما بكائن <code>Date</code> واحد في JavaScript.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">interface</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AppointmentFormModel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -26,21 +26,21 @@
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  name</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Appointment owner's name</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  time</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Date</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Appointment time (carries both date and time information)</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>ينبغي أن تستخدم النماذج نموذج بيانات مصمّمًا خصيصًا لتجربة الإدخال، بدلًا من مجرد إعادة استخدام نموذج المجال.</p>
+  </div><p>ينبغي أن تستخدم النماذج form model مصمّمًا خصيصًا لتجربة الإدخال، بدلًا من مجرد إعادة استخدام نموذج المجال.</p>
 
   <h2 id="form-model-best-practices">
-    <a href="#form-model-best-practices" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أفضل الممارسات لنماذج البيانات">أفضل الممارسات لنماذج البيانات</a>
+    <a href="#form-model-best-practices" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أفضل الممارسات للـ form models">أفضل الممارسات للـ form models</a>
   </h2>
   
   <h3 id="use-specific-types">
     <a href="#use-specific-types" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدم أنواعًا محددة">استخدم أنواعًا محددة</a>
   </h3>
-  <p>عرّف دائمًا واجهات (interfaces) أو أنواعًا لنماذج البيانات كما هو موضح في <a href="guide/forms/signals/models#using-typescript-types">استخدام أنواع TypeScript</a>. فالأنواع الصريحة توفّر دعمًا أفضل من IntelliSense، وتكشف الأخطاء في وقت التصريف (compile)، وتكون بمثابة توثيق للبيانات التي يحتويها النموذج.</p>
+  <p>عرّف دائمًا واجهات (interface) أو أنواعًا (type) للـ form models كما هو موضح في <a href="guide/forms/signals/models#using-typescript-types">استخدام أنواع TypeScript</a>. فالأنواع الصريحة توفّر دعمًا أفضل من IntelliSense، وتكشف الأخطاء في وقت التصريف (compile time)، وتكون بمثابة توثيق للبيانات التي يحتويها النموذج.</p>
 
   <h3 id="initialize-all-fields">
     <a href="#initialize-all-fields" class="docs-anchor" tabindex="-1" aria-label="رابط إلى هيّئ جميع الحقول">هيّئ جميع الحقول</a>
   </h3>
-  <p>قدّم قيمًا أولية لكل حقل في نموذج البيانات:</p>
+  <p>قدّم قيمًا أولية لكل حقل في الـ form model:</p>
 <div class="docs-code docs-code-prefer" header="All fields initialized">
     <div class="docs-code-header"><span class="docs-code-header-style ">يُفضَّل</span><h3>All fields initialized</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> taskModel</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -55,12 +55,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  title: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Missing description, priority, completed</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>يعني غياب القيم الأولية أن هذه الحقول لن تكون موجودة في شجرة الحقول (field tree)، فيتعذر الوصول إليها للتفاعل مع النموذج.</p>
+  </div><p>يعني غياب القيم الأولية أن هذه الحقول لن تكون موجودة في شجرة (tree) الحقول، فيتعذر الوصول إليها للتفاعل مع النموذج.</p>
 
   <h3 id="keep-models-focused">
-    <a href="#keep-models-focused" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أبقِ نماذج البيانات مركّزة">أبقِ نماذج البيانات مركّزة</a>
+    <a href="#keep-models-focused" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أبقِ الـ form models مركّزة">أبقِ الـ form models مركّزة</a>
   </h3>
-  <p>ينبغي أن يمثّل كل نموذج بيانات نموذجًا واحدًا أو مجموعة متماسكة من البيانات المترابطة:</p>
+  <p>ينبغي أن يمثّل كل form model نموذجًا واحدًا أو مجموعة متماسكة من البيانات المترابطة:</p>
 <div class="docs-code docs-code-prefer" header="Focused on a single purpose">
     <div class="docs-code-header"><span class="docs-code-header-style ">يُفضَّل</span><h3>Focused on a single purpose</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> loginModel</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -79,12 +79,12 @@
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Shopping cart</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  cartItems: [],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>يجعل الفصلُ بين نماذج البيانات بحسب الغرض النماذجَ أسهل فهمًا وإعادة استخدام. وأنشئ عدة نماذج إذا كنت تدير مجموعات بيانات متمايزة.</p>
+  </div><p>يجعل الفصلُ بين الـ form models بحسب الغرض النماذجَ أسهل فهمًا وإعادة استخدام. وأنشئ عدة نماذج إذا كنت تدير مجموعات بيانات متمايزة.</p>
 
   <h3 id="consider-validation-requirements">
     <a href="#consider-validation-requirements" class="docs-anchor" tabindex="-1" aria-label="رابط إلى راعِ متطلبات التحقق">راعِ متطلبات التحقق</a>
   </h3>
-  <p>صمّم نماذج البيانات مع مراعاة التحقق (validation). وجمّع الحقول التي يُتحقق منها معًا:</p>
+  <p>صمّم الـ form models مع مراعاة التحقق (validation). وجمّع الحقول التي يُتحقق منها معًا:</p>
 <div class="docs-code docs-code-prefer" header="Related fields grouped for comparison">
     <div class="docs-code-header"><span class="docs-code-header-style ">يُفضَّل</span><h3>Related fields grouped for comparison</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Password fields grouped for comparison</span></span>
@@ -96,24 +96,24 @@
   </div><p>تجعل هذه البنية التحققَ عبر الحقول (مثل التأكد من تطابق <code>newPassword</code> مع <code>confirmPassword</code>) أكثر طبيعية.</p>
 
   <h3 id="match-data-types-to-ui-controls">
-    <a href="#match-data-types-to-ui-controls" class="docs-anchor" tabindex="-1" aria-label="رابط إلى طابق أنواع البيانات مع عناصر تحكم واجهة المستخدم">طابق أنواع البيانات مع عناصر تحكم واجهة المستخدم</a>
+    <a href="#match-data-types-to-ui-controls" class="docs-anchor" tabindex="-1" aria-label="رابط إلى طابق أنواع البيانات مع الـ controls في واجهة المستخدم">طابق أنواع البيانات مع الـ controls في واجهة المستخدم</a>
   </h3>
-  <p>ينبغي أن تطابق خصائص نموذج البيانات أنواع البيانات التي تتوقعها عناصر التحكم في واجهة المستخدم.</p>
+  <p>ينبغي أن تطابق خصائص (property) الـ form model أنواع (type) البيانات التي تتوقعها الـ controls في واجهة المستخدم.</p>
 <p>فعلى سبيل المثال، تخيّل نموذج طلب مشروبات يتضمن حقل <code>size</code> (عبوة من 6 أو 12 أو 24) وحقل <code>quantity</code>. تستخدم واجهة المستخدم قائمة منسدلة (<code>&lt;select&gt;</code>) للحجم وحقل إدخال رقمي (<code>&lt;input type=&quot;number&quot;&gt;</code>) للكمية.</p>
-<p>يتعامل كلا عنصري التحكم مع الأرقام، لذا يمكن تمثيل <code>size</code> و<code>quantity</code> بأرقام. وعندما يحمل الحقل رقمًا أو <code>null</code>، تحوّل نماذج الإشارات قيمة الخيار المحدد إلى رقم نيابة عنك. ويؤدي تحديد خيار فارغ (<code>&lt;option value=&quot;&quot;&gt;</code>) أو مسح حقل الإدخال الرقمي إلى ضبط القيمة على <code>null</code>، لذلك أدرج <code>null</code> في الأنواع.</p>
+<p>يتعامل كلا الـ controls مع الأرقام، لذا يمكن تمثيل <code>size</code> و<code>quantity</code> بأرقام. وعندما يحمل الحقل رقمًا أو <code>null</code>، يحوّل Signal Forms قيمة الخيار المحدد إلى رقم نيابة عنك. ويؤدي تحديد خيار فارغ (<code>&lt;option value=&quot;&quot;&gt;</code>) أو مسح حقل الإدخال الرقمي إلى ضبط القيمة على <code>null</code>، لذلك أدرج <code>null</code> في الأنواع.</p>
 <div class="docs-code docs-code-prefer" header="Appropriate data types for the bound UI controls">
     <div class="docs-code-header"><span class="docs-code-header-style ">يُفضَّل</span><h3>Appropriate data types for the bound UI controls</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">interface</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> BeverageOrderFormModel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  size</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> number</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Bound to: &lt;select&gt; (option values: "", "6", "12", "24")</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  quantity</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> number</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Bound to: &lt;input type="number"&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>أما إذا كانت قيم الخيارات نصية، مثل <code>&quot;small&quot;</code> و<code>&quot;large&quot;</code>، فمثّل الحقل بسلسلة نصية. فعنصر <code>&lt;select&gt;</code> لا يدعم الأنواع التي تخلط السلاسل النصية بالأرقام أو بـ <code>null</code>، مثل <code>string | null</code>.</p>
+  </div><p>أما إذا كانت قيم الخيارات نصية، مثل <code>&quot;small&quot;</code> و<code>&quot;large&quot;</code>، فمثّل الحقل بسلسلة نصية (string). فعنصر <code>&lt;select&gt;</code> لا يدعم الأنواع التي تخلط السلاسل النصية بالأرقام أو بـ <code>null</code>، مثل <code>string | null</code>.</p>
 
   <h3 id="avoid-undefined">
     <a href="#avoid-undefined" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تجنّب undefined">تجنّب <code>undefined</code></a>
   </h3>
-  <p>يجب ألا يحتوي نموذج البيانات على قيم أو خصائص <code>undefined</code>. ففي نماذج الإشارات تُشتق بنية النموذج من بنية نموذج البيانات، وتدل <code>undefined</code> على <em>غياب الحقل</em>، لا على حقل قيمته فارغة. ويعني هذا أنك يجب أن تتجنب أيضًا الحقول الاختيارية (مثل <code>{property?: string}</code>)، لأنها تسمح ضمنيًا بـ <code>undefined</code>.</p>
-<p>لتمثيل خاصية ذات قيمة فارغة في نموذج البيانات، استخدم قيمة يفهم عنصر تحكم واجهة المستخدم أنها تعني «فارغ» (مثل <code>&quot;&quot;</code> مع <code>&lt;input type=&quot;text&quot;&gt;</code>). وإذا كنت تصمم عنصر تحكم مخصصًا لواجهة المستخدم، فغالبًا ما تكون <code>null</code> قيمة مناسبة للدلالة على «فارغ».</p>
+  <p>يجب ألا يحتوي الـ form model على قيم أو خصائص (property) <code>undefined</code>. ففي Signal Forms تُشتق بنية النموذج من بنية الـ form model، وتدل <code>undefined</code> على <em>غياب الحقل</em>، لا على حقل قيمته فارغة. ويعني هذا أنك يجب أن تتجنب أيضًا الحقول الاختيارية (مثل <code>{property?: string}</code>)، لأنها تسمح ضمنيًا بـ <code>undefined</code>.</p>
+<p>لتمثيل خاصية ذات قيمة فارغة في الـ form model، استخدم قيمة يفهم الـ control في واجهة المستخدم أنها تعني «فارغ» (مثل <code>&quot;&quot;</code> مع <code>&lt;input type=&quot;text&quot;&gt;</code>). وإذا كنت تصمم control مخصصًا لواجهة المستخدم، فغالبًا ما تكون <code>null</code> قيمة مناسبة للدلالة على «فارغ».</p>
 <div class="docs-code docs-code-prefer" header="Appropriate empty values">
     <div class="docs-code-header"><span class="docs-code-header-style ">يُفضَّل</span><h3>Appropriate empty values</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">interface</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> UserFormModel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -125,14 +125,14 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({name: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, birthday: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}));</span></span></code></pre>
   </div>
   <h3 id="avoid-models-with-dynamic-structure">
-    <a href="#avoid-models-with-dynamic-structure" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تجنّب نماذج البيانات ذات البنية المتغيرة">تجنّب نماذج البيانات ذات البنية المتغيرة</a>
+    <a href="#avoid-models-with-dynamic-structure" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تجنّب الـ form models ذات البنية الديناميكية">تجنّب الـ form models ذات البنية الديناميكية</a>
   </h3>
-  <p>يكون لنموذج البيانات بنية متغيرة (dynamic structure) إذا كان شكله يتغير (أي إذا تغيرت خصائص الكائن) بحسب قيمته. ويحدث ذلك عندما يسمح نوع نموذج البيانات بقيم ذات أشكال مختلفة، مثل اتحاد (union) أنواع كائنات لها خصائص مختلفة، أو اتحاد كائن وقيمة أولية. وتتناول الأقسام التالية بعض الحالات الشائعة التي قد تبدو فيها نماذج البيانات ذات البنية المتغيرة جذابة، لكن يتبيّن في النهاية أنها تسبب مشكلات.</p>
+  <p>يكون للـ form model بنية ديناميكية إذا كان شكله يتغير (أي إذا تغيرت خصائص الكائن) بحسب قيمته. ويحدث ذلك عندما يسمح نوع الـ form model بقيم ذات أشكال مختلفة، مثل اتحاد (union) أنواع كائنات (object) لها خصائص (property) مختلفة، أو اتحاد كائن وقيمة أولية. وتتناول الأقسام التالية بعض الحالات الشائعة التي قد تبدو فيها الـ form models ذات البنية الديناميكية جذابة، لكن يتبيّن في النهاية أنها تسبب مشكلات.</p>
 
   <h4 id="empty-value-for-a-complex-object">
     <a href="#empty-value-for-a-complex-object" class="docs-anchor" tabindex="-1" aria-label="رابط إلى القيمة الفارغة لكائن معقد">القيمة الفارغة لكائن معقد</a>
   </h4>
-  <p>كثيرًا ما نستخدم النماذج لنطلب من المستخدمين إدخال بيانات جديدة تمامًا، لا لتعديل بيانات موجودة في النظام. ومن الأمثلة الجيدة على ذلك نموذج إنشاء حساب. وقد ننمذجه باستخدام نموذج البيانات التالي.</p>
+  <p>كثيرًا ما نستخدم النماذج لنطلب من المستخدمين إدخال بيانات جديدة تمامًا، لا لتعديل بيانات موجودة في النظام. ومن الأمثلة الجيدة على ذلك نموذج إنشاء حساب. وقد ننمذجه باستخدام الـ form model التالي.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">interface</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> CreateAccountFormModel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -142,11 +142,11 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  };</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  username</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>عند إنشاء النموذج نواجه معضلة: ما القيمة الأولية التي ينبغي أن تكون في نموذج البيانات؟ قد يكون من المغري إنشاء <code>form&lt;CreateAccountFormModel | null&gt;()</code> لأننا لم نحصل بعد على أي مدخلات من المستخدم.</p>
+  </div><p>عند إنشاء النموذج نواجه معضلة: ما القيمة الأولية التي ينبغي أن تكون في الـ form model؟ قد يكون من المغري إنشاء <code>form&lt;CreateAccountFormModel | null&gt;()</code> لأننا لم نحصل بعد على أي مدخلات من المستخدم.</p>
 <div class="docs-code docs-code-avoid" header="Using null as empty value for complex object">
     <div class="docs-code-header"><span class="docs-code-header-style ">تجنّب</span><h3>Using null as empty value for complex object</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">createAccountForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">CreateAccountFormModel</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;(</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* what goes here, null? */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">));</span></span></code></pre>
-  </div><p>غير أنه من المهم أن تتذكر أن نماذج الإشارات <em>يقودها نموذج البيانات</em>. فإذا كان نموذج البيانات <code>null</code>، و<code>null</code> لا تملك الخاصية <code>name</code> أو <code>username</code>، فهذا يعني أن النموذج لن يحتوي على هذين الحقلين الفرعيين أيضًا. وما نريده فعلًا هو نسخة (instance) من <code>CreateAccountFormModel</code> تكون جميع حقولها الطرفية مضبوطة على قيم فارغة.</p>
+  </div><p>غير أنه من المهم أن تتذكر أن Signal Forms <em>يقوده الـ form model</em>. فإذا كان الـ form model <code>null</code>، و<code>null</code> لا تملك الخاصية <code>name</code> أو <code>username</code>، فهذا يعني أن النموذج لن يحتوي على هذين الحقلين الفرعيين أيضًا. وما نريده فعلًا هو نسخة من <code>CreateAccountFormModel</code> تكون جميع حقولها الطرفية مضبوطة على قيم فارغة.</p>
 <div class="docs-code docs-code-prefer" header="Same shape value with empty values for properties">
     <div class="docs-code-header"><span class="docs-code-header-style ">يُفضَّل</span><h3>Same shape value with empty values for properties</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">createAccountForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">CreateAccountFormModel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;(</span></span>
@@ -158,7 +158,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    username: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
-  </div><p>باستخدام هذا التمثيل، تصبح جميع الحقول الفرعية التي نحتاجها موجودة، ويمكننا ربطها باستخدام الموجّه (directive) <code>[formField]</code> في القالب (template).</p>
+  </div><p>باستخدام هذا التمثيل، تصبح جميع الحقول الفرعية التي نحتاجها موجودة، ويمكننا ربطها باستخدام الـ directive <code>[formField]</code> في الـ template.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">First: &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/signals/FormField">formField</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"createAccountForm.name.first"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt; Last:</span></span>
@@ -190,7 +190,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">section</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">section</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>أفضل طريقة للتعامل مع هذا هي استخدام نموذج بيانات ذي بنية ثابتة يتضمن حقولًا <em>لجميع</em> طرق الدفع المحتملة. ويمكننا في المخطط (schema) إخفاء الحقول غير المتاحة حاليًا أو تعطيلها.</p>
+  </div><p>أفضل طريقة للتعامل مع هذا هي استخدام form model ذي بنية ثابتة (static) يتضمن حقولًا <em>لجميع</em> طرق الدفع المحتملة. ويمكننا في الـ schema إخفاء الحقول غير المتاحة حاليًا أو تعطيلها.</p>
 <div class="docs-code docs-code-prefer" header="Static structure model">
     <div class="docs-code-header"><span class="docs-code-header-style ">يُفضَّل</span><h3>Static structure model</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">interface</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> BillPayFormModel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -215,8 +215,8 @@
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Hide bank account details when user has selected a method other than bank account.</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  hidden</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(billPay.method.bank, {</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">when</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: ({</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">valueOf</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> valueOf</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(billPay.method.type) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!==</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'bank'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>باستخدام نموذج البيانات هذا، يكون الكائنان <code>card</code> و<code>bank</code> موجودين دائمًا في حالة النموذج. وعندما يبدّل المستخدم طريقة الدفع، لا نحدّث سوى الخاصية <code>type</code>. أما البيانات التي أدخلها في حقول البطاقة فتبقى مخزنة بأمان في كائن <code>card</code>، وجاهزة لعرضها من جديد إذا عاد إليها.</p>
-<p>في المقابل، قد يبدو نموذج البيانات ذو البنية المتغيرة مناسبًا لهذه الحالة في البداية. فنحن في النهاية لا نحتاج إلى حقلي رقم الحساب ورقم التوجيه المصرفي إذا اختار المستخدم «بطاقة ائتمان». وقد يغرينا ذلك بنمذجته على هيئة اتحاد مميَّز (discriminated union):</p>
+  </div><p>باستخدام الـ form model هذا، يكون الكائنان <code>card</code> و<code>bank</code> موجودين دائمًا في حالة (state) النموذج. وعندما يبدّل المستخدم طريقة الدفع، لا نحدّث سوى الخاصية <code>type</code>. أما البيانات التي أدخلها في حقول البطاقة فتبقى مخزنة بأمان في كائن <code>card</code>، وجاهزة لعرضها من جديد إذا عاد إليها.</p>
+<p>في المقابل، قد يبدو الـ form model ذو البنية الديناميكية مناسبًا لهذه الحالة في البداية. فنحن في النهاية لا نحتاج إلى حقلي رقم الحساب ورقم التوجيه المصرفي إذا اختار المستخدم «بطاقة ائتمان». وقد يغرينا ذلك بنمذجته على هيئة اتحاد مميَّز (discriminated union):</p>
 <div class="docs-code docs-code-avoid" header="Dynamic structure model">
     <div class="docs-code-header"><span class="docs-code-header-style ">تجنّب</span><h3>Dynamic structure model</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">interface</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> BillPayFormModel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -244,29 +244,29 @@
 <li>فيعود إلى خيار البطاقة الائتمانية، لكنه يلاحظ أن جميع المعلومات التي أدخلها للتو قد اختفت!</li>
 
     </ol>
-    <p>يوضح هذا مشكلة أخرى في نماذج البيانات ذات البنية المتغيرة: فقد تتسبب في فقدان البيانات. فنموذج كهذا يفترض أنه بمجرد إخفاء الحقل لن تكون هناك حاجة إلى المعلومات التي فيه مرة أخرى أبدًا. وهو يضع معلومات الحساب المصرفي مكان معلومات البطاقة الائتمانية، ولا سبيل لديه لاستعادة معلومات البطاقة.</p>
+    <p>يوضح هذا مشكلة أخرى في الـ form models ذات البنية الديناميكية: فقد تتسبب في فقدان البيانات. فنموذج كهذا يفترض أنه بمجرد إخفاء الحقل لن تكون هناك حاجة إلى المعلومات التي فيه مرة أخرى أبدًا. وهو يضع معلومات الحساب المصرفي مكان معلومات البطاقة الائتمانية، ولا سبيل لديه لاستعادة معلومات البطاقة.</p>
 
   <h4 id="exceptions">
     <a href="#exceptions" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الاستثناءات">الاستثناءات</a>
   </h4>
-  <p>مع أن البنية الثابتة هي المفضلة عمومًا، فهناك حالات محددة تكون فيها البنية المتغيرة ضرورية ومدعومة.</p>
+  <p>مع أن البنية الثابتة (static) هي المفضلة عمومًا، فهناك حالات محددة تكون فيها البنية الديناميكية ضرورية ومدعومة.</p>
 
   <h5 id="arrays">
     <a href="#arrays" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المصفوفات">المصفوفات</a>
   </h5>
-  <p>المصفوفات هي أكثر الاستثناءات شيوعًا. فكثيرًا ما تحتاج النماذج إلى جمع عدد متغير من العناصر، مثل قائمة أرقام هواتف أو حضور أو بنود طلب.</p>
+  <p>المصفوفات (array) هي أكثر الاستثناءات شيوعًا. فكثيرًا ما تحتاج النماذج إلى جمع عدد متغير من العناصر، مثل قائمة أرقام هواتف أو حضور أو بنود طلب.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">interface</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> SendEmailFormModel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  subject</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  recipientEmails</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[];</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>في هذه الحالة، تكبر المصفوفة <code>recipientEmails</code> وتصغر مع تفاعل المستخدم مع النموذج. ومع أن طول المصفوفة متغير، فإن بنية العناصر المنفردة ينبغي أن تكون متسقة (أي أن يكون لكل عنصر الشكل نفسه).</p>
+  </div><p>في هذه الحالة، تكبر المصفوفة <code>recipientEmails</code> وتصغر مع تفاعل المستخدم مع النموذج. ومع أن طول المصفوفة ديناميكي، فإن بنية العناصر المنفردة ينبغي أن تكون متسقة (أي أن يكون لكل عنصر الشكل نفسه).</p>
 
   <h5 id="fields-that-are-treated-atomically-by-the-ui-control">
-    <a href="#fields-that-are-treated-atomically-by-the-ui-control" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الحقول التي يعاملها عنصر التحكم في واجهة المستخدم معاملة ذرية">الحقول التي يعاملها عنصر التحكم في واجهة المستخدم معاملة ذرية</a>
+    <a href="#fields-that-are-treated-atomically-by-the-ui-control" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الحقول التي يعاملها الـ control في واجهة المستخدم معاملة ذرية">الحقول التي يعاملها الـ control في واجهة المستخدم معاملة ذرية</a>
   </h5>
-  <p>من الحالات الأخرى التي تكون فيها البنية المتغيرة مقبولة أن يعامل عنصرُ التحكم في واجهة المستخدم كائنًا معقدًا على أنه قيمة واحدة ذرية (atomic). أي إذا كان عنصر التحكم لا يحاول الربط بأي من حقوله الفرعية منفردًا أو الوصول إليه. في هذه الحالة، يحدّث عنصر التحكم القيمة باستبدال الكائن كله دفعة واحدة، لا بتعديل خصائصه الداخلية. ولأن بنية النموذج لا أهمية لها في هذه الحالة، فمن المقبول أن تكون تلك البنية متغيرة.</p>
+  <p>من الحالات الأخرى التي تكون فيها البنية الديناميكية مقبولة أن يعامل الـ control في واجهة المستخدم كائنًا (object) معقدًا على أنه قيمة واحدة ذرية (atomic). أي إذا كان الـ control لا يحاول الربط بأي من حقوله الفرعية منفردًا أو الوصول إليه. في هذه الحالة، يحدّث الـ control القيمة باستبدال الكائن كله دفعة واحدة، لا بتعديل خصائصه (property) الداخلية. ولأن بنية النموذج لا أهمية لها في هذه الحالة، فمن المقبول أن تكون تلك البنية ديناميكية.</p>
 <p>تخيّل مثلًا نموذج ملف شخصي للمستخدم يتضمن حقل <code>location</code>. ويُحدَّد الموقع باستخدام أداة معقدة لاختيار الموقع (ربما خريطة أو قائمة منسدلة تبحث أثناء الكتابة) تُرجع كائن إحداثيات. وعندما لا يكون الموقع محددًا بعد، أو يختار المستخدم عدم مشاركة موقعه، تشير الأداة إلى الموقع بالقيمة <code>null</code>.</p>
 <div class="docs-code docs-code-prefer" header="Dynamic structure is ok when field is treated as atomic">
     <div class="docs-code-header"><span class="docs-code-header-style ">يُفضَّل</span><h3>Dynamic structure is ok when field is treated as atomic</h3></div>
@@ -281,18 +281,18 @@
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // but that's ok because the location picker treats this field as atomic.</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  location</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/Location">Location</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>في القالب، نربط الحقل <code>location</code> مباشرة بعنصر التحكم المخصص:</p>
+  </div><p>في الـ template، نربط الحقل <code>location</code> مباشرة بالـ control المخصص:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">Username: &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/signals/FormField">formField</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"userForm.username"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt; </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/common/Location">Location</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">location-picker</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/signals/FormField">formField</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"userForm.location"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">location-picker</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>هنا يستهلك <code>&lt;location-picker&gt;</code> كائن <a href="api/common/Location"><code>Location</code></a> كاملًا (أو <code>null</code>) وينتجه، ولا يصل إلى <code>userForm.location.lat</code> أو <code>userForm.location.lng</code>. ولذلك يمكن أن يكون للحقل <code>location</code> شكل متغير بأمان دون مخالفة مبادئ النماذج التي يقودها نموذج البيانات.</p>
+  </div><p>هنا يستهلك <code>&lt;location-picker&gt;</code> كائن <a href="api/common/Location"><code>Location</code></a> كاملًا (أو <code>null</code>) وينتجه، ولا يصل إلى <code>userForm.location.lat</code> أو <code>userForm.location.lng</code>. ولذلك يمكن أن يكون للحقل <code>location</code> شكل ديناميكي بأمان دون مخالفة مبادئ النماذج التي يقودها الـ form model.</p>
 
   <h2 id="translating-between-form-model-and-domain-model">
-    <a href="#translating-between-form-model-and-domain-model" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحويل بين نموذج البيانات ونموذج المجال">التحويل بين نموذج البيانات ونموذج المجال</a>
+    <a href="#translating-between-form-model-and-domain-model" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحويل بين الـ form model ونموذج المجال">التحويل بين الـ form model ونموذج المجال</a>
   </h2>
-  <p>بما أن نموذج البيانات ونموذج المجال يمثّلان المفهوم نفسه بطريقتين مختلفتين، نحتاج إلى وسيلة للتحويل بين هذين التمثيلين. فعندما نريد عرض بيانات موجودة في النظام على المستخدم داخل نموذج، علينا تحويلها من تمثيل نموذج المجال إلى تمثيل نموذج البيانات. وبالعكس، عندما نريد حفظ تغييرات المستخدم، علينا تحويل البيانات من تمثيل نموذج البيانات إلى تمثيل نموذج المجال.</p>
-<p>لنتخيّل أن لدينا نموذج مجال ونموذج بيانات، وأننا كتبنا بعض الدوال للتحويل بينهما.</p>
+  <p>بما أن الـ form model ونموذج المجال يمثّلان المفهوم نفسه بطريقتين مختلفتين، نحتاج إلى وسيلة للتحويل بين هذين التمثيلين. فعندما نريد عرض بيانات موجودة في النظام على المستخدم داخل نموذج، علينا تحويلها من تمثيل نموذج المجال إلى تمثيل الـ form model. وبالعكس، عندما نريد حفظ تغييرات المستخدم، علينا تحويل البيانات من تمثيل الـ form model إلى تمثيل نموذج المجال.</p>
+<p>لنتخيّل أن لدينا نموذج مجال وform model، وأننا كتبنا بعض الدوال (function) للتحويل بينهما.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">interface</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyDomainModel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">...</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> }</span></span>
@@ -307,10 +307,10 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">function</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> formModelToDomainModel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">formModel</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyFormModel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyDomainModel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">...</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> }</span></span></code></pre>
   </div>
   <h3 id="domain-model-to-form-model">
-    <a href="#domain-model-to-form-model" class="docs-anchor" tabindex="-1" aria-label="رابط إلى من نموذج المجال إلى نموذج البيانات">من نموذج المجال إلى نموذج البيانات</a>
+    <a href="#domain-model-to-form-model" class="docs-anchor" tabindex="-1" aria-label="رابط إلى من نموذج المجال إلى الـ form model">من نموذج المجال إلى الـ form model</a>
   </h3>
-  <p>عندما ننشئ نموذجًا لتعديل نموذج مجال موجود في النظام، فإننا نستقبل نموذج المجال هذا عادةً إما بصفته <a href="api/core/input"><code>input()</code></a> لمكوّن (component) النموذج أو من الواجهة الخلفية (مثلًا عبر مورد (resource)). وفي كلتا الحالتين، توفّر <a href="api/core/linkedSignal"><code>linkedSignal</code></a> طريقة ممتازة لتطبيق التحويل.</p>
-<p>في الحالة التي نستقبل فيها نموذج المجال بصفته <a href="api/core/input"><code>input()</code></a>، يمكننا استخدام <a href="api/core/linkedSignal"><code>linkedSignal</code></a> لإنشاء نموذج بيانات قابل للكتابة من إشارة المُدخل (input signal).</p>
+  <p>عندما ننشئ نموذجًا لتعديل نموذج مجال موجود في النظام، فإننا نستقبل نموذج المجال هذا عادةً إما بصفته <a href="api/core/input"><code>input()</code></a> لـ component النموذج أو من الـ backend (مثلًا عبر resource). وفي كلتا الحالتين، توفّر <a href="api/core/linkedSignal"><code>linkedSignal</code></a> طريقة ممتازة لتطبيق التحويل.</p>
+<p>في الحالة التي نستقبل فيها نموذج المجال بصفته <a href="api/core/input"><code>input()</code></a>، يمكننا استخدام <a href="api/core/linkedSignal"><code>linkedSignal</code></a> لإنشاء form model قابل للكتابة من الـ input signal.</p>
 <div class="docs-code docs-code-prefer" header="Use linkedSignal to convert domain model to form model">
     <div class="docs-code-header"><span class="docs-code-header-style ">يُفضَّل</span><h3>Use linkedSignal to convert domain model to form model</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">...</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
@@ -329,7 +329,7 @@
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  protected</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> readonly</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> myForm</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.formModel);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>وبالمثل، عندما نستقبل نموذج المجال من الواجهة الخلفية عبر مورد، يمكننا إنشاء <a href="api/core/linkedSignal"><code>linkedSignal</code></a> بناءً على قيمته لإنشاء <code>formModel</code>. وفي هذه الحالة، قد يستغرق جلب نموذج المجال بعض الوقت، وينبغي لنا تعطيل النموذج إلى أن تُحمَّل البيانات.</p>
+  </div><p>وبالمثل، عندما نستقبل نموذج المجال من الـ backend عبر resource، يمكننا إنشاء <a href="api/core/linkedSignal"><code>linkedSignal</code></a> بناءً على قيمته لإنشاء <code>formModel</code>. وفي هذه الحالة، قد يستغرق جلب نموذج المجال بعض الوقت، وينبغي لنا تعطيل النموذج إلى أن تُحمَّل البيانات.</p>
 <div class="docs-code docs-code-prefer" header="Disable or hide the form when data is unavailable">
     <div class="docs-code-header"><span class="docs-code-header-style ">يُفضَّل</span><h3>Disable or hide the form when data is unavailable</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">...</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
@@ -351,10 +351,10 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    disabled</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(root, {</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">when</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.domainModelResource.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">isLoading</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()});</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>تعرض الأمثلة أعلاه اشتقاقًا خالصًا لنموذج البيانات من نموذج المجال مباشرة. غير أنك قد ترغب في بعض الحالات في إجراء عملية مقارنة (diff) أكثر تقدمًا بين القيمة الجديدة لنموذج المجال والقيم السابقة لنموذج المجال ونموذج البيانات. ويمكن تنفيذ ذلك اعتمادًا على <a href="guide/signals/linked-signal#accounting-for-previous-state">الحالة السابقة</a> في <a href="api/core/linkedSignal"><code>linkedSignal</code></a>.</p>
+  </div><p>تعرض الأمثلة أعلاه اشتقاقًا خالصًا للـ form model من نموذج المجال مباشرة. غير أنك قد ترغب في بعض الحالات في إجراء عملية مقارنة (diff) أكثر تقدمًا بين القيمة الجديدة لنموذج المجال والقيم السابقة لنموذج المجال والـ form model. ويمكن تنفيذ ذلك اعتمادًا على <a href="guide/signals/linked-signal#accounting-for-previous-state">الحالة السابقة</a> في <a href="api/core/linkedSignal"><code>linkedSignal</code></a>.</p>
 
   <h3 id="form-model-to-domain-model">
-    <a href="#form-model-to-domain-model" class="docs-anchor" tabindex="-1" aria-label="رابط إلى من نموذج البيانات إلى نموذج المجال">من نموذج البيانات إلى نموذج المجال</a>
+    <a href="#form-model-to-domain-model" class="docs-anchor" tabindex="-1" aria-label="رابط إلى من الـ form model إلى نموذج المجال">من الـ form model إلى نموذج المجال</a>
   </h3>
   <p>عندما نكون جاهزين لحفظ مدخلات المستخدم في النظام، نحتاج إلى تحويلها إلى تمثيل نموذج المجال. ويحدث ذلك عادةً عندما يرسل المستخدم النموذج، أو باستمرار أثناء تعديل المستخدم في النماذج ذات الحفظ التلقائي.</p>
 <p>للحفظ عند الإرسال، يمكننا معالجة التحويل في الدالة <a href="api/forms/signals/submit"><code>submit</code></a>.</p>
@@ -372,8 +372,8 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  };</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>وبدلًا من ذلك، يمكنك أيضًا إرسال نموذج البيانات مباشرة إلى الخادم وإجراء التحويل من
-نموذج البيانات إلى نموذج المجال على الخادم.</p>
+  </div><p>وبدلًا من ذلك، يمكنك أيضًا إرسال الـ form model مباشرة إلى الخادم (server) وإجراء التحويل من
+الـ form model إلى نموذج المجال على الخادم.</p>
 <p>أما للحفظ المستمر، فحدّث نموذج المجال داخل <a href="api/core/effect"><code>effect</code></a>.</p>
 <div class="docs-code docs-code-prefer" header="Convert form model to domain model in an effect for auto-saving">
     <div class="docs-code-header"><span class="docs-code-header-style ">يُفضَّل</span><h3>Convert form model to domain model in an effect for auto-saving</h3></div>
@@ -392,7 +392,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  };</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>تعرض الأمثلة أعلاه تحويلًا خالصًا من نموذج البيانات إلى نموذج المجال. غير أنه من المقبول تمامًا مراعاة حالة النموذج الكاملة إضافةً إلى قيمة نموذج البيانات وحدها. فعلى سبيل المثال، قد نرغب، لتقليل حجم البيانات المرسلة، في إرسال تحديثات جزئية فقط إلى الخادم بناءً على ما غيّره المستخدم. وفي هذه الحالة يمكن تصميم دالة التحويل لتأخذ حالة النموذج كاملة وتُرجع نموذج مجال جزئيًا (sparse) بناءً على قيم النموذج ومدى تعديلها (dirtiness).</p>
+  </div><p>تعرض الأمثلة أعلاه تحويلًا خالصًا من الـ form model إلى نموذج المجال. غير أنه من المقبول تمامًا مراعاة حالة (state) النموذج الكاملة إضافةً إلى قيمة الـ form model وحدها. فعلى سبيل المثال، قد نرغب، لتقليل حجم البيانات المرسلة، في إرسال تحديثات جزئية فقط إلى الخادم بناءً على ما غيّره المستخدم. وفي هذه الحالة يمكن تصميم دالة (function) التحويل لتأخذ حالة النموذج كاملة وتُرجع نموذج مجال جزئيًا (sparse) بناءً على قيم النموذج ومدى تعديلها (dirtiness).</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">type</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Sparse</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">T</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> T</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> extends</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> object</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> ?</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>

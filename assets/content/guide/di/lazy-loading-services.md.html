@@ -4,18 +4,18 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">التحميل الكسول للخدمات</h1>
+    <h1 tabindex="-1">الـ lazy loading للـ services</h1>
   </div>
     </header>
     
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> لكي يعمل التحميل الكسول (lazy loading)، يجب أن تكون الخدمة (service) التي تحمّلها موفَّرة تلقائيًا. زيّنها إما بـ <code>@Injectable({providedIn: &#39;root&#39;})</code> أو بـ <a href="guide/di/creating-and-using-services#using-the-service-vs-injectable-decorator"><code>@Service()</code></a>. من دون التوفير التلقائي، لا يملك Angular طريقة لبناء الخدمة بعد تحميلها.</p>
+        <p><strong>مهم:</strong> لكي يعمل الـ lazy loading، يجب أن يكون الـ service الذي تحمّله موفَّرًا تلقائيًا. زيّنه إما بـ <code>@Injectable({providedIn: &#39;root&#39;})</code> أو بـ <a href="guide/di/creating-and-using-services#using-the-service-vs-injectable-decorator"><code>@Service()</code></a>. من دون التوفير التلقائي، لا يملك Angular طريقة لبناء الـ service بعد تحميله.</p>
       </div>
-      <p>تتيح لك الدالة <a href="api/core/injectAsync"><code>injectAsync</code></a> في Angular تحميل خدمة عند الطلب، فقط عندما تكون مطلوبة فعلًا. يفيد هذا عندما تعتمد الخدمة على مكتبة كبيرة أو ميزة نادرة الاستخدام، ولا تريد تحمّل تكلفتها عند التحميل الأولي للصفحة.</p>
-<p>عند استخدام <a href="api/core/injectAsync"><code>injectAsync</code></a>، تفصل أداة التحزيم شيفرة الخدمة في جزء JavaScript منفصل يُنزَّل في أول مرة تطلب فيها النسخة (instance). بعد التحميل، يحلّل Angular الخدمة عبر نظام حقن التبعيات المعتاد، فتظل قادرة على الاعتماد على عناصر أخرى قابلة للحقن، وتتصرف كأي خدمة أخرى ذات نسخة وحيدة (singleton).</p>
+      <p>تتيح لك الدالة <a href="api/core/injectAsync"><code>injectAsync</code></a> في Angular تحميل service عند الطلب، فقط عندما يكون مطلوبًا فعلًا. يفيد هذا عندما يعتمد الـ service على مكتبة كبيرة أو ميزة نادرة الاستخدام، ولا تريد تحمّل تكلفتها عند التحميل الأولي للصفحة.</p>
+<p>عند استخدام <a href="api/core/injectAsync"><code>injectAsync</code></a>، يفصل الـ bundler شيفرة الـ service في جزء JavaScript منفصل يُنزَّل في أول مرة تطلب فيها النسخة. بعد التحميل، يحلّل Angular الـ service عبر نظام الـ dependency injection المعتاد، فيظل قادرًا على الاعتماد على injectables أخرى، ويتصرف كأي service آخر ذي نسخة وحيدة (singleton).</p>
 
   <h2 id="lazily-injecting-a-service">
-    <a href="#lazily-injecting-a-service" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حقن خدمة بشكل كسول">حقن خدمة بشكل كسول</a>
+    <a href="#lazily-injecting-a-service" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حقن الـ service بأسلوب lazy">حقن الـ service بأسلوب lazy</a>
   </h2>
   <p>تخيّل <code>ReportExporter</code> يعتمد على مكتبة جداول بيانات ثقيلة. معظم المستخدمين يفتحون التقرير، وقليل منهم فقط ينقر <strong>Export</strong>. حمّل أداة التصدير عند الطلب:</p>
 <div class="docs-code">
@@ -34,8 +34,8 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    exporter.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">export</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>يؤدي أول استدعاء لـ <code>this.exporter()</code> إلى تشغيل الاستيراد الديناميكي وتحليل الخدمة من نظام حقن التبعيات. وتُرجع الاستدعاءات اللاحقة استخدام الوعد نفسه، فلا يُجلب الجزء إلا مرة واحدة.</p>
-<p>إذا كانت الخدمة المحمَّلة كسولًا هي <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/export#using_the_default_export" target="_blank">التصدير الافتراضي</a>، فمرّر الاستيراد الديناميكي مباشرةً، وسيفك Angular غلاف <code>default</code> نيابةً عنك:</p>
+  </div><p>يؤدي أول استدعاء لـ <code>this.exporter()</code> إلى تشغيل الاستيراد الديناميكي وتحليل الـ service من نظام الـ dependency injection. وتعيد الاستدعاءات اللاحقة استخدام الـ promise نفسه، فلا يُجلب الجزء إلا مرة واحدة.</p>
+<p>إذا كان الـ service الذي يُحمَّل بأسلوب lazy هو <a href="https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/export#using_the_default_export" target="_blank">التصدير الافتراضي</a>، فمرّر الاستيراد الديناميكي مباشرةً، وسيفك Angular غلاف <code>default</code> نيابةً عنك:</p>
 <div class="docs-code" header="report-exporter.ts">
     <div class="docs-code-header"><h3>report-exporter.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
@@ -47,10 +47,10 @@
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">private exporter </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/injectAsync">injectAsync</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./report-exporter'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">));</span></span></code></pre>
   </div>
   <h2 id="prefetching-the-dependency">
-    <a href="#prefetching-the-dependency" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الجلب المسبق للتبعية">الجلب المسبق للتبعية</a>
+    <a href="#prefetching-the-dependency" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الجلب المسبق للـ dependency">الجلب المسبق للـ dependency</a>
   </h2>
-  <p>افتراضيًا، لا يُجلب الجزء الكسول إلا عندما تستدعي الدالة المُرجَعة. يمكنك بدء التنزيل مبكرًا بتمرير مُشغِّل <code>prefetch</code> في الخيارات. المُشغِّل هو أي دالة تُرجع <code>Promise</code>، وعندما يتحقق هذا الوعد يبدأ Angular تشغيل المحمِّل.</p>
-<p>يأتي Angular مع <a href="api/core/onIdle"><code>onIdle</code></a>، وهو مُشغِّل مدمج ينتظر حتى يصبح المتصفح خاملًا:</p>
+  <p>افتراضيًا، لا يُجلب الجزء الذي يُحمَّل بأسلوب lazy إلا عندما تستدعي الدالة المُرجَعة (function). يمكنك بدء التنزيل مبكرًا بتمرير الـ trigger <code>prefetch</code> في الخيارات. الـ trigger هو أي دالة تُرجع <code>Promise</code>، وعندما يتحقق هذا الـ promise يبدأ Angular تشغيل المحمِّل.</p>
+<p>يأتي Angular مع <a href="api/core/onIdle"><code>onIdle</code></a>، وهو trigger مدمج ينتظر حتى يصبح المتصفح خاملًا:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/injectAsync">injectAsync</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/onIdle">onIdle</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -67,13 +67,13 @@
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/injectAsync">injectAsync</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(loader, {</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">prefetch</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/onIdle">onIdle</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({timeout: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1_000</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})});</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> يجري الجلب المسبق متى سنحت الفرصة. إذا استدعى المستخدم الميزة قبل أن ينطلق الجلب المسبق، فسيحمّل Angular التبعية فورًا على أي حال، ويكتمل <code>await</code> لديك بمجرد جاهزيتها.</p>
+        <p><strong>ملاحظة:</strong> يجري الجلب المسبق متى سنحت الفرصة. إذا استدعى المستخدم الميزة قبل أن ينطلق الجلب المسبق، فسيحمّل Angular الـ dependency فورًا على أي حال، ويكتمل <code>await</code> لديك بمجرد جاهزيتها.</p>
       </div>
       
   <h2 id="provide-a-custom-prefetch-trigger">
-    <a href="#provide-a-custom-prefetch-trigger" class="docs-anchor" tabindex="-1" aria-label="رابط إلى توفير مُشغِّل مخصص للجلب المسبق">توفير مُشغِّل مخصص للجلب المسبق</a>
+    <a href="#provide-a-custom-prefetch-trigger" class="docs-anchor" tabindex="-1" aria-label="رابط إلى توفير prefetch trigger مخصص">توفير prefetch trigger مخصص</a>
   </h2>
-  <p><a href="api/core/PrefetchTrigger"><code>PrefetchTrigger</code></a> هو ببساطة دالة تُرجع وعدًا، ويعمل المحمِّل بمجرد تحقق هذا الوعد. استخدمه لمواءمة الجلب المسبق مع إشاراتك الخاصة، مثل مرور المؤشر أو نبضة المجدوِل:</p>
+  <p><a href="api/core/PrefetchTrigger"><code>PrefetchTrigger</code></a> هو ببساطة دالة (function) تُرجع promise، ويعمل المحمِّل بمجرد تحقق هذا الـ promise. استخدمه لمواءمة الجلب المسبق مع الـ signals، مثل مرور المؤشر أو نبضة المجدوِل:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/PrefetchTrigger">PrefetchTrigger</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>

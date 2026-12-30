@@ -4,24 +4,24 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">الترحيل من Karma إلى Vitest</h1>
+    <h1 tabindex="-1">الانتقال من Karma إلى Vitest</h1>
   </div>
     </header>
-    <p>يستخدم Angular CLI <a href="https://vitest.dev/" target="_blank">Vitest</a> مشغّلًا افتراضيًا لاختبارات الوحدة (unit tests) في المشاريع الجديدة. يقدم هذا الدليل تعليمات لترحيل مشروع قائم من Karma وJasmine إلى Vitest.</p>
+    <p>يستخدم Angular CLI <a href="https://vitest.dev/" target="_blank">Vitest</a> مشغّلًا افتراضيًا لاختبارات الوحدة (unit tests) في المشاريع الجديدة. يقدم هذا الدليل تعليمات للانتقال بمشروع قائم من Karma وJasmine إلى Vitest.</p>
 
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> يُعد ترحيل مشروع قائم إلى Vitest أمرًا تجريبيًا. وتتطلب هذه العملية أيضًا استخدام نظام البناء <code>application</code>، وهو الافتراضي لجميع المشاريع المُنشأة حديثًا.</p>
+        <p><strong>مهم:</strong> يُعد الانتقال بمشروع قائم إلى Vitest أمرًا تجريبيًا (experimental). وتتطلب هذه العملية أيضًا استخدام نظام البناء <code>application</code>، وهو الافتراضي لجميع المشاريع المُنشأة حديثًا.</p>
       </div>
       
   <h2 id="manual-migration-steps">
-    <a href="#manual-migration-steps" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خطوات الترحيل اليدوي">خطوات الترحيل اليدوي</a>
+    <a href="#manual-migration-steps" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خطوات الـ migration اليدوية">خطوات الـ migration اليدوية</a>
   </h2>
-  <p>قبل استخدام مخطط التوليد (schematic) الخاص بإعادة الهيكلة الآلية، يجب أن تحدّث مشروعك يدويًا ليستخدم مشغّل اختبارات Vitest.</p>
+  <p>قبل استخدام الـ schematic الخاص بإعادة الهيكلة الآلية، يجب أن تحدّث مشروعك يدويًا ليستخدم مشغّل اختبارات Vitest.</p>
 
   <h3 id="1-install-dependencies">
-    <a href="#1-install-dependencies" class="docs-anchor" tabindex="-1" aria-label="رابط إلى 1. تثبيت التبعيات">1. تثبيت التبعيات</a>
+    <a href="#1-install-dependencies" class="docs-anchor" tabindex="-1" aria-label="رابط إلى 1. تثبيت الـ dependencies">1. تثبيت الـ dependencies</a>
   </h3>
-  <p>ثبّت <code>vitest</code> ومكتبة لمحاكاة DOM. مع أن الاختبار في المتصفح لا يزال ممكنًا (انظر <a href="#5-configure-browser-mode-optional">الخطوة 5</a>)، يستخدم Vitest افتراضيًا مكتبة لمحاكاة DOM لمحاكاة بيئة المتصفح داخل Node.js من أجل تنفيذ أسرع للاختبارات. يكتشف CLI تلقائيًا <code>happy-dom</code> ويستخدمه إذا كان مثبتًا؛ وإلا فيلجأ إلى <code>jsdom</code>. يجب أن تكون إحدى هاتين الحزمتين مثبتة.</p>
+  <p>ثبّت <code>vitest</code> ومكتبة لمحاكاة DOM. مع أن الاختبار في المتصفح لا يزال ممكنًا (انظر <a href="#5-configure-browser-mode-optional">الخطوة 5</a>)، يستخدم Vitest افتراضيًا مكتبة لمحاكاة DOM لمحاكاة بيئة المتصفح داخل Node.js من أجل تنفيذ أسرع للاختبارات. يكتشف CLI تلقائيًا <code>happy-dom</code> ويستخدمه إذا كان مثبتًا؛ وإلا فيلجأ إلى <code>jsdom</code>. يجب أن يكون أحد هذه الـ packages مثبتًا.</p>
 <div class="docs-code-multifile" style="display: none">
     <div class="docs-code shell" header="npm">
     <div class="docs-code-header"><h3>npm</h3></div>
@@ -54,20 +54,20 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>القيم الافتراضية لأداة البناء <code>unit-test</code> هي <code>&quot;tsConfig&quot;: &quot;tsconfig.spec.json&quot;</code> و<code>&quot;buildTarget&quot;: &quot;::development&quot;</code>. يمكنك تعيين هذه الخيارات صراحةً إذا كان مشروعك يتطلب قيمًا مختلفة. على سبيل المثال، إذا كان إعداد البناء <code>development</code> مفقودًا أو كنت تحتاج إلى خيارات مختلفة للاختبار، فيمكنك إنشاء إعداد بناء باسم <code>testing</code> أو باسم مشابه واستخدامها في <code>buildTarget</code>.</p>
-<p>كانت أداة البناء <code>@angular/build:karma</code> تسمح سابقًا بضبط خيارات البناء (مثل <code>polyfills</code> أو <code>assets</code> أو <code>styles</code>) مباشرةً داخل الهدف <code>test</code>. أما أداة البناء الجديدة <code>@angular/build:unit-test</code> فلا تدعم ذلك. إذا كانت خيارات البناء الخاصة بالاختبار تختلف عن إعداد البناء <code>development</code> الحالي، فيجب أن تنقلها إلى إعداد هدف بناء مخصص. وإذا كانت خيارات بناء الاختبار تطابق بالفعل إعداد البناء <code>development</code>، فلا يلزم أي إجراء.</p>
+  </div><p>القيم الافتراضية للـ builder <code>unit-test</code> هي <code>&quot;tsConfig&quot;: &quot;tsconfig.spec.json&quot;</code> و<code>&quot;buildTarget&quot;: &quot;::development&quot;</code>. يمكنك تعيين هذه الخيارات صراحةً إذا كان مشروعك يتطلب قيمًا مختلفة. على سبيل المثال، إذا كان إعداد البناء <code>development</code> مفقودًا أو كنت تحتاج إلى خيارات مختلفة للاختبار، فيمكنك إنشاء إعداد بناء باسم <code>testing</code> أو باسم مشابه واستخدامها في <code>buildTarget</code>.</p>
+<p>كان الـ builder <code>@angular/build:karma</code> يسمح سابقًا بضبط خيارات البناء (مثل <code>polyfills</code> أو <code>assets</code> أو <code>styles</code>) مباشرةً داخل الهدف <code>test</code>. أما الـ builder الجديد <code>@angular/build:unit-test</code> فلا يدعم ذلك. إذا كانت خيارات البناء الخاصة بالاختبار تختلف عن إعداد البناء <code>development</code> الحالي، فيجب أن تنقلها إلى إعداد هدف بناء مخصص. وإذا كانت خيارات بناء الاختبار تطابق بالفعل إعداد البناء <code>development</code>، فلا يلزم أي إجراء.</p>
 
   <h3 id="3-handle-custom-karmaconfjs-configurations">
     <a href="#3-handle-custom-karmaconfjs-configurations" class="docs-anchor" tabindex="-1" aria-label="رابط إلى 3. التعامل مع إعدادات karma.conf.js المخصصة">3. التعامل مع إعدادات <code>karma.conf.js</code> المخصصة</a>
   </h3>
-  <p>لا تُرحَّل الإعدادات المخصصة في <code>karma.conf.js</code> تلقائيًا. قبل حذف ملف <code>karma.conf.js</code>، راجعه بحثًا عن أي إعدادات مخصصة تحتاج إلى ترحيل.</p>
+  <p>لا تنتقل الإعدادات المخصصة في <code>karma.conf.js</code> تلقائيًا. قبل حذف ملف <code>karma.conf.js</code>، راجعه بحثًا عن أي إعدادات مخصصة تحتاج إلى الانتقال.</p>
 <p>لكثير من خيارات Karma مقابلات في Vitest يمكن تعيينها في ملف إعداد Vitest مخصص (مثل <code>vitest.config.ts</code>) وربطه بملف <code>angular.json</code> عبر الخيار <code>runnerConfig</code>.</p>
-<p>تشمل مسارات الترحيل الشائعة ما يلي:</p>
+<p>تشمل مسارات الـ migration الشائعة ما يلي:</p>
 
   <ul class="docs-list">
     <li><strong>أدوات التقارير (Reporters)</strong>: يجب أن تحل أدوات تقارير متوافقة مع Vitest محل أدوات تقارير Karma. ويمكن غالبًا تهيئتها مباشرةً في <code>angular.json</code> ضمن الخاصية <code>test.options.reporters</code>. وللتهيئات الأكثر تقدمًا، استخدم ملف <code>vitest.config.ts</code> مخصصًا.</li>
-<li><strong>الإضافات (Plugins)</strong>: قد تكون لإضافات Karma مقابلات في Vitest ستحتاج إلى العثور عليها وتثبيتها. لاحظ أن تغطية الشيفرة (code coverage) ميزة أساسية في Angular CLI ويمكن تفعيلها باستخدام <code>ng test --coverage</code>.</li>
-<li><strong>مشغّلات المتصفحات المخصصة (Custom Browser Launchers)</strong>: يحل محلها الخيار <code>browsers</code> في <code>angular.json</code> وتثبيت مزوّد متصفح مثل <code>@vitest/browser-playwright</code>.</li>
+<li><strong>الـ Plugins</strong>: قد تكون لـ plugins الخاصة بـ Karma مقابلات في Vitest ستحتاج إلى العثور عليها وتثبيتها. لاحظ أن تغطية الشيفرة (code coverage) ميزة أساسية في Angular CLI ويمكن تفعيلها باستخدام <code>ng test --coverage</code>.</li>
+<li><strong>مشغّلات المتصفحات المخصصة (Custom Browser Launchers)</strong>: يحل محلها الخيار <code>browsers</code> في <code>angular.json</code> وتثبيت browser provider مثل <code>@vitest/browser-playwright</code>.</li>
 
   </ul>
   <p>للإعدادات الأخرى، ارجع إلى <a href="https://vitest.dev/config/" target="_blank">توثيق Vitest</a> الرسمي.</p>
@@ -75,7 +75,7 @@
   <h3 id="4-remove-karma-and-testts-files">
     <a href="#4-remove-karma-and-testts-files" class="docs-anchor" tabindex="-1" aria-label="رابط إلى 4. إزالة Karma وملفات test.ts">4. إزالة Karma وملفات <code>test.ts</code></a>
   </h3>
-  <p>يمكنك الآن حذف <code>karma.conf.js</code> و<code>src/test.ts</code> من مشروعك وإلغاء تثبيت الحزم المتعلقة بـ Karma. تستند الأوامر التالية إلى الحزم المثبتة في مشروع Angular CLI جديد؛ وقد تكون في مشروعك حزم أخرى متعلقة بـ Karma يجب إزالتها.</p>
+  <p>يمكنك الآن حذف <code>karma.conf.js</code> و<code>src/test.ts</code> من مشروعك وإلغاء تثبيت الـ packages المتعلقة بـ Karma. تستند الأوامر التالية إلى الـ packages المثبتة في مشروع Angular CLI جديد؛ وقد تكون في مشروعك packages أخرى متعلقة بـ Karma يجب إزالتها.</p>
 <div class="docs-code-multifile" style="display: none">
     <div class="docs-code shell" header="npm">
     <div class="docs-code-header"><h3>npm</h3></div>
@@ -94,9 +94,9 @@
   <h3 id="5-configure-browser-mode-optional">
     <a href="#5-configure-browser-mode-optional" class="docs-anchor" tabindex="-1" aria-label="رابط إلى 5. إعداد وضع المتصفح (اختياري)">5. إعداد وضع المتصفح (اختياري)</a>
   </h3>
-  <p>إذا احتجت إلى تشغيل الاختبارات في متصفح حقيقي، فيجب أن تثبّت مزوّد متصفح وتضبط ملف <code>angular.json</code>.</p>
-<p><strong>ثبّت مزوّد متصفح:</strong></p>
-<p>اختر أحد مزوّدي المتصفحات التاليين بحسب احتياجاتك:</p>
+  <p>إذا احتجت إلى تشغيل الاختبارات في متصفح حقيقي، فيجب أن تثبّت browser provider وتضبط ملف <code>angular.json</code>.</p>
+<p><strong>ثبّت browser provider:</strong></p>
+<p>اختر أحد الـ browser providers التالية بحسب احتياجاتك:</p>
 
   <ul class="docs-list">
     <li><strong>Playwright</strong>: <code>@vitest/browser-playwright</code> لمتصفحات Chromium وFirefox وWebKit.</li>
@@ -119,7 +119,7 @@
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">bun</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> add</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --dev</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @vitest/browser-playwright</span></span></code></pre>
   </div>
     </div><p><strong>حدّث <code>angular.json</code> لوضع المتصفح:</strong></p>
-<p>أضف الخيار <code>browsers</code> إلى خيارات الهدف <code>test</code>. يعتمد اسم المتصفح على المزوّد الذي ثبّته (مثل <code>chromium</code> لـ Playwright، و<code>chrome</code> لـ WebdriverIO).</p>
+<p>أضف الخيار <code>browsers</code> إلى خيارات الهدف <code>test</code>. يعتمد اسم المتصفح على الـ provider الذي ثبّته (مثل <code>chromium</code> لـ Playwright، و<code>chrome</code> لـ WebdriverIO).</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -136,21 +136,21 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>يُفعَّل الوضع بلا واجهة (headless) تلقائيًا إذا كان متغير البيئة <code>CI</code> معيّنًا أو إذا تضمّن اسم المتصفح "Headless" (مثل <code>ChromeHeadless</code>). وإلا فستعمل الاختبارات في متصفح بواجهة رسومية.</p>
+  </div><p>يُفعَّل وضع headless تلقائيًا إذا كان متغير البيئة <code>CI</code> معيّنًا أو إذا تضمّن اسم المتصفح "Headless" (مثل <code>ChromeHeadless</code>). وإلا فستعمل الاختبارات في متصفح بواجهة رسومية.</p>
 
   <h2 id="automated-test-refactoring-with-schematics">
-    <a href="#automated-test-refactoring-with-schematics" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعادة هيكلة الاختبارات آليًا باستخدام مخططات التوليد">إعادة هيكلة الاختبارات آليًا باستخدام مخططات التوليد</a>
+    <a href="#automated-test-refactoring-with-schematics" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعادة هيكلة الاختبارات آليًا باستخدام الـ schematics">إعادة هيكلة الاختبارات آليًا باستخدام الـ schematics</a>
   </h2>
   
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> مخطط التوليد <code>refactor-jasmine-vitest</code> تجريبي وقد لا يغطي جميع أنماط الاختبار الممكنة. راجع دائمًا التغييرات التي يجريها المخطط.</p>
+        <p><strong>مهم:</strong> الـ schematic <code>refactor-jasmine-vitest</code> تجريبي (experimental) وقد لا يغطي جميع أنماط الاختبار الممكنة. راجع دائمًا التغييرات التي يجريها الـ schematic.</p>
       </div>
-      <p>يوفر Angular CLI مخطط التوليد <code>refactor-jasmine-vitest</code> لإعادة هيكلة اختبارات Jasmine تلقائيًا بحيث تستخدم Vitest.</p>
+      <p>يوفّر Angular CLI الـ schematic <code>refactor-jasmine-vitest</code> لإعادة هيكلة اختبارات Jasmine تلقائيًا بحيث تستخدم Vitest.</p>
 
   <h3 id="overview">
     <a href="#overview" class="docs-anchor" tabindex="-1" aria-label="رابط إلى نظرة عامة">نظرة عامة</a>
   </h3>
-  <p>يؤتمت المخطط التحويلات التالية في ملفات الاختبار (<code>.spec.ts</code>):</p>
+  <p>يؤتمت الـ schematic التحويلات التالية في ملفات الاختبار (<code>.spec.ts</code>):</p>
 
   <ul class="docs-list">
     <li>يحوّل <code>fit</code> و<code>fdescribe</code> إلى <code>it.only</code> و<code>describe.only</code>.</li>
@@ -161,24 +161,24 @@
 <li>يضع <code>vi.fn</code> محل <code>jasmine.createSpy</code>.</li>
 <li>يحدّث <code>beforeAll</code> و<code>beforeEach</code> و<code>afterAll</code> و<code>afterEach</code> إلى مكافئاتها في Vitest.</li>
 <li>يحوّل <code>fail()</code> إلى <code>expect.fail()</code> في Vitest.</li>
-<li>يعدّل التوقعات (expectations) لتطابق واجهات Vitest البرمجية</li>
+<li>يعدّل التوقعات (expectations) لتطابق الـ APIs الخاصة بـ Vitest</li>
 <li>يضيف تعليقات TODO للشيفرة التي لا يمكن تحويلها تلقائيًا</li>
 
   </ul>
-  <p><strong>لا</strong> ينفّذ المخطط الإجراءات التالية:</p>
+  <p><strong>لا</strong> ينفّذ الـ schematic الإجراءات التالية:</p>
 
   <ul class="docs-list">
-    <li>لا يثبّت <code>vitest</code> أو التبعيات الأخرى المتعلقة به.</li>
-<li>لا يغيّر <code>angular.json</code> لاستخدام أداة بناء Vitest، ولا يرحّل أي خيارات بناء (مثل <code>polyfills</code> أو <code>styles</code>) من الهدف <code>test</code>.</li>
+    <li>لا يثبّت <code>vitest</code> أو الـ dependencies الأخرى المتعلقة به.</li>
+<li>لا يغيّر <code>angular.json</code> لاستخدام الـ builder الخاص بـ Vitest، ولا ينقل أي خيارات بناء (مثل <code>polyfills</code> أو <code>styles</code>) من الهدف <code>test</code>.</li>
 <li>لا يزيل ملفي <code>karma.conf.js</code> و<code>test.ts</code>.</li>
-<li>لا يتعامل مع سيناريوهات الجواسيس (spies) المعقدة أو المتداخلة، التي قد تتطلب إعادة هيكلة يدوية.</li>
+<li>لا يتعامل مع سيناريوهات الـ spies المعقدة أو المتداخلة، التي قد تتطلب إعادة هيكلة يدوية.</li>
 
   </ul>
   
   <h3 id="running-the-schematic">
-    <a href="#running-the-schematic" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تشغيل المخطط">تشغيل المخطط</a>
+    <a href="#running-the-schematic" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تشغيل الـ schematic">تشغيل الـ schematic</a>
   </h3>
-  <p>بعد إعداد مشروعك لـ Vitest، يمكنك تشغيل المخطط لإعادة هيكلة ملفات الاختبار.</p>
+  <p>بعد إعداد مشروعك لـ Vitest، يمكنك تشغيل الـ schematic لإعادة هيكلة ملفات الاختبار.</p>
 <p>لإعادة هيكلة <strong>جميع</strong> ملفات الاختبار في مشروعك الافتراضي، شغّل:</p>
 <div class="docs-code shell">
     
@@ -187,7 +187,7 @@
   <h3 id="options">
     <a href="#options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الخيارات">الخيارات</a>
   </h3>
-  <p>يمكنك استخدام الخيارات التالية لتخصيص سلوك المخطط:</p>
+  <p>يمكنك استخدام الخيارات التالية لتخصيص سلوك الـ schematic:</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -201,7 +201,7 @@
       <tbody>
         <tr>
 <td align="left"><code>--project &lt;name&gt;</code></td>
-<td align="left">تحديد المشروع المطلوب إعادة هيكلته في مساحة عمل متعددة المشاريع. <br> مثال: <code>--project=my-lib</code></td>
+<td align="left">تحديد المشروع المطلوب إعادة هيكلته في workspace متعدد المشاريع. <br> مثال: <code>--project=my-lib</code></td>
 </tr>
 <tr>
 <td align="left"><code>--include &lt;path&gt;</code></td>
@@ -229,13 +229,13 @@
   </div>
   
   <h3 id="after-migrating">
-    <a href="#after-migrating" class="docs-anchor" tabindex="-1" aria-label="رابط إلى بعد الترحيل">بعد الترحيل</a>
+    <a href="#after-migrating" class="docs-anchor" tabindex="-1" aria-label="رابط إلى بعد الانتقال">بعد الانتقال</a>
   </h3>
-  <p>بعد اكتمال المخطط، من الممارسات الجيدة أن:</p>
+  <p>بعد اكتمال الـ schematic، من الممارسات الجيدة أن:</p>
 
     <ol class="docs-ordered-list">
       <li><strong>تشغّل اختباراتك</strong>: نفّذ <code>ng test</code> للتأكد من أن جميع الاختبارات لا تزال تنجح بعد إعادة الهيكلة.</li>
-<li><strong>تراجع التغييرات</strong>: اطّلع على التغييرات التي أجراها المخطط، مع الانتباه الشديد لأي اختبارات معقدة، خصوصًا تلك التي تتضمن جواسيس أو محاكاة (mocks) متشابكة، لأنها قد تتطلب تعديلات يدوية إضافية.</li>
+<li><strong>تراجع التغييرات</strong>: اطّلع على التغييرات التي أجراها الـ schematic، مع الانتباه الشديد لأي اختبارات معقدة، خصوصًا تلك التي تتضمن الـ spies أو الـ mocks المتشابكة، لأنها قد تتطلب تعديلات يدوية إضافية.</li>
 
     </ol>
     <p>يبني الأمر <code>ng test</code> التطبيق في <em>وضع المراقبة</em> ويشغّل المشغّل المهيأ. يكون وضع المراقبة مفعّلًا افتراضيًا عند استخدام طرفية تفاعلية وعدم التشغيل على CI.</p>
@@ -250,7 +250,7 @@
   </h3>
   
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> مع أن استخدام إعداد مخصص يتيح خيارات متقدمة، لا يقدم فريق Angular دعمًا مباشرًا للمحتويات المحددة لملف الإعداد أو لأي إضافات من أطراف ثالثة تُستخدم ضمنه. كما سيتجاوز CLI بعض الخصائص (<code>test.projects</code> و<code>test.include</code>) لضمان التشغيل الصحيح.</p>
+        <p><strong>مهم:</strong> مع أن استخدام إعداد مخصص يتيح خيارات متقدمة، لا يقدم فريق Angular دعمًا مباشرًا للمحتويات المحددة لملف الإعداد أو لأي plugins من أطراف ثالثة تُستخدم ضمنه. كما سيتجاوز CLI بعض الخصائص (property) مثل <code>test.projects</code> و<code>test.include</code> لضمان التشغيل الصحيح.</p>
       </div>
       <p>يمكنك توفير ملف إعداد Vitest مخصص لتجاوز الإعدادات الافتراضية. للاطلاع على القائمة الكاملة بالخيارات المتاحة، راجع <a href="https://vitest.dev/config/" target="_blank">توثيق Vitest</a> الرسمي.</p>
 <p><strong>1. مسار مباشر:</strong>
@@ -270,12 +270,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p><strong>2. البحث التلقائي عن الإعداد الأساسي:</strong>
-إذا ضبطت <code>runnerConfig</code> على <code>true</code>، فستبحث أداة البناء تلقائيًا عن ملف <code>vitest-base.config.*</code> مشترك في جذري مشروعك ومساحة العمل.</p>
+إذا ضبطت <code>runnerConfig</code> على <code>true</code>، فسيبحث الـ builder تلقائيًا عن ملف <code>vitest-base.config.*</code> مشترك في الـ roots الخاصة بمشروعك وبالـ workspace.</p>
 
   <h2 id="zonejs-vitest-patch">
     <a href="#zonejs-vitest-patch" class="docs-anchor" tabindex="-1" aria-label="رابط إلى رقعة zone.js لـ Vitest">رقعة <code>zone.js</code> لـ Vitest</a>
   </h2>
-  <p>لاستخدام دوال مثل <a href="api/core/testing/fakeAsync"><code>fakeAsync</code></a> أو <a href="api/core/testing/flush"><code>flush</code></a> أو <a href="api/core/testing/waitForAsync"><code>waitForAsync</code></a>، أو لتمكين اختباراتك الحالية من العمل معها، يمكنك إضافة <code>zone.js/plugins/vitest-patch</code> إلى polyfills الخاصة بهدف الاختبار في <code>angular.json</code>.</p>
+  <p>لاستخدام دوال (function) مثل <a href="api/core/testing/fakeAsync"><code>fakeAsync</code></a> أو <a href="api/core/testing/flush"><code>flush</code></a> أو <a href="api/core/testing/waitForAsync"><code>waitForAsync</code></a>، أو لتمكين اختباراتك الحالية من العمل معها، يمكنك إضافة <code>zone.js/plugins/vitest-patch</code> إلى polyfills الخاصة بهدف الاختبار في <code>angular.json</code>.</p>
 <p>ومع ذلك، نوصي بشدة بأن تبدأ التخطيط لتحويل مجموعات اختباراتك الحالية إلى <code>async</code> الأصلية ومؤقتات Vitest الوهمية (fake timers)، لأن هذا هو النهج المعتمد.</p>
 <p>انظر <a href="guide/testing/components-scenarios#async-test-with-a-vitest-fake-timers">مثالًا هنا</a> على استخدام المؤقتات الوهمية مع Vitest.</p>
 

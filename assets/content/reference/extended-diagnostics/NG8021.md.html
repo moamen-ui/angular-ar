@@ -4,10 +4,10 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">الإعداد الخاطئ لمشغِّلات defer</h1>
+    <h1 tabindex="-1">الإعداد الخاطئ للـ triggers في defer</h1>
   </div>
     </header>
-    <p>يرصد هذا التشخيص المشغِّلات التي لا يمكن بلوغها أو الزائدة في كتل <code>@defer</code>.</p>
+    <p>يرصد هذا التشخيص الـ triggers التي لا يمكن بلوغها أو الزائدة في كتل <code>@defer</code>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -24,12 +24,12 @@
   <h2 id="whats-wrong-with-that">
     <a href="#whats-wrong-with-that" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ما المشكلة في ذلك؟">ما المشكلة في ذلك؟</a>
   </h2>
-  <p>يكشف التشخيص عدة أنماط إشكالية في إعداد مشغِّلات defer تؤدي إلى:</p>
+  <p>يكشف التشخيص عدة أنماط إشكالية في إعداد الـ triggers في defer تؤدي إلى:</p>
 
   <ul class="docs-list">
     <li><strong>شيفرة غير ضرورية</strong> لا تؤثر في السلوك أبدًا</li>
 <li><strong>فرص تحسين ضائعة</strong> للحصول على أداء أفضل</li>
-<li><strong>مشغِّلات جلب مسبق لا يمكن بلوغها</strong> ولن تُنفَّذ أبدًا</li>
+<li><strong>triggers جلب مسبق لا يمكن بلوغها</strong> ولن تُنفَّذ أبدًا</li>
 
   </ul>
   
@@ -39,7 +39,7 @@
   <p>ينبه هذا التشخيص إلى الأنماط الإشكالية التالية:</p>
 
   <h3 id="immediate-with-prefetch-triggers">
-    <a href="#immediate-with-prefetch-triggers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى immediate مع مشغِّلات الجلب المسبق"><code>immediate</code> مع مشغِّلات الجلب المسبق</a>
+    <a href="#immediate-with-prefetch-triggers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى immediate مع الـ triggers الخاصة بالجلب المسبق"><code>immediate</code> مع الـ triggers الخاصة بالجلب المسبق</a>
   </h3>
   <div class="docs-code docs-code-avoid" header="prefetch never runs">
     <div class="docs-code-header"><span class="docs-code-header-style ">تجنّب</span><h3>prefetch never runs</h3></div>
@@ -97,7 +97,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
   </div>
   <h3 id="prefetch-without-main-triggers">
-    <a href="#prefetch-without-main-triggers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى جلب مسبق دون مشغِّلات رئيسية">جلب مسبق دون مشغِّلات رئيسية</a>
+    <a href="#prefetch-without-main-triggers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى جلب مسبق دون triggers رئيسية">جلب مسبق دون triggers رئيسية</a>
   </h3>
   <div class="docs-code docs-code-avoid" header="unexpected early fetch">
     <div class="docs-code-header"><span class="docs-code-header-style ">تجنّب</span><h3>unexpected early fetch</h3></div>
@@ -111,7 +111,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  someFlag</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>قد يوحي هذا الإعداد بأن الجلب المسبق لن يعمل إلا عندما تصبح <code>someFlag</code> صحيحة (true). لكن بما أن المشغِّل الرئيسي ما يزال افتراضيًا <code>on idle</code>، فقد يُجلب المحتوى المؤجل في وقت أبكر خلال فترة خمول المتصفح، متجاوزًا بذلك الشرط المقصود.</p>
+  </div><p>قد يوحي هذا الإعداد بأن الجلب المسبق لن يعمل إلا عندما تصبح <code>someFlag</code> صحيحة (true). لكن بما أن الـ trigger الرئيسي ما يزال افتراضيًا <code>on idle</code>، فقد يُجلب المحتوى المؤجل في وقت أبكر خلال فترة خمول المتصفح، متجاوزًا بذلك الشرط المقصود.</p>
 <div class="docs-code docs-code-prefer" header="explicitly define main trigger">
     <div class="docs-code-header"><span class="docs-code-header-style ">يُفضَّل</span><h3>explicitly define main trigger</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -126,7 +126,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h3 id="identical-prefetch-and-main-triggers">
-    <a href="#identical-prefetch-and-main-triggers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مشغِّلات جلب مسبق ومشغِّلات رئيسية متطابقة">مشغِّلات جلب مسبق ومشغِّلات رئيسية متطابقة</a>
+    <a href="#identical-prefetch-and-main-triggers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تطابق الـ triggers الخاصة بالجلب المسبق والـ triggers الرئيسية">تطابق الـ triggers الخاصة بالجلب المسبق والـ triggers الرئيسية</a>
   </h3>
   <div class="docs-code docs-code-avoid" header="identical viewport trigger">
     <div class="docs-code-header"><span class="docs-code-header-style ">تجنّب</span><h3>identical viewport trigger</h3></div>

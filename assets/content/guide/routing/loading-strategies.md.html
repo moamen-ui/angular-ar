@@ -4,22 +4,22 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">استراتيجيات تحميل المسارات</h1>
+    <h1 tabindex="-1">استراتيجيات تحميل الـ routes</h1>
   </div>
     </header>
-    <p>فهم كيفية تحميل المسارات والمكوّنات ومتى يحدث ذلك في توجيه Angular أمر أساسي لبناء تطبيقات ويب سريعة الاستجابة. يقدم Angular استراتيجيتين رئيسيتين للتحكم في سلوك التحميل:</p>
+    <p>فهم كيفية تحميل الـ routes والـ components ومتى يحدث ذلك في الـ routing في Angular أمر أساسي لبناء تطبيقات ويب سريعة الاستجابة. يقدم Angular استراتيجيتين رئيسيتين للتحكم في سلوك التحميل:</p>
 
     <ol class="docs-ordered-list">
-      <li><strong>التحميل المباشر (Eagerly loaded)</strong>: المسارات والمكوّنات التي تُحمَّل فورًا</li>
-<li><strong>التحميل الكسول (Lazily loaded)</strong>: المسارات والمكوّنات التي لا تُحمَّل إلا عند الحاجة</li>
+      <li><strong>التحميل بأسلوب eager</strong>: الـ routes والـ components التي تُحمَّل فورًا</li>
+<li><strong>التحميل بأسلوب lazy</strong>: الـ routes والـ components التي لا تُحمَّل إلا عند الحاجة</li>
 
     </ol>
     <p>ولكل منهما مزايا مميزة تناسب سيناريوهات مختلفة.</p>
 
   <h2 id="eagerly-loaded-components">
-    <a href="#eagerly-loaded-components" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المكوّنات المحمَّلة مباشرةً">المكوّنات المحمَّلة مباشرةً</a>
+    <a href="#eagerly-loaded-components" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ components المحمَّلة بأسلوب eager">الـ components المحمَّلة بأسلوب eager</a>
   </h2>
-  <p>عندما تعرّف مسارًا باستخدام الخاصية <a href="api/router/Route#component"><code>component</code></a>، يُحمَّل المكوّن المشار إليه مباشرةً ضمن حزمة JavaScript نفسها التي تضم إعداد المسارات.</p>
+  <p>عندما تعرّف route باستخدام الخاصية <a href="api/router/Route#component"><code>component</code></a>، يُحمَّل الـ component المشار إليه بأسلوب eager ضمن الـ JavaScript bundle نفسه الذي يضم إعداد الـ routes.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/Routes">Routes</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/router'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -38,13 +38,13 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    component: LoginPage,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
-  </div><p>يعني تحميل مكوّنات المسارات مباشرةً بهذه الطريقة أن على المتصفح تنزيل كل شيفرة JavaScript لهذه المكوّنات وتحليلها ضمن التحميل الأولي للصفحة، لكن المكوّنات تكون متاحة لـ Angular فورًا.</p>
+  </div><p>يعني تحميل الـ components الخاصة بالـ routes بأسلوب eager بهذه الطريقة أن على المتصفح تنزيل كل شيفرة JavaScript لهذه الـ components وتحليلها ضمن التحميل الأولي للصفحة، لكن الـ components تكون متاحة لـ Angular فورًا.</p>
 <p>ومع أن تضمين مزيد من JavaScript في التحميل الأولي للصفحة يبطئ هذا التحميل، فإنه قد يؤدي إلى انتقالات أكثر سلاسة أثناء تنقل المستخدم داخل التطبيق.</p>
 
   <h2 id="lazily-loaded-components-and-routes">
-    <a href="#lazily-loaded-components-and-routes" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المكوّنات والمسارات المحمَّلة تحميلًا كسولًا">المكوّنات والمسارات المحمَّلة تحميلًا كسولًا</a>
+    <a href="#lazily-loaded-components-and-routes" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ components والـ routes المحمَّلة بأسلوب lazy">الـ components والـ routes المحمَّلة بأسلوب lazy</a>
   </h2>
-  <p>يمكنك استخدام الخاصية <a href="api/router/Route#loadComponent"><code>loadComponent</code></a> لتحميل JavaScript الخاص بمكوّن تحميلًا كسولًا في اللحظة التي يصبح فيها ذلك المسار نشطًا. أما الخاصية <a href="api/router/Route#loadChildren"><code>loadChildren</code></a> فتحمّل المسارات الفرعية تحميلًا كسولًا أثناء مطابقة المسارات.</p>
+  <p>يمكنك استخدام الخاصية <a href="api/router/Route#loadComponent"><code>loadComponent</code></a> لتحميل JavaScript الخاص بالـ component بأسلوب lazy في اللحظة التي يصبح فيها ذلك الـ route نشطًا. أما الخاصية <a href="api/router/Route#loadChildren"><code>loadChildren</code></a> فتحمّل الـ routes الأبناء (child) بأسلوب lazy أثناء مطابقة الـ routes.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/Routes">Routes</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/router'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -60,14 +60,14 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    loadChildren</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./admin/admin.routes'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
-  </div><p>تقبل الخاصيتان <a href="api/router/Route#loadComponent"><code>loadComponent</code></a> و<a href="api/router/Route#loadChildren"><code>loadChildren</code></a> دالة تحميل (loader) تُرجع <code>Promise</code> يُنجَز بمكوّن Angular أو بمجموعة من المسارات على الترتيب. وفي معظم الحالات، تستخدم هذه الدالة <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import" target="_blank">واجهة الاستيراد الديناميكي في JavaScript</a> القياسية. غير أنه يمكنك استخدام أي دالة تحميل غير متزامنة.</p>
-<p>إذا كان الملف المحمَّل تحميلًا كسولًا يستخدم تصديرًا من نوع <code>default</code>، فيمكنك إرجاع الوعد الناتج من <code>import()</code> مباشرةً دون استدعاء <code>.then</code> إضافي لاختيار الصنف المصدَّر.</p>
-<p>يمكن للتحميل الكسول للمسارات أن يحسّن سرعة تحميل تطبيق Angular الخاص بك تحسينًا كبيرًا بإزالة أجزاء كبيرة من JavaScript من الحزمة الأولية. وتُبنى هذه الأجزاء من شيفرتك في «قطع» (chunks) JavaScript منفصلة لا يطلبها الموجِّه إلا عندما يزور المستخدم المسار المقابل.</p>
+  </div><p>تقبل الخاصيتان (property) <a href="api/router/Route#loadComponent"><code>loadComponent</code></a> و<a href="api/router/Route#loadChildren"><code>loadChildren</code></a> دالة (function) تحميل (loader) تُرجع <code>Promise</code> يُنجَز بـ component من Angular أو بمجموعة من الـ routes على الترتيب. وفي معظم الحالات، تستخدم هذه الدالة <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import" target="_blank">الـ API القياسي للاستيراد الديناميكي في JavaScript</a>. غير أنه يمكنك استخدام أي دالة تحميل غير متزامنة.</p>
+<p>إذا كان الملف المحمَّل بأسلوب lazy يستخدم تصديرًا من نوع <code>default</code>، فيمكنك إرجاع الـ promise الناتج من <code>import()</code> مباشرةً دون استدعاء <code>.then</code> إضافي لاختيار الصنف (class) المصدَّر.</p>
+<p>يمكن للـ lazy loading للـ routes أن يحسّن سرعة تحميل تطبيق Angular تحسينًا كبيرًا بإزالة أجزاء كبيرة من JavaScript من الـ bundle الأولي. وتُبنى هذه الأجزاء من شيفرتك في «قطع» (chunks) JavaScript منفصلة لا يطلبها الـ router إلا عندما يزور المستخدم الـ route المقابل.</p>
 
   <h2 id="injection-context-lazy-loading">
-    <a href="#injection-context-lazy-loading" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحميل الكسول ضمن سياق الحقن">التحميل الكسول ضمن سياق الحقن</a>
+    <a href="#injection-context-lazy-loading" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ lazy loading ضمن الـ injection context">الـ lazy loading ضمن الـ injection context</a>
   </h2>
-  <p>ينفّذ الموجِّه (Router) كلًا من <a href="api/router/Route#loadComponent"><code>loadComponent</code></a> و<a href="api/router/Route#loadChildren"><code>loadChildren</code></a> ضمن <strong>سياق الحقن (injection context) للمسار الحالي</strong>، مما يتيح لك استدعاء <a href="api/core/inject"><code>inject</code></a> داخل دوال التحميل هذه للوصول إلى المزوّدات المعلنة على ذلك المسار، أو الموروثة من المسارات الأب عبر حقن التبعيات الهرمي، أو المتاحة على مستوى التطبيق كله. ويتيح ذلك تحميلًا كسولًا يراعي السياق.</p>
+  <p>ينفّذ الـ router كلًا من <a href="api/router/Route#loadComponent"><code>loadComponent</code></a> و<a href="api/router/Route#loadChildren"><code>loadChildren</code></a> ضمن <strong>الـ injection context للـ route الحالي</strong>، مما يتيح لك استدعاء <a href="api/core/inject"><code>inject</code></a> داخل دوال (function) التحميل هذه للوصول إلى الـ providers المصرَّح عنها على ذلك الـ route، أو الموروثة من الـ routes الأب (parent) عبر الـ dependency injection الهرمي، أو المتاحة على مستوى التطبيق كله. ويتيح ذلك الـ lazy loading الذي يراعي السياق.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/Routes">Routes</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/router'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -88,16 +88,16 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
   </div>
   <h2 id="should-i-use-an-eager-or-a-lazy-route">
-    <a href="#should-i-use-an-eager-or-a-lazy-route" class="docs-anchor" tabindex="-1" aria-label="رابط إلى هل أستخدم مسارًا بتحميل مباشر أم كسول؟">هل أستخدم مسارًا بتحميل مباشر أم كسول؟</a>
+    <a href="#should-i-use-an-eager-or-a-lazy-route" class="docs-anchor" tabindex="-1" aria-label="رابط إلى هل أستخدم route بأسلوب eager أم lazy؟">هل أستخدم route بأسلوب eager أم lazy؟</a>
   </h2>
-  <p>هناك عوامل كثيرة يجب مراعاتها عند تقرير ما إذا كان المسار سيُحمَّل مباشرةً أم تحميلًا كسولًا.</p>
-<p>وبشكل عام، يوصى بالتحميل المباشر لصفحة الهبوط الرئيسية (أو الصفحات الرئيسية)، بينما تُحمَّل الصفحات الأخرى تحميلًا كسولًا.</p>
+  <p>هناك عوامل كثيرة يجب مراعاتها عند تقرير ما إذا كان الـ route سيُحمَّل بأسلوب eager أم lazy.</p>
+<p>وبشكل عام، يوصى بالـ eager loading لصفحة الهبوط الرئيسية (أو الصفحات الرئيسية)، بينما تُحمَّل الصفحات الأخرى بأسلوب lazy.</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> مع أن المسارات ذات التحميل الكسول تحقق ميزة أداء في البداية بتقليل كمية البيانات الأولية التي يطلبها المستخدم، فإنها تضيف طلبات بيانات لاحقة قد تكون غير مرغوبة. ويصدق هذا خصوصًا عند التعامل مع تحميل كسول متداخل على عدة مستويات، إذ يمكن أن يؤثر كثيرًا في الأداء.</p>
+        <p><strong>ملاحظة:</strong> مع أن الـ routes التي تُحمَّل بأسلوب lazy تحقق ميزة أداء في البداية بتقليل كمية البيانات الأولية التي يطلبها المستخدم، فإنها تضيف طلبات (request) بيانات لاحقة قد تكون غير مرغوبة. ويصدق هذا خصوصًا عند التعامل مع lazy loading متداخل (nested) على عدة مستويات، إذ يمكن أن يؤثر كثيرًا في الأداء.</p>
       </div>
       
   <h2 id="next-steps">
     <a href="#next-steps" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الخطوات التالية">الخطوات التالية</a>
   </h2>
-  <p>تعلّم كيف <a href="guide/routing/show-routes-with-outlets">تعرض محتويات مساراتك باستخدام المنافذ</a>.</p>
+  <p>تعلّم كيف <a href="guide/routing/show-routes-with-outlets">تعرض محتويات الـ routes باستخدام الـ outlets</a>.</p>

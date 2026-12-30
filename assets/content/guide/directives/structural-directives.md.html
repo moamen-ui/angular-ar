@@ -4,41 +4,41 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">الموجّهات البنيوية</h1>
+    <h1 tabindex="-1">الـ structural directives</h1>
   </div>
     </header>
-    <p>الموجّهات البنيوية (structural directives) هي موجّهات تُطبَّق على عنصر <code>&lt;ng-template&gt;</code> وتعرض محتوى ذلك العنصر <code>&lt;ng-template&gt;</code> بشكل مشروط أو متكرر.</p>
-<p>للعرض المشروط والمتكرر في الاستخدام اليومي، استخدم <a href="guide/templates/control-flow">كتل التحكم في التدفق</a> المدمجة في Angular (<code>@if</code> و<code>@for</code> و<code>@switch</code>). اكتب موجّهًا بنيويًا عندما تحتاج إلى سلوك عرض قابل لإعادة الاستخدام لا يغطيه التحكم في التدفق، مثل حجب المحتوى خلف فحص للصلاحيات، أو تزويد قالب (template) ببيانات من مصدر خارجي.</p>
+    <p>الـ structural directives هي directives تُطبَّق على عنصر (element) <code>&lt;ng-template&gt;</code> وتعرض محتوى ذلك العنصر <code>&lt;ng-template&gt;</code> بشكل مشروط أو متكرر.</p>
+<p>للعرض المشروط والمتكرر في الاستخدام اليومي، استخدم <a href="guide/templates/control-flow">كتل الـ control flow</a> المدمجة في Angular (<code>@if</code> و<code>@for</code> و<code>@switch</code>). اكتب structural directive عندما تحتاج إلى سلوك عرض قابل لإعادة الاستخدام لا يغطيه الـ control flow، مثل حجب المحتوى خلف فحص للصلاحيات، أو تزويد template ببيانات من مصدر خارجي.</p>
 
   <h2 id="example-use-case">
     <a href="#example-use-case" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مثال على حالة استخدام">مثال على حالة استخدام</a>
   </h2>
-  <p>يستخدم هذا الدليل موجّهًا اسمه <code>SelectDirective</code> مثالًا يرافقنا طوال الشرح. يجلب الموجّه البيانات من مصدر بيانات محدد، ويعرض قالبه عندما تتوفر تلك البيانات. سُمّي على اسم الكلمة المفتاحية <code>SELECT</code> في SQL، ويُطابَق بمحدِّد سمة هو <code>[select]</code>.</p>
-<p>لدى <code>SelectDirective</code> مُدخل يحدد اسم مصدر البيانات المطلوب استخدامه، واسمه <code>selectFrom</code>. البادئة <code>select</code> لهذا المُدخل مهمة من أجل <a href="#structural-directive-shorthand">الصياغة المختصرة</a>. يُنشئ الموجّه نسخة من <code>&lt;ng-template&gt;</code> الخاص به مع سياق قالب يوفر البيانات المختارة.</p>
-<p>يبدو استخدام هذا الموجّه مباشرة على <code>&lt;ng-template&gt;</code> هكذا:</p>
+  <p>يستخدم هذا الدليل directive اسمه <code>SelectDirective</code> مثالًا يرافقنا طوال الشرح. يجلب الـ directive البيانات من مصدر بيانات محدد، ويعرض الـ template الخاص به عندما تتوفر تلك البيانات. سُمّي على اسم الكلمة المفتاحية <code>SELECT</code> في SQL، ويُطابَق بـ selector لسمة (attribute) هو <code>[select]</code>.</p>
+<p>لدى <code>SelectDirective</code> input يحدد اسم مصدر البيانات المطلوب استخدامه، واسمه <code>selectFrom</code>. البادئة <code>select</code> لهذا الـ input مهمة من أجل <a href="#structural-directive-shorthand">الصياغة (syntax) المختصرة</a>. يُنشئ الـ directive نسخة من <code>&lt;ng-template&gt;</code> الخاص به مع سياق الـ template يوفر البيانات المختارة.</p>
+<p>يبدو استخدام هذا الـ directive مباشرة على <code>&lt;ng-template&gt;</code> هكذا:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">ng-template</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> select</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> let-data</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [selectFrom]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"source"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;The data is: {{ data }}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">ng-template</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>يستطيع الموجّه البنيوي انتظار توفر البيانات ثم عرض <code>&lt;ng-template&gt;</code> الخاص به.</p>
+  </div><p>يستطيع الـ structural directive انتظار توفر البيانات ثم عرض <code>&lt;ng-template&gt;</code> الخاص به.</p>
 
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>مفيد:</strong> يعرّف عنصر <code>&lt;ng-template&gt;</code> في Angular قالبًا لا يعرض شيئًا بشكل افتراضي. إذا غلّفت عناصر داخل <code>&lt;ng-template&gt;</code> دون تطبيق موجّه بنيوي، فلن تُعرض تلك العناصر.</p>
+        <p><strong>مفيد:</strong> يعرّف عنصر (element) <code>&lt;ng-template&gt;</code> في Angular template لا يعرض شيئًا بشكل افتراضي. إذا غلّفت عناصر داخل <code>&lt;ng-template&gt;</code> دون تطبيق structural directive، فلن تُعرض تلك العناصر.</p>
       </div>
-      <p>للمزيد من المعلومات، راجع توثيق <a href="api/core/ng-template">الواجهة البرمجية لـ ng-template</a>.</p>
+      <p>للمزيد من المعلومات، راجع توثيق <a href="api/core/ng-template">الـ API الخاص بـ ng-template</a>.</p>
 
   <h2 id="structural-directive-shorthand">
-    <a href="#structural-directive-shorthand" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الصياغة المختصرة للموجّهات البنيوية">الصياغة المختصرة للموجّهات البنيوية</a>
+    <a href="#structural-directive-shorthand" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الصياغة المختصرة للـ structural directives">الصياغة المختصرة للـ structural directives</a>
   </h2>
-  <p>يدعم Angular صياغة مختصرة للموجّهات البنيوية تغنيك عن كتابة عنصر <code>&lt;ng-template&gt;</code> صراحةً.</p>
-<p>يمكن تطبيق الموجّهات البنيوية مباشرة على عنصر بإضافة علامة النجمة (<code>*</code>) قبل محدِّد سمة الموجّه، مثل <code>*select</code>. يحوّل Angular النجمة التي تسبق الموجّه البنيوي إلى <code>&lt;ng-template&gt;</code> يستضيف الموجّه ويحيط بالعنصر وعناصره المتفرعة.</p>
+  <p>يدعم Angular صياغة (syntax) مختصرة للـ structural directives تغنيك عن كتابة عنصر (element) <code>&lt;ng-template&gt;</code> صراحةً.</p>
+<p>يمكن تطبيق الـ structural directives مباشرة على عنصر بإضافة علامة النجمة (<code>*</code>) قبل الـ selector الخاص بسمة (attribute) الـ directive، مثل <code>*select</code>. يحوّل Angular النجمة التي تسبق الـ structural directive إلى <code>&lt;ng-template&gt;</code> يستضيف الـ directive ويحيط بالعنصر وعناصره المتفرعة.</p>
 <p>يمكنك استخدام ذلك مع <code>SelectDirective</code> كما يلي:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> *select</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"let data; from: source"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;The data is: {{ data }}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>يبيّن هذا المثال مرونة الصياغة المختصرة للموجّهات البنيوية، التي تسمى أحيانًا <em>الصياغة المصغرة</em> (microsyntax).</p>
-<p>عند استخدامها بهذه الطريقة، لا يُطبَّق على <code>&lt;ng-template&gt;</code> سوى الموجّه البنيوي وربطه. أما أي سمات أو ربط آخر على وسم <code>&lt;p&gt;</code> فتُترك كما هي. على سبيل المثال، هاتان الصيغتان متكافئتان:</p>
+  </div><p>يبيّن هذا المثال مرونة الصياغة المختصرة للـ structural directives، التي تسمى أحيانًا <em>الصياغة المصغرة</em> (microsyntax).</p>
+<p>عند استخدامها بهذه الطريقة، لا يُطبَّق على <code>&lt;ng-template&gt;</code> سوى الـ structural directive والـ bindings الخاصة به. أما أي سمات أو bindings أخرى على وسم <code>&lt;p&gt;</code> فتُترك كما هي. على سبيل المثال، هاتان الصيغتان متكافئتان:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- Shorthand syntax: --&gt;</span></span>
@@ -49,25 +49,25 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"data-view"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;The data is: {{ data }}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">ng-template</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div><p>تُوسَّع الصياغة المختصرة عبر مجموعة من الأعراف. تجد أدناه <a href="#structural-directive-syntax-reference">قواعد صياغة</a> أكثر تفصيلًا، لكن يمكن شرح هذا التحويل في المثال أعلاه كما يلي:</p>
-<p>الجزء الأول من التعبير <code>*select</code> هو <code>let data</code>، الذي يصرّح بمتغير قالب اسمه <code>data</code>. ولأنه لا يليه إسناد، يُربط متغير القالب بخاصية <code>$implicit</code> في سياق القالب.</p>
-<p>الجزء الثاني من الصياغة هو زوج مفتاح وتعبير، <code>from source</code>. <code>from</code> هو مفتاح ربط، و<code>source</code> تعبير قالب عادي. تُحوَّل مفاتيح الربط إلى خصائص بتحويلها إلى صيغة PascalCase وإضافة محدِّد الموجّه البنيوي قبلها. يُحوَّل المفتاح <code>from</code> إلى <code>selectFrom</code>، ثم يُربط بالتعبير <code>source</code>. ولهذا تكون لكثير من الموجّهات البنيوية مُدخلات تبدأ جميعها بمحدِّد الموجّه البنيوي.</p>
+<p>الجزء الأول من التعبير (expression) <code>*select</code> هو <code>let data</code>، الذي يصرّح عن متغير (variable) خاص بالـ template اسمه <code>data</code>. ولأنه لا يليه إسناد، يُربط متغير الـ template بخاصية (property) <code>$implicit</code> في سياق الـ template.</p>
+<p>الجزء الثاني من الصياغة هو زوج مفتاح وتعبير، <code>from source</code>. <code>from</code> هو مفتاح binding، و<code>source</code> تعبير عادي في الـ template. تُحوَّل مفاتيح الـ binding إلى خصائص بتحويلها إلى صيغة PascalCase وإضافة الـ selector الخاص بالـ structural directive قبلها. يُحوَّل المفتاح <code>from</code> إلى <code>selectFrom</code>، ثم يُربط بالتعبير <code>source</code>. ولهذا تكون لكثير من الـ structural directives inputs تبدأ جميعها بالـ selector الخاص بالـ structural directive.</p>
 
   <h2 id="one-structural-directive-per-element">
-    <a href="#one-structural-directive-per-element" class="docs-anchor" tabindex="-1" aria-label="رابط إلى موجّه بنيوي واحد لكل عنصر">موجّه بنيوي واحد لكل عنصر</a>
+    <a href="#one-structural-directive-per-element" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام structural directive واحد لكل عنصر">استخدام structural directive واحد لكل عنصر</a>
   </h2>
-  <p>لا يمكنك تطبيق أكثر من موجّه بنيوي واحد على العنصر عند استخدام الصياغة المختصرة. ذلك لأنه يوجد عنصر <code>&lt;ng-template&gt;</code> واحد فقط يُفرَد الموجّه عليه. تتطلب الموجّهات المتعددة عدة عناصر <code>&lt;ng-template&gt;</code> متداخلة، ولا يتضح أي الموجّهات يجب أن يأتي أولًا. يمكن استخدام <code>&lt;ng-container&gt;</code> لإنشاء طبقات تغليف عندما تحتاج إلى تطبيق عدة موجّهات بنيوية حول عنصر DOM الفعلي أو المكوّن نفسه، مما يسمح للمستخدم بتحديد البنية المتداخلة.</p>
+  <p>لا يمكنك تطبيق أكثر من structural directive واحد على العنصر (element) عند استخدام الصياغة (syntax) المختصرة. ذلك لأنه يوجد عنصر <code>&lt;ng-template&gt;</code> واحد فقط يُفرَد الـ directive عليه. تتطلب الـ directives المتعددة عدة عناصر <code>&lt;ng-template&gt;</code> متداخلة (nested)، ولا يتضح أي الـ directives يجب أن تأتي أولًا. يمكن استخدام <code>&lt;ng-container&gt;</code> لإنشاء طبقات تغليف عندما تحتاج إلى تطبيق عدة structural directives حول عنصر DOM الفعلي أو الـ component نفسه، مما يسمح للمستخدم بتحديد البنية المتداخلة.</p>
 
   <h2 id="creating-a-structural-directive">
-    <a href="#creating-a-structural-directive" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء موجّه بنيوي">إنشاء موجّه بنيوي</a>
+    <a href="#creating-a-structural-directive" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء structural directive">إنشاء structural directive</a>
   </h2>
-  <p>الموجّه البنيوي هو صنف موجّه يحقن تبعيتين (dependencies):</p>
+  <p>الـ structural directive هو صنف (class) خاص بالـ directive يحقن اثنين من الـ dependencies:</p>
 
   <ul class="docs-list">
-    <li><a href="api/core/TemplateRef"><code>TemplateRef</code></a> يمنح الموجّه الوصول إلى محتوى <code>&lt;ng-template&gt;</code> المطبَّق عليه.</li>
-<li><a href="api/core/ViewContainerRef"><code>ViewContainerRef</code></a> يمثل الموقع في DOM الذي يمكن للموجّه أن يعرض فيه ذلك القالب.</li>
+    <li><a href="api/core/TemplateRef"><code>TemplateRef</code></a> يمنح الـ directive الوصول إلى محتوى <code>&lt;ng-template&gt;</code> المطبَّق عليه.</li>
+<li><a href="api/core/ViewContainerRef"><code>ViewContainerRef</code></a> يمثل الموقع في الـ DOM الذي يمكن للـ directive أن يعرض فيه ذلك الـ template.</li>
 
   </ul>
-  <p>يتحكم الموجّه في العرض بإنشاء عروض (views) مضمّنة من القالب في حاوية العرض، أو عدم إنشائها. يبدو <code>SelectDirective</code> الكامل هكذا:</p>
+  <p>يتحكم الـ directive في العرض بإنشاء الـ embedded views من الـ template في الـ view container، أو عدم إنشائها. يبدو <code>SelectDirective</code> الكامل هكذا:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/TemplateRef">TemplateRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/ViewContainerRef">ViewContainerRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject, input} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -94,26 +94,26 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>يحدد المُدخل <code>selectFrom</code> مصدر البيانات الذي يقرأ منه الموجّه. ويستخدم <a href="guide/components/inputs#required-inputs"><code>input.required()</code></a> لأن الموجّه لا يستطيع فعل شيء مفيد بدون مصدر بيانات.</p>
-<p>عندما يهيئ Angular الموجّه، يحمّل الموجّه البيانات ثم يعرض القالب باستدعاء <code>createEmbeddedView()</code>. الوسيط الثاني هو <em>كائن السياق</em> للقالب: وهي القيم التي يمكن للقالب الارتباط بها عبر تصريحات <code>let</code>. إسناد البيانات إلى المفتاح <code>$implicit</code> يجعلها القيمة الافتراضية التي تستقبلها <code>let-data</code> (أو <code>let data</code> في الصياغة المختصرة).</p>
+  </div><p>يحدد الـ input <code>selectFrom</code> مصدر البيانات الذي يقرأ منه الـ directive. ويستخدم <a href="guide/components/inputs#required-inputs"><code>input.required()</code></a> لأن الـ directive لا يستطيع فعل شيء مفيد بدون مصدر بيانات.</p>
+<p>عندما يهيئ Angular الـ directive، يحمّل الـ directive البيانات ثم يعرض الـ template باستدعاء <code>createEmbeddedView()</code>. الوسيط (argument) الثاني هو <em>كائن (object) السياق</em> للـ template: وهي القيم التي يمكن للـ template الارتباط بها عبر تصريحات <code>let</code>. إسناد البيانات إلى المفتاح <code>$implicit</code> يجعلها القيمة الافتراضية التي تستقبلها <code>let-data</code> (أو <code>let data</code> في الصياغة المختصرة).</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> يعرض هذا المثال قالبه مرة واحدة، عند تهيئة الموجّه. ولا يعيد العرض عند تغير مصدر البيانات المربوط.</p>
+        <p><strong>ملاحظة:</strong> يعرض هذا المثال الـ template الخاص به مرة واحدة، عند تهيئة الـ directive. ولا يعيد العرض عند تغير مصدر البيانات المربوط.</p>
       </div>
-      <p>بعد أن يعمل الموجّه، فكّر في <a href="#typing-the-directives-context">إضافة دعم التحقق من أنواع القالب</a>.</p>
+      <p>بعد أن يعمل الـ directive، فكّر في <a href="#typing-the-directives-context">إضافة دعم التحقق من الأنواع (type) في الـ template</a>.</p>
 
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>مفيد:</strong> يُنشئ أمر CLI <a href="tools/cli/schematics"><code>ng generate directive</code></a> هيكل موجّه مع ملف اختباره.</p>
+        <p><strong>مفيد:</strong> يُنشئ أمر الـ CLI <a href="tools/cli/schematics"><code>ng generate directive</code></a> هيكل directive مع ملف اختباره.</p>
       </div>
       
   <h2 id="structural-directive-syntax-reference">
-    <a href="#structural-directive-syntax-reference" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مرجع صياغة الموجّهات البنيوية">مرجع صياغة الموجّهات البنيوية</a>
+    <a href="#structural-directive-syntax-reference" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مرجع صياغة الـ structural directives">مرجع صياغة الـ structural directives</a>
   </h2>
-  <p>عند كتابة موجّهاتك البنيوية الخاصة، استخدم الصياغة التالية:</p>
+  <p>عند كتابة الـ structural directives الخاصة بك، استخدم الصياغة (syntax) التالية:</p>
 <div class="docs-code" hidecopy="true">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">_</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: prefix </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> "( :let | :expression ) (';' | ',')? ( :let | :as | :keyExp )_"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
-  </div><p>تصف الأنماط التالية كل جزء من قواعد صياغة الموجّهات البنيوية:</p>
+  </div><p>تصف الأنماط التالية كل جزء من قواعد صياغة الـ structural directives:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">as</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> = :</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> "as"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> :local </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">";"</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?</span></span>
@@ -132,7 +132,7 @@
       <tbody>
         <tr>
 <td align="left"><code>prefix</code></td>
-<td align="left">مفتاح سمة HTML</td>
+<td align="left">مفتاح سمة (attribute) HTML</td>
 </tr>
 <tr>
 <td align="left"><code>key</code></td>
@@ -140,15 +140,15 @@
 </tr>
 <tr>
 <td align="left"><code>local</code></td>
-<td align="left">اسم المتغير المحلي المستخدم في القالب</td>
+<td align="left">اسم المتغير (variable) المحلي المستخدم في الـ template</td>
 </tr>
 <tr>
 <td align="left"><code>export</code></td>
-<td align="left">قيمة يصدّرها الموجّه تحت اسم معين</td>
+<td align="left">قيمة يصدّرها الـ directive تحت اسم معين</td>
 </tr>
 <tr>
 <td align="left"><code>expression</code></td>
-<td align="left">تعبير Angular قياسي</td>
+<td align="left">تعبير (expression) Angular قياسي</td>
 </tr>
 
       </tbody>
@@ -158,13 +158,13 @@
   <h3 id="how-angular-translates-shorthand">
     <a href="#how-angular-translates-shorthand" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كيف يترجم Angular الصياغة المختصرة">كيف يترجم Angular الصياغة المختصرة</a>
   </h3>
-  <p>يترجم Angular الصياغة المختصرة للموجّهات البنيوية إلى صياغة الربط العادية كما يلي:</p>
+  <p>يترجم Angular الصياغة (syntax) المختصرة للـ structural directives إلى صياغة الـ binding العادية كما يلي:</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
       <thead>
         <tr>
-<th align="left">الصيغة المختصرة</th>
+<th align="left">الصياغة المختصرة</th>
 <th align="left">الترجمة</th>
 </tr>
 
@@ -190,13 +190,13 @@
   <h3 id="shorthand-examples">
     <a href="#shorthand-examples" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أمثلة على الصياغة المختصرة">أمثلة على الصياغة المختصرة</a>
   </h3>
-  <p>يقدم الجدول التالي أمثلة على الصياغة المختصرة:</p>
+  <p>يقدم الجدول التالي أمثلة على الصياغة (syntax) المختصرة:</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
       <thead>
         <tr>
-<th align="left">الصيغة المختصرة</th>
+<th align="left">الصياغة المختصرة</th>
 <th align="left">كيف يفسر Angular الصياغة</th>
 </tr>
 
@@ -228,32 +228,32 @@
   </div>
   
   <h2 id="improving-template-type-checking-for-custom-directives">
-    <a href="#improving-template-type-checking-for-custom-directives" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تحسين التحقق من أنواع القالب للموجّهات المخصصة">تحسين التحقق من أنواع القالب للموجّهات المخصصة</a>
+    <a href="#improving-template-type-checking-for-custom-directives" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تحسين التحقق من الأنواع في الـ template للـ directives المخصصة">تحسين التحقق من الأنواع في الـ template للـ directives المخصصة</a>
   </h2>
-  <p>يمكنك تحسين التحقق من أنواع القالب للموجّهات المخصصة بإضافة حراس القالب (template guards) إلى تعريف موجّهك.
-يساعد هذا النوع من الحراس مدقق أنواع القوالب في Angular على اكتشاف الأخطاء في القالب وقت التصريف (compile)، مما قد يجنبك أخطاء وقت التشغيل.
-يتوفر نوعان مختلفان من الحراس:</p>
+  <p>يمكنك تحسين التحقق من الأنواع (type) في الـ template للـ directives المخصصة بإضافة الـ template guards إلى تعريف الـ directive.
+يساعد هذا النوع من الـ guards مدقق الأنواع في الـ template في Angular على اكتشاف الأخطاء في الـ template وقت التصريف (compile time)، مما قد يجنبك أخطاء وقت التشغيل (runtime).
+يتوفر نوعان مختلفان من الـ guards:</p>
 
   <ul class="docs-list">
-    <li>يتيح لك <code>ngTemplateGuard_(input)</code> التحكم في كيفية تضييق تعبير المُدخل بناءً على نوع مُدخل محدد.</li>
-<li>يُستخدم <code>ngTemplateContextGuard</code> لتحديد نوع كائن السياق للقالب، بناءً على نوع الموجّه نفسه.</li>
+    <li>يتيح لك <code>ngTemplateGuard_(input)</code> التحكم في كيفية تضييق تعبير (expression) الـ input بناءً على نوع input محدد.</li>
+<li>يُستخدم <code>ngTemplateContextGuard</code> لتحديد نوع كائن (object) السياق للـ template، بناءً على نوع الـ directive نفسه.</li>
 
   </ul>
-  <p>يقدم هذا القسم أمثلة على النوعين من الحراس.
-للمزيد من المعلومات، راجع <a href="tools/cli/template-typecheck" title="دليل التحقق من أنواع القوالب">التحقق من أنواع القوالب</a>.</p>
+  <p>يقدم هذا القسم أمثلة على النوعين من الـ guards.
+للمزيد من المعلومات، راجع <a href="tools/cli/template-typecheck" title="دليل التحقق من الأنواع في الـ template">التحقق من الأنواع في الـ templates</a>.</p>
 
   <h3 id="type-narrowing-with-template-guards">
-    <a href="#type-narrowing-with-template-guards" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تضييق الأنواع باستخدام حراس القالب">تضييق الأنواع باستخدام حراس القالب</a>
+    <a href="#type-narrowing-with-template-guards" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تضييق الأنواع باستخدام الـ template guards">تضييق الأنواع باستخدام الـ template guards</a>
   </h3>
-  <p>يتحكم الموجّه البنيوي الموجود في القالب فيما إذا كان ذلك القالب سيُعرض وقت التشغيل. تحتاج بعض الموجّهات البنيوية إلى تضييق الأنواع (type narrowing) بناءً على نوع تعبير المُدخل.</p>
-<p>هناك نوعان من التضييق الممكن باستخدام حراس المُدخلات:</p>
+  <p>يتحكم الـ structural directive الموجود في الـ template فيما إذا كان ذلك الـ template سيُعرض وقت التشغيل (runtime). تحتاج بعض الـ structural directives إلى تضييق الأنواع (type narrowing) بناءً على نوع تعبير (expression) الـ input.</p>
+<p>هناك نوعان من التضييق الممكن باستخدام الـ input guards:</p>
 
   <ul class="docs-list">
-    <li>تضييق تعبير المُدخل بناءً على دالة تأكيد نوع (type assertion function) في TypeScript.</li>
-<li>تضييق تعبير المُدخل بناءً على صحته المنطقية (truthiness).</li>
+    <li>تضييق تعبير الـ input بناءً على دالة تأكيد نوع (type assertion function) في TypeScript.</li>
+<li>تضييق تعبير الـ input بناءً على صحته المنطقية (truthiness).</li>
 
   </ul>
-  <p>لتضييق تعبير المُدخل بتعريف دالة تأكيد نوع:</p>
+  <p>لتضييق تعبير الـ input بتعريف دالة تأكيد نوع:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// This directive only renders its template if the actor is a user.</span></span>
@@ -269,8 +269,8 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>سيتصرف التحقق من الأنواع داخل القالب كما لو أن التأكيد <code>ngTemplateGuard_actor</code> قد طُبِّق على التعبير المربوط بالمُدخل.</p>
-<p>بعض الموجّهات لا تعرض قوالبها إلا عندما تكون قيمة المُدخل صحيحة منطقيًا. لا يمكن التعبير عن الدلالة الكاملة للصحة المنطقية في دالة تأكيد نوع، لذا يمكن بدلًا من ذلك استخدام النوع الحرفي <code>&#39;binding&#39;</code> لإعلام مدقق أنواع القوالب بأن تعبير الربط نفسه يجب أن يُستخدم حارسًا:</p>
+  </div><p>سيتصرف التحقق من الأنواع داخل الـ template كما لو أن التأكيد <code>ngTemplateGuard_actor</code> قد طُبِّق على التعبير المربوط بالـ input.</p>
+<p>بعض الـ directives لا تعرض الـ templates الخاصة بها إلا عندما تكون قيمة الـ input صحيحة منطقيًا. لا يمكن التعبير عن الدلالة الكاملة للصحة المنطقية في دالة تأكيد نوع، لذا يمكن بدلًا من ذلك استخدام النوع الحرفي <code>&#39;binding&#39;</code> لإعلام مدقق الأنواع في الـ template بأن تعبير الـ binding نفسه يجب أن يُستخدم بوصفه guard:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">...</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
@@ -279,13 +279,13 @@
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  static</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> ngTemplateGuard_condition</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'binding'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>سيتصرف مدقق أنواع القوالب كما لو أن التعبير المربوط بـ <code>condition</code> قد تأكد أنه صحيح منطقيًا داخل القالب.</p>
+  </div><p>سيتصرف مدقق الأنواع في الـ template كما لو أن التعبير المربوط بـ <code>condition</code> قد تأكد أنه صحيح منطقيًا داخل الـ template.</p>
 
   <h3 id="typing-the-directives-context">
-    <a href="#typing-the-directives-context" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تحديد نوع سياق الموجّه">تحديد نوع سياق الموجّه</a>
+    <a href="#typing-the-directives-context" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تحديد نوع سياق الـ directive">تحديد نوع سياق الـ directive</a>
   </h3>
-  <p>إذا كان موجّهك البنيوي يوفر سياقًا للقالب المنشأ، فيمكنك تحديد نوعه بشكل سليم داخل القالب بتوفير دالة تأكيد نوع ثابتة (static) باسم <code>ngTemplateContextGuard</code>. يمكن لهذه الدالة استخدام نوع الموجّه لاشتقاق نوع السياق، وهذا مفيد عندما يكون نوع الموجّه عامًّا (generic).</p>
-<p>بالنسبة إلى <code>SelectDirective</code> الموصوف أعلاه، يمكنك تنفيذ <code>ngTemplateContextGuard</code> لتحديد نوع البيانات بشكل صحيح، حتى لو كان مصدر البيانات عامًّا.</p>
+  <p>إذا كان الـ structural directive يوفر سياقًا للـ template المنشأ، فيمكنك تحديد نوعه (type) بشكل سليم داخل الـ template بتوفير دالة (function) تأكيد نوع ثابتة (static) باسم <code>ngTemplateContextGuard</code>. يمكن لهذه الدالة استخدام نوع الـ directive لاشتقاق نوع السياق، وهذا مفيد عندما يكون نوع الـ directive generic.</p>
+<p>بالنسبة إلى <code>SelectDirective</code> الموصوف أعلاه، يمكنك تنفيذ <code>ngTemplateContextGuard</code> لتحديد نوع البيانات بشكل صحيح، حتى لو كان مصدر البيانات generic.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Declare an interface for the template context:</span></span>
@@ -314,7 +314,7 @@
     <nav class="docs-pill-row">
       
     <a class="docs-pill" href="guide/directives/directive-composition-api">
-      واجهة تركيب الموجّهات البرمجية
+      الـ API لتركيب الـ directives
     </a>
     
     <a class="docs-pill" href="guide/templates/ng-template">
@@ -322,7 +322,7 @@
     </a>
     
     <a class="docs-pill" href="guide/templates/control-flow">
-      التحكم في التدفق
+      الـ control flow
     </a>
     
 

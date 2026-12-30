@@ -7,13 +7,13 @@
     <h1 tabindex="-1">يظل التطبيق غير مستقر</h1>
   </div>
     </header>
-    <p>يظهر هذا التحذير في المتصفح فقط أثناء عملية الترطيب (hydration) عندما تكون مفعّلة على العميل لكن التطبيق يظل غير مستقر لفترة طويلة (أكثر من 10 ثوانٍ).</p>
+    <p>يظهر هذا التحذير في المتصفح فقط أثناء عملية الـ hydration عندما تكون مفعّلة على العميل (client) لكن التطبيق يظل غير مستقر (stable) لفترة طويلة (أكثر من 10 ثوانٍ).</p>
 <p>يحدث ذلك عادةً عند وجود مهام دقيقة (microtasks) أو مهام كبيرة (macrotasks) معلّقة على الصفحة.</p>
-<p>يعتمد الترطيب في Angular على إشارة من <a href="api/core/ApplicationRef#isStable"><code>ApplicationRef.isStable</code></a> عندما يصبح مستقرًا داخل التطبيق:</p>
+<p>يعتمد الـ hydration في Angular على الـ signal من <a href="api/core/ApplicationRef#isStable"><code>ApplicationRef.isStable</code></a> عندما يصبح مستقرًا داخل التطبيق:</p>
 
   <ul class="docs-list">
-    <li>أثناء العرض من جهة الخادم (SSR) لبدء عملية التسلسل (serialization)</li>
-<li>في المتصفح تُستخدم هذه الإشارة لبدء التنظيف بعد الترطيب لإزالة عقد DOM التي لم يطالب بها أي مكوّن (unclaimed)</li>
+    <li>أثناء الـ server-side rendering (SSR) لبدء عملية الـ serialization</li>
+<li>في المتصفح تُستخدم هذا الـ signal لبدء التنظيف بعد الـ hydration لإزالة عقد (node) DOM التي بقيت دون مطالبة (unclaimed)</li>
 
   </ul>
   <p>يُعرض هذا التحذير عندما لا يُصدر <a href="api/core/ApplicationRef#isStable"><code>ApplicationRef.isStable</code></a> القيمة <code>true</code> خلال 10 ثوانٍ. فإذا كان هذا السلوك مقصودًا وكان تطبيقك يستقر لاحقًا، فيمكنك تجاهل هذا التحذير.</p>
@@ -21,13 +21,13 @@
   <h2 id="applications-that-use-zonejs">
     <a href="#applications-that-use-zonejs" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التطبيقات التي تستخدم zone.js">التطبيقات التي تستخدم zone.js</a>
   </h2>
-  <p>قد تكون لدى التطبيقات التي تستخدم zone.js عوامل متعددة تسهم في تأخير الاستقرار. وقد تشمل طلبات HTTP معلّقة، أو مؤقتات (<code>setInterval</code> و<code>setTimeout</code>)، أو منطقًا يستدعي <code>requestAnimationFrame</code> باستمرار.</p>
+  <p>قد تكون لدى التطبيقات التي تستخدم zone.js عوامل متعددة تسهم في تأخير الاستقرار. وقد تشمل طلبات (request) HTTP معلّقة، أو مؤقتات (<code>setInterval</code> و<code>setTimeout</code>)، أو منطقًا يستدعي <code>requestAnimationFrame</code> باستمرار.</p>
 
   <h3 id="macrotasks">
     <a href="#macrotasks" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المهام الكبيرة">المهام الكبيرة</a>
   </h3>
-  <p>تشمل المهام الكبيرة دوالّ مثل <code>setInterval</code> و<code>setTimeout</code> و<code>requestAnimationFrame</code> وغيرها.
-إذا استُدعيت إحدى هذه الدوال خلال مرحلة تهيئة التطبيق أو في المكوّنات (components) التي أُقلعت، فقد تؤخر اللحظة التي يصبح فيها التطبيق مستقرًا.</p>
+  <p>تشمل المهام الكبيرة دوالّ (function) مثل <code>setInterval</code> و<code>setTimeout</code> و<code>requestAnimationFrame</code> وغيرها.
+إذا استُدعيت إحدى هذه الدوال خلال مرحلة تهيئة التطبيق أو في الـ components التي عُمل لها bootstrap، فقد تؤخر اللحظة التي يصبح فيها التطبيق مستقرًا.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -43,7 +43,7 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    setTimeout</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">...</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> }, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">10_000</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>إذا كان لا بد من استدعاء هذه الدوال خلال مرحلة التهيئة، فإن استدعاءها خارج منطقة Angular يحل المشكلة:</p>
+  </div><p>إذا كان لا بد من استدعاء هذه الدوال خلال مرحلة التهيئة، فإن استدعاءها خارج الـ Angular zone يحل المشكلة:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Simple</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -59,12 +59,12 @@
   <h3 id="third-party-libraries">
     <a href="#third-party-libraries" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مكتبات الطرف الثالث">مكتبات الطرف الثالث</a>
   </h3>
-  <p>يمكن لبعض مكتبات (library) الطرف الثالث أيضًا أن تنتج مهام غير متزامنة (asynchronous) طويلة التشغيل، مما قد يؤخر استقرار التطبيق. والتوصية هي استدعاء شيفرة المكتبة المعنية خارج المنطقة كما هو موضح أعلاه.</p>
+  <p>يمكن لبعض مكتبات الطرف الثالث أيضًا أن تنتج مهام غير متزامنة (asynchronous) طويلة التشغيل، مما قد يؤخر استقرار التطبيق. والتوصية هي استدعاء شيفرة المكتبة المعنية خارج الـ zone كما هو موضح أعلاه.</p>
 
   <h3 id="running-code-after-an-application-becomes-stable">
     <a href="#running-code-after-an-application-becomes-stable" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تشغيل الشيفرة بعد استقرار التطبيق">تشغيل الشيفرة بعد استقرار التطبيق</a>
   </h3>
-  <p>يمكنك تشغيل شيفرة تُعِدّ مهام غير متزامنة بمجرد أن يصبح التطبيق مستقرًا:</p>
+  <p>يمكنك تشغيل شيفرة تُعِدّ مهام غير متزامنة (asynchronous) بمجرد أن يصبح التطبيق مستقرًا:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Simple</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -81,7 +81,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h2 id="zoneless-applications">
-    <a href="#zoneless-applications" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التطبيقات بدون zone.js">التطبيقات بدون zone.js</a>
+    <a href="#zoneless-applications" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تطبيقات zoneless">تطبيقات zoneless</a>
   </h2>
-  <p>في سيناريوهات العمل بدون zone، قد يتأخر الاستقرار بسبب شيفرة تطبيق داخل <a href="api/core/effect"><code>effect</code></a> تعمل في حلقة لا نهائية (ربما لأن الإشارات (signals) المستخدمة في دوال التأثير (effect) تتغير باستمرار) أو بسبب طلب HTTP معلّق.</p>
-<p>قد يسهم المطورون أيضًا صراحةً في الإشارة إلى استقرار التطبيق باستخدام الخدمة (service) <a href="api/core/PendingTasks"><code>PendingTasks</code></a>. إذا كنت تستخدم الواجهات البرمجية المذكورة في تطبيقك، فتأكد من استدعاء دالة تعلّم المهمة بأنها مكتملة.</p>
+  <p>في سيناريوهات zoneless، قد يتأخر الاستقرار بسبب شيفرة تطبيق داخل <a href="api/core/effect"><code>effect</code></a> تعمل في حلقة لا نهائية (ربما لأن الـ signals المستخدمة في دوال (function) الـ effect تتغير باستمرار) أو بسبب طلب (request) HTTP معلّق.</p>
+<p>قد يسهم المطورون أيضًا صراحةً في الإشارة إلى استقرار التطبيق باستخدام الـ service <a href="api/core/PendingTasks"><code>PendingTasks</code></a>. إذا كنت تستخدم الـ APIs المذكورة في تطبيقك، فتأكد من استدعاء دالة تعلّم المهمة بأنها مكتملة.</p>

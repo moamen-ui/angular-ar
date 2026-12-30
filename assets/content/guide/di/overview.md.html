@@ -7,12 +7,12 @@
         
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">حقن التبعيات في Angular</h1>
+    <h1 tabindex="-1">الـ dependency injection في Angular</h1>
   </div>
 
         <p><!-- markdownlint-disable-line -->
 
-حقن التبعيات (Dependency Injection، واختصاره DI) هو نمط تصميم تستخدمه لتنظيم الشيفرة ومشاركتها في تطبيقك، وذلك بتزويد الصنف بالتبعيات بدلًا من إنشائها داخله.</p>
+الـ dependency injection (واختصاره DI) هو نمط تصميم تستخدمه لتنظيم الشيفرة ومشاركتها في تطبيقك، وذلك بتزويد الصنف (class) بالـ dependencies بدلًا من إنشائها داخله.</p>
       </div>
 
       <!-- illustration -->
@@ -528,53 +528,53 @@
       <div class="docs-alert docs-alert-tip">
         <p><strong>نصيحة:</strong> اطّلع على قسم <a href="essentials/dependency-injection">الأساسيات</a> في Angular قبل التعمق في هذا الدليل الشامل.</p>
       </div>
-      <p>مع نمو التطبيق، يحتاج المطورون غالبًا إلى إعادة استخدام الوظائف ومشاركتها بين أجزاء مختلفة من قاعدة الشيفرة. يساعدك <a href="https://en.wikipedia.org/wiki/Dependency_injection" target="_blank">حقن التبعيات (DI)</a> على تحقيق ذلك، إذ يتيح لك تزويد الصنف بالتبعيات بدلًا من إنشائها مباشرة داخله. وهذا يجعل أجزاء التطبيق المختلفة أكثر قابلية لإعادة الاستخدام وأسهل في الإدارة.</p>
-<p>حقن التبعيات نمط شائع لأنه يتيح للمطورين معالجة تحديات متكررة، مثل:</p>
+      <p>مع نمو التطبيق، يحتاج المطورون غالبًا إلى إعادة استخدام الوظائف ومشاركتها بين أجزاء مختلفة من قاعدة الشيفرة. يساعدك <a href="https://en.wikipedia.org/wiki/Dependency_injection" target="_blank">الـ dependency injection (DI)</a> على تحقيق ذلك، إذ يتيح لك تزويد الصنف بالـ dependencies بدلًا من إنشائها مباشرة داخله. وهذا يجعل أجزاء التطبيق المختلفة أكثر قابلية لإعادة الاستخدام وأسهل في الإدارة.</p>
+<p>الـ dependency injection نمط شائع لأنه يتيح للمطورين معالجة تحديات متكررة، مثل:</p>
 
   <ul class="docs-list">
-    <li><strong>تحسين قابلية صيانة الشيفرة</strong>: يشجع حقن التبعيات على فصل واضح بين المسؤوليات، مما يسهّل إعادة هيكلة الشيفرة ويقلل التكرار.</li>
+    <li><strong>تحسين قابلية صيانة الشيفرة</strong>: يشجع الـ dependency injection على فصل واضح بين المسؤوليات، مما يسهّل إعادة هيكلة الشيفرة ويقلل التكرار.</li>
 <li><strong>قابلية التوسع</strong>: يمكنك إعادة استخدام وظائف معيارية في أجزاء مختلفة من التطبيق، مما يسهّل توسيعه.</li>
-<li><strong>اختبار أفضل</strong>: يتيح حقن التبعيات لاختبارات الوحدة استخدام <a href="https://en.wikipedia.org/wiki/Test_double" target="_blank">بدائل الاختبار</a> مكان التنفيذات الحقيقية عند الحاجة.</li>
+<li><strong>اختبار أفضل</strong>: يتيح الـ DI لاختبارات الوحدة (unit test) استخدام <a href="https://en.wikipedia.org/wiki/Test_double" target="_blank">بدائل الاختبار</a> مكان التنفيذات الحقيقية عند الحاجة.</li>
 
   </ul>
   
   <h2 id="how-does-dependency-injection-work-in-angular">
-    <a href="#how-does-dependency-injection-work-in-angular" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كيف يعمل حقن التبعيات في Angular؟">كيف يعمل حقن التبعيات في Angular؟</a>
+    <a href="#how-does-dependency-injection-work-in-angular" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كيف يعمل الـ dependency injection في Angular؟">كيف يعمل الـ dependency injection في Angular؟</a>
   </h2>
-  <p>التبعية (dependency) هي أي كائن أو قيمة أو دالة أو خدمة يحتاجها الصنف ليعمل لكنه لا ينشئها بنفسه. بدلًا من ذلك، تزوّده بها من الخارج، فتنشأ علاقة واضحة بين أجزاء التطبيق المختلفة.</p>
-<p>تتعامل مع نظام حقن التبعيات بطريقتين رئيسيتين:</p>
+  <p>الـ dependency هو أي كائن (object) أو قيمة أو دالة (function) أو service يحتاج إليه الصنف (class) ليعمل لكنه لا ينشئه بنفسه. بدلًا من ذلك، تزوّده به من الخارج، فتنشأ علاقة واضحة بين أجزاء التطبيق المختلفة.</p>
+<p>تتعامل مع نظام الـ dependency injection بطريقتين رئيسيتين:</p>
 
   <ul class="docs-list">
     <li>يمكنك أن <em>توفّر</em> (provide) القيم، أي تجعلها متاحة.</li>
-<li>يمكنك أن <em>تحقن</em> (inject) تلك القيم، أي تطلبها بوصفها تبعيات.</li>
+<li>يمكنك أن <em>تحقن</em> (inject) تلك القيم، أي تطلبها بوصفها dependencies.</li>
 
   </ul>
-  <p>في هذا السياق، قد تشير "القيم" إلى أي قيمة في JavaScript، بما في ذلك الكائنات والدوال ونسخ (instances) الأصناف. ومن أنواع التبعيات المحقونة الشائعة:</p>
+  <p>في هذا السياق، قد تشير "القيم" إلى أي قيمة في JavaScript، بما في ذلك الكائنات والدوال ونسخ الأصناف. ومن أنواع (type) الـ dependencies المحقونة الشائعة:</p>
 
   <ul class="docs-list">
-    <li><strong>قيم الإعدادات</strong>: ثوابت خاصة بالبيئة، وعناوين URL لواجهات API، وأعلام الميزات، وما إلى ذلك.</li>
-<li><strong>دوال المصنع (Factories)</strong>: دوال تنشئ كائنات أو قيمًا بناءً على ظروف وقت التشغيل</li>
-<li><strong>الخدمات (Services)</strong>: أصناف توفر وظائف مشتركة أو منطق أعمال أو حالة</li>
+    <li><strong>قيم الإعدادات</strong>: ثوابت (constant) خاصة بالبيئة، وعناوين URL للـ APIs، والـ feature flags، وما إلى ذلك.</li>
+<li><strong>الـ factories</strong>: دوال تنشئ كائنات أو قيمًا بناءً على ظروف وقت التشغيل (runtime)</li>
+<li><strong>الـ services</strong>: أصناف توفر وظائف مشتركة أو منطق أعمال أو حالة (state)</li>
 
   </ul>
-  <p>تشارك مكوّنات (components) Angular وموجّهاتها (directives) تلقائيًا في حقن التبعيات، أي إنه يمكنك حقن التبعيات فيها وجعلها متاحة للحقن.</p>
+  <p>تشارك الـ components والـ directives في Angular تلقائيًا في الـ DI، أي إنه يمكنك حقن الـ dependencies فيها وجعلها متاحة للحقن.</p>
 
   <h2 id="what-are-services">
-    <a href="#what-are-services" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ما الخدمات؟">ما الخدمات؟</a>
+    <a href="#what-are-services" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ما الـ services؟">ما الـ services؟</a>
   </h2>
-  <p><em>الخدمة</em> (service) في Angular هي صنف TypeScript مزيّن بالمزخرِف (decorator) <a href="api/core/Service"><code>@Service</code></a>، الذي يتيح لك حقن نسخة من الصنف بوصفها تبعية. والخدمات هي الطريقة الأكثر شيوعًا لمشاركة البيانات والوظائف في التطبيق.</p>
-<p>من أنواع الخدمات الشائعة:</p>
+  <p>الـ <em>service</em> في Angular هو صنف (class) TypeScript مزيّن بالـ decorator <a href="api/core/Service"><code>@Service</code></a>، الذي يتيح لك حقن نسخة من الصنف بوصفها dependency. والـ services هي الطريقة الأكثر شيوعًا لمشاركة البيانات والوظائف في التطبيق.</p>
+<p>من أنواع الـ services الشائعة:</p>
 
   <ul class="docs-list">
-    <li><strong>عملاء البيانات:</strong> تخفي تفاصيل إرسال الطلبات إلى الخادم لجلب البيانات وتعديلها</li>
-<li><strong>إدارة الحالة:</strong> تعرّف حالة مشتركة بين عدة مكوّنات أو صفحات</li>
-<li><strong>المصادقة والتفويض:</strong> تدير مصادقة المستخدم وتخزين الرموز والتحكم في الوصول</li>
-<li><strong>التسجيل ومعالجة الأخطاء:</strong> تنشئ واجهة برمجية موحدة لتسجيل الأحداث أو إبلاغ المستخدم بحالات الخطأ</li>
-<li><strong>معالجة الأحداث وإرسالها:</strong> تتعامل مع الأحداث أو الإشعارات غير المرتبطة بمكوّن معين، أو ترسل الأحداث والإشعارات إلى المكوّنات وفق <a href="https://en.wikipedia.org/wiki/Observer_pattern" target="_blank">نمط المراقِب</a></li>
-<li><strong>الدوال المساعدة:</strong> توفر دوال مساعدة قابلة لإعادة الاستخدام، مثل تنسيق البيانات أو التحقق منها أو إجراء الحسابات</li>
+    <li><strong>عملاء البيانات:</strong> تخفي تفاصيل إرسال الطلبات (request) إلى الخادم (server) لجلب البيانات وتعديلها</li>
+<li><strong>إدارة الحالة:</strong> تعرّف حالة (state) مشتركة بين عدة components أو صفحات</li>
+<li><strong>المصادقة والتفويض:</strong> تدير مصادقة المستخدم وتخزين الـ tokens والتحكم في الوصول</li>
+<li><strong>التسجيل ومعالجة الأخطاء:</strong> تنشئ API موحدًا لتسجيل الأحداث (event) أو إبلاغ المستخدم بحالات الخطأ</li>
+<li><strong>معالجة الأحداث وإرسالها:</strong> تتعامل مع الأحداث أو الإشعارات غير المرتبطة بـ component معين، أو ترسل الأحداث والإشعارات إلى الـ components وفق <a href="https://en.wikipedia.org/wiki/Observer_pattern" target="_blank">نمط المراقِب</a></li>
+<li><strong>الدوال المساعدة:</strong> توفر دوال (function) مساعدة قابلة لإعادة الاستخدام، مثل تنسيق البيانات أو التحقق (validation) منها أو إجراء الحسابات</li>
 
   </ul>
-  <p>يعرّف المثال التالي خدمة اسمها <code>AnalyticsLogger</code>:</p>
+  <p>يصرّح المثال التالي عن service اسمه <code>AnalyticsLogger</code>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -591,18 +591,18 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> يجعل <a href="api/core/Service"><code>@Service</code></a> هذه الخدمة متاحة في تطبيقك كله بوصفها نسخة وحيدة (singleton). وهذا هو النهج الموصى به لمعظم الخدمات.</p>
+        <p><strong>ملاحظة:</strong> يجعل <a href="api/core/Service"><code>@Service</code></a> هذا الـ service متاحًا في تطبيقك كله بوصفه نسخة وحيدة (singleton). وهذا هو النهج الموصى به لمعظم الـ services.</p>
       </div>
       
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>مفيد:</strong> المزخرِف <a href="guide/di/creating-and-using-services#using-the-service-vs-injectable-decorator"><code>@Service</code></a> هو صياغة مختصرة ومريحة لـ <code>@Injectable({providedIn: &#39;root&#39;})</code>.</p>
+        <p><strong>مفيد:</strong> الـ decorator <a href="guide/di/creating-and-using-services#using-the-service-vs-injectable-decorator"><code>@Service</code></a> هو صياغة مختصرة ومريحة لـ <code>@Injectable({providedIn: &#39;root&#39;})</code>.</p>
       </div>
       
   <h2 id="injecting-dependencies-with-inject">
-    <a href="#injecting-dependencies-with-inject" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حقن التبعيات باستخدام inject()">حقن التبعيات باستخدام <code>inject()</code></a>
+    <a href="#injecting-dependencies-with-inject" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حقن الـ dependencies باستخدام inject()">حقن الـ dependencies باستخدام <code>inject()</code></a>
   </h2>
-  <p>يمكنك حقن التبعيات باستخدام دالة <code>inject()</code> في Angular.</p>
-<p>إليك مثالًا على شريط تنقل يحقن <code>AnalyticsLogger</code> وخدمة الموجِّه (<a href="api/router/Router"><code>Router</code></a>) في Angular ليتيح للمستخدمين الانتقال إلى صفحة أخرى مع تتبع الحدث.</p>
+  <p>يمكنك حقن الـ dependencies باستخدام دالة <code>inject()</code> في Angular.</p>
+<p>إليك مثالًا على شريط تنقل يحقن <code>AnalyticsLogger</code> والـ service <a href="api/router/Router"><code>Router</code></a> في Angular ليتيح للمستخدمين الانتقال إلى صفحة أخرى مع تتبع الحدث (event).</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -627,7 +627,7 @@
   <h3 id="where-can-inject-be-used">
     <a href="#where-can-inject-be-used" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أين يمكن استخدام inject()؟">أين يمكن استخدام <code>inject()</code>؟</a>
   </h3>
-  <p>يمكنك حقن التبعيات أثناء إنشاء مكوّن أو موجّه أو خدمة. ويمكن أن يأتي استدعاء <a href="api/core/inject"><code>inject</code></a> إما في الدالة البانية (<code>constructor</code>) وإما في مُهيِّئ حقل. إليك بعض الأمثلة الشائعة:</p>
+  <p>يمكنك حقن الـ dependencies أثناء إنشاء component أو directive أو service. ويمكن أن يأتي استدعاء <a href="api/core/inject"><code>inject</code></a> إما في الـ <code>constructor</code> وإما في مُهيِّئ حقل. إليك بعض الأمثلة الشائعة:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
@@ -666,19 +666,19 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> auth</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(AuthService);</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> auth.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">isAuthenticated</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
-  </div><p>يستخدم Angular مصطلح "سياق الحقن" (injection context) لوصف أي موضع في شيفرتك يمكنك فيه استدعاء <a href="api/core/inject"><code>inject</code></a>. ومع أن إنشاء المكوّنات والموجّهات والخدمات هو الأكثر شيوعًا، راجع <a href="guide/di/dependency-injection-context">سياقات الحقن</a> لمزيد من التفاصيل.</p>
-<p>لمزيد من المعلومات، راجع <a href="api/core/inject#usage-notes">توثيق واجهة inject</a>.</p>
+  </div><p>يستخدم Angular مصطلح "injection context" لوصف أي موضع في شيفرتك يمكنك فيه استدعاء <a href="api/core/inject"><code>inject</code></a>. ومع أن إنشاء الـ components والـ directives والـ services هو الأكثر شيوعًا، راجع <a href="guide/di/dependency-injection-context">الـ injection contexts</a> لمزيد من التفاصيل.</p>
+<p>لمزيد من المعلومات، راجع <a href="api/core/inject#usage-notes">توثيق الـ API للدالة inject</a>.</p>
 
   <h2 id="next-steps">
     <a href="#next-steps" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الخطوات التالية">الخطوات التالية</a>
   </h2>
-  <p>الآن وقد فهمت أساسيات حقن التبعيات في Angular، أصبحت مستعدًا لتعلم كيفية إنشاء خدماتك الخاصة.</p>
-<p>سيعرض لك الدليل التالي، <a href="guide/di/creating-and-using-services">إنشاء الخدمات واستخدامها</a>:</p>
+  <p>الآن وقد فهمت أساسيات الـ dependency injection في Angular، أصبحت مستعدًا لتعلم كيفية إنشاء الـ services الخاصة بك.</p>
+<p>سيعرض لك الدليل التالي، <a href="guide/di/creating-and-using-services">إنشاء الـ services واستخدامها</a>:</p>
 
   <ul class="docs-list">
-    <li>كيفية إنشاء خدمة باستخدام Angular CLI أو يدويًا</li>
+    <li>كيفية إنشاء service باستخدام Angular CLI أو يدويًا</li>
 <li>كيف يعمل نمط <code>providedIn: &#39;root&#39;</code></li>
-<li>كيفية حقن الخدمات في المكوّنات وفي خدمات أخرى</li>
+<li>كيفية حقن الـ services في الـ components وفي services أخرى</li>
 
   </ul>
-  <p>يغطي هذا حالة الاستخدام الأكثر شيوعًا للخدمات في تطبيقات Angular.</p>
+  <p>يغطي هذا حالة الاستخدام الأكثر شيوعًا للـ services في تطبيقات Angular.</p>

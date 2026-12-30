@@ -7,7 +7,7 @@
     <h1 tabindex="-1">الحالة التابعة باستخدام <code>linkedSignal</code></h1>
   </div>
     </header>
-    <p>يمكنك استخدام الدالة <a href="api/core/signal"><code>signal</code></a> للاحتفاظ بحالة ما في شيفرة Angular. وأحيانًا تعتمد هذه الحالة على حالة <em>أخرى</em>. تخيّل مثلًا مكوّنًا (component) يتيح للمستخدم اختيار طريقة شحن لطلب:</p>
+    <p>يمكنك استخدام الدالة <a href="api/core/signal"><code>signal</code></a> للاحتفاظ بحالة (state) ما في شيفرة Angular. وأحيانًا تعتمد هذه الحالة على حالة <em>أخرى</em>. تخيّل مثلًا component يتيح للمستخدم اختيار طريقة شحن لطلب:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -23,8 +23,8 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.selectedOption.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">set</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">shippingOptions</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()[newOptionIndex]);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>في هذا المثال، تكون القيمة الافتراضية لـ <code>selectedOption</code> هي الخيار الأول، لكنها تتغير إذا اختار المستخدم خيارًا آخر. غير أن <code>shippingOptions</code> إشارة (signal)، وقد تتغير قيمتها! فإذا تغيرت <code>shippingOptions</code>، فقد تحتوي <code>selectedOption</code> على قيمة لم تعد خيارًا صالحًا.</p>
-<p><strong>تتيح لك الدالة <a href="api/core/linkedSignal"><code>linkedSignal</code></a> إنشاء إشارة تحتفظ بحالة <em>مرتبطة</em> ارتباطًا جوهريًا بحالة أخرى.</strong> وبالعودة إلى المثال أعلاه، يمكن أن تحل <a href="api/core/linkedSignal"><code>linkedSignal</code></a> محل <a href="api/core/signal"><code>signal</code></a>:</p>
+  </div><p>في هذا المثال، تكون القيمة الافتراضية لـ <code>selectedOption</code> هي الخيار الأول، لكنها تتغير إذا اختار المستخدم خيارًا آخر. غير أن <code>shippingOptions</code> عبارة عن signal، وقد تتغير قيمته! فإذا تغيرت <code>shippingOptions</code>، فقد تحتوي <code>selectedOption</code> على قيمة لم تعد خيارًا صالحًا.</p>
+<p><strong>تتيح لك الدالة <a href="api/core/linkedSignal"><code>linkedSignal</code></a> إنشاء signal يحتفظ بحالة <em>مرتبطة</em> ارتباطًا جوهريًا بحالة أخرى.</strong> وبالعودة إلى المثال أعلاه، يمكن أن تحل <a href="api/core/linkedSignal"><code>linkedSignal</code></a> محل <a href="api/core/signal"><code>signal</code></a>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -40,7 +40,7 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.selectedOption.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">set</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">shippingOptions</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()[index]);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>تعمل <a href="api/core/linkedSignal"><code>linkedSignal</code></a> بطريقة مشابهة لـ <a href="api/core/signal"><code>signal</code></a> مع اختلاف جوهري واحد: فبدلًا من تمرير قيمة افتراضية، تمرّر <em>دالة حساب</em>، تمامًا مثل <a href="api/core/computed"><code>computed</code></a>. وعندما تتغير قيمة الحساب، تتغير قيمة <a href="api/core/linkedSignal"><code>linkedSignal</code></a> إلى نتيجة الحساب. يساعد هذا على ضمان أن تحتوي <a href="api/core/linkedSignal"><code>linkedSignal</code></a> دائمًا على قيمة صالحة.</p>
+  </div><p>تعمل <a href="api/core/linkedSignal"><code>linkedSignal</code></a> بطريقة مشابهة لـ <a href="api/core/signal"><code>signal</code></a> مع اختلاف جوهري واحد: فبدلًا من تمرير قيمة افتراضية، تمرّر <em>دالة (function) حساب</em>، تمامًا مثل <a href="api/core/computed"><code>computed</code></a>. وعندما تتغير قيمة الحساب، تتغير قيمة <a href="api/core/linkedSignal"><code>linkedSignal</code></a> إلى نتيجة الحساب. يساعد هذا على ضمان أن تحتوي <a href="api/core/linkedSignal"><code>linkedSignal</code></a> دائمًا على قيمة صالحة.</p>
 <p>يوضّح المثال التالي كيف يمكن أن تتغير قيمة <a href="api/core/linkedSignal"><code>linkedSignal</code></a> بناءً على الحالة المرتبطة بها:</p>
 <div class="docs-code">
     
@@ -104,18 +104,18 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ]);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>عند إنشاء <a href="api/core/linkedSignal"><code>linkedSignal</code></a>، يمكنك تمرير كائن يحتوي على الخاصيتين المنفصلتين <code>source</code> و<code>computation</code> بدلًا من تقديم دالة حساب فقط.</p>
-<p>يمكن أن تكون <code>source</code> أي إشارة، مثل <a href="api/core/computed"><code>computed</code></a> أو مُدخل (<code>input</code>) لمكوّن. وتُحدِّث <a href="api/core/linkedSignal"><code>linkedSignal</code></a> قيمتها عند تغيّر <code>source</code> أو عند تغيّر أي إشارة يُشار إليها داخل <code>computation</code>، محدِّثةً قيمتها بنتيجة دالة <code>computation</code> المقدَّمة.</p>
+  </div><p>عند إنشاء <a href="api/core/linkedSignal"><code>linkedSignal</code></a>، يمكنك تمرير كائن (object) يحتوي على الخاصيتين (property) المنفصلتين <code>source</code> و<code>computation</code> بدلًا من تقديم دالة (function) حساب فقط.</p>
+<p>يمكن أن تكون <code>source</code> أي signal، مثل <a href="api/core/computed"><code>computed</code></a> أو <code>input</code> في component. وتُحدِّث <a href="api/core/linkedSignal"><code>linkedSignal</code></a> قيمتها عند تغيّر <code>source</code> أو عند تغيّر أي signal يُشار إليه داخل <code>computation</code>، محدِّثةً قيمتها بنتيجة دالة <code>computation</code> المقدَّمة.</p>
 <p>أما <code>computation</code> فهي دالة تستقبل القيمة الجديدة لـ <code>source</code> وكائنًا باسم <code>previous</code>. ولكائن <code>previous</code> خاصيتان: <code>previous.source</code> وهي القيمة السابقة لـ <code>source</code>، و<code>previous.value</code> وهي القيمة السابقة لـ <a href="api/core/linkedSignal"><code>linkedSignal</code></a>. يمكنك استخدام هاتين القيمتين السابقتين لتحديد النتيجة الجديدة للحساب.</p>
 
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>مفيد:</strong> عند استخدام المعامل <code>previous</code>، من الضروري تحديد وسائط الأنواع العامة (generic) لـ <a href="api/core/linkedSignal"><code>linkedSignal</code></a> صراحةً. يقابل النوع العام الأول نوع <code>source</code>، ويحدد النوع العام الثاني نوع مُخرج <code>computation</code>.</p>
+        <p><strong>مفيد:</strong> عند استخدام المعامل <code>previous</code>، من الضروري تحديد وسائط (argument) الأنواع الـ generic لـ <a href="api/core/linkedSignal"><code>linkedSignal</code></a> صراحةً. يقابل النوع الـ generic الأول نوع <code>source</code>، ويحدد النوع الـ generic الثاني نوع مُخرج <code>computation</code>.</p>
       </div>
       
   <h2 id="custom-equality-comparison">
     <a href="#custom-equality-comparison" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مقارنة مساواة مخصصة">مقارنة مساواة مخصصة</a>
   </h2>
-  <p>يمكن إعداد <a href="api/core/linkedSignal"><code>linkedSignal</code></a>، مثل أي إشارة أخرى، بدالة مساواة مخصصة. تستخدم التبعيات (dependencies) اللاحقة هذه الدالة لتحديد ما إذا كانت قيمة <a href="api/core/linkedSignal"><code>linkedSignal</code></a> (نتيجة الحساب) قد تغيرت:</p>
+  <p>يمكن إعداد <a href="api/core/linkedSignal"><code>linkedSignal</code></a>، مثل أي signal آخر، بدالة (function) مساواة مخصصة. تستخدم الـ dependencies اللاحقة هذه الدالة لتحديد ما إذا كانت قيمة <a href="api/core/linkedSignal"><code>linkedSignal</code></a> (نتيجة الحساب) قد تغيرت:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> activeUser</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({id: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">123</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, name: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Morgan'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, isAdmin: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
@@ -136,11 +136,11 @@
     <a href="#customizing-the-set-operation" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تخصيص عملية set">تخصيص عملية set</a>
   </h2>
   <p>قد ترغب أحيانًا في أن تنقل العمليتان <code>set</code> و<code>update</code> الخاصتان بـ <a href="api/core/linkedSignal"><code>linkedSignal</code></a> القيمة الجديدة إلى مصدر الحقيقة (source of truth) بدلًا من تحديث قيمة <a href="api/core/linkedSignal"><code>linkedSignal</code></a> مباشرة. يمكنك تخصيص هذا السلوك بتمرير دالة <code>set</code> ضمن الخيارات.</p>
-<p>تستقبل دالة <code>set</code> المخصصة وسيطين:</p>
+<p>تستقبل دالة <code>set</code> المخصصة وسيطين (argument):</p>
 
     <ol class="docs-ordered-list">
       <li>القيمة الجديدة التي يجري تعيينها.</li>
-<li>دالة <code>rawSet</code>، ويمكنك استدعاؤها لتحديث الحالة الداخلية لـ <a href="api/core/linkedSignal"><code>linkedSignal</code></a> مباشرةً (بما يطابق السلوك الافتراضي).</li>
+<li>دالة <code>rawSet</code>، ويمكنك استدعاؤها لتحديث الحالة (state) الداخلية لـ <a href="api/core/linkedSignal"><code>linkedSignal</code></a> مباشرةً (بما يطابق السلوك الافتراضي).</li>
 
     </ol>
     
@@ -149,9 +149,9 @@
       </div>
       
   <h3 id="writing-back-to-a-source-signal">
-    <a href="#writing-back-to-a-source-signal" class="docs-anchor" tabindex="-1" aria-label="رابط إلى نقل القيمة الجديدة إلى إشارة المصدر">نقل القيمة الجديدة إلى إشارة المصدر</a>
+    <a href="#writing-back-to-a-source-signal" class="docs-anchor" tabindex="-1" aria-label="رابط إلى نقل القيمة الجديدة إلى الـ signal المصدر">نقل القيمة الجديدة إلى الـ signal المصدر</a>
   </h3>
-  <p>تأمّل مكوّنًا يعرض درجة الحرارة بالفهرنهايت ويتيح تعديلها، لكنه يستخدم إشارة بالدرجة المئوية (Celsius) بوصفها مصدر الحقيقة:</p>
+  <p>تأمّل component يعرض درجة الحرارة بالفهرنهايت ويتيح تعديلها، لكنه يستخدم signal بالدرجة المئوية (Celsius) بوصفه مصدر الحقيقة:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> tempC</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
@@ -169,7 +169,7 @@
   <h3 id="updating-a-property-inside-a-parent-object">
     <a href="#updating-a-property-inside-a-parent-object" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تحديث خاصية داخل كائن أب">تحديث خاصية داخل كائن أب</a>
   </h3>
-  <p>من السيناريوهات الشائعة الأخرى تحديث خاصية محددة داخل كائن أب. يُحتفظ بالكائن الأب في إشارة، وترتبط أنت بخاصية متداخلة:</p>
+  <p>من السيناريوهات الشائعة الأخرى تحديث خاصية (property) محددة داخل كائن (object) أب (parent). يُحتفظ بالكائن الأب في signal، وترتبط أنت بخاصية متداخلة (nested):</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">interface</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Order</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>

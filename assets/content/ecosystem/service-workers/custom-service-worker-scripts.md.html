@@ -4,18 +4,18 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">سكربتات عامل الخدمة المخصصة</h1>
+    <h1 tabindex="-1">سكربتات الـ service worker المخصصة</h1>
   </div>
     </header>
-    <p>مع أن عامل الخدمة (service worker) في Angular يوفر إمكانات ممتازة، فقد تحتاج إلى إضافة وظائف مخصصة مثل معالجة الإشعارات الفورية، أو المزامنة في الخلفية، أو غيرها من أحداث عامل الخدمة. يمكنك إنشاء سكربت عامل خدمة مخصص يستورد عامل خدمة Angular ويوسّعه.</p>
+    <p>مع أن الـ service worker في Angular يوفر إمكانات ممتازة، فقد تحتاج إلى إضافة وظائف مخصصة مثل معالجة الإشعارات الفورية، أو المزامنة في الخلفية، أو غيرها من أحداث (event) الـ service worker. يمكنك إنشاء سكربت service worker مخصص يستورد الـ service worker في Angular ويوسّعه.</p>
 
   <h2 id="creating-a-custom-service-worker">
-    <a href="#creating-a-custom-service-worker" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء عامل خدمة مخصص">إنشاء عامل خدمة مخصص</a>
+    <a href="#creating-a-custom-service-worker" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء service worker مخصص">إنشاء service worker مخصص</a>
   </h2>
-  <p>لإنشاء عامل خدمة مخصص يوسّع وظائف Angular:</p>
+  <p>لإنشاء service worker مخصص يوسّع وظائف Angular:</p>
 
     <ol class="docs-ordered-list">
-      <li>أنشئ ملف عامل خدمة مخصصًا (مثلًا <code>custom-sw.js</code>) في المجلد <code>src</code> لديك:</li>
+      <li>أنشئ ملف service worker مخصصًا (مثلًا <code>custom-sw.js</code>) في المجلد <code>src</code> لديك:</li>
 
     </ol>
     <div class="docs-code">
@@ -57,7 +57,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})();</span></span></code></pre>
   </div>
     <ol class="docs-ordered-list" start="2">
-      <li>حدّث ملف <code>angular.json</code> لاستخدام عامل الخدمة المخصص:</li>
+      <li>حدّث ملف <code>angular.json</code> لاستخدام الـ service worker المخصص:</li>
 
     </ol>
     <div class="docs-code">
@@ -83,7 +83,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
     <ol class="docs-ordered-list" start="3">
-      <li>اضبط تسجيل عامل الخدمة ليستخدم السكربت المخصص لديك:</li>
+      <li>اضبط تسجيل الـ service worker ليستخدم السكربت المخصص لديك:</li>
 
     </ol>
     <div class="docs-code">
@@ -101,28 +101,28 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
   </div>
   <h3 id="best-practices-for-custom-service-workers">
-    <a href="#best-practices-for-custom-service-workers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أفضل الممارسات لعمال الخدمة المخصصين">أفضل الممارسات لعمال الخدمة المخصصين</a>
+    <a href="#best-practices-for-custom-service-workers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أفضل الممارسات للـ service workers المخصصة">أفضل الممارسات للـ service workers المخصصة</a>
   </h3>
-  <p>عند توسيع عامل خدمة Angular:</p>
+  <p>عند توسيع الـ service worker في Angular:</p>
 
   <ul class="docs-list">
-    <li><strong>استورد دائمًا عامل خدمة Angular أولًا</strong> باستخدام <code>importScripts(&#39;./ngsw-worker.js&#39;)</code> لتضمن حصولك على كل وظائف التخزين المؤقت والتحديث</li>
+    <li><strong>استورد دائمًا الـ service worker في Angular أولًا</strong> باستخدام <code>importScripts(&#39;./ngsw-worker.js&#39;)</code> لتضمن حصولك على كل وظائف الـ caching والتحديث</li>
 <li><strong>غلّف شيفرتك المخصصة داخل IIFE</strong> (تعبير دالة يُستدعى فورًا، Immediately Invoked Function Expression) لتجنب تلويث النطاق العام</li>
-<li><strong>استخدم <code>event.waitUntil()</code></strong> مع العمليات غير المتزامنة لضمان اكتمالها قبل إنهاء عامل الخدمة</li>
+<li><strong>استخدم <code>event.waitUntil()</code></strong> مع العمليات غير المتزامنة (asynchronous) لضمان اكتمالها قبل إنهاء الـ service worker</li>
 <li><strong>اختبر اختبارًا شاملًا</strong> في بيئتي التطوير والإنتاج كلتيهما</li>
-<li><strong>عالج الأخطاء بأسلوب سليم</strong> حتى لا تعطّل شيفرتك المخصصة وظائف عامل خدمة Angular</li>
+<li><strong>عالج الأخطاء بأسلوب سليم</strong> حتى لا تعطّل شيفرتك المخصصة وظائف الـ service worker في Angular</li>
 
   </ul>
   
   <h3 id="common-use-cases">
     <a href="#common-use-cases" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حالات الاستخدام الشائعة">حالات الاستخدام الشائعة</a>
   </h3>
-  <p>يشيع استخدام عمال الخدمة المخصصين في:</p>
+  <p>يشيع استخدام الـ service workers المخصصة في:</p>
 
   <ul class="docs-list">
     <li><strong>الإشعارات الفورية</strong>: معالجة رسائل push الواردة وعرض الإشعارات</li>
 <li><strong>المزامنة في الخلفية</strong>: مزامنة البيانات عند استعادة الاتصال بالشبكة</li>
-<li><strong>التنقل المخصص</strong>: معالجة حالات التوجيه الخاصة أو صفحات العمل دون اتصال</li>
+<li><strong>التنقل المخصص</strong>: معالجة حالات الـ routing الخاصة أو صفحات العمل دون اتصال</li>
 
   </ul>
   

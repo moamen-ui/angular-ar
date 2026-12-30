@@ -4,11 +4,11 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">الربط ثنائي الاتجاه باستخدام إشارات النموذج</h1>
+    <h1 tabindex="-1">الـ two-way binding باستخدام الـ model signals</h1>
   </div>
     </header>
-    <p>بعد أن تعلّمت <a href="tutorials/signals/5-component-communication-with-signals">تمرير البيانات إلى المكوّنات باستخدام إشارات المُدخلات</a>، لنستكشف واجهة <a href="api/core/model"><code>model()</code></a> في Angular للربط ثنائي الاتجاه (two-way binding). إشارات النموذج (model signals) مثالية لمكوّنات واجهة المستخدم مثل مربعات الاختيار أو منزلقات اختيار القيمة (sliders) أو عناصر التحكم المخصصة في النماذج، حيث يحتاج المكوّن إلى استقبال قيمة وتحديثها معًا.</p>
-<p>في هذا النشاط، ستنشئ مكوّن مربع اختيار مخصصًا يدير حالته بنفسه مع إبقاء المكوّن الأب متزامنًا.</p>
+    <p>بعد أن تعلّمت <a href="tutorials/signals/5-component-communication-with-signals">تمرير البيانات إلى الـ components باستخدام الـ input signals</a>، لنستكشف الـ API <a href="api/core/model"><code>model()</code></a> في Angular للـ two-way binding. الـ model signals مثالية للـ components الخاصة بواجهة المستخدم مثل مربعات الاختيار أو منزلقات اختيار القيمة (slider) أو الـ form controls المخصصة، حيث يحتاج الـ component إلى استقبال قيمة وتحديثها معًا.</p>
+<p>في هذا النشاط، ستنشئ component لمربع اختيار مخصص يدير حالته (state) بنفسه مع إبقاء الـ component الأب (parent) متزامنًا.</p>
 <hr />
     <ol class="docs-steps">
       
@@ -16,10 +16,10 @@
       <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="set-up-the-custom-checkbox-with-model-signal">
-    <a href="#set-up-the-custom-checkbox-with-model-signal" class="docs-anchor" tabindex="-1" aria-label="رابط إلى جهّز مربع الاختيار المخصص بإشارة نموذج">جهّز مربع الاختيار المخصص بإشارة نموذج</a>
+    <a href="#set-up-the-custom-checkbox-with-model-signal" class="docs-anchor" tabindex="-1" aria-label="رابط إلى جهّز مربع الاختيار المخصص بـ model signal">جهّز مربع الاختيار المخصص بـ model signal</a>
   </h3>
   
-      <p>أنشئ في المكوّن <code>custom-checkbox</code> إشارة نموذج تستطيع استقبال قيمة المكوّن الأب وتحديثها.</p>
+      <p>أنشئ في الـ component <code>custom-checkbox</code> model signal يستطيع استقبال قيمة الـ component الأب وتحديثها.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Add imports for model signals</span></span>
@@ -30,7 +30,7 @@
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// <a href="api/core/Optional">Optional</a> input for label</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">label </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> input</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
-  </div><p>على عكس إشارات <a href="api/core/input"><code>input()</code></a> التي تكون للقراءة فقط، يمكن قراءة إشارات <a href="api/core/model"><code>model()</code></a> والكتابة فيها.</p>
+  </div><p>على عكس الـ signals <a href="api/core/input"><code>input()</code></a> التي تكون للقراءة فقط، يمكن قراءة الـ signals <a href="api/core/model"><code>model()</code></a> والكتابة فيها.</p>
 
     </li>
     
@@ -38,10 +38,10 @@
       <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="create-the-checkbox-template">
-    <a href="#create-the-checkbox-template" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنشئ قالب مربع الاختيار">أنشئ قالب مربع الاختيار</a>
+    <a href="#create-the-checkbox-template" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنشئ الـ template لمربع الاختيار">أنشئ الـ template لمربع الاختيار</a>
   </h3>
   
-      <p>ابنِ قالب مربع الاختيار بحيث يستجيب للنقرات ويحدّث نموذجه الخاص.</p>
+      <p>ابنِ الـ template لمربع الاختيار بحيث يستجيب للنقرات ويحدّث الـ model الخاص به.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"custom-checkbox"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -49,7 +49,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">span</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"checkmark"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">span</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {{ label() }}</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>يقرأ المكوّن من إشارة النموذج الخاصة به، ولديه دالة لتحديثها.</p>
+  </div><p>يقرأ الـ component من الـ model signal الخاص به، ولديه دالة لتحديثه.</p>
 
     </li>
     
@@ -60,14 +60,14 @@
     <a href="#add-the-toggle-method" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أضف دالة التبديل">أضف دالة التبديل</a>
   </h3>
   
-      <p>نفّذ دالة التبديل التي تحدّث إشارة النموذج عند النقر على مربع الاختيار.</p>
+      <p>نفّذ دالة التبديل التي تحدّث الـ model signal عند النقر على مربع الاختيار.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toggle</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // This updates BOTH the component's state AND the parent's model!</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.checked.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">set</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">checked</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">());</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>عندما يستدعي المكوّن الابن <code>this.checked.set()</code>، ينتقل التغيير تلقائيًا إلى المكوّن الأب. وهذا هو الفرق الجوهري عن إشارات <a href="api/core/input"><code>input()</code></a>.</p>
+  </div><p>عندما يستدعي الـ component الابن (child) <code>this.checked.set()</code>، ينتقل التغيير تلقائيًا إلى الـ component الأب. وهذا هو الفرق الجوهري عن الـ signals <a href="api/core/input"><code>input()</code></a>.</p>
 
     </li>
     
@@ -75,10 +75,10 @@
       <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="set-up-two-way-binding-in-the-parent">
-    <a href="#set-up-two-way-binding-in-the-parent" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أعدّ الربط ثنائي الاتجاه في المكوّن الأب">أعدّ الربط ثنائي الاتجاه في المكوّن الأب</a>
+    <a href="#set-up-two-way-binding-in-the-parent" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أعدّ الـ two-way binding في الـ component الأب">أعدّ الـ two-way binding في الـ component الأب</a>
   </h3>
   
-      <p>أولًا، أزل التعليق عن خصائص إشارات النموذج ودوالّها في <code>app.ts</code>:</p>
+      <p>أولًا، أزل التعليق عن خصائص (property) الـ model signals ودوالّها في <code>app.ts</code>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Parent signal models</span></span>
@@ -94,8 +94,8 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.agreedToTerms.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">set</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.enableNotifications.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">set</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>ثم حدّث القالب:</p>
-<p>الجزء 1. <strong>أزل التعليق عن مربعات الاختيار وأضف الربط ثنائي الاتجاه:</strong></p>
+  </div><p>ثم حدّث الـ template:</p>
+<p>الجزء 1. <strong>أزل التعليق عن مربعات الاختيار وأضف الـ two-way binding:</strong></p>
 
   <ul class="docs-list">
     <li>استبدل <code>___ADD_TWO_WAY_BINDING___</code> بـ <code>[(checked)]=&quot;agreedToTerms&quot;</code> في مربع الاختيار الأول</li>
@@ -116,12 +116,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@else</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  No</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>الجزء 3. <strong>أضف معالجات النقر إلى الأزرار:</strong></p>
+  </div><p>الجزء 3. <strong>أضف معالجات النقر (click handler) إلى الأزرار:</strong></p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (click)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"toggleTermsFromParent()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Toggle Terms from Parent&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (click)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"resetAll()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Reset All&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>تنشئ صياغة <code>[(checked)]</code> ربطًا ثنائي الاتجاه: تتدفق البيانات إلى الأسفل نحو المكوّن، وتعود التغييرات إلى الأعلى نحو المكوّن الأب عبر إطلاق حدث يشير إلى الإشارة نفسها، وهو <em>لا</em> يستدعي دالة قراءة الإشارة مباشرة.</p>
+  </div><p>تنشئ الصياغة (syntax) <code>[(checked)]</code> two-way binding: تتدفق البيانات إلى الأسفل نحو الـ component، وتعود التغييرات إلى الأعلى نحو الـ component الأب عبر إطلاق حدث (event) يشير إلى الـ signal نفسه، وهو <em>لا</em> يستدعي الـ getter الخاص بالـ signal مباشرة.</p>
 
     </li>
     
@@ -129,36 +129,36 @@
       <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="test-the-two-way-binding">
-    <a href="#test-the-two-way-binding" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اختبر الربط ثنائي الاتجاه">اختبر الربط ثنائي الاتجاه</a>
+    <a href="#test-the-two-way-binding" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اختبر الـ two-way binding">اختبر الـ two-way binding</a>
   </h3>
   
-      <p>تفاعل مع تطبيقك لترى الربط ثنائي الاتجاه أثناء عمله:</p>
+      <p>تفاعل مع تطبيقك لترى الـ two-way binding أثناء عمله:</p>
 
     <ol class="docs-ordered-list">
-      <li><strong>انقر مربعات الاختيار</strong> - يحدّث المكوّن حالته الخاصة ويُعلم المكوّن الأب</li>
-<li><strong>انقر "Toggle Terms from Parent"</strong> - تنتقل تحديثات المكوّن الأب إلى الأسفل نحو المكوّن</li>
-<li><strong>انقر "Reset All"</strong> - يعيد المكوّن الأب ضبط النموذجين، وتتحدّث المكوّنات تلقائيًا</li>
+      <li><strong>انقر مربعات الاختيار</strong> - يحدّث الـ component حالته الخاصة ويُعلم الـ component الأب</li>
+<li><strong>انقر "Toggle Terms from Parent"</strong> - تنتقل تحديثات الـ component الأب إلى الأسفل نحو الـ component</li>
+<li><strong>انقر "Reset All"</strong> - يعيد الـ component الأب ضبط كلا الـ models، وتتحدّث الـ components تلقائيًا</li>
 
     </ol>
-    <p>يستطيع كل من المكوّن الأب والابن تحديث الحالة المشتركة، ويبقى كلاهما متزامنًا تلقائيًا!</p>
+    <p>يستطيع كل من الـ component الأب والابن تحديث الحالة المشتركة، ويبقى كلاهما متزامنًا تلقائيًا!</p>
 
     </li>
     
     </ol>
-    <p>رائع! لقد تعلّمت كيف تتيح إشارات النموذج الربط ثنائي الاتجاه:</p>
+    <p>رائع! لقد تعلّمت كيف تتيح الـ model signals الـ two-way binding:</p>
 
   <ul class="docs-list">
-    <li><strong>إشارات النموذج</strong> - استخدم <a href="api/core/model"><code>model()</code></a> و<a href="api/core/model"><code>model.required()</code></a> للقيم التي يمكن قراءتها والكتابة فيها</li>
-<li><strong>الربط ثنائي الاتجاه</strong> - استخدم صياغة <code>[(property)]</code> لربط إشارات المكوّن الأب بنماذج المكوّن الابن</li>
-<li><strong>مثالية لمكوّنات واجهة المستخدم</strong> - مربعات الاختيار وعناصر تحكم النماذج والأدوات المصغرة التي تحتاج إلى إدارة حالتها الخاصة</li>
-<li><strong>مزامنة تلقائية</strong> - يبقى المكوّنان الأب والابن متزامنين دون معالجة يدوية للأحداث</li>
+    <li><strong>الـ model signals</strong> - استخدم <a href="api/core/model"><code>model()</code></a> و<a href="api/core/model"><code>model.required()</code></a> للقيم التي يمكن قراءتها والكتابة فيها</li>
+<li><strong>الـ two-way binding</strong> - استخدم صياغة <code>[(property)]</code> لربط الـ signals في الـ component الأب بالـ models في الـ component الابن</li>
+<li><strong>مثالية للـ components الخاصة بواجهة المستخدم</strong> - مربعات الاختيار والـ form controls والأدوات المصغرة التي تحتاج إلى إدارة حالتها الخاصة</li>
+<li><strong>مزامنة تلقائية</strong> - يبقى الـ component الأب والـ component الابن متزامنين دون معالجة يدوية للأحداث</li>
 
   </ul>
   <p><strong>متى تستخدم <a href="api/core/model"><code>model()</code></a> بدلًا من <a href="api/core/input"><code>input()</code></a>:</strong></p>
 
   <ul class="docs-list">
     <li>استخدم <a href="api/core/input"><code>input()</code></a> للبيانات التي تتدفق إلى الأسفل فقط (بيانات العرض، الإعدادات)</li>
-<li>استخدم <a href="api/core/model"><code>model()</code></a> لمكوّنات واجهة المستخدم التي تحتاج إلى تحديث قيمتها الخاصة (عناصر تحكم النماذج، أزرار التبديل)</li>
+<li>استخدم <a href="api/core/model"><code>model()</code></a> للـ components الخاصة بواجهة المستخدم التي تحتاج إلى تحديث قيمتها الخاصة (الـ form controls، أزرار التبديل)</li>
 
   </ul>
-  <p>في الدرس التالي، ستتعرّف على <a href="tutorials/signals/7-using-signals-with-services">استخدام الإشارات مع الخدمات</a>!</p>
+  <p>في الدرس التالي، ستتعرّف على <a href="tutorials/signals/7-using-signals-with-services">استخدام الـ signals مع الـ services</a>!</p>

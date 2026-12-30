@@ -4,27 +4,27 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">تعريف مزوّدات التبعيات</h1>
+    <h1 tabindex="-1">تعريف الـ providers الخاصة بالـ dependencies</h1>
   </div>
     </header>
-    <p>يوفر Angular طريقتين لإتاحة الخدمات (services) للحقن:</p>
+    <p>يوفر Angular طريقتين لإتاحة الـ services للحقن:</p>
 
     <ol class="docs-ordered-list">
-      <li><strong>التوفير التلقائي</strong> - باستخدام <code>providedIn</code> في المزخرِف (decorator) <a href="api/core/Injectable"><code>@Injectable</code></a>، أو المزخرِف <a href="guide/di/creating-and-using-services#using-the-service-vs-injectable-decorator"><code>@Service</code></a>، أو بتمرير دالة مصنع (factory) في إعدادات <a href="api/core/InjectionToken"><code>InjectionToken</code></a></li>
-<li><strong>التوفير اليدوي</strong> - باستخدام مصفوفة <code>providers</code> في المكوّنات (components) أو الموجّهات (directives) أو المسارات (routes) أو إعدادات التطبيق</li>
+      <li><strong>التوفير التلقائي</strong> - باستخدام <code>providedIn</code> في الـ decorator <a href="api/core/Injectable"><code>@Injectable</code></a>، أو الـ decorator <a href="guide/di/creating-and-using-services#using-the-service-vs-injectable-decorator"><code>@Service</code></a>، أو بتمرير factory في إعدادات <a href="api/core/InjectionToken"><code>InjectionToken</code></a></li>
+<li><strong>التوفير اليدوي</strong> - باستخدام مصفوفة <code>providers</code> في الـ components أو الـ directives أو الـ routes أو إعدادات التطبيق</li>
 
     </ol>
-    <p>تعلمت في <a href="guide/di/creating-and-using-services">الدليل السابق</a> كيفية إنشاء الخدمات باستخدام <code>providedIn: &#39;root&#39;</code>، وهو ما يغطي معظم حالات الاستخدام الشائعة. ويستكشف هذا الدليل أنماطًا إضافية لإعداد المزوّدات (providers) تلقائيًا ويدويًا.</p>
+    <p>تعلمت في <a href="guide/di/creating-and-using-services">الدليل السابق</a> كيفية إنشاء الـ services باستخدام <code>providedIn: &#39;root&#39;</code>، وهو ما يغطي معظم حالات الاستخدام الشائعة. ويستكشف هذا الدليل أنماطًا إضافية لإعداد الـ providers تلقائيًا ويدويًا.</p>
 
   <h2 id="automatic-provision-for-non-class-dependencies">
-    <a href="#automatic-provision-for-non-class-dependencies" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التوفير التلقائي للتبعيات التي ليست أصنافًا">التوفير التلقائي للتبعيات التي ليست أصنافًا</a>
+    <a href="#automatic-provision-for-non-class-dependencies" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التوفير التلقائي للـ dependencies التي ليست أصنافًا">التوفير التلقائي للـ dependencies التي ليست أصنافًا</a>
   </h2>
-  <p>مع أن المزخرِف <a href="api/core/Injectable"><code>@Injectable</code></a> مع <code>providedIn: &#39;root&#39;</code> يعمل بشكل ممتاز للخدمات (الأصناف)، قد تحتاج إلى توفير أنواع أخرى من القيم على المستوى العام، مثل كائنات الإعدادات أو الدوال أو القيم الأولية. يوفر Angular لهذا الغرض <a href="api/core/InjectionToken"><code>InjectionToken</code></a>.</p>
+  <p>مع أن الـ decorator <a href="api/core/Injectable"><code>@Injectable</code></a> مع <code>providedIn: &#39;root&#39;</code> يعمل بشكل ممتاز للـ services (الأصناف)، قد تحتاج إلى توفير أنواع (type) أخرى من القيم على المستوى العام، مثل كائنات (object) الإعدادات أو الدوال (function) أو القيم الأولية. يوفر Angular لهذا الغرض <a href="api/core/InjectionToken"><code>InjectionToken</code></a>.</p>
 
   <h3 id="what-is-an-injectiontoken">
     <a href="#what-is-an-injectiontoken" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ما هو InjectionToken؟">ما هو InjectionToken؟</a>
   </h3>
-  <p><a href="api/core/InjectionToken"><code>InjectionToken</code></a> هو كائن يستخدمه نظام حقن التبعيات (dependency injection) في Angular لتعريف القيم المراد حقنها تعريفًا فريدًا. اعتبره مفتاحًا خاصًا يتيح لك تخزين أي نوع من القيم واسترجاعه في نظام حقن التبعيات في Angular:</p>
+  <p>يُعد <a href="api/core/InjectionToken"><code>InjectionToken</code></a> كائنًا (object) يستخدمه نظام الـ dependency injection في Angular لتعريف القيم المراد حقنها تعريفًا فريدًا. اعتبره مفتاحًا خاصًا يتيح لك تخزين أي نوع (type) من القيم واسترجاعه في نظام الـ dependency injection في Angular:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/InjectionToken">InjectionToken</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -43,7 +43,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> CONFIG_TOKEN</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/InjectionToken">InjectionToken</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Config</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'app.config'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> المعامل النصي (مثل <code>&#39;api.url&#39;</code>) مجرد وصف لأغراض تصحيح الأخطاء، إذ يتعرف Angular على الرموز (tokens) من خلال مرجع الكائن، لا من خلال هذا النص.</p>
+        <p><strong>ملاحظة:</strong> معامل (parameter) السلسلة النصية (string)، مثل <code>&#39;api.url&#39;</code>، مجرد وصف لأغراض تصحيح الأخطاء، إذ يتعرف Angular على الـ tokens من خلال مرجع الكائن، لا من خلال هذه السلسلة النصية.</p>
       </div>
       
   <h3 id="injectiontoken-with-providedin-root">
@@ -83,9 +83,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h3 id="when-to-use-injectiontoken-with-factory-functions">
-    <a href="#when-to-use-injectiontoken-with-factory-functions" class="docs-anchor" tabindex="-1" aria-label="رابط إلى متى تستخدم InjectionToken مع دوال المصنع">متى تستخدم InjectionToken مع دوال المصنع</a>
+    <a href="#when-to-use-injectiontoken-with-factory-functions" class="docs-anchor" tabindex="-1" aria-label="رابط إلى متى تستخدم InjectionToken مع دوال الـ factory">متى تستخدم InjectionToken مع دوال الـ factory</a>
   </h3>
-  <p>يُعد InjectionToken مع دوال المصنع مثاليًا عندما لا يمكنك استخدام صنف لكنك تحتاج إلى توفير التبعيات على المستوى العام:</p>
+  <p>يُعد InjectionToken مع دوال (function) الـ factory مثاليًا عندما لا يمكنك استخدام صنف (class) لكنك تحتاج إلى توفير الـ dependencies على المستوى العام:</p>
 <div class="docs-code" header="/app/logger.token.ts">
     <div class="docs-code-header"><h3>/app/logger.token.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/InjectionToken">InjectionToken</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -141,28 +141,28 @@
   </div><p>يقدم هذا النهج عدة مزايا:</p>
 
   <ul class="docs-list">
-    <li><strong>لا حاجة إلى إعداد مزوّد يدويًا</strong> - يعمل تمامًا مثل <code>providedIn: &#39;root&#39;</code> للخدمات</li>
-<li><strong>قابل لإزالة الشيفرة غير المستخدمة (tree shaking)</strong> - لا يُضمَّن إلا إذا استُخدم فعلًا</li>
-<li><strong>آمن الأنواع</strong> - دعم كامل من TypeScript للقيم التي ليست أصنافًا</li>
-<li><strong>يمكنه حقن تبعيات أخرى</strong> - يمكن لدوال المصنع استخدام <code>inject()</code> للوصول إلى خدمات أخرى</li>
+    <li><strong>لا حاجة إلى إعداد provider يدويًا</strong> - يعمل تمامًا مثل <code>providedIn: &#39;root&#39;</code> للـ services</li>
+<li><strong>قابل للإزالة بواسطة tree shaking</strong> - لا يُضمَّن إلا إذا استُخدم فعلًا</li>
+<li><strong>آمن الأنواع (type-safe)</strong> - دعم كامل من TypeScript للقيم التي ليست أصنافًا</li>
+<li><strong>يمكنه حقن dependencies أخرى</strong> - يمكن لدوال الـ factory استخدام <code>inject()</code> للوصول إلى services أخرى</li>
 
   </ul>
   
   <h2 id="understanding-manual-provider-configuration">
-    <a href="#understanding-manual-provider-configuration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى فهم الإعداد اليدوي للمزوّدات">فهم الإعداد اليدوي للمزوّدات</a>
+    <a href="#understanding-manual-provider-configuration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى فهم الإعداد اليدوي للـ providers">فهم الإعداد اليدوي للـ providers</a>
   </h2>
-  <p>عندما تحتاج إلى تحكم أكبر مما يوفره <code>providedIn: &#39;root&#39;</code>، يمكنك إعداد المزوّدات يدويًا. يفيد الإعداد اليدوي عبر مصفوفة <code>providers</code> في الحالات التالية:</p>
+  <p>عندما تحتاج إلى تحكم أكبر مما يوفره <code>providedIn: &#39;root&#39;</code>، يمكنك إعداد الـ providers يدويًا. يفيد الإعداد اليدوي عبر مصفوفة <code>providers</code> في الحالات التالية:</p>
 
     <ol class="docs-ordered-list">
-      <li><strong>الخدمة لا تحتوي على <code>providedIn</code></strong> - الخدمات التي لا تُوفَّر تلقائيًا يجب توفيرها يدويًا</li>
-<li><strong>تريد نسخة جديدة</strong> - لإنشاء نسخة (instance) منفصلة على مستوى المكوّن أو الموجّه بدلًا من استخدام النسخة المشتركة</li>
-<li><strong>تحتاج إلى إعداد في وقت التشغيل</strong> - عندما يعتمد سلوك الخدمة على قيم وقت التشغيل</li>
-<li><strong>توفّر قيمًا ليست أصنافًا</strong> - كائنات إعدادات أو دوال أو قيم أولية</li>
+      <li><strong>الـ service لا يحتوي على <code>providedIn</code></strong> - الـ services التي لا تُوفَّر تلقائيًا يجب توفيرها يدويًا</li>
+<li><strong>تريد نسخة جديدة</strong> - لإنشاء نسخة منفصلة على مستوى الـ component أو الـ directive بدلًا من استخدام النسخة المشتركة</li>
+<li><strong>تحتاج إلى إعداد في وقت التشغيل (runtime)</strong> - عندما يعتمد سلوك الـ service على قيم وقت التشغيل</li>
+<li><strong>توفّر قيمًا ليست أصنافًا (class)</strong> - كائنات (object) إعدادات أو دوال (function) أو قيم أولية</li>
 
     </ol>
     
   <h3 id="example-service-without-providedin">
-    <a href="#example-service-without-providedin" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مثال: خدمة بلا providedIn">مثال: خدمة بلا <code>providedIn</code></a>
+    <a href="#example-service-without-providedin" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مثال: service بلا providedIn">مثال: service بلا <code>providedIn</code></a>
   </h3>
   <div class="docs-code">
     
@@ -190,9 +190,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h3 id="example-creating-component-specific-instances">
-    <a href="#example-creating-component-specific-instances" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مثال: إنشاء نسخ خاصة بالمكوّن">مثال: إنشاء نسخ خاصة بالمكوّن</a>
+    <a href="#example-creating-component-specific-instances" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مثال: إنشاء نسخ خاصة بالـ component">مثال: إنشاء نسخ خاصة بالـ component</a>
   </h3>
-  <p>يمكن تجاوز الخدمات التي تحمل <code>providedIn: &#39;root&#39;</code> على مستوى المكوّن. وهذا يربط نسخة الخدمة بعمر المكوّن. ونتيجة لذلك، عندما يُدمَّر المكوّن تُدمَّر الخدمة الموفَّرة أيضًا.</p>
+  <p>يمكن تجاوز الـ services التي تحمل <code>providedIn: &#39;root&#39;</code> على مستوى الـ component. وهذا يربط نسخة الـ service بعمر الـ component. ونتيجة لذلك، عندما يُدمَّر الـ component يُدمَّر الـ service الموفَّر أيضًا.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Injectable">Injectable</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -214,18 +214,18 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h2 id="injector-hierarchy-in-angular">
-    <a href="#injector-hierarchy-in-angular" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التسلسل الهرمي للحاقنات في Angular">التسلسل الهرمي للحاقنات في Angular</a>
+    <a href="#injector-hierarchy-in-angular" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التسلسل الهرمي للـ injectors في Angular">التسلسل الهرمي للـ injectors في Angular</a>
   </h2>
-  <p>نظام حقن التبعيات في Angular هرمي. فعندما يطلب مكوّن تبعية، يبدأ Angular بحاقن (injector) ذلك المكوّن ويصعد في الشجرة حتى يجد مزوّدًا لتلك التبعية. يمكن أن يكون لكل مكوّن في شجرة تطبيقك حاقنه الخاص، وتشكل هذه الحاقنات تسلسلًا هرميًا يعكس شجرة المكوّنات.</p>
+  <p>نظام الـ dependency injection في Angular هرمي. فعندما يطلب component dependency، يبدأ Angular بالـ injector الخاص بذلك الـ component ويصعد في الشجرة (tree) حتى يجد provider لتلك الـ dependency. يمكن أن يكون لكل component في شجرة تطبيقك injector خاص به، وتشكل هذه الـ injectors تسلسلًا هرميًا يعكس شجرة الـ components.</p>
 <p>يتيح هذا التسلسل الهرمي:</p>
 
   <ul class="docs-list">
-    <li><strong>نسخًا محدودة النطاق</strong>: يمكن أن تمتلك أجزاء مختلفة من تطبيقك نسخًا مختلفة من الخدمة نفسها</li>
-<li><strong>سلوك التجاوز</strong>: يمكن للمكوّنات الأبناء تجاوز مزوّدات المكوّنات الآباء</li>
-<li><strong>كفاءة الذاكرة</strong>: لا تُنشأ الخدمات إلا حيث تُحتاج</li>
+    <li><strong>نسخًا محدودة النطاق</strong>: يمكن أن تمتلك أجزاء مختلفة من تطبيقك نسخًا مختلفة من الـ service نفسه</li>
+<li><strong>سلوك التجاوز</strong>: يمكن للـ components الأبناء (child) تجاوز الـ providers الخاصة بالـ components الآباء (parent)</li>
+<li><strong>كفاءة الذاكرة</strong>: لا تُنشأ الـ services إلا حيث تُحتاج</li>
 
   </ul>
-  <p>في Angular، يمكن لأي عنصر يحمل مكوّنًا أو موجّهًا أن يوفر القيم لجميع العناصر المتفرعة منه.</p>
+  <p>في Angular، يمكن لأي عنصر (element) يحمل component أو directive أن يوفر القيم لجميع العناصر المتفرعة منه.</p>
 <svg xmlns="http://www.w3.org/2000/svg" id="mermaid-generated-diagram" class="mermaid mermaid-flowchart" viewBox="0 0 506 363" width="100%" role="img" aria-roledescription="flowchart" data-mermaid-version="13.0.0" style="max-width:506px;--_ff:var(--mermaid-fontFamily,Arimo, Arial, &quot;Liberation Sans&quot;, Helvetica, sans-serif);--_fs:var(--mermaid-fontSize,16px);--_mb:var(--mermaid-mainBkg,var(--_p));--_p:var(--mermaid-primaryColor,#fff4dd);--_nb:var(--mermaid-nodeBorder,var(--_pb));--_pb:var(--mermaid-primaryBorderColor,color-mix(in srgb,var(--_p) 85%,black));--_nt:var(--mermaid-nodeTextColor,color(from color(from var(--_mb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.231668)*1e9,1) 0 0 / 1) srgb calc(0.956863 + -0.756863*r) calc(0.956863 + -0.756863*r) calc(0.956863 + -0.756863*r)));--_sw:var(--mermaid-strokeWidth,1px);--_l:var(--mermaid-lineColor,color(from var(--_bg) srgb calc(1 - r) calc(1 - g) calc(1 - b) / alpha));--_bg:var(--mermaid-background,#f4f4f4);--_ah:var(--mermaid-arrowheadColor,var(--_l));--_cb:var(--mermaid-clusterBkg,var(--_t));--_t:var(--mermaid-tertiaryColor,hsl(from hsl(from var(--_p) calc(h + 180) s l / alpha) h s clamp(0, l + 5, 100) / alpha));--_cs:var(--mermaid-clusterBorder,var(--_tb));--_tb:var(--mermaid-tertiaryBorderColor,color-mix(in srgb,var(--_t) 85%,black));--_cw:var(--mermaid-clusterStrokeWidth,1px);--_tc:var(--mermaid-titleColor,color(from color(from var(--_cb) srgb-linear clamp(0,((0.2126*r + 0.7152*g + 0.0722*b) - 0.231668)*1e9,1) 0 0 / 1) srgb calc(0.956863 + -0.756863*r) calc(0.956863 + -0.756863*r) calc(0.956863 + -0.756863*r)))" font-family="var(--_ff)" font-size="var(--_fs)"><g class="clusters"><g class="cluster" data-id="platform" data-ast="s:platform"><rect x="8" y="8" width="490" height="347" fill="var(--_cb)" stroke="var(--_cs)" stroke-width="var(--_cw)"/><text class="cluster-label" fill="var(--_tc)" x="253" y="30" text-anchor="middle">platform</text></g><g class="cluster" data-id="root" data-ast="s:root"><rect x="28" y="41" width="450" height="294" fill="var(--_cb)" stroke="var(--_cs)" stroke-width="var(--_cw)"/><text class="cluster-label" fill="var(--_tc)" x="253" y="63" text-anchor="middle">root</text></g></g><g class="edgePaths" fill="none" stroke="var(--_l)" stroke-width="var(--_sw)" stroke-linecap="round"><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_B_0" data-ast="e:A&gt;B"><path d="M215,121L215,141A5,5 0 0,1 210,146L143,146A5,5 0 0,0 138,151L138,164" fill="none"/><path class="marker" d="M138,171L134,163L142,163Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_A_C_0" data-ast="e:A&gt;C"><path d="M291,121L291,141A5,5 0 0,0 296,146L363,146A5,5 0 0,1 368,151L368,164" fill="none"/><path class="marker" d="M368,171L364,163L372,163Z" fill="var(--_ah)" stroke="none"/></g><g class="edge flowchart-link edge-thickness-normal edge-pattern-solid" data-id="L_C_D_0" data-ast="e:C&gt;D"><path d="M368,218L368,261" fill="none"/><path class="marker" d="M368,268L364,260L372,260Z" fill="var(--_ah)" stroke="none"/></g></g><g class="edgeLabels"/><g class="nodes" fill="var(--_nt)"><g class="node default" data-id="A" data-ast="n:A" transform="translate(253,97.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">SocialApp</text></g><g class="node default" data-id="B" data-ast="n:B" transform="translate(138,194.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">UserProfile</text></g><g class="node default" data-id="C" data-ast="n:C" transform="translate(368,194.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">FriendList</text></g><g class="node default" data-id="D" data-ast="n:D" transform="translate(368,291.5)"><rect x="-90" y="-23.5" width="180" height="47" fill="var(--_mb)" stroke="var(--_nb)" stroke-width="var(--_sw)"/><text x="0" y="5.5" text-anchor="middle">FriendEntry</text></g></g></svg><p>في المثال أعلاه:</p>
 
     <ol class="docs-ordered-list">
@@ -235,16 +235,16 @@
     </ol>
     
   <h2 id="declaring-a-provider">
-    <a href="#declaring-a-provider" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التصريح عن مزوّد">التصريح عن مزوّد</a>
+    <a href="#declaring-a-provider" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التصريح عن provider">التصريح عن provider</a>
   </h2>
-  <p>تخيل نظام حقن التبعيات في Angular على أنه جدول تجزئة (hash map) أو قاموس. كل كائن إعداد مزوّد يعرّف زوجًا من مفتاح وقيمة:</p>
+  <p>تخيل نظام الـ dependency injection في Angular على أنه جدول تجزئة (hash map) أو قاموس. كل كائن (object) إعداد provider يعرّف زوجًا من مفتاح وقيمة:</p>
 
   <ul class="docs-list">
-    <li><strong>المفتاح (معرّف المزوّد)</strong>: المعرّف الفريد الذي تستخدمه لطلب التبعية</li>
-<li><strong>القيمة</strong>: ما ينبغي لـ Angular إرجاعه عند طلب ذلك الرمز</li>
+    <li><strong>المفتاح (معرّف الـ provider)</strong>: المعرّف الفريد الذي تستخدمه لطلب (request) الـ dependency</li>
+<li><strong>القيمة</strong>: ما ينبغي لـ Angular إرجاعه عند طلب ذلك الـ token</li>
 
   </ul>
-  <p>عند توفير التبعيات يدويًا، ترى عادةً هذه الصياغة المختصرة:</p>
+  <p>عند توفير الـ dependencies يدويًا، ترى عادةً هذه الصياغة (syntax) المختصرة:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -255,7 +255,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [LocalService], </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// <a href="api/core/Service">Service</a> without providedIn</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Example</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
-  </div><p>وهي في الحقيقة اختصار لإعداد مزوّد أكثر تفصيلًا:</p>
+  </div><p>وهي في الحقيقة اختصار لإعداد provider أكثر تفصيلًا:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -269,18 +269,18 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h3 id="provider-configuration-object">
-    <a href="#provider-configuration-object" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كائن إعداد المزوّد">كائن إعداد المزوّد</a>
+    <a href="#provider-configuration-object" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كائن إعداد الـ provider">كائن إعداد الـ provider</a>
   </h3>
-  <p>يتكون كل كائن إعداد مزوّد من جزأين أساسيين:</p>
+  <p>يتكون كل كائن (object) إعداد provider من جزأين أساسيين:</p>
 
     <ol class="docs-ordered-list">
-      <li><strong>معرّف المزوّد</strong>: المفتاح الفريد الذي يستخدمه Angular للحصول على التبعية (يُضبط عبر الخاصية <code>provide</code>)</li>
-<li><strong>القيمة</strong>: التبعية الفعلية التي تريد من Angular جلبها، وتُضبط بمفاتيح مختلفة بحسب النوع المطلوب:
+      <li><strong>معرّف الـ provider</strong>: المفتاح الفريد الذي يستخدمه Angular للحصول على الـ dependency (يُضبط عبر الخاصية <code>provide</code>)</li>
+<li><strong>القيمة</strong>: الـ dependency الفعلي الذي تريد من Angular جلبه، ويُضبط بمفاتيح مختلفة بحسب النوع (type) المطلوب:
   <ul class="docs-list">
-    <li><code>useClass</code> - توفر صنف JavaScript</li>
+    <li><code>useClass</code> - توفر صنف (class) JavaScript</li>
 <li><code>useValue</code> - توفر قيمة ثابتة</li>
-<li><code>useFactory</code> - توفر دالة مصنع تُرجع القيمة</li>
-<li><code>useExisting</code> - توفر اسمًا بديلًا لمزوّد موجود</li>
+<li><code>useFactory</code> - توفر دالة (function) factory تُرجع القيمة</li>
+<li><code>useExisting</code> - توفر اسمًا بديلًا لـ provider موجود</li>
 
   </ul>
   </li>
@@ -288,20 +288,20 @@
     </ol>
     
   <h3 id="provider-identifiers">
-    <a href="#provider-identifiers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى معرّفات المزوّدات">معرّفات المزوّدات</a>
+    <a href="#provider-identifiers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى معرّفات الـ providers">معرّفات الـ providers</a>
   </h3>
-  <p>تتيح معرّفات المزوّدات لنظام حقن التبعيات (DI) في Angular استرجاع تبعية عبر معرّف فريد. ويمكنك إنشاء معرّفات المزوّدات بطريقتين:</p>
+  <p>تتيح معرّفات الـ providers لنظام الـ dependency injection (DI) في Angular استرجاع dependency عبر معرّف فريد. ويمكنك إنشاء معرّفات الـ providers بطريقتين:</p>
 
     <ol class="docs-ordered-list">
-      <li><a href="#class-names">أسماء الأصناف</a></li>
-<li><a href="#injection-tokens">رموز الحقن</a></li>
+      <li><a href="#class-names">أسماء الأصناف (class)</a></li>
+<li><a href="#injection-tokens">الـ injection tokens</a></li>
 
     </ol>
     
   <h4 id="class-names">
     <a href="#class-names" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أسماء الأصناف">أسماء الأصناف</a>
   </h4>
-  <p>تستخدم أسماء الأصناف الصنف المستورد مباشرةً بوصفه المعرّف:</p>
+  <p>تستخدم أسماء الأصناف الصنف (class) المستورد مباشرةً بوصفه المعرّف:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -317,9 +317,9 @@
   </div><p>يعمل الصنف بوصفه المعرّف والتنفيذ معًا، ولهذا يوفر Angular الصياغة المختصرة <code>providers: [LocalService]</code>.</p>
 
   <h4 id="injection-tokens">
-    <a href="#injection-tokens" class="docs-anchor" tabindex="-1" aria-label="رابط إلى رموز الحقن">رموز الحقن</a>
+    <a href="#injection-tokens" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ injection tokens">الـ injection tokens</a>
   </h4>
-  <p>يوفر Angular صنف <a href="api/core/InjectionToken"><code>InjectionToken</code></a> المدمج الذي ينشئ مرجع كائن فريدًا للقيم القابلة للحقن، أو عندما تريد توفير تنفيذات متعددة للواجهة (interface) نفسها.</p>
+  <p>يوفر Angular صنف <a href="api/core/InjectionToken"><code>InjectionToken</code></a> المدمج الذي ينشئ مرجع كائن (object) فريدًا للقيم القابلة للحقن، أو عندما تريد توفير تنفيذات متعددة للواجهة (interface) نفسها.</p>
 <div class="docs-code" header="/app/tokens.ts">
     <div class="docs-code-header"><h3>/app/tokens.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/InjectionToken">InjectionToken</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -328,9 +328,9 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> DATA_SERVICE_TOKEN</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/InjectionToken">InjectionToken</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">DataService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'DataService'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> النص <code>&#39;DataService&#39;</code> وصف يُستخدم فقط لأغراض تصحيح الأخطاء. يتعرف Angular على الرمز من خلال مرجع الكائن، لا من خلال هذا النص.</p>
+        <p><strong>ملاحظة:</strong> السلسلة النصية <code>&#39;DataService&#39;</code> وصف يُستخدم فقط لأغراض تصحيح الأخطاء. يتعرف Angular على الـ token من خلال مرجع الكائن، لا من خلال هذه السلسلة النصية.</p>
       </div>
-      <p>استخدم الرمز في إعداد المزوّد:</p>
+      <p>استخدم الـ token في إعداد الـ provider:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -348,7 +348,7 @@
   <h4 id="can-typescript-interfaces-be-identifiers-for-injection">
     <a href="#can-typescript-interfaces-be-identifiers-for-injection" class="docs-anchor" tabindex="-1" aria-label="رابط إلى هل يمكن أن تكون واجهات TypeScript معرّفات للحقن؟">هل يمكن أن تكون واجهات TypeScript معرّفات للحقن؟</a>
   </h4>
-  <p>لا يمكن استخدام واجهات TypeScript للحقن لأنها لا توجد وقت التشغيل:</p>
+  <p>لا يمكن استخدام واجهات (interface) TypeScript للحقن لأنها لا توجد وقت التشغيل (runtime):</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// ❌ This won't work!</span></span>
@@ -375,16 +375,16 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Example</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> dataService</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">DATA_SERVICE_TOKEN</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Works!</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>يوفر InjectionToken قيمة موجودة وقت التشغيل يمكن لنظام حقن التبعيات في Angular استخدامها، مع الحفاظ على أمان الأنواع عبر معامل النوع العام (generic) في TypeScript.</p>
+  </div><p>يوفر InjectionToken قيمة موجودة وقت التشغيل يمكن لنظام الـ DI في Angular استخدامها، مع الحفاظ على أمان الأنواع (type safety) عبر معامل النوع (type parameter) الـ generic في TypeScript.</p>
 
   <h3 id="provider-value-types">
-    <a href="#provider-value-types" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنواع قيم المزوّد">أنواع قيم المزوّد</a>
+    <a href="#provider-value-types" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنواع قيم الـ provider">أنواع قيم الـ provider</a>
   </h3>
   
   <h4 id="useclass">
     <a href="#useclass" class="docs-anchor" tabindex="-1" aria-label="رابط إلى useClass">useClass</a>
   </h4>
-  <p>توفر <code>useClass</code> صنف JavaScript بوصفه تبعية. وهذا هو الافتراضي عند استخدام الصياغة المختصرة:</p>
+  <p>توفر <code>useClass</code> صنف (class) JavaScript بوصفه dependency. وهذا هو الافتراضي عند استخدام الصياغة (syntax) المختصرة:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Shorthand</span></span>
@@ -454,7 +454,7 @@
   <h4 id="usevalue">
     <a href="#usevalue" class="docs-anchor" tabindex="-1" aria-label="رابط إلى useValue">useValue</a>
   </h4>
-  <p>توفر <code>useValue</code> أي نوع من بيانات JavaScript بوصفه قيمة ثابتة:</p>
+  <p>توفر <code>useValue</code> أي نوع (type) من بيانات JavaScript بوصفه قيمة ثابتة:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">providers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
@@ -464,7 +464,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> لا يمكن أن تكون أنواع TypeScript وواجهاتها قيمًا للتبعيات. فهي لا توجد إلا وقت التصريف (compile).</p>
+        <p><strong>مهم:</strong> لا يمكن أن تكون أنواع TypeScript وواجهاتها (interface) قيمًا للـ dependencies. فهي لا توجد إلا وقت التصريف (compile time).</p>
       </div>
       
   <h4 id="practical-example-application-configuration">
@@ -514,7 +514,7 @@
   <h4 id="usefactory">
     <a href="#usefactory" class="docs-anchor" tabindex="-1" aria-label="رابط إلى useFactory">useFactory</a>
   </h4>
-  <p>توفر <code>useFactory</code> دالة تولّد قيمة جديدة للحقن:</p>
+  <p>توفر <code>useFactory</code> دالة (function) تولّد قيمة جديدة للحقن:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> loggerFactory</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">config</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AppConfig</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -528,7 +528,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    deps: [</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">APP_CONFIG</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">], </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Dependencies for the factory function</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
-  </div><p>يمكنك تحديد تبعيات دالة المصنع على أنها اختيارية:</p>
+  </div><p>يمكنك تحديد الـ dependencies الخاصة بالـ factory على أنها اختيارية:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Optional">Optional</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -544,9 +544,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
   </div>
   <h4 id="practical-example-configuration-based-api-client">
-    <a href="#practical-example-configuration-based-api-client" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مثال عملي: عميل API قائم على الإعدادات">مثال عملي: عميل API قائم على الإعدادات</a>
+    <a href="#practical-example-configuration-based-api-client" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مثال عملي: عميل الـ API قائم على الإعدادات">مثال عملي: عميل الـ API قائم على الإعدادات</a>
   </h4>
-  <p>إليك مثالًا كاملًا يوضح كيفية استخدام دالة مصنع لإنشاء خدمة بإعدادات وقت التشغيل:</p>
+  <p>إليك مثالًا كاملًا يوضح كيفية استخدام factory لإنشاء service بإعدادات وقت التشغيل (runtime):</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// <a href="api/core/Service">Service</a> that needs runtime configuration</span></span>
@@ -601,7 +601,7 @@
   <h4 id="useexisting">
     <a href="#useexisting" class="docs-anchor" tabindex="-1" aria-label="رابط إلى useExisting">useExisting</a>
   </h4>
-  <p>تنشئ <code>useExisting</code> اسمًا بديلًا لمزوّد سبق تعريفه. ويُرجع الرمزان النسخة نفسها:</p>
+  <p>تنشئ <code>useExisting</code> اسمًا بديلًا لـ provider سبق تعريفه. ويُرجع كلا الـ tokens النسخة نفسها:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">providers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
@@ -614,9 +614,9 @@
       </div>
       
   <h3 id="multiple-providers">
-    <a href="#multiple-providers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المزوّدات المتعددة">المزوّدات المتعددة</a>
+    <a href="#multiple-providers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ providers المتعددة">الـ providers المتعددة</a>
   </h3>
-  <p>استخدم العلم <code>multi: true</code> عندما تساهم عدة مزوّدات بقيم في الرمز نفسه:</p>
+  <p>استخدم الخيار <code>multi: true</code> عندما تساهم عدة providers بقيم في الـ token نفسه:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> INTERCEPTOR_TOKEN</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/InjectionToken">InjectionToken</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Interceptor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[]&gt;(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'interceptors'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
@@ -626,30 +626,30 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {provide: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">INTERCEPTOR_TOKEN</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, useClass: LoggingInterceptor, multi: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">},</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {provide: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">INTERCEPTOR_TOKEN</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, useClass: RetryInterceptor, multi: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">},</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
-  </div><p>عندما تحقن <code>INTERCEPTOR_TOKEN</code>، ستحصل على مصفوفة تحتوي على نسخ المعترِضات (interceptors) الثلاثة كلها.</p>
+  </div><p>عندما تحقن <code>INTERCEPTOR_TOKEN</code>، ستحصل على مصفوفة (array) تحتوي على نسخ الـ interceptors الثلاثة كلها.</p>
 
   <h2 id="where-can-you-specify-providers">
-    <a href="#where-can-you-specify-providers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أين يمكنك تحديد المزوّدات؟">أين يمكنك تحديد المزوّدات؟</a>
+    <a href="#where-can-you-specify-providers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أين يمكنك تحديد الـ providers؟">أين يمكنك تحديد الـ providers؟</a>
   </h2>
-  <p>يقدم Angular عدة مستويات يمكنك تسجيل المزوّدات فيها، ولكل منها آثار مختلفة على النطاق ودورة الحياة والأداء:</p>
+  <p>يقدم Angular عدة مستويات يمكنك تسجيل الـ providers فيها، ولكل منها آثار مختلفة على النطاق ودورة الحياة (lifecycle) والأداء:</p>
 
   <ul class="docs-list">
-    <li><a href="#application-bootstrap"><strong>إقلاع التطبيق (bootstrap)</strong></a> - نسخ وحيدة عامة متاحة في كل مكان</li>
-<li><a href="#component-or-directive-providers"><strong>على عنصر (مكوّن أو موجّه)</strong></a> - نسخ معزولة لأشجار مكوّنات محددة</li>
-<li><a href="#route-providers"><strong>المسار</strong></a> - خدمات خاصة بالميزات للوحدات المحمَّلة كسولًا</li>
+    <li><a href="#application-bootstrap"><strong>الـ bootstrap للتطبيق</strong></a> - نسخ وحيدة عامة متاحة في كل مكان</li>
+<li><a href="#component-or-directive-providers"><strong>على عنصر (element) (component أو directive)</strong></a> - نسخ معزولة لأشجار components محددة</li>
+<li><a href="#route-providers"><strong>الـ route</strong></a> - services خاصة بالميزات للـ modules التي تُحمَّل بأسلوب lazy</li>
 
   </ul>
   
   <h3 id="application-bootstrap">
-    <a href="#application-bootstrap" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إقلاع التطبيق">إقلاع التطبيق</a>
+    <a href="#application-bootstrap" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ bootstrap للتطبيق">الـ bootstrap للتطبيق</a>
   </h3>
-  <p>استخدم مزوّدات مستوى التطبيق في <a href="api/platform-browser/bootstrapApplication"><code>bootstrapApplication</code></a> عندما:</p>
+  <p>استخدم الـ providers على مستوى التطبيق في <a href="api/platform-browser/bootstrapApplication"><code>bootstrapApplication</code></a> عندما:</p>
 
   <ul class="docs-list">
-    <li><strong>تُستخدم الخدمة في عدة أقسام من الميزات</strong> - خدمات مثل عملاء HTTP أو التسجيل أو المصادقة التي تحتاجها أجزاء كثيرة من تطبيقك</li>
+    <li><strong>يُستخدم الـ service في عدة أقسام من الميزات</strong> - services مثل الـ HTTP clients أو التسجيل أو المصادقة التي تحتاجها أجزاء كثيرة من تطبيقك</li>
 <li><strong>تريد نسخة وحيدة حقيقية</strong> - نسخة واحدة يشترك فيها التطبيق كله</li>
-<li><strong>لا تملك الخدمة إعدادات خاصة بمكوّن</strong> - أدوات عامة الغرض تعمل بالطريقة نفسها في كل مكان</li>
-<li><strong>توفر إعدادات عامة</strong> - نقاط نهاية API أو أعلام الميزات أو إعدادات البيئة</li>
+<li><strong>لا يملك الـ service إعدادات خاصة بالـ component</strong> - أدوات عامة الغرض تعمل بالطريقة نفسها في كل مكان</li>
+<li><strong>توفر إعدادات عامة</strong> - نقاط نهاية الـ API أو feature flags أو إعدادات البيئة</li>
 
   </ul>
   <div class="docs-code" header="main.ts">
@@ -667,40 +667,40 @@
   <ul class="docs-list">
     <li>النسخة الواحدة تقلل استهلاك الذاكرة</li>
 <li>متاحة في كل مكان دون إعداد إضافي</li>
-<li>إدارة الحالة العامة أسهل</li>
+<li>إدارة الحالة (state) العامة أسهل</li>
 
   </ul>
   <p><strong>العيوب:</strong></p>
 
   <ul class="docs-list">
-    <li>تُضمَّن دائمًا في حزمة JavaScript، حتى لو لم تُحقن القيمة قط</li>
+    <li>تُضمَّن دائمًا في الـ JavaScript bundle، حتى لو لم تُحقن القيمة قط</li>
 <li>لا يمكن تخصيصها بسهولة لكل ميزة</li>
-<li>يصبح اختبار كل مكوّن بمعزل عن غيره أصعب</li>
+<li>يصبح اختبار كل component بمعزل عن غيره أصعب</li>
 
   </ul>
   
   <h4 id="why-provide-during-bootstrap-instead-of-using-providedin-root">
-    <a href="#why-provide-during-bootstrap-instead-of-using-providedin-root" class="docs-anchor" tabindex="-1" aria-label="رابط إلى لماذا التوفير أثناء الإقلاع بدلًا من استخدام providedIn: &#39;root&#39;؟">لماذا التوفير أثناء الإقلاع بدلًا من استخدام <code>providedIn: &#39;root&#39;</code>؟</a>
+    <a href="#why-provide-during-bootstrap-instead-of-using-providedin-root" class="docs-anchor" tabindex="-1" aria-label="رابط إلى لماذا التوفير أثناء الـ bootstrap بدلًا من استخدام providedIn: &#39;root&#39;؟">لماذا التوفير أثناء الـ bootstrap بدلًا من استخدام <code>providedIn: &#39;root&#39;</code>؟</a>
   </h4>
-  <p>قد ترغب في توفير مزوّد أثناء الإقلاع عندما:</p>
+  <p>قد ترغب في توفير provider أثناء الـ bootstrap عندما:</p>
 
   <ul class="docs-list">
-    <li>يكون للمزوّد آثار جانبية (مثل تثبيت الموجِّه (Router) من جهة العميل)</li>
-<li>يتطلب المزوّد إعدادات (مثل المسارات)</li>
+    <li>يكون للـ provider side effects (مثل تثبيت الـ router من جهة العميل (client))</li>
+<li>يتطلب الـ provider إعدادات (مثل الـ routes)</li>
 <li>تستخدم نمط <code>provideSomething</code> في Angular (مثل <a href="api/router/provideRouter"><code>provideRouter</code></a> و<a href="api/common/http/provideHttpClient"><code>provideHttpClient</code></a>)</li>
 
   </ul>
   
   <h3 id="component-or-directive-providers">
-    <a href="#component-or-directive-providers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مزوّدات المكوّن أو الموجّه">مزوّدات المكوّن أو الموجّه</a>
+    <a href="#component-or-directive-providers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ providers الخاصة بالـ component أو الـ directive">الـ providers الخاصة بالـ component أو الـ directive</a>
   </h3>
-  <p>استخدم مزوّدات المكوّن أو الموجّه عندما:</p>
+  <p>استخدم الـ providers الخاصة بالـ component أو الـ directive عندما:</p>
 
   <ul class="docs-list">
-    <li><strong>تملك الخدمة حالة خاصة بالمكوّن</strong> - مدقِّقات النماذج، أو ذاكرة تخزين مؤقت خاصة بالمكوّن، أو مديرو حالة الواجهة</li>
-<li><strong>تحتاج إلى نسخ معزولة</strong> - يحتاج كل مكوّن إلى نسخته الخاصة من الخدمة</li>
-<li><strong>لا تستخدم الخدمة إلا شجرة مكوّنات واحدة</strong> - خدمات متخصصة لا تحتاج إلى وصول عام</li>
-<li><strong>تنشئ مكوّنات قابلة لإعادة الاستخدام</strong> - مكوّنات ينبغي أن تعمل باستقلالية مع خدماتها الخاصة</li>
+    <li><strong>يملك الـ service حالة (state) خاصة بالـ component</strong> - validators الخاصة بالنماذج، أو caches خاصة بالـ component، أو مديرو حالة الواجهة</li>
+<li><strong>تحتاج إلى نسخ معزولة</strong> - يحتاج كل component إلى نسخته الخاصة من الـ service</li>
+<li><strong>لا يستخدم الـ service إلا شجرة (tree) components واحدة</strong> - services متخصصة لا تحتاج إلى وصول عام</li>
+<li><strong>تنشئ components قابلة لإعادة الاستخدام</strong> - components ينبغي أن تعمل باستقلالية مع الـ services الخاصة بها</li>
 
   </ul>
   <div class="docs-code">
@@ -727,33 +727,33 @@
 
   <ul class="docs-list">
     <li>تغليف وعزل أفضل</li>
-<li>اختبار المكوّنات منفردة أسهل</li>
+<li>اختبار الـ components منفردة أسهل</li>
 <li>يمكن أن تتعايش نسخ متعددة بإعدادات مختلفة</li>
 
   </ul>
   <p><strong>العيوب:</strong></p>
 
   <ul class="docs-list">
-    <li>تُنشأ نسخة جديدة لكل مكوّن (استهلاك أعلى للذاكرة)</li>
-<li>لا توجد حالة مشتركة بين المكوّنات</li>
+    <li>تُنشأ نسخة جديدة لكل component (استهلاك أعلى للذاكرة)</li>
+<li>لا توجد حالة مشتركة بين الـ components</li>
 <li>يجب توفيرها حيثما تُحتاج</li>
-<li>تُضمَّن دائمًا في حزمة JavaScript نفسها التي تضم المكوّن أو الموجّه، حتى لو لم تُحقن القيمة قط</li>
+<li>تُضمَّن دائمًا في الـ JavaScript bundle نفسه الذي يضم الـ component أو الـ directive، حتى لو لم تُحقن القيمة قط</li>
 
   </ul>
   
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> إذا وفرت عدة موجّهات على العنصر نفسه الرمز نفسه، فسيفوز أحدها، لكن أيها يفوز أمر غير محدد.</p>
+        <p><strong>ملاحظة:</strong> إذا وفرت عدة directives على العنصر (element) نفسه الـ token نفسه، فسيفوز أحدها، لكن أيها يفوز أمر غير محدد.</p>
       </div>
       
   <h3 id="route-providers">
-    <a href="#route-providers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مزوّدات المسار">مزوّدات المسار</a>
+    <a href="#route-providers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ providers الخاصة بالـ route">الـ providers الخاصة بالـ route</a>
   </h3>
-  <p>استخدم مزوّدات مستوى المسار من أجل:</p>
+  <p>استخدم الـ providers على مستوى الـ route من أجل:</p>
 
   <ul class="docs-list">
-    <li><strong>الخدمات الخاصة بالميزات</strong> - خدمات لا تحتاجها إلا مسارات أو وحدات ميزات معينة</li>
-<li><strong>تبعيات الوحدات المحمَّلة كسولًا</strong> - خدمات ينبغي ألا تُحمَّل إلا مع ميزات معينة</li>
-<li><strong>الإعدادات الخاصة بالمسار</strong> - إعدادات تختلف بحسب منطقة التطبيق</li>
+    <li><strong>الـ services الخاصة بالميزات</strong> - services لا تحتاجها إلا routes أو feature modules معينة</li>
+<li><strong>الـ dependencies الخاصة بالـ modules التي تُحمَّل بأسلوب lazy</strong> - services ينبغي ألا تُحمَّل إلا مع ميزات معينة</li>
+<li><strong>الإعدادات الخاصة بالـ route</strong> - إعدادات تختلف بحسب منطقة التطبيق</li>
 
   </ul>
   <div class="docs-code" header="routes.ts">
@@ -776,18 +776,18 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    loadChildren</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'./shop/shop.routes'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
-  </div><p>الخدمات الموفَّرة على مستوى المسار متاحة لجميع المكوّنات والموجّهات ضمن ذلك المسار، وكذلك لحرّاسه (guards) ومحلِّلاته (resolvers).</p>
-<p>ولأن هذه الخدمات تُنشأ بصورة مستقلة عن مكوّنات المسار، فليس لها وصول مباشر إلى المعلومات الخاصة بالمسار.</p>
+  </div><p>الـ services الموفَّرة على مستوى الـ route متاحة لجميع الـ components والـ directives ضمن ذلك الـ route، وكذلك للـ guards والـ resolvers الخاصة به.</p>
+<p>ولأن هذه الـ services تُنشأ بصورة مستقلة عن الـ components الخاصة بالـ route، فليس لها وصول مباشر إلى المعلومات الخاصة بالـ route.</p>
 
   <h2 id="library-author-patterns">
     <a href="#library-author-patterns" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنماط مؤلفي المكتبات">أنماط مؤلفي المكتبات</a>
   </h2>
-  <p>عند إنشاء مكتبات Angular، تحتاج غالبًا إلى توفير خيارات إعداد مرنة للمستخدمين مع الحفاظ على واجهات API نظيفة. وتوضح مكتبات Angular نفسها أنماطًا قوية لتحقيق ذلك.</p>
+  <p>عند إنشاء مكتبات Angular، تحتاج غالبًا إلى توفير خيارات إعداد مرنة للمستخدمين مع الحفاظ على الـ APIs نظيفة. وتوضح مكتبات Angular نفسها أنماطًا قوية لتحقيق ذلك.</p>
 
   <h3 id="the-provide-pattern">
     <a href="#the-provide-pattern" class="docs-anchor" tabindex="-1" aria-label="رابط إلى نمط provide">نمط <code>provide</code></a>
   </h3>
-  <p>بدلًا من مطالبة المستخدمين بإعداد مزوّدات معقدة يدويًا، يمكن لمؤلفي المكتبات تصدير دوال تُرجع إعدادات المزوّدات:</p>
+  <p>بدلًا من مطالبة المستخدمين بإعداد providers معقدة يدويًا، يمكن لمؤلفي المكتبات تصدير دوال (function) تُرجع إعدادات الـ providers:</p>
 <div class="docs-code" header="/libs/analytics/src/providers.ts">
     <div class="docs-code-header"><h3>/libs/analytics/src/providers.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/InjectionToken">InjectionToken</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Provider">Provider</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -828,7 +828,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
   <h3 id="advanced-provider-patterns-with-options">
-    <a href="#advanced-provider-patterns-with-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنماط مزوّدات متقدمة مع خيارات">أنماط مزوّدات متقدمة مع خيارات</a>
+    <a href="#advanced-provider-patterns-with-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنماط providers متقدمة مع خيارات">أنماط providers متقدمة مع خيارات</a>
   </h3>
   <p>في السيناريوهات الأكثر تعقيدًا، يمكنك الجمع بين عدة أساليب للإعداد:</p>
 <div class="docs-code" header="/libs/http-client/src/provider.ts">
@@ -940,16 +940,16 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
   <h3 id="why-use-provider-functions-instead-of-direct-configuration">
-    <a href="#why-use-provider-functions-instead-of-direct-configuration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى لماذا تستخدم دوال المزوّدات بدلًا من الإعداد المباشر؟">لماذا تستخدم دوال المزوّدات بدلًا من الإعداد المباشر؟</a>
+    <a href="#why-use-provider-functions-instead-of-direct-configuration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى لماذا تستخدم دوال الـ providers بدلًا من الإعداد المباشر؟">لماذا تستخدم دوال الـ providers بدلًا من الإعداد المباشر؟</a>
   </h3>
-  <p>توفر دوال المزوّدات عدة مزايا لمؤلفي المكتبات:</p>
+  <p>توفر دوال (function) الـ providers عدة مزايا لمؤلفي المكتبات:</p>
 
     <ol class="docs-ordered-list">
-      <li><strong>التغليف</strong> - تبقى الرموز الداخلية وتفاصيل التنفيذ خاصة</li>
-<li><strong>أمان الأنواع</strong> - يضمن TypeScript صحة الإعداد وقت التصريف</li>
+      <li><strong>التغليف</strong> - تبقى الـ tokens الداخلية وتفاصيل التنفيذ خاصة</li>
+<li><strong>أمان الأنواع (type safety)</strong> - يضمن TypeScript صحة الإعداد وقت التصريف (compile time)</li>
 <li><strong>المرونة</strong> - تركيب الميزات بسهولة باستخدام نمط <code>with*</code></li>
 <li><strong>الجاهزية للمستقبل</strong> - يمكن تغيير التنفيذ الداخلي دون كسر شيفرة المستخدمين</li>
 <li><strong>الاتساق</strong> - يتوافق مع أنماط Angular نفسها (<a href="api/router/provideRouter"><code>provideRouter</code></a> و<a href="api/common/http/provideHttpClient"><code>provideHttpClient</code></a> وغيرها)</li>
 
     </ol>
-    <p>يُستخدم هذا النمط على نطاق واسع في مكتبات Angular نفسها، ويُعد من أفضل الممارسات لمؤلفي المكتبات الذين يحتاجون إلى توفير خدمات قابلة للإعداد.</p>
+    <p>يُستخدم هذا النمط على نطاق واسع في مكتبات Angular نفسها، ويُعد من أفضل الممارسات لمؤلفي المكتبات الذين يحتاجون إلى توفير services قابلة للإعداد.</p>

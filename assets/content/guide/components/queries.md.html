@@ -4,23 +4,23 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">الرجوع إلى أبناء المكوّن باستخدام الاستعلامات</h1>
+    <h1 tabindex="-1">الرجوع إلى الـ components الأبناء باستخدام الـ queries</h1>
   </div>
     </header>
     
       <div class="docs-alert docs-alert-tip">
         <p><strong>نصيحة:</strong> يفترض هذا الدليل أنك قرأت بالفعل <a href="essentials">دليل الأساسيات</a>. اقرأه أولًا إذا كنت جديدًا على Angular.</p>
       </div>
-      <p>يمكن للمكوّن (component) أن يعرّف <strong>استعلامات (queries)</strong> تعثر على العناصر الأبناء وتقرأ قيمًا من حاقناتها (injectors).</p>
-<p>يستخدم المطورون الاستعلامات في الغالب للحصول على مراجع إلى المكوّنات الأبناء، والموجّهات (directives)، وعناصر DOM، وغير ذلك.</p>
-<p>تُرجع جميع دوال الاستعلام إشارات (signals) تعكس أحدث النتائج. يمكنك قراءة
-النتيجة باستدعاء دالة الإشارة، بما في ذلك داخل <a href="guide/signals#reactive-contexts">السياقات التفاعلية</a> مثل <a href="api/core/computed"><code>computed</code></a> و <a href="api/core/effect"><code>effect</code></a>.</p>
-<p>هناك فئتان من الاستعلامات: <strong>استعلامات العرض</strong> و<strong>استعلامات المحتوى.</strong></p>
+      <p>يمكن للـ component أن يعرّف <strong>queries</strong> تعثر على العناصر (element) الأبناء (child) وتقرأ قيمًا من الـ injectors الخاصة بها.</p>
+<p>يستخدم المطورون الـ queries في الغالب للحصول على مراجع إلى الـ components الأبناء، والـ directives، وعناصر DOM، وغير ذلك.</p>
+<p>تُرجع جميع دوال (function) الـ query الـ signals التي تعكس أحدث النتائج. يمكنك قراءة
+النتيجة باستدعاء دالة الـ signal، بما في ذلك داخل <a href="guide/signals#reactive-contexts">السياقات التفاعلية (reactive context)</a> مثل <a href="api/core/computed"><code>computed</code></a> و <a href="api/core/effect"><code>effect</code></a>.</p>
+<p>هناك فئتان من الـ queries: <strong>الـ view queries</strong> و<strong>الـ content queries.</strong></p>
 
   <h2 id="view-queries">
-    <a href="#view-queries" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استعلامات العرض">استعلامات العرض</a>
+    <a href="#view-queries" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ view queries">الـ view queries</a>
   </h2>
-  <p>تجلب استعلامات العرض النتائج من العناصر الموجودة في <em>عرض (view)</em> المكوّن، أي العناصر المعرَّفة في قالب (template) المكوّن نفسه. يمكنك الاستعلام عن نتيجة واحدة باستخدام الدالة <a href="api/core/viewChild"><code>viewChild</code></a>.</p>
+  <p>تجلب الـ view queries النتائج من العناصر (element) الموجودة في <em>view</em> الـ component، أي العناصر المعرَّفة في الـ template الخاص بالـ component نفسه. يمكنك الاستعلام عن نتيجة واحدة باستخدام الدالة <a href="api/core/viewChild"><code>viewChild</code></a>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -39,8 +39,8 @@
 <span class="line highlighted"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  header</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/viewChild">viewChild</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(CustomCardHeader);</span></span>
 <span class="line highlighted"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  headerText</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/computed">computed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">header</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()?.text);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>في هذا المثال، يستعلم المكوّن <code>CustomCard</code> عن الابن <code>CustomCardHeader</code> ويستخدم النتيجة في <a href="api/core/computed"><code>computed</code></a>.</p>
-<p>إذا لم يعثر الاستعلام على نتيجة، فإن قيمته تكون <code>undefined</code>. قد يحدث هذا إذا كان العنصر المستهدف مخفيًا بواسطة <code>@if</code>. ويُبقي Angular نتيجة <a href="api/core/viewChild"><code>viewChild</code></a> محدَّثة مع تغير حالة (state) تطبيقك.</p>
+  </div><p>في هذا المثال، يستعلم الـ component <code>CustomCard</code> عن الابن (child) <code>CustomCardHeader</code> ويستخدم النتيجة في <a href="api/core/computed"><code>computed</code></a>.</p>
+<p>إذا لم يعثر الـ query على نتيجة، فإن قيمته تكون <code>undefined</code>. قد يحدث هذا إذا كان العنصر المستهدف مخفيًا بواسطة <code>@if</code>. ويُبقي Angular نتيجة <a href="api/core/viewChild"><code>viewChild</code></a> محدَّثة مع تغير حالة (state) تطبيقك.</p>
 <p>يمكنك أيضًا الاستعلام عن نتائج متعددة باستخدام الدالة <a href="api/core/viewChildren"><code>viewChildren</code></a>.</p>
 <div class="docs-code">
     
@@ -63,13 +63,13 @@
 <span class="line highlighted"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  actions</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/viewChildren">viewChildren</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(CustomCardAction);</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  actionsTexts</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/computed">computed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">actions</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">map</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">((</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">action</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> action.text));</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>تنشئ <a href="api/core/viewChildren"><code>viewChildren</code></a> إشارة تحتوي على <code>Array</code> بنتائج الاستعلام.</p>
-<p><strong>لا تخترق الاستعلامات حدود المكوّنات أبدًا.</strong> فاستعلامات العرض لا يمكنها جلب النتائج إلا من قالب المكوّن.</p>
+  </div><p>تنشئ <a href="api/core/viewChildren"><code>viewChildren</code></a> signal يحتوي على <code>Array</code> بنتائج الـ query.</p>
+<p><strong>لا تخترق الـ queries حدود الـ components أبدًا.</strong> فالـ view queries لا يمكنها جلب النتائج إلا من الـ template الخاص بالـ component.</p>
 
   <h2 id="content-queries">
-    <a href="#content-queries" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استعلامات المحتوى">استعلامات المحتوى</a>
+    <a href="#content-queries" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ content queries">الـ content queries</a>
   </h2>
-  <p>تجلب استعلامات المحتوى النتائج من العناصر الموجودة في <em>محتوى</em> المكوّن، أي العناصر المتداخلة داخل المكوّن في القالب الذي يُستخدم فيه. يمكنك الاستعلام عن نتيجة واحدة باستخدام الدالة <a href="api/core/contentChild"><code>contentChild</code></a>.</p>
+  <p>تجلب الـ content queries النتائج من العناصر (element) الموجودة في <em>محتوى</em> الـ component، أي العناصر المتداخلة (nested) داخل الـ component في الـ template الذي يُستخدم فيه. يمكنك الاستعلام عن نتيجة واحدة باستخدام الدالة <a href="api/core/contentChild"><code>contentChild</code></a>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -99,8 +99,8 @@
 <span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  `</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> UserProfile</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
-  </div><p>إذا لم يعثر الاستعلام على نتيجة، فإن قيمته تكون <code>undefined</code>. قد يحدث هذا إذا كان العنصر المستهدف غائبًا أو مخفيًا بواسطة <code>@if</code>. ويُبقي Angular نتيجة <a href="api/core/contentChild"><code>contentChild</code></a> محدَّثة مع تغير حالة تطبيقك.</p>
-<p>افتراضيًا، تنزل استعلامات <a href="api/core/contentChild"><code>contentChild</code></a> إلى العناصر المنحدرة، بينما لا تعثر استعلامات <a href="api/core/contentChildren"><code>contentChildren</code></a> إلا على الأبناء <em>المباشرين</em>. راجع <a href="#content-descendants">العناصر المنحدرة من المحتوى</a>.</p>
+  </div><p>إذا لم يعثر الـ query على نتيجة، فإن قيمته تكون <code>undefined</code>. قد يحدث هذا إذا كان العنصر المستهدف غائبًا أو مخفيًا بواسطة <code>@if</code>. ويُبقي Angular نتيجة <a href="api/core/contentChild"><code>contentChild</code></a> محدَّثة مع تغير حالة (state) تطبيقك.</p>
+<p>افتراضيًا، تنزل الـ queries من نوع <a href="api/core/contentChild"><code>contentChild</code></a> إلى العناصر المنحدرة، بينما لا تعثر الـ queries من نوع <a href="api/core/contentChildren"><code>contentChildren</code></a> إلا على الأبناء (child) <em>المباشرين</em>. راجع <a href="#content-descendants">العناصر المنحدرة من المحتوى</a>.</p>
 <p>يمكنك أيضًا الاستعلام عن نتائج متعددة باستخدام الدالة <a href="api/core/contentChildren"><code>contentChildren</code></a>.</p>
 <div class="docs-code">
     
@@ -131,14 +131,14 @@
 <span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  `</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> UserProfile</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
-  </div><p>تنشئ <a href="api/core/contentChildren"><code>contentChildren</code></a> إشارة تحتوي على <code>Array</code> بنتائج الاستعلام.</p>
-<p><strong>لا تخترق الاستعلامات حدود المكوّنات أبدًا.</strong> فاستعلامات المحتوى لا يمكنها جلب النتائج إلا من القالب نفسه الذي يوجد فيه المكوّن.</p>
+  </div><p>تنشئ <a href="api/core/contentChildren"><code>contentChildren</code></a> signal يحتوي على <code>Array</code> بنتائج الـ query.</p>
+<p><strong>لا تخترق الـ queries حدود الـ components أبدًا.</strong> فالـ content queries لا يمكنها جلب النتائج إلا من الـ template نفسه الذي يوجد فيه الـ component.</p>
 
   <h2 id="required-queries">
-    <a href="#required-queries" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الاستعلامات الإلزامية">الاستعلامات الإلزامية</a>
+    <a href="#required-queries" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ queries الإلزامية">الـ queries الإلزامية</a>
   </h2>
-  <p>إذا لم يعثر استعلام عن ابن (<a href="api/core/viewChild"><code>viewChild</code></a> أو <a href="api/core/contentChild"><code>contentChild</code></a>) على نتيجة، فإن قيمته تكون <code>undefined</code>. قد يحدث هذا إذا كان العنصر المستهدف مخفيًا بواسطة عبارة تحكم في التدفق مثل <code>@if</code> أو <code>@for</code>. ولهذا السبب، تُرجع استعلامات الأبناء إشارة يتضمن نوع (type) قيمتها <code>undefined</code>.</p>
-<p>في بعض الحالات، خاصة مع <a href="api/core/viewChild"><code>viewChild</code></a>، تعلم يقينًا أن ابنًا معينًا متاح دائمًا. وفي حالات أخرى، قد ترغب في أن تفرض بصرامة وجود ابن معين. في هذه الحالات، يمكنك استخدام <em>استعلام إلزامي</em>.</p>
+  <p>إذا لم يعثر الـ query الخاص بالابن (child)، وهو <a href="api/core/viewChild"><code>viewChild</code></a> أو <a href="api/core/contentChild"><code>contentChild</code></a>، على نتيجة، فإن قيمته تكون <code>undefined</code>. قد يحدث هذا إذا كان العنصر (element) المستهدف مخفيًا بواسطة عبارة (statement) من الـ control flow مثل <code>@if</code> أو <code>@for</code>. ولهذا السبب، تُرجع الـ queries الخاصة بالأبناء signal يتضمن نوع (type) قيمته <code>undefined</code>.</p>
+<p>في بعض الحالات، خاصة مع <a href="api/core/viewChild"><code>viewChild</code></a>، تعلم يقينًا أن ابنًا معينًا متاح دائمًا. وفي حالات أخرى، قد ترغب في أن تفرض بصرامة وجود ابن معين. في هذه الحالات، يمكنك استخدام <em>query إلزامي</em>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
@@ -146,15 +146,15 @@
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  header</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/viewChild">viewChild</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(CustomCardHeader);</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  body</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/contentChild">contentChild</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(CustomCardBody);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>إذا لم يعثر استعلام إلزامي على نتيجة مطابقة، فإن Angular يُبلغ عن خطأ. ولأن هذا يضمن توفر نتيجة، فإن الاستعلامات الإلزامية لا تضمّن <code>undefined</code> تلقائيًا في نوع قيمة الإشارة.</p>
+  </div><p>إذا لم يعثر query إلزامي على نتيجة مطابقة، فإن Angular يُبلغ عن خطأ. ولأن هذا يضمن توفر نتيجة، فإن الـ queries الإلزامية لا تضمّن <code>undefined</code> تلقائيًا في نوع قيمة الـ signal.</p>
 
   <h2 id="query-locators">
-    <a href="#query-locators" class="docs-anchor" tabindex="-1" aria-label="رابط إلى محدِّدات موقع الاستعلام">محدِّدات موقع الاستعلام</a>
+    <a href="#query-locators" class="docs-anchor" tabindex="-1" aria-label="رابط إلى محدِّدات موقع الـ query">محدِّدات موقع الـ query</a>
   </h2>
-  <p>المعامل الأول لكل مزخرِف (decorator) استعلام هو <strong>محدِّد الموقع (locator)</strong> الخاص به.</p>
-<p>في أغلب الأحيان، سترغب في استخدام مكوّن أو موجّه محدِّدًا للموقع.</p>
+  <p>المعامل (parameter) الأول لكل decorator خاص بالـ query هو <strong>محدِّد الموقع (locator)</strong> الخاص به.</p>
+<p>في أغلب الأحيان، سترغب في استخدام component أو directive محدِّدًا للموقع.</p>
 <p>ويمكنك بدلًا من ذلك تحديد محدِّد موقع نصي يقابل
-<a href="guide/templates/variables#template-reference-variables">متغير مرجع القالب</a>.</p>
+<a href="guide/templates/variables#template-reference-variables">الـ template reference variable</a>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -167,17 +167,17 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ActionBar</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  saveButton</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/viewChild">viewChild</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/ElementRef">ElementRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">HTMLButtonElement</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&gt;(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'save'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>إذا عرّف أكثر من عنصر متغير مرجع القالب نفسه، فإن الاستعلام يجلب أول عنصر مطابق.</p>
-<p>لا يدعم Angular محدِّدات CSS بوصفها محدِّدات موقع للاستعلام.</p>
+  </div><p>إذا عرّف أكثر من عنصر (element) الـ template reference variable نفسه، فإن الـ query يجلب أول عنصر مطابق.</p>
+<p>لا يدعم Angular الـ CSS selectors بوصفها محدِّدات موقع للـ query.</p>
 
   <h3 id="queries-and-the-injector-tree">
-    <a href="#queries-and-the-injector-tree" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الاستعلامات وشجرة الحاقنات">الاستعلامات وشجرة الحاقنات</a>
+    <a href="#queries-and-the-injector-tree" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ queries وشجرة الـ injectors">الـ queries وشجرة الـ injectors</a>
   </h3>
   
       <div class="docs-alert docs-alert-tip">
-        <p><strong>نصيحة:</strong> راجع <a href="guide/di">حقن التبعيات (dependency injection)</a> للحصول على خلفية عن المزوّدات (providers) وشجرة الحقن في Angular.</p>
+        <p><strong>نصيحة:</strong> راجع <a href="guide/di">الـ Dependency Injection</a> للحصول على خلفية عن الـ providers وشجرة الحقن في Angular.</p>
       </div>
-      <p>للحالات الأكثر تقدمًا، يمكنك استخدام أي <a href="api/core/ProviderToken"><code>ProviderToken</code></a> محدِّدًا للموقع. يتيح لك هذا تحديد مواقع العناصر بناءً على مزوّدات المكوّنات والموجّهات.</p>
+      <p>للحالات الأكثر تقدمًا، يمكنك استخدام أي <a href="api/core/ProviderToken"><code>ProviderToken</code></a> محدِّدًا للموقع. يتيح لك هذا تحديد مواقع العناصر (element) بناءً على الـ providers الخاصة بالـ components والـ directives.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> SUB_ITEM</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/InjectionToken">InjectionToken</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'sub-item'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
@@ -195,21 +195,21 @@
   </div><p>يستخدم المثال أعلاه <a href="api/core/InjectionToken"><code>InjectionToken</code></a> محدِّدًا للموقع، لكن يمكنك استخدام أي <a href="api/core/ProviderToken"><code>ProviderToken</code></a> لتحديد مواقع عناصر معينة.</p>
 
   <h2 id="query-options">
-    <a href="#query-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خيارات الاستعلام">خيارات الاستعلام</a>
+    <a href="#query-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خيارات الـ query">خيارات الـ query</a>
   </h2>
-  <p>تقبل جميع دوال الاستعلام كائن خيارات بوصفه المعامل الثاني. تتحكم هذه الخيارات في كيفية عثور الاستعلام على نتائجه.</p>
+  <p>تقبل جميع دوال (function) الـ query كائن (object) خيارات بوصفه المعامل (parameter) الثاني. تتحكم هذه الخيارات في كيفية عثور الـ query على نتائجه.</p>
 
   <h3 id="reading-specific-values-from-an-elements-injector">
-    <a href="#reading-specific-values-from-an-elements-injector" class="docs-anchor" tabindex="-1" aria-label="رابط إلى قراءة قيم محددة من حاقن العنصر">قراءة قيم محددة من حاقن العنصر</a>
+    <a href="#reading-specific-values-from-an-elements-injector" class="docs-anchor" tabindex="-1" aria-label="رابط إلى قراءة قيم محددة من الـ injector الخاص بالعنصر">قراءة قيم محددة من الـ injector الخاص بالعنصر</a>
   </h3>
-  <p>افتراضيًا، يشير محدِّد موقع الاستعلام إلى كلٍّ من العنصر الذي تبحث عنه والقيمة المسترجَعة. ويمكنك بدلًا من ذلك تحديد الخيار <code>read</code> لاسترجاع قيمة مختلفة من العنصر الذي طابقه محدِّد الموقع.</p>
+  <p>افتراضيًا، يشير محدِّد موقع (locator) الـ query إلى كلٍّ من العنصر (element) الذي تبحث عنه والقيمة المسترجَعة. ويمكنك بدلًا من ذلك تحديد الخيار <code>read</code> لاسترجاع قيمة مختلفة من العنصر الذي طابقه محدِّد الموقع.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> CustomExpando</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  toggle</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/contentChild">contentChild</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(ExpandoContent, {read: </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/TemplateRef">TemplateRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>يحدد المثال أعلاه موقع عنصر يحمل الموجّه <code>ExpandoContent</code> ويسترجع
+  </div><p>يحدد المثال أعلاه موقع عنصر يحمل الـ directive <code>ExpandoContent</code> ويسترجع
 <a href="api/core/TemplateRef"><code>TemplateRef</code></a> المرتبط بذلك العنصر.</p>
 <p>يستخدم المطورون <code>read</code> في الغالب لاسترجاع <a href="api/core/ElementRef"><code>ElementRef</code></a> و <a href="api/core/TemplateRef"><code>TemplateRef</code></a>.</p>
 <p>يمكنك أيضًا تمرير <a href="api/core/Injector"><code>Injector</code></a> إلى <code>read</code>.</p>
@@ -229,16 +229,16 @@
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  columns</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/contentChild">contentChild</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/TemplateRef">TemplateRef</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  innerInjector</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/viewChild">viewChild</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'inner'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, {read: </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Injector">Injector</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>يسترجع المثال أعلاه حاقن العقدة (node injector) الخاص بالعنصر <code>third-party-table</code>، أي
-الحاقن كما يُرى من موضع ذلك العنصر في الشجرة. وتمريره إلى <a href="api/common/NgTemplateOutlet"><code>NgTemplateOutlet</code></a> عبر
-<code>ngTemplateOutletInjector</code> يتيح للموجّهات في القالب المُسقَط حقن القيم التي
-يوفّرها المكوّن الخارجي (من طرف ثالث).</p>
+  </div><p>يسترجع المثال أعلاه الـ node injector الخاص بالعنصر <code>third-party-table</code>، أي
+الـ injector كما يُرى من موضع ذلك العنصر في الشجرة (tree). وتمريره إلى <a href="api/common/NgTemplateOutlet"><code>NgTemplateOutlet</code></a> عبر
+<code>ngTemplateOutletInjector</code> يتيح للـ directives في الـ template المُسقَط حقن القيم التي
+يوفّرها الـ component الخارجي (من طرف ثالث).</p>
 
   <h3 id="content-descendants">
     <a href="#content-descendants" class="docs-anchor" tabindex="-1" aria-label="رابط إلى العناصر المنحدرة من المحتوى">العناصر المنحدرة من المحتوى</a>
   </h3>
-  <p>افتراضيًا، لا تعثر استعلامات <a href="api/core/contentChildren"><code>contentChildren</code></a> إلا على الأبناء <em>المباشرين</em> للمكوّن ولا تنزل إلى العناصر المنحدرة.
-أما استعلامات <a href="api/core/contentChild"><code>contentChild</code></a> فتنزل إلى العناصر المنحدرة افتراضيًا.</p>
+  <p>افتراضيًا، لا تعثر الـ queries من نوع <a href="api/core/contentChildren"><code>contentChildren</code></a> إلا على الأبناء (child) <em>المباشرين</em> للـ component ولا تنزل إلى العناصر (element) المنحدرة.
+أما الـ queries من نوع <a href="api/core/contentChild"><code>contentChild</code></a> فتنزل إلى العناصر المنحدرة افتراضيًا.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -261,23 +261,23 @@
 <span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  `</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> UserProfile</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
-  </div><p>في المثال أعلاه، لا يستطيع <code>CustomExpando</code> العثور على <code>&lt;custom-toggle&gt;</code> باستخدام <a href="api/core/contentChildren"><code>contentChildren</code></a> لأنه ليس ابنًا مباشرًا لـ <code>&lt;custom-expando&gt;</code>. بتعيين <code>descendants: true</code>، تهيّئ الاستعلام ليمر على جميع العناصر المنحدرة في القالب نفسه. لكن الاستعلامات <em>لا</em> تخترق المكوّنات أبدًا للمرور على العناصر في قوالب أخرى.</p>
-<p>لا تملك استعلامات العرض هذا الخيار لأنها تنزل إلى العناصر المنحدرة <em>دائمًا</em>.</p>
+  </div><p>في المثال أعلاه، لا يستطيع <code>CustomExpando</code> العثور على <code>&lt;custom-toggle&gt;</code> باستخدام <a href="api/core/contentChildren"><code>contentChildren</code></a> لأنه ليس ابنًا مباشرًا لـ <code>&lt;custom-expando&gt;</code>. بتعيين <code>descendants: true</code>، تهيّئ الـ query ليمر على جميع العناصر المنحدرة في الـ template نفسه. لكن الـ queries <em>لا</em> تخترق الـ components أبدًا للمرور على العناصر في templates أخرى.</p>
+<p>لا تملك الـ view queries هذا الخيار لأنها تنزل إلى العناصر المنحدرة <em>دائمًا</em>.</p>
 
   <h2 id="decorator-based-queries">
-    <a href="#decorator-based-queries" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الاستعلامات المعتمدة على المزخرِفات">الاستعلامات المعتمدة على المزخرِفات</a>
+    <a href="#decorator-based-queries" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ queries المعتمدة على الـ decorators">الـ queries المعتمدة على الـ decorators</a>
   </h2>
   
       <div class="docs-alert docs-alert-tip">
-        <p><strong>نصيحة:</strong> مع أن فريق Angular يوصي باستخدام دالة الاستعلام المعتمدة على الإشارات في المشاريع الجديدة، فإن
-واجهات الاستعلام البرمجية الأصلية المعتمدة على المزخرِفات تظل مدعومة بالكامل.</p>
+        <p><strong>نصيحة:</strong> مع أن فريق Angular يوصي باستخدام دالة (function) الـ query المعتمدة على الـ signals في المشاريع الجديدة، فإن
+الـ APIs الأصلية للـ queries المعتمدة على الـ decorators تظل مدعومة بالكامل.</p>
       </div>
-      <p>يمكنك بدلًا من ذلك التصريح عن الاستعلامات بإضافة المزخرِف المقابل إلى خاصية (property). تتصرف الاستعلامات المعتمدة على المزخرِفات مثل الاستعلامات المعتمدة على الإشارات، باستثناء ما هو موضح أدناه.</p>
+      <p>يمكنك بدلًا من ذلك التصريح عن الـ queries بإضافة الـ decorator المقابل إلى خاصية (property). تتصرف الـ queries المعتمدة على الـ decorators مثل الـ queries المعتمدة على الـ signals، باستثناء ما هو موضح أدناه.</p>
 
   <h3 id="decorator-view-queries">
-    <a href="#decorator-view-queries" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استعلامات العرض">استعلامات العرض</a>
+    <a href="#decorator-view-queries" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ view queries">الـ view queries</a>
   </h3>
-  <p>يمكنك الاستعلام عن نتيجة واحدة باستخدام المزخرِف <a href="api/core/ViewChild"><code>@ViewChild</code></a>.</p>
+  <p>يمكنك الاستعلام عن نتيجة واحدة باستخدام الـ decorator <a href="api/core/ViewChild"><code>@ViewChild</code></a>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -299,10 +299,10 @@
 <span class="line highlighted"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.header.text);</span></span>
 <span class="line highlighted"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>في هذا المثال، يستعلم المكوّن <code>CustomCard</code> عن الابن <code>CustomCardHeader</code> ويصل إلى النتيجة في <code>ngAfterViewInit</code>.</p>
-<p>يُبقي Angular نتيجة <a href="api/core/ViewChild"><code>@ViewChild</code></a> محدَّثة مع تغير حالة تطبيقك.</p>
-<p><strong>تصبح نتائج استعلامات العرض متاحة في دالة دورة الحياة (lifecycle) <code>ngAfterViewInit</code></strong>. قبل هذه النقطة، تكون القيمة <code>undefined</code>. راجع قسم <a href="guide/components/lifecycle">دورة الحياة</a> للتفاصيل حول دورة حياة المكوّن.</p>
-<p>يمكنك أيضًا الاستعلام عن نتائج متعددة باستخدام المزخرِف <a href="api/core/ViewChildren"><code>@ViewChildren</code></a>.</p>
+  </div><p>في هذا المثال، يستعلم الـ component <code>CustomCard</code> عن الابن (child) <code>CustomCardHeader</code> ويصل إلى النتيجة في <code>ngAfterViewInit</code>.</p>
+<p>يُبقي Angular نتيجة <a href="api/core/ViewChild"><code>@ViewChild</code></a> محدَّثة مع تغير حالة (state) تطبيقك.</p>
+<p><strong>تصبح نتائج الـ view queries متاحة في دالة دورة الحياة (lifecycle) <code>ngAfterViewInit</code></strong>. قبل هذه النقطة، تكون القيمة <code>undefined</code>. راجع قسم <a href="guide/components/lifecycle">دورة الحياة</a> للتفاصيل حول دورة حياة الـ component.</p>
+<p>يمكنك أيضًا الاستعلام عن نتائج متعددة باستخدام الـ decorator <a href="api/core/ViewChildren"><code>@ViewChildren</code></a>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -329,12 +329,12 @@
 <span class="line highlighted"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line highlighted"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>ينشئ <a href="api/core/ViewChildren"><code>@ViewChildren</code></a> كائن <a href="api/core/QueryList"><code>QueryList</code></a> يحتوي على نتائج الاستعلام. يمكنك الاشتراك (subscribe) في التغييرات التي تطرأ على نتائج الاستعلام بمرور الوقت عبر الخاصية <code>changes</code>.</p>
+  </div><p>ينشئ <a href="api/core/ViewChildren"><code>@ViewChildren</code></a> كائن <a href="api/core/QueryList"><code>QueryList</code></a> يحتوي على نتائج الـ query. يمكنك عمل subscribe في التغييرات التي تطرأ على نتائج الـ query بمرور الوقت عبر الخاصية <code>changes</code>.</p>
 
   <h3 id="decorator-content-queries">
-    <a href="#decorator-content-queries" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استعلامات المحتوى">استعلامات المحتوى</a>
+    <a href="#decorator-content-queries" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ content queries">الـ content queries</a>
   </h3>
-  <p>يمكنك الاستعلام عن نتيجة واحدة باستخدام المزخرِف <a href="api/core/ContentChild"><code>@ContentChild</code></a>.</p>
+  <p>يمكنك الاستعلام عن نتيجة واحدة باستخدام الـ decorator <a href="api/core/ContentChild"><code>@ContentChild</code></a>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -366,10 +366,10 @@
 <span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  `</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> UserProfile</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
-  </div><p>في هذا المثال، يستعلم المكوّن <code>CustomExpando</code> عن الابن <code>CustomToggle</code> ويصل إلى النتيجة في <code>ngAfterContentInit</code>.</p>
-<p>يُبقي Angular نتيجة <a href="api/core/ContentChild"><code>@ContentChild</code></a> محدَّثة مع تغير حالة تطبيقك.</p>
-<p><strong>تصبح نتائج استعلامات المحتوى متاحة في دالة دورة الحياة <code>ngAfterContentInit</code></strong>. قبل هذه النقطة، تكون القيمة <code>undefined</code>. راجع قسم <a href="guide/components/lifecycle">دورة الحياة</a> للتفاصيل حول دورة حياة المكوّن.</p>
-<p>يمكنك أيضًا الاستعلام عن نتائج متعددة باستخدام المزخرِف <a href="api/core/ContentChildren"><code>@ContentChildren</code></a>.</p>
+  </div><p>في هذا المثال، يستعلم الـ component <code>CustomExpando</code> عن الابن (child) <code>CustomToggle</code> ويصل إلى النتيجة في <code>ngAfterContentInit</code>.</p>
+<p>يُبقي Angular نتيجة <a href="api/core/ContentChild"><code>@ContentChild</code></a> محدَّثة مع تغير حالة (state) تطبيقك.</p>
+<p><strong>تصبح نتائج الـ content queries متاحة في دالة دورة الحياة (lifecycle) <code>ngAfterContentInit</code></strong>. قبل هذه النقطة، تكون القيمة <code>undefined</code>. راجع قسم <a href="guide/components/lifecycle">دورة الحياة</a> للتفاصيل حول دورة حياة الـ component.</p>
+<p>يمكنك أيضًا الاستعلام عن نتائج متعددة باستخدام الـ decorator <a href="api/core/ContentChildren"><code>@ContentChildren</code></a>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -404,17 +404,17 @@
 <span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  `</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> UserProfile</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
-  </div><p>ينشئ <a href="api/core/ContentChildren"><code>@ContentChildren</code></a> كائن <a href="api/core/QueryList"><code>QueryList</code></a> يحتوي على نتائج الاستعلام. يمكنك الاشتراك في التغييرات التي تطرأ على نتائج الاستعلام بمرور الوقت عبر الخاصية <code>changes</code>.</p>
+  </div><p>ينشئ <a href="api/core/ContentChildren"><code>@ContentChildren</code></a> كائن <a href="api/core/QueryList"><code>QueryList</code></a> يحتوي على نتائج الـ query. يمكنك عمل subscribe في التغييرات التي تطرأ على نتائج الـ query بمرور الوقت عبر الخاصية <code>changes</code>.</p>
 
   <h3 id="decorator-based-query-options">
-    <a href="#decorator-based-query-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خيارات الاستعلامات المعتمدة على المزخرِفات">خيارات الاستعلامات المعتمدة على المزخرِفات</a>
+    <a href="#decorator-based-query-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خيارات الـ queries المعتمدة على الـ decorators">خيارات الـ queries المعتمدة على الـ decorators</a>
   </h3>
-  <p>تقبل جميع مزخرِفات الاستعلام كائن خيارات بوصفه المعامل الثاني. تعمل هذه الخيارات بالطريقة نفسها التي تعمل بها في الاستعلامات المعتمدة على الإشارات، باستثناء ما هو موضح أدناه.</p>
+  <p>تقبل جميع الـ decorators الخاصة بالـ query كائن (object) خيارات بوصفه المعامل (parameter) الثاني. تعمل هذه الخيارات بالطريقة نفسها التي تعمل بها في الـ queries المعتمدة على الـ signals، باستثناء ما هو موضح أدناه.</p>
 
   <h3 id="static-queries">
-    <a href="#static-queries" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الاستعلامات الثابتة (static)">الاستعلامات الثابتة (static)</a>
+    <a href="#static-queries" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ queries الثابتة">الـ queries الثابتة</a>
   </h3>
-  <p>يقبل المزخرِفان <a href="api/core/ViewChild"><code>@ViewChild</code></a> و <a href="api/core/ContentChild"><code>@ContentChild</code></a> الخيار <code>static</code>.</p>
+  <p>تقبل الـ decorators <a href="api/core/ViewChild"><code>@ViewChild</code></a> و <a href="api/core/ContentChild"><code>@ContentChild</code></a> الخيار <code>static</code>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -428,21 +428,21 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.header.text);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>بتعيين <code>static: true</code>، تضمن لـ Angular أن هدف هذا الاستعلام موجود <em>دائمًا</em> ولا يُعرض بشكل شرطي. وهذا يجعل النتيجة متاحة في وقت أبكر، في دالة دورة الحياة <code>ngOnInit</code>.</p>
-<p>لا تُحدَّث نتائج الاستعلامات الثابتة بعد التهيئة.</p>
-<p>الخيار <code>static</code> غير متاح لاستعلامات <a href="api/core/ViewChildren"><code>@ViewChildren</code></a> و <a href="api/core/ContentChildren"><code>@ContentChildren</code></a>.</p>
+  </div><p>بتعيين <code>static: true</code>، تضمن لـ Angular أن هدف هذا الـ query موجود <em>دائمًا</em> ولا يُعرض بشكل شرطي. وهذا يجعل النتيجة متاحة في وقت أبكر، في دالة دورة الحياة (lifecycle) <code>ngOnInit</code>.</p>
+<p>لا تُحدَّث نتائج الـ queries الثابتة (static) بعد التهيئة.</p>
+<p>الخيار <code>static</code> غير متاح للـ queries من نوع <a href="api/core/ViewChildren"><code>@ViewChildren</code></a> و <a href="api/core/ContentChildren"><code>@ContentChildren</code></a>.</p>
 
   <h3 id="using-querylist">
     <a href="#using-querylist" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام QueryList">استخدام QueryList</a>
   </h3>
   <p>يوفّر كل من <a href="api/core/ViewChildren"><code>@ViewChildren</code></a> و <a href="api/core/ContentChildren"><code>@ContentChildren</code></a> كائن <a href="api/core/QueryList"><code>QueryList</code></a> يحتوي على قائمة بالنتائج.</p>
-<p>يقدّم <a href="api/core/QueryList"><code>QueryList</code></a> عددًا من واجهات البرمجة الملائمة للعمل مع النتائج بطريقة تشبه المصفوفات، مثل <code>map</code> و <code>reduce</code> و <code>forEach</code>. ويمكنك الحصول على مصفوفة بالنتائج الحالية باستدعاء <code>toArray</code>.</p>
-<p>يمكنك الاشتراك في الخاصية <code>changes</code> لتنفيذ إجراء ما كلما تغيرت النتائج.</p>
+<p>يقدّم <a href="api/core/QueryList"><code>QueryList</code></a> عددًا من الـ APIs الملائمة للعمل مع النتائج بطريقة تشبه المصفوفات (array)، مثل <code>map</code> و <code>reduce</code> و <code>forEach</code>. ويمكنك الحصول على مصفوفة بالنتائج الحالية باستدعاء <code>toArray</code>.</p>
+<p>يمكنك عمل subscribe في الخاصية <code>changes</code> لتنفيذ إجراء ما كلما تغيرت النتائج.</p>
 
   <h2 id="common-query-pitfalls">
-    <a href="#common-query-pitfalls" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أخطاء شائعة في استخدام الاستعلامات">أخطاء شائعة في استخدام الاستعلامات</a>
+    <a href="#common-query-pitfalls" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أخطاء شائعة في استخدام الـ queries">أخطاء شائعة في استخدام الـ queries</a>
   </h2>
-  <p>عند استخدام الاستعلامات، يمكن للأخطاء الشائعة أن تجعل شيفرتك أصعب في الفهم والصيانة.</p>
-<p>حافظ دائمًا على مصدر واحد موثوق (single source of truth) للحالة المشتركة بين عدة مكوّنات. فهذا يجنّبك السيناريوهات التي تفقد فيها الحالة المكررة في مكوّنات مختلفة تزامنها.</p>
-<p>تجنّب كتابة الحالة مباشرة في المكوّنات الأبناء. يمكن أن يؤدي هذا النمط إلى شيفرة هشة يصعب فهمها وتكون عرضة لأخطاء <a href="errors/NG0100">ExpressionChangedAfterItHasBeenChecked</a>.</p>
-<p>لا تكتب الحالة مباشرة أبدًا في المكوّنات الآباء أو الأسلاف. يمكن أن يؤدي هذا النمط إلى شيفرة هشة يصعب فهمها وتكون عرضة لأخطاء <a href="errors/NG0100">ExpressionChangedAfterItHasBeenChecked</a>.</p>
+  <p>عند استخدام الـ queries، يمكن للأخطاء الشائعة أن تجعل شيفرتك أصعب في الفهم والصيانة.</p>
+<p>حافظ دائمًا على مصدر واحد موثوق (single source of truth) للحالة (state) المشتركة بين عدة components. فهذا يجنّبك السيناريوهات التي تفقد فيها الحالة المكررة في components مختلفة تزامنها.</p>
+<p>تجنّب كتابة الحالة مباشرة في الـ components الأبناء (child). يمكن أن يؤدي هذا النمط إلى شيفرة هشة يصعب فهمها وتكون عرضة لأخطاء <a href="errors/NG0100">ExpressionChangedAfterItHasBeenChecked</a>.</p>
+<p>لا تكتب الحالة مباشرة أبدًا في الـ components الآباء (parent) أو الأسلاف. يمكن أن يؤدي هذا النمط إلى شيفرة هشة يصعب فهمها وتكون عرضة لأخطاء <a href="errors/NG0100">ExpressionChangedAfterItHasBeenChecked</a>.</p>

@@ -11,9 +11,9 @@
       <div class="docs-alert docs-alert-tip">
         <p><strong>نصيحة:</strong> يفترض هذا الدليل أنك قرأت <a href="essentials">دليل الأساسيات</a>. اقرأه أولًا إن كنت جديدًا على Angular.</p>
       </div>
-      <p>مكوّنات (components) Angular أصناف TypeScript، وتخضع لدلالات الوراثة القياسية في
+      <p>الـ components في Angular أصناف (class) TypeScript، وتخضع لدلالات الوراثة القياسية في
 JavaScript.</p>
-<p>يمكن للمكوّن أن يوسّع أي صنف أساسي:</p>
+<p>يمكن للـ component أن يوسّع أي صنف أساسي:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ListboxBase</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -26,11 +26,11 @@ JavaScript.</p>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h2 id="extending-other-components-and-directives">
-    <a href="#extending-other-components-and-directives" class="docs-anchor" tabindex="-1" aria-label="رابط إلى توسيع مكوّنات وموجّهات أخرى">توسيع مكوّنات وموجّهات أخرى</a>
+    <a href="#extending-other-components-and-directives" class="docs-anchor" tabindex="-1" aria-label="رابط إلى توسيع الـ components والـ directives الأخرى">توسيع الـ components والـ directives الأخرى</a>
   </h2>
-  <p>عندما يوسّع مكوّن مكوّنًا آخر أو موجّهًا (directive)، فإنه يرث بعض البيانات الوصفية (metadata) المعرَّفة في
-مزخرِف (decorator) الصنف الأساسي وأعضاء الصنف الأساسي المزخرَفة. ويشمل ذلك
-ربط العنصر المضيف (host bindings) والمُدخلات (inputs) والمُخرجات (outputs) ودوال دورة الحياة (lifecycle).</p>
+  <p>عندما يوسّع component ما الصنف (class) الخاص بـ component آخر أو بـ directive، فإنه يرث بعض الـ metadata المعرَّفة في
+الـ decorator الخاص بالصنف الأساسي وأعضاء الصنف الأساسي المزخرَفة. ويشمل ذلك
+الـ host bindings والـ inputs والـ outputs ودوال دورة الحياة (lifecycle).</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -61,15 +61,15 @@ JavaScript.</p>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>في المثال أعلاه، يرث <code>CustomListbox</code> جميع المعلومات المرتبطة بـ <code>ListboxBase</code>،
-مع تجاوز المحدِّد (selector) والقالب (template) بقيمه الخاصة. لدى <code>CustomListbox</code> مُدخلان (<code>value</code>
-و<code>disabled</code>) ومستمعا أحداث (<code>keydown</code> و<code>click</code>).</p>
-<p>تحصل الأصناف الأبناء في النهاية على <em>اتحاد</em> جميع مُدخلات أسلافها ومُخرجاتها وعمليات ربط العنصر المضيف فيها
+مع تجاوز الـ selector والـ template بقيمه الخاصة. لدى <code>CustomListbox</code> اثنان من الـ inputs هما <code>value</code>
+و<code>disabled</code>، واثنان من مستمعي الأحداث (event listener) هما <code>keydown</code> و<code>click</code>.</p>
+<p>تحصل الأصناف الأبناء (child) في النهاية على <em>اتحاد</em> جميع الـ inputs والـ outputs والـ host bindings في أسلافها
 مع ما لديها هي.</p>
 
   <h3 id="forwarding-injected-dependencies">
-    <a href="#forwarding-injected-dependencies" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تمرير التبعيات المحقونة">تمرير التبعيات المحقونة</a>
+    <a href="#forwarding-injected-dependencies" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تمرير الـ dependencies المحقونة">تمرير الـ dependencies المحقونة</a>
   </h3>
-  <p>عندما يستخدم صنف أساسي <code>inject()</code> مُهيِّئًا لخاصية، يرث الصنف الابن الخاصية تلقائيًا. ولا حاجة إلى تمرير شيء عبر <code>super</code>.</p>
+  <p>عندما يستخدم صنف (class) أساسي <code>inject()</code> مُهيِّئًا لخاصية (property)، يرث الصنف الابن (child) الخاصية تلقائيًا. ولا حاجة إلى تمرير شيء عبر <code>super</code>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
@@ -81,7 +81,7 @@ JavaScript.</p>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> CustomListbox</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> extends</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ListboxBase</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // `element` is inherited from `ListboxBase`.</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>أما إذا كان الصنف الأساسي يحقن التبعيات (dependencies) كمعاملات لدالة البناء (constructor)، فيجب على الصنف الابن تمرير هذه التبعيات صراحةً إلى <code>super</code>.</p>
+  </div><p>أما إذا كان الصنف الأساسي يحقن الـ dependencies كمعاملات (parameter) للـ constructor، فيجب على الصنف الابن تمرير هذه الـ dependencies صراحةً إلى <code>super</code>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
@@ -99,7 +99,7 @@ JavaScript.</p>
   <h3 id="overriding-lifecycle-methods">
     <a href="#overriding-lifecycle-methods" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تجاوز دوال دورة الحياة">تجاوز دوال دورة الحياة</a>
   </h3>
-  <p>إذا عرّف صنف أساسي دالةً من دوال دورة الحياة، مثل <code>ngOnInit</code>، فإن الصنف الابن الذي
+  <p>إذا عرّف صنف (class) أساسي دالةً من دوال دورة الحياة (lifecycle)، مثل <code>ngOnInit</code>، فإن الصنف الابن (child) الذي
 ينفّذ <code>ngOnInit</code> أيضًا <em>يتجاوز</em> تنفيذ الصنف الأساسي. إذا أردت الإبقاء على دالة دورة
 الحياة الخاصة بالصنف الأساسي، فاستدعِ الدالة صراحةً عبر <code>super</code>:</p>
 <div class="docs-code">

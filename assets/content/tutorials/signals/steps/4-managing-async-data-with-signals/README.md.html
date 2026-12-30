@@ -4,11 +4,11 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">إدارة البيانات غير المتزامنة باستخدام الإشارات وواجهة Resources البرمجية</h1>
+    <h1 tabindex="-1">إدارة البيانات غير المتزامنة باستخدام الـ signals مع الـ Resources API</h1>
   </div>
     </header>
-    <p>بعد أن تعلّمت <a href="tutorials/signals/3-deriving-state-with-linked-signals">كيفية اشتقاق الحالة باستخدام الإشارات المرتبطة (linked signals)</a>، لنستكشف كيفية التعامل مع البيانات غير المتزامنة (asynchronous) باستخدام الواجهة البرمجية Resource (Resource API). توفّر هذه الواجهة طريقة قوية لإدارة العمليات غير المتزامنة باستخدام الإشارات، مع دعم مدمج لحالات التحميل ومعالجة الأخطاء وإدارة الطلبات.</p>
-<p>في هذا النشاط، ستتعلم كيف تستخدم الدالة <a href="api/core/resource"><code>resource()</code></a> لتحميل البيانات بشكل غير متزامن، وكيف تتعامل مع الحالات المختلفة للعمليات غير المتزامنة، من خلال بناء أداة لتحميل ملف تعريف المستخدم توضّح عمل Resource API.</p>
+    <p>بعد أن تعلّمت <a href="tutorials/signals/3-deriving-state-with-linked-signals">كيفية اشتقاق الحالة (state) باستخدام الـ linked signals</a>، لنستكشف كيفية التعامل مع البيانات غير المتزامنة (asynchronous) باستخدام الـ Resource API. يوفّر هذا الـ API طريقة قوية لإدارة العمليات غير المتزامنة باستخدام الـ signals، مع دعم مدمج لحالات التحميل ومعالجة الأخطاء وإدارة الطلبات (request).</p>
+<p>في هذا النشاط، ستتعلم كيف تستخدم الدالة <a href="api/core/resource"><code>resource()</code></a> لتحميل البيانات بشكل غير متزامن، وكيف تتعامل مع الحالات المختلفة للعمليات غير المتزامنة، من خلال بناء أداة لتحميل ملف تعريف المستخدم توضّح عمل الـ Resource API.</p>
 <hr />
     <ol class="docs-steps">
       
@@ -16,10 +16,10 @@
       <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="import-resource-function-and-api">
-    <a href="#import-resource-function-and-api" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استورد الدالة resource والواجهة البرمجية">استورد الدالة resource والواجهة البرمجية</a>
+    <a href="#import-resource-function-and-api" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استورد الدالة resource والـ API">استورد الدالة resource والـ API</a>
   </h3>
   
-      <p>أضف <a href="api/core/resource"><code>resource</code></a> إلى عبارات الاستيراد الموجودة، واستورد دالة الواجهة البرمجية الوهمية.</p>
+      <p>أضف <a href="api/core/resource"><code>resource</code></a> إلى عبارات الاستيراد الموجودة، واستورد دالة الـ API الوهمية.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Add resource to existing imports</span></span>
@@ -33,10 +33,10 @@
       <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="create-a-resource-for-user-data">
-    <a href="#create-a-resource-for-user-data" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنشئ موردًا لبيانات المستخدم">أنشئ موردًا لبيانات المستخدم</a>
+    <a href="#create-a-resource-for-user-data" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنشئ resource لبيانات المستخدم">أنشئ resource لبيانات المستخدم</a>
   </h3>
   
-      <p>أضف في صنف المكوّن خاصية تنشئ موردًا (resource) يحمّل بيانات المستخدم بناءً على إشارة لمعرّف المستخدم.</p>
+      <p>أضف في صنف (class) الـ component خاصية (property) تنشئ resource يحمّل بيانات المستخدم بناءً على signal لمعرّف المستخدم.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">userId </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
@@ -52,10 +52,10 @@
       <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="add-methods-to-interact-with-the-resource">
-    <a href="#add-methods-to-interact-with-the-resource" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أضف دوال للتعامل مع المورد">أضف دوال للتعامل مع المورد</a>
+    <a href="#add-methods-to-interact-with-the-resource" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أضف دوال للتعامل مع الـ resource">أضف دوال للتعامل مع الـ resource</a>
   </h3>
   
-      <p>أضف دوال لتغيير معرّف المستخدم وإعادة تحميل المورد.</p>
+      <p>أضف دوال لتغيير معرّف المستخدم وإعادة تحميل الـ resource.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">loadUser</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(id: number) {</span></span>
@@ -65,7 +65,7 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">reloadUser</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.userResource.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">reload</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>يؤدي تغيير إشارة المعاملات params تلقائيًا إلى إعادة التحميل، ويمكنك أيضًا إعادة التحميل يدويًا باستخدام <code>reload()</code>.</p>
+  </div><p>يؤدي تغيير الـ signal الخاص بالمعاملات params تلقائيًا إلى إعادة التحميل، ويمكنك أيضًا إعادة التحميل يدويًا باستخدام <code>reload()</code>.</p>
 
     </li>
     
@@ -73,15 +73,15 @@
       <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="create-computed-signals-for-resource-states">
-    <a href="#create-computed-signals-for-resource-states" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنشئ إشارات محسوبة لحالات المورد">أنشئ إشارات محسوبة لحالات المورد</a>
+    <a href="#create-computed-signals-for-resource-states" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنشئ computed signals لحالات الـ resource">أنشئ computed signals لحالات الـ resource</a>
   </h3>
   
-      <p>أضف إشارات محسوبة للوصول إلى الحالات المختلفة للمورد.</p>
+      <p>أضف computed signals للوصول إلى الحالات المختلفة للـ resource.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">isLoading </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.userResource.isLoading;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">hasError </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/computed">computed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.userResource.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">status</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">===</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'error'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
-  </div><p>توفّر الموارد إشارة <code>status()</code> يمكن أن تكون 'loading' أو 'reloading' أو 'resolved' أو 'error'، وإشارة <code>value()</code> للبيانات المحمّلة، ودالة <code>hasValue()</code> تتحقق بأمان من توفّر البيانات. وتكون قيمة الإشارة <code>isLoading()</code> هي true في كلتا الحالتين 'loading' و'reloading'.</p>
+  </div><p>توفّر الـ resources signal <code>status()</code> يمكن أن يكون 'loading' أو 'reloading' أو 'resolved' أو 'error'، وsignal <code>value()</code> للبيانات المحمّلة، ودالة <code>hasValue()</code> تتحقق بأمان من توفّر البيانات. وتكون قيمة الـ signal <code>isLoading()</code> هي true في كلتا الحالتين 'loading' و'reloading'.</p>
 
     </li>
     
@@ -89,18 +89,18 @@
       <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="wire-up-the-buttons-and-display-resource-states">
-    <a href="#wire-up-the-buttons-and-display-resource-states" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اربط الأزرار واعرض حالات المورد">اربط الأزرار واعرض حالات المورد</a>
+    <a href="#wire-up-the-buttons-and-display-resource-states" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اربط الأزرار واعرض حالات الـ resource">اربط الأزرار واعرض حالات الـ resource</a>
   </h3>
   
-      <p>بنية القالب جاهزة مسبقًا. اربط الآن كل شيء:</p>
-<p>الجزء 1. <strong>أضف معالجات النقر إلى الأزرار:</strong></p>
+      <p>بنية الـ template جاهزة مسبقًا. اربط الآن كل شيء:</p>
+<p>الجزء 1. <strong>أضف معالجات النقر (click handler) إلى الأزرار:</strong></p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (click)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"loadUser(1)"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Load User 1&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (click)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"loadUser(2)"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Load User 2&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (click)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"loadUser(999)"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Load Invalid User&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (click)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"reloadUser()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Reload&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>الجزء 2. <strong>استبدل النص المؤقت بمعالجة حالات المورد:</strong></p>
+  </div><p>الجزء 2. <strong>استبدل النص المؤقت بمعالجة حالات الـ resource:</strong></p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">isLoading</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()) {</span></span>
@@ -113,7 +113,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;{{ userResource.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">value</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().email }}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>يوفّر المورد دوال مختلفة للتحقق من حالته:</p>
+  </div><p>يوفّر الـ resource دوال مختلفة للتحقق من حالته:</p>
 
   <ul class="docs-list">
     <li><code>isLoading()</code> - تكون true أثناء جلب البيانات</li>
@@ -127,13 +127,13 @@
     </li>
     
     </ol>
-    <p>ممتاز! لقد تعلّمت الآن كيف تستخدم الواجهة البرمجية Resource مع الإشارات. مفاهيم أساسية ينبغي تذكّرها:</p>
+    <p>ممتاز! لقد تعلّمت الآن كيف تستخدم الـ Resource API مع الـ signals. مفاهيم أساسية ينبغي تذكّرها:</p>
 
   <ul class="docs-list">
-    <li><strong>الموارد تفاعلية</strong>: تعيد التحميل تلقائيًا عند تغيّر params</li>
-<li><strong>إدارة مدمجة للحالة</strong>: توفّر الموارد الإشارات <code>status()</code> و<code>value()</code> و<code>error()</code></li>
-<li><strong>تنظيف تلقائي</strong>: تتولى الموارد إلغاء الطلبات والتنظيف تلقائيًا</li>
+    <li><strong>الـ resources تفاعلية (reactive)</strong>: تعيد التحميل تلقائيًا عند تغيّر params</li>
+<li><strong>إدارة مدمجة للحالة</strong>: توفّر الـ resources الـ signals <code>status()</code> و<code>value()</code> و<code>error()</code></li>
+<li><strong>تنظيف تلقائي</strong>: تتولى الـ resources إلغاء الطلبات والتنظيف تلقائيًا</li>
 <li><strong>تحكم يدوي</strong>: يمكنك إعادة التحميل أو إلغاء الطلبات يدويًا عند الحاجة</li>
 
   </ul>
-  <p>في الدرس التالي، ستتعلم <a href="tutorials/signals/5-component-communication-with-signals">كيفية تمرير البيانات إلى المكوّنات باستخدام إشارات المُدخلات</a>!</p>
+  <p>في الدرس التالي، ستتعلم <a href="tutorials/signals/5-component-communication-with-signals">كيفية تمرير البيانات إلى الـ components باستخدام الـ input signals</a>!</p>

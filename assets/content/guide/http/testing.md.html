@@ -7,14 +7,14 @@
     <h1 tabindex="-1">اختبار الطلبات</h1>
   </div>
     </header>
-    <p>كما هو الحال مع أي تبعية خارجية، يجب أن تحاكي (mock) الواجهة الخلفية لـ HTTP حتى تتمكن اختباراتك من محاكاة التفاعل مع خادم بعيد. توفر المكتبة <code>@angular/common/http/testing</code> أدوات لالتقاط الطلبات التي يرسلها التطبيق، وإجراء تأكيدات عليها، ومحاكاة الاستجابات لمضاهاة سلوك الواجهة الخلفية لديك.</p>
-<p>صُممت مكتبة الاختبار (test) لنمط ينفذ فيه التطبيق الشيفرة ويرسل الطلبات أولًا. ثم يتوقع الاختبار أن طلبات معينة قد أُرسلت أو لم تُرسل، ويجري تأكيدات على تلك الطلبات، وأخيرًا يقدم الاستجابات عبر "تفريغ" (flush) كل طلب متوقع.</p>
+    <p>كما هو الحال مع أي dependency خارجي، يجب أن تعمل mock للـ HTTP backend حتى تتمكن اختباراتك من محاكاة التفاعل مع خادم (server) بعيد. توفر المكتبة <code>@angular/common/http/testing</code> أدوات لالتقاط الطلبات (request) التي يرسلها التطبيق، وإجراء تأكيدات عليها، وعمل mock للاستجابات (response) لمضاهاة سلوك الـ backend لديك.</p>
+<p>صُممت مكتبة الاختبار لنمط ينفذ فيه التطبيق الشيفرة ويرسل الطلبات أولًا. ثم يتوقع الاختبار أن طلبات معينة قد أُرسلت أو لم تُرسل، ويجري تأكيدات على تلك الطلبات، وأخيرًا يقدم الاستجابات عبر "تفريغ" (flush) كل طلب متوقع.</p>
 <p>وأخيرًا، يمكن للاختبارات التحقق من أن التطبيق لم يرسل أي طلبات غير متوقعة.</p>
 
   <h2 id="setup-for-testing">
     <a href="#setup-for-testing" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الإعداد للاختبار">الإعداد للاختبار</a>
   </h2>
-  <p>لبدء اختبار استخدام <a href="api/common/http/HttpClient"><code>HttpClient</code></a>، اضبط <a href="api/core/testing/TestBed"><code>TestBed</code></a> وأضف <a href="api/common/http/testing/provideHttpClientTesting"><code>provideHttpClientTesting()</code></a> إلى إعداد اختبارك. توفر بيئة اختبار Angular الصنف <a href="api/common/http/HttpClient"><code>HttpClient</code></a>، وتضبطه <a href="api/common/http/testing/provideHttpClientTesting"><code>provideHttpClientTesting()</code></a> ليستخدم واجهة خلفية اختبارية بدلًا من الشبكة الحقيقية. كما توفر <a href="api/common/http/testing/HttpTestingController"><code>HttpTestingController</code></a> الذي ستستخدمه للتفاعل مع الواجهة الخلفية الاختبارية، ووضع التوقعات حول الطلبات المُرسلة، وتفريغ الاستجابات لتلك الطلبات. يمكن حقن (inject) <a href="api/common/http/testing/HttpTestingController"><code>HttpTestingController</code></a> من <a href="api/core/testing/TestBed"><code>TestBed</code></a> بعد ضبطه.</p>
+  <p>لبدء اختبار استخدام <a href="api/common/http/HttpClient"><code>HttpClient</code></a>، اضبط <a href="api/core/testing/TestBed"><code>TestBed</code></a> وأضف <a href="api/common/http/testing/provideHttpClientTesting"><code>provideHttpClientTesting()</code></a> إلى إعداد اختبارك. توفر بيئة اختبار Angular الصنف <a href="api/common/http/HttpClient"><code>HttpClient</code></a>، وتضبطه <a href="api/common/http/testing/provideHttpClientTesting"><code>provideHttpClientTesting()</code></a> ليستخدم backend اختباريًا بدلًا من الشبكة الحقيقية. كما توفر <a href="api/common/http/testing/HttpTestingController"><code>HttpTestingController</code></a> الذي ستستخدمه للتفاعل مع الـ backend الاختباري، ووضع التوقعات حول الطلبات (request) المُرسلة، وتفريغ الاستجابات (response) لتلك الطلبات. يمكن حقن (inject) <a href="api/common/http/testing/HttpTestingController"><code>HttpTestingController</code></a> من <a href="api/core/testing/TestBed"><code>TestBed</code></a> بعد ضبطه.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/testing/TestBed">TestBed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">configureTestingModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -25,12 +25,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> httpTesting</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/testing/TestBed">TestBed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/common/http/testing/HttpTestingController">HttpTestingController</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
-  </div><p>والآن عندما ترسل اختباراتك طلبات، ستصل إلى الواجهة الخلفية الاختبارية بدلًا من العادية. يمكنك استخدام <code>httpTesting</code> لإجراء تأكيدات على تلك الطلبات.</p>
+  </div><p>والآن عندما ترسل اختباراتك طلبات، ستصل إلى الـ backend الاختباري بدلًا من العادي. يمكنك استخدام <code>httpTesting</code> لإجراء تأكيدات على تلك الطلبات.</p>
 
   <h3 id="configuring-httpclient-in-tests">
     <a href="#configuring-httpclient-in-tests" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ضبط HttpClient في الاختبارات">ضبط <code>HttpClient</code> في الاختبارات</a>
   </h3>
-  <p>إذا احتاج اختبار إلى ضبط ميزات <a href="api/common/http/HttpClient"><code>HttpClient</code></a>، مثل المعترِضات (interceptors)، فأضف <code>provideHttpClient(...)</code> قبل <a href="api/common/http/testing/provideHttpClientTesting"><code>provideHttpClientTesting()</code></a>.
+  <p>إذا احتاج اختبار إلى ضبط ميزات <a href="api/common/http/HttpClient"><code>HttpClient</code></a>، مثل الـ interceptors، فأضف <code>provideHttpClient(...)</code> قبل <a href="api/common/http/testing/provideHttpClientTesting"><code>provideHttpClientTesting()</code></a>.
 </p>
 
       <div class="docs-alert docs-alert-important">
@@ -45,7 +45,7 @@
   <h2 id="expecting-and-answering-requests">
     <a href="#expecting-and-answering-requests" class="docs-anchor" tabindex="-1" aria-label="رابط إلى توقع الطلبات والرد عليها">توقع الطلبات والرد عليها</a>
   </h2>
-  <p>على سبيل المثال، يمكنك كتابة اختبار يتوقع حدوث طلب GET ويقدم استجابة محاكاة:</p>
+  <p>على سبيل المثال، يمكنك كتابة اختبار يتوقع حدوث طلب (request) GET ويقدم استجابة (response) mock:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/testing/TestBed">TestBed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">configureTestingModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -93,7 +93,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>مفيد:</strong> تطابق واجهات التوقع البرمجية عنوان URL الكامل للطلبات، بما في ذلك أي معاملات استعلام.</p>
+        <p><strong>مفيد:</strong> تطابق الـ APIs الخاصة بالتوقعات عنوان URL الكامل للطلبات، بما في ذلك أي query parameters.</p>
       </div>
       <p>الخطوة الأخيرة، وهي التحقق من عدم بقاء أي طلبات معلقة، شائعة بما يكفي لنقلها إلى خطوة <code>afterEach()</code>:</p>
 <div class="docs-code">
@@ -106,7 +106,7 @@
   <h2 id="handling-more-than-one-request-at-once">
     <a href="#handling-more-than-one-request-at-once" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التعامل مع أكثر من طلب في وقت واحد">التعامل مع أكثر من طلب في وقت واحد</a>
   </h2>
-  <p>إذا احتجت إلى الرد على طلبات مكررة في اختبارك، فاستخدم الواجهة البرمجية <code>match()</code> بدلًا من <code>expectOne()</code>. فهي تأخذ الوسائط نفسها لكنها تُرجع مصفوفة من الطلبات المطابقة. وبعد إرجاعها، تُستبعد هذه الطلبات من المطابقات اللاحقة، وتقع على عاتقك مسؤولية تفريغها والتحقق منها.</p>
+  <p>إذا احتجت إلى الرد على طلبات (request) مكررة في اختبارك، فاستخدم الـ API <code>match()</code> بدلًا من <code>expectOne()</code>. فهو يأخذ الوسائط (argument) نفسها لكنه يُرجع مصفوفة (array) من الطلبات المطابقة. وبعد إرجاعها، تُستبعد هذه الطلبات من المطابقات اللاحقة، وتقع على عاتقك مسؤولية تفريغها والتحقق منها.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> allGetRequests</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> httpTesting.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">match</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({method: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'GET'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
@@ -117,12 +117,12 @@
   <h2 id="advanced-matching">
     <a href="#advanced-matching" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المطابقة المتقدمة">المطابقة المتقدمة</a>
   </h2>
-  <p>تقبل جميع دوال المطابقة دالة شرطية (predicate) لمنطق المطابقة المخصص:</p>
+  <p>تقبل جميع دوال (function) المطابقة دالة شرطية (predicate) لمنطق المطابقة المخصص:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Look for one request that has a request body.</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> requestsWithBody</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> httpTesting.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">expectOne</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">((</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">req</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> req.body </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!==</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
-  </div><p>تتأكد الدالة <code>expectNone</code> من عدم وجود أي طلبات تطابق المعايير المحددة.</p>
+  </div><p>تتأكد الدالة <code>expectNone</code> من عدم وجود أي طلبات (request) تطابق المعايير المحددة.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Assert that no mutation requests have been issued.</span></span>
@@ -131,12 +131,12 @@
   <h2 id="testing-error-handling">
     <a href="#testing-error-handling" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اختبار معالجة الأخطاء">اختبار معالجة الأخطاء</a>
   </h2>
-  <p>ينبغي أن تختبر استجابات تطبيقك عند فشل طلبات HTTP.</p>
+  <p>ينبغي أن تختبر استجابات تطبيقك عند فشل طلبات (request) HTTP.</p>
 
   <h3 id="backend-errors">
-    <a href="#backend-errors" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أخطاء الواجهة الخلفية">أخطاء الواجهة الخلفية</a>
+    <a href="#backend-errors" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أخطاء الـ backend">أخطاء الـ backend</a>
   </h3>
-  <p>لاختبار معالجة أخطاء الواجهة الخلفية (عندما يُرجع الخادم رمز حالة غير ناجح)، فرّغ الطلبات باستجابة خطأ تحاكي ما ستُرجعه الواجهة الخلفية لديك عند فشل طلب.</p>
+  <p>لاختبار معالجة أخطاء الـ backend (عندما يُرجع الخادم (server) رمز حالة غير ناجح)، فرّغ الطلبات (request) باستجابة (response) خطأ تحاكي ما سيُرجعه الـ backend لديك عند فشل طلب.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> req</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> httpTesting.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">expectOne</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/api/config'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
@@ -147,7 +147,7 @@
   <h3 id="network-errors">
     <a href="#network-errors" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أخطاء الشبكة">أخطاء الشبكة</a>
   </h3>
-  <p>قد تفشل الطلبات أيضًا بسبب أخطاء الشبكة، التي يبلّغ عنها <a href="api/common/http/HttpClient"><code>HttpClient</code></a> في صورة <a href="api/common/http/HttpErrorResponse"><code>HttpErrorResponse</code></a> تكون فيها قيمة <code>status</code> هي <code>0</code>. يمكن محاكاتها بالدالة <code>error()</code>، التي تغلّف <code>ProgressEvent</code> المعطى في استجابة من هذا النوع:</p>
+  <p>قد تفشل الطلبات (request) أيضًا بسبب أخطاء الشبكة، التي يبلّغ عنها <a href="api/common/http/HttpClient"><code>HttpClient</code></a> في صورة <a href="api/common/http/HttpErrorResponse"><code>HttpErrorResponse</code></a> تكون فيها قيمة <code>status</code> هي <code>0</code>. يمكن محاكاتها بالدالة <code>error()</code>، التي تغلّف <code>ProgressEvent</code> المعطى في استجابة (response) من هذا النوع:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> req</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> httpTesting.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">expectOne</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/api/config'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
@@ -156,11 +156,11 @@
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Assert that the application successfully handled the network error.</span></span></code></pre>
   </div>
   <h2 id="testing-an-interceptor">
-    <a href="#testing-an-interceptor" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اختبار معترِض">اختبار معترِض</a>
+    <a href="#testing-an-interceptor" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اختبار الـ interceptor">اختبار الـ interceptor</a>
   </h2>
-  <p>ينبغي أن تختبر أن معترِضاتك تعمل في الظروف المطلوبة.</p>
-<p>على سبيل المثال، قد يكون مطلوبًا من تطبيق أن يضيف رمز مصادقة (token) تولده خدمة إلى كل طلب صادر.
-يمكن فرض هذا السلوك باستخدام معترِض:</p>
+  <p>ينبغي أن تختبر أن الـ interceptors تعمل في الظروف المطلوبة.</p>
+<p>على سبيل المثال، قد يكون مطلوبًا من تطبيق أن يضيف authentication token يولده service إلى كل طلب (request) صادر.
+يمكن فرض هذا السلوك باستخدام interceptor:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> function</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> authInterceptor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
@@ -174,7 +174,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  return</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> next</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(clonedRequest);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>ينبغي أن يعتمد إعداد <a href="api/core/testing/TestBed"><code>TestBed</code></a> لهذا المعترِض على الميزة <a href="api/common/http/withInterceptors"><code>withInterceptors</code></a>.</p>
+  </div><p>ينبغي أن يعتمد إعداد <a href="api/core/testing/TestBed"><code>TestBed</code></a> لهذا الـ interceptor على الميزة <a href="api/common/http/withInterceptors"><code>withInterceptors</code></a>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/testing/TestBed">TestBed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">configureTestingModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -185,7 +185,7 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/http/testing/provideHttpClientTesting">provideHttpClientTesting</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>يمكن لـ <a href="api/common/http/testing/HttpTestingController"><code>HttpTestingController</code></a> استرجاع نسخة (instance) الطلب التي يمكن بعد ذلك فحصها للتأكد من أن الطلب قد عُدّل.</p>
+  </div><p>يمكن لـ <a href="api/common/http/testing/HttpTestingController"><code>HttpTestingController</code></a> استرجاع نسخة الطلب التي يمكن بعد ذلك فحصها للتأكد من أن الطلب قد عُدّل.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> service</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/testing/TestBed">TestBed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(AuthService);</span></span>
@@ -197,7 +197,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> req</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> httpTesting.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">expectOne</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/api/config'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">expect</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(req.request.headers.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'X-Authentication-Token'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toEqual</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(service.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">getAuthToken</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">());</span></span></code></pre>
-  </div><p>يمكن تنفيذ معترِض مشابه باستخدام المعترِضات المعتمدة على الأصناف:</p>
+  </div><p>يمكن تنفيذ interceptor مشابه باستخدام الـ interceptors المعتمدة على الأصناف (class):</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Injectable">Injectable</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>

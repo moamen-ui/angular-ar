@@ -7,7 +7,7 @@
         
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">حقن التبعيات</h1>
+    <h1 tabindex="-1">الـ dependency injection</h1>
   </div>
 
         <p><!-- markdownlint-disable-line -->
@@ -523,20 +523,20 @@
 
     </div>
   </div>
-  <p>عندما تحتاج إلى مشاركة المنطق بين المكوّنات، يستفيد Angular من نمط التصميم <a href="guide/di">حقن التبعيات</a> (dependency injection)، الذي يتيح لك إنشاء «خدمة» (service) تمكّنك من حقن الشيفرة في المكوّنات مع إدارتها من مصدر واحد موثوق.</p>
+  <p>عندما تحتاج إلى مشاركة المنطق بين الـ components، يستفيد Angular من نمط التصميم <a href="guide/di">dependency injection</a>، الذي يتيح لك إنشاء «service» يمكّنك من حقن الشيفرة في الـ components مع إدارتها من مصدر واحد موثوق.</p>
 
   <h2 id="what-are-services">
-    <a href="#what-are-services" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ما الخدمات؟">ما الخدمات؟</a>
+    <a href="#what-are-services" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ما الـ services؟">ما الـ services؟</a>
   </h2>
-  <p>الخدمات أجزاء من الشيفرة قابلة لإعادة الاستخدام يمكن حقنها.</p>
-<p>على غرار تعريف المكوّن، تتألف الخدمات مما يلي:</p>
+  <p>الـ services أجزاء من الشيفرة قابلة لإعادة الاستخدام يمكن حقنها.</p>
+<p>على غرار تعريف الـ component، تتألف الـ services مما يلي:</p>
 
   <ul class="docs-list">
-    <li><strong>مزخرِف TypeScript</strong> يصرّح بأن الصنف خدمة Angular عبر <a href="api/core/Service"><code>@Service</code></a>، ويتيح لك تعريف خدمة يمكن الوصول إليها من أي مكان في تطبيقك.</li>
-<li><strong>صنف TypeScript</strong> يعرّف الشيفرة المطلوبة التي ستصبح متاحة عند حقن الخدمة</li>
+    <li><strong>الـ TypeScript decorator</strong> يصرّح بأن الصنف (class) هو service في Angular عبر <a href="api/core/Service"><code>@Service</code></a>، ويتيح لك تعريف service يمكن الوصول إليه من أي مكان في تطبيقك.</li>
+<li><strong>صنف TypeScript</strong> يعرّف الشيفرة المطلوبة التي ستصبح متاحة عند حقن الـ service</li>
 
   </ul>
-  <p>إليك مثالًا لخدمة <code>Calculator</code>.</p>
+  <p>إليك مثالًا لـ service <code>Calculator</code>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -549,16 +549,16 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h2 id="how-to-use-a-service">
-    <a href="#how-to-use-a-service" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كيفية استخدام خدمة">كيفية استخدام خدمة</a>
+    <a href="#how-to-use-a-service" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كيفية استخدام service">كيفية استخدام service</a>
   </h2>
-  <p>عندما تريد استخدام خدمة في مكوّن، عليك أن:</p>
+  <p>عندما تريد استخدام service في component، عليك أن:</p>
 
     <ol class="docs-ordered-list">
-      <li>تستورد الخدمة</li>
-<li>تصرّح عن حقل في الصنف تُحقن فيه الخدمة. أسنِد إلى حقل الصنف نتيجة استدعاء الدالة المدمجة <a href="api/core/inject"><code>inject</code></a> التي تنشئ الخدمة</li>
+      <li>تستورد الـ service</li>
+<li>تصرّح عن حقل في الصنف (class) يُحقن فيه الـ service. أسنِد إلى حقل الصنف نتيجة استدعاء الدالة المدمجة <a href="api/core/inject"><code>inject</code></a> التي تنشئ الـ service</li>
 
     </ol>
-    <p>إليك كيف قد يبدو ذلك في المكوّن <code>Receipt</code>:</p>
+    <p>إليك كيف قد يبدو ذلك في الـ component <code>Receipt</code>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -572,7 +572,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  private</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> calculator</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(Calculator);</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  totalCost</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.calculator.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">add</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">50</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">25</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>في هذا المثال، يُستخدم <code>Calculator</code> باستدعاء دالة Angular <a href="api/core/inject"><code>inject</code></a> وتمرير الخدمة إليها.</p>
+  </div><p>في هذا المثال، يُستخدم <code>Calculator</code> باستدعاء دالة Angular <a href="api/core/inject"><code>inject</code></a> وتمرير الـ service إليها.</p>
 
   <h2 id="next-step">
     <a href="#next-step" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الخطوة التالية">الخطوة التالية</a>
@@ -585,7 +585,7 @@
     </a>
     
     <a class="docs-pill" href="guide/di">
-      الدليل المتعمق لحقن التبعيات
+      الدليل المتعمق للـ dependency injection
     </a>
     
 

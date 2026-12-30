@@ -7,16 +7,16 @@
     <h1 tabindex="-1">استخدام EnvironmentProviders في سياق خاطئ</h1>
   </div>
     </header>
-    <p>يحدث هذا الخطأ عند استخدام <a href="api/core/EnvironmentProviders"><code>EnvironmentProviders</code></a> في سياق لا يقبل سوى المزوّدات (providers) العادية، مثل مصفوفة <code>providers</code> في مكوّن (component). صُمّمت مزوّدات البيئة للإعدادات على مستوى التطبيق كله، ولا يمكن استخدامها إلا في حاقنات البيئة (مثل الحاقن الجذر المهيأ في <a href="api/platform-browser/bootstrapApplication"><code>bootstrapApplication</code></a> أو إعدادات المسارات).</p>
+    <p>يحدث هذا الخطأ عند استخدام <a href="api/core/EnvironmentProviders"><code>EnvironmentProviders</code></a> في سياق لا يقبل سوى الـ providers العادية، مثل مصفوفة <code>providers</code> في الـ component. صُمّمت الـ environment providers للإعدادات على مستوى التطبيق كله، ولا يمكن استخدامها إلا في الـ environment injectors (مثل الـ root injector المهيأ في <a href="api/platform-browser/bootstrapApplication"><code>bootstrapApplication</code></a> أو إعدادات الـ routes).</p>
 
   <h2 id="common-scenarios">
     <a href="#common-scenarios" class="docs-anchor" tabindex="-1" aria-label="رابط إلى سيناريوهات شائعة">سيناريوهات شائعة</a>
   </h2>
   
   <h3 id="using-providehttpclient-in-component-providers">
-    <a href="#using-providehttpclient-in-component-providers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام provideHttpClient() في مزوّدات المكوّن">استخدام <code>provideHttpClient()</code> في مزوّدات المكوّن</a>
+    <a href="#using-providehttpclient-in-component-providers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام provideHttpClient() في الـ providers الخاصة بالـ component">استخدام <code>provideHttpClient()</code> في الـ providers الخاصة بالـ component</a>
   </h3>
-  <p>تُرجع دوال مثل <a href="api/common/http/provideHttpClient"><code>provideHttpClient()</code></a> قيمًا من نوع <a href="api/core/EnvironmentProviders"><code>EnvironmentProviders</code></a>، ولا يمكن استخدامها على مستوى المكوّن:</p>
+  <p>تُرجع دوال (function) مثل <a href="api/common/http/provideHttpClient"><code>provideHttpClient()</code></a> قيمًا من نوع <a href="api/core/EnvironmentProviders"><code>EnvironmentProviders</code></a>، ولا يمكن استخدامها على مستوى الـ component:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -27,7 +27,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> UserProfile</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
   </div>
   <h3 id="using-importprovidersfrom-in-component-providers">
-    <a href="#using-importprovidersfrom-in-component-providers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام importProvidersFrom() في مزوّدات المكوّن">استخدام <code>importProvidersFrom()</code> في مزوّدات المكوّن</a>
+    <a href="#using-importprovidersfrom-in-component-providers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام importProvidersFrom() في الـ providers الخاصة بالـ component">استخدام <code>importProvidersFrom()</code> في الـ providers الخاصة بالـ component</a>
   </h3>
   <p>تُرجع الدالة <a href="api/core/importProvidersFrom"><code>importProvidersFrom()</code></a> أيضًا <a href="api/core/EnvironmentProviders"><code>EnvironmentProviders</code></a>:</p>
 <div class="docs-code">
@@ -42,12 +42,12 @@
   <h2 id="debugging-the-error">
     <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تصحيح الخطأ">تصحيح الخطأ</a>
   </h2>
-  <p>انقل مزوّدات البيئة إلى موضع مناسب:</p>
+  <p>انقل الـ environment providers إلى موضع مناسب:</p>
 
   <h3 id="for-application-wide-providers">
-    <a href="#for-application-wide-providers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى للمزوّدات على مستوى التطبيق">للمزوّدات على مستوى التطبيق</a>
+    <a href="#for-application-wide-providers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى للـ providers على مستوى التطبيق">للـ providers على مستوى التطبيق</a>
   </h3>
-  <p>اضبط مزوّدات البيئة في <a href="api/platform-browser/bootstrapApplication"><code>bootstrapApplication</code></a>:</p>
+  <p>اضبط الـ environment providers في <a href="api/platform-browser/bootstrapApplication"><code>bootstrapApplication</code></a>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(App, {</span></span>
@@ -55,9 +55,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
   <h3 id="for-route-specific-providers">
-    <a href="#for-route-specific-providers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى للمزوّدات الخاصة بمسار">للمزوّدات الخاصة بمسار</a>
+    <a href="#for-route-specific-providers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى للـ providers الخاصة بالـ route">للـ providers الخاصة بالـ route</a>
   </h3>
-  <p>استخدم مصفوفة <code>providers</code> في إعدادات المسارات:</p>
+  <p>استخدم مصفوفة <code>providers</code> في إعدادات الـ routes:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> routes</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/router/Routes">Routes</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [</span></span>
@@ -69,9 +69,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
   </div>
   <h3 id="for-component-level-services">
-    <a href="#for-component-level-services" class="docs-anchor" tabindex="-1" aria-label="رابط إلى للخدمات على مستوى المكوّن">للخدمات على مستوى المكوّن</a>
+    <a href="#for-component-level-services" class="docs-anchor" tabindex="-1" aria-label="رابط إلى للـ services على مستوى الـ component">للـ services على مستوى الـ component</a>
   </h3>
-  <p>إذا كنت تحتاج إلى خدمات (services) نطاقها المكوّن، فاستخدم المزوّدات العادية بدلًا من مزوّدات البيئة:</p>
+  <p>إذا كنت تحتاج إلى services نطاقها الـ component، فاستخدم الـ providers العادية بدلًا من الـ environment providers:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>

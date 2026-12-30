@@ -9,9 +9,9 @@
     </header>
     
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> يوصي فريق Angular باستخدام <a href="guide/components">المكوّنات المستقلة</a> (standalone components) بدلًا من <a href="api/core/NgModule"><code>NgModule</code></a> في كل الشيفرة الجديدة. استخدم هذا الدليل لفهم الشيفرة القائمة المبنية باستخدام <a href="api/core/NgModule"><code>@NgModule</code></a>.</p>
+        <p><strong>مهم:</strong> يوصي فريق Angular باستخدام <a href="guide/components">الـ standalone components</a> بدلًا من <a href="api/core/NgModule"><code>NgModule</code></a> في كل الشيفرة الجديدة. استخدم هذا الدليل لفهم الشيفرة القائمة المبنية باستخدام <a href="api/core/NgModule"><code>@NgModule</code></a>.</p>
       </div>
-      <p>وحدة NgModule صنف مُعلَّم بالمزخرِف (decorator) <a href="api/core/NgModule"><code>@NgModule</code></a>. يقبل هذا المزخرِف <em>بيانات وصفية (metadata)</em> تُخبر Angular بكيفية ترجمة قوالب (templates) المكوّنات وإعداد حقن التبعيات (dependency injection).</p>
+      <p>الـ NgModule صنف (class) مُعلَّم بالـ decorator <a href="api/core/NgModule"><code>@NgModule</code></a>. يقبل هذا الـ decorator <em>metadata</em> يُخبر Angular بكيفية ترجمة الـ templates الخاصة بالـ components وإعداد الـ dependency injection.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/NgModule">NgModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -20,18 +20,18 @@
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  // Metadata goes here</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> CustomMenuModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
-  </div><p>تتولى NgModule مسؤوليتين رئيسيتين:</p>
+  </div><p>يتولى الـ NgModule مسؤوليتين رئيسيتين:</p>
 
   <ul class="docs-list">
-    <li>التصريح عن المكوّنات والموجّهات (directives) والأنابيب (pipes) التابعة لـ NgModule</li>
-<li>إضافة مزوّدات (providers) إلى الحاقن (injector) للمكوّنات والموجّهات والأنابيب التي تستورد NgModule</li>
+    <li>التصريح عن الـ components والـ directives والـ pipes التابعة لـ NgModule</li>
+<li>إضافة الـ providers إلى الـ injector للـ components والـ directives والـ pipes التي تستورد NgModule</li>
 
   </ul>
   
   <h2 id="declarations">
     <a href="#declarations" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التصريحات">التصريحات</a>
   </h2>
-  <p>تصرّح خاصية <code>declarations</code> في البيانات الوصفية لـ <a href="api/core/NgModule"><code>@NgModule</code></a> عن المكوّنات والموجّهات والأنابيب التابعة لـ NgModule.</p>
+  <p>تصرّح خاصية <code>declarations</code> في الـ metadata الخاص بـ <a href="api/core/NgModule"><code>@NgModule</code></a> عن الـ components والـ directives والـ pipes التابعة لـ NgModule.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/NgModule">NgModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -40,8 +40,8 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  declarations: [CustomMenu, CustomMenuItem],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> CustomMenuModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
-  </div><p>في المثال أعلاه، ينتمي المكوّنان <code>CustomMenu</code> و<code>CustomMenuItem</code> إلى <code>CustomMenuModule</code>.</p>
-<p>تقبل خاصية <code>declarations</code> أيضًا <em>مصفوفات</em> من المكوّنات والموجّهات والأنابيب. ويمكن لهذه المصفوفات بدورها أن تحتوي على مصفوفات أخرى.</p>
+  </div><p>في المثال أعلاه، ينتمي كلا الـ components <code>CustomMenu</code> و<code>CustomMenuItem</code> إلى <code>CustomMenuModule</code>.</p>
+<p>تقبل خاصية <code>declarations</code> أيضًا <em>مصفوفات</em> (array) من الـ components والـ directives والـ pipes. ويمكن لهذه المصفوفات بدورها أن تحتوي على مصفوفات أخرى.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> MENU_COMPONENTS</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [CustomMenu, CustomMenuItem];</span></span>
@@ -54,8 +54,8 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  declarations: [</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">WIDGETS</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, CustomCheckbox],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> CustomMenuModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
-  </div><p>إذا اكتشف Angular أن أي مكوّنات أو موجّهات أو أنابيب مصرَّح عنها في أكثر من NgModule واحدة، فإنه يُبلغ عن خطأ.</p>
-<p>يجب تعليم أي مكوّنات أو موجّهات أو أنابيب صراحةً بـ <code>standalone: false</code> حتى يمكن التصريح عنها في NgModule.</p>
+  </div><p>إذا اكتشف Angular أن أي components أو directives أو pipes مصرَّح عنها في أكثر من NgModule واحد، فإنه يُبلغ عن خطأ.</p>
+<p>يجب تعليم أي components أو directives أو pipes صراحةً بـ <code>standalone: false</code> حتى يمكن التصريح عنها في NgModule.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -70,7 +70,7 @@
   <h3 id="imports">
     <a href="#imports" class="docs-anchor" tabindex="-1" aria-label="رابط إلى imports">imports</a>
   </h3>
-  <p>قد تعتمد المكوّنات المصرَّح عنها في NgModule على مكوّنات وموجّهات وأنابيب أخرى. أضِف هذه التبعيات (dependencies) إلى خاصية <code>imports</code> في البيانات الوصفية لـ <a href="api/core/NgModule"><code>@NgModule</code></a>.</p>
+  <p>قد تعتمد الـ components المصرَّح عنها في NgModule على الـ components والـ directives والـ pipes الأخرى. أضِف هذه الـ dependencies إلى خاصية <code>imports</code> في الـ metadata الخاص بـ <a href="api/core/NgModule"><code>@NgModule</code></a>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/NgModule">NgModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -80,12 +80,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  declarations: [CustomMenu, CustomMenuItem],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> CustomMenuModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
-  </div><p>تقبل مصفوفة <code>imports</code> وحدات NgModules أخرى، وكذلك المكوّنات والموجّهات والأنابيب المستقلة.</p>
+  </div><p>تقبل مصفوفة <code>imports</code> الـ NgModules الأخرى، وكذلك الـ components والـ directives والـ pipes من نوع standalone.</p>
 
   <h3 id="exports">
     <a href="#exports" class="docs-anchor" tabindex="-1" aria-label="رابط إلى exports">exports</a>
   </h3>
-  <p>يمكن لـ NgModule أن <em>تُصدِّر</em> المكوّنات والموجّهات والأنابيب المصرَّح عنها فيها بحيث تكون متاحة للمكوّنات ووحدات NgModules الأخرى.</p>
+  <p>يمكن لـ NgModule أن <em>يُصدِّر</em> الـ components والـ directives والـ pipes المصرَّح عنها فيه بحيث تكون متاحة للـ components والـ NgModules الأخرى.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/NgModule">NgModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -97,7 +97,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  exports: [CustomMenu, CustomMenuItem],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> CustomMenuModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
-  </div><p>غير أن خاصية <code>exports</code> لا تقتصر على التصريحات. فيمكن لـ NgModule أيضًا أن تُصدِّر أي مكوّنات وموجّهات وأنابيب ووحدات NgModules أخرى تستوردها.</p>
+  </div><p>غير أن خاصية <code>exports</code> لا تقتصر على التصريحات. فيمكن لـ NgModule أيضًا أن يُصدِّر أيًّا من الـ components والـ directives والـ pipes والـ NgModules الأخرى التي تستوردها.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/NgModule">NgModule</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -110,17 +110,17 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> CustomMenuModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
   </div>
   <h2 id="ngmodule-providers">
-    <a href="#ngmodule-providers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مزوّدو NgModule">مزوّدو <code>NgModule</code></a>
+    <a href="#ngmodule-providers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ providers في NgModule">الـ providers في <code>NgModule</code></a>
   </h2>
   
       <div class="docs-alert docs-alert-tip">
-        <p><strong>نصيحة:</strong> راجع <a href="guide/di">دليل حقن التبعيات</a> للحصول على معلومات عن حقن التبعيات والمزوّدات.</p>
+        <p><strong>نصيحة:</strong> راجع <a href="guide/di">دليل الـ dependency injection</a> للحصول على معلومات عن الـ dependency injection والـ providers.</p>
       </div>
-      <p>يمكن لـ <a href="api/core/NgModule"><code>NgModule</code></a> أن تحدّد <code>providers</code> للتبعيات المحقونة. ويكون هؤلاء المزوّدون متاحين لما يلي:</p>
+      <p>يمكن لـ <a href="api/core/NgModule"><code>NgModule</code></a> أن يحدّد <code>providers</code> للـ dependencies المحقونة. وتكون هذه الـ providers متاحة لما يلي:</p>
 
   <ul class="docs-list">
-    <li>أي مكوّن أو موجّه أو أنبوب مستقل يستورد NgModule، و</li>
-<li><code>declarations</code> و<code>providers</code> الخاصة بأي NgModule <em>أخرى</em> تستورد NgModule.</li>
+    <li>أي component أو directive أو pipe من نوع standalone يستورد NgModule، و</li>
+<li><code>declarations</code> و<code>providers</code> الخاصة بأي NgModule <em>آخر</em> يستورد NgModule.</li>
 
   </ul>
   <div class="docs-code">
@@ -144,24 +144,24 @@
   </div><p>في المثال أعلاه:</p>
 
   <ul class="docs-list">
-    <li>توفّر <code>CustomMenuModule</code> الخدمة <code>OverlayManager</code>.</li>
-<li>يمكن للمكوّنين <code>CustomMenu</code> و<code>CustomMenuItem</code> أن يحقنا <code>OverlayManager</code> لأنهما مصرَّح عنهما في <code>CustomMenuModule</code>.</li>
-<li>يمكن لـ <code>UserProfile</code> أن يحقن <code>OverlayManager</code> لأن NgModule الخاصة به تستورد <code>CustomMenuModule</code>.</li>
-<li>يمكن لـ <code>UserDataClient</code> أن يحقن <code>OverlayManager</code> لأن NgModule الخاصة به تستورد <code>CustomMenuModule</code>.</li>
+    <li>يوفّر <code>CustomMenuModule</code> الـ service <code>OverlayManager</code>.</li>
+<li>يمكن لكلا الـ components <code>CustomMenu</code> و<code>CustomMenuItem</code> أن يحقنا <code>OverlayManager</code> لأنهما مصرَّح عنهما في <code>CustomMenuModule</code>.</li>
+<li>يمكن لـ <code>UserProfile</code> أن يحقن <code>OverlayManager</code> لأن NgModule الخاص به يستورد <code>CustomMenuModule</code>.</li>
+<li>يمكن لـ <code>UserDataClient</code> أن يحقن <code>OverlayManager</code> لأن NgModule الخاص به يستورد <code>CustomMenuModule</code>.</li>
 
   </ul>
   
   <h3 id="the-forroot-and-forchild-pattern">
     <a href="#the-forroot-and-forchild-pattern" class="docs-anchor" tabindex="-1" aria-label="رابط إلى نمط forRoot وforChild">نمط <code>forRoot</code> و<code>forChild</code></a>
   </h3>
-  <p>تعرّف بعض وحدات NgModules دالة ثابتة باسم <code>forRoot</code> تقبل بعض الإعدادات وتُرجع مصفوفة من المزوّدات. واسم "<code>forRoot</code>" اصطلاح يشير إلى أن المقصود إضافة هذه المزوّدات حصرًا إلى <em>جذر</em> تطبيقك أثناء الإقلاع (bootstrap).</p>
-<p>أي مزوّدات تُضاف بهذه الطريقة تُحمَّل فورًا، مما يزيد حجم حزمة JavaScript عند التحميل الأولي للصفحة.</p>
+  <p>تعرّف بعض الـ NgModules دالة ثابتة (static) باسم <code>forRoot</code> تقبل بعض الإعدادات وتُرجع مصفوفة (array) من الـ providers. واسم "<code>forRoot</code>" اصطلاح يشير إلى أن المقصود إضافة هذه الـ providers حصرًا إلى الـ <em>root</em> في تطبيقك أثناء الـ bootstrap.</p>
+<p>أي providers تُضاف بهذه الطريقة تُحمَّل بأسلوب eager، مما يزيد حجم الـ bundle الخاص بـ JavaScript عند التحميل الأولي للصفحة.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(MyApplicationRoot, {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [CustomMenuModule.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">forRoot</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* some config */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>وبالمثل، قد تعرّف بعض وحدات NgModules دالة ثابتة باسم <code>forChild</code> تشير إلى أن المقصود إضافة المزوّدات إلى مكوّنات داخل التسلسل الهرمي لتطبيقك.</p>
+  </div><p>وبالمثل، قد تعرّف بعض الـ NgModules دالة ثابتة باسم <code>forChild</code> تشير إلى أن المقصود إضافة الـ providers إلى components داخل التسلسل الهرمي لتطبيقك.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -173,14 +173,14 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h2 id="bootstrapping-an-application">
-    <a href="#bootstrapping-an-application" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إقلاع التطبيق">إقلاع التطبيق</a>
+    <a href="#bootstrapping-an-application" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ bootstrap للتطبيق">الـ bootstrap للتطبيق</a>
   </h2>
   
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> يوصي فريق Angular باستخدام <a href="api/platform-browser/bootstrapApplication">bootstrapApplication</a> بدلًا من <code>bootstrapModule</code> في كل الشيفرة الجديدة. استخدم هذا الدليل لفهم التطبيقات القائمة التي تُقلِع باستخدام <a href="api/core/NgModule"><code>@NgModule</code></a>.</p>
+        <p><strong>مهم:</strong> يوصي فريق Angular باستخدام <a href="api/platform-browser/bootstrapApplication">bootstrapApplication</a> بدلًا من <code>bootstrapModule</code> في كل الشيفرة الجديدة. استخدم هذا الدليل لفهم التطبيقات القائمة التي بُدئ تشغيلها بالـ bootstrap باستخدام <a href="api/core/NgModule"><code>@NgModule</code></a>.</p>
       </div>
-      <p>يقبل المزخرِف <a href="api/core/NgModule"><code>@NgModule</code></a> مصفوفة اختيارية باسم <code>bootstrap</code> قد تحتوي على مكوّن واحد أو أكثر.</p>
-<p>يمكنك استخدام الدالة <a href="api/core/PlatformRef#bootstrapModule"><code>bootstrapModule</code></a> من <a href="api/platform-browser/platformBrowser"><code>platformBrowser</code></a> أو <a href="api/platform-server/platformServer"><code>platformServer</code></a> لبدء تطبيق Angular. وعند تشغيل هذه الدالة، تبحث في الصفحة عن أي عناصر تطابق محدِّد (selector) CSS الخاص بالمكوّنات المدرجة، ثم تعرض تلك المكوّنات في الصفحة.</p>
+      <p>يقبل الـ decorator <a href="api/core/NgModule"><code>@NgModule</code></a> مصفوفة (array) اختيارية باسم <code>bootstrap</code> قد تحتوي على component واحد أو أكثر.</p>
+<p>يمكنك استخدام الدالة <a href="api/core/PlatformRef#bootstrapModule"><code>bootstrapModule</code></a> من <a href="api/platform-browser/platformBrowser"><code>platformBrowser</code></a> أو <a href="api/platform-server/platformServer"><code>platformServer</code></a> لبدء تطبيق Angular. وعند تشغيل هذه الدالة (function)، تبحث في الصفحة عن أي عناصر (element) تطابق CSS selector الخاص بالـ components المدرجة، ثم تعرض تلك الـ components في الصفحة.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/platform-browser/platformBrowser">platformBrowser</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/platform-browser'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -193,5 +193,5 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MyApplicationModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span>
 <span class="line"></span>
 <span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/platform-browser/platformBrowser">platformBrowser</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">bootstrapModule</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(MyApplicationModule);</span></span></code></pre>
-  </div><p>يجب أيضًا التصريح عن المكوّنات المدرجة في <code>bootstrap</code> ضمن <code>declarations</code> الخاصة بـ NgModule.</p>
-<p>عند إقلاع تطبيق من NgModule، تُحمَّل فورًا <code>providers</code> المجمَّعة لهذه الوحدة وجميع <code>providers</code> الخاصة بـ <code>imports</code> فيها، وتصبح متاحة للحقن في التطبيق بأكمله.</p>
+  </div><p>يجب أيضًا التصريح عن الـ components المدرجة في <code>bootstrap</code> ضمن <code>declarations</code> الخاصة بـ NgModule.</p>
+<p>عند عمل الـ bootstrap لتطبيق من NgModule، تُحمَّل <code>providers</code> المجمَّعة لهذا الـ module وجميع <code>providers</code> الخاصة بـ <code>imports</code> فيه بأسلوب eager، وتصبح متاحة للحقن في التطبيق بأكمله.</p>

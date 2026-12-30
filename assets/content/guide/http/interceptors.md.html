@@ -4,29 +4,29 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">المعترِضات</h1>
+    <h1 tabindex="-1">الـ interceptors</h1>
   </div>
     </header>
-    <p>يدعم <a href="api/common/http/HttpClient"><code>HttpClient</code></a> شكلًا من البرمجيات الوسيطة (middleware) يُعرف باسم <em>المعترِضات</em> (interceptors).</p>
+    <p>يدعم <a href="api/common/http/HttpClient"><code>HttpClient</code></a> شكلًا من الـ middleware يُعرف باسم <em>الـ interceptors</em>.</p>
 
       <div class="docs-alert docs-alert-tldr">
-        <p><strong>باختصار:</strong> المعترِضات برمجيات وسيطة تسمح بفصل الأنماط الشائعة المتعلقة بإعادة المحاولة والتخزين المؤقت والتسجيل والمصادقة عن الطلبات الفردية.</p>
+        <p><strong>باختصار:</strong> الـ interceptors هي middleware تسمح بفصل الأنماط الشائعة المتعلقة بإعادة المحاولة والـ caching والتسجيل والمصادقة عن الطلبات (request) الفردية.</p>
       </div>
-      <p>يدعم <a href="api/common/http/HttpClient"><code>HttpClient</code></a> نوعين من المعترِضات: الدالّية (functional) والمعتمدة على حقن التبعيات (DI). نوصي باستخدام المعترِضات الدالّية لأن سلوكها أسهل توقعًا، خصوصًا في الإعدادات المعقدة. تستخدم أمثلتنا في هذا الدليل المعترِضات الدالّية، ونتناول <a href="#di-based-interceptors">المعترِضات المعتمدة على DI</a> في قسم خاص بها في النهاية.</p>
+      <p>يدعم <a href="api/common/http/HttpClient"><code>HttpClient</code></a> نوعين من الـ interceptors: الدالّية (functional) والمعتمدة على الـ dependency injection (DI). نوصي باستخدام الـ interceptors الدالّية لأن سلوكها أسهل توقعًا، خصوصًا في الإعدادات المعقدة. تستخدم أمثلتنا في هذا الدليل الـ interceptors الدالّية، ونتناول <a href="#di-based-interceptors">الـ interceptors المعتمدة على DI</a> في قسم خاص بها في النهاية.</p>
 
   <h2 id="interceptors">
-    <a href="#interceptors" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المعترِضات">المعترِضات</a>
+    <a href="#interceptors" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ interceptors">الـ interceptors</a>
   </h2>
-  <p>المعترِضات عمومًا دوال يمكنك تشغيلها مع كل طلب، ولها قدرات واسعة على التأثير في محتويات الطلبات والاستجابات وفي تدفقها العام. يمكنك تثبيت عدة معترِضات تشكّل سلسلة اعتراض يعالج فيها كل معترِض الطلب أو الاستجابة قبل تمريره إلى المعترِض التالي في السلسلة.</p>
-<p>يمكنك استخدام المعترِضات لتنفيذ مجموعة متنوعة من الأنماط الشائعة، مثل:</p>
+  <p>الـ interceptors عمومًا دوال (function) يمكنك تشغيلها مع كل طلب (request)، ولها قدرات واسعة على التأثير في محتويات الطلبات والاستجابات (response) وفي تدفقها العام. يمكنك تثبيت عدة interceptors تشكّل سلسلة اعتراض يعالج فيها كل interceptor الطلب أو الاستجابة قبل تمريره إلى الـ interceptor التالي في السلسلة.</p>
+<p>يمكنك استخدام الـ interceptors لتنفيذ مجموعة متنوعة من الأنماط الشائعة، مثل:</p>
 
   <ul class="docs-list">
-    <li>إضافة ترويسات المصادقة إلى الطلبات الصادرة إلى واجهة برمجية معينة.</li>
+    <li>إضافة ترويسات المصادقة إلى الطلبات الصادرة إلى API معين.</li>
 <li>إعادة محاولة الطلبات الفاشلة مع تراجع أسي (exponential backoff).</li>
-<li>تخزين الاستجابات مؤقتًا لمدة من الزمن، أو حتى تُبطلها عمليات التعديل.</li>
+<li>حفظ الاستجابات في الـ cache لمدة من الزمن، أو حتى تُبطلها عمليات التعديل.</li>
 <li>تخصيص تحليل الاستجابات.</li>
-<li>قياس أزمنة استجابة الخادم وتسجيلها.</li>
-<li>التحكم في عناصر واجهة المستخدم، مثل مؤشر التحميل الدوار، أثناء تنفيذ عمليات الشبكة.</li>
+<li>قياس أزمنة استجابة الخادم (server) وتسجيلها.</li>
+<li>التحكم في عناصر (element) واجهة المستخدم، مثل مؤشر التحميل الدوار، أثناء تنفيذ عمليات الشبكة.</li>
 <li>تجميع الطلبات المرسلة ضمن إطار زمني معين وإرسالها دفعةً واحدة.</li>
 <li>إفشال الطلبات تلقائيًا بعد موعد نهائي أو مهلة قابلة للضبط.</li>
 <li>استطلاع الخادم دوريًا وتحديث النتائج.</li>
@@ -34,10 +34,10 @@
   </ul>
   
   <h2 id="defining-an-interceptor">
-    <a href="#defining-an-interceptor" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعريف معترِض">تعريف معترِض</a>
+    <a href="#defining-an-interceptor" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعريف الـ interceptor">تعريف الـ interceptor</a>
   </h2>
-  <p>الشكل الأساسي للمعترِض دالة تستقبل الطلب الصادر <a href="api/common/http/HttpRequest"><code>HttpRequest</code></a> ودالة <code>next</code> تمثل خطوة المعالجة التالية في سلسلة الاعتراض.</p>
-<p>على سبيل المثال، يسجل المعترِض <code>loggingInterceptor</code> هذا عنوان URL للطلب الصادر باستخدام <code>console.log</code> قبل تمرير الطلب:</p>
+  <p>الشكل الأساسي للـ interceptor دالة (function) تستقبل الطلب (request) الصادر <a href="api/common/http/HttpRequest"><code>HttpRequest</code></a> ودالة <code>next</code> تمثل خطوة المعالجة التالية في سلسلة الاعتراض.</p>
+<p>على سبيل المثال، يسجل الـ interceptor <code>loggingInterceptor</code> هذا عنوان URL للطلب الصادر باستخدام <code>console.log</code> قبل تمرير الطلب:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> function</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> loggingInterceptor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
@@ -47,23 +47,23 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(req.url);</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  return</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> next</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(req);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>لكي يعترض هذا المعترِض الطلبات فعليًا، يجب أن تهيّئ <a href="api/common/http/HttpClient"><code>HttpClient</code></a> لاستخدامه.</p>
+  </div><p>لكي يعترض هذا الـ interceptor الطلبات فعليًا، يجب أن تهيّئ <a href="api/common/http/HttpClient"><code>HttpClient</code></a> لاستخدامه.</p>
 
   <h2 id="configuring-interceptors">
-    <a href="#configuring-interceptors" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعداد المعترِضات">إعداد المعترِضات</a>
+    <a href="#configuring-interceptors" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعداد الـ interceptors">إعداد الـ interceptors</a>
   </h2>
-  <p>تصرّح بمجموعة المعترِضات المراد استخدامها عند إعداد <a href="api/common/http/HttpClient"><code>HttpClient</code></a> عبر حقن التبعيات، وذلك باستخدام الميزة <a href="api/common/http/withInterceptors"><code>withInterceptors</code></a>:</p>
+  <p>تصرّح بمجموعة الـ interceptors المراد استخدامها عند إعداد <a href="api/common/http/HttpClient"><code>HttpClient</code></a> عبر الـ dependency injection، وذلك باستخدام الميزة <a href="api/common/http/withInterceptors"><code>withInterceptors</code></a>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(App, {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  providers: [</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/http/provideHttpClient">provideHttpClient</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/http/withInterceptors">withInterceptors</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">([loggingInterceptor, cachingInterceptor]))],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>تُربط المعترِضات التي تهيّئها في سلسلة بالترتيب الذي سردتها به في المزوّدات (providers). في المثال أعلاه، يعالج <code>loggingInterceptor</code> الطلب ثم يمرره إلى <code>cachingInterceptor</code>.</p>
+  </div><p>تُربط الـ interceptors التي تهيّئها في سلسلة بالترتيب الذي سردتها به في الـ providers. في المثال أعلاه، يعالج <code>loggingInterceptor</code> الطلب (request) ثم يمرره إلى <code>cachingInterceptor</code>.</p>
 
   <h3 id="intercepting-response-events">
     <a href="#intercepting-response-events" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اعتراض أحداث الاستجابة">اعتراض أحداث الاستجابة</a>
   </h3>
-  <p>يمكن للمعترِض أن يحوّل تدفق <code>Observable</code> من أحداث <a href="api/common/http/HttpEvent"><code>HttpEvent</code></a> الذي تُرجعه <code>next</code>، وذلك للوصول إلى الاستجابة أو التعامل معها. وبما أن هذا التدفق يتضمن جميع أحداث الاستجابة، فقد يلزم فحص <code>.type</code> لكل حدث لتحديد كائن الاستجابة النهائي.</p>
+  <p>يمكن للـ interceptor أن يحوّل الـ stream الخاص بـ <code>Observable</code> من أحداث <a href="api/common/http/HttpEvent"><code>HttpEvent</code></a> الذي تُرجعه <code>next</code>، وذلك للوصول إلى الاستجابة (response) أو التعامل معها. وبما أن هذا الـ stream يتضمن جميع أحداث (event) الاستجابة، فقد يلزم فحص <code>.type</code> لكل حدث لتحديد كائن (object) الاستجابة النهائي.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> function</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> loggingInterceptor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
@@ -80,30 +80,30 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-tip">
-        <p><strong>نصيحة:</strong> تربط المعترِضات الاستجاباتِ بطلباتها الصادرة بصورة طبيعية، لأنها تحوّل تدفق الاستجابة داخل إغلاق (closure) يلتقط كائن الطلب.</p>
+        <p><strong>نصيحة:</strong> تربط الـ interceptors الاستجاباتِ بطلباتها الصادرة بصورة طبيعية، لأنها تحوّل الـ stream الخاص بالاستجابة داخل إغلاق (closure) يلتقط كائن الطلب (request).</p>
       </div>
       
   <h2 id="modifying-requests">
     <a href="#modifying-requests" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعديل الطلبات">تعديل الطلبات</a>
   </h2>
-  <p>معظم جوانب نسخ <a href="api/common/http/HttpRequest"><code>HttpRequest</code></a> و<a href="api/common/http/HttpResponse"><code>HttpResponse</code></a> <em>غير قابلة للتغيير</em> (immutable)، ولا يمكن للمعترِضات تعديلها مباشرةً. وبدلًا من ذلك، تُجري المعترِضات التعديلات باستنساخ هذه الكائنات باستخدام العملية <code>.clone()</code>، مع تحديد الخصائص التي يجب تعديلها في النسخة الجديدة. وقد يتضمن ذلك إجراء تحديثات غير مغيِّرة للأصل على القيمة نفسها (مثل <a href="api/common/http/HttpHeaders"><code>HttpHeaders</code></a> أو <a href="api/common/http/HttpParams"><code>HttpParams</code></a>).</p>
-<p>على سبيل المثال، لإضافة ترويسة إلى طلب:</p>
+  <p>معظم جوانب نسخ <a href="api/common/http/HttpRequest"><code>HttpRequest</code></a> و<a href="api/common/http/HttpResponse"><code>HttpResponse</code></a> هي <em>immutable</em>، ولا يمكن للـ interceptors تعديلها مباشرةً. وبدلًا من ذلك، تُجري الـ interceptors التعديلات باستنساخ هذه الكائنات (object) باستخدام العملية <code>.clone()</code>، مع تحديد الخصائص (property) التي يجب تعديلها في النسخة الجديدة. وقد يتضمن ذلك إجراء تحديثات immutable على القيمة نفسها (مثل <a href="api/common/http/HttpHeaders"><code>HttpHeaders</code></a> أو <a href="api/common/http/HttpParams"><code>HttpParams</code></a>).</p>
+<p>على سبيل المثال، لإضافة ترويسة إلى طلب (request):</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> reqWithHeader</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> req.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">clone</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  headers: req.headers.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">set</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'X-New-Header'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'new header value'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>تتيح عدم قابلية التغيير هذه لمعظم المعترِضات أن تكون ثابتة الأثر (idempotent) إذا مُرِّر كائن <a href="api/common/http/HttpRequest"><code>HttpRequest</code></a> نفسه إلى سلسلة الاعتراض عدة مرات. وقد يحدث ذلك لعدة أسباب، منها إعادة محاولة الطلب بعد فشله.</p>
+  </div><p>يتيح هذا الـ immutability لمعظم الـ interceptors أن تكون ثابتة الأثر (idempotent) إذا مُرِّر كائن <a href="api/common/http/HttpRequest"><code>HttpRequest</code></a> نفسه إلى سلسلة الاعتراض عدة مرات. وقد يحدث ذلك لعدة أسباب، منها إعادة محاولة الطلب بعد فشله.</p>
 
       <div class="docs-alert docs-alert-critical">
-        <p><strong>تحذير:</strong> متن الطلب أو الاستجابة <strong>غير</strong> محمي من التعديلات العميقة. إذا كان لا بد للمعترِض من تعديل المتن، فاحرص على التعامل مع تشغيله عدة مرات على الطلب نفسه.</p>
+        <p><strong>تحذير:</strong> متن الطلب أو الاستجابة (response) <strong>غير</strong> محمي من التعديلات العميقة. إذا كان لا بد للـ interceptor من تعديل المتن، فاحرص على التعامل مع تشغيله عدة مرات على الطلب نفسه.</p>
       </div>
       
   <h2 id="dependency-injection-in-interceptors">
-    <a href="#dependency-injection-in-interceptors" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حقن التبعيات في المعترِضات">حقن التبعيات في المعترِضات</a>
+    <a href="#dependency-injection-in-interceptors" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ dependency injection في الـ interceptors">الـ dependency injection في الـ interceptors</a>
   </h2>
-  <p>تعمل المعترِضات ضمن <em>سياق الحقن</em> (injection context) الخاص بالحاقن الذي سجّلها، ويمكنها استخدام الواجهة البرمجية <a href="api/core/inject"><code>inject</code></a> في Angular للحصول على التبعيات.</p>
-<p>على سبيل المثال، افترض أن تطبيقًا يحتوي على خدمة اسمها <code>AuthService</code> تنشئ رموز المصادقة (tokens) للطلبات الصادرة. يمكن للمعترِض حقن هذه الخدمة واستخدامها:</p>
+  <p>تعمل الـ interceptors ضمن الـ <em>injection context</em> الخاص بالـ injector الذي سجّلها، ويمكنها استخدام الـ API <a href="api/core/inject"><code>inject</code></a> في Angular للحصول على الـ dependencies.</p>
+<p>على سبيل المثال، افترض أن تطبيقًا يحتوي على service اسمه <code>AuthService</code> ينشئ الـ tokens الخاصة بالمصادقة للطلبات (request) الصادرة. يمكن للـ interceptor حقن هذا الـ service واستخدامه:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> function</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> authInterceptor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">req</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/http/HttpRequest">HttpRequest</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">unknown</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">next</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/http/HttpHandlerFn">HttpHandlerFn</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
@@ -118,24 +118,24 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h2 id="request-and-response-metadata">
-    <a href="#request-and-response-metadata" class="docs-anchor" tabindex="-1" aria-label="رابط إلى البيانات الوصفية للطلب والاستجابة">البيانات الوصفية للطلب والاستجابة</a>
+    <a href="#request-and-response-metadata" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ metadata الخاص بالطلب والاستجابة">الـ metadata الخاص بالطلب والاستجابة</a>
   </h2>
-  <p>كثيرًا ما يكون من المفيد تضمين معلومات في الطلب لا تُرسَل إلى الواجهة الخلفية، بل هي مخصصة للمعترِضات. تحتوي كائنات <a href="api/common/http/HttpRequest"><code>HttpRequest</code></a> على كائن <code>.context</code> يخزن هذا النوع من البيانات الوصفية في صورة نسخة من <a href="api/common/http/HttpContext"><code>HttpContext</code></a>. يعمل هذا الكائن كخريطة (map) محددة الأنواع، مفاتيحها من النوع <a href="api/common/http/HttpContextToken"><code>HttpContextToken</code></a>.</p>
-<p>لتوضيح كيفية عمل هذا النظام، لنستخدم البيانات الوصفية للتحكم في تفعيل معترِض التخزين المؤقت لطلب معين أو تعطيله.</p>
+  <p>كثيرًا ما يكون من المفيد تضمين معلومات في الطلب (request) لا تُرسَل إلى الـ backend، بل هي مخصصة للـ interceptors. تحتوي كائنات <a href="api/common/http/HttpRequest"><code>HttpRequest</code></a> على كائن <code>.context</code> يخزن هذا النوع من الـ metadata في صورة نسخة من <a href="api/common/http/HttpContext"><code>HttpContext</code></a>. يعمل هذا الكائن (object) كخريطة (map) محددة الأنواع، مفاتيحها من النوع <a href="api/common/http/HttpContextToken"><code>HttpContextToken</code></a>.</p>
+<p>لتوضيح كيفية عمل هذا النظام، لنستخدم الـ metadata للتحكم في تفعيل الـ interceptor الخاص بالـ caching لطلب معين أو تعطيله.</p>
 
   <h3 id="defining-context-tokens">
-    <a href="#defining-context-tokens" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعريف رموز السياق">تعريف رموز السياق</a>
+    <a href="#defining-context-tokens" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعريف الـ context tokens">تعريف الـ context tokens</a>
   </h3>
-  <p>لكي تسجّل في خريطة <code>.context</code> الخاصة بطلب معين ما إذا كان على معترِض التخزين المؤقت تخزين ذلك الطلب، عرّف رمز <a href="api/common/http/HttpContextToken"><code>HttpContextToken</code></a> جديدًا ليكون مفتاحًا:</p>
+  <p>لكي تسجّل في خريطة <code>.context</code> الخاصة بطلب (request) معين ما إذا كان على الـ interceptor الخاص بالـ caching حفظ ذلك الطلب في الـ cache، عرّف <a href="api/common/http/HttpContextToken"><code>HttpContextToken</code></a> جديدًا ليكون مفتاحًا:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> CACHING_ENABLED</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/http/HttpContextToken">HttpContextToken</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">boolean</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
-  </div><p>تنشئ الدالة المُمرَّرة القيمة الافتراضية للرمز للطلبات التي لم تعيّن له قيمة صراحةً. ويضمن استخدام دالة أن يحصل كل طلب على نسخته الخاصة إذا كانت قيمة الرمز كائنًا أو مصفوفة.</p>
+  </div><p>تنشئ الدالة (function) المُمرَّرة القيمة الافتراضية للـ token للطلبات التي لم تعيّن له قيمة صراحةً. ويضمن استخدام دالة أن يحصل كل طلب على نسخته الخاصة إذا كانت قيمة الـ token كائنًا (object) أو مصفوفة (array).</p>
 
   <h3 id="reading-the-token-in-an-interceptor">
-    <a href="#reading-the-token-in-an-interceptor" class="docs-anchor" tabindex="-1" aria-label="رابط إلى قراءة الرمز في المعترِض">قراءة الرمز في المعترِض</a>
+    <a href="#reading-the-token-in-an-interceptor" class="docs-anchor" tabindex="-1" aria-label="رابط إلى قراءة الـ token في الـ interceptor">قراءة الـ token في الـ interceptor</a>
   </h3>
-  <p>يمكن للمعترِض بعد ذلك قراءة الرمز، ثم اختيار تطبيق منطق التخزين المؤقت أو عدم تطبيقه بناءً على قيمته:</p>
+  <p>يمكن للـ interceptor بعد ذلك قراءة الـ token، ثم اختيار تطبيق منطق الـ caching أو عدم تطبيقه بناءً على قيمته:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> function</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> cachingInterceptor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">req</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/http/HttpRequest">HttpRequest</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">unknown</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">next</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/http/HttpHandlerFn">HttpHandlerFn</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Observable</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/http/HttpEvent">HttpEvent</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">unknown</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&gt; {</span></span>
@@ -149,27 +149,27 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h3 id="setting-context-tokens-when-making-a-request">
-    <a href="#setting-context-tokens-when-making-a-request" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعيين رموز السياق عند إرسال طلب">تعيين رموز السياق عند إرسال طلب</a>
+    <a href="#setting-context-tokens-when-making-a-request" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعيين الـ context tokens عند إرسال طلب">تعيين الـ context tokens عند إرسال طلب</a>
   </h3>
-  <p>عند إرسال طلب عبر الواجهة البرمجية <a href="api/common/http/HttpClient"><code>HttpClient</code></a>، يمكنك تقديم قيم لرموز <a href="api/common/http/HttpContextToken"><code>HttpContextToken</code></a>:</p>
+  <p>عند إرسال طلب (request) عبر الـ API الخاص بـ <a href="api/common/http/HttpClient"><code>HttpClient</code></a>، يمكنك تقديم قيم للـ tokens من النوع <a href="api/common/http/HttpContextToken"><code>HttpContextToken</code></a>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> data$</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> http.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/sensitive/data'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  context: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/http/HttpContext">HttpContext</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">set</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">CACHING_ENABLED</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>يمكن للمعترِضات قراءة هذه القيم من <a href="api/common/http/HttpContext"><code>HttpContext</code></a> الخاص بالطلب.</p>
+  </div><p>يمكن للـ interceptors قراءة هذه القيم من <a href="api/common/http/HttpContext"><code>HttpContext</code></a> الخاص بالطلب.</p>
 
   <h3 id="the-request-context-is-mutable">
     <a href="#the-request-context-is-mutable" class="docs-anchor" tabindex="-1" aria-label="رابط إلى سياق الطلب قابل للتغيير">سياق الطلب قابل للتغيير</a>
   </h3>
-  <p>على خلاف الخصائص الأخرى لكائنات <a href="api/common/http/HttpRequest"><code>HttpRequest</code></a>، فإن <a href="api/common/http/HttpContext"><code>HttpContext</code></a> المرتبط بها <em>قابل للتغيير</em> (mutable). إذا غيّر معترِض سياق طلب تُعاد محاولته لاحقًا، فسيلاحظ المعترِض نفسه تغيير السياق عند تشغيله مرة أخرى. ويفيد هذا في تمرير الحالة بين محاولات إعادة متعددة عند الحاجة.</p>
+  <p>على خلاف الخصائص (property) الأخرى لكائنات <a href="api/common/http/HttpRequest"><code>HttpRequest</code></a>، فإن <a href="api/common/http/HttpContext"><code>HttpContext</code></a> المرتبط بها <em>قابل للتغيير</em> (mutable). إذا غيّر interceptor سياق طلب (request) تُعاد محاولته لاحقًا، فسيلاحظ الـ interceptor نفسه تغيير السياق عند تشغيله مرة أخرى. ويفيد هذا في تمرير الحالة (state) بين محاولات إعادة متعددة عند الحاجة.</p>
 
   <h2 id="synthetic-responses">
     <a href="#synthetic-responses" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الاستجابات المصطنعة">الاستجابات المصطنعة</a>
   </h2>
-  <p>تكتفي معظم المعترِضات باستدعاء المعالج <code>next</code> مع تحويل الطلب أو الاستجابة، لكن هذا ليس شرطًا حتميًا. يناقش هذا القسم عدة طرق يمكن للمعترِض من خلالها تضمين سلوك أكثر تقدمًا.</p>
-<p>لا يُشترط على المعترِضات استدعاء <code>next</code>. فيمكنها بدلًا من ذلك أن تختار إنشاء الاستجابات بآلية أخرى، كأخذها من ذاكرة مؤقتة أو إرسال الطلب عبر آلية بديلة.</p>
-<p>يمكن إنشاء استجابة باستخدام الدالة البانية <a href="api/common/http/HttpResponse"><code>HttpResponse</code></a>:</p>
+  <p>تكتفي معظم الـ interceptors باستدعاء المعالج <code>next</code> مع تحويل الطلب (request) أو الاستجابة (response)، لكن هذا ليس شرطًا حتميًا. يناقش هذا القسم عدة طرق يمكن للـ interceptor من خلالها تضمين سلوك أكثر تقدمًا.</p>
+<p>لا يُشترط على الـ interceptors استدعاء <code>next</code>. فيمكنها بدلًا من ذلك أن تختار إنشاء الاستجابات بآلية أخرى، كأخذها من الـ cache أو إرسال الطلب عبر آلية بديلة.</p>
+<p>يمكن إنشاء استجابة باستخدام الـ constructor <a href="api/common/http/HttpResponse"><code>HttpResponse</code></a>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> resp</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/common/http/HttpResponse">HttpResponse</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -179,8 +179,8 @@
   <h2 id="working-with-redirect-information">
     <a href="#working-with-redirect-information" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التعامل مع معلومات إعادة التوجيه">التعامل مع معلومات إعادة التوجيه</a>
   </h2>
-  <p>عندما يستخدم <a href="api/common/http/HttpClient"><code>HttpClient</code></a> الواجهة الخلفية المبنية على fetch، تتضمن الاستجابات خاصية <code>redirected</code> تشير إلى ما إذا كانت الاستجابة ناتجة عن إعادة توجيه. تتوافق هذه الخاصية مع مواصفة واجهة Fetch البرمجية الأصلية، ويمكن أن تفيد في المعترِضات للتعامل مع حالات إعادة التوجيه.</p>
-<p>يمكن للمعترِض الوصول إلى معلومات إعادة التوجيه والتصرف بناءً عليها:</p>
+  <p>عندما يستخدم <a href="api/common/http/HttpClient"><code>HttpClient</code></a> الـ backend المبني على fetch، تتضمن الاستجابات (response) خاصية <code>redirected</code> تشير إلى ما إذا كانت الاستجابة ناتجة عن إعادة توجيه. تتوافق هذه الخاصية (property) مع مواصفة Fetch API الأصلية، ويمكن أن تفيد في الـ interceptors للتعامل مع حالات إعادة التوجيه.</p>
+<p>يمكن للـ interceptor الوصول إلى معلومات إعادة التوجيه والتصرف بناءً عليها:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> function</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> redirectTrackingInterceptor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
@@ -196,7 +196,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  );</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>يمكنك أيضًا استخدام معلومات إعادة التوجيه لتنفيذ منطق شرطي في معترِضاتك:</p>
+  </div><p>يمكنك أيضًا استخدام معلومات إعادة التوجيه لتنفيذ منطق شرطي في الـ interceptors:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> function</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> authRedirectInterceptor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
@@ -219,7 +219,7 @@
   <h2 id="working-with-response-types">
     <a href="#working-with-response-types" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التعامل مع أنواع الاستجابة">التعامل مع أنواع الاستجابة</a>
   </h2>
-  <p>عندما يستخدم <a href="api/common/http/HttpClient"><code>HttpClient</code></a> الواجهة الخلفية المبنية على fetch، تتضمن الاستجابات خاصية <code>responseType</code> تشير إلى كيفية معالجة المتصفح للاستجابة بناءً على سياسات CORS ووضع الطلب. تتوافق هذه الخاصية مع مواصفة واجهة Fetch البرمجية الأصلية، وتوفر معلومات قيّمة لتصحيح مشكلات CORS وفهم إمكانية الوصول إلى الاستجابة.</p>
+  <p>عندما يستخدم <a href="api/common/http/HttpClient"><code>HttpClient</code></a> الـ backend المبني على fetch، تتضمن الاستجابات (response) خاصية <code>responseType</code> تشير إلى كيفية معالجة المتصفح للاستجابة بناءً على سياسات CORS ووضع الطلب (request). تتوافق هذه الخاصية (property) مع مواصفة Fetch API الأصلية، وتوفر معلومات قيّمة لتصحيح مشكلات CORS وفهم إمكانية الوصول (accessibility) إلى الاستجابة.</p>
 <p>يمكن أن تأخذ خاصية <code>responseType</code> للاستجابة القيم التالية:</p>
 
   <ul class="docs-list">
@@ -230,7 +230,7 @@
 <li><code>&#39;error&#39;</code> - حدث خطأ في الشبكة</li>
 
   </ul>
-  <p>يمكن للمعترِض استخدام معلومات نوع الاستجابة لتصحيح مشكلات CORS ومعالجة الأخطاء:</p>
+  <p>يمكن للـ interceptor استخدام معلومات نوع الاستجابة لتصحيح مشكلات CORS ومعالجة الأخطاء:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> function</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> responseTypeInterceptor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
@@ -261,10 +261,10 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h2 id="di-based-interceptors">
-    <a href="#di-based-interceptors" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المعترِضات المعتمدة على DI">المعترِضات المعتمدة على DI</a>
+    <a href="#di-based-interceptors" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ interceptors المعتمدة على DI">الـ interceptors المعتمدة على DI</a>
   </h2>
-  <p>يدعم <a href="api/common/http/HttpClient"><code>HttpClient</code></a> أيضًا المعترِضات المعرَّفة في صورة أصناف قابلة للحقن والمهيأة عبر نظام DI. قدرات المعترِضات المعتمدة على DI مطابقة لقدرات المعترِضات الدالّية، لكن آلية تهيئتها مختلفة.</p>
-<p>المعترِض المعتمد على DI صنف قابل للحقن ينفّذ الواجهة <a href="api/common/http/HttpInterceptor"><code>HttpInterceptor</code></a>:</p>
+  <p>يدعم <a href="api/common/http/HttpClient"><code>HttpClient</code></a> أيضًا الـ interceptors المعرَّفة في صورة أصناف injectable (class) والمهيأة عبر نظام DI. قدرات الـ interceptors المعتمدة على DI مطابقة لقدرات الـ interceptors الدالّية، لكن آلية تهيئتها مختلفة.</p>
+<p>الـ interceptor المعتمد على DI صنف injectable ينفّذ الواجهة <a href="api/common/http/HttpInterceptor"><code>HttpInterceptor</code></a>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Injectable">Injectable</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
@@ -274,7 +274,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> handler.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">handle</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(req);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>تُهيَّأ المعترِضات المعتمدة على DI عبر مزوّد متعدد (multi-provider) في حقن التبعيات:</p>
+  </div><p>تُهيَّأ الـ interceptors المعتمدة على DI عبر multi-provider في الـ dependency injection:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/platform-browser/bootstrapApplication">bootstrapApplication</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(App, {</span></span>
@@ -287,4 +287,4 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    {provide: </span><a style="--shiki-light:#005CC5;--shiki-dark:#79B8FF" href="api/common/http/HTTP_INTERCEPTORS">HTTP_INTERCEPTORS</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, useClass: LoggingInterceptor, multi: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">},</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>تعمل المعترِضات المعتمدة على DI بالترتيب الذي سُجِّلت به مزوّداتها. وفي تطبيق ذي إعداد DI واسعة وهرمية، قد يكون توقع هذا الترتيب صعبًا جدًا.</p>
+  </div><p>تعمل الـ interceptors المعتمدة على DI بالترتيب الذي سُجِّلت به الـ providers الخاصة بها. وفي تطبيق ذي إعداد DI واسع وهرمي، قد يكون توقع هذا الترتيب صعبًا جدًا.</p>

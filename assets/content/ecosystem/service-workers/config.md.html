@@ -4,15 +4,15 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">ملف إعداد عامل الخدمة</h1>
+    <h1 tabindex="-1">ملف إعداد الـ service worker</h1>
   </div>
     </header>
-    <p>يصف هذا الموضوع خصائص ملف إعداد عامل الخدمة (service worker).</p>
+    <p>يصف هذا الموضوع خصائص (property) ملف إعداد الـ service worker.</p>
 
   <h2 id="modifying-the-configuration">
     <a href="#modifying-the-configuration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعديل الإعداد">تعديل الإعداد</a>
   </h2>
-  <p>يحدد ملف الإعداد <code>ngsw-config.json</code> بصيغة JSON الملفات وعناوين URL للبيانات التي ينبغي لعامل الخدمة في Angular تخزينها مؤقتًا، وكيفية تحديث الملفات والبيانات المخزّنة.
+  <p>يحدد ملف الإعداد <code>ngsw-config.json</code> بصيغة JSON الملفات وعناوين URL للبيانات التي ينبغي للـ service worker في Angular تخزينها في الـ cache، وكيفية تحديث الملفات والبيانات المحفوظة في الـ cache.
 وتعالج <a href="tools/cli">Angular CLI</a> ملف الإعداد هذا أثناء <code>ng build</code>.</p>
 <p>يجب أن تبدأ جميع مسارات الملفات بـ <code>/</code>، وهو ما يقابل مجلد النشر، ويكون عادةً <code>dist/&lt;project-name&gt;</code> في مشاريع CLI.</p>
 <p>ما لم يُذكر خلاف ذلك، تستخدم الأنماط صياغة glob <strong>محدودة*</strong> تُحوَّل داخليًا إلى تعبير نمطي (regex):</p>
@@ -51,9 +51,9 @@
     <div class="docs-callout docs-callout-important">
       <h3>يجب تهريب المحارف الخاصة</h3>
       <p>انتبه إلى أن بعض المحارف ذات المعنى الخاص في التعبيرات النمطية لا تُهرَّب، وكذلك لا يُحاط النمط بـ <code>^</code>/<code>$</code> في التحويل الداخلي من glob إلى تعبير نمطي.</p>
-<p><code>$</code> محرف خاص في التعبيرات النمطية يطابق نهاية السلسلة النصية، ولن يُهرَّب تلقائيًا عند تحويل نمط glob إلى تعبير نمطي.</p>
+<p><code>$</code> محرف خاص في التعبيرات النمطية يطابق نهاية السلسلة النصية (string)، ولن يُهرَّب تلقائيًا عند تحويل نمط glob إلى تعبير نمطي.</p>
 <p>إذا أردت مطابقة المحرف <code>$</code> حرفيًا، فعليك تهريبه بنفسك (باستخدام <code>\\$</code>). فمثلًا، ينتج عن نمط glob <code>/foo/bar/$value</code> تعبير لا يمكن مطابقته، لأنه من المستحيل أن توجد سلسلة نصية فيها أي محارف بعد انتهائها.</p>
-<p>لن يُحاط النمط تلقائيًا بـ <code>^</code> و<code>$</code> عند تحويله إلى تعبير نمطي. ولذلك ستطابق الأنماط عناوين URL للطلبات مطابقة جزئية.</p>
+<p>لن يُحاط النمط تلقائيًا بـ <code>^</code> و<code>$</code> عند تحويله إلى تعبير نمطي. ولذلك ستطابق الأنماط عناوين URL للطلبات (request) مطابقة جزئية.</p>
 <p>إذا أردت أن تطابق أنماطك بداية عناوين URL و/أو نهايتها، فيمكنك إضافة <code>^</code>/<code>$</code> بنفسك. فمثلًا، سيطابق نمط glob <code>/foo/bar/*.js</code> ملفات <code>.js</code> وملفات <code>.json</code> معًا. وإذا أردت مطابقة ملفات <code>.js</code> فقط، فاستخدم <code>/foo/bar/*.js$</code>.</p>
 
     </div>
@@ -87,21 +87,21 @@
   </div>
   
   <h2 id="service-worker-configuration-properties">
-    <a href="#service-worker-configuration-properties" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خصائص إعداد عامل الخدمة">خصائص إعداد عامل الخدمة</a>
+    <a href="#service-worker-configuration-properties" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خصائص إعداد الـ service worker">خصائص إعداد الـ service worker</a>
   </h2>
-  <p>تصف الأقسام التالية كل خاصية من خصائص ملف الإعداد.</p>
+  <p>تصف الأقسام التالية كل خاصية من خصائص (property) ملف الإعداد.</p>
 
   <h3 id="appdata">
     <a href="#appdata" class="docs-anchor" tabindex="-1" aria-label="رابط إلى appData"><code>appData</code></a>
   </h3>
   <p>يمكّنك هذا القسم من تمرير أي بيانات تريدها تصف هذا الإصدار المحدد من التطبيق.
-وتتضمن خدمة <a href="api/service-worker/SwUpdate"><code>SwUpdate</code></a> هذه البيانات في إشعارات التحديث.
+ويتضمن الـ service <a href="api/service-worker/SwUpdate"><code>SwUpdate</code></a> هذه البيانات في إشعارات التحديث.
 وتستخدم تطبيقات كثيرة هذا القسم لتوفير معلومات إضافية لعرض النوافذ المنبثقة التي تُعلم المستخدمين بالتحديث المتاح.</p>
 
   <h3 id="index">
     <a href="#index" class="docs-anchor" tabindex="-1" aria-label="رابط إلى index"><code>index</code></a>
   </h3>
-  <p>يحدد الملف الذي يقوم بدور صفحة الفهرس لتلبية طلبات التنقل.
+  <p>يحدد الملف الذي يقوم بدور صفحة الفهرس لتلبية طلبات (request) التنقل.
 ويكون عادةً <code>/index.html</code>.</p>
 
   <h3 id="assetgroups">
@@ -109,12 +109,12 @@
   </h3>
   <p><em>الأصول (assets)</em> موارد تشكل جزءًا من إصدار التطبيق وتُحدَّث معه.
 ويمكن أن تشمل موارد تُحمَّل من أصل (origin) الصفحة، إضافةً إلى موارد الجهات الخارجية التي تُحمَّل من شبكات توصيل المحتوى (CDN) وعناوين URL خارجية أخرى.
-ولأن عناوين URL الخارجية هذه قد لا تكون كلها معروفة وقت البناء، يمكن مطابقة أنماط عناوين URL.</p>
+ولأن عناوين URL الخارجية هذه قد لا تكون كلها معروفة وقت البناء (build time)، يمكن مطابقة أنماط عناوين URL.</p>
 
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>مفيد:</strong> لكي يعالج عامل الخدمة الموارد المحمَّلة من أصول (origins) مختلفة، تأكد من أن <a href="https://developer.mozilla.org/docs/Web/HTTP/CORS" target="_blank">CORS</a> مُعَدّ إعدادًا صحيحًا على خادم كل أصل.</p>
+        <p><strong>مفيد:</strong> لكي يعالج الـ service worker الموارد المحمَّلة من أصول مختلفة، تأكد من أن <a href="https://developer.mozilla.org/docs/Web/HTTP/CORS" target="_blank">CORS</a> مُعَدّ إعدادًا صحيحًا على خادم (server) كل أصل.</p>
       </div>
-      <p>يحتوي هذا الحقل على مصفوفة من مجموعات الأصول، تعرّف كل منها مجموعة من موارد الأصول والسياسة التي تُخزَّن بها مؤقتًا.</p>
+      <p>يحتوي هذا الحقل على مصفوفة (array) من مجموعات الأصول، تعرّف كل منها مجموعة من موارد الأصول والسياسة التي تُخزَّن بها في الـ cache.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -129,14 +129,14 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>مفيد:</strong> عندما يعالج ServiceWorker طلبًا، يفحص مجموعات الأصول بالترتيب الذي تظهر به في <code>ngsw-config.json</code>.
+        <p><strong>مفيد:</strong> عندما يعالج ServiceWorker طلبًا (request)، يفحص مجموعات الأصول بالترتيب الذي تظهر به في <code>ngsw-config.json</code>.
 وتتولى الطلبَ أول مجموعة أصول تطابق المورد المطلوب.</p>
       </div>
       <p>يُوصى بوضع مجموعات الأصول الأكثر تحديدًا في موضع أعلى من القائمة.
 فمثلًا، ينبغي أن تظهر مجموعة أصول تطابق <code>/foo.js</code> قبل مجموعة تطابق <code>*.js</code>.</p>
 <p>تحدد كل مجموعة أصول مجموعة من الموارد وسياسة تحكمها.
-وتقرر هذه السياسة وقت جلب الموارد وما يحدث عند اكتشاف تغييرات.</p>
-<p>تتبع مجموعات الأصول واجهة TypeScript المعروضة هنا:</p>
+وتقرر هذه السياسة وقت جلب الموارد وما يحدث عند اكتشاف أي تغييرات.</p>
+<p>تتبع مجموعات الأصول واجهة (interface) TypeScript المعروضة هنا:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">interface</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AssetGroup</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -151,7 +151,7 @@
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">    ignoreSearch</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> boolean</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  };</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>تُعرَّف كل <code>AssetGroup</code> بخصائص مجموعة الأصول التالية.</p>
+  </div><p>تُعرَّف كل <code>AssetGroup</code> بخصائص (property) مجموعة الأصول التالية.</p>
 
   <h4 id="name">
     <a href="#name" class="docs-anchor" tabindex="-1" aria-label="رابط إلى name"><code>name</code></a>
@@ -162,7 +162,7 @@
   <h4 id="installmode">
     <a href="#installmode" class="docs-anchor" tabindex="-1" aria-label="رابط إلى installMode"><code>installMode</code></a>
   </h4>
-  <p>تحدد <code>installMode</code> كيفية تخزين هذه الموارد مؤقتًا في البداية.
+  <p>تحدد <code>installMode</code> كيفية حفظ هذه الموارد في الـ cache أول مرة.
 ويمكن أن تأخذ <code>installMode</code> إحدى قيمتين:</p>
 
   <div class="docs-table docs-scroll-track-transparent">
@@ -177,11 +177,11 @@
       <tbody>
         <tr>
 <td align="left"><code>prefetch</code></td>
-<td align="left">تطلب من عامل الخدمة في Angular جلب كل مورد مدرج أثناء تخزينه للإصدار الحالي من التطبيق. يستهلك هذا نطاقًا تردديًا كبيرًا، لكنه يضمن توفر الموارد كلما طُلبت، حتى إن كان المتصفح غير متصل حاليًا.</td>
+<td align="left">تطلب من الـ service worker في Angular جلب كل مورد مدرج أثناء تخزينه في الـ cache للإصدار الحالي من التطبيق. يستهلك هذا نطاقًا تردديًا كبيرًا، لكنه يضمن توفر الموارد كلما طُلبت، حتى إن كان المتصفح غير متصل حاليًا.</td>
 </tr>
 <tr>
 <td align="left"><code>lazy</code></td>
-<td align="left">لا تخزّن أيًا من الموارد مسبقًا. بل لا يخزّن عامل الخدمة في Angular إلا الموارد التي يستقبل طلبات لها. وهذا نمط تخزين مؤقت عند الطلب. فالموارد التي لا تُطلب أبدًا لا تُخزَّن. ويفيد هذا في أشياء مثل الصور بدقات مختلفة، بحيث لا يخزّن عامل الخدمة إلا الأصول المناسبة للشاشة والاتجاه المعنيين.</td>
+<td align="left">لا تخزّن أيًا من الموارد مسبقًا في الـ cache. بل لا تُحفظ في الـ cache إلا الموارد التي يستقبل الـ service worker في Angular طلبات لها. وهذا نمط caching عند الطلب. فالموارد التي لا تُطلب أبدًا لا تُحفظ في الـ cache. ويفيد هذا في أشياء مثل الصور بدقات مختلفة، بحيث لا يخزّن الـ service worker في الـ cache إلا الأصول المناسبة للشاشة والاتجاه المعنيين.</td>
 </tr>
 
       </tbody>
@@ -192,7 +192,7 @@
   <h4 id="updatemode">
     <a href="#updatemode" class="docs-anchor" tabindex="-1" aria-label="رابط إلى updateMode"><code>updateMode</code></a>
   </h4>
-  <p>بالنسبة إلى الموارد الموجودة في ذاكرة التخزين المؤقت، تحدد <code>updateMode</code> سلوك التخزين المؤقت عند اكتشاف إصدار جديد من التطبيق.
+  <p>بالنسبة إلى الموارد الموجودة في الـ cache، تحدد <code>updateMode</code> سلوك الـ caching عند اكتشاف إصدار جديد من التطبيق.
 وتُحدَّث أي موارد في المجموعة تغيرت منذ الإصدار السابق وفقًا لـ <code>updateMode</code>.</p>
 
   <div class="docs-table docs-scroll-track-transparent">
@@ -207,11 +207,11 @@
       <tbody>
         <tr>
 <td align="left"><code>prefetch</code></td>
-<td align="left">تطلب من عامل الخدمة تنزيل الموارد المتغيرة وتخزينها فورًا.</td>
+<td align="left">تطلب من الـ service worker تنزيل الموارد المتغيرة وتخزينها في الـ cache فورًا.</td>
 </tr>
 <tr>
 <td align="left"><code>lazy</code></td>
-<td align="left">تطلب من عامل الخدمة عدم تخزين تلك الموارد. بل يعاملها على أنها لم تُطلب، وينتظر حتى تُطلب مرة أخرى قبل تحديثها. ولا تكون <code>updateMode</code> بالقيمة <code>lazy</code> صالحة إلا إذا كانت <code>installMode</code> بالقيمة <code>lazy</code> أيضًا.</td>
+<td align="left">تطلب من الـ service worker عدم تخزين تلك الموارد في الـ cache. بل يعاملها على أنها لم تُطلب، وينتظر حتى تُطلب مرة أخرى قبل تحديثها. ولا تكون <code>updateMode</code> بالقيمة <code>lazy</code> صالحة إلا إذا كانت <code>installMode</code> بالقيمة <code>lazy</code> أيضًا.</td>
 </tr>
 
       </tbody>
@@ -222,7 +222,7 @@
   <h4 id="resources">
     <a href="#resources" class="docs-anchor" tabindex="-1" aria-label="رابط إلى resources"><code>resources</code></a>
   </h4>
-  <p>يصف هذا القسم الموارد المطلوب تخزينها مؤقتًا، مقسّمة إلى المجموعات التالية:</p>
+  <p>يصف هذا القسم الموارد المطلوب تخزينها في الـ cache، مقسّمة إلى المجموعات التالية:</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -240,7 +240,7 @@
 </tr>
 <tr>
 <td align="left"><code>urls</code></td>
-<td align="left">تتضمن عناوين URL وأنماط عناوين URL تُطابَق وقت التشغيل. لا تُجلَب هذه الموارد مباشرة وليست لها قيم تجزئة للمحتوى، لكنها تُخزَّن مؤقتًا وفقًا لترويسات HTTP الخاصة بها. ويفيد هذا خصوصًا مع شبكات CDN مثل خدمة Google Fonts. <br /> <em>(أنماط glob السلبية غير مدعومة، وستُطابَق <code>?</code> حرفيًا، أي أنها لن تطابق أي محرف سوى <code>?</code>.)</em></td>
+<td align="left">تتضمن عناوين URL وأنماط عناوين URL تُطابَق وقت التشغيل. لا تُجلَب هذه الموارد مباشرة وليست لها قيم تجزئة للمحتوى، لكنها تُخزَّن في الـ cache وفقًا لترويسات HTTP الخاصة بها. ويفيد هذا خصوصًا مع شبكات CDN مثل خدمة Google Fonts. <br /> <em>(أنماط glob السلبية غير مدعومة، وستُطابَق <code>?</code> حرفيًا، أي أنها لن تطابق أي محرف سوى <code>?</code>.)</em></td>
 </tr>
 
       </tbody>
@@ -250,7 +250,7 @@
   <h4 id="cachequeryoptions">
     <a href="#cachequeryoptions" class="docs-anchor" tabindex="-1" aria-label="رابط إلى cacheQueryOptions"><code>cacheQueryOptions</code></a>
   </h4>
-  <p>تُستخدم هذه الخيارات لتعديل سلوك مطابقة الطلبات.
+  <p>تُستخدم هذه الخيارات لتعديل سلوك مطابقة الطلبات (request).
 وتُمرَّر إلى دالة المتصفح <code>Cache#match</code>.
 راجع <a href="https://developer.mozilla.org/docs/Web/API/Cache/match" target="_blank">MDN</a> للتفاصيل.
 وحاليًا لا يُدعم إلا الخيارات التالية:</p>
@@ -267,7 +267,7 @@
       <tbody>
         <tr>
 <td align="left"><code>ignoreSearch</code></td>
-<td align="left">تجاهل معاملات الاستعلام. القيمة الافتراضية <code>false</code>.</td>
+<td align="left">تجاهل الـ query parameters. القيمة الافتراضية <code>false</code>.</td>
 </tr>
 
       </tbody>
@@ -277,9 +277,9 @@
   <h3 id="datagroups">
     <a href="#datagroups" class="docs-anchor" tabindex="-1" aria-label="رابط إلى dataGroups"><code>dataGroups</code></a>
   </h3>
-  <p>على خلاف موارد الأصول، لا تُربط طلبات البيانات بإصدارات التطبيق.
-بل تُخزَّن مؤقتًا وفق سياسات مُعَدّة يدويًا تكون أنفع في حالات مثل طلبات API وتبعيات البيانات الأخرى.</p>
-<p>يحتوي هذا الحقل على مصفوفة من مجموعات البيانات، تعرّف كل منها مجموعة من موارد البيانات والسياسة التي تُخزَّن بها مؤقتًا.</p>
+  <p>على خلاف موارد الأصول، لا تُربط طلبات (request) البيانات بإصدارات التطبيق.
+بل تُخزَّن في الـ cache وفق سياسات مُعَدّة يدويًا تكون أنفع في حالات مثل طلبات الـ API والـ dependencies الأخرى للبيانات.</p>
+<p>يحتوي هذا الحقل على مصفوفة (array) من مجموعات البيانات، تعرّف كل منها مجموعة من موارد البيانات والسياسة التي تُخزَّن بها في الـ cache.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -299,7 +299,7 @@
       </div>
       <p>يُوصى بوضع مجموعات البيانات الأكثر تحديدًا في موضع أعلى من القائمة.
 فمثلًا، ينبغي أن تظهر مجموعة بيانات تطابق <code>/api/foo.json</code> قبل مجموعة تطابق <code>/api/*.json</code>.</p>
-<p>تتبع مجموعات البيانات واجهة TypeScript التالية:</p>
+<p>تتبع مجموعات البيانات واجهة (interface) TypeScript التالية:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> interface</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> DataGroup</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -317,7 +317,7 @@
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">    ignoreSearch</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> boolean</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  };</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>تُعرَّف كل <code>DataGroup</code> بخصائص مجموعة البيانات التالية.</p>
+  </div><p>تُعرَّف كل <code>DataGroup</code> بخصائص (property) مجموعة البيانات التالية.</p>
 
   <h4 id="datagroups-name">
     <a href="#datagroups-name" class="docs-anchor" tabindex="-1" aria-label="رابط إلى name"><code>name</code></a>
@@ -328,8 +328,8 @@
     <a href="#urls" class="docs-anchor" tabindex="-1" aria-label="رابط إلى urls"><code>urls</code></a>
   </h4>
   <p>قائمة بأنماط عناوين URL.
-تُخزَّن عناوين URL المطابقة لهذه الأنماط مؤقتًا وفق سياسة مجموعة البيانات هذه.
-ولا تُخزَّن إلا الطلبات التي لا تغيّر البيانات (GET وHEAD).</p>
+تُخزَّن عناوين URL المطابقة لهذه الأنماط في الـ cache وفق سياسة مجموعة البيانات هذه.
+ولا تُخزَّن في الـ cache إلا الطلبات (request) التي لا تغيّر البيانات (GET وHEAD).</p>
 
   <ul class="docs-list">
     <li>أنماط glob السلبية غير مدعومة</li>
@@ -340,29 +340,29 @@
   <h4 id="version">
     <a href="#version" class="docs-anchor" tabindex="-1" aria-label="رابط إلى version"><code>version</code></a>
   </h4>
-  <p>أحيانًا تتغير صيغ واجهات برمجية بطريقة غير متوافقة مع الإصدارات السابقة.
-وقد لا يكون الإصدار الجديد من التطبيق متوافقًا مع صيغة API القديمة، ومن ثم قد لا يكون متوافقًا مع الموارد المخزّنة من تلك الواجهة.</p>
-<p>توفر <code>version</code> آلية للإشارة إلى أن الموارد المخزّنة قد حُدِّثت بطريقة غير متوافقة مع السابق، وأنه ينبغي التخلص من مدخلات ذاكرة التخزين المؤقت القديمة، أي تلك العائدة إلى إصدارات سابقة.</p>
+  <p>أحيانًا تتغير صيغ الـ APIs بطريقة غير متوافقة مع الإصدارات السابقة.
+وقد لا يكون الإصدار الجديد من التطبيق متوافقًا مع صيغة الـ API القديمة، ومن ثم قد لا يكون متوافقًا مع الموارد المحفوظة في الـ cache من ذلك الـ API.</p>
+<p>توفر <code>version</code> آلية للإشارة إلى أن الموارد المحفوظة في الـ cache قد حُدِّثت بطريقة غير متوافقة مع السابق، وأنه ينبغي التخلص من إدخالات الـ cache القديمة، أي تلك العائدة إلى إصدارات سابقة.</p>
 <p><code>version</code> حقل عدد صحيح، وقيمته الافتراضية <code>1</code>.</p>
 
   <h4 id="cacheconfig">
     <a href="#cacheconfig" class="docs-anchor" tabindex="-1" aria-label="رابط إلى cacheConfig"><code>cacheConfig</code></a>
   </h4>
-  <p>تحدد الخصائص التالية السياسة التي تُخزَّن بها الطلبات المطابقة مؤقتًا.</p>
+  <p>تحدد الخصائص (property) التالية السياسة التي تُخزَّن بها الطلبات (request) المطابقة في الـ cache.</p>
 
   <h5 id="maxsize">
     <a href="#maxsize" class="docs-anchor" tabindex="-1" aria-label="رابط إلى maxSize"><code>maxSize</code></a>
   </h5>
-  <p>الحد الأقصى لعدد المدخلات، أو الاستجابات، في ذاكرة التخزين المؤقت.</p>
+  <p>الحد الأقصى لعدد الإدخالات، أو الاستجابات (response)، في الـ cache.</p>
 
       <div class="docs-alert docs-alert-critical">
-        <p><strong>تحذير:</strong> يمكن لذاكرة التخزين المؤقت غير المحدودة أن تنمو بلا قيود، وأن تتجاوز في النهاية حصص التخزين، مما يؤدي إلى إخلائها.</p>
+        <p><strong>تحذير:</strong> يمكن للـ caches غير المحدودة أن تنمو بلا قيود، وأن تتجاوز في النهاية حصص التخزين، مما يؤدي إلى إخلائها.</p>
       </div>
       
   <h5 id="maxage">
     <a href="#maxage" class="docs-anchor" tabindex="-1" aria-label="رابط إلى maxAge"><code>maxAge</code></a>
   </h5>
-  <p>يشير المعامل <code>maxAge</code> إلى المدة المسموح فيها ببقاء الاستجابات في ذاكرة التخزين المؤقت قبل أن تُعدّ غير صالحة وتُزال. و<code>maxAge</code> سلسلة نصية لمدة زمنية، تستخدم لواحق الوحدات التالية:</p>
+  <p>يشير المعامل <code>maxAge</code> إلى المدة المسموح فيها ببقاء الاستجابات (response) في الـ cache قبل أن تُعدّ غير صالحة وتُزال. و<code>maxAge</code> سلسلة نصية (string) لمدة زمنية، تستخدم لواحق الوحدات التالية:</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -398,13 +398,13 @@
       </tbody>
     </table>
   </div>
-  <p>فمثلًا، تخزّن السلسلة <code>3d12h</code> المحتوى لمدة تصل إلى ثلاثة أيام ونصف.</p>
+  <p>فمثلًا، تخزّن السلسلة <code>3d12h</code> المحتوى في الـ cache لمدة تصل إلى ثلاثة أيام ونصف.</p>
 
   <h5 id="timeout">
     <a href="#timeout" class="docs-anchor" tabindex="-1" aria-label="رابط إلى timeout"><code>timeout</code></a>
   </h5>
-  <p>تحدد سلسلة المدة هذه مهلة الشبكة.
-ومهلة الشبكة هي المدة التي ينتظرها عامل الخدمة في Angular حتى تستجيب الشبكة قبل استخدام استجابة مخزّنة، إذا كان مُعَدّاً لذلك.
+  <p>تحدد هذه السلسلة النصية (string) للمدة مهلة الشبكة.
+ومهلة الشبكة هي المدة التي ينتظرها الـ service worker في Angular حتى تستجيب الشبكة قبل استخدام استجابة (response) محفوظة في الـ cache، إذا كان مُعَدًّا لذلك.
 و<code>timeout</code> سلسلة مدة زمنية، تستخدم لواحق الوحدات التالية:</p>
 
   <div class="docs-table docs-scroll-track-transparent">
@@ -446,8 +446,8 @@
   <h5 id="refreshahead">
     <a href="#refreshahead" class="docs-anchor" tabindex="-1" aria-label="رابط إلى refreshAhead"><code>refreshAhead</code></a>
   </h5>
-  <p>تحدد سلسلة المدة هذه الوقت المتبقي على انتهاء صلاحية المورد المخزّن الذي ينبغي عنده أن يحاول عامل الخدمة في Angular استباقيًا تحديث المورد من الشبكة.
-و<code>refreshAhead</code> إعداد اختياري يحدد قبل كم من الوقت من انتهاء صلاحية الاستجابة المخزّنة ينبغي أن يبدأ عامل الخدمة طلبًا لتحديث المورد من الشبكة.</p>
+  <p>تحدد هذه السلسلة النصية (string) للمدة الوقت المتبقي على انتهاء صلاحية المورد المحفوظ في الـ cache الذي ينبغي عنده أن يحاول الـ service worker في Angular استباقيًا تحديث المورد من الشبكة.
+و<code>refreshAhead</code> إعداد اختياري يحدد قبل كم من الوقت من انتهاء صلاحية الاستجابة (response) المحفوظة في الـ cache ينبغي أن يبدأ الـ service worker طلبًا (request) لتحديث المورد من الشبكة.</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -488,13 +488,13 @@
   <h5 id="strategy">
     <a href="#strategy" class="docs-anchor" tabindex="-1" aria-label="رابط إلى strategy"><code>strategy</code></a>
   </h5>
-  <p>يمكن لعامل الخدمة في Angular استخدام إحدى استراتيجيتي تخزين مؤقت لموارد البيانات.</p>
+  <p>يمكن للـ service worker في Angular استخدام إحدى استراتيجيتي الـ caching لموارد البيانات.</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
       <thead>
         <tr>
-<th align="left">استراتيجيات التخزين المؤقت</th>
+<th align="left">استراتيجيات الـ caching</th>
 <th align="left">التفاصيل</th>
 </tr>
 
@@ -502,11 +502,11 @@
       <tbody>
         <tr>
 <td align="left"><code>performance</code></td>
-<td align="left">الاستراتيجية الافتراضية، وتسعى إلى أسرع استجابات ممكنة. إذا وُجد المورد في ذاكرة التخزين المؤقت، استُخدم الإصدار المخزّن دون إرسال أي طلب إلى الشبكة. ويسمح هذا بشيء من قِدَم البيانات، بحسب <code>maxAge</code>، مقابل أداء أفضل. وهو مناسب للموارد التي لا تتغير كثيرًا، مثل صور المستخدمين الرمزية.</td>
+<td align="left">الاستراتيجية الافتراضية، وتسعى إلى أسرع استجابات ممكنة. إذا وُجد المورد في الـ cache، استُخدم الإصدار المحفوظ في الـ cache دون إرسال أي طلب إلى الشبكة. ويسمح هذا بشيء من قِدَم البيانات، بحسب <code>maxAge</code>، مقابل أداء أفضل. وهو مناسب للموارد التي لا تتغير كثيرًا، مثل صور المستخدمين الرمزية.</td>
 </tr>
 <tr>
 <td align="left"><code>freshness</code></td>
-<td align="left">تحرص على حداثة البيانات، فتفضّل جلب البيانات المطلوبة من الشبكة. ولا يلجأ الطلب إلى ذاكرة التخزين المؤقت إلا إذا انتهت مهلة الشبكة وفقًا لـ <code>timeout</code>. وهذا مفيد للموارد التي تتغير كثيرًا، مثل أرصدة الحسابات.</td>
+<td align="left">تحرص على حداثة البيانات، فتفضّل جلب البيانات المطلوبة من الشبكة. ولا يلجأ الطلب إلى الـ cache إلا إذا انتهت مهلة الشبكة وفقًا لـ <code>timeout</code>. وهذا مفيد للموارد التي تتغير كثيرًا، مثل أرصدة الحسابات.</td>
 </tr>
 
       </tbody>
@@ -514,23 +514,23 @@
   </div>
   
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>مفيد:</strong> يمكنك أيضًا محاكاة استراتيجية ثالثة، هي <a href="https://developers.google.com/web/fundamentals/instant-and-offline/offline-cookbook/#stale-while-revalidate" target="_blank">staleWhileRevalidate</a>، التي تُرجع البيانات المخزّنة إن كانت متاحة، وتجلب أيضًا بيانات حديثة من الشبكة في الخلفية للمرة التالية.
+        <p><strong>مفيد:</strong> يمكنك أيضًا محاكاة استراتيجية ثالثة، هي <a href="https://developers.google.com/web/fundamentals/instant-and-offline/offline-cookbook/#stale-while-revalidate" target="_blank">staleWhileRevalidate</a>، التي تُرجع البيانات المحفوظة في الـ cache إن كانت متاحة، وتجلب أيضًا بيانات حديثة من الشبكة في الخلفية للمرة التالية.
 لاستخدام هذه الاستراتيجية، اضبط <code>strategy</code> على <code>freshness</code> و<code>timeout</code> على <code>0u</code> في <code>cacheConfig</code>.</p>
       </div>
       <p>ويؤدي هذا في جوهره ما يلي:</p>
 
     <ol class="docs-ordered-list">
       <li>محاولة الجلب من الشبكة أولًا.</li>
-<li>إذا لم يكتمل طلب الشبكة فورًا، أي بعد مهلة قدرها 0&nbsp;ms، يُتجاهل عمر ذاكرة التخزين المؤقت ويُلجأ إلى القيمة المخزّنة.</li>
-<li>بمجرد اكتمال طلب الشبكة، تُحدَّث ذاكرة التخزين المؤقت للطلبات المستقبلية.</li>
-<li>إذا لم يكن المورد موجودًا في ذاكرة التخزين المؤقت، يُنتظر طلب الشبكة على أي حال.</li>
+<li>إذا لم يكتمل طلب (request) الشبكة فورًا، أي بعد مهلة قدرها 0&nbsp;ms، يُتجاهل عمر الـ cache ويُلجأ إلى القيمة المحفوظة في الـ cache.</li>
+<li>بمجرد اكتمال طلب الشبكة، يُحدَّث الـ cache للطلبات المستقبلية.</li>
+<li>إذا لم يكن المورد موجودًا في الـ cache، يُنتظر طلب الشبكة على أي حال.</li>
 
     </ol>
     
   <h5 id="cacheopaqueresponses">
     <a href="#cacheopaqueresponses" class="docs-anchor" tabindex="-1" aria-label="رابط إلى cacheOpaqueResponses"><code>cacheOpaqueResponses</code></a>
   </h5>
-  <p>تحدد ما إذا كان ينبغي لعامل الخدمة في Angular تخزين الاستجابات المعتمة (opaque responses) مؤقتًا أم لا.</p>
+  <p>تحدد ما إذا كان ينبغي للـ service worker في Angular تخزين الاستجابات المعتمة (opaque responses) في الـ cache أم لا.</p>
 <p>وإذا لم تُحدَّد، فإن القيمة الافتراضية تعتمد على الاستراتيجية المُعَدّة لمجموعة البيانات:</p>
 
   <div class="docs-table docs-scroll-track-transparent">
@@ -545,11 +545,11 @@
       <tbody>
         <tr>
 <td align="left">المجموعات ذات استراتيجية <code>freshness</code></td>
-<td align="left">القيمة الافتراضية <code>true</code>، ويخزّن عامل الخدمة الاستجابات المعتمة. تطلب هذه المجموعات البيانات في كل مرة، ولا تلجأ إلى الاستجابة المخزّنة إلا عند انقطاع الاتصال أو على شبكة بطيئة. لذلك لا يهم إن خزّن عامل الخدمة استجابة خطأ.</td>
+<td align="left">القيمة الافتراضية <code>true</code>، ويخزّن الـ service worker الاستجابات المعتمة. تطلب هذه المجموعات البيانات في كل مرة، ولا تلجأ إلى الاستجابة المحفوظة في الـ cache إلا عند انقطاع الاتصال أو على شبكة بطيئة. لذلك لا يهم إن خزّن الـ service worker استجابة خطأ.</td>
 </tr>
 <tr>
 <td align="left">المجموعات ذات استراتيجية <code>performance</code></td>
-<td align="left">القيمة الافتراضية <code>false</code>، ولا يخزّن عامل الخدمة الاستجابات المعتمة. ستستمر هذه المجموعات في إرجاع استجابة مخزّنة حتى تنتهي مدة <code>maxAge</code>، حتى لو كان الخطأ بسبب مشكلة مؤقتة في الشبكة أو الخادم. لذلك فإن تخزين عامل الخدمة استجابةَ خطأ سيسبب مشكلة.</td>
+<td align="left">القيمة الافتراضية <code>false</code>، ولا يخزّن الـ service worker الاستجابات المعتمة. ستستمر هذه المجموعات في إرجاع استجابة محفوظة في الـ cache حتى تنتهي مدة <code>maxAge</code>، حتى لو كان الخطأ بسبب مشكلة مؤقتة في الشبكة أو الخادم. لذلك فإن تخزين الـ service worker استجابةَ خطأ سيسبب مشكلة.</td>
 </tr>
 
       </tbody>
@@ -558,8 +558,8 @@
   
     <div class="docs-callout docs-callout-helpful">
       <h3>ملاحظة حول الاستجابات المعتمة</h3>
-      <p>إن لم يكن الأمر مألوفًا لديك، فإن <a href="https://fetch.spec.whatwg.org#concept-filtered-response-opaque" target="_blank">الاستجابة المعتمة</a> نوع خاص من الاستجابات يُرجَع عند طلب مورد على أصل مختلف لا يُرجع ترويسات CORS.
-ومن خصائص الاستجابة المعتمة أنه لا يُسمح لعامل الخدمة بقراءة حالتها، أي أنه لا يستطيع التحقق مما إذا كان الطلب قد نجح أم لا.
+      <p>إن لم يكن الأمر مألوفًا لديك، فإن <a href="https://fetch.spec.whatwg.org#concept-filtered-response-opaque" target="_blank">الاستجابة المعتمة</a> نوع خاص من الاستجابات يُرجَع عند طلب (request) مورد على أصل مختلف لا يُرجع ترويسات CORS.
+ومن خصائص الاستجابة المعتمة أنه لا يُسمح للـ service worker بقراءة حالتها، أي أنه لا يستطيع التحقق مما إذا كان الطلب قد نجح أم لا.
 راجع <a href="https://developers.google.com/web/updates/2015/03/introduction-to-fetch#response_types" target="_blank">Introduction to <code>fetch()</code></a> لمزيد من التفاصيل.</p>
 <p>إذا لم تكن قادرًا على تنفيذ CORS، مثلًا لأنك لا تتحكم في الأصل، فيُفضَّل استخدام استراتيجية <code>freshness</code> للموارد التي تنتج عنها استجابات معتمة.</p>
 
@@ -578,7 +578,7 @@
   <h4 id="handling-navigation-requests">
     <a href="#handling-navigation-requests" class="docs-anchor" tabindex="-1" aria-label="رابط إلى معالجة طلبات التنقل">معالجة طلبات التنقل</a>
   </h4>
-  <p>يعيد ServiceWorker توجيه طلبات التنقل التي لا تطابق أي مجموعة <code>asset</code> أو <code>data</code> إلى <a href="#index">ملف الفهرس</a> المحدد.
+  <p>يعيد ServiceWorker توجيه طلبات (request) التنقل التي لا تطابق أي مجموعة <code>asset</code> أو <code>data</code> إلى <a href="#index">ملف الفهرس</a> المحدد.
 ويُعدّ الطلب طلب تنقل إذا:</p>
 
   <ul class="docs-list">
@@ -603,10 +603,10 @@
     <a href="#matching-navigation-request-urls" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مطابقة عناوين URL لطلبات التنقل">مطابقة عناوين URL لطلبات التنقل</a>
   </h4>
   <p>مع أن هذه المعايير الافتراضية مناسبة في معظم الحالات، فقد يكون من المستحسن أحيانًا إعداد قواعد مختلفة.
-فقد ترغب مثلًا في تجاهل مسارات معينة، كالتي ليست جزءًا من تطبيق Angular، وتمريرها إلى الخادم.</p>
-<p>يحتوي هذا الحقل على مصفوفة من عناوين URL وأنماط عناوين URL <a href="#modifying-the-configuration">شبيهة بـ glob</a> تُطابَق وقت التشغيل.
+فقد ترغب مثلًا في تجاهل routes معينة، كالتي ليست جزءًا من تطبيق Angular، وتمريرها إلى الخادم (server).</p>
+<p>يحتوي هذا الحقل على مصفوفة (array) من عناوين URL وأنماط عناوين URL <a href="#modifying-the-configuration">شبيهة بـ glob</a> تُطابَق وقت التشغيل (runtime).
 ويمكن أن تحتوي على أنماط سلبية (أي أنماط تبدأ بـ <code>!</code>) وعلى أنماط وعناوين URL غير سلبية.</p>
-<p>ولا يُعدّ الطلب طلب تنقل إلا إذا طابق عنوان URL الخاص به <em>أيًا</em> من عناوين URL أو الأنماط غير السلبية، ولم يطابق <em>أيًا</em> من السلبية.
+<p>ولا يُعدّ الطلب (request) طلب تنقل إلا إذا طابق عنوان URL الخاص به <em>أيًا</em> من عناوين URL أو الأنماط غير السلبية، ولم يطابق <em>أيًا</em> من السلبية.
 ويُتجاهل استعلام URL عند المطابقة.</p>
 <p>إذا حُذف الحقل، فقيمته الافتراضية:</p>
 <div class="docs-code">
@@ -621,7 +621,7 @@
   <h3 id="navigationrequeststrategy">
     <a href="#navigationrequeststrategy" class="docs-anchor" tabindex="-1" aria-label="رابط إلى navigationRequestStrategy"><code>navigationRequestStrategy</code></a>
   </h3>
-  <p>تمكّنك هذه الخاصية الاختيارية من إعداد كيفية معالجة عامل الخدمة لطلبات التنقل:</p>
+  <p>تمكّنك هذه الخاصية (property) الاختيارية من إعداد كيفية معالجة الـ service worker لطلبات (request) التنقل:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -640,11 +640,11 @@
       <tbody>
         <tr>
 <td align="left"><code>&#39;performance&#39;</code></td>
-<td align="left">الإعداد الافتراضي. يقدّم <a href="#index">ملف الفهرس</a> المحدد، وهو عادةً مخزّن مؤقتًا.</td>
+<td align="left">الإعداد الافتراضي. يقدّم <a href="#index">ملف الفهرس</a> المحدد، وهو عادةً محفوظ في الـ cache.</td>
 </tr>
 <tr>
 <td align="left"><code>&#39;freshness&#39;</code></td>
-<td align="left">يمرّر الطلبات إلى الشبكة، ويلجأ إلى سلوك <code>performance</code> عند انقطاع الاتصال. هذه القيمة مفيدة عندما يعيد الخادم توجيه طلبات التنقل إلى مكان آخر باستخدام رمز حالة إعادة توجيه HTTP من فئة <code>3xx</code>. ومن أسباب استخدام هذه القيمة: <ul> <li> إعادة التوجيه إلى موقع مصادقة عندما لا يتولى التطبيق المصادقة </li> <li> إعادة توجيه عناوين URL معينة لتجنب كسر الروابط أو الإشارات المرجعية الحالية بعد إعادة تصميم الموقع </li> <li> إعادة التوجيه إلى موقع آخر، مثل صفحة حالة الخادم، أثناء تعطل صفحة ما مؤقتًا </li> </ul></td>
+<td align="left">يمرّر الطلبات إلى الشبكة، ويلجأ إلى سلوك <code>performance</code> عند انقطاع الاتصال. هذه القيمة مفيدة عندما يعيد الخادم توجيه طلبات التنقل إلى مكان آخر باستخدام رمز حالة إعادة توجيه HTTP من فئة <code>3xx</code>. ومن أسباب استخدام هذه القيمة: <ul> <li> إعادة التوجيه إلى موقع مصادقة عندما لا يتولى التطبيق المصادقة </li> <li> إعادة توجيه عناوين URL معينة لتجنب كسر الروابط أو العلامات المرجعية الحالية بعد إعادة تصميم الموقع </li> <li> إعادة التوجيه إلى موقع آخر، مثل صفحة حالة الخادم، أثناء تعطل صفحة ما مؤقتًا </li> </ul></td>
 </tr>
 
       </tbody>
@@ -652,12 +652,12 @@
   </div>
   
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> تؤدي استراتيجية <code>freshness</code> عادةً إلى إرسال طلبات أكثر إلى الخادم، مما قد يزيد زمن الاستجابة. ويُوصى باستخدام استراتيجية الأداء الافتراضية كلما أمكن.</p>
+        <p><strong>مهم:</strong> تؤدي استراتيجية <code>freshness</code> عادةً إلى إرسال طلبات أكثر إلى الخادم (server)، مما قد يزيد زمن الاستجابة (response). ويُوصى باستخدام استراتيجية الأداء الافتراضية كلما أمكن.</p>
       </div>
       
   <h3 id="applicationmaxage">
     <a href="#applicationmaxage" class="docs-anchor" tabindex="-1" aria-label="رابط إلى applicationMaxAge"><code>applicationMaxAge</code></a>
   </h3>
-  <p>تمكّنك هذه الخاصية الاختيارية من إعداد المدة التي يقدّم فيها عامل الخدمة إصدارًا من التطبيق من ذاكرة التخزين المؤقت الخاصة به. ويُقاس العمر من وقت بنائك للتطبيق، لا من وقت تخزين الملفات على الجهاز.</p>
-<p>خلال مدة <code>applicationMaxAge</code>، يقدّم عامل الخدمة الملفات من ذاكرة التخزين المؤقت. وبعد انقضائها، يرسل عامل الخدمة جميع الطلبات إلى الشبكة، بما في ذلك طلبات الأصول والبيانات، حتى إن لم يوجد إصدار أحدث. ولا يعمل التطبيق دون اتصال إلى أن يُنشر بناء جديد ويجلبه الجهاز.</p>
-<p>إذا حذفت <code>applicationMaxAge</code>، فلن يكون هناك عمر أقصى، ويقدّم عامل الخدمة الإصدارات المخزّنة مهما كانت قديمة.</p>
+  <p>تمكّنك هذه الخاصية (property) الاختيارية من إعداد المدة التي يقدّم فيها الـ service worker إصدارًا من التطبيق من الـ cache الخاص به. ويُقاس العمر من وقت بنائك للتطبيق، لا من وقت تخزين الملفات على الجهاز.</p>
+<p>خلال مدة <code>applicationMaxAge</code>، يقدّم الـ service worker الملفات من الـ cache. وبعد انقضائها، يرسل الـ service worker جميع الطلبات (request) إلى الشبكة، بما في ذلك طلبات الأصول والبيانات، حتى إن لم يوجد إصدار أحدث. ولا يعمل التطبيق دون اتصال إلى أن يُنشر بناء جديد ويجلبه الجهاز.</p>
+<p>إذا حذفت <code>applicationMaxAge</code>، فلن يكون هناك عمر أقصى، ويقدّم الـ service worker الإصدارات المحفوظة في الـ cache مهما كانت قديمة.</p>

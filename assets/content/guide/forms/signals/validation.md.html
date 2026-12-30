@@ -7,8 +7,8 @@
     <h1 tabindex="-1">التحقق</h1>
   </div>
     </header>
-    <p>تحتاج النماذج إلى التحقق (validation) لضمان أن يقدّم المستخدمون بيانات صحيحة وكاملة قبل الإرسال. فمن دون التحقق، ستضطر إلى معالجة مشكلات جودة البيانات على الخادم، وستقدّم تجربة مستخدم سيئة برسائل خطأ غير واضحة، وستفحص كل قيد يدويًا.</p>
-<p>توفّر نماذج الإشارات (Signal Forms) أسلوب تحقق قائمًا على المخطط (schema). ترتبط قواعد التحقق بالحقول باستخدام دالة مخطط، وتعمل تلقائيًا عند تغيّر القيم، وتُتيح الأخطاء عبر إشارات حالة الحقل. ويتيح ذلك تحققًا تفاعليًا يتحدّث أثناء تفاعل المستخدمين مع النموذج.</p>
+    <p>تحتاج النماذج إلى التحقق (validation) لضمان أن يقدّم المستخدمون بيانات صحيحة وكاملة قبل الإرسال. فمن دون التحقق، ستضطر إلى معالجة مشكلات جودة البيانات على الخادم (server)، وستقدّم تجربة مستخدم سيئة برسائل خطأ غير واضحة، وستفحص كل قيد يدويًا.</p>
+<p>يوفّر Signal Forms أسلوب تحقق قائمًا على الـ schema. ترتبط قواعد التحقق بالحقول باستخدام دالة (function) الـ schema، وتعمل تلقائيًا عند تغيّر القيم، وتُتيح الأخطاء عبر الـ signals الخاصة بحالة (state) الحقل. ويتيح ذلك تحققًا تفاعليًا (reactive) يتحدّث أثناء تفاعل المستخدمين مع النموذج.</p>
 <div class="docs-code-multifile" style="display: none" path="adev/src/content/examples/signal-forms/src/login-validation-complete/app/app.ts" preview="true" hidecode="true">
     <div class="docs-code" path="adev/src/content/examples/signal-forms/src/login-validation-complete/app/app.ts" header="app.ts">
     <div class="docs-code-header"><h3>app.ts</h3></div>
@@ -171,12 +171,12 @@
   <h2 id="validation-basics">
     <a href="#validation-basics" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أساسيات التحقق">أساسيات التحقق</a>
   </h2>
-  <p>يُعرَّف التحقق في نماذج الإشارات عبر دالة مخطط تُمرَّر بوصفها الوسيط الثاني إلى <a href="api/forms/signals/form"><code>form()</code></a>.</p>
+  <p>يُعرَّف التحقق (validation) في Signal Forms عبر دالة (function) الـ schema تُمرَّر بوصفها الوسيط (argument) الثاني إلى <a href="api/forms/signals/form"><code>form()</code></a>.</p>
 
   <h3 id="the-schema-function">
-    <a href="#the-schema-function" class="docs-anchor" tabindex="-1" aria-label="رابط إلى دالة المخطط">دالة المخطط</a>
+    <a href="#the-schema-function" class="docs-anchor" tabindex="-1" aria-label="رابط إلى دالة الـ schema">دالة الـ schema</a>
   </h3>
-  <p>تستقبل دالة المخطط كائن <a href="api/forms/signals/SchemaPathTree"><code>SchemaPathTree</code></a> يتيح لك تعريف قواعد التحقق:</p>
+  <p>تستقبل دالة (function) الـ schema كائن <a href="api/forms/signals/SchemaPathTree"><code>SchemaPathTree</code></a> يتيح لك تعريف قواعد التحقق (validation):</p>
 <div class="docs-code" path="adev/src/content/examples/signal-forms/src/login-validation-complete/app/app.ts" visiblelines="29,30,31,32,33,34" header="app.ts">
     <div class="docs-code-header"><h3>app.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/**</span></span>
@@ -226,22 +226,22 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>تعمل دالة المخطط مرة واحدة أثناء إنشاء النموذج. وترتبط قواعد التحقق بالحقول باستخدام معامل مسار المخطط (schema path) (مثل <code>schemaPath.email</code> و<code>schemaPath.password</code>)، ويعمل التحقق تلقائيًا كلما تغيّرت قيم الحقول.</p>
+  </div><p>تعمل دالة الـ schema مرة واحدة أثناء إنشاء النموذج. وترتبط قواعد التحقق بالحقول باستخدام معامل (parameter) مسار الـ schema (مثل <code>schemaPath.email</code> و<code>schemaPath.password</code>)، ويعمل التحقق تلقائيًا كلما تغيّرت قيم الحقول.</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> معامل دالة رد نداء المخطط (<code>schemaPath</code> في هذه الأمثلة) هو كائن <a href="api/forms/signals/SchemaPathTree"><code>SchemaPathTree</code></a> يوفّر مسارات إلى جميع حقول نموذجك. يمكنك تسمية هذا المعامل بما تشاء.</p>
+        <p><strong>ملاحظة:</strong> معامل الـ callback الخاص بالـ schema (<code>schemaPath</code> في هذه الأمثلة) هو كائن <a href="api/forms/signals/SchemaPathTree"><code>SchemaPathTree</code></a> يوفّر مسارات إلى جميع حقول نموذجك. يمكنك تسمية هذا المعامل بما تشاء.</p>
       </div>
       
   <h3 id="how-validation-works">
     <a href="#how-validation-works" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كيف يعمل التحقق">كيف يعمل التحقق</a>
   </h3>
-  <p>يتبع التحقق في نماذج الإشارات هذا النمط:</p>
+  <p>يتبع التحقق (validation) في Signal Forms هذا النمط:</p>
 
     <ol class="docs-ordered-list">
-      <li><strong>عرّف قواعد التحقق في المخطط</strong> - اربط قواعد التحقق بالحقول داخل دالة المخطط</li>
+      <li><strong>عرّف قواعد التحقق في الـ schema</strong> - اربط قواعد التحقق بالحقول داخل دالة (function) الـ schema</li>
 <li><strong>التنفيذ التلقائي</strong> - تعمل قواعد التحقق عند تغيّر قيم الحقول</li>
-<li><strong>انتقال الأخطاء</strong> - تُتاح أخطاء التحقق عبر إشارات حالة الحقل</li>
-<li><strong>التحديثات التفاعلية</strong> - تتحدّث واجهة المستخدم تلقائيًا عند تغيّر حالة التحقق</li>
+<li><strong>انتقال الأخطاء</strong> - تُتاح أخطاء التحقق عبر الـ signals الخاصة بحالة (state) الحقل</li>
+<li><strong>التحديثات التفاعلية (reactive)</strong> - تتحدّث واجهة المستخدم تلقائيًا عند تغيّر حالة التحقق</li>
 
     </ol>
     <p>يعمل التحقق مع كل تغيّر في قيمة الحقول التفاعلية (interactive). أما الحقول المخفية والمعطّلة وللقراءة فقط فلا يعمل فيها التحقق، إذ تُتخطّى قواعد تحققها إلى أن يعود الحقل تفاعليًا.</p>
@@ -249,37 +249,37 @@
   <h3 id="validation-timing">
     <a href="#validation-timing" class="docs-anchor" tabindex="-1" aria-label="رابط إلى توقيت التحقق">توقيت التحقق</a>
   </h3>
-  <p>تُنفَّذ قواعد التحقق بهذا الترتيب:</p>
+  <p>تُنفَّذ قواعد التحقق (validation) بهذا الترتيب:</p>
 
     <ol class="docs-ordered-list">
-      <li><strong>التحقق المتزامن</strong> - تعمل جميع قواعد التحقق المتزامنة عند تغيّر القيمة</li>
-<li><strong>التحقق غير المتزامن</strong> - لا تعمل قواعد التحقق غير المتزامنة إلا بعد اجتياز جميع قواعد التحقق المتزامنة</li>
-<li><strong>تحديثات حالة الحقل</strong> - تتحدّث الإشارات <code>valid()</code> و<code>invalid()</code> و<code>errors()</code> و<code>pending()</code></li>
+      <li><strong>التحقق المتزامن (synchronous)</strong> - تعمل جميع قواعد التحقق المتزامنة عند تغيّر القيمة</li>
+<li><strong>التحقق غير المتزامن (asynchronous)</strong> - لا تعمل قواعد التحقق غير المتزامنة إلا بعد اجتياز جميع قواعد التحقق المتزامنة</li>
+<li><strong>تحديثات حالة (state) الحقل</strong> - تتحدّث الـ signals <code>valid()</code> و<code>invalid()</code> و<code>errors()</code> و<code>pending()</code></li>
 
     </ol>
-    <p>تكتمل قواعد التحقق المتزامنة (مثل <a href="api/forms/signals/required"><code>required()</code></a> و<a href="api/forms/signals/email"><code>email()</code></a>) فورًا. أما قواعد التحقق غير المتزامنة (مثل <a href="api/forms/signals/validateHttp"><code>validateHttp()</code></a>) فقد تستغرق وقتًا، وتضبط الإشارة <code>pending()</code> على <code>true</code> أثناء تنفيذها.</p>
+    <p>تكتمل قواعد التحقق المتزامنة (مثل <a href="api/forms/signals/required"><code>required()</code></a> و<a href="api/forms/signals/email"><code>email()</code></a>) فورًا. أما قواعد التحقق غير المتزامنة (مثل <a href="api/forms/signals/validateHttp"><code>validateHttp()</code></a>) فقد تستغرق وقتًا، وتضبط الـ signal <code>pending()</code> على <code>true</code> أثناء تنفيذها.</p>
 <p>تعمل جميع قواعد التحقق مع كل تغيير، فالتحقق لا يتوقف عند أول خطأ. وإذا كان للحقل قاعدتا التحقق <a href="api/forms/signals/required"><code>required()</code></a> و<a href="api/forms/signals/email"><code>email()</code></a> معًا، فإن كلتيهما تعملان، ويمكن أن تُنتج كل منهما خطأً في الوقت نفسه.</p>
 
   <h3 id="native-html-validation">
     <a href="#native-html-validation" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحقق الأصلي في HTML">التحقق الأصلي في HTML</a>
   </h3>
-  <p><strong>لا</strong> تستخدم نماذج الإشارات <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation" target="_blank">التحقق من القيود</a> المدمج في المتصفح لتشغيل قواعد التحقق. وهذا مقصود في التصميم: إذ تسمح نماذج الإشارات لأي مكوّن بأن يعمل عنصر تحكم في النموذج، لا عناصر النموذج الأصلية فحسب.</p>
-<p>بدلًا من ذلك، تعمل قواعد التحقق الخاصة بك كليًا داخل Angular، وتُتاح حالة التحقق عبر إشارات حالة الحقل مثل <code>valid()</code> و<code>invalid()</code> و<code>errors()</code> لا عبر حالة الصلاحية الأصلية للعنصر. كما يضبط <a href="guide/forms/signals/form-submission">الموجّه <code>FormRoot</code></a> السمة <code>novalidate</code> على عنصر النموذج حتى لا يمنع المتصفح الإرسال.</p>
-<p>عندما يُربط حقل بعنصر نموذج أصلي، تعكس بعض قواعد التحقق المدمجة قيدها على السمة الأصلية المقابلة: إذ تضبط <a href="api/forms/signals/required"><code>required()</code></a> و<a href="api/forms/signals/min"><code>min()</code></a> و<a href="api/forms/signals/max"><code>max()</code></a> و<a href="api/forms/signals/minLength"><code>minLength()</code></a> و<a href="api/forms/signals/maxLength"><code>maxLength()</code></a> السمات <code>required</code> و<code>min</code> و<code>max</code> و<a href="api/forms/MinLengthValidator"><code>minlength</code></a> و<a href="api/forms/MaxLengthValidator"><code>maxlength</code></a> حين يدعمها العنصر. ويُستثنى من ذلك <a href="api/forms/signals/pattern"><code>pattern()</code></a>، فهي لا تضبط السمة الأصلية <code>pattern</code>. تضبط نماذج الإشارات هذه السمات للتحكم في سلوك الإدخال ولتحسين إمكانية الوصول، <strong>لا لتشغيل التحقق الأصلي</strong>.</p>
+  <p><strong>لا</strong> يستخدم Signal Forms <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation" target="_blank">التحقق من القيود</a> المدمج في المتصفح لتشغيل قواعد التحقق (validation). وهذا مقصود في التصميم: إذ يسمح Signal Forms لأي component بأن يعمل بوصفه form control، لا عناصر النموذج الأصلية (native form element) فحسب.</p>
+<p>بدلًا من ذلك، تعمل قواعد التحقق الخاصة بك كليًا داخل Angular، وتُتاح حالة التحقق (validation state) عبر الـ signals الخاصة بحالة الحقل مثل <code>valid()</code> و<code>invalid()</code> و<code>errors()</code> لا عبر حالة الصلاحية الأصلية للعنصر. كما يضبط <a href="guide/forms/signals/form-submission">الـ directive <code>FormRoot</code></a> السمة <code>novalidate</code> على عنصر النموذج حتى لا يمنع المتصفح الإرسال.</p>
+<p>عندما يُربط حقل بعنصر نموذج أصلي، تعكس بعض قواعد التحقق المدمجة قيدها على السمة (attribute) الأصلية المقابلة: إذ تضبط <a href="api/forms/signals/required"><code>required()</code></a> و<a href="api/forms/signals/min"><code>min()</code></a> و<a href="api/forms/signals/max"><code>max()</code></a> و<a href="api/forms/signals/minLength"><code>minLength()</code></a> و<a href="api/forms/signals/maxLength"><code>maxLength()</code></a> السمات <code>required</code> و<code>min</code> و<code>max</code> و<a href="api/forms/MinLengthValidator"><code>minlength</code></a> و<a href="api/forms/MaxLengthValidator"><code>maxlength</code></a> حين يدعمها العنصر. ويُستثنى من ذلك <a href="api/forms/signals/pattern"><code>pattern()</code></a>، فهي لا تضبط السمة الأصلية <code>pattern</code>. يضبط Signal Forms هذه السمات للتحكم في سلوك الإدخال ولتحسين إمكانية الوصول (accessibility)، <strong>لا لتشغيل التحقق الأصلي</strong>.</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> هناك حالة واحدة تقرأ فيها نماذج الإشارات حالة الصلاحية الأصلية: حين لا يستطيع المتصفح تحليل قيمة عنصر إدخال أصلي (كتاريخ كُتب جزء منه مثلًا)، تُبلّغ نماذج الإشارات عن ذلك بوصفه خطأ تحليل. وحتى في هذه الحالة، يظهر الخطأ عبر إشارة <code>errors()</code> الخاصة بالحقل كأي خطأ تحقق آخر. راجع <a href="guide/forms/signals/custom-controls#value-transformation">تحويل القيمة</a> للتفاصيل.</p>
+        <p><strong>ملاحظة:</strong> هناك حالة واحدة يقرأ فيها Signal Forms حالة الصلاحية الأصلية: حين لا يستطيع المتصفح تحليل قيمة عنصر إدخال أصلي (كتاريخ كُتب جزء منه مثلًا)، يُبلّغ Signal Forms عن ذلك بوصفه خطأ تحليل. وحتى في هذه الحالة، يظهر الخطأ عبر الـ signal <code>errors()</code> الخاص بالحقل كأي خطأ تحقق آخر. راجع <a href="guide/forms/signals/custom-controls#value-transformation">تحويل القيمة</a> للتفاصيل.</p>
       </div>
       
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> لا تعتمد على ميزات الصلاحية الأصلية مثل صنفي CSS الزائفين <code>:valid</code> و<code>:invalid</code>، أو خاصية <code>validity</code> للعنصر، أو <code>validationMessage</code>. قد يُبلّغ المتصفح أن بعض عناصر الإدخال غير صالحة كأثر جانبي للسمات المعكوسة (مثل عنصر إدخال رقمي تقل قيمته عن <code>min</code> الخاصة به)، لكن هذا السلوك يختلف باختلاف قاعدة التحقق ونوع عنصر الإدخال، وليس طريقة مدعومة لمراقبة حالة التحقق.</p>
+        <p><strong>مهم:</strong> لا تعتمد على ميزات الصلاحية الأصلية مثل صنفي CSS الزائفين (pseudo-class) <code>:valid</code> و<code>:invalid</code>، أو خاصية <code>validity</code> للعنصر، أو <code>validationMessage</code>. قد يُبلّغ المتصفح أن بعض عناصر الإدخال غير صالحة كأثر جانبي للسمات المعكوسة (مثل عنصر إدخال رقمي تقل قيمته عن <code>min</code> الخاصة به)، لكن هذا السلوك يختلف باختلاف قاعدة التحقق ونوع عنصر الإدخال، وليس طريقة مدعومة لمراقبة حالة التحقق.</p>
       </div>
-      <p>لتنسيق عناصر التحكم بناءً على حالة التحقق، اربط أصناف CSS بإشارات حالة الحقل (راجع <a href="guide/forms/signals/field-state-management#conditional-error-display">إدارة حالة الحقل</a>) أو اضبط أصناف الحالة التلقائية (راجع <a href="guide/forms/signals/migration#automatic-status-classes">أصناف الحالة التلقائية</a>).</p>
+      <p>لتنسيق الـ controls بناءً على حالة التحقق، اربط أصناف CSS (CSS class) بالـ signals الخاصة بحالة الحقل (راجع <a href="guide/forms/signals/field-state-management#conditional-error-display">إدارة حالة الحقل</a>) أو اضبط أصناف الحالة التلقائية (راجع <a href="guide/forms/signals/migration#automatic-status-classes">أصناف الحالة التلقائية</a>).</p>
 
   <h2 id="built-in-validation-rules">
     <a href="#built-in-validation-rules" class="docs-anchor" tabindex="-1" aria-label="رابط إلى قواعد التحقق المدمجة">قواعد التحقق المدمجة</a>
   </h2>
-  <p>توفّر نماذج الإشارات قواعد تحقق لسيناريوهات التحقق الشائعة. وتقبل جميع قواعد التحقق المدمجة كائن خيارات لرسائل الخطأ المخصصة والمنطق الشرطي.</p>
+  <p>يوفّر Signal Forms قواعد تحقق (validation) لسيناريوهات التحقق الشائعة. وتقبل جميع قواعد التحقق المدمجة كائن خيارات (options object) لرسائل الخطأ المخصصة والمنطق الشرطي.</p>
 
   <h3 id="required">
     <a href="#required" class="docs-anchor" tabindex="-1" aria-label="رابط إلى required()">required()</a>
@@ -361,9 +361,9 @@
 
   <ul class="docs-list">
     <li>تُعدّ <code>false</code> فارغة اتّباعًا لدلالة <code>required</code> الأصلية على <code>&lt;input type=&quot;checkbox&quot;&gt;</code>، حيث
-يفشل التحقق إذا لم يُحدَّد المربع.</li>
+يفشل التحقق (validation) إذا لم يُحدَّد المربع.</li>
 <li>تُعدّ الأعداد غير المنتهية (<code>NaN</code> و<code>Infinity</code> و<code>-Infinity</code>) فارغة لأنها ليست أعدادًا صالحة
-في عناصر تحكم النماذج، وهي تُفرغ عناصر التحكم الرقمية الأصلية.</li>
+في الـ form controls، وهي تُفرغ الـ controls الرقمية الأصلية.</li>
 
   </ul>
   <p>للمتطلبات الشرطية، استخدم الخيار <code>when</code>:</p>
@@ -378,7 +378,7 @@
   </div><p>لا تعمل قاعدة التحقق إلا حين تُرجع الدالة <code>when</code> القيمة <code>true</code>.</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> تعدّ <code>required</code> المصفوفة الفارغة موجودة (صالحة)، لذا استخدم <a href="#minlength-and-maxlength"><code>minLength()</code></a> لفرض حد أدنى لعدد عناصر المصفوفة.</p>
+        <p><strong>ملاحظة:</strong> تعدّ <code>required</code> المصفوفة (array) الفارغة موجودة (صالحة)، لذا استخدم <a href="#minlength-and-maxlength"><code>minLength()</code></a> لفرض حد أدنى لعدد عناصر المصفوفة.</p>
       </div>
       
   <h3 id="email">
@@ -505,7 +505,7 @@
   <h3 id="minlength-and-maxlength">
     <a href="#minlength-and-maxlength" class="docs-anchor" tabindex="-1" aria-label="رابط إلى minLength() و maxLength()">minLength() و maxLength()</a>
   </h3>
-  <p>تعمل قاعدتا التحقق <a href="api/forms/signals/minLength"><code>minLength()</code></a> و<a href="api/forms/signals/maxLength"><code>maxLength()</code></a> مع السلاسل النصية والمصفوفات:</p>
+  <p>تعمل قاعدتا التحقق <a href="api/forms/signals/minLength"><code>minLength()</code></a> و<a href="api/forms/signals/maxLength"><code>maxLength()</code></a> مع السلاسل النصية (string) والمصفوفات (array):</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -541,12 +541,12 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    maxLength</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.bio, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">500</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, {message: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Bio cannot exceed 500 characters'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>بالنسبة إلى السلاسل النصية، يعني "الطول" عدد المحارف. وبالنسبة إلى المصفوفات، يعني "الطول" عدد العناصر.</p>
+  </div><p>بالنسبة إلى السلاسل النصية، يعني "الطول" عدد المحارف. وبالنسبة إلى المصفوفات، يعني "الطول" عدد العناصر (element).</p>
 
   <h3 id="pattern">
     <a href="#pattern" class="docs-anchor" tabindex="-1" aria-label="رابط إلى pattern()">pattern()</a>
   </h3>
-  <p>تتحقق قاعدة التحقق <a href="api/forms/signals/pattern"><code>pattern()</code></a> من القيمة مقابل تعبير نمطي:</p>
+  <p>تتحقق قاعدة التحقق <a href="api/forms/signals/pattern"><code>pattern()</code></a> من القيمة مقابل تعبير نمطي (regular expression):</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -626,7 +626,7 @@
   <h2 id="validation-of-array-items">
     <a href="#validation-of-array-items" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحقق من عناصر المصفوفة">التحقق من عناصر المصفوفة</a>
   </h2>
-  <p>قد تتضمن النماذج مصفوفات من الكائنات المتداخلة (مثل قائمة بعناصر طلب شراء). لتطبيق قواعد التحقق على كل عنصر في المصفوفة، استخدم <a href="api/forms/signals/applyEach"><code>applyEach()</code></a> داخل دالة المخطط. تمرّ <a href="api/forms/signals/applyEach"><code>applyEach()</code></a> على مسار المصفوفة وتوفّر مسارًا لكل عنصر يمكنك تطبيق المدقِّقات (validators) عليه تمامًا كما تطبّقها على حقول المستوى الأعلى.</p>
+  <p>قد تتضمن النماذج مصفوفات (array) من الكائنات المتداخلة (nested object)، مثل قائمة بعناصر طلب شراء. لتطبيق قواعد التحقق (validation) على كل عنصر في المصفوفة، استخدم <a href="api/forms/signals/applyEach"><code>applyEach()</code></a> داخل دالة (function) الـ schema. تمرّ <a href="api/forms/signals/applyEach"><code>applyEach()</code></a> على مسار المصفوفة وتوفّر مسارًا لكل عنصر يمكنك تطبيق الـ validators عليه تمامًا كما تطبّقها على حقول المستوى الأعلى.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -664,7 +664,7 @@
   <h2 id="validation-errors">
     <a href="#validation-errors" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أخطاء التحقق">أخطاء التحقق</a>
   </h2>
-  <p>عندما تفشل قواعد التحقق، تُنتج كائنات خطأ تصف الخطأ الذي وقع. ويساعدك فهم بنية الخطأ على تقديم ملاحظات واضحة للمستخدمين.</p>
+  <p>عندما تفشل قواعد التحقق (validation)، تُنتج كائنات (object) خطأ تصف الخطأ الذي وقع. ويساعدك فهم بنية الخطأ على تقديم ملاحظات واضحة للمستخدمين.</p>
 
       <div class="docs-alert docs-alert-note">
         <p><strong>ملاحظة:</strong> يتناول هذا القسم الأخطاء التي تُنتجها قواعد التحقق. لعرض أخطاء التحقق واستخدامها في واجهة المستخدم، راجع <a href="guide/forms/signals/field-state-management">دليل إدارة حالة الحقل</a>.</p>
@@ -673,7 +673,7 @@
   <h3 id="error-structure">
     <a href="#error-structure" class="docs-anchor" tabindex="-1" aria-label="رابط إلى بنية الخطأ">بنية الخطأ</a>
   </h3>
-  <p>يحتوي كل كائن خطأ تحقق على هذه الخصائص:</p>
+  <p>يحتوي كل كائن (object) خطأ تحقق (validation) على هذه الخصائص (property):</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -702,7 +702,7 @@
   <h3 id="custom-error-messages">
     <a href="#custom-error-messages" class="docs-anchor" tabindex="-1" aria-label="رابط إلى رسائل الخطأ المخصصة">رسائل الخطأ المخصصة</a>
   </h3>
-  <p>تقبل جميع قواعد التحقق المدمجة الخيار <code>message</code> لنص خطأ مخصص:</p>
+  <p>تقبل جميع قواعد التحقق (validation) المدمجة الخيار <code>message</code> لنص خطأ مخصص:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -749,7 +749,7 @@
   <h3 id="multiple-errors-per-field">
     <a href="#multiple-errors-per-field" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أخطاء متعددة للحقل الواحد">أخطاء متعددة للحقل الواحد</a>
   </h3>
-  <p>عندما يكون للحقل عدة قواعد تحقق، تعمل كل قاعدة تحقق على حدة ويمكن أن تُنتج خطأً:</p>
+  <p>عندما يكون للحقل عدة قواعد تحقق (validation)، تعمل كل قاعدة تحقق على حدة ويمكن أن تُنتج خطأً:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">signupForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.signupModel, (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">schemaPath</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -760,18 +760,18 @@
   </div><p>إذا كان حقل البريد الإلكتروني فارغًا، يظهر خطأ <a href="api/forms/signals/required"><code>required()</code></a> وحده. وإذا كتب المستخدم "a@"، يظهر خطآ <a href="api/forms/signals/email"><code>email()</code></a> و<a href="api/forms/signals/minLength"><code>minLength()</code></a> معًا. تعمل جميع قواعد التحقق، فالتحقق لا يتوقف بعد أول إخفاق.</p>
 
       <div class="docs-alert docs-alert-tip">
-        <p><strong>نصيحة:</strong> استخدم النمط <code>touched() &amp;&amp; invalid()</code> في قوالبك لمنع ظهور الأخطاء قبل أن يتفاعل المستخدمون مع الحقل. للاطلاع على إرشادات شاملة حول عرض أخطاء التحقق، راجع <a href="guide/forms/signals/field-state-management#conditional-error-display">دليل إدارة حالة الحقل</a>.</p>
+        <p><strong>نصيحة:</strong> استخدم النمط <code>touched() &amp;&amp; invalid()</code> في الـ templates لمنع ظهور الأخطاء قبل أن يتفاعل المستخدمون مع الحقل. للاطلاع على إرشادات شاملة حول عرض أخطاء التحقق، راجع <a href="guide/forms/signals/field-state-management#conditional-error-display">دليل إدارة حالة الحقل</a>.</p>
       </div>
       
   <h2 id="custom-validation-rules">
     <a href="#custom-validation-rules" class="docs-anchor" tabindex="-1" aria-label="رابط إلى قواعد التحقق المخصصة">قواعد التحقق المخصصة</a>
   </h2>
-  <p>مع أن قواعد التحقق المدمجة تعالج الحالات الشائعة، فإنك ستحتاج غالبًا إلى منطق تحقق مخصص لقواعد العمل أو التنسيقات المعقدة أو القيود الخاصة بمجال معين.</p>
+  <p>مع أن قواعد التحقق (validation) المدمجة تعالج الحالات الشائعة، فإنك ستحتاج غالبًا إلى منطق تحقق مخصص لقواعد العمل أو التنسيقات المعقدة أو القيود الخاصة بمجال معين.</p>
 
   <h3 id="using-validate">
     <a href="#using-validate" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام validate()">استخدام validate()</a>
   </h3>
-  <p>تنشئ الدالة <a href="api/forms/signals/validate"><code>validate()</code></a> قواعد تحقق مخصصة. وهي تستقبل دالة مدقِّق تصل إلى سياق الحقل وتُرجع:</p>
+  <p>تنشئ الدالة <a href="api/forms/signals/validate"><code>validate()</code></a> قواعد تحقق (validation) مخصصة. وهي تستقبل دالة validator (function) تصل إلى سياق الحقل وتُرجع:</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -828,7 +828,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>تستقبل دالة المدقِّق كائن <a href="api/forms/signals/FieldContext"><code>FieldContext</code></a> يحتوي على:</p>
+  </div><p>تستقبل دالة الـ validator كائن <a href="api/forms/signals/FieldContext"><code>FieldContext</code></a> يحتوي على:</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -843,8 +843,8 @@
       <tbody>
         <tr>
 <td><code>value</code></td>
-<td>إشارة</td>
-<td>إشارة تحتوي على القيمة الحالية للحقل</td>
+<td>signal</td>
+<td>signal يحتوي على القيمة الحالية للحقل</td>
 </tr>
 <tr>
 <td><code>state</code></td>
@@ -873,8 +873,8 @@
 </tr>
 <tr>
 <td><code>pathKeys</code></td>
-<td>إشارة</td>
-<td>مفاتيح المسار من الجذر إلى الحقل الحالي</td>
+<td>signal</td>
+<td>مفاتيح المسار من الـ root إلى الحقل الحالي</td>
 </tr>
 
       </tbody>
@@ -882,14 +882,14 @@
   </div>
   
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> للحقول الأبناء أيضًا إشارة <code>key</code>، ولحقول عناصر المصفوفة إشارتا <code>key</code> و<code>index</code> معًا.</p>
+        <p><strong>ملاحظة:</strong> للحقول الأبناء (child) أيضًا signal <code>key</code>، ولحقول عناصر المصفوفة (array) الـ signals <code>key</code> و<code>index</code> معًا.</p>
       </div>
-      <p>أرجِع كائن خطأ فيه <code>kind</code> و<code>message</code> عند فشل التحقق. وأرجِع <code>null</code> أو <code>undefined</code> عند نجاح التحقق.</p>
+      <p>أرجِع كائن (object) خطأ فيه <code>kind</code> و<code>message</code> عند فشل التحقق. وأرجِع <code>null</code> أو <code>undefined</code> عند نجاح التحقق.</p>
 
   <h3 id="using-validatetree">
     <a href="#using-validatetree" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام validateTree()">استخدام validateTree()</a>
   </h3>
-  <p>تنشئ الدالة <a href="api/forms/signals/validateTree"><code>validateTree()</code></a> قواعد تحقق مخصصة يمكنها استهداف عدة حقول أو توفير منطق تحقق معقد لشجرة فرعية كاملة.</p>
+  <p>تنشئ الدالة <a href="api/forms/signals/validateTree"><code>validateTree()</code></a> قواعد تحقق (validation) مخصصة يمكنها استهداف عدة حقول أو توفير منطق تحقق معقد لشجرة فرعية (subtree) كاملة.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/model">model</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -921,12 +921,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>تستقبل دالة المدقِّق في <a href="api/forms/signals/validateTree"><code>validateTree()</code></a> كائن <a href="api/forms/signals/FieldContext"><code>FieldContext</code></a> نفسه الذي تستقبله <a href="api/forms/signals/validate"><code>validate()</code></a>.</p>
+  </div><p>تستقبل دالة (function) الـ validator في <a href="api/forms/signals/validateTree"><code>validateTree()</code></a> كائن <a href="api/forms/signals/FieldContext"><code>FieldContext</code></a> نفسه الذي تستقبله <a href="api/forms/signals/validate"><code>validate()</code></a>.</p>
 
   <h3 id="reusable-validation-rules">
     <a href="#reusable-validation-rules" class="docs-anchor" tabindex="-1" aria-label="رابط إلى قواعد تحقق قابلة لإعادة الاستخدام">قواعد تحقق قابلة لإعادة الاستخدام</a>
   </h3>
-  <p>أنشئ دوال قواعد تحقق قابلة لإعادة الاستخدام بتغليف <a href="api/forms/signals/validate"><code>validate()</code></a>:</p>
+  <p>أنشئ دوال (function) قواعد تحقق (validation) قابلة لإعادة الاستخدام بتغليف <a href="api/forms/signals/validate"><code>validate()</code></a>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">function</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> url</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">path</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/signals/SchemaPath">SchemaPath</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">options</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">message</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}) {</span></span>
@@ -968,7 +968,7 @@
   <h2 id="cross-field-validation">
     <a href="#cross-field-validation" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحقق عبر الحقول">التحقق عبر الحقول</a>
   </h2>
-  <p>يقارن التحقق عبر الحقول بين قيم عدة حقول أو يربط بينها.</p>
+  <p>يقارن التحقق (validation) عبر الحقول بين قيم عدة حقول أو يربط بينها.</p>
 <p>ومن السيناريوهات الشائعة للتحقق عبر الحقول تأكيد كلمة المرور:</p>
 <div class="docs-code">
     
@@ -1021,30 +1021,30 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>تصل قاعدة تحقق التأكيد إلى قيمة حقل كلمة المرور باستخدام <code>valueOf(schemaPath.password)</code> وتقارنها بقيمة التأكيد. وتعمل قاعدة التحقق هذه بشكل تفاعلي، فإذا تغيّرت أيٌّ من كلمتي المرور، أُعيد تشغيل التحقق تلقائيًا.</p>
+  </div><p>تصل قاعدة تحقق التأكيد إلى قيمة حقل كلمة المرور باستخدام <code>valueOf(schemaPath.password)</code> وتقارنها بقيمة التأكيد. وتعمل قاعدة التحقق هذه بشكل تفاعلي (reactive)، فإذا تغيّرت أيٌّ من كلمتي المرور، أُعيد تشغيل التحقق تلقائيًا.</p>
 
   <h2 id="conditional-validation">
     <a href="#conditional-validation" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحقق الشرطي">التحقق الشرطي</a>
   </h2>
-  <p>قد يلزم أحيانًا ألا تُطبَّق قاعدة التحقق إلا في ظروف معينة، كالتحقق من عنوان الشحن فقط حين يُشحن الطلب دوليًا، أو تطبيق مجموعة قواعد مختلفة على كل متغيّر (variant) في حقل من نوع اتحاد (union).</p>
-<p>ولأن قواعد التحقق تقع في دالة المخطط، فإنك تطبّقها شرطيًا بالدوال البنيوية نفسها التي تُركّب المخططات:</p>
+  <p>قد يلزم أحيانًا ألا تُطبَّق قاعدة التحقق (validation) إلا في ظروف معينة، كالتحقق من عنوان الشحن فقط حين يُشحن الطلب دوليًا، أو تطبيق مجموعة قواعد مختلفة على كل متغيّر (variant) في حقل من نوع اتحاد (union).</p>
+<p>ولأن قواعد التحقق تقع في دالة (function) الـ schema، فإنك تطبّقها شرطيًا بالدوال البنيوية نفسها التي تُركّب الـ schemas:</p>
 
   <ul class="docs-list">
-    <li>استخدم <a href="guide/forms/signals/form-logic#conditional-logic-with-applywhen"><code>applyWhen()</code></a> لتفعيل مجموعة من القواعد بناءً على حالة النموذج التفاعلية، بما في ذلك قيم الحقول الأخرى.</li>
+    <li>استخدم <a href="guide/forms/signals/form-logic#conditional-logic-with-applywhen"><code>applyWhen()</code></a> لتفعيل مجموعة من القواعد بناءً على حالة النموذج التفاعلية (reactive form state)، بما في ذلك قيم الحقول الأخرى.</li>
 <li>استخدم <a href="guide/forms/signals/schemas#type-narrowing-with-applywhenvalue"><code>applyWhenValue()</code></a> لتطبيق القواعد بناءً على قيمة الحقل نفسه. وعندما يكون الشرط حارس نوع (type guard)، تأخذ القواعد نوع القيمة المضيَّقة، مما يجعلها الطريقة المُوصى بها للتحقق من الاتحادات المميَّزة (discriminated unions) وغيرها من الأنواع ذات المتغيّرات.</li>
 
   </ul>
-  <p>للاطلاع على أمثلة كاملة، تشمل المخططات القابلة لإعادة الاستخدام والاتحادات المميَّزة، راجع <a href="guide/forms/signals/schemas">دليل المخططات وقابلية تركيبها</a>.</p>
+  <p>للاطلاع على أمثلة كاملة، تشمل الـ schemas القابلة لإعادة الاستخدام والاتحادات المميَّزة، راجع <a href="guide/forms/signals/schemas">دليل الـ schemas وقابلية تركيبها</a>.</p>
 
   <h2 id="async-validation">
     <a href="#async-validation" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحقق غير المتزامن">التحقق غير المتزامن</a>
   </h2>
-  <p>يعالج التحقق غير المتزامن (async validation) عمليات التحقق التي تتطلب مصادر بيانات خارجية، مثل فحص توفّر اسم المستخدم على خادم أو التحقق عبر API.</p>
+  <p>يعالج التحقق غير المتزامن (async validation) عمليات التحقق التي تتطلب مصادر بيانات خارجية، مثل فحص توفّر اسم المستخدم على خادم (server) أو التحقق عبر الـ API.</p>
 
   <h3 id="using-validatehttp">
     <a href="#using-validatehttp" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام validateHttp()">استخدام validateHttp()</a>
   </h3>
-  <p>تُجري الدالة <a href="api/forms/signals/validateHttp"><code>validateHttp()</code></a> تحققًا قائمًا على HTTP:</p>
+  <p>تُجري الدالة <a href="api/forms/signals/validateHttp"><code>validateHttp()</code></a> تحققًا (validation) قائمًا على HTTP:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -1093,29 +1093,29 @@
   </div><p>قاعدة التحقق <a href="api/forms/signals/validateHttp"><code>validateHttp()</code></a>:</p>
 
     <ol class="docs-ordered-list">
-      <li>تستدعي عنوان URL أو الطلب الذي تُرجعه الدالة <code>request</code></li>
-<li>تحوّل الاستجابة الناجحة إلى خطأ تحقق أو إلى <code>null</code> باستخدام <code>onSuccess</code></li>
+      <li>تستدعي عنوان URL أو الطلب (request) الذي تُرجعه الدالة <code>request</code></li>
+<li>تحوّل الاستجابة (response) الناجحة إلى خطأ تحقق أو إلى <code>null</code> باستخدام <code>onSuccess</code></li>
 <li>تعالج إخفاقات الطلب (أخطاء الشبكة وأخطاء HTTP) باستخدام <code>onError</code></li>
 <li>تضبط <code>pending()</code> على <code>true</code> أثناء تنفيذ الطلب</li>
-<li>لا تعمل إلا بعد اجتياز جميع قواعد التحقق المتزامنة</li>
+<li>لا تعمل إلا بعد اجتياز جميع قواعد التحقق المتزامنة (synchronous)</li>
 
     </ol>
     
   <h3 id="pending-state">
-    <a href="#pending-state" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حالة التعليق (pending)">حالة التعليق (pending)</a>
+    <a href="#pending-state" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حالة التعليق">حالة التعليق</a>
   </h3>
-  <p>أثناء تنفيذ التحقق غير المتزامن، تُرجع إشارة <code>pending()</code> الخاصة بالحقل القيمة <code>true</code>. استخدم ذلك لإظهار مؤشرات التحميل:</p>
+  <p>أثناء تنفيذ التحقق غير المتزامن (asynchronous validation)، يُرجع الـ signal <code>pending()</code> الخاص بالحقل القيمة <code>true</code>. استخدم ذلك لإظهار مؤشرات التحميل:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (form.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">username</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">pending</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()) {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">span</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"spinner"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Checking...&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">span</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>تُرجع الإشارة <code>valid()</code> القيمة <code>false</code> ما دام التحقق معلّقًا، حتى لو لم توجد أخطاء بعد. أما الإشارة <code>invalid()</code> فلا تُرجع <code>true</code> إلا إذا وُجدت أخطاء.</p>
+  </div><p>يُرجع الـ signal <code>valid()</code> القيمة <code>false</code> ما دام التحقق معلّقًا، حتى لو لم توجد أخطاء بعد. أما الـ signal <code>invalid()</code> فلا يُرجع <code>true</code> إلا إذا وُجدت أخطاء.</p>
 
   <h2 id="integration-with-schema-validation-libraries">
-    <a href="#integration-with-schema-validation-libraries" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التكامل مع مكتبات التحقق من المخططات">التكامل مع مكتبات التحقق من المخططات</a>
+    <a href="#integration-with-schema-validation-libraries" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التكامل مع مكتبات التحقق من الـ schemas">التكامل مع مكتبات التحقق من الـ schemas</a>
   </h2>
-  <p>تتضمن نماذج الإشارات دعمًا مدمجًا للمكتبات المتوافقة مع <a href="https://standardschema.dev/" target="_blank">Standard Schema</a> مثل <a href="https://zod.dev/" target="_blank">Zod</a> أو <a href="https://valibot.dev/" target="_blank">Valibot</a>. ويُقدَّم هذا التكامل عبر الدالة <a href="api/forms/signals/validateStandardSchema"><code>validateStandardSchema</code></a>. ويتيح لك ذلك استخدام المخططات الموجودة مع الاحتفاظ بمزايا التحقق التفاعلي في نماذج الإشارات.</p>
+  <p>يتضمن Signal Forms دعمًا مدمجًا للمكتبات المتوافقة مع <a href="https://standardschema.dev/" target="_blank">Standard Schema</a> مثل <a href="https://zod.dev/" target="_blank">Zod</a> أو <a href="https://valibot.dev/" target="_blank">Valibot</a>. ويُقدَّم هذا التكامل عبر الدالة <a href="api/forms/signals/validateStandardSchema"><code>validateStandardSchema</code></a>. ويتيح لك ذلك استخدام الـ schemas الموجودة مع الاحتفاظ بمزايا التحقق التفاعلي (reactive validation) في Signal Forms.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {form, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/signals/validateStandardSchema">validateStandardSchema</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -1134,9 +1134,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
   <h3 id="dynamic-schemas">
-    <a href="#dynamic-schemas" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المخططات الديناميكية">المخططات الديناميكية</a>
+    <a href="#dynamic-schemas" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ schemas الديناميكية">الـ schemas الديناميكية</a>
   </h3>
-  <p>بدلًا من مخطط ثابت، يمكنك تمرير دالة تُرجع المخطط. وعندئذ يتحدّث التحقق تلقائيًا عند تغيّر الإشارات التي تقرؤها الدالة.</p>
+  <p>بدلًا من schema ثابت (static)، يمكنك تمرير دالة (function) تُرجع الـ schema. وعندئذ يتحدّث التحقق (validation) تلقائيًا عند تغيّر الـ signals التي تقرؤها الدالة.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/computed">computed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -1163,7 +1163,7 @@
   <h2 id="next-steps">
     <a href="#next-steps" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الخطوات التالية">الخطوات التالية</a>
   </h2>
-  <p>غطّى هذا الدليل إنشاء قواعد التحقق وتطبيقها. وتستكشف الأدلة ذات الصلة جوانب أخرى من نماذج الإشارات:</p>
+  <p>غطّى هذا الدليل إنشاء قواعد التحقق (validation) وتطبيقها. وتستكشف الأدلة ذات الصلة جوانب أخرى من Signal Forms:</p>
 
     <nav class="docs-pill-row">
       
@@ -1172,7 +1172,7 @@
     </a>
     
     <a class="docs-pill" href="guide/forms/signals/models">
-      نماذج البيانات
+      الـ form models
     </a>
     
     <a class="docs-pill" href="guide/forms/signals/form-logic">
@@ -1180,7 +1180,7 @@
     </a>
     
     <a class="docs-pill" href="guide/forms/signals/schemas">
-      المخططات وقابلية تركيبها
+      الـ schemas وقابلية تركيبها
     </a>
     
 

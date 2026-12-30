@@ -4,25 +4,25 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">أنماط التصميم لحزم SDK للذكاء الاصطناعي وواجهات الإشارات</h1>
+    <h1 tabindex="-1">أنماط التصميم لحزم SDK للذكاء الاصطناعي وللـ APIs الخاصة بالـ signals</h1>
   </div>
     </header>
-    <p>يطرح التعامل مع واجهات الذكاء الاصطناعي ونماذج اللغة الكبيرة (Large Language Model أو LLM) تحديات فريدة، مثل إدارة العمليات غير المتزامنة، والتعامل مع البيانات المتدفقة، وتصميم تجربة استخدام سريعة الاستجابة لطلبات الشبكة التي قد تكون بطيئة أو غير موثوقة. توفر <a href="guide/signals">الإشارات</a> (signals) في Angular وواجهة <a href="guide/signals/resource"><code>resource</code></a> أدوات قوية لحل هذه المشكلات بأناقة.</p>
+    <p>يطرح التعامل مع الـ APIs الخاصة بالذكاء الاصطناعي ونماذج اللغة الكبيرة (Large Language Model أو LLM) تحديات فريدة، مثل إدارة العمليات غير المتزامنة (asynchronous)، والتعامل مع بيانات الـ streaming، وتصميم تجربة استخدام سريعة الاستجابة لطلبات (request) الشبكة التي قد تكون بطيئة أو غير موثوقة. توفر الـ <a href="guide/signals">signals</a> في Angular والـ API <a href="guide/signals/resource"><code>resource</code></a> أدوات قوية لحل هذه المشكلات بأناقة.</p>
 
   <h2 id="triggering-requests-with-signals">
-    <a href="#triggering-requests-with-signals" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تشغيل الطلبات باستخدام الإشارات">تشغيل الطلبات باستخدام الإشارات</a>
+    <a href="#triggering-requests-with-signals" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تشغيل الطلبات باستخدام الـ signals">تشغيل الطلبات باستخدام الـ signals</a>
   </h2>
-  <p>من الأنماط الشائعة عند التعامل مع المطالبات (prompts) التي يقدمها المستخدم فصلُ إدخال المستخدم المباشر عن القيمة المرسَلة التي تشغّل استدعاء الواجهة.</p>
+  <p>من الأنماط الشائعة عند التعامل مع المطالبات (prompts) التي يقدمها المستخدم فصلُ إدخال المستخدم المباشر عن القيمة المرسَلة التي تُطلق استدعاء الـ API.</p>
 
     <ol class="docs-ordered-list">
-      <li>خزّن إدخال المستخدم الخام في إشارة أثناء كتابته</li>
-<li>عندما يرسل المستخدم (مثلًا بالنقر على زر)، حدّث إشارة ثانية بمحتوى الإشارة الأولى.</li>
-<li>استخدم الإشارة الثانية في حقل <strong><code>params</code></strong> في <a href="api/core/resource"><code>resource</code></a>.</li>
+      <li>خزّن إدخال المستخدم الخام في signal أثناء كتابته</li>
+<li>عندما يرسل المستخدم (مثلًا بالنقر على زر)، حدّث signal ثانيًا بمحتوى الـ signal الأول.</li>
+<li>استخدم الـ signal الثاني في حقل <strong><code>params</code></strong> في <a href="api/core/resource"><code>resource</code></a>.</li>
 
     </ol>
-    <p>يضمن هذا الإعداد ألا تعمل دالة <strong><code>loader</code></strong> الخاصة بالمورد إلا عندما يرسل المستخدم مطالبته صراحةً، لا مع كل ضغطة مفتاح. ويمكنك استخدام معاملات إشارات إضافية، مثل <code>sessionId</code> أو <code>userId</code> (وقد تفيد في إنشاء جلسات LLM دائمة)، داخل حقل <code>loader</code>. بهذه الطريقة، يستخدم الطلب دائمًا القيم الحالية لهذه المعاملات دون إعادة تشغيل الدالة غير المتزامنة المعرَّفة في حقل <code>loader</code>.</p>
-<p>توفر كثير من حزم SDK للذكاء الاصطناعي دوال مساعدة لإجراء استدعاءات الواجهة. فمثلًا، تتيح مكتبة عميل Genkit دالة <code>runFlow</code> لاستدعاء تدفقات (flows) Genkit، ويمكنك استدعاؤها من <code>loader</code> الخاص بالمورد. أما للواجهات الأخرى، فيمكنك استخدام <a href="guide/signals/resource#reactive-data-fetching-with-httpresource"><code>httpResource</code></a>.</p>
-<p>يوضّح المثال التالي <a href="api/core/resource"><code>resource</code></a> يجلب أجزاء من قصة أنشأها الذكاء الاصطناعي. لا يعمل <code>loader</code> إلا عند تغيّر الإشارة <code>storyInput</code>.</p>
+    <p>يضمن هذا الإعداد ألا تعمل دالة <strong><code>loader</code></strong> الخاصة بالـ resource إلا عندما يرسل المستخدم مطالبته صراحةً، لا مع كل ضغطة مفتاح. ويمكنك استخدام signals إضافية كمعاملات (parameter)، مثل <code>sessionId</code> أو <code>userId</code> (وقد تفيد في إنشاء جلسات LLM دائمة)، داخل حقل <code>loader</code>. بهذه الطريقة، يستخدم الطلب (request) دائمًا القيم الحالية لهذه المعاملات دون إعادة تشغيل الدالة (function) غير المتزامنة (asynchronous) المعرَّفة في حقل <code>loader</code>.</p>
+<p>توفر كثير من حزم SDK للذكاء الاصطناعي دوال مساعدة لإجراء استدعاءات الـ API. فمثلًا، تتيح مكتبة عميل (client) Genkit دالة <code>runFlow</code> لاستدعاء تدفقات (flows) Genkit، ويمكنك استدعاؤها من <code>loader</code> الخاص بالـ resource. أما للـ APIs الأخرى، فيمكنك استخدام <a href="guide/signals/resource#reactive-data-fetching-with-httpresource"><code>httpResource</code></a>.</p>
+<p>يوضّح المثال التالي <a href="api/core/resource"><code>resource</code></a> يجلب أجزاء من قصة أنشأها الذكاء الاصطناعي. لا يعمل <code>loader</code> إلا عند تغيّر الـ signal <code>storyInput</code>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// A resource that fetches three parts of an AI generated story</span></span>
@@ -46,17 +46,17 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
   <h2 id="preparing-llm-data-for-templates">
-    <a href="#preparing-llm-data-for-templates" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تحضير بيانات LLM للقوالب">تحضير بيانات LLM للقوالب</a>
+    <a href="#preparing-llm-data-for-templates" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تحضير بيانات LLM للـ templates">تحضير بيانات LLM للـ templates</a>
   </h2>
-  <p>يمكنك ضبط واجهات LLM لتُرجع بيانات منظَّمة. ويوفر تحديد أنواع <a href="api/core/resource"><code>resource</code></a> بدقة لتطابق المخرجات المتوقعة من LLM أمانَ أنواع أفضل وإكمالًا تلقائيًا في المحرر.</p>
-<p>لإدارة الحالة المشتقة من مورد، استخدم إشارة محسوبة <a href="api/core/computed"><code>computed</code></a> أو <a href="api/core/linkedSignal"><code>linkedSignal</code></a>. ولأن <a href="api/core/linkedSignal"><code>linkedSignal</code></a> <a href="guide/signals/linked-signal">تتيح الوصول إلى القيم السابقة</a>، فيمكنها خدمة حالات استخدام متنوعة متعلقة بالذكاء الاصطناعي، منها</p>
+  <p>يمكنك ضبط الـ APIs الخاصة بـ LLM لتُرجع بيانات منظَّمة. ويوفر تحديد أنواع <a href="api/core/resource"><code>resource</code></a> بدقة (strongly typed) لتطابق المخرجات المتوقعة من LLM أمانَ الأنواع (type safety) أفضل وإكمالًا تلقائيًا في المحرر.</p>
+<p>لإدارة الحالة (state) المشتقة من الـ resource، استخدم <a href="api/core/computed"><code>computed</code></a> signal أو <a href="api/core/linkedSignal"><code>linkedSignal</code></a>. ولأن <a href="api/core/linkedSignal"><code>linkedSignal</code></a> <a href="guide/signals/linked-signal">يتيح الوصول إلى القيم السابقة</a>، فيمكنه خدمة حالات استخدام متنوعة متعلقة بالذكاء الاصطناعي، منها</p>
 
   <ul class="docs-list">
     <li>بناء سجل محادثة</li>
-<li>الاحتفاظ بالبيانات التي تعرضها القوالب أو تخصيصها بينما تنشئ نماذج LLM المحتوى</li>
+<li>الاحتفاظ بالبيانات التي تعرضها الـ templates أو تخصيصها بينما تنشئ نماذج LLM المحتوى</li>
 
   </ul>
-  <p>في المثال أدناه، <code>storyParts</code> إشارة <a href="api/core/linkedSignal"><code>linkedSignal</code></a> تلحق أحدث أجزاء القصة المُرجَعة من <code>storyResource</code> بمصفوفة أجزاء القصة الموجودة.</p>
+  <p>في المثال أدناه، <code>storyParts</code> هو <a href="api/core/linkedSignal"><code>linkedSignal</code></a> يلحق أحدث أجزاء القصة المُرجَعة من <code>storyResource</code> بمصفوفة (array) أجزاء القصة الموجودة.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">storyParts </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/linkedSignal">linkedSignal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[], </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[]&gt;({</span></span>
@@ -74,12 +74,12 @@
   <h2 id="performance-and-user-experience">
     <a href="#performance-and-user-experience" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الأداء وتجربة المستخدم">الأداء وتجربة المستخدم</a>
   </h2>
-  <p>قد تكون واجهات LLM أبطأ وأكثر عرضة للأخطاء من الواجهات التقليدية الأكثر حتمية. ويمكنك استخدام عدة ميزات في Angular لبناء واجهة عالية الأداء وسهلة الاستخدام.</p>
+  <p>قد تكون الـ APIs الخاصة بـ LLM أبطأ وأكثر عرضة للأخطاء من الـ APIs التقليدية الأكثر حتمية. ويمكنك استخدام عدة ميزات في Angular لبناء واجهة عالية الأداء وسهلة الاستخدام.</p>
 
   <ul class="docs-list">
-    <li><strong>التحميل محدود النطاق:</strong> ضع <a href="api/core/resource"><code>resource</code></a> في المكوّن (component) الذي يستخدم البيانات مباشرة. يساعد ذلك على الحد من دورات كشف التغييرات (خصوصًا في التطبيقات بلا Zone) ويمنع تعطيل أجزاء أخرى من تطبيقك. وإذا احتاجت عدة مكوّنات إلى مشاركة البيانات، فوفّر <a href="api/core/resource"><code>resource</code></a> من خدمة.</li>
-<li><strong>العرض من جهة الخادم والترطيب:</strong> استخدم العرض من جهة الخادم (SSR) مع الترطيب (hydration) التدريجي لعرض المحتوى الأولي للصفحة بسرعة. يمكنك إظهار عنصر نائب للمحتوى الذي ينشئه الذكاء الاصطناعي وتأجيل جلب البيانات إلى أن يترطّب المكوّن في العميل.</li>
-<li><strong>حالة التحميل:</strong> استخدم <a href="guide/signals/resource#resource-status">حالة</a> <code>LOADING</code> في <a href="api/core/resource"><code>resource</code></a> لإظهار مؤشر، مثل مؤشر تحميل دوّار، أثناء تنفيذ الطلب. تغطي هذه الحالة التحميل الأولي وإعادة التحميل.</li>
+    <li><strong>التحميل محدود النطاق:</strong> ضع <a href="api/core/resource"><code>resource</code></a> في الـ component الذي يستخدم البيانات مباشرة. يساعد ذلك على الحد من دورات الـ change detection (خصوصًا في التطبيقات من نوع zoneless) ويمنع تعطيل أجزاء أخرى من تطبيقك. وإذا احتاجت عدة components إلى مشاركة البيانات، فوفّر <a href="api/core/resource"><code>resource</code></a> من service.</li>
+<li><strong>الـ SSR والـ hydration:</strong> استخدم تقنية server-side rendering (SSR) مع الـ incremental hydration لعرض المحتوى الأولي للصفحة بسرعة. يمكنك إظهار placeholder للمحتوى الذي ينشئه الذكاء الاصطناعي وتأجيل جلب البيانات إلى أن يعمل Angular hydrate للـ component في العميل (client).</li>
+<li><strong>حالة (state) التحميل:</strong> استخدم <a href="guide/signals/resource#resource-status">حالة</a> <code>LOADING</code> في <a href="api/core/resource"><code>resource</code></a> لإظهار مؤشر، مثل مؤشر تحميل دوّار، أثناء تنفيذ الطلب (request). تغطي هذه الحالة التحميل الأولي وإعادة التحميل.</li>
 <li><strong>معالجة الأخطاء وإعادة المحاولة:</strong> استخدم دالة <a href="guide/signals/resource#reloading"><strong><code>reload()</code></strong></a> في <a href="api/core/resource"><code>resource</code></a> لتوفير طريقة بسيطة يعيد بها المستخدمون محاولة الطلبات الفاشلة، وقد تزداد الحاجة إليها عند الاعتماد على محتوى ينشئه الذكاء الاصطناعي.</li>
 
   </ul>
@@ -103,9 +103,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h2 id="ai-patterns-in-action-streaming-chat-responses">
-    <a href="#ai-patterns-in-action-streaming-chat-responses" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنماط الذكاء الاصطناعي عمليًا: بثّ ردود المحادثة">أنماط الذكاء الاصطناعي عمليًا: بثّ ردود المحادثة</a>
+    <a href="#ai-patterns-in-action-streaming-chat-responses" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنماط الذكاء الاصطناعي عمليًا: الـ streaming لردود المحادثة">أنماط الذكاء الاصطناعي عمليًا: الـ streaming لردود المحادثة</a>
   </h2>
-  <p>غالبًا ما تعرض الواجهات النتائج الجزئية من واجهات LLM تدريجيًا مع وصول بيانات الرد. وتتيح واجهة resource في Angular بثّ (stream) الردود لدعم هذا النمط. تقبل الخاصية <code>stream</code> في <a href="api/core/resource"><code>resource</code></a> دالة غير متزامنة يمكنك استخدامها لتطبيق تحديثات على قيمة إشارة بمرور الوقت. وتمثّل الإشارة التي يجري تحديثها البيانات المتدفقة.</p>
+  <p>غالبًا ما تعرض الواجهات النتائج الجزئية من الـ APIs الخاصة بـ LLM تدريجيًا مع وصول بيانات الرد. ويتيح الـ resource API في Angular عمل stream للردود لدعم هذا النمط. تقبل الخاصية <code>stream</code> في <a href="api/core/resource"><code>resource</code></a> دالة (function) غير متزامنة (asynchronous) يمكنك استخدامها لتطبيق تحديثات على قيمة signal بمرور الوقت. ويمثّل الـ signal الذي يجري تحديثه البيانات المتدفقة.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">characters </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/resource">resource</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -133,7 +133,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> data;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>يُحدَّث العضو <code>characters</code> بشكل غير متزامن ويمكن عرضه في القالب (template).</p>
+  </div><p>يُحدَّث العضو <code>characters</code> بشكل غير متزامن ويمكن عرضه في الـ template.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (characters.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">isLoading</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()) {</span></span>
@@ -143,7 +143,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@else</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;{{ characters.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">error</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() }}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>على جانب الخادم، في <code>server.ts</code> مثلًا، ترسل نقطة النهاية المعرَّفة البيانات المراد بثّها إلى العميل. تستخدم الشيفرة التالية Gemini مع إطار العمل Genkit، لكن هذه التقنية قابلة للتطبيق على واجهات أخرى تدعم بثّ الردود من نماذج LLM:</p>
+  </div><p>على جانب الخادم (server)، في <code>server.ts</code> مثلًا، ترسل نقطة النهاية المعرَّفة البيانات المراد عمل stream لها إلى العميل (client). تستخدم الشيفرة التالية Gemini مع إطار العمل (framework) Genkit، لكن هذه التقنية قابلة للتطبيق على APIs أخرى تدعم عمل stream للردود من نماذج LLM:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {startFlowServer} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@genkit-ai/express'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>

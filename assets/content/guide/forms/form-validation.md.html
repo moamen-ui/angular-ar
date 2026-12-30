@@ -7,16 +7,16 @@
     <h1 tabindex="-1">التحقق من مدخلات النماذج</h1>
   </div>
     </header>
-    <p>يمكنك تحسين الجودة الإجمالية للبيانات بالتحقق من دقة مدخلات المستخدم واكتمالها.
-توضح هذه الصفحة كيفية التحقق من مدخلات المستخدم القادمة من واجهة المستخدم وعرض رسائل تحقق مفيدة، في كل من النماذج التفاعلية (reactive) والنماذج المعتمدة على القالب (template-driven).</p>
+    <p>يمكنك تحسين الجودة الإجمالية للبيانات بالتحقق (validation) من دقة مدخلات المستخدم واكتمالها.
+توضح هذه الصفحة كيفية التحقق من مدخلات المستخدم القادمة من واجهة المستخدم وعرض رسائل تحقق مفيدة، في كل من الـ reactive forms والـ template-driven forms.</p>
 
   <h2 id="validating-input-in-template-driven-forms">
-    <a href="#validating-input-in-template-driven-forms" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحقق من المدخلات في النماذج المعتمدة على القالب">التحقق من المدخلات في النماذج المعتمدة على القالب</a>
+    <a href="#validating-input-in-template-driven-forms" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحقق من المدخلات في الـ template-driven forms">التحقق من المدخلات في الـ template-driven forms</a>
   </h2>
-  <p>لإضافة التحقق إلى نموذج معتمد على القالب، أضف سمات التحقق نفسها التي تستخدمها مع <a href="https://developer.mozilla.org/docs/Web/Guide/HTML/HTML5/Constraint_validation" target="_blank">التحقق الأصلي من نماذج HTML</a>.
-يستخدم Angular الموجّهات (directives) لمطابقة هذه السمات مع دوال التحقق في إطار العمل.</p>
-<p>في كل مرة تتغير فيها قيمة أحد عناصر التحكم في النموذج، يشغّل Angular التحقق، ويولّد إما قائمة بأخطاء التحقق تؤدي إلى الحالة <code>INVALID</code>، أو <code>null</code> التي تؤدي إلى الحالة <code>VALID</code>.</p>
-<p>يمكنك بعد ذلك فحص حالة عنصر التحكم بتصدير <a href="api/forms/NgModel"><code>ngModel</code></a> إلى متغير محلي في القالب.
+  <p>لإضافة التحقق (validation) إلى template-driven form، أضف سمات (attribute) التحقق نفسها التي تستخدمها مع <a href="https://developer.mozilla.org/docs/Web/Guide/HTML/HTML5/Constraint_validation" target="_blank">التحقق الأصلي من نماذج HTML</a>.
+يستخدم Angular الـ directives لمطابقة هذه السمات مع دوال (function) الـ validator في إطار العمل (framework).</p>
+<p>في كل مرة تتغير فيها قيمة أحد الـ form controls، يشغّل Angular التحقق، ويولّد إما قائمة بأخطاء التحقق تؤدي إلى الحالة <code>INVALID</code>، أو <code>null</code> التي تؤدي إلى الحالة <code>VALID</code>.</p>
+<p>يمكنك بعد ذلك فحص حالة (state) الـ control بتصدير <a href="api/forms/NgModel"><code>ngModel</code></a> إلى متغير (variable) محلي في الـ template.
 يصدّر المثال التالي <a href="api/forms/NgModel"><code>NgModel</code></a> إلى متغير اسمه <code>name</code>:</p>
 <div class="docs-code" path="adev/src/content/examples/form-validation/src/app/template/actor-form-template.component.html" header="actor-form-template.component.html (name)">
     <div class="docs-code-header"><h3>actor-form-template.component.html (name)</h3></div>
@@ -49,15 +49,15 @@
 
   <ul class="docs-list">
     <li><p>يحمل العنصر <code>&lt;input&gt;</code> سمات التحقق الخاصة بـ HTML: <code>required</code> و<a href="api/forms/MinLengthValidator"><code>minlength</code></a>.
-ويحمل أيضًا موجّه تحقق مخصصًا هو <code>forbiddenName</code>.
-لمزيد من المعلومات، راجع قسم <a href="#defining-custom-validators">المدققات المخصصة</a>.</p>
+ويحمل أيضًا directive validator مخصصًا هو <code>forbiddenName</code>.
+لمزيد من المعلومات، راجع قسم <a href="#defining-custom-validators">الـ validators المخصصة</a>.</p>
 </li>
-<li><p>يصدّر <code>#name=&quot;ngModel&quot;</code> الموجّه <a href="api/forms/NgModel"><code>NgModel</code></a> إلى متغير محلي اسمه <code>name</code>.
-يعكس <a href="api/forms/NgModel"><code>NgModel</code></a> كثيرًا من خصائص نسخة (instance) <a href="api/forms/FormControl"><code>FormControl</code></a> التي يقوم عليها، لذا يمكنك استخدامه في القالب لفحص حالات عنصر التحكم مثل <code>valid</code> و<code>dirty</code>.
-للاطلاع على القائمة الكاملة لخصائص عناصر التحكم، راجع مرجع API الخاص بـ <a href="api/forms/AbstractControl">AbstractControl</a>.</p>
+<li><p>يصدّر <code>#name=&quot;ngModel&quot;</code> الـ directive <a href="api/forms/NgModel"><code>NgModel</code></a> إلى متغير محلي اسمه <code>name</code>.
+يعكس <a href="api/forms/NgModel"><code>NgModel</code></a> كثيرًا من خصائص (property) نسخة <a href="api/forms/FormControl"><code>FormControl</code></a> التي يقوم عليها، لذا يمكنك استخدامه في الـ template لفحص حالات الـ control مثل <code>valid</code> و<code>dirty</code>.
+للاطلاع على القائمة الكاملة لخصائص الـ controls، راجع مرجع الـ API الخاص بـ <a href="api/forms/AbstractControl">AbstractControl</a>.</p>
 
   <ul class="docs-list">
-    <li><p>تُظهر كتلة <code>@if</code> الخارجية مجموعة من الرسائل المتداخلة، لكن فقط إذا كان <code>name</code> غير صالح وكان عنصر التحكم في الحالة <code>dirty</code> أو <code>touched</code>.</p>
+    <li><p>تُظهر كتلة <code>@if</code> الخارجية مجموعة من الرسائل المتداخلة، لكن فقط إذا كان <code>name</code> غير صالح وكان الـ control في الحالة <code>dirty</code> أو <code>touched</code>.</p>
 </li>
 <li><p>يمكن لكل كتلة <code>@if</code> متداخلة أن تعرض رسالة مخصصة لأحد أخطاء التحقق المحتملة.
 توجد رسائل لكل من <code>required</code> و<a href="api/forms/MinLengthValidator"><code>minlength</code></a> و<code>forbiddenName</code>.</p>
@@ -69,59 +69,59 @@
   </ul>
   
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>مفيد:</strong> لمنع المدقق من عرض الأخطاء قبل أن تتاح للمستخدم فرصة تعديل النموذج، تحقق من الحالة <code>dirty</code> أو <code>touched</code> في عنصر التحكم.</p>
+        <p><strong>مفيد:</strong> لمنع الـ validator من عرض الأخطاء قبل أن تتاح للمستخدم فرصة تعديل النموذج، تحقق من الحالة <code>dirty</code> أو <code>touched</code> في الـ control.</p>
       </div>
       
   <ul class="docs-list">
-    <li>عندما يغيّر المستخدم قيمة الحقل المراقَب، يُعلَّم عنصر التحكم بأنه "dirty"</li>
-<li>عندما يغادر المستخدم عنصر التحكم فيفقد التركيز (blur)، يُعلَّم عنصر التحكم بأنه "touched"</li>
+    <li>عندما يغيّر المستخدم قيمة الحقل المراقَب، يُعلَّم الـ control بأنه "dirty"</li>
+<li>عندما يغادر المستخدم عنصر (element) الـ form control فيفقد التركيز (blur)، يُعلَّم الـ control بأنه "touched"</li>
 
   </ul>
   
   <h2 id="validating-input-in-reactive-forms">
-    <a href="#validating-input-in-reactive-forms" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحقق من المدخلات في النماذج التفاعلية">التحقق من المدخلات في النماذج التفاعلية</a>
+    <a href="#validating-input-in-reactive-forms" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحقق من المدخلات في الـ reactive forms">التحقق من المدخلات في الـ reactive forms</a>
   </h2>
-  <p>في النموذج التفاعلي، يكون صنف المكوّن (component) هو مصدر الحقيقة (source of truth).
-وبدلًا من إضافة المدققات (validators) عبر سمات في القالب، تضيف دوال التحقق مباشرةً إلى نموذج عنصر التحكم في صنف المكوّن.
-ثم يستدعي Angular هذه الدوال كلما تغيرت قيمة عنصر التحكم.</p>
+  <p>في الـ reactive form، يكون صنف (class) الـ component هو مصدر الحقيقة (source of truth).
+وبدلًا من إضافة الـ validators عبر سمات (attribute) في الـ template، تضيف دوال (function) الـ validator مباشرةً إلى الـ form control model في صنف الـ component.
+ثم يستدعي Angular هذه الدوال كلما تغيرت قيمة الـ control.</p>
 
   <h3 id="validator-functions">
-    <a href="#validator-functions" class="docs-anchor" tabindex="-1" aria-label="رابط إلى دوال التحقق">دوال التحقق</a>
+    <a href="#validator-functions" class="docs-anchor" tabindex="-1" aria-label="رابط إلى دوال الـ validator">دوال الـ validator</a>
   </h3>
-  <p>يمكن أن تكون دوال التحقق متزامنة أو غير متزامنة.</p>
+  <p>يمكن أن تكون دوال (function) الـ validator متزامنة (synchronous) أو غير متزامنة (asynchronous).</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
       <thead>
         <tr>
-<th align="left">نوع المدقق</th>
+<th align="left">نوع الـ validator</th>
 <th align="left">التفاصيل</th>
 </tr>
 
       </thead>
       <tbody>
         <tr>
-<td align="left">المدققات المتزامنة</td>
-<td align="left">دوال متزامنة تأخذ نسخة من عنصر التحكم وتُرجع فورًا إما مجموعة من أخطاء التحقق أو <code>null</code>. مرّرها كوسيط ثانٍ عند إنشاء <a href="api/forms/FormControl"><code>FormControl</code></a>.</td>
+<td align="left">الـ validators المتزامنة</td>
+<td align="left">دوال متزامنة تأخذ نسخة من الـ control وتُرجع فورًا إما مجموعة من أخطاء التحقق أو <code>null</code>. مرّرها كوسيط ثانٍ عند إنشاء <a href="api/forms/FormControl"><code>FormControl</code></a>.</td>
 </tr>
 <tr>
-<td align="left">المدققات غير المتزامنة</td>
-<td align="left">دوال غير متزامنة تأخذ نسخة من عنصر التحكم وتُرجع Promise أو Observable يُصدر لاحقًا مجموعة من أخطاء التحقق أو <code>null</code>. مرّرها كوسيط ثالث عند إنشاء <a href="api/forms/FormControl"><code>FormControl</code></a>.</td>
+<td align="left">الـ validators غير المتزامنة</td>
+<td align="left">دوال غير متزامنة تأخذ نسخة من الـ control وتُرجع Promise أو Observable يُصدر لاحقًا مجموعة من أخطاء التحقق أو <code>null</code>. مرّرها كوسيط ثالث عند إنشاء <a href="api/forms/FormControl"><code>FormControl</code></a>.</td>
 </tr>
 
       </tbody>
     </table>
   </div>
-  <p>لأسباب تتعلق بالأداء، لا يشغّل Angular المدققات غير المتزامنة إلا إذا نجحت جميع المدققات المتزامنة.
+  <p>لأسباب تتعلق بالأداء، لا يشغّل Angular الـ validators غير المتزامنة إلا إذا نجحت جميع الـ validators المتزامنة.
 ويجب أن يكتمل كل منها قبل تعيين الأخطاء.</p>
 
   <h3 id="built-in-validator-functions">
-    <a href="#built-in-validator-functions" class="docs-anchor" tabindex="-1" aria-label="رابط إلى دوال التحقق المدمجة">دوال التحقق المدمجة</a>
+    <a href="#built-in-validator-functions" class="docs-anchor" tabindex="-1" aria-label="رابط إلى دوال الـ validator المدمجة">دوال الـ validator المدمجة</a>
   </h3>
-  <p>يمكنك <a href="#defining-custom-validators">كتابة دوال التحقق الخاصة بك</a>، أو استخدام بعض المدققات المدمجة في Angular.</p>
-<p>المدققات المدمجة نفسها المتاحة كسمات في النماذج المعتمدة على القالب، مثل <code>required</code> و<a href="api/forms/MinLengthValidator"><code>minlength</code></a>، متاحة كلها للاستخدام كدوال من الصنف <a href="api/forms/Validators"><code>Validators</code></a>.
-للاطلاع على القائمة الكاملة للمدققات المدمجة، راجع مرجع API الخاص بـ <a href="api/forms/Validators">Validators</a>.</p>
-<p>لتحويل نموذج الممثل إلى نموذج تفاعلي، استخدم بعض المدققات المدمجة
+  <p>يمكنك <a href="#defining-custom-validators">كتابة دوال الـ validator الخاصة بك</a>، أو استخدام بعض الـ validators المدمجة في Angular.</p>
+<p>الـ validators المدمجة نفسها المتاحة كسمات (attribute) في الـ template-driven forms، مثل <code>required</code> و<a href="api/forms/MinLengthValidator"><code>minlength</code></a>، متاحة كلها للاستخدام كدوال من الصنف <a href="api/forms/Validators"><code>Validators</code></a>.
+للاطلاع على القائمة الكاملة للـ validators المدمجة، راجع مرجع الـ API الخاص بـ <a href="api/forms/Validators">Validators</a>.</p>
+<p>لتحويل نموذج الممثل إلى reactive form، استخدم بعض الـ validators المدمجة
 نفسها، ولكن هذه المرة على هيئة دوال، كما في المثال التالي.</p>
 <div class="docs-code" path="adev/src/content/examples/form-validation/src/app/reactive/actor-form-reactive.component.1.ts" header="actor-form-reactive.component.ts (validator functions)">
     <div class="docs-code-header"><h3>actor-form-reactive.component.ts (validator functions)</h3></div>
@@ -142,12 +142,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">get </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">skill</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  return</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.actorForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">get</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'skill'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>في هذا المثال، يُعِدّ عنصر التحكم <code>name</code> مدققين مدمجين هما <a href="api/forms/Validators#required"><code>Validators.required</code></a> و<a href="api/forms/Validators#minLength"><code>Validators.minLength(4)</code></a>، ومدققًا مخصصًا واحدًا هو <code>forbiddenNameValidator</code>.</p>
-<p>جميع هذه المدققات متزامنة، لذا تُمرَّر كوسيط ثانٍ.
-لاحظ أنه يمكنك دعم عدة مدققات بتمرير الدوال على هيئة مصفوفة.</p>
-<p>يضيف هذا المثال أيضًا بعض دوال الجلب (getter).
-في النموذج التفاعلي، يمكنك دائمًا الوصول إلى أي عنصر تحكم عبر الدالة <code>get</code> في المجموعة الأم، لكن من المفيد أحيانًا تعريف دوال جلب كاختصار للقالب.</p>
-<p>إذا نظرت إلى قالب حقل الإدخال <code>name</code> مرة أخرى، فستجده مشابهًا إلى حد كبير لمثال النموذج المعتمد على القالب.</p>
+  </div><p>في هذا المثال، يُعِدّ الـ control <code>name</code> اثنين من الـ validators المدمجة هما <a href="api/forms/Validators#required"><code>Validators.required</code></a> و<a href="api/forms/Validators#minLength"><code>Validators.minLength(4)</code></a>، إضافةً إلى validator مخصص واحد هو <code>forbiddenNameValidator</code>.</p>
+<p>جميع هذه الـ validators متزامنة، لذا تُمرَّر كوسيط (argument) ثانٍ.
+لاحظ أنه يمكنك دعم عدة validators بتمرير الدوال على هيئة مصفوفة (array).</p>
+<p>يضيف هذا المثال أيضًا بعض الـ getters.
+في الـ reactive form، يمكنك دائمًا الوصول إلى أي form control عبر الدالة <code>get</code> في الـ group الأب (parent)، لكن من المفيد أحيانًا تعريف getters كاختصار للـ template.</p>
+<p>إذا نظرت إلى الـ template لحقل الإدخال <code>name</code> مرة أخرى، فستجده مشابهًا إلى حد كبير لمثال الـ template-driven form.</p>
 <div class="docs-code" path="adev/src/content/examples/form-validation/src/app/reactive/actor-form-reactive.component.html" header="actor-form-reactive.component.html (name with error msg)">
     <div class="docs-code-header"><h3>actor-form-reactive.component.html (name with error msg)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"text"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> id</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"name"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"form-control"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControlName">formControlName</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"name"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
@@ -165,15 +165,15 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>يختلف هذا النموذج عن النسخة المعتمدة على القالب في أنه لم يعد يصدّر أي موجّهات. وبدلًا من ذلك، يستخدم دالة الجلب <code>name</code> المعرّفة في صنف المكوّن.</p>
-<p>لاحظ أن السمة <code>required</code> ما زالت موجودة في القالب. ومع أنها ليست ضرورية للتحقق، فينبغي الإبقاء عليها لأغراض إمكانية الوصول.</p>
+  </div><p>يختلف هذا النموذج عن نسخة الـ template-driven في أنه لم يعد يصدّر أي directives. وبدلًا من ذلك، يستخدم الـ getter <code>name</code> المعرّف في صنف (class) الـ component.</p>
+<p>لاحظ أن السمة <code>required</code> ما زالت موجودة في الـ template. ومع أنها ليست ضرورية للتحقق (validation)، فينبغي الإبقاء عليها لأغراض إمكانية الوصول (accessibility).</p>
 
   <h2 id="defining-custom-validators">
-    <a href="#defining-custom-validators" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعريف مدققات مخصصة">تعريف مدققات مخصصة</a>
+    <a href="#defining-custom-validators" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعريف validators مخصصة">تعريف validators مخصصة</a>
   </h2>
-  <p>لا تطابق المدققات المدمجة دائمًا حالة الاستخدام المحددة في تطبيقك، لذا تحتاج أحيانًا إلى إنشاء مدقق مخصص.</p>
+  <p>لا تطابق الـ validators المدمجة دائمًا حالة الاستخدام المحددة في تطبيقك، لذا تحتاج أحيانًا إلى إنشاء validator مخصص.</p>
 <p>خذ على سبيل المثال الدالة <code>forbiddenNameValidator</code> من المثال السابق.
-إليك تعريف هذه الدالة.</p>
+إليك تعريف هذه الدالة (function).</p>
 <div class="docs-code" path="adev/src/content/examples/form-validation/src/app/shared/forbidden-name.directive.ts" header="forbidden-name.directive.ts (forbiddenNameValidator)">
     <div class="docs-code-header"><h3>forbidden-name.directive.ts (forbiddenNameValidator)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/** An actor's name can't match the given regular expression */</span></span>
@@ -183,19 +183,19 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> forbidden </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {forbiddenName: {value: control.value}} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  };</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>هذه الدالة دالة مُنتِجة (factory) تأخذ تعبيرًا نمطيًا لاكتشاف اسم محظور <em>معيّن</em>، وتُرجع دالة تحقق.</p>
-<p>في هذه العينة، الاسم المحظور هو "bob"، لذا يرفض المدقق أي اسم ممثل يحتوي على "bob".
+  </div><p>هذه الدالة هي factory يأخذ تعبيرًا نمطيًا (regular expression) لاكتشاف اسم محظور <em>معيّن</em>، ويُرجع دالة validator.</p>
+<p>في هذه العينة، الاسم المحظور هو "bob"، لذا يرفض الـ validator أي اسم ممثل يحتوي على "bob".
 ويمكنه في مكان آخر أن يرفض "alice" أو أي اسم يطابقه التعبير النمطي المُعَدّ.</p>
-<p>تُرجع الدالة المُنتِجة <code>forbiddenNameValidator</code> دالة التحقق بعد إعدادها.
-تأخذ تلك الدالة كائن عنصر تحكم في Angular وتُرجع <em>إما</em> null إذا كانت قيمة عنصر التحكم صالحة، <em>أو</em> كائن خطأ تحقق.
-يحتوي كائن خطأ التحقق عادةً على خاصية اسمها هو مفتاح التحقق، <code>&#39;forbiddenName&#39;</code>، وقيمتها قاموس من أي قيم تختارها ويمكنك إدراجها في رسالة الخطأ، <code>{name}</code>.</p>
-<p>المدققات المخصصة غير المتزامنة مشابهة للمدققات المتزامنة، لكنها يجب أن تُرجع بدلًا من ذلك Promise أو كائنًا قابلًا للمراقبة (observable) يُصدر لاحقًا null أو كائن خطأ تحقق.
-وفي حالة الكائن القابل للمراقبة، يجب أن يكتمل، وعندئذ يستخدم النموذج آخر قيمة أصدرها في التحقق.</p>
+<p>يُرجع الـ factory <code>forbiddenNameValidator</code> دالة الـ validator بعد إعدادها.
+تأخذ تلك الدالة كائن (object) control في Angular وتُرجع <em>إما</em> null إذا كانت قيمة الـ control صالحة، <em>أو</em> كائن خطأ تحقق (validation).
+يحتوي كائن خطأ التحقق عادةً على خاصية (property) اسمها هو مفتاح التحقق، <code>&#39;forbiddenName&#39;</code>، وقيمتها قاموس من أي قيم تختارها ويمكنك إدراجها في رسالة الخطأ، <code>{name}</code>.</p>
+<p>الـ validators المخصصة غير المتزامنة مشابهة للـ validators المتزامنة، لكنها يجب أن تُرجع بدلًا من ذلك Promise أو observable يُصدر لاحقًا null أو كائن خطأ تحقق.
+وفي حالة الـ observable، يجب أن يكتمل، وعندئذ يستخدم النموذج آخر قيمة أصدرها في التحقق.</p>
 
   <h3 id="adding-custom-validators-to-reactive-forms">
-    <a href="#adding-custom-validators-to-reactive-forms" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة المدققات المخصصة إلى النماذج التفاعلية">إضافة المدققات المخصصة إلى النماذج التفاعلية</a>
+    <a href="#adding-custom-validators-to-reactive-forms" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة الـ validators المخصصة إلى الـ reactive forms">إضافة الـ validators المخصصة إلى الـ reactive forms</a>
   </h3>
-  <p>في النماذج التفاعلية، أضف المدقق المخصص بتمرير الدالة مباشرةً إلى <a href="api/forms/FormControl"><code>FormControl</code></a>.</p>
+  <p>في الـ reactive forms، أضف الـ validator المخصص بتمرير الدالة مباشرةً إلى <a href="api/forms/FormControl"><code>FormControl</code></a>.</p>
 <div class="docs-code" path="adev/src/content/examples/form-validation/src/app/reactive/actor-form-reactive.component.1.ts" header="actor-form-reactive.component.ts (validator functions)">
     <div class="docs-code-header"><h3>actor-form-reactive.component.ts (validator functions)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">actorForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormGroup">FormGroup</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -209,12 +209,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
   <h3 id="adding-custom-validators-to-template-driven-forms">
-    <a href="#adding-custom-validators-to-template-driven-forms" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة المدققات المخصصة إلى النماذج المعتمدة على القالب">إضافة المدققات المخصصة إلى النماذج المعتمدة على القالب</a>
+    <a href="#adding-custom-validators-to-template-driven-forms" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة الـ validators المخصصة إلى الـ template-driven forms">إضافة الـ validators المخصصة إلى الـ template-driven forms</a>
   </h3>
-  <p>في النماذج المعتمدة على القالب، أضف إلى القالب موجّهًا يغلّف دالة التحقق.
-فعلى سبيل المثال، يعمل الموجّه المقابل <code>ForbiddenValidatorDirective</code> غلافًا حول <code>forbiddenNameValidator</code>.</p>
-<p>يتعرف Angular على دور الموجّه في عملية التحقق لأن الموجّه يسجّل نفسه لدى المزوّد (provider) <a href="api/forms/NG_VALIDATORS"><code>NG_VALIDATORS</code></a>، كما يوضح المثال التالي.
-<a href="api/forms/NG_VALIDATORS"><code>NG_VALIDATORS</code></a> مزوّد معرّف مسبقًا يضم مجموعة من المدققات قابلة للتوسيع.</p>
+  <p>في الـ template-driven forms، أضف إلى الـ template directive يغلّف دالة (function) الـ validator.
+فعلى سبيل المثال، يعمل الـ directive المقابل <code>ForbiddenValidatorDirective</code> بمثابة wrapper حول <code>forbiddenNameValidator</code>.</p>
+<p>يتعرف Angular على دور الـ directive في عملية التحقق (validation) لأن الـ directive يسجّل نفسه لدى الـ provider <a href="api/forms/NG_VALIDATORS"><code>NG_VALIDATORS</code></a>، كما يوضح المثال التالي.
+الـ provider <a href="api/forms/NG_VALIDATORS"><code>NG_VALIDATORS</code></a> معرّف مسبقًا يضم مجموعة من الـ validators قابلة للتوسيع.</p>
 <div class="docs-code" path="adev/src/content/examples/form-validation/src/app/shared/forbidden-name.directive.ts" header="forbidden-name.directive.ts (providers)">
     <div class="docs-code-header"><h3>forbidden-name.directive.ts (providers)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">providers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
@@ -234,8 +234,8 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      :</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>بعد ذلك ينفّذ صنف الموجّه الواجهة <code>Validator</code>، ليتمكن من الاندماج بسهولة مع نماذج Angular.
-إليك بقية الموجّه لتكوّن فكرة عن كيفية ترابط الأجزاء كلها.</p>
+  </div><p>بعد ذلك ينفّذ صنف (class) الـ directive الواجهة <code>Validator</code>، ليتمكن من الاندماج بسهولة مع نماذج Angular.
+إليك بقية الـ directive لتكوّن فكرة عن كيفية ترابط الأجزاء كلها.</p>
 <div class="docs-code" path="adev/src/content/examples/form-validation/src/app/shared/forbidden-name.directive.ts" header="forbidden-name.directive.ts (directive)">
     <div class="docs-code-header"><h3>forbidden-name.directive.ts (directive)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -257,7 +257,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      :</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>بعد أن يصبح <code>ForbiddenValidatorDirective</code> جاهزًا، يمكنك إضافة محدِّده (selector)، <code>appForbiddenName</code>، إلى أي عنصر إدخال لتفعيله.
+  </div><p>بعد أن يصبح <code>ForbiddenValidatorDirective</code> جاهزًا، يمكنك إضافة الـ selector الخاص به، <code>appForbiddenName</code>، إلى أي عنصر إدخال (element) لتفعيله.
 على سبيل المثال:</p>
 <div class="docs-code" path="adev/src/content/examples/form-validation/src/app/template/actor-form-template.component.html" header="actor-form-template.component.html (forbidden-name-input)">
     <div class="docs-code-header"><h3>actor-form-template.component.html (forbidden-name-input)</h3></div>
@@ -274,16 +274,16 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/&gt;</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>مفيد:</strong> لاحظ أن موجّه التحقق المخصص يُنشأ باستخدام <code>useExisting</code> لا <code>useClass</code>.
-يجب أن يكون المدقق المسجَّل هو <em>هذه النسخة</em> من <code>ForbiddenValidatorDirective</code>، أي النسخة الموجودة في النموذج التي رُبطت خاصيتها <code>forbiddenName</code> بالقيمة "bob".</p>
+        <p><strong>مفيد:</strong> لاحظ أن الـ directive المخصص للتحقق يُنشأ باستخدام <code>useExisting</code> لا <code>useClass</code>.
+يجب أن يكون الـ validator المسجَّل هو <em>هذه النسخة</em> من <code>ForbiddenValidatorDirective</code>، أي النسخة الموجودة في النموذج التي رُبطت خاصيتها <code>forbiddenName</code> بالقيمة "bob".</p>
       </div>
       <p>لو استخدمت <code>useClass</code> بدلًا من <code>useExisting</code>، لسجّلت نسخة جديدة من الصنف لا تملك قيمة <code>forbiddenName</code>.</p>
 
   <h2 id="control-status-css-classes">
-    <a href="#control-status-css-classes" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أصناف CSS الخاصة بحالة عنصر التحكم">أصناف CSS الخاصة بحالة عنصر التحكم</a>
+    <a href="#control-status-css-classes" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أصناف CSS الخاصة بحالة الـ control">أصناف CSS الخاصة بحالة الـ control</a>
   </h2>
-  <p>يعكس Angular تلقائيًا كثيرًا من خصائص عناصر التحكم على عنصر التحكم في النموذج على هيئة أصناف CSS.
-استخدم هذه الأصناف لتنسيق عناصر التحكم في النموذج وفق حالة النموذج.
+  <p>يعكس Angular تلقائيًا كثيرًا من خصائص (property) الـ controls على عنصر (element) الـ form control على هيئة أصناف CSS (CSS class).
+استخدم هذه الأصناف لتنسيق عناصر الـ form control وفق حالة (state) النموذج.
 الأصناف المدعومة حاليًا هي التالية.</p>
 
   <ul class="docs-list">
@@ -298,7 +298,7 @@
 
   </ul>
   <p>في المثال التالي، يستخدم نموذج الممثل الصنفين <code>.ng-valid</code> و<code>.ng-invalid</code>
-لتعيين لون حدود كل عنصر تحكم في النموذج.</p>
+لتعيين لون حدود كل form control في النموذج.</p>
 <div class="docs-code" path="adev/src/content/examples/form-validation/src/assets/forms.css" header="forms.css (status classes)">
     <div class="docs-code-header"><h3>forms.css (status classes)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.ng-valid</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">], </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.ng-valid.required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {</span></span>
@@ -333,21 +333,21 @@
   <h2 id="cross-field-validation">
     <a href="#cross-field-validation" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحقق عبر الحقول">التحقق عبر الحقول</a>
   </h2>
-  <p>مدقق التحقق عبر الحقول (cross-field) هو <a href="#defining-custom-validators" title="اقرأ عن المدققات المخصصة">مدقق مخصص</a> يقارن قيم حقول مختلفة في النموذج ويقبلها أو يرفضها مجتمعةً.
+  <p>الـ validator الخاص بالتحقق (validation) عبر الحقول (cross-field) هو <a href="#defining-custom-validators" title="اقرأ عن الـ validators المخصصة">validator مخصص</a> يقارن قيم حقول مختلفة في النموذج ويقبلها أو يرفضها مجتمعةً.
 فقد يكون لديك مثلًا نموذج يقدّم خيارات متعارضة فيما بينها، بحيث يستطيع المستخدم اختيار A أو B، لا كليهما.
 وقد تعتمد قيم بعض الحقول أيضًا على غيرها؛ فقد يُسمح للمستخدم باختيار B فقط إذا اختار A أيضًا.</p>
 <p>توضح أمثلة التحقق عبر الحقول التالية كيفية تنفيذ ما يلي:</p>
 
   <ul class="docs-list">
-    <li>التحقق من مدخلات النموذج التفاعلي أو المعتمد على القالب بناءً على قيم عنصري تحكم شقيقين،</li>
+    <li>التحقق من مدخلات الـ reactive form أو الـ template-driven form بناءً على قيم اثنين من الـ controls الشقيقة،</li>
 <li>عرض رسالة خطأ وصفية بعد تفاعل المستخدم مع النموذج وفشل التحقق.</li>
 
   </ul>
   <p>تستخدم الأمثلة التحقق عبر الحقول لضمان ألا يعيد الممثلون استخدام الاسم نفسه في دورهم عند تعبئة نموذج الممثل.
-وتنفّذ المدققات ذلك بالتأكد من أن اسم الممثل ودوره غير متطابقين.</p>
+وتنفّذ الـ validators ذلك بالتأكد من أن اسم الممثل ودوره غير متطابقين.</p>
 
   <h3 id="adding-cross-validation-to-reactive-forms">
-    <a href="#adding-cross-validation-to-reactive-forms" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة التحقق عبر الحقول إلى النماذج التفاعلية">إضافة التحقق عبر الحقول إلى النماذج التفاعلية</a>
+    <a href="#adding-cross-validation-to-reactive-forms" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة التحقق عبر الحقول إلى الـ reactive forms">إضافة التحقق عبر الحقول إلى الـ reactive forms</a>
   </h3>
   <p>للنموذج البنية التالية:</p>
 <div class="docs-code">
@@ -357,10 +357,10 @@
 <span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  'role'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(),</span></span>
 <span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  'skill'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>لاحظ أن <code>name</code> و<code>role</code> عنصرا تحكم شقيقان.
-لتقييم عنصري التحكم معًا في مدقق مخصص واحد، يجب إجراء التحقق في عنصر تحكم سلف مشترك، وهو <a href="api/forms/FormGroup"><code>FormGroup</code></a>.
-استعلم من <a href="api/forms/FormGroup"><code>FormGroup</code></a> عن عناصر التحكم الأبناء لتتمكن من مقارنة قيمها.</p>
-<p>لإضافة مدقق إلى <a href="api/forms/FormGroup"><code>FormGroup</code></a>، مرّر المدقق الجديد كوسيط ثانٍ عند الإنشاء.</p>
+  </div><p>لاحظ أن <code>name</code> و<code>role</code> من الـ controls الشقيقة.
+لتقييم كلا الـ controls معًا في validator مخصص واحد، يجب إجراء التحقق (validation) في control سلف مشترك، وهو <a href="api/forms/FormGroup"><code>FormGroup</code></a>.
+استعلم من <a href="api/forms/FormGroup"><code>FormGroup</code></a> عن الـ controls الأبناء (child) لتتمكن من مقارنة قيمها.</p>
+<p>لإضافة validator إلى <a href="api/forms/FormGroup"><code>FormGroup</code></a>، مرّر الـ validator الجديد كوسيط (argument) ثانٍ عند الإنشاء.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> actorForm</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormGroup">FormGroup</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span></span>
@@ -371,7 +371,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {validators: unambiguousRoleValidator},</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
-  </div><p>فيما يلي شيفرة المدقق.</p>
+  </div><p>فيما يلي شيفرة الـ validator.</p>
 <div class="docs-code" path="adev/src/content/examples/form-validation/src/app/shared/unambiguous-role.directive.ts" header="unambiguous-role.directive.ts">
     <div class="docs-code-header"><h3>unambiguous-role.directive.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/** An actor's name can't match the actor's role */</span></span>
@@ -383,12 +383,12 @@
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> name </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&amp;&amp;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> role </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&amp;&amp;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> name.value </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">===</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> role.value </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {unambiguousRole: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
-  </div><p>ينفّذ المدقق <code>unambiguousRoleValidator</code> الواجهة <a href="api/forms/ValidatorFn"><code>ValidatorFn</code></a>.
-فهو يأخذ كائن عنصر تحكم في Angular كوسيط، ويُرجع إما null إذا كان النموذج صالحًا، أو <a href="api/forms/ValidationErrors"><code>ValidationErrors</code></a> خلاف ذلك.</p>
-<p>يسترجع المدقق عناصر التحكم الأبناء باستدعاء الدالة <a href="api/forms/AbstractControl#get">get</a> الخاصة بـ <a href="api/forms/FormGroup"><code>FormGroup</code></a>، ثم يقارن قيمتي عنصري التحكم <code>name</code> و<code>role</code>.</p>
-<p>إذا لم تتطابق القيمتان، فالدور لا لبس فيه، وكلاهما صالح، ويُرجع المدقق null.
-أما إذا تطابقتا، فدور الممثل ملتبس، وعلى المدقق أن يعلّم النموذج بأنه غير صالح بإرجاع كائن خطأ.</p>
-<p>لتقديم تجربة أفضل للمستخدم، يعرض القالب رسالة خطأ مناسبة عندما يكون النموذج غير صالح.</p>
+  </div><p>ينفّذ الـ validator <code>unambiguousRoleValidator</code> الواجهة <a href="api/forms/ValidatorFn"><code>ValidatorFn</code></a>.
+فهو يأخذ كائن (object) control في Angular كوسيط، ويُرجع إما null إذا كان النموذج صالحًا، أو <a href="api/forms/ValidationErrors"><code>ValidationErrors</code></a> خلاف ذلك.</p>
+<p>يسترجع الـ validator الـ controls الأبناء باستدعاء الدالة <a href="api/forms/AbstractControl#get">get</a> الخاصة بـ <a href="api/forms/FormGroup"><code>FormGroup</code></a>، ثم يقارن قيمتي الـ controls <code>name</code> و<code>role</code>.</p>
+<p>إذا لم تتطابق القيمتان، فالدور لا لبس فيه، وكلاهما صالح، ويُرجع الـ validator null.
+أما إذا تطابقتا، فدور الممثل ملتبس، وعلى الـ validator أن يعلّم النموذج بأنه غير صالح بإرجاع كائن خطأ.</p>
+<p>لتقديم تجربة أفضل للمستخدم، يعرض الـ template رسالة خطأ مناسبة عندما يكون النموذج غير صالح.</p>
 <div class="docs-code" path="adev/src/content/examples/form-validation/src/app/reactive/actor-form-reactive.component.html" header="actor-form-reactive.component.html">
     <div class="docs-code-header"><h3>actor-form-reactive.component.html</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (actorForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">hasError</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'unambiguousRole'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&amp;&amp;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (actorForm.touched </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">||</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> actorForm.dirty)) {</span></span>
@@ -396,13 +396,13 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    Name cannot match role or audiences will be confused.</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>تعرض كتلة <code>@if</code> هذه الخطأ إذا كان في <a href="api/forms/FormGroup"><code>FormGroup</code></a> خطأ التحقق عبر الحقول الذي أرجعه المدقق <code>unambiguousRoleValidator</code>، ولكن فقط إذا انتهى المستخدم من <a href="#control-status-css-classes">التفاعل مع النموذج</a>.</p>
+  </div><p>تعرض كتلة <code>@if</code> هذه الخطأ إذا كان في <a href="api/forms/FormGroup"><code>FormGroup</code></a> خطأ التحقق عبر الحقول الذي أرجعه الـ validator <code>unambiguousRoleValidator</code>، ولكن فقط إذا انتهى المستخدم من <a href="#control-status-css-classes">التفاعل مع النموذج</a>.</p>
 
   <h3 id="adding-cross-validation-to-template-driven-forms">
-    <a href="#adding-cross-validation-to-template-driven-forms" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة التحقق عبر الحقول إلى النماذج المعتمدة على القالب">إضافة التحقق عبر الحقول إلى النماذج المعتمدة على القالب</a>
+    <a href="#adding-cross-validation-to-template-driven-forms" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة التحقق عبر الحقول إلى الـ template-driven forms">إضافة التحقق عبر الحقول إلى الـ template-driven forms</a>
   </h3>
-  <p>في النموذج المعتمد على القالب، يجب أن تنشئ موجّهًا يغلّف دالة التحقق.
-وتوفّر هذا الموجّه بوصفه المدقق باستخدام <a href="api/forms/NG_VALIDATORS">الرمز <code>NG_VALIDATORS</code></a>، كما يوضح المثال التالي.</p>
+  <p>في الـ template-driven form، يجب أن تنشئ directive يغلّف دالة (function) الـ validator.
+وتوفّر هذا الـ directive بوصفه الـ validator باستخدام <a href="api/forms/NG_VALIDATORS">الـ token <code>NG_VALIDATORS</code></a>، كما يوضح المثال التالي.</p>
 <div class="docs-code" path="adev/src/content/examples/form-validation/src/app/shared/unambiguous-role.directive.ts" header="unambiguous-role.directive.ts">
     <div class="docs-code-header"><h3>unambiguous-role.directive.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -420,8 +420,8 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> unambiguousRoleValidator</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(control);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>يجب أن تضيف الموجّه الجديد إلى قالب HTML.
-ولأن المدقق يجب أن يُسجَّل في أعلى مستوى من النموذج، يضع القالب التالي الموجّه على وسم <code>form</code>.</p>
+  </div><p>يجب أن تضيف الـ directive الجديد إلى الـ HTML template.
+ولأن الـ validator يجب أن يُسجَّل في أعلى مستوى من النموذج، يضع الـ template التالي الـ directive على وسم <code>form</code>.</p>
 <div class="docs-code" path="adev/src/content/examples/form-validation/src/app/template/actor-form-template.component.html" header="actor-form-template.component.html">
     <div class="docs-code-header"><h3>actor-form-template.component.html</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">form</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> #actorForm</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"<a href="api/forms/NgForm">ngForm</a>"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> appUnambiguousRole</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
@@ -431,26 +431,26 @@
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (actorForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">hasError</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'unambiguousRole'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&amp;&amp;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (actorForm.touched </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">||</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> actorForm.dirty)) {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"cross-validation-error-message alert"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Name cannot match role.&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>وينطبق الأمر نفسه على كل من النماذج المعتمدة على القالب والنماذج التفاعلية.</p>
+  </div><p>وينطبق الأمر نفسه على كل من الـ template-driven forms والـ reactive forms.</p>
 
   <h2 id="creating-asynchronous-validators">
-    <a href="#creating-asynchronous-validators" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء المدققات غير المتزامنة">إنشاء المدققات غير المتزامنة</a>
+    <a href="#creating-asynchronous-validators" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء الـ validators غير المتزامنة">إنشاء الـ validators غير المتزامنة</a>
   </h2>
-  <p>تنفّذ المدققات غير المتزامنة الواجهتين <a href="api/forms/AsyncValidatorFn"><code>AsyncValidatorFn</code></a> و<a href="api/forms/AsyncValidator"><code>AsyncValidator</code></a>.
-وهي تشبه كثيرًا نظيراتها المتزامنة، مع الاختلافات التالية.</p>
+  <p>تنفّذ الـ validators غير المتزامنة (asynchronous) الواجهتين <a href="api/forms/AsyncValidatorFn"><code>AsyncValidatorFn</code></a> و<a href="api/forms/AsyncValidator"><code>AsyncValidator</code></a>.
+وهي تشبه كثيرًا نظيراتها المتزامنة (synchronous)، مع الاختلافات التالية.</p>
 
   <ul class="docs-list">
-    <li>يجب أن تُرجع دوال <a href="api/forms/signals/validate"><code>validate()</code></a> إما Promise أو كائنًا قابلًا للمراقبة،</li>
-<li>يجب أن يكون الكائن القابل للمراقبة المُرجَع منتهيًا، أي أن يكتمل في وقت ما.
-لتحويل كائن قابل للمراقبة غير منتهٍ إلى منتهٍ، مرّره عبر معامل ترشيح (operator) مثل <code>first</code> أو <code>last</code> أو <code>take</code> أو <code>takeUntil</code>.</li>
+    <li>يجب أن تُرجع دوال <a href="api/forms/signals/validate"><code>validate()</code></a> إما Promise أو observable،</li>
+<li>يجب أن يكون الـ observable المُرجَع منتهيًا، أي أن يكتمل في وقت ما.
+لتحويل observable غير منتهٍ إلى آخر منتهٍ، مرّره عبر operator للترشيح مثل <code>first</code> أو <code>last</code> أو <code>take</code> أو <code>takeUntil</code>.</li>
 
   </ul>
-  <p>يجري التحقق غير المتزامن بعد التحقق المتزامن، ولا يُنفَّذ إلا إذا نجح التحقق المتزامن.
-يتيح هذا الفحص للنماذج تجنب عمليات التحقق غير المتزامنة التي قد تكون مكلفة (مثل طلب HTTP) إذا كانت طرق التحقق الأساسية قد وجدت بالفعل مدخلات غير صالحة.</p>
-<p>بعد بدء التحقق غير المتزامن، يدخل عنصر التحكم في النموذج الحالة <code>pending</code>.
-افحص الخاصية <code>pending</code> لعنصر التحكم واستخدمها لإعطاء إشارة مرئية بأن عملية التحقق جارية.</p>
+  <p>يجري التحقق (validation) غير المتزامن بعد التحقق المتزامن، ولا يُنفَّذ إلا إذا نجح التحقق المتزامن.
+يتيح هذا الفحص للنماذج تجنب عمليات التحقق غير المتزامنة التي قد تكون مكلفة (مثل طلب (request) HTTP) إذا كانت طرق التحقق الأساسية قد وجدت بالفعل مدخلات غير صالحة.</p>
+<p>بعد بدء التحقق غير المتزامن، يدخل الـ form control الحالة <code>pending</code>.
+افحص الخاصية <code>pending</code> للـ control واستخدمها لإعطاء ملاحظات مرئية بأن عملية التحقق جارية.</p>
 <p>من الأنماط الشائعة في واجهة المستخدم عرض مؤشر تحميل دوّار أثناء تنفيذ التحقق غير المتزامن.
-يوضح المثال التالي كيفية تحقيق ذلك في نموذج معتمد على القالب.</p>
+يوضح المثال التالي كيفية تحقيق ذلك في template-driven form.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [(</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/NgModel">ngModel</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">)]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"name"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> #<a href="api/core/model">model</a></span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"<a href="api/forms/NgModel">ngModel</a>"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> appSomeAsyncValidator</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span>
@@ -460,12 +460,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h3 id="implementing-a-custom-async-validator">
-    <a href="#implementing-a-custom-async-validator" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تنفيذ مدقق غير متزامن مخصص">تنفيذ مدقق غير متزامن مخصص</a>
+    <a href="#implementing-a-custom-async-validator" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تنفيذ validator غير متزامن مخصص">تنفيذ validator غير متزامن مخصص</a>
   </h3>
-  <p>في المثال التالي، يضمن مدقق غير متزامن أن تُسند إلى الممثلين أدوار لم يشغلها أحد بعد.
+  <p>في المثال التالي، يضمن validator غير متزامن أن تُسند إلى الممثلين أدوار لم يشغلها أحد بعد.
 يتقدم ممثلون جدد لتجارب الأداء باستمرار ويتقاعد ممثلون قدامى، لذا لا يمكن جلب قائمة الأدوار المتاحة مسبقًا.
-للتحقق من الدور المُدخل المحتمل، يجب أن يبدأ المدقق عملية غير متزامنة للرجوع إلى قاعدة بيانات مركزية لجميع الممثلين المُسندة إليهم أدوار حاليًا.</p>
-<p>تنشئ الشيفرة التالية صنف المدقق <code>UniqueRoleValidator</code>، الذي ينفّذ الواجهة <a href="api/forms/AsyncValidator"><code>AsyncValidator</code></a>.</p>
+للتحقق (validation) من الدور المُدخل المحتمل، يجب أن يبدأ الـ validator عملية غير متزامنة للرجوع إلى قاعدة بيانات مركزية لجميع الممثلين المُسندة إليهم أدوار حاليًا.</p>
+<p>تنشئ الشيفرة التالية صنف (class) الـ validator <code>UniqueRoleValidator</code>، الذي ينفّذ الواجهة <a href="api/forms/AsyncValidator"><code>AsyncValidator</code></a>.</p>
 <div class="docs-code" path="adev/src/content/examples/form-validation/src/app/shared/role.directive.ts" header="role.directive.ts">
     <div class="docs-code-header"><h3>role.directive.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
@@ -479,36 +479,36 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    );</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>تُهيَّأ الخاصية <code>actorsService</code> بنسخة من الرمز <code>ActorsService</code>، الذي يعرّف الواجهة التالية.</p>
+  </div><p>تُهيَّأ الخاصية <code>actorsService</code> بنسخة من الـ token <code>ActorsService</code>، الذي يعرّف الواجهة (interface) التالية.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">interface</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ActorsService</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  isRoleTaken</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">role</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Observable</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">boolean</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>في تطبيق واقعي، تكون الخدمة <code>ActorsService</code> مسؤولة عن إرسال طلب HTTP إلى قاعدة بيانات الممثلين للتحقق من توفر الدور.
-ومن وجهة نظر المدقق، لا يهم التنفيذ الفعلي للخدمة، لذا يمكن للمثال أن يكتب شيفرته اعتمادًا على الواجهة <code>ActorsService</code> فقط.</p>
-<p>عند بدء التحقق، يفوّض <code>UniqueRoleValidator</code> المهمة إلى الدالة <code>isRoleTaken()</code> في <code>ActorsService</code> بالقيمة الحالية لعنصر التحكم.
-عند هذه النقطة يُعلَّم عنصر التحكم بأنه <code>pending</code> ويبقى في هذه الحالة إلى أن تكتمل سلسلة الكائنات القابلة للمراقبة المُرجَعة من الدالة <a href="api/forms/signals/validate"><code>validate()</code></a>.</p>
+  </div><p>في تطبيق واقعي، يكون الـ service <code>ActorsService</code> مسؤولًا عن إرسال طلب (request) HTTP إلى قاعدة بيانات الممثلين للتحقق من توفر الدور.
+ومن وجهة نظر الـ validator، لا يهم التنفيذ الفعلي للـ service، لذا يمكن للمثال أن يكتب شيفرته اعتمادًا على الواجهة <code>ActorsService</code> فقط.</p>
+<p>عند بدء التحقق، يفوّض <code>UniqueRoleValidator</code> المهمة إلى الدالة <code>isRoleTaken()</code> في <code>ActorsService</code> بالقيمة الحالية للـ control.
+عند هذه النقطة يُعلَّم الـ control بأنه <code>pending</code> ويبقى في هذه الحالة (state) إلى أن تكتمل سلسلة الـ observable المُرجَعة من الدالة <a href="api/forms/signals/validate"><code>validate()</code></a>.</p>
 <p>ترسل الدالة <code>isRoleTaken()</code> طلب HTTP يتحقق من توفر الدور، وتُرجع <code>Observable&lt;boolean&gt;</code> نتيجةً لذلك.
-تمرر الدالة <a href="api/forms/signals/validate"><code>validate()</code></a> الاستجابة عبر المعامل <code>map</code> وتحولها إلى نتيجة تحقق.</p>
-<p>ثم تُرجع الدالة، كأي مدقق، <code>null</code> إذا كان النموذج صالحًا، و<a href="api/forms/ValidationErrors"><code>ValidationErrors</code></a> إذا لم يكن كذلك.
-يعالج هذا المدقق أي أخطاء محتملة باستخدام المعامل <code>catchError</code>.
-وفي هذه الحالة، يتعامل المدقق مع خطأ <code>isRoleTaken()</code> على أنه تحقق ناجح، لأن الإخفاق في إرسال طلب التحقق لا يعني بالضرورة أن الدور غير صالح.
+تمرر الدالة <a href="api/forms/signals/validate"><code>validate()</code></a> الاستجابة (response) عبر الـ operator <code>map</code> وتحولها إلى نتيجة تحقق.</p>
+<p>ثم تُرجع الدالة، كأي validator، <code>null</code> إذا كان النموذج صالحًا، و<a href="api/forms/ValidationErrors"><code>ValidationErrors</code></a> إذا لم يكن كذلك.
+يعالج هذا الـ validator أي أخطاء محتملة باستخدام الـ operator <code>catchError</code>.
+وفي هذه الحالة، يتعامل الـ validator مع خطأ <code>isRoleTaken()</code> على أنه تحقق ناجح، لأن الإخفاق في إرسال طلب التحقق لا يعني بالضرورة أن الدور غير صالح.
 ويمكنك معالجة الخطأ بطريقة مختلفة وإرجاع كائن <a href="api/forms/signals/ValidationError"><code>ValidationError</code></a> بدلًا من ذلك.</p>
-<p>بعد مرور بعض الوقت، تكتمل سلسلة الكائنات القابلة للمراقبة وينتهي التحقق غير المتزامن.
+<p>بعد مرور بعض الوقت، تكتمل سلسلة الـ observable وينتهي التحقق غير المتزامن.
 تُضبط العلامة <code>pending</code> على <code>false</code>، وتُحدَّث صلاحية النموذج.</p>
 
   <h3 id="adding-async-validators-to-reactive-forms">
-    <a href="#adding-async-validators-to-reactive-forms" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة المدققات غير المتزامنة إلى النماذج التفاعلية">إضافة المدققات غير المتزامنة إلى النماذج التفاعلية</a>
+    <a href="#adding-async-validators-to-reactive-forms" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة الـ validators غير المتزامنة إلى الـ reactive forms">إضافة الـ validators غير المتزامنة إلى الـ reactive forms</a>
   </h3>
-  <p>لاستخدام مدقق غير متزامن في النماذج التفاعلية، ابدأ بحقن (inject) المدقق في خاصية من خصائص صنف المكوّن.</p>
+  <p>لاستخدام validator غير متزامن في الـ reactive forms، ابدأ بحقن الـ validator في خاصية (property) من خصائص صنف (class) الـ component.</p>
 <div class="docs-code" path="adev/src/content/examples/form-validation/src/app/reactive/actor-form-reactive.component.2.ts" header="actor-form-reactive.component.ts">
     <div class="docs-code-header"><h3>actor-form-reactive.component.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">roleValidator </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(UniqueRoleValidator);</span></span></code></pre>
-  </div><p>ثم مرّر دالة التحقق مباشرةً إلى <a href="api/forms/FormControl"><code>FormControl</code></a> لتطبيقها.</p>
-<p>في المثال التالي، تُطبَّق الدالة <a href="api/forms/signals/validate"><code>validate</code></a> الخاصة بـ <code>UniqueRoleValidator</code> على <code>roleControl</code> بتمريرها إلى خيار <code>asyncValidators</code> لعنصر التحكم وربطها بنسخة <code>UniqueRoleValidator</code> التي حُقنت في <code>ActorFormReactiveComponent</code>.
-يمكن أن تكون قيمة <code>asyncValidators</code> إما دالة تحقق غير متزامنة واحدة أو مصفوفة من الدوال.
-لمعرفة المزيد عن خيارات <a href="api/forms/FormControl"><code>FormControl</code></a>، راجع مرجع API الخاص بـ <a href="api/forms/AbstractControlOptions">AbstractControlOptions</a>.</p>
+  </div><p>ثم مرّر دالة (function) الـ validator مباشرةً إلى <a href="api/forms/FormControl"><code>FormControl</code></a> لتطبيقها.</p>
+<p>في المثال التالي، تُطبَّق الدالة <a href="api/forms/signals/validate"><code>validate</code></a> الخاصة بـ <code>UniqueRoleValidator</code> على <code>roleControl</code> بتمريرها إلى خيار <code>asyncValidators</code> للـ control وربطها بنسخة <code>UniqueRoleValidator</code> التي حُقنت في <code>ActorFormReactiveComponent</code>.
+يمكن أن تكون قيمة <code>asyncValidators</code> إما دالة validator غير متزامنة واحدة أو مصفوفة (array) من الدوال.
+لمعرفة المزيد عن خيارات <a href="api/forms/FormControl"><code>FormControl</code></a>، راجع مرجع الـ API الخاص بـ <a href="api/forms/AbstractControlOptions">AbstractControlOptions</a>.</p>
 <div class="docs-code" path="adev/src/content/examples/form-validation/src/app/reactive/actor-form-reactive.component.2.ts" header="actor-form-reactive.component.ts">
     <div class="docs-code-header"><h3>actor-form-reactive.component.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> roleControl</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, {</span></span>
@@ -517,10 +517,10 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
   <h3 id="adding-async-validators-to-template-driven-forms">
-    <a href="#adding-async-validators-to-template-driven-forms" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة المدققات غير المتزامنة إلى النماذج المعتمدة على القالب">إضافة المدققات غير المتزامنة إلى النماذج المعتمدة على القالب</a>
+    <a href="#adding-async-validators-to-template-driven-forms" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة الـ validators غير المتزامنة إلى الـ template-driven forms">إضافة الـ validators غير المتزامنة إلى الـ template-driven forms</a>
   </h3>
-  <p>لاستخدام مدقق غير متزامن في النماذج المعتمدة على القالب، أنشئ موجّهًا جديدًا وسجّل عليه المزوّد <a href="api/forms/NG_ASYNC_VALIDATORS"><code>NG_ASYNC_VALIDATORS</code></a>.</p>
-<p>في المثال أدناه، يحقن الموجّه الصنف <code>UniqueRoleValidator</code> الذي يحتوي على منطق التحقق الفعلي، ويستدعيه في الدالة <a href="api/forms/signals/validate"><code>validate</code></a> التي يشغّلها Angular عندما يحين وقت التحقق.</p>
+  <p>لاستخدام validator غير متزامن في الـ template-driven forms، أنشئ directive جديدًا وسجّل عليه الـ provider <a href="api/forms/NG_ASYNC_VALIDATORS"><code>NG_ASYNC_VALIDATORS</code></a>.</p>
+<p>في المثال أدناه، يحقن الـ directive الصنف <code>UniqueRoleValidator</code> الذي يحتوي على منطق التحقق (validation) الفعلي، ويستدعيه في الدالة <a href="api/forms/signals/validate"><code>validate</code></a> التي يشغّلها Angular عندما يحين وقت التحقق.</p>
 <div class="docs-code" path="adev/src/content/examples/form-validation/src/app/shared/role.directive.ts" header="role.directive.ts">
     <div class="docs-code-header"><h3>role.directive.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -540,7 +540,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.validator.</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/signals/validate">validate</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(control);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>ثم، كما هو الحال مع المدققات المتزامنة، أضف محدِّد الموجّه إلى حقل إدخال لتفعيله.</p>
+  </div><p>ثم، كما هو الحال مع الـ validators المتزامنة (synchronous)، أضف الـ selector الخاص بالـ directive إلى حقل إدخال لتفعيله.</p>
 <div class="docs-code" path="adev/src/content/examples/form-validation/src/app/template/actor-form-template.component.html" header="actor-form-template.component.html (unique-unambiguous-role-input)">
     <div class="docs-code-header"><h3>actor-form-template.component.html (unique-unambiguous-role-input)</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span></span>
@@ -554,33 +554,33 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">/&gt;</span></span></code></pre>
   </div>
   <h3 id="optimizing-performance-of-async-validators">
-    <a href="#optimizing-performance-of-async-validators" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تحسين أداء المدققات غير المتزامنة">تحسين أداء المدققات غير المتزامنة</a>
+    <a href="#optimizing-performance-of-async-validators" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تحسين أداء الـ validators غير المتزامنة">تحسين أداء الـ validators غير المتزامنة</a>
   </h3>
-  <p>افتراضيًا، تعمل جميع المدققات بعد كل تغيير في قيم النموذج.
-وفي المدققات المتزامنة، لا يكون لهذا عادةً تأثير ملحوظ في أداء التطبيق.
-أما المدققات غير المتزامنة، فتنفّذ عادةً نوعًا من طلبات HTTP للتحقق من عنصر التحكم.
-وقد يشكّل إرسال طلب HTTP بعد كل ضغطة مفتاح ضغطًا على API الخلفية، وينبغي تجنبه إن أمكن.</p>
+  <p>افتراضيًا، تعمل جميع الـ validators بعد كل تغيير في قيم النموذج.
+وفي الـ validators المتزامنة، لا يكون لهذا عادةً تأثير ملحوظ في أداء التطبيق.
+أما الـ validators غير المتزامنة، فتنفّذ عادةً نوعًا من طلبات (request) HTTP للتحقق (validation) من الـ control.
+وقد يشكّل إرسال طلب HTTP بعد كل ضغطة مفتاح ضغطًا على الـ backend API، وينبغي تجنبه إن أمكن.</p>
 <p>يمكنك تأخير تحديث صلاحية النموذج بتغيير الخاصية <code>updateOn</code> من <code>change</code> (الافتراضي) إلى <a href="api/forms/signals/submit"><code>submit</code></a> أو <code>blur</code>.</p>
-<p>في النماذج المعتمدة على القالب، عيّن الخاصية في القالب.</p>
+<p>في الـ template-driven forms، عيّن الخاصية (property) في الـ template.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [(</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/NgModel">ngModel</a><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">)]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"name"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> [ngModelOptions]</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"{updateOn: 'blur'}"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
-  </div><p>وفي النماذج التفاعلية، عيّن الخاصية في نسخة <a href="api/forms/FormControl"><code>FormControl</code></a>.</p>
+  </div><p>وفي الـ reactive forms، عيّن الخاصية في نسخة <a href="api/forms/FormControl"><code>FormControl</code></a>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/FormControl">FormControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, {updateOn: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'blur'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
   <h2 id="managing-validators-dynamically-in-reactive-forms">
-    <a href="#managing-validators-dynamically-in-reactive-forms" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إدارة المدققات ديناميكيًا في النماذج التفاعلية">إدارة المدققات ديناميكيًا في النماذج التفاعلية</a>
+    <a href="#managing-validators-dynamically-in-reactive-forms" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إدارة الـ validators ديناميكيًا في الـ reactive forms">إدارة الـ validators ديناميكيًا في الـ reactive forms</a>
   </h2>
-  <p>في النماذج التفاعلية المعقدة، قد تحتاج إلى إضافة مدققات أو إزالتها أو تعديلها بناءً على مدخلات المستخدم أو حالة التطبيق.
-يوفّر Angular عدة دوال في <a href="api/forms/AbstractControl"><code>AbstractControl</code></a> لإدارة المدققات في وقت التشغيل دون إعادة إنشاء عناصر التحكم في النموذج.</p>
+  <p>في الـ reactive forms المعقدة، قد تحتاج إلى إضافة validators أو إزالتها أو تعديلها بناءً على مدخلات المستخدم أو حالة (state) التطبيق.
+يوفّر Angular عدة دوال في <a href="api/forms/AbstractControl"><code>AbstractControl</code></a> لإدارة الـ validators في وقت التشغيل (runtime) دون إعادة إنشاء الـ form controls.</p>
 
   <h3 id="adding-and-removing-validators">
-    <a href="#adding-and-removing-validators" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة المدققات وإزالتها">إضافة المدققات وإزالتها</a>
+    <a href="#adding-and-removing-validators" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة الـ validators وإزالتها">إضافة الـ validators وإزالتها</a>
   </h3>
-  <p>تتيح لك الدالتان <a href="api/forms/AbstractControl#addValidators"><code>addValidators</code></a> و<a href="api/forms/AbstractControl#removeValidators"><code>removeValidators</code></a> تعديل مدققات عنصر التحكم بعد تهيئته.
-يطابق Angular المدققات بالمرجع (reference)، لذا يجب أن تمرر إلى <code>removeValidators</code> الدالة نفسها التي مررتها إلى <code>addValidators</code>.</p>
+  <p>تتيح لك الدالتان <a href="api/forms/AbstractControl#addValidators"><code>addValidators</code></a> و<a href="api/forms/AbstractControl#removeValidators"><code>removeValidators</code></a> تعديل validators الـ control بعد تهيئته.
+يطابق Angular الـ validators بالمرجع (reference)، لذا يجب أن تمرر إلى <code>removeValidators</code> الدالة (function) نفسها التي مررتها إلى <code>addValidators</code>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">private readonly usPostalCode </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/Validators">Validators</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">pattern</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">/</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">^</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">\d</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">{5}$</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
@@ -600,9 +600,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h3 id="replacing-all-validators">
-    <a href="#replacing-all-validators" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استبدال جميع المدققات">استبدال جميع المدققات</a>
+    <a href="#replacing-all-validators" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استبدال جميع الـ validators">استبدال جميع الـ validators</a>
   </h3>
-  <p>استخدم <a href="api/forms/AbstractControl#setValidators"><code>setValidators</code></a> لاستبدال جميع المدققات المتزامنة الموجودة على عنصر التحكم، أو <a href="api/forms/AbstractControl#clearValidators"><code>clearValidators</code></a> لإزالة جميع المدققات.</p>
+  <p>استخدم <a href="api/forms/AbstractControl#setValidators"><code>setValidators</code></a> لاستبدال جميع الـ validators المتزامنة الموجودة على الـ control، أو <a href="api/forms/AbstractControl#clearValidators"><code>clearValidators</code></a> لإزالة جميع الـ validators.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toggleStrictNameValidation</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(isStrict: boolean) {</span></span>
@@ -622,12 +622,12 @@
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  nameControl.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">updateValueAndValidity</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>ينطبق النمط نفسه على المدققات غير المتزامنة باستخدام <a href="api/forms/AbstractControl#addAsyncValidators"><code>addAsyncValidators</code></a> و<a href="api/forms/AbstractControl#removeAsyncValidators"><code>removeAsyncValidators</code></a> و<a href="api/forms/AbstractControl#setAsyncValidators"><code>setAsyncValidators</code></a> و<a href="api/forms/AbstractControl#clearAsyncValidators"><code>clearAsyncValidators</code></a>.</p>
+  </div><p>ينطبق النمط نفسه على الـ validators غير المتزامنة باستخدام <a href="api/forms/AbstractControl#addAsyncValidators"><code>addAsyncValidators</code></a> و<a href="api/forms/AbstractControl#removeAsyncValidators"><code>removeAsyncValidators</code></a> و<a href="api/forms/AbstractControl#setAsyncValidators"><code>setAsyncValidators</code></a> و<a href="api/forms/AbstractControl#clearAsyncValidators"><code>clearAsyncValidators</code></a>.</p>
 
   <h3 id="triggering-validation-updates">
     <a href="#triggering-validation-updates" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تشغيل تحديثات التحقق">تشغيل تحديثات التحقق</a>
   </h3>
-  <p>بعد تعديل المدققات، استدعِ <a href="api/forms/AbstractControl#updateValueAndValidity"><code>updateValueAndValidity</code></a> لإعادة حساب حالة التحقق لعنصر التحكم.
+  <p>بعد تعديل الـ validators، استدعِ <a href="api/forms/AbstractControl#updateValueAndValidity"><code>updateValueAndValidity</code></a> لإعادة حساب حالة التحقق (validation) للـ control.
 تقبل هذه الدالة خيارات للتحكم في سلوك التحديث.</p>
 <div class="docs-code">
     
@@ -640,6 +640,6 @@
   <h2 id="interaction-with-native-html-form-validation">
     <a href="#interaction-with-native-html-form-validation" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التفاعل مع التحقق الأصلي من نماذج HTML">التفاعل مع التحقق الأصلي من نماذج HTML</a>
   </h2>
-  <p>افتراضيًا، يعطّل Angular <a href="https://developer.mozilla.org/docs/Web/Guide/HTML/Constraint_validation" target="_blank">التحقق الأصلي من نماذج HTML</a> بإضافة السمة <code>novalidate</code> إلى العنصر <code>&lt;form&gt;</code> المحيط، ويستخدم الموجّهات لمطابقة هذه السمات مع دوال التحقق في إطار العمل.
-إذا أردت استخدام التحقق الأصلي <strong>إلى جانب</strong> التحقق المعتمد على Angular، فيمكنك إعادة تفعيله بالموجّه <code>ngNativeValidate</code>.
-راجع <a href="api/forms/NgForm#native-dom-validation-ui">وثائق API</a> للاطلاع على التفاصيل.</p>
+  <p>افتراضيًا، يعطّل Angular <a href="https://developer.mozilla.org/docs/Web/Guide/HTML/Constraint_validation" target="_blank">التحقق (validation) الأصلي من نماذج HTML</a> بإضافة السمة <code>novalidate</code> إلى العنصر <code>&lt;form&gt;</code> المحيط، ويستخدم الـ directives لمطابقة هذه السمات (attribute) مع دوال (function) الـ validator في إطار العمل (framework).
+إذا أردت استخدام التحقق الأصلي <strong>إلى جانب</strong> التحقق المعتمد على Angular، فيمكنك إعادة تفعيله بالـ directive <code>ngNativeValidate</code>.
+راجع <a href="api/forms/NgForm#native-dom-validation-ui">وثائق الـ API</a> للاطلاع على التفاصيل.</p>

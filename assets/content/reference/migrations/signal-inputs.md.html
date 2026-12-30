@@ -4,31 +4,31 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">الترحيل إلى مُدخلات الإشارات</h1>
+    <h1 tabindex="-1">الـ migration إلى الـ signal inputs</h1>
   </div>
     </header>
-    <p>قدّم Angular واجهة برمجية محسّنة للمُدخلات (inputs)، وتُعدّ
-جاهزة للإنتاج بدءًا من الإصدار v19.
-اقرأ المزيد عن مُدخلات الإشارات (signals) وفوائدها في <a href="guide/components/inputs">الدليل المخصص</a>.</p>
-<p>لدعم الفرق الحالية التي تريد استخدام مُدخلات الإشارات، يوفّر فريق Angular
-ترحيلًا (migration) آليًا يحوّل حقول <a href="api/core/Input"><code>@Input</code></a> إلى الواجهة الجديدة <a href="api/core/input"><code>input()</code></a>.</p>
-<p>شغّل مخطط التوليد (schematic) بالأمر التالي:</p>
+    <p>قدّم Angular API محسّنًا للـ inputs، ويُعدّ
+جاهزًا للإنتاج بدءًا من الإصدار v19.
+اقرأ المزيد عن الـ signal inputs وفوائدها في <a href="guide/components/inputs">الدليل المخصص</a>.</p>
+<p>لدعم الفرق الحالية التي تريد استخدام الـ signal inputs، يوفّر فريق Angular
+migration آليًا يحوّل حقول <a href="api/core/Input"><code>@Input</code></a> إلى الـ API الجديد <a href="api/core/input"><code>input()</code></a>.</p>
+<p>شغّل الـ schematic بالأمر التالي:</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @angular/core:</span><a style="--shiki-light:#032F62;--shiki-dark:#9ECBFF" href="api/core/signal">signal</a><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">-input-migration</span></span></code></pre>
-  </div><p>ويتوفر الترحيل أيضًا بوصفه <a href="https://code.visualstudio.com/docs/typescript/typescript-refactoring#_refactoring" target="_blank">إجراء إعادة هيكلة للشيفرة</a> في VSCode.
+  </div><p>ويتوفر الـ migration أيضًا بوصفه <a href="https://code.visualstudio.com/docs/typescript/typescript-refactoring#_refactoring" target="_blank">إجراء إعادة هيكلة للشيفرة</a> في VSCode.
 ثبّت أحدث إصدار من إضافة VSCode وانقر على حقل <a href="api/core/Input"><code>@Input</code></a>.
 انظر المزيد من التفاصيل في القسم <a href="#vscode-extension">أدناه</a>.</p>
 
   <h2 id="what-does-the-migration-change">
-    <a href="#what-does-the-migration-change" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ما الذي يغيّره الترحيل؟">ما الذي يغيّره الترحيل؟</a>
+    <a href="#what-does-the-migration-change" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ما الذي يغيّره الـ migration؟">ما الذي يغيّره الـ migration؟</a>
   </h2>
   
     <ol class="docs-ordered-list">
-      <li>تُحدَّث أعضاء الصنف المعلَّمة بـ <a href="api/core/Input"><code>@Input()</code></a> إلى ما يقابلها من <a href="api/core/input"><code>input()</code></a> القائمة على الإشارات.</li>
-<li>تُحدَّث المراجع إلى المُدخلات المُرحَّلة لتستدعي الإشارة.
+      <li>تُحدَّث أعضاء الصنف (class) المعلَّمة بـ <a href="api/core/Input"><code>@Input()</code></a> إلى ما يقابلها من <a href="api/core/input"><code>input()</code></a> القائمة على الـ signals.</li>
+<li>تُحدَّث المراجع إلى الـ inputs المُرحَّلة لتستدعي الـ signal.
   <ul class="docs-list">
-    <li>ويشمل ذلك المراجع في القوالب (templates)، أو ربط العنصر المضيف، أو شيفرة TypeScript.</li>
+    <li>ويشمل ذلك المراجع في الـ templates، أو الـ host bindings، أو شيفرة TypeScript.</li>
 
   </ul>
   </li>
@@ -75,27 +75,27 @@
   <h2 id="configuration-options">
     <a href="#configuration-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خيارات الإعداد">خيارات الإعداد</a>
   </h2>
-  <p>يدعم الترحيل بعض الخيارات لضبطه بدقة وفق احتياجاتك الخاصة.</p>
+  <p>يدعم الـ migration بعض الخيارات لضبطه بدقة وفق احتياجاتك الخاصة.</p>
 
   <h3 id="--path">
     <a href="#--path" class="docs-anchor" tabindex="-1" aria-label="رابط إلى --path"><code>--path</code></a>
   </h3>
-  <p>افتراضيًا، يحدّث الترحيل مساحة عمل (workspace) Angular CLI بأكملها.
-ويمكنك باستخدام هذا الخيار حصر الترحيل في مجلد فرعي محدد.</p>
+  <p>افتراضيًا، يحدّث الـ migration الـ workspace في Angular CLI بأكمله.
+ويمكنك باستخدام هذا الخيار حصر الـ migration في مجلد فرعي محدد.</p>
 
   <h3 id="--best-effort-mode">
     <a href="#--best-effort-mode" class="docs-anchor" tabindex="-1" aria-label="رابط إلى --best-effort-mode"><code>--best-effort-mode</code></a>
   </h3>
-  <p>افتراضيًا، يتخطى الترحيل المُدخلات التي لا يمكن ترحيلها بأمان.
+  <p>افتراضيًا، يتخطى الـ migration الـ inputs التي لا يمكن تطبيق الـ migration عليها بأمان.
 إذ يحاول إعادة هيكلة الشيفرة بأكبر قدر ممكن من الأمان.</p>
-<p>وعند تفعيل الخيار <code>--best-effort-mode</code>، يحاول الترحيل بجرأة
-ترحيل أكبر قدر ممكن، حتى لو أدى ذلك إلى تعطّل عملية البناء لديك.</p>
+<p>وعند تفعيل خيار سطر الأوامر <code>--best-effort-mode</code>، يحاول الـ migration بجرأة
+تحويل أكبر قدر ممكن، حتى لو أدى ذلك إلى تعطّل عملية البناء لديك.</p>
 
   <h3 id="--insert-todos">
     <a href="#--insert-todos" class="docs-anchor" tabindex="-1" aria-label="رابط إلى --insert-todos"><code>--insert-todos</code></a>
   </h3>
-  <p>عند تفعيل هذا الخيار، يضيف الترحيل تعليقات TODO إلى المُدخلات التي تعذّر ترحيلها.
-وتتضمن هذه التعليقات سبب تخطي المُدخلات. على سبيل المثال:</p>
+  <p>عند تفعيل هذا الخيار، يضيف الـ migration تعليقات TODO إلى الـ inputs التي تعذّر تطبيق الـ migration عليها.
+وتتضمن هذه التعليقات سبب تخطي الـ inputs. على سبيل المثال:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// TODO: Skipped for migration because:</span></span>
@@ -106,8 +106,8 @@
     <a href="#--analysis-dir" class="docs-anchor" tabindex="-1" aria-label="رابط إلى --analysis-dir"><code>--analysis-dir</code></a>
   </h3>
   <p>في المشاريع الكبيرة، يمكنك استخدام هذا الخيار لتقليل عدد الملفات التي يجري تحليلها.
-افتراضيًا، يحلّل الترحيل مساحة العمل بأكملها، بصرف النظر عن الخيار <code>--path</code>، وذلك
-لتحديث جميع المراجع المتأثرة بترحيل <a href="api/core/Input"><code>@Input()</code></a>.</p>
+افتراضيًا، يحلّل الـ migration الـ workspace بأكمله، بصرف النظر عن الخيار <code>--path</code>، وذلك
+لتحديث جميع المراجع المتأثرة بالـ migration الخاص بـ <a href="api/core/Input"><code>@Input()</code></a>.</p>
 <p>وبهذا الخيار، يمكنك حصر التحليل في مجلد فرعي. لاحظ أن هذا يعني أن أي
 مراجع خارج هذا المجلد تُتخطى دون تنبيه، وقد يؤدي ذلك إلى تعطّل عملية البناء لديك.</p>
 
@@ -117,13 +117,13 @@
   <p>
   <img src="assets/images/migrations/signal-inputs-vscode.png" alt="لقطة شاشة لإضافة VSCode والنقر على حقل `@Input`" class="docs-image" title="لقطة شاشة لإضافة VSCode والنقر على حقل `@Input`.">
   </p>
-<p>يتوفر الترحيل بوصفه <a href="https://code.visualstudio.com/docs/typescript/typescript-refactoring#_refactoring" target="_blank">إجراء إعادة هيكلة للشيفرة</a> في VSCode.</p>
-<p>للاستفادة من الترحيل عبر VSCode، ثبّت أحدث إصدار من إضافة VSCode ثم انقر:</p>
+<p>يتوفر الـ migration بوصفه <a href="https://code.visualstudio.com/docs/typescript/typescript-refactoring#_refactoring" target="_blank">إجراء إعادة هيكلة للشيفرة</a> في VSCode.</p>
+<p>للاستفادة من الـ migration عبر VSCode، ثبّت أحدث إصدار من إضافة VSCode ثم انقر:</p>
 
   <ul class="docs-list">
     <li>على حقل <a href="api/core/Input"><code>@Input</code></a>.</li>
-<li>أو على موجّه/مكوّن</li>
+<li>أو على directive/component</li>
 
   </ul>
   <p>بعد ذلك، انتظر ظهور زر إعادة الهيكلة في VSCode ذي المصباح الأصفر.
-وعبر هذا الزر يمكنك اختيار ترحيل مُدخلات الإشارات.</p>
+وعبر هذا الزر يمكنك اختيار الـ migration الخاص بالـ signal inputs.</p>

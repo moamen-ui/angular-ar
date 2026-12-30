@@ -9,15 +9,15 @@
     </header>
     
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> <code>@boundary</code> في مرحلة <a href="reference/releases#developer-preview">معاينة للمطورين</a>.</p>
+        <p><strong>مهم:</strong> <code>@boundary</code> في مرحلة <a href="reference/releases#developer-preview">معاينة للمطورين (developer preview)</a>.</p>
       </div>
-      <p>تدعم قوالب Angular حدود الأخطاء (error boundaries) لمعالجة أخطاء وقت التشغيل التي تقع أثناء العرض وكشف التغييرات (change detection) معالجةً سلسة.</p>
-<p>تمنع حدود الأخطاء أن يؤدي إخفاق مكوّن (component) واحد إلى انهيار التطبيق بأكمله، وتوفر طريقة لعرض واجهة مستخدم احتياطية للمستخدم.</p>
+      <p>تدعم الـ templates في Angular حدود الأخطاء (error boundaries) لمعالجة أخطاء وقت التشغيل (runtime) التي تقع أثناء العرض والـ change detection معالجةً سلسة.</p>
+<p>تمنع حدود الأخطاء أن يؤدي إخفاق component واحد إلى انهيار التطبيق بأكمله، وتوفر طريقة لعرض واجهة مستخدم احتياطية للمستخدم.</p>
 
   <h2 id="catching-errors-with-boundary-and-error">
     <a href="#catching-errors-with-boundary-and-error" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التقاط الأخطاء باستخدام @boundary و@error">التقاط الأخطاء باستخدام <code>@boundary</code> و<code>@error</code></a>
   </h2>
-  <p>تغلّف كتلة <code>@boundary</code> قسمًا من قالبك. فإذا رمى أي مكوّن أو موجّه (directive) داخل هذا الحد خطأً أثناء التهيئة أو كشف التغييرات، فإن إطار العمل يلتقط الخطأ ويعرض كتلة <code>@error</code> بدلًا من ذلك.</p>
+  <p>تغلّف كتلة <code>@boundary</code> قسمًا من الـ template. فإذا رمى أي component أو directive داخل هذا الحد خطأً أثناء التهيئة أو الـ change detection، فإن إطار العمل (framework) يلتقط الخطأ ويعرض كتلة <code>@error</code> بدلًا من ذلك.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@boundary {</span></span>
@@ -29,7 +29,7 @@
   <h2 id="accessing-the-error-object">
     <a href="#accessing-the-error-object" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الوصول إلى كائن الخطأ">الوصول إلى كائن الخطأ</a>
   </h2>
-  <p>يمكنك الوصول إلى الخطأ الملتقط عبر المتغير الضمني <code>$error</code>:</p>
+  <p>يمكنك الوصول إلى الخطأ الملتقط عبر المتغير (variable) الضمني <code>$error</code>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@boundary {</span></span>
@@ -41,7 +41,7 @@
   <h2 id="resetting-the-boundary">
     <a href="#resetting-the-boundary" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعادة ضبط الحد">إعادة ضبط الحد</a>
   </h2>
-  <p>يمكنك محاولة إعادة عرض محتوى <code>@boundary</code> باستدعاء الدالة الضمنية <code>$reset</code> داخل كتلة <code>@error</code>. وعند استدعائها، تعيد ضبط حالة الحد وتحاول عرض المحتوى الأصلي من جديد.</p>
+  <p>يمكنك محاولة إعادة عرض محتوى <code>@boundary</code> باستدعاء الدالة (function) الضمنية <code>$reset</code> داخل كتلة <code>@error</code>. وعند استدعائها، تعيد ضبط حالة (state) الحد وتحاول عرض المحتوى الأصلي من جديد.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@boundary {</span></span>
@@ -70,7 +70,7 @@
   <h2 id="global-error-handler-integration">
     <a href="#global-error-handler-integration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التكامل مع معالج الأخطاء العام">التكامل مع معالج الأخطاء العام</a>
   </h2>
-  <p>عندما يلتقط أحد الحدود خطأً، يظل بإمكان Angular إخطار <a href="api/core/ErrorHandler"><code>ErrorHandler</code></a> العام. ويمكنك تنفيذ الخطّاف (hook) الاختياري <code>onViewError</code> في <a href="api/core/ErrorHandler"><code>ErrorHandler</code></a> المخصص لديك لتسجيل هذه الأخطاء الملتقطة في خدمة تتبع الأخطاء التي تستخدمها.</p>
+  <p>عندما يلتقط أحد الحدود خطأً، يظل بإمكان Angular إخطار <a href="api/core/ErrorHandler"><code>ErrorHandler</code></a> العام. ويمكنك تنفيذ الـ hook الاختياري <code>onViewError</code> في <a href="api/core/ErrorHandler"><code>ErrorHandler</code></a> المخصص لديك لتسجيل هذه الأخطاء الملتقطة في خدمة تتبع الأخطاء التي تستخدمها.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Injectable">Injectable</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
@@ -91,10 +91,10 @@
       </div>
       
   <h2 id="content-projection">
-    <a href="#content-projection" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إسقاط المحتوى">إسقاط المحتوى</a>
+    <a href="#content-projection" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ content projection">الـ content projection</a>
   </h2>
-  <p>إذا كان مكوّنك يستخدم <a href="guide/components/content-projection">إسقاط المحتوى</a> (content projection)، فإن تغليف <code>&lt;ng-content&gt;</code> داخل <code>@boundary</code> لا يلتقط الأخطاء الصادرة عن المحتوى المُسقَط. فهذا المحتوى ينتمي إلى العرض (view) الذي يصرّح عنه، لا إلى عرض المكوّن المستقبِل.</p>
-<p>فمثلًا، المكوّن المغلِّف ذو القالب التالي لا يلتقط أخطاء المكوّنات المُسقَطة فيه:</p>
+  <p>إذا كان الـ component يستخدم <a href="guide/components/content-projection">الـ content projection</a>، فإن تغليف <code>&lt;ng-content&gt;</code> داخل <code>@boundary</code> لا يلتقط الأخطاء الصادرة عن المحتوى المُسقَط. فهذا المحتوى ينتمي إلى الـ view الذي يصرّح عنه، لا إلى الـ view الخاص بالـ component المستقبِل.</p>
+<p>فمثلًا، الـ wrapper component الذي يحتوي على الـ template التالي لا يلتقط أخطاء الـ components المُسقَطة فيه:</p>
 <div class="docs-code docs-code-avoid">
     <div class="docs-code-header"><span class="docs-code-header-style ">تجنّب</span></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@boundary {</span></span>
@@ -102,7 +102,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@error</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Something went wrong!&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>لالتقاط تلك الأخطاء، غلّف المكوّن المغلِّف ومحتواه المُسقَط داخل <code>@boundary</code> في القالب الأب:</p>
+  </div><p>لالتقاط تلك الأخطاء، غلّف الـ wrapper component ومحتواه المُسقَط داخل <code>@boundary</code> في الـ template الأب (parent):</p>
 <div class="docs-code docs-code-prefer">
     <div class="docs-code-header"><span class="docs-code-header-style ">يُفضَّل</span></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@boundary {</span></span>
@@ -114,6 +114,6 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h2 id="dynamic-views-and-programmatic-error-handling">
-    <a href="#dynamic-views-and-programmatic-error-handling" class="docs-anchor" tabindex="-1" aria-label="رابط إلى العروض الديناميكية ومعالجة الأخطاء برمجيًا">العروض الديناميكية ومعالجة الأخطاء برمجيًا</a>
+    <a href="#dynamic-views-and-programmatic-error-handling" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ views الديناميكية ومعالجة الأخطاء برمجيًا">الـ views الديناميكية ومعالجة الأخطاء برمجيًا</a>
   </h2>
-  <p>لا تقتصر معالجة الأخطاء على صياغة القوالب. فإذا كنت تنشئ مكوّنات أو عروضًا مضمّنة بشكل ديناميكي، يمكنك استخدام الخيار <code>onError</code> لمعالجة الأخطاء. راجع قسم <a href="guide/components/programmatic-rendering#handling-rendering-errors">معالجة أخطاء العرض</a> في دليل العرض البرمجي لمزيد من المعلومات.</p>
+  <p>لا تقتصر معالجة الأخطاء على صياغة (syntax) الـ template. فإذا كنت تنشئ components أو views مضمّنة بشكل ديناميكي، يمكنك استخدام الخيار <code>onError</code> لمعالجة الأخطاء. راجع قسم <a href="guide/components/programmatic-rendering#handling-rendering-errors">معالجة أخطاء العرض</a> في دليل العرض البرمجي لمزيد من المعلومات.</p>

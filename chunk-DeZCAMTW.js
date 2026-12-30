@@ -1,0 +1,2 @@
+import{Jr as Ua,Kn as Ba,Ui as jE,Ur as SU,aa as mv}from"./main-SMIEJPB6.js";SU();var c=(()=>{class t{static ɵfac=function(e){return new(e||t)};static ɵcmp=mv({type:t,selectors:[[`app-about`]],decls:2,vars:0,template:function(e,r){e&1&&(Ba(0,`p`),jE(1,` Angular's animations library makes it easy to define and apply animation effects such as page and list transitions.
+`),Ua())},encapsulation:2})}return t})();export{c as About};

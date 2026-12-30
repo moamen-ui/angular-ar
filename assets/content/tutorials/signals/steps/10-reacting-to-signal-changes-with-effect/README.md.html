@@ -4,13 +4,13 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">الاستجابة لتغيّرات الإشارات باستخدام effect</h1>
+    <h1 tabindex="-1">الاستجابة لتغيّرات الـ signals باستخدام effect</h1>
   </div>
     </header>
-    <p>بعد أن تعلّمت <a href="tutorials/signals/9-query-child-elements-with-signal-queries">الاستعلام عن العناصر الابنة باستخدام استعلامات الإشارات (signals)</a>، لنستكشف كيفية الاستجابة لتغيّرات الإشارات باستخدام التأثيرات (effects). التأثيرات دوال تعمل تلقائيًا عند تغيّر تبعياتها، مما يجعلها مثالية للآثار الجانبية مثل التسجيل أو التعامل مع DOM أو استدعاءات API.</p>
-<p><strong>مهم: ينبغي أن تكون التأثيرات آخر واجهة برمجية تلجأ إليها.</strong> فضّل دائمًا <a href="api/core/computed"><code>computed()</code></a> للقيم المشتقة، و<a href="api/core/linkedSignal"><code>linkedSignal()</code></a> للقيم التي يمكن اشتقاقها وتعيينها يدويًا معًا. وإذا وجدت نفسك تنسخ البيانات من إشارة إلى أخرى باستخدام تأثير، فهذه علامة على أنه ينبغي لك رفع مصدر الحقيقة إلى مستوى أعلى واستخدام <a href="api/core/computed"><code>computed()</code></a> أو <a href="api/core/linkedSignal"><code>linkedSignal()</code></a> بدلًا من ذلك. التأثيرات أنسب ما تكون لمزامنة حالة الإشارات مع واجهات برمجية أمرية غير قائمة على الإشارات.</p>
-<p>في هذا النشاط، ستتعلم كيف تستخدم الدالة <a href="api/core/effect"><code>effect()</code></a> بالشكل المناسب لآثار جانبية مشروعة تستجيب لتغيّرات الإشارات.</p>
-<hr /><p>لديك تطبيق لإدارة المظاهر (themes) مع إشارات جاهزة مسبقًا. ستضيف الآن تأثيرات للاستجابة تلقائيًا لتغيّرات الإشارات.</p>
+    <p>بعد أن تعلّمت <a href="tutorials/signals/9-query-child-elements-with-signal-queries">الاستعلام عن العناصر (element) الابنة (child) باستخدام الـ signal queries</a>، لنستكشف كيفية الاستجابة لتغيّرات الـ signals باستخدام الـ effects. الـ effects دوال (function) تعمل تلقائيًا عند تغيّر الـ dependencies الخاصة بها، مما يجعلها مثالية للـ side effects مثل التسجيل أو التعامل مع الـ DOM أو استدعاءات الـ API.</p>
+<p><strong>مهم: ينبغي أن تكون الـ effects آخر API تلجأ إليه.</strong> فضّل دائمًا <a href="api/core/computed"><code>computed()</code></a> للقيم المشتقة، و<a href="api/core/linkedSignal"><code>linkedSignal()</code></a> للقيم التي يمكن اشتقاقها وتعيينها يدويًا معًا. وإذا وجدت نفسك تنسخ البيانات من signal إلى آخر باستخدام effect، فهذه علامة على أنه ينبغي لك رفع مصدر الحقيقة إلى مستوى أعلى واستخدام <a href="api/core/computed"><code>computed()</code></a> أو <a href="api/core/linkedSignal"><code>linkedSignal()</code></a> بدلًا من ذلك. الـ effects أنسب ما تكون لمزامنة حالة (state) الـ signals مع الـ APIs الأمرية (imperative) غير القائمة على الـ signals.</p>
+<p>في هذا النشاط، ستتعلم كيف تستخدم الدالة <a href="api/core/effect"><code>effect()</code></a> بالشكل المناسب للـ side effects المشروعة التي تستجيب لتغيّرات الـ signals.</p>
+<hr /><p>لديك تطبيق لإدارة المظاهر (themes) مع signals جاهزة مسبقًا. ستضيف الآن effects للاستجابة تلقائيًا لتغيّرات الـ signals.</p>
 
     <ol class="docs-steps">
       
@@ -26,7 +26,7 @@
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Add effect to existing imports</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/computed">computed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/effect">effect</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/ChangeDetectionStrategy">ChangeDetectionStrategy</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
-  </div><p>تنشئ الدالة <a href="api/core/effect"><code>effect</code></a> أثرًا جانبيًا تفاعليًا يعمل تلقائيًا عند تغيّر أي من الإشارات التي يقرؤها.</p>
+  </div><p>تنشئ الدالة <a href="api/core/effect"><code>effect</code></a> side effect تفاعليًا (reactive) يعمل تلقائيًا عند تغيّر أي من الـ signals التي يقرؤها.</p>
 
     </li>
     
@@ -34,10 +34,10 @@
       <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="create-an-effect-for-local-storage">
-    <a href="#create-an-effect-for-local-storage" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنشئ تأثيرًا للتخزين المحلي">أنشئ تأثيرًا للتخزين المحلي</a>
+    <a href="#create-an-effect-for-local-storage" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنشئ effect للتخزين المحلي">أنشئ effect للتخزين المحلي</a>
   </h3>
   
-      <p>أضف تأثيرًا يحفظ المظهر تلقائيًا في التخزين المحلي عند تغيّره.</p>
+      <p>أضف effect يحفظ المظهر تلقائيًا في التخزين المحلي عند تغيّره.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">constructor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
@@ -47,7 +47,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Theme saved to localStorage:'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">theme</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">());</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>يعمل هذا التأثير كلما تغيّرت إشارة المظهر، فيحفظ تفضيل المستخدم تلقائيًا.</p>
+  </div><p>يعمل هذا الـ effect كلما تغيّر الـ signal الخاص بالمظهر، فيحفظ تفضيل المستخدم تلقائيًا.</p>
 
     </li>
     
@@ -55,10 +55,10 @@
       <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="create-an-effect-for-logging-user-activity">
-    <a href="#create-an-effect-for-logging-user-activity" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنشئ تأثيرًا لتسجيل نشاط المستخدم">أنشئ تأثيرًا لتسجيل نشاط المستخدم</a>
+    <a href="#create-an-effect-for-logging-user-activity" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنشئ effect لتسجيل نشاط المستخدم">أنشئ effect لتسجيل نشاط المستخدم</a>
   </h3>
   
-      <p>أضف تأثيرًا يكتب في السجل عند تسجيل دخول المستخدم أو خروجه.</p>
+      <p>أضف effect يكتب في السجل عند تسجيل دخول المستخدم أو خروجه.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">constructor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
@@ -71,7 +71,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">`User ${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">user</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">} is ${</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">status</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">}`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>يبيّن هذا التأثير كيف تستطيع التأثيرات قراءة عدة إشارات والاستجابة للتغيّرات في أي منها.</p>
+  </div><p>يبيّن هذا الـ effect كيف تستطيع الـ effects قراءة عدة signals والاستجابة للتغيّرات في أي منها.</p>
 
     </li>
     
@@ -79,10 +79,10 @@
       <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="create-an-effect-with-cleanup">
-    <a href="#create-an-effect-with-cleanup" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنشئ تأثيرًا مع تنظيف">أنشئ تأثيرًا مع تنظيف</a>
+    <a href="#create-an-effect-with-cleanup" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنشئ effect مع تنظيف">أنشئ effect مع تنظيف</a>
   </h3>
   
-      <p>أضف تأثيرًا يُعدّ مؤقتًا وينظّفه عند تدمير المكوّن.</p>
+      <p>أضف effect يُعدّ مؤقتًا وينظّفه عند تدمير الـ component.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">constructor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
@@ -101,7 +101,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>لا يقرأ هذا التأثير أي إشارات أثناء تشغيله، لأن <code>this.theme()</code> لا تُستدعى إلا لاحقًا داخل دالة رد النداء الخاصة بـ <code>setInterval</code>. فهو يعمل مرة واحدة ولا يعاد تشغيله أبدًا، ولذلك لا يحدث التنظيف إلا عند تدمير المكوّن، على سبيل المثال عند إعادة تحميل المعاينة.</p>
+  </div><p>لا يقرأ هذا الـ effect أي signals أثناء تشغيله، لأن <code>this.theme()</code> لا تُستدعى إلا لاحقًا داخل الـ callback الخاص بـ <code>setInterval</code>. فهو يعمل مرة واحدة ولا يعاد تشغيله أبدًا، ولذلك لا يحدث التنظيف إلا عند تدمير الـ component، على سبيل المثال عند إعادة تحميل المعاينة.</p>
 
     </li>
     
@@ -109,10 +109,10 @@
       <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="test-the-effects">
-    <a href="#test-the-effects" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اختبر التأثيرات">اختبر التأثيرات</a>
+    <a href="#test-the-effects" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اختبر الـ effects">اختبر الـ effects</a>
   </h3>
   
-      <p>افتح وحدة تحكم المتصفح وتفاعل مع التطبيق:</p>
+      <p>افتح وحدة التحكم (console) في المتصفح وتفاعل مع التطبيق:</p>
 
   <ul class="docs-list">
     <li><strong>Toggle Theme</strong> - شاهد عمليات الحفظ في localStorage</li>
@@ -120,26 +120,26 @@
 <li><strong>Watch Timer</strong> - شاهد تسجيل المظهر دوريًا كل 5 ثوانٍ</li>
 
   </ul>
-  <p>تعمل التأثيرات مرة واحدة عند إنشاء المكوّن، ولذلك يظهر بعض هذه السجلات قبل أن تنقر أي شيء. وبعد ذلك تعمل من جديد كلما تغيّرت الإشارات التي تقرؤها.</p>
+  <p>تعمل الـ effects مرة واحدة عند إنشاء الـ component، ولذلك يظهر بعض هذه السجلات قبل أن تنقر أي شيء. وبعد ذلك تعمل من جديد كلما تغيّرت الـ signals التي تقرؤها.</p>
 
     </li>
     
     </ol>
-    <p>ممتاز! لقد تعلّمت الآن كيف تستخدم التأثيرات مع الإشارات. مفاهيم أساسية ينبغي تذكّرها:</p>
+    <p>ممتاز! لقد تعلّمت الآن كيف تستخدم الـ effects مع الـ signals. مفاهيم أساسية ينبغي تذكّرها:</p>
 
   <ul class="docs-list">
-    <li><strong>التأثيرات تفاعلية</strong>: تعمل تلقائيًا عند تغيّر أي إشارة تقرؤها</li>
-<li><strong>للآثار الجانبية فقط</strong>: مثالية للتسجيل والتعامل مع DOM واستدعاءات الواجهات البرمجية والمزامنة مع الواجهات البرمجية الأمرية</li>
-<li><strong>التنظيف</strong>: استخدم دالة رد النداء <code>onCleanup</code> لتنظيف الموارد مثل المؤقتات أو الاشتراكات</li>
-<li><strong>التتبّع التلقائي</strong>: تتتبّع التأثيرات تلقائيًا الإشارات التي تقرؤها ويُعاد تشغيلها عند تغيّر تلك الإشارات</li>
+    <li><strong>الـ effects تفاعلية</strong>: تعمل تلقائيًا عند تغيّر أي signal تقرؤه</li>
+<li><strong>للـ side effects فقط</strong>: مثالية للتسجيل والتعامل مع الـ DOM واستدعاءات الـ API والمزامنة مع الـ APIs الأمرية</li>
+<li><strong>التنظيف</strong>: استخدم الـ callback <code>onCleanup</code> لتنظيف الموارد مثل المؤقتات أو الـ subscriptions</li>
+<li><strong>التتبّع التلقائي</strong>: تتتبّع الـ effects تلقائيًا الـ signals التي تقرؤها ويُعاد تشغيلها عند تغيّر تلك الـ signals</li>
 
   </ul>
-  <p><strong>تذكّر: استخدم التأثيرات باعتدال!</strong> أمثلة هذا الدرس (المزامنة مع localStorage والتسجيل والمؤقتات) استخدامات مناسبة. تجنّب التأثيرات في الحالات الآتية:</p>
+  <p><strong>تذكّر: استخدم الـ effects باعتدال!</strong> أمثلة هذا الدرس (المزامنة مع localStorage والتسجيل والمؤقتات) استخدامات مناسبة. تجنّب الـ effects في الحالات الآتية:</p>
 
   <ul class="docs-list">
-    <li>اشتقاق قيم من إشارات أخرى - استخدم <a href="api/core/computed"><code>computed()</code></a> بدلًا من ذلك</li>
+    <li>اشتقاق قيم من signals أخرى - استخدم <a href="api/core/computed"><code>computed()</code></a> بدلًا من ذلك</li>
 <li>إنشاء حالة مشتقة قابلة للكتابة - استخدم <a href="api/core/linkedSignal"><code>linkedSignal()</code></a> بدلًا من ذلك</li>
-<li>نسخ البيانات بين الإشارات - أعد الهيكلة لاستخدام مصدر حقيقة مشترك</li>
+<li>نسخ البيانات بين الـ signals - أعد الهيكلة لاستخدام مصدر حقيقة مشترك</li>
 
   </ul>
-  <p>التأثيرات قوية، لكن ينبغي أن تكون ملاذك الأخير عندما لا تستطيع <a href="api/core/computed"><code>computed()</code></a> و<a href="api/core/linkedSignal"><code>linkedSignal()</code></a> حل حالة استخدامك.</p>
+  <p>الـ effects قوية، لكن ينبغي أن تكون ملاذك الأخير عندما لا تستطيع <a href="api/core/computed"><code>computed()</code></a> و<a href="api/core/linkedSignal"><code>linkedSignal()</code></a> حل حالة استخدامك.</p>

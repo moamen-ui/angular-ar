@@ -4,12 +4,12 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">يجب استدعاء <code>inject()</code> من سياق حقن</h1>
+    <h1 tabindex="-1">يجب استدعاء <code>inject()</code> من الـ injection context</h1>
   </div>
     </header>
-    <p>يظهر لك هذا الخطأ عندما تحاول استخدام الدالة <a href="api/core/inject"><code>inject</code></a> خارج <a href="guide/di/dependency-injection-context">سياق الحقن (injection context)</a> المسموح. يتوفر سياق الحقن أثناء إنشاء الصنف وتهيئته. كما يتوفر للدوال
+    <p>يظهر لك هذا الخطأ عندما تحاول استخدام الدالة <a href="api/core/inject"><code>inject</code></a> خارج <a href="guide/di/dependency-injection-context">الـ injection context</a> المسموح. يتوفر الـ injection context أثناء إنشاء الصنف (class) وتهيئته. كما يتوفر للدوال (function)
 المستخدمة مع <a href="api/core/runInInjectionContext"><code>runInInjectionContext</code></a>.</p>
-<p>عمليًا، يُسمح باستدعاءات <code>inject()</code> في المُنشئ (constructor)، وفي معامل المُنشئ، وفي مُهيّئ الحقل:</p>
+<p>عمليًا، يُسمح باستدعاءات <code>inject()</code> في الـ constructor، وفي معامل (parameter) الـ constructor، وفي مُهيّئ الحقل:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Service">Service</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()</span></span>
@@ -24,7 +24,7 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.radio </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(Radio);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>ومن المسموح أيضًا استدعاء <a href="api/core/inject"><code>inject</code></a> من دالة المصنع (factory) الخاصة بمزوّد (provider):</p>
+  </div><p>ومن المسموح أيضًا استدعاء <a href="api/core/inject"><code>inject</code></a> من الـ factory الخاص بالـ provider:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">providers</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: [</span></span>
@@ -37,7 +37,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
-  </div><p>ستؤدي استدعاءات الدالة <a href="api/core/inject"><code>inject</code></a> خارج إنشاء الصنف أو خارج <a href="api/core/runInInjectionContext"><code>runInInjectionContext</code></a> إلى خطأ. والأبرز أن استدعاءات <code>inject()</code> غير مسموحة بعد إنشاء نسخة (instance) من الصنف، داخل الدوال (بما فيها خطّافات دورة الحياة):</p>
+  </div><p>ستؤدي استدعاءات الدالة <a href="api/core/inject"><code>inject</code></a> خارج إنشاء الصنف أو خارج <a href="api/core/runInInjectionContext"><code>runInInjectionContext</code></a> إلى خطأ. والأبرز أن استدعاءات <code>inject()</code> غير مسموحة بعد إنشاء نسخة من الصنف، داخل الدوال (بما فيها الـ lifecycle hooks):</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({ </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">...</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> })</span></span>
@@ -52,8 +52,8 @@
   <h2 id="debugging-the-error">
     <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تصحيح الخطأ">تصحيح الخطأ</a>
   </h2>
-  <p>تتبّع مكدس الاستدعاءات للخطأ رجوعًا لتحديد الموضع الذي يوجد فيه الاستدعاء غير المسموح لـ <code>inject()</code>.</p>
-<p>لإصلاح الخطأ، انقل استدعاء <a href="api/core/inject"><code>inject</code></a> إلى موضع مسموح (عادةً مُنشئ صنف أو مُهيّئ حقل).</p>
+  <p>تتبّع الـ stack trace للخطأ رجوعًا لتحديد الموضع الذي يوجد فيه الاستدعاء غير المسموح لـ <code>inject()</code>.</p>
+<p>لإصلاح الخطأ، انقل استدعاء <a href="api/core/inject"><code>inject</code></a> إلى موضع مسموح (عادةً الـ constructor الخاص بصنف (class) أو مُهيّئ حقل).</p>
 
       <div class="docs-alert docs-alert-note">
         <p><strong>ملاحظة:</strong> إذا كنت تعمل في سياق اختبار، فإن <a href="api/core/testing/TestBed#runInInjectionContext"><code>TestBed.runInInjectionContext</code></a> يتيح نجاح <code>inject()</code>.</p>

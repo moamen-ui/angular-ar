@@ -4,29 +4,29 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">عناصر التحكم المخصصة</h1>
+    <h1 tabindex="-1">الـ controls المخصصة</h1>
   </div>
     </header>
     
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> يفترض هذا الدليل أنك على دراية <a href="essentials/signal-forms">بأساسيات نماذج الإشارات</a>.</p>
+        <p><strong>ملاحظة:</strong> يفترض هذا الدليل أنك على دراية <a href="essentials/signal-forms">بأساسيات Signal Forms</a>.</p>
       </div>
-      <p>تغطي عناصر تحكم النماذج (form controls) المدمجة في المتصفح (مثل input وselect وtextarea) الحالات الشائعة، لكن التطبيقات كثيرًا ما تحتاج إلى حقول إدخال متخصصة. فمنتقي التاريخ بواجهة تقويم، أو محرر النصوص المنسقة بشريط أدوات للتنسيق، أو منتقي الوسوم مع الإكمال التلقائي، كلها تتطلب تنفيذًا مخصصًا.</p>
-<p>تعمل نماذج الإشارات (Signal Forms) مع أي مكوّن (component) ينفّذ واجهات محددة. تعرّف <strong>واجهة عنصر التحكم</strong> الخصائص والإشارات (signals) التي تتيح لمكوّنك التواصل مع نظام النماذج. وعندما ينفّذ مكوّنك إحدى هذه الواجهات، يربط الموجّه (directive) <code>[formField]</code> عنصر التحكم تلقائيًا بحالة النموذج والتحقق (validation) وربط البيانات.</p>
+      <p>تغطي الـ form controls المدمجة في المتصفح (مثل input وselect وtextarea) الحالات الشائعة، لكن التطبيقات كثيرًا ما تحتاج إلى حقول إدخال متخصصة. فمنتقي التاريخ بواجهة تقويم، أو محرر النصوص المنسقة بشريط أدوات للتنسيق، أو منتقي الوسوم مع الإكمال التلقائي، كلها تتطلب تنفيذًا مخصصًا.</p>
+<p>يعمل Signal Forms مع أي component ينفّذ واجهات (interface) محددة. تعرّف <strong>واجهة الـ control</strong> الخصائص (property) والـ signals التي تتيح للـ component التواصل مع نظام النماذج. وعندما ينفّذ الـ component إحدى هذه الواجهات، يربط الـ directive <code>[formField]</code> الـ control تلقائيًا بحالة (state) النموذج والتحقق (validation) والـ data binding.</p>
 
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>مفيد:</strong> <a href="guide/forms/signals/migration#custom-controls">يمكن استخدام</a> عناصر التحكم المخصصة لنماذج الإشارات مع نماذج الإشارات والنماذج التفاعلية والنماذج المعتمدة على القالب دون أي شيفرة إضافية للتوافق.</p>
+        <p><strong>مفيد:</strong> <a href="guide/forms/signals/migration#custom-controls">يمكن استخدام</a> الـ controls المخصصة لـ Signal Forms مع Signal Forms والـ reactive forms والـ template-driven forms دون أي شيفرة إضافية للتوافق.</p>
       </div>
       
   <h2 id="creating-a-basic-custom-control">
-    <a href="#creating-a-basic-custom-control" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء عنصر تحكم مخصص أساسي">إنشاء عنصر تحكم مخصص أساسي</a>
+    <a href="#creating-a-basic-custom-control" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء control مخصص أساسي">إنشاء control مخصص أساسي</a>
   </h2>
   <p>لنبدأ بأبسط تنفيذ ثم نضيف الميزات حسب الحاجة.</p>
 
   <h3 id="minimal-input-control">
-    <a href="#minimal-input-control" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أبسط عنصر إدخال">أبسط عنصر إدخال</a>
+    <a href="#minimal-input-control" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أبسط control للإدخال">أبسط control للإدخال</a>
   </h3>
-  <p>لا يحتاج حقل الإدخال المخصص الأساسي إلا إلى تنفيذ الواجهة <a href="api/forms/signals/FormValueControl"><code>FormValueControl</code></a> وتعريف إشارة النموذج (model signal) المطلوبة <code>value</code>.</p>
+  <p>لا يحتاج حقل الإدخال المخصص الأساسي إلا إلى تنفيذ الواجهة <a href="api/forms/signals/FormValueControl"><code>FormValueControl</code></a> وتعريف الـ model signal المطلوب <code>value</code>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/model">model</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -51,13 +51,13 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h3 id="minimal-checkbox-control">
-    <a href="#minimal-checkbox-control" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أبسط مربع اختيار">أبسط مربع اختيار</a>
+    <a href="#minimal-checkbox-control" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أبسط control لمربع الاختيار">أبسط control لمربع الاختيار</a>
   </h3>
-  <p>يحتاج عنصر التحكم الذي على نمط مربع الاختيار إلى أمرين:</p>
+  <p>يحتاج الـ control الذي على نمط مربع الاختيار إلى أمرين:</p>
 
     <ol class="docs-ordered-list">
-      <li>تنفيذ الواجهة <a href="api/forms/signals/FormCheckboxControl"><code>FormCheckboxControl</code></a> ليتعرف عليه الموجّه <a href="api/forms/signals/FormField"><code>FormField</code></a> بوصفه عنصر تحكم في النموذج</li>
-<li>توفير إشارة نموذج باسم <code>checked</code></li>
+      <li>تنفيذ الواجهة <a href="api/forms/signals/FormCheckboxControl"><code>FormCheckboxControl</code></a> ليتعرف عليه الـ directive <a href="api/forms/signals/FormField"><code>FormField</code></a> بوصفه form control</li>
+<li>توفير model signal باسم <code>checked</code></li>
 
     </ol>
     <div class="docs-code">
@@ -83,9 +83,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h3 id="using-your-custom-control">
-    <a href="#using-your-custom-control" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام عنصر التحكم المخصص">استخدام عنصر التحكم المخصص</a>
+    <a href="#using-your-custom-control" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام الـ control المخصص">استخدام الـ control المخصص</a>
   </h3>
-  <p>بعد إنشاء عنصر التحكم، يمكنك استخدامه في أي مكان تستخدم فيه حقل إدخال مدمجًا، وذلك بإضافة الموجّه <a href="api/forms/signals/FormField"><code>FormField</code></a> إليه:</p>
+  <p>بعد إنشاء الـ control، يمكنك استخدامه في أي مكان تستخدم فيه حقل إدخال مدمجًا، وذلك بإضافة الـ directive <a href="api/forms/signals/FormField"><code>FormField</code></a> إليه:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/ChangeDetectionStrategy">ChangeDetectionStrategy</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -124,60 +124,60 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> معامل دالة رد النداء (callback) للمخطط (schema) (وهو <code>schemaPath</code> في هذه الأمثلة) كائن من النوع <a href="api/forms/signals/SchemaPathTree"><code>SchemaPathTree</code></a> يوفر المسارات إلى جميع الحقول في نموذجك. يمكنك تسمية هذا المعامل بأي اسم تريده.</p>
+        <p><strong>ملاحظة:</strong> معامل (parameter) الـ callback الخاص بالـ schema (وهو <code>schemaPath</code> في هذه الأمثلة) كائن (object) من النوع <a href="api/forms/signals/SchemaPathTree"><code>SchemaPathTree</code></a> يوفر المسارات إلى جميع الحقول في نموذجك. يمكنك تسمية هذا المعامل بأي اسم تريده.</p>
       </div>
-      <p>يعمل الموجّه <code>[formField]</code> بالطريقة نفسها تمامًا مع عناصر التحكم المخصصة وحقول الإدخال المدمجة. فنماذج الإشارات تعاملهما معاملة واحدة: يعمل التحقق، وتُحدَّث الحالة، ويعمل ربط البيانات تلقائيًا.</p>
+      <p>يعمل الـ directive <code>[formField]</code> بالطريقة نفسها تمامًا مع الـ controls المخصصة وحقول الإدخال المدمجة. فيعاملهما Signal Forms معاملة واحدة: يعمل التحقق (validation)، وتُحدَّث الحالة (state)، ويعمل الـ data binding تلقائيًا.</p>
 
   <h2 id="understanding-control-interfaces">
-    <a href="#understanding-control-interfaces" class="docs-anchor" tabindex="-1" aria-label="رابط إلى فهم واجهات عناصر التحكم">فهم واجهات عناصر التحكم</a>
+    <a href="#understanding-control-interfaces" class="docs-anchor" tabindex="-1" aria-label="رابط إلى فهم واجهات الـ controls">فهم واجهات الـ controls</a>
   </h2>
-  <p>بعد أن رأيت عناصر التحكم المخصصة وهي تعمل، لنستكشف كيف تتكامل مع نماذج الإشارات.</p>
+  <p>بعد أن رأيت الـ controls المخصصة وهي تعمل، لنستكشف كيف تتكامل مع Signal Forms.</p>
 
   <h3 id="control-interfaces">
-    <a href="#control-interfaces" class="docs-anchor" tabindex="-1" aria-label="رابط إلى واجهات عناصر التحكم">واجهات عناصر التحكم</a>
+    <a href="#control-interfaces" class="docs-anchor" tabindex="-1" aria-label="رابط إلى واجهات الـ controls">واجهات الـ controls</a>
   </h3>
-  <p>ينفّذ المكوّنان <code>BasicInput</code> و<code>BasicToggle</code> اللذان أنشأتهما واجهات محددة لعناصر التحكم تخبر نماذج الإشارات بكيفية التعامل معهما.</p>
+  <p>ينفّذ الـ component <code>BasicInput</code> والـ component <code>BasicToggle</code> اللذان أنشأتهما واجهات (interface) محددة للـ controls تخبر Signal Forms بكيفية التعامل معهما.</p>
 
   <h4 id="formvaluecontrol">
     <a href="#formvaluecontrol" class="docs-anchor" tabindex="-1" aria-label="رابط إلى FormValueControl">FormValueControl</a>
   </h4>
-  <p><a href="api/forms/signals/FormValueControl"><code>FormValueControl</code></a> هي الواجهة الخاصة بمعظم أنواع الإدخال: حقول النص، وحقول الأرقام، ومنتقيات التاريخ، والقوائم المنسدلة، وأي عنصر تحكم يعدّل قيمة واحدة. عندما ينفّذ مكوّنك هذه الواجهة:</p>
+  <p><a href="api/forms/signals/FormValueControl"><code>FormValueControl</code></a> هي الواجهة (interface) الخاصة بمعظم أنواع الإدخال: حقول النص، وحقول الأرقام، ومنتقيات التاريخ، والقوائم المنسدلة، وأي control يعدّل قيمة واحدة. عندما ينفّذ الـ component هذه الواجهة:</p>
 
   <ul class="docs-list">
-    <li><strong>الخاصية المطلوبة</strong>: يجب أن يوفر مكوّنك إشارة نموذج باسم <code>value</code></li>
-<li><strong>ما يفعله الموجّه FormField</strong>: يربط قيمة حقل النموذج بالإشارة <code>value</code> في عنصر التحكم</li>
+    <li><strong>الخاصية المطلوبة (property)</strong>: يجب أن يوفر الـ component model signal باسم <code>value</code></li>
+<li><strong>ما يفعله الـ directive FormField</strong>: يربط قيمة حقل النموذج بالـ signal <code>value</code> في الـ control</li>
 
   </ul>
   
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> يجب ألا تحتوي عناصر التحكم التي تنفّذ <a href="api/forms/signals/FormValueControl"><code>FormValueControl</code></a> على خاصية <code>checked</code></p>
+        <p><strong>مهم:</strong> يجب ألا تحتوي الـ controls التي تنفّذ <a href="api/forms/signals/FormValueControl"><code>FormValueControl</code></a> على خاصية <code>checked</code></p>
       </div>
       
   <h4 id="formcheckboxcontrol">
     <a href="#formcheckboxcontrol" class="docs-anchor" tabindex="-1" aria-label="رابط إلى FormCheckboxControl">FormCheckboxControl</a>
   </h4>
-  <p><a href="api/forms/signals/FormCheckboxControl"><code>FormCheckboxControl</code></a> هي الواجهة الخاصة بعناصر التحكم الشبيهة بمربع الاختيار: أزرار التبديل، والمفاتيح، وأي عنصر تحكم يمثّل حالة منطقية من نوع تشغيل/إيقاف. عندما ينفّذ مكوّنك هذه الواجهة:</p>
+  <p><a href="api/forms/signals/FormCheckboxControl"><code>FormCheckboxControl</code></a> هي الواجهة (interface) الخاصة بالـ controls الشبيهة بمربع الاختيار: أزرار التبديل، والمفاتيح، وأي control يمثّل حالة (state) منطقية من نوع تشغيل/إيقاف. عندما ينفّذ الـ component هذه الواجهة:</p>
 
   <ul class="docs-list">
-    <li><strong>الخاصية المطلوبة</strong>: يجب أن يوفر مكوّنك إشارة نموذج باسم <code>checked</code></li>
-<li><strong>ما يفعله الموجّه FormField</strong>: يربط قيمة حقل النموذج بالإشارة <code>checked</code> في عنصر التحكم</li>
+    <li><strong>الخاصية المطلوبة (property)</strong>: يجب أن يوفر الـ component model signal باسم <code>checked</code></li>
+<li><strong>ما يفعله الـ directive FormField</strong>: يربط قيمة حقل النموذج بالـ signal <code>checked</code> في الـ control</li>
 
   </ul>
   
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> يجب ألا تحتوي عناصر التحكم التي تنفّذ <a href="api/forms/signals/FormCheckboxControl"><code>FormCheckboxControl</code></a> على خاصية <code>value</code></p>
+        <p><strong>مهم:</strong> يجب ألا تحتوي الـ controls التي تنفّذ <a href="api/forms/signals/FormCheckboxControl"><code>FormCheckboxControl</code></a> على خاصية <code>value</code></p>
       </div>
       
   <h3 id="optional-state-properties">
     <a href="#optional-state-properties" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خصائص الحالة الاختيارية">خصائص الحالة الاختيارية</a>
   </h3>
-  <p>تمتد كلتا الواجهتين <a href="api/forms/signals/FormValueControl"><code>FormValueControl</code></a> و<a href="api/forms/signals/FormCheckboxControl"><code>FormCheckboxControl</code></a> من <a href="api/forms/signals/FormUiControl"><code>FormUiControl</code></a>، وهي واجهة أساسية توفر خصائص اختيارية للتكامل مع حالة النموذج.</p>
-<p>جميع الخصائص اختيارية. نفّذ منها ما يحتاج إليه عنصر التحكم فقط.</p>
+  <p>تمتد كلتا الواجهتين <a href="api/forms/signals/FormValueControl"><code>FormValueControl</code></a> و<a href="api/forms/signals/FormCheckboxControl"><code>FormCheckboxControl</code></a> من <a href="api/forms/signals/FormUiControl"><code>FormUiControl</code></a>، وهي واجهة (interface) أساسية توفر خصائص (property) اختيارية للتكامل مع حالة (state) النموذج.</p>
+<p>جميع الخصائص اختيارية. نفّذ منها ما يحتاج إليه الـ control فقط.</p>
 
   <h4 id="interaction-state">
     <a href="#interaction-state" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حالة التفاعل">حالة التفاعل</a>
   </h4>
-  <p>تتبّع تفاعل المستخدمين مع عنصر التحكم:</p>
+  <p>تتبّع تفاعل المستخدمين مع الـ control:</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -205,7 +205,7 @@
   <h4 id="validation-state">
     <a href="#validation-state" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حالة التحقق">حالة التحقق</a>
   </h4>
-  <p>اعرض للمستخدمين ملاحظات التحقق:</p>
+  <p>اعرض للمستخدمين ملاحظات التحقق (validation):</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -271,13 +271,13 @@
   </div>
   
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> <code>disabledReasons</code> مصفوفة من كائنات <a href="api/forms/signals/DisabledReason"><code>DisabledReason</code></a>. لكل كائن خاصية <code>fieldTree</code> (مرجع إلى شجرة الحقول) وخاصية اختيارية <code>message</code>. يمكنك الوصول إلى الرسالة عبر <code>reason.message</code>.</p>
+        <p><strong>ملاحظة:</strong> <code>disabledReasons</code> مصفوفة (array) من كائنات <a href="api/forms/signals/DisabledReason"><code>DisabledReason</code></a>. لكل كائن (object) خاصية <code>fieldTree</code> (مرجع إلى شجرة الحقول) وخاصية (property) اختيارية <code>message</code>. يمكنك الوصول إلى الرسالة عبر <code>reason.message</code>.</p>
       </div>
       
   <h4 id="validation-constraints">
     <a href="#validation-constraints" class="docs-anchor" tabindex="-1" aria-label="رابط إلى قيود التحقق">قيود التحقق</a>
   </h4>
-  <p>استقبل قيم قيود التحقق من النموذج:</p>
+  <p>استقبل قيم قيود التحقق (validation) من النموذج:</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -319,7 +319,7 @@
   </div>
   
   <h4 id="field-metadata">
-    <a href="#field-metadata" class="docs-anchor" tabindex="-1" aria-label="رابط إلى البيانات الوصفية للحقل">البيانات الوصفية للحقل</a>
+    <a href="#field-metadata" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ metadata الخاص بالحقل">الـ metadata الخاص بالحقل</a>
   </h4>
   
   <div class="docs-table docs-scroll-track-transparent">
@@ -340,12 +340,12 @@
       </tbody>
     </table>
   </div>
-  <p>يوضح قسم «<a href="#adding-state-signals">إضافة إشارات الحالة</a>» أدناه كيفية تنفيذ هذه الخصائص في عناصر التحكم.</p>
+  <p>يوضح قسم «<a href="#adding-state-signals">إضافة signals الحالة</a>» أدناه كيفية تنفيذ هذه الخصائص (property) في الـ controls.</p>
 
   <h3 id="how-the-formfield-directive-works">
-    <a href="#how-the-formfield-directive-works" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كيف يعمل الموجّه FormField">كيف يعمل الموجّه FormField</a>
+    <a href="#how-the-formfield-directive-works" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كيف يعمل الـ directive FormField">كيف يعمل الـ directive FormField</a>
   </h3>
-  <p>يكتشف الموجّه <code>[formField]</code> الواجهة التي ينفّذها عنصر التحكم ويربط الإشارات المناسبة تلقائيًا:</p>
+  <p>يكتشف الـ directive <code>[formField]</code> الواجهة (interface) التي ينفّذها الـ control ويربط الـ signals المناسبة تلقائيًا:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/ChangeDetectionStrategy">ChangeDetectionStrategy</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -375,23 +375,23 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-tip">
-        <p><strong>نصيحة:</strong> للاطلاع على شرح كامل لإنشاء نماذج البيانات (form models) وإدارتها، راجع <a href="guide/forms/signals/models">دليل نماذج البيانات</a>.</p>
+        <p><strong>نصيحة:</strong> للاطلاع على شرح كامل لإنشاء الـ form models وإدارتها، راجع <a href="guide/forms/signals/models">دليل الـ form models</a>.</p>
       </div>
-      <p>عندما تربط <code>[formField]=&quot;userForm.username&quot;</code>، فإن الموجّه FormField:</p>
+      <p>عندما تربط <code>[formField]=&quot;userForm.username&quot;</code>، فإن الـ directive FormField:</p>
 
     <ol class="docs-ordered-list">
-      <li>يكتشف أن عنصر التحكم ينفّذ <a href="api/forms/signals/FormValueControl"><code>FormValueControl</code></a></li>
-<li>يصل داخليًا إلى <code>userForm.username().value()</code> ويربطه بإشارة النموذج <code>value</code> في عنصر التحكم</li>
-<li>يربط إشارات حالة النموذج (<a href="api/forms/signals/disabled"><code>disabled()</code></a> و<code>errors()</code> وغيرهما) بإشارات المُدخلات (input signals) الاختيارية في عنصر التحكم</li>
-<li>تحدث التحديثات تلقائيًا بفضل تفاعلية الإشارات</li>
+      <li>يكتشف أن الـ control ينفّذ <a href="api/forms/signals/FormValueControl"><code>FormValueControl</code></a></li>
+<li>يصل داخليًا إلى <code>userForm.username().value()</code> ويربطه بالـ model signal <code>value</code> في الـ control</li>
+<li>يربط الـ signals الخاصة بحالة (state) النموذج (<a href="api/forms/signals/disabled"><code>disabled()</code></a> و<code>errors()</code> وغيرهما) بالـ input signals الاختيارية في الـ control</li>
+<li>تحدث التحديثات تلقائيًا بفضل تفاعلية (reactivity) الـ signals</li>
 
     </ol>
     
   <h2 id="adding-state-signals">
-    <a href="#adding-state-signals" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة إشارات الحالة">إضافة إشارات الحالة</a>
+    <a href="#adding-state-signals" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة signals الحالة">إضافة signals الحالة</a>
   </h2>
-  <p>تعمل عناصر التحكم البسيطة الموضحة أعلاه، لكنها لا تستجيب لحالة النموذج. يمكنك إضافة إشارات مُدخلات اختيارية لتجعل عناصر التحكم تتفاعل مع حالة التعطيل، وتعرض أخطاء التحقق، وتتتبّع تفاعل المستخدم.</p>
-<p>إليك مثالًا شاملًا ينفّذ خصائص الحالة الشائعة:</p>
+  <p>تعمل الـ controls البسيطة الموضحة أعلاه، لكنها لا تستجيب لحالة (state) النموذج. يمكنك إضافة input signals اختيارية لتجعل الـ controls تتفاعل مع حالة التعطيل، وتعرض أخطاء التحقق (validation)، وتتتبّع تفاعل المستخدم.</p>
+<p>إليك مثالًا شاملًا ينفّذ خصائص (property) الحالة الشائعة:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/model">model</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, input, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/output">output</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/ChangeDetectionStrategy">ChangeDetectionStrategy</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -453,7 +453,7 @@
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  invalid</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> input</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">boolean</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">false</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  errors</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> input</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">readonly</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/signals/WithOptionalFieldTree">WithOptionalFieldTree</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/signals/ValidationError">ValidationError</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;[]&gt;([]);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>ونتيجة لذلك، يمكنك استخدام عنصر التحكم مع التحقق وإدارة الحالة:</p>
+  </div><p>ونتيجة لذلك، يمكنك استخدام الـ control مع التحقق وإدارة الحالة:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/ChangeDetectionStrategy">ChangeDetectionStrategy</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -479,12 +479,12 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    email</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(schemaPath.email, {message: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Enter a valid email address'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>عندما يكتب المستخدم بريدًا إلكترونيًا غير صالح، يحدّث الموجّه FormField كلًا من <code>invalid()</code> و<code>errors()</code> تلقائيًا. ويمكن لعنصر التحكم عرض ملاحظات التحقق.</p>
+  </div><p>عندما يكتب المستخدم بريدًا إلكترونيًا غير صالح، يحدّث الـ directive FormField كلًا من <code>invalid()</code> و<code>errors()</code> تلقائيًا. ويمكن للـ control عرض ملاحظات التحقق.</p>
 
   <h3 id="working-with-debounceblur">
     <a href="#working-with-debounceblur" class="docs-anchor" tabindex="-1" aria-label="رابط إلى العمل مع debounce(&#39;blur&#39;)">العمل مع <code>debounce(&#39;blur&#39;)</code></a>
   </h3>
-  <p>تؤخّر القاعدة <a href="api/forms/signals/debounce"><code>debounce(&#39;blur&#39;)</code></a> التحديثات من واجهة المستخدم إلى نموذج البيانات إلى أن يفقد الحقل التركيز، بدلًا من تطبيقها مع كل ضغطة مفتاح. تُبلغ عناصر التحكم المدمجة النموذج بفقدان التركيز تلقائيًا. أما عنصر التحكم المخصص فلا يشارك في ذلك إلا إذا أطلق المُخرج (output) <code>touch</code> استجابةً <a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/blur_event" target="_blank">للحدث <code>blur</code></a> الأصلي:</p>
+  <p>تؤخّر القاعدة <a href="api/forms/signals/debounce"><code>debounce(&#39;blur&#39;)</code></a> التحديثات من واجهة المستخدم إلى الـ form model إلى أن يفقد الحقل التركيز، بدلًا من تطبيقها مع كل ضغطة مفتاح. تُبلغ الـ controls المدمجة النموذج بفقدان التركيز تلقائيًا. أما الـ control المخصص فلا يشارك في ذلك إلا إذا أطلق الـ output <code>touch</code> استجابةً <a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/blur_event" target="_blank">للحدث <code>blur</code></a> الأصلي:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/model">model</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/output">output</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -505,7 +505,7 @@
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  value</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/model">model</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  touch</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/output">output</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">void</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;();</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>ومع وجود المُخرج <code>touch</code>، يتصرف <code>debounce(&#39;blur&#39;)</code> مع عنصر التحكم كما يتصرف تمامًا مع حقول الإدخال المدمجة:</p>
+  </div><p>ومع وجود الـ output <code>touch</code>، يتصرف <code>debounce(&#39;blur&#39;)</code> مع الـ control كما يتصرف تمامًا مع حقول الإدخال المدمجة:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -526,18 +526,18 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> أطلق <code>touch</code> عند <code>blur</code> (أي عندما يغادر التركيز عنصر التحكم)، لا عند <code>focus</code>. إن لم يُطلق عنصر التحكم <code>touch</code>، فلن يُعلَّم الحقل أبدًا بأنه لُمس، ولن يكتب <code>debounce(&#39;blur&#39;)</code> إلى نموذج البيانات القيمةَ التي يرسلها عنصر التحكم.</p>
+        <p><strong>مهم:</strong> أطلق <code>touch</code> عند <code>blur</code> (أي عندما يغادر التركيز الـ control)، لا عند <code>focus</code>. إن لم يُطلق الـ control <code>touch</code>، فلن يُعلَّم الحقل أبدًا بأنه لُمس، ولن يكتب <code>debounce(&#39;blur&#39;)</code> إلى الـ form model القيمةَ التي يرسلها الـ control.</p>
       </div>
       
   <h2 id="value-transformation">
     <a href="#value-transformation" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تحويل القيم">تحويل القيم</a>
   </h2>
-  <p>تعرض عناصر التحكم القيم أحيانًا بصورة تختلف عن طريقة تخزينها في نموذج البيانات: فقد يعرض منتقي التاريخ "January 15, 2024" بينما يخزّن "2024-01-15"، وقد يُظهر حقل إدخال العملة "$1,234.56" بينما يخزّن 1234.56.</p>
-<p>استخدم <a href="api/forms/signals/transformedValue"><code>transformedValue()</code></a> (من <code>@angular/forms/signals</code>) لإبقاء القيمة الخام المعروضة في واجهة المستخدم متزامنة مع قيمة نموذج البيانات. تأخذ هذه الدالة إشارة النموذج <code>value</code> الخاصة بعنصر التحكم إضافة إلى دالتي <code>parse</code> و<code>format</code>، وتُرجع إشارة قابلة للكتابة تحمل القيمة الخام:</p>
+  <p>تعرض الـ controls القيم أحيانًا بصورة تختلف عن طريقة تخزينها في الـ form model: فقد يعرض منتقي التاريخ "January 15, 2024" بينما يخزّن "2024-01-15"، وقد يُظهر حقل إدخال العملة "$1,234.56" بينما يخزّن 1234.56.</p>
+<p>استخدم <a href="api/forms/signals/transformedValue"><code>transformedValue()</code></a> (من <code>@angular/forms/signals</code>) لإبقاء القيمة الخام المعروضة في واجهة المستخدم متزامنة مع قيمة الـ form model. تأخذ هذه الدالة (function) الـ model signal <code>value</code> الخاص بالـ control إضافة إلى دالتي <code>parse</code> و<code>format</code>، وتُرجع signal قابلًا للكتابة يحمل القيمة الخام:</p>
 
   <ul class="docs-list">
-    <li>تحوّل <code>format</code> قيمة نموذج البيانات إلى القيمة الخام التي يعرضها القالب (template).</li>
-<li>وتحوّل <code>parse</code> ما كتبه المستخدم إلى قيمة لنموذج البيانات من جديد، ويمكنها بدلًا من ذلك الإبلاغ عن أخطاء التحليل.</li>
+    <li>تحوّل <code>format</code> قيمة الـ form model إلى القيمة الخام التي يعرضها الـ template.</li>
+<li>وتحوّل <code>parse</code> ما كتبه المستخدم إلى قيمة للـ form model من جديد، ويمكنها بدلًا من ذلك الإبلاغ عن أخطاء التحليل.</li>
 
   </ul>
   <div class="docs-code">
@@ -559,12 +559,12 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    format</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">val</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> number</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> val?.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toString</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">??</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>تؤدي الكتابة في الإشارة المُرجَعة (<code>rawValue.set(...)</code>) إلى تشغيل <code>parse</code> وكتابة النتيجة في <code>value</code>. وكلما تغيّر نموذج البيانات من مكان آخر، بسبب استدعاء <code>reset()</code> أو قاعدة في المخطط أو جزء آخر من التطبيق، تعمل <code>format</code> من جديد وتُحدَّث القيمة الخام لتطابقه.</p>
+  </div><p>تؤدي الكتابة في الـ signal المُرجَع (<code>rawValue.set(...)</code>) إلى تشغيل <code>parse</code> وكتابة النتيجة في <code>value</code>. وكلما تغيّر الـ form model من مكان آخر، بسبب استدعاء <code>reset()</code> أو قاعدة في الـ schema أو جزء آخر من التطبيق، تعمل <code>format</code> من جديد وتُحدَّث القيمة الخام لتطابقه.</p>
 
   <h3 id="reporting-parse-errors">
     <a href="#reporting-parse-errors" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الإبلاغ عن أخطاء التحليل">الإبلاغ عن أخطاء التحليل</a>
   </h3>
-  <p>أحيانًا لا يكون للقيمة الخام تمثيل صالح في نموذج البيانات، كتاريخ مكتوب جزئيًا، أو حروف في حقل رقمي. يعاني <code>NumberInput</code> أعلاه من هذه المشكلة: فناتج <code>Number(&#39;abc&#39;)</code> هو <code>NaN</code>، وتكتبه <code>parse</code> في نموذج البيانات دون اعتراض.</p>
+  <p>أحيانًا لا يكون للقيمة الخام تمثيل صالح في الـ form model، كتاريخ مكتوب جزئيًا، أو حروف في حقل رقمي. يعاني <code>NumberInput</code> أعلاه من هذه المشكلة: فناتج <code>Number(&#39;abc&#39;)</code> هو <code>NaN</code>، وتكتبه <code>parse</code> في الـ form model دون اعتراض.</p>
 <p>أرجِع <code>{error}</code> بدلًا من ذلك:</p>
 <div class="docs-code">
     
@@ -582,8 +582,8 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    format</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">val</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> val?.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toString</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">??</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>أرجِع كلًا من <code>value</code> و<code>error</code> عندما تريد تحديث نموذج البيانات <em>و</em> الإشارة إلى وجود مشكلة.</p>
-<p>عندما يكون عنصر التحكم مربوطًا بواسطة <code>[formField]</code>، يُبلَّغ الحقل تلقائيًا بأخطاء التحليل، فتظهر في الإشارة <code>errors()</code> الخاصة بالحقل إلى جانب أخطاء التحقق:</p>
+  </div><p>أرجِع كلًا من <code>value</code> و<code>error</code> عندما تريد تحديث الـ form model <em>و</em> الإشارة إلى وجود مشكلة.</p>
+<p>عندما يكون الـ control مربوطًا بواسطة <code>[formField]</code>، يُبلَّغ الحقل تلقائيًا بأخطاء التحليل، فتظهر في الـ signal <code>errors()</code> الخاص بالحقل إلى جانب أخطاء التحقق (validation):</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -604,13 +604,13 @@
   </div><p>الحقل الذي فيه أخطاء تحليل يُعد غير صالح، وهذا يمنع الإرسال بالطريقة نفسها التي تمنعه بها قاعدة تحقق فاشلة.</p>
 
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>مفيد:</strong> تستخدم نماذج الإشارات الآلية نفسها مع حقول الإدخال الأصلية. فعندما يتعذر على المتصفح تحليل قيمة ما (مثل تاريخ مكتوب جزئيًا في <code>&lt;input type=&quot;date&quot;&gt;</code>)، يظهر ذلك على الحقل في صورة خطأ <code>parse</code>. راجع <a href="guide/forms/signals/validation#native-html-validation">التحقق الأصلي في HTML</a> لمعرفة التفاصيل.</p>
+        <p><strong>مفيد:</strong> يستخدم Signal Forms الآلية نفسها مع حقول الإدخال الأصلية. فعندما يتعذر على المتصفح تحليل قيمة ما (مثل تاريخ مكتوب جزئيًا في <code>&lt;input type=&quot;date&quot;&gt;</code>)، يظهر ذلك على الحقل في صورة خطأ <code>parse</code>. راجع <a href="guide/forms/signals/validation#native-html-validation">التحقق الأصلي في HTML</a> لمعرفة التفاصيل.</p>
       </div>
       
   <h3 id="resetting">
     <a href="#resetting" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعادة الضبط">إعادة الضبط</a>
   </h3>
-  <p>يؤدي استدعاء <code>reset()</code> على الحقل إلى مسح أي أخطاء تحليل معلّقة وإعادة تنسيق القيمة الخام من نموذج البيانات، فيعود عنصر التحكم الذي تُرك في حالة يتعذر تحليلها إلى قيمة معروضة سليمة:</p>
+  <p>يؤدي استدعاء <code>reset()</code> على الحقل إلى مسح أي أخطاء تحليل معلّقة وإعادة تنسيق القيمة الخام من الـ form model، فيعود الـ control الذي تُرك في حالة (state) يتعذر تحليلها إلى قيمة معروضة سليمة:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">orderForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">amount</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">reset</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span></code></pre>
@@ -618,8 +618,8 @@
   <h2 id="validation-integration">
     <a href="#validation-integration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التكامل مع التحقق">التكامل مع التحقق</a>
   </h2>
-  <p>تعرض عناصر التحكم حالة التحقق لكنها لا تُجري التحقق. فالتحقق يحدث في مخطط النموذج، ويستقبل عنصر التحكم الإشارتين <code>invalid()</code> و<code>errors()</code> من الموجّه FormField ويعرضهما (كما يوضح مثال StatefulInput أعلاه).</p>
-<p>يمرر الموجّه FormField أيضًا قيم قيود التحقق مثل <code>required</code> و<code>min</code> و<code>max</code> و<code>minLength</code> و<code>maxLength</code> و<code>pattern</code>. ويمكن لعنصر التحكم استخدامها لتحسين واجهة المستخدم:</p>
+  <p>تعرض الـ controls حالة (state) التحقق (validation) لكنها لا تُجري التحقق. فالتحقق يحدث في الـ schema الخاص بالنموذج، ويستقبل الـ control من الـ directive FormField الـ signals <code>invalid()</code> و<code>errors()</code> ويعرضها (كما يوضح مثال StatefulInput أعلاه).</p>
+<p>يمرر الـ directive FormField أيضًا قيم قيود التحقق مثل <code>required</code> و<code>min</code> و<code>max</code> و<code>minLength</code> و<code>maxLength</code> و<code>pattern</code>. ويمكن للـ control استخدامها لتحسين واجهة المستخدم:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> NumberInput</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> implements</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/signals/FormValueControl">FormValueControl</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">number</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; {</span></span>
@@ -630,10 +630,10 @@
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  min</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> input</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">number</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> undefined</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">undefined</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  max</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> input</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">number</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> undefined</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">undefined</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>عندما تضيف قاعدتي التحقق <a href="api/forms/signals/min"><code>min()</code></a> و<a href="api/forms/signals/max"><code>max()</code></a> إلى المخطط، يمرر الموجّه FormField هاتين القيمتين إلى عنصر التحكم. استخدمهما لتطبيق سمات HTML5 أو لعرض تلميحات بالقيود في القالب.</p>
+  </div><p>عندما تضيف قاعدتي التحقق <a href="api/forms/signals/min"><code>min()</code></a> و<a href="api/forms/signals/max"><code>max()</code></a> إلى الـ schema، يمرر الـ directive FormField هاتين القيمتين إلى الـ control. استخدمهما لتطبيق سمات (attribute) HTML5 أو لعرض تلميحات بالقيود في الـ template.</p>
 
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> لا تنفّذ منطق التحقق داخل عنصر التحكم. عرّف قواعد التحقق في مخطط النموذج ودع عنصر التحكم يعرض النتائج:</p>
+        <p><strong>مهم:</strong> لا تنفّذ منطق التحقق داخل الـ control. عرّف قواعد التحقق في الـ schema الخاص بالنموذج ودع الـ control يعرض النتائج:</p>
       </div>
       <div class="docs-code docs-code-avoid">
     <div class="docs-code-header"><span class="docs-code-header-style ">تجنّب</span></div>
@@ -652,9 +652,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
   </div>
   <h2 id="making-controls-reusable">
-    <a href="#making-controls-reusable" class="docs-anchor" tabindex="-1" aria-label="رابط إلى جعل عناصر التحكم قابلة لإعادة الاستخدام">جعل عناصر التحكم قابلة لإعادة الاستخدام</a>
+    <a href="#making-controls-reusable" class="docs-anchor" tabindex="-1" aria-label="رابط إلى جعل الـ controls قابلة لإعادة الاستخدام">جعل الـ controls قابلة لإعادة الاستخدام</a>
   </h2>
-  <p>كثيرًا ما يحمل عنصر التحكم المخصص توقعات ضمنية بشأن التحقق. فحقل إدخال البريد الإلكتروني يحتاج إلى القاعدتين <code>required</code> و<code>email</code> في كل نموذج يستخدمه. وبدلًا من الاعتماد على أن يعيد كل مستهلك للعنصر التصريح بهاتين القاعدتين، ضع مخططًا مرافقًا بجانب عنصر التحكم وصدّرهما معًا من الوحدة نفسها:</p>
+  <p>كثيرًا ما يحمل الـ control المخصص توقعات ضمنية بشأن التحقق (validation). فحقل إدخال البريد الإلكتروني يحتاج إلى القاعدتين <code>required</code> و<code>email</code> في كل نموذج يستخدمه. وبدلًا من الاعتماد على أن يعيد كل مستهلك للعنصر التصريح بهاتين القاعدتين، ضع schema مرافقًا بجانب الـ control وصدّرهما معًا من الـ module نفسه:</p>
 <div class="docs-code" header="email-input.ts">
     <div class="docs-code-header"><h3>email-input.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/signals/schema">schema</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, required, email} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -663,7 +663,7 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(path, {message: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Email is required'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  email</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(path, {message: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Enter a valid email address'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>يستورد مستهلك العنصر المخطط المرافق ويركّبه في نموذجه باستخدام <a href="api/forms/signals/apply"><code>apply()</code></a>:</p>
+  </div><p>يستورد مستهلك العنصر الـ schema المرافق ويركّبه في نموذجه باستخدام <a href="api/forms/signals/apply"><code>apply()</code></a>:</p>
 <div class="docs-code" header="registration.ts">
     <div class="docs-code-header"><h3>registration.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {form, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/signals/apply">apply</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -672,31 +672,31 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">registrationForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.registrationModel, (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">path</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/signals/apply">apply</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(path.email, emailFieldSchema);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>تدمج <a href="api/forms/signals/apply"><code>apply()</code></a> قواعد المخطط المرافق في النموذج الأب عند المسار المحدد. ويظل بإمكان مستهلك العنصر إضافة قواعد أخرى إلى الحقل نفسه، لأن <a href="api/forms/signals/apply"><code>apply()</code></a> تتركّب مع القواعد الأخرى ولا تحل محلها. راجع <a href="guide/forms/signals/schemas">دليل المخططات</a> للاطلاع على شرح كامل لكل من <a href="api/forms/signals/schema"><code>schema()</code></a> و<a href="api/forms/signals/apply"><code>apply()</code></a> والتركيب الشرطي باستخدام <a href="api/forms/signals/applyWhen"><code>applyWhen()</code></a>.</p>
+  </div><p>تدمج <a href="api/forms/signals/apply"><code>apply()</code></a> قواعد الـ schema المرافق في النموذج الأب (parent) عند المسار المحدد. ويظل بإمكان مستهلك العنصر إضافة قواعد أخرى إلى الحقل نفسه، لأن <a href="api/forms/signals/apply"><code>apply()</code></a> تتركّب مع القواعد الأخرى ولا تحل محلها. راجع <a href="guide/forms/signals/schemas">دليل المخططات</a> للاطلاع على شرح كامل لكل من <a href="api/forms/signals/schema"><code>schema()</code></a> و<a href="api/forms/signals/apply"><code>apply()</code></a> والتركيب الشرطي باستخدام <a href="api/forms/signals/applyWhen"><code>applyWhen()</code></a>.</p>
 
   <h3 id="design-considerations">
     <a href="#design-considerations" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اعتبارات التصميم">اعتبارات التصميم</a>
   </h3>
-  <p>يجب أن يهيّئ نموذج البيانات لدى مستهلك العنصر كل حقل بقيمة معرَّفة. ففي نماذج الإشارات، تدل <code>undefined</code> على غياب الحقل لا على قيمة فارغة. وبالنسبة إلى عنصر تحكم للبريد الإلكتروني قابل لإعادة الاستخدام، يعني ذلك أن على مستهلكه أن يستخدم <code>&#39;&#39;</code> قيمةً ابتدائية، وألا يترك الخاصية غير معرَّفة. راجع <a href="guide/forms/signals/models">دليل نماذج البيانات</a> لمعرفة تفاصيل اختيار القيم الابتدائية.</p>
-<p>إضافة إلى ذلك، ينبغي ألا تسجّل عناصر التحكم تأثيرات (effects) خاصة بها لإدارة الحالة. فنظام النماذج يدير حالة الحقول عبر تأثيرات داخلية. وهذا يعني أن عنصر التحكم يتلقى تحديثات الحالة عبر إشارات المُدخلات. وإذا احتاج عنصر تحكم إلى تحويل القيم، فاستخدم <a href="api/forms/signals/transformedValue"><code>transformedValue()</code></a> كما هو موضح في قسم «<a href="#value-transformation">تحويل القيم</a>» بدلًا من <a href="api/core/effect"><code>effect()</code></a>.</p>
+  <p>يجب أن يهيّئ الـ form model لدى مستهلك العنصر كل حقل بقيمة معرَّفة. ففي Signal Forms، تدل <code>undefined</code> على غياب الحقل لا على قيمة فارغة. وبالنسبة إلى control للبريد الإلكتروني قابل لإعادة الاستخدام، يعني ذلك أن على مستهلكه أن يستخدم <code>&#39;&#39;</code> قيمةً أولية، وألا يترك الخاصية (property) غير معرَّفة. راجع <a href="guide/forms/signals/models">دليل الـ form models</a> لمعرفة تفاصيل اختيار القيم الأولية.</p>
+<p>إضافة إلى ذلك، ينبغي ألا تسجّل الـ controls effects خاصة بها لإدارة الحالة (state). فنظام النماذج يدير حالة الحقول عبر effects داخلية. وهذا يعني أن الـ control يتلقى تحديثات الحالة عبر الـ input signals. وإذا احتاج الـ control إلى تحويل القيم، فاستخدم <a href="api/forms/signals/transformedValue"><code>transformedValue()</code></a> كما هو موضح في قسم «<a href="#value-transformation">تحويل القيم</a>» بدلًا من <a href="api/core/effect"><code>effect()</code></a>.</p>
 
   <h2 id="next-steps">
     <a href="#next-steps" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الخطوات التالية">الخطوات التالية</a>
   </h2>
-  <p>تناول هذا الدليل بناء عناصر تحكم مخصصة تتكامل مع نماذج الإشارات. وتستكشف أدلة ذات صلة جوانب أخرى من نماذج الإشارات:</p>
+  <p>تناول هذا الدليل بناء controls مخصصة تتكامل مع Signal Forms. وتستكشف أدلة ذات صلة جوانب أخرى من Signal Forms:</p>
 
     <nav class="docs-pill-row">
       
     <a class="docs-pill" href="guide/forms/signals/models">
-      نماذج البيانات
+      الـ form models
     </a>
     
     <a class="docs-pill" href="guide/forms/signals/field-state-management">
-      إدارة حالة الحقول
+      إدارة حالة (state) الحقول
     </a>
     
     <a class="docs-pill" href="guide/forms/signals/validation">
-      التحقق
+      التحقق (validation)
     </a>
     
   <!-- <docs-pill href="guide/forms/signals/arrays" title="Working with Arrays" /> -->

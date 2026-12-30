@@ -4,29 +4,29 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">حدود الأخطاء في التوجيه</h1>
+    <h1 tabindex="-1">حدود الأخطاء في الـ routing</h1>
   </div>
     </header>
     
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> حدود الأخطاء في الموجِّه (Router error boundaries) في مرحلة <a href="reference/releases#developer-preview">المعاينة للمطورين</a>.</p>
+        <p><strong>مهم:</strong> حدود الأخطاء (error boundaries) في الـ router في مرحلة <a href="reference/releases#developer-preview">المعاينة للمطورين</a>.</p>
       </div>
-      <p>عند بناء تطبيقات الويب، قد تحدث أخطاء وقت التشغيل أثناء تهيئة المكوّنات أو تحميل البيانات أو العرض (rendering). يتيح لك موجِّه Angular عزل هذه الإخفاقات ضمن مسارات منفردة باستخدام <strong>حدود الأخطاء</strong> (error boundaries)، مما يمنع مكوّنًا واحدًا متعطلًا من إسقاط هيكل التطبيق بأكمله.</p>
+      <p>عند بناء تطبيقات الويب، قد تحدث أخطاء وقت التشغيل (runtime) أثناء تهيئة الـ components أو تحميل البيانات أو العرض (rendering). يتيح لك الـ router في Angular عزل هذه الإخفاقات ضمن routes منفردة باستخدام <strong>حدود الأخطاء</strong>، مما يمنع component واحد متعطل من إسقاط هيكل التطبيق بأكمله.</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> يتناول هذا الدليل معالجة الأخطاء على مستوى المسار. ولالتقاط الأخطاء داخل أقسام محددة من قالب مكوّن، ارجع إلى <a href="guide/templates/error-boundaries">دليل كتلة <code>@boundary</code> في القوالب</a>.</p>
+        <p><strong>ملاحظة:</strong> يتناول هذا الدليل معالجة الأخطاء على مستوى الـ route. ولالتقاط الأخطاء داخل أقسام محددة من الـ template الخاص بـ component، ارجع إلى <a href="guide/templates/error-boundaries">دليل كتلة <code>@boundary</code> في الـ templates</a>.</p>
       </div>
       
   <h2 id="what-are-router-error-boundaries">
-    <a href="#what-are-router-error-boundaries" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ما حدود الأخطاء في الموجِّه؟">ما حدود الأخطاء في الموجِّه؟</a>
+    <a href="#what-are-router-error-boundaries" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ما حدود الأخطاء في الـ router؟">ما حدود الأخطاء في الـ router؟</a>
   </h2>
-  <p>توفر حدود الأخطاء في الموجِّه معالجة تصريحية للأخطاء على مستوى منفذ المسار (route outlet). فعندما يرمي مكوّن داخل مسار خطأً - مثل فشل مورد من الشبكة، أو مرجع <code>null</code> غير متوقع في قالب، أو خطأ أثناء حقن التبعيات (dependency injection) - يلتقط موجِّه Angular الخطأ ويعرض مكوّنًا بديلًا مخصصًا (<code>errorComponent</code>) مكان العرض المتعطل.</p>
-<p>وتظل المنافذ الشقيقة ومكوّنات التخطيط الأب وترويسات التنقل العامة تفاعلية بالكامل وسليمة.</p>
+  <p>توفر حدود الأخطاء في الـ router معالجة تصريحية (declarative) للأخطاء على مستوى الـ route outlet. فعندما يرمي component داخل route خطأً - مثل فشل مورد من الشبكة، أو مرجع <code>null</code> غير متوقع في template، أو خطأ أثناء الـ dependency injection - يلتقط الـ router في Angular الخطأ ويعرض component بديلًا مخصصًا (<code>errorComponent</code>) مكان الـ view المتعطل.</p>
+<p>وتظل الـ outlets الشقيقة والـ components الأب (parent) الخاصة بالتخطيط وترويسات التنقل العامة تفاعلية بالكامل وسليمة.</p>
 
   <h2 id="configure-an-error-component">
-    <a href="#configure-an-error-component" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعداد مكوّن الخطأ">إعداد مكوّن الخطأ</a>
+    <a href="#configure-an-error-component" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعداد component الخطأ">إعداد component الخطأ</a>
   </h2>
-  <p>لعرض واجهة بديلة مخصصة عند فشل مسار، أضف الخاصية <code>errorComponent</code> إلى تعريف المسار:</p>
+  <p>لعرض واجهة بديلة مخصصة عند فشل route، أضف الخاصية <code>errorComponent</code> إلى تعريف الـ route:</p>
 <div class="docs-code" header="app.routes.ts">
     <div class="docs-code-header"><h3>app.routes.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/router/Routes">Routes</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/router'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -40,26 +40,26 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    errorComponent: ProductErrorFallback,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
-  </div><p>عندما تنتقل إلى <code>/products/123</code>، إذا رمى <code>ProductDetails</code> خطأً أثناء الإنشاء أو العرض، فإن موجِّه Angular ينشئ نسخة (instance) من <code>ProductErrorFallback</code> داخل <code>&lt;router-outlet&gt;</code> بدلًا منه.</p>
+  </div><p>عندما تنتقل إلى <code>/products/123</code>، إذا رمى <code>ProductDetails</code> خطأً أثناء الإنشاء أو العرض، فإن الـ router في Angular ينشئ نسخة من <code>ProductErrorFallback</code> داخل <code>&lt;router-outlet&gt;</code> بدلًا منه.</p>
 
       <div class="docs-alert docs-alert-note">
         <p><strong>ملاحظة:</strong> لا يسري <code>errorComponent</code> إلا بعد تفعيل حدود الأخطاء. انظر <a href="#global-error-boundary-configuration">الإعداد العام لحدود الأخطاء</a>.</p>
       </div>
       
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> بخلاف مكوّنات المسارات التي يمكن تحميلها تحميلًا كسولًا باستخدام <code>loadComponent</code>، يجب أن يكون <code>errorComponent</code> محمَّلًا تحميلًا مباشرًا (eagerly loaded) في إعداد المسار.</p>
+        <p><strong>ملاحظة:</strong> بخلاف الـ components الخاصة بالـ routes التي يمكن تحميلها بأسلوب lazy باستخدام <code>loadComponent</code>، يجب أن يكون <code>errorComponent</code> محمَّلًا بأسلوب eager في إعداد الـ route.</p>
       </div>
       <hr>
 
   <h2 id="create-an-error-fallback-component">
-    <a href="#create-an-error-fallback-component" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء مكوّن بديل للأخطاء">إنشاء مكوّن بديل للأخطاء</a>
+    <a href="#create-an-error-fallback-component" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء component بديل للأخطاء">إنشاء component بديل للأخطاء</a>
   </h2>
-  <p>المكوّن البديل للأخطاء هو مكوّن Angular عادي يمكنه استقبال تفاصيل الخطأ الملتقَط.</p>
+  <p>الـ component البديل للأخطاء هو component Angular عادي يمكنه استقبال تفاصيل الخطأ الملتقَط.</p>
 
   <h3 id="access-error-details-with-an-input">
-    <a href="#access-error-details-with-an-input" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الوصول إلى تفاصيل الخطأ عبر مُدخل">الوصول إلى تفاصيل الخطأ عبر مُدخل</a>
+    <a href="#access-error-details-with-an-input" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الوصول إلى تفاصيل الخطأ عبر input">الوصول إلى تفاصيل الخطأ عبر input</a>
   </h3>
-  <p>يمكنك استقبال كائن الخطأ الملتقَط بالإعلان عن مُدخل (input) باسم <code>error</code>:</p>
+  <p>يمكنك استقبال كائن (object) الخطأ الملتقَط بالتصريح عن input باسم <code>error</code>:</p>
 <div class="docs-code" header="product-error-fallback.ts">
     <div class="docs-code-header"><h3>product-error-fallback.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, input} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -78,17 +78,17 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> إذا تضمنت إعداد المسار معاملات، أو معاملات استعلام، أو بيانات مسار تحمل الاسم <code>error</code>، فإن خطأ وقت التشغيل <code>Error</code> الملتقَط تكون له الأولوية دائمًا على المُدخل <code>error</code> في مكوّن الخطأ.</p>
+        <p><strong>ملاحظة:</strong> إذا تضمن إعداد الـ route الـ route parameters، أو الـ query parameters، أو بيانات route تحمل الاسم <code>error</code>، فإن خطأ وقت التشغيل (runtime) <code>Error</code> الملتقَط تكون له الأولوية دائمًا على الـ input <code>error</code> في component الخطأ.</p>
       </div>
       
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> إذا رمى <code>errorComponent</code> نفسه خطأً أثناء إنشائه أو عرضه، فلن يلتقطه <a href="api/router/RouterOutlet"><code>RouterOutlet</code></a> مرة أخرى. بل سيتصاعد الاستثناء خارج المنفذ إلى <a href="api/core/ErrorHandler"><code>ErrorHandler</code></a> الجذر (أو إلى <a href="guide/templates/error-boundaries">كتلة <code>@boundary</code> في القالب</a> المحيطة) لمنع حلقات الأخطاء اللانهائية.</p>
+        <p><strong>مهم:</strong> إذا رمى <code>errorComponent</code> نفسه خطأً أثناء إنشائه أو عرضه، فلن يلتقطه <a href="api/router/RouterOutlet"><code>RouterOutlet</code></a> مرة أخرى. بل سيتصاعد الاستثناء خارج الـ outlet إلى <a href="api/core/ErrorHandler"><code>ErrorHandler</code></a> الجذر (أو إلى <a href="guide/templates/error-boundaries">كتلة <code>@boundary</code> في الـ template</a> المحيطة) لمنع حلقات الأخطاء اللانهائية.</p>
       </div>
       
   <h2 id="route-parameter-and-data-binding">
-    <a href="#route-parameter-and-data-binding" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ربط معاملات المسار والبيانات">ربط معاملات المسار والبيانات</a>
+    <a href="#route-parameter-and-data-binding" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ binding للـ route parameters والبيانات">الـ binding للـ route parameters والبيانات</a>
   </h2>
-  <p>عند استخدام <a href="api/router/withComponentInputBinding"><code>withComponentInputBinding()</code></a>، يربط موجِّه Angular معاملات المسار والبيانات الثابتة بمُدخلات <code>errorComponent</code> أيضًا. ويتيح لك هذا عرض معلومات سياقية في واجهة الخطأ:</p>
+  <p>عند استخدام <a href="api/router/withComponentInputBinding"><code>withComponentInputBinding()</code></a>، يربط الـ router في Angular الـ route parameters والبيانات الثابتة (static) بالـ inputs في <code>errorComponent</code> أيضًا. ويتيح لك هذا عرض معلومات سياقية في واجهة الخطأ:</p>
 <div class="docs-code" header="product-error-fallback.ts">
     <div class="docs-code-header"><h3>product-error-fallback.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, input} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -110,7 +110,7 @@
   <h2 id="global-error-boundary-configuration">
     <a href="#global-error-boundary-configuration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الإعداد العام لحدود الأخطاء">الإعداد العام لحدود الأخطاء</a>
   </h2>
-  <p>فعّل حدود الأخطاء في الموجِّه لتطبيقك باستخدام الميزة <a href="api/router/withErrorBoundaries"><code>withErrorBoundaries</code></a> في <a href="api/router/provideRouter"><code>provideRouter</code></a>. فبدونها يُتجاهل <code>errorComponent</code> الخاص بالمسار:</p>
+  <p>فعّل حدود الأخطاء في الـ router لتطبيقك باستخدام الميزة <a href="api/router/withErrorBoundaries"><code>withErrorBoundaries</code></a> في <a href="api/router/provideRouter"><code>provideRouter</code></a>. فبدونها يُتجاهل <code>errorComponent</code> الخاص بالـ route:</p>
 <div class="docs-code" header="app.config.ts">
     <div class="docs-code-header"><h3>app.config.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/ApplicationConfig">ApplicationConfig</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -155,12 +155,12 @@
         <tr>
 <td><code>defaultErrorComponent</code></td>
 <td><code>Type&lt;unknown&gt;</code></td>
-<td>المكوّن البديل الافتراضي الذي يُعرض عندما يرمي مسارٌ ليس له <code>errorComponent</code> خاص به خطأً.</td>
+<td>الـ component البديل الافتراضي الذي يُعرض عندما يرمي route ليس له <code>errorComponent</code> خاص به خطأً.</td>
 </tr>
 <tr>
 <td><code>onError</code></td>
 <td><code>(error: Error, details?: ErrorDetails) =&gt; void</code></td>
-<td>دالة رد نداء عامة تُستدعى كلما التقط أحد حدود الأخطاء في الموجِّه خطأً. وهي مثالية لإرسال بيانات القياس إلى خدمات المراقبة.</td>
+<td>callback عام يُستدعى كلما التقط أحد حدود الأخطاء في الـ router خطأً. وهو مثالي لإرسال بيانات القياس إلى خدمات المراقبة.</td>
 </tr>
 
       </tbody>
@@ -169,9 +169,9 @@
   <hr>
 
   <h2 id="redirecting-with-redirectcommand">
-    <a href="#redirecting-with-redirectcommand" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعادة التوجيه باستخدام RedirectCommand">إعادة التوجيه باستخدام <code>RedirectCommand</code></a>
+    <a href="#redirecting-with-redirectcommand" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ redirect باستخدام RedirectCommand">الـ redirect باستخدام <code>RedirectCommand</code></a>
   </h2>
-  <p>عندما يستلزم فشل المصادقة أو حالة ما في البيانات الانتقال إلى صفحة أخرى، يمكن للمكوّنات وموارد المسار أن ترمي <a href="api/router/RedirectCommand"><code>RedirectCommand</code></a>:</p>
+  <p>عندما يستلزم فشل المصادقة أو حالة ما في البيانات الانتقال إلى صفحة أخرى، يمكن للـ components والـ route resources أن ترمي <a href="api/router/RedirectCommand"><code>RedirectCommand</code></a>:</p>
 <div class="docs-code" header="user-profile.ts">
     <div class="docs-code-header"><h3>user-profile.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/resource">resource</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -195,17 +195,17 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    },</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>يخزّن <a href="api/core/resource"><code>resource()</code></a> الخاص بالمكوّن الخطأ الصادر من دالة التحميل (loader)، ويرميه عند قراءة <code>value()</code>، ولذلك لا تحدث إعادة التوجيه إلا إذا قرأ القالب القيمة. أما التحقق من <code>hasValue()</code> أولًا فيمنع إعادة التوجيه، لأنه يُرجع <code>false</code> للمورد الذي فشل.</p>
+  </div><p>يخزّن <a href="api/core/resource"><code>resource()</code></a> الخاص بالـ component الخطأ الصادر من دالة التحميل (loader)، ويرميه عند قراءة <code>value()</code>، ولذلك لا يحدث الـ redirect إلا إذا قرأ الـ template القيمة. أما التحقق من <code>hasValue()</code> أولًا فيمنع الـ redirect، لأنه يُرجع <code>false</code> للـ resource الذي فشل.</p>
 <p>عند رمي <a href="api/router/RedirectCommand"><code>RedirectCommand</code></a>:</p>
 
   <ul class="docs-list">
-    <li>يلتقط <a href="api/router/RouterOutlet"><code>RouterOutlet</code></a> الأمر ويبدأ التنقل إلى وجهة إعادة التوجيه المحددة.</li>
-<li>يُعرض مكوّن الخطأ (إن كان مهيَّأ) أثناء الانتقال.</li>
+    <li>يلتقط <a href="api/router/RouterOutlet"><code>RouterOutlet</code></a> الأمر ويبدأ التنقل إلى وجهة الـ redirect المحددة.</li>
+<li>يُعرض component الخطأ (إن كان مهيَّأ) أثناء الانتقال.</li>
 
   </ul>
   
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> إذا رُمي <a href="api/router/RedirectCommand"><code>RedirectCommand</code></a> ولم يكن هناك <code>errorComponent</code> مهيَّأ، فإن الموجِّه يبدأ التنقل ويبتلع الخطأ عمدًا لمنع <a href="api/core/ErrorHandler"><code>ErrorHandler</code></a> العام من تسجيله على أنه تعطل.</p>
+        <p><strong>ملاحظة:</strong> إذا رُمي <a href="api/router/RedirectCommand"><code>RedirectCommand</code></a> ولم يكن هناك <code>errorComponent</code> مهيَّأ، فإن الـ router يبدأ التنقل ويبتلع الخطأ عمدًا لمنع <a href="api/core/ErrorHandler"><code>ErrorHandler</code></a> العام من تسجيله على أنه تعطل.</p>
       </div>
       
   <h2 id="error-boundary-scope-vs-navigation-errors">
@@ -214,13 +214,13 @@
   <p>من المفيد فهم الفرق بين <strong>أخطاء طبقة العرض</strong> و<strong>أخطاء خط معالجة التنقل</strong>:</p>
 
   <ul class="docs-list">
-    <li><strong>أخطاء طبقة العرض (حدود الأخطاء)</strong>: تحدث داخل الدوال البانية (constructors) الخاصة بالمكوّنات، وحقن التبعيات، وخطّافات دورة الحياة (<code>ngOnInit</code>)، وتعبيرات القالب، بما في ذلك قراءة <code>value()</code> لمورد <a href="api/core/resource"><code>resource()</code></a> فاشل. ويلتقط <a href="api/router/RouterOutlet"><code>RouterOutlet</code></a> هذه الأخطاء ويعرض <code>errorComponent</code>.</li>
-<li><strong>أخطاء خط معالجة التنقل (<a href="api/router/NavigationError"><code>NavigationError</code></a>)</strong>: تحدث قبل تفعيل المسار، مثل فشل حرّاس <code>canActivate</code> / <code>canMatch</code> أو دوال بيانات <code>resolve</code> الخاصة بالمسار. وهي توقف عملية التنقل قبل الوصول إلى المنفذ، ويمكن تخصيصها باستخدام <a href="api/router/withNavigationErrorHandler"><code>withNavigationErrorHandler</code></a>.</li>
+    <li><strong>أخطاء طبقة الـ view (حدود الأخطاء)</strong>: تحدث داخل الـ constructors الخاصة بالـ components، والـ dependency injection، والـ lifecycle hooks (<code>ngOnInit</code>)، وتعبيرات (expression) في الـ template، بما في ذلك قراءة <code>value()</code> لـ <a href="api/core/resource"><code>resource()</code></a> فاشل. ويلتقط <a href="api/router/RouterOutlet"><code>RouterOutlet</code></a> هذه الأخطاء ويعرض <code>errorComponent</code>.</li>
+<li><strong>أخطاء خط معالجة التنقل (<a href="api/router/NavigationError"><code>NavigationError</code></a>)</strong>: تحدث قبل تفعيل الـ route، مثل فشل الـ guards <code>canActivate</code> / <code>canMatch</code> أو دوال (function) بيانات <code>resolve</code> الخاصة بالـ route. وهي توقف عملية التنقل قبل الوصول إلى الـ outlet، ويمكن تخصيصها باستخدام <a href="api/router/withNavigationErrorHandler"><code>withNavigationErrorHandler</code></a>.</li>
 
   </ul>
   
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> عندما يعرض أحد حدود الأخطاء <code>errorComponent</code>، فإن حرّاس <code>canDeactivate</code> المهيأة لذلك المسار تعمل عند الانتقال بعيدًا عنه. ويستقبل الحارس نسخة <code>errorComponent</code> النشطة بوصفها المعامل <code>component</code>. إذا كان حارسك يصل إلى خصائص أو دوال خاصة بمكوّن معين، فتحقق من نوع المكوّن أو تعامل مع نسخة مكوّن الخطأ بأمان.</p>
+        <p><strong>ملاحظة:</strong> عندما يعرض أحد حدود الأخطاء <code>errorComponent</code>، فإن الـ guards <code>canDeactivate</code> المهيأة لذلك الـ route تعمل عند الانتقال بعيدًا عنه. ويستقبل الـ guard نسخة <code>errorComponent</code> النشطة بوصفها المعامل <code>component</code>. إذا كان الـ guard يصل إلى خصائص (property) أو دوال الصنف (method) خاصة بـ component معين، فتحقق من نوع (type) الـ component أو تعامل مع نسخة component الخطأ بأمان.</p>
       </div>
       
   <h2 id="next-steps">
@@ -230,19 +230,19 @@
     <nav class="docs-pill-row">
       
     <a class="docs-pill" href="guide/templates/error-boundaries">
-      حدود الأخطاء في القوالب
+      حدود الأخطاء في الـ templates
     </a>
     
     <a class="docs-pill" href="guide/routing/show-routes-with-outlets">
-      عرض المسارات باستخدام المنافذ
+      عرض الـ routes باستخدام الـ outlets
     </a>
     
     <a class="docs-pill" href="guide/routing/redirecting-routes">
-      إعادة توجيه المسارات
+      عمل redirect للـ routes
     </a>
     
     <a class="docs-pill" href="guide/routing/data-fetching-with-resources">
-      جلب البيانات باستخدام الموارد
+      جلب البيانات باستخدام الـ resources
     </a>
     
 

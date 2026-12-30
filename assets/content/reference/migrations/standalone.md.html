@@ -4,10 +4,10 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">ترحيل مشروع Angular قائم إلى النمط المستقل</h1>
+    <h1 tabindex="-1">الانتقال بمشروع Angular قائم إلى الـ standalone</h1>
   </div>
     </header>
-    <p>توفّر <strong>المكوّنات المستقلة (standalone components)</strong> طريقة مبسّطة لبناء تطبيقات Angular. وتهدف المكوّنات والموجّهات (directives) والأنابيب (pipes) المستقلة إلى تسهيل تجربة الكتابة بتقليل الحاجة إلى <a href="api/core/NgModule"><code>NgModule</code></a>. ويمكن للتطبيقات القائمة تبنّي النمط المستقل الجديد اختياريًا وتدريجيًا دون أي تغييرات غير متوافقة.</p>
+    <p>توفّر <strong>الـ standalone components</strong> طريقة مبسّطة لبناء تطبيقات Angular. وتهدف الـ standalone components والـ directives والـ pipes إلى تسهيل تجربة الكتابة بتقليل الحاجة إلى <a href="api/core/NgModule"><code>NgModule</code></a>. ويمكن للتطبيقات القائمة تبنّي نمط standalone الجديد اختياريًا وتدريجيًا دون أي تغييرات كاسرة (breaking change).</p>
 
     <div class="docs-video-container">
       <a
@@ -15,9 +15,9 @@
         href="https://www.youtube.com/watch?v=x5PZwb4XurU&autoplay=1"
         target="_blank"
         rel="noopener"
-        aria-label="تشغيل الفيديو: بدء استخدام المكوّنات المستقلة"
+        aria-label="تشغيل الفيديو: بدء استخدام الـ standalone components"
         data-video-src="https://www.youtube.com/embed/x5PZwb4XurU"
-        data-video-title="بدء استخدام المكوّنات المستقلة"
+        data-video-title="بدء استخدام الـ standalone components"
       >
         <img class="docs-video-thumbnail" src="https://i.ytimg.com/vi/x5PZwb4XurU/maxresdefault.jpg" alt="" loading="lazy" />
         <span class="docs-video-play-button" aria-hidden="true">
@@ -31,8 +31,8 @@
         </span>
       </a>
     </div>
-    <p>يساعد مخطط التوليد (schematic) هذا على تحويل المكوّنات والموجّهات والأنابيب في المشاريع القائمة إلى مستقلة. ويهدف إلى تحويل أكبر قدر ممكن من الشيفرة تلقائيًا، لكنه قد يتطلب بعض الإصلاحات اليدوية من صاحب المشروع.</p>
-<p>شغّل المخطط بالأمر التالي:</p>
+    <p>يساعد الـ schematic هذا على تحويل الـ components والـ directives والـ pipes في المشاريع القائمة لتصبح standalone. ويهدف إلى تحويل أكبر قدر ممكن من الشيفرة تلقائيًا، لكنه قد يتطلب بعض الإصلاحات اليدوية من صاحب المشروع.</p>
+<p>شغّل الـ schematic بالأمر التالي:</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> generate</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @angular/core:standalone</span></span></code></pre>
@@ -40,7 +40,7 @@
   <h2 id="before-updating">
     <a href="#before-updating" class="docs-anchor" tabindex="-1" aria-label="رابط إلى قبل التحديث">قبل التحديث</a>
   </h2>
-  <p>قبل استخدام المخطط، تأكد من أن المشروع:</p>
+  <p>قبل استخدام الـ schematic، تأكد من أن المشروع:</p>
 
     <ol class="docs-ordered-list">
       <li>يستخدم Angular 15.2.0 أو أحدث.</li>
@@ -50,7 +50,7 @@
     </ol>
     
   <h2 id="schematic-options">
-    <a href="#schematic-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خيارات المخطط">خيارات المخطط</a>
+    <a href="#schematic-options" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خيارات الـ schematic">خيارات الـ schematic</a>
   </h2>
   
   <div class="docs-table docs-scroll-track-transparent">
@@ -65,11 +65,11 @@
       <tbody>
         <tr>
 <td align="left"><code>mode</code></td>
-<td align="left">التحويل المراد تنفيذه. انظر <a href="#migration-modes">أوضاع الترحيل</a> أدناه للاطلاع على تفاصيل الخيارات المتاحة.</td>
+<td align="left">التحويل المراد تنفيذه. انظر <a href="#migration-modes">أوضاع الـ migration</a> أدناه للاطلاع على تفاصيل الخيارات المتاحة.</td>
 </tr>
 <tr>
 <td align="left"><code>path</code></td>
-<td align="left">المسار المراد ترحيله، نسبةً إلى جذر المشروع. يمكنك استخدام هذا الخيار لترحيل أقسام من مشروعك على نحو تدريجي.</td>
+<td align="left">المسار المراد تطبيق الـ migration عليه، نسبةً إلى جذر المشروع. يمكنك استخدام هذا الخيار لتطبيق الـ migration على أقسام من مشروعك على نحو تدريجي.</td>
 </tr>
 
       </tbody>
@@ -77,57 +77,57 @@
   </div>
   
   <h2 id="migrations-steps">
-    <a href="#migrations-steps" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خطوات الترحيل">خطوات الترحيل</a>
+    <a href="#migrations-steps" class="docs-anchor" tabindex="-1" aria-label="رابط إلى خطوات الـ migration">خطوات الـ migration</a>
   </h2>
-  <p>تتكون عملية الترحيل (migration) من ثلاث خطوات. وسيتعين عليك تشغيلها عدة مرات والتحقق يدويًا من أن المشروع يُبنى ويعمل كما هو متوقع.</p>
+  <p>تتكون عملية الـ migration من ثلاث خطوات. وسيتعين عليك تشغيلها عدة مرات والتحقق يدويًا من أن المشروع يُبنى ويعمل كما هو متوقع.</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> مع أن المخطط يستطيع تحديث معظم الشيفرة تلقائيًا، فإن بعض الحالات الخاصة تتطلب تدخّل المطوّر.
-لذا ينبغي أن تخطط لإجراء إصلاحات يدوية بعد كل خطوة من الترحيل. كما أن الشيفرة الجديدة التي يولّدها المخطط قد لا تطابق قواعد تنسيق شيفرتك.</p>
+        <p><strong>ملاحظة:</strong> مع أن الـ schematic يستطيع تحديث معظم الشيفرة تلقائيًا، فإن بعض الحالات الخاصة تتطلب تدخّل المطوّر.
+لذا ينبغي أن تخطط لإجراء إصلاحات يدوية بعد كل خطوة من الـ migration. كما أن الشيفرة الجديدة التي يولّدها الـ schematic قد لا تطابق قواعد تنسيق شيفرتك.</p>
       </div>
-      <p>شغّل الترحيل بالترتيب المذكور أدناه، مع التحقق من أن شيفرتك تُبنى وتعمل بين كل خطوة وأخرى:</p>
+      <p>شغّل الـ migration بالترتيب المذكور أدناه، مع التحقق من أن شيفرتك تُبنى وتعمل بين كل خطوة وأخرى:</p>
 
     <ol class="docs-ordered-list">
       <li>شغّل <code>ng g @angular/core:standalone</code> واختر "Convert all components, directives and pipes to standalone"</li>
 <li>شغّل <code>ng g @angular/core:standalone</code> واختر "Remove unnecessary NgModule classes"</li>
 <li>شغّل <code>ng g @angular/core:standalone</code> واختر "Bootstrap the application using standalone APIs"</li>
-<li>شغّل فحوصات التدقيق والتنسيق، وأصلح أي إخفاقات، ثم أودع النتيجة (commit)</li>
+<li>شغّل فحوصات الـ linting والتنسيق، وأصلح أي إخفاقات، ثم أودع النتيجة (commit)</li>
 
     </ol>
     
   <h2 id="after-the-migration">
-    <a href="#after-the-migration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى بعد الترحيل">بعد الترحيل</a>
+    <a href="#after-the-migration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى بعد الـ migration">بعد الـ migration</a>
   </h2>
-  <p><span class="docs-emoji">تهانينا، لقد حُوّل تطبيقك إلى النمط المستقل 🎉. وهذه بعض خطوات المتابعة الاختيارية التي قد ترغب في تنفيذها الآن:</span></p>
+  <p><span class="docs-emoji">تهانينا، لقد حُوّل تطبيقك إلى standalone 🎉. وهذه بعض خطوات المتابعة الاختيارية التي قد ترغب في تنفيذها الآن:</span></p>
 
   <ul class="docs-list">
-    <li>ابحث عن أي تصريحات <a href="api/core/NgModule"><code>NgModule</code></a> متبقية وأزلها: بما أن <a href="#remove-unnecessary-ngmodules">خطوة "Remove unnecessary NgModules"</a> لا تستطيع إزالة جميع الوحدات تلقائيًا، فقد تضطر إلى إزالة التصريحات المتبقية يدويًا.</li>
-<li>شغّل اختبارات الوحدة في المشروع وأصلح أي إخفاقات.</li>
+    <li>ابحث عن أي تصريحات <a href="api/core/NgModule"><code>NgModule</code></a> متبقية وأزلها: بما أن <a href="#remove-unnecessary-ngmodules">خطوة "Remove unnecessary NgModules"</a> لا تستطيع إزالة جميع الـ modules تلقائيًا، فقد تضطر إلى إزالة التصريحات المتبقية يدويًا.</li>
+<li>شغّل اختبارات الوحدة (unit test) في المشروع وأصلح أي إخفاقات.</li>
 <li>شغّل أي أدوات تنسيق للشيفرة، إذا كان المشروع يستخدم التنسيق التلقائي.</li>
-<li>شغّل أي أدوات تدقيق في مشروعك وأصلح التحذيرات الجديدة. تدعم بعض أدوات التدقيق الخيار <code>--fix</code> الذي قد يعالج بعض تحذيراتك تلقائيًا.</li>
+<li>شغّل أي linters في مشروعك وأصلح التحذيرات الجديدة. تدعم بعض الـ linters خيار سطر الأوامر <code>--fix</code> الذي قد يعالج بعض تحذيراتك تلقائيًا.</li>
 
   </ul>
   
   <h2 id="migration-modes">
-    <a href="#migration-modes" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أوضاع الترحيل">أوضاع الترحيل</a>
+    <a href="#migration-modes" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أوضاع الـ migration">أوضاع الـ migration</a>
   </h2>
-  <p>للترحيل الأوضاع التالية:</p>
+  <p>للـ migration الأوضاع التالية:</p>
 
     <ol class="docs-ordered-list">
-      <li>تحويل التصريحات إلى مستقلة.</li>
+      <li>تحويل التصريحات إلى standalone.</li>
 <li>إزالة NgModules غير الضرورية.</li>
-<li>التبديل إلى واجهة الإقلاع (bootstrapping) المستقلة.
-وينبغي أن تشغّل عمليات الترحيل هذه بالترتيب المذكور.</li>
+<li>التبديل إلى الـ standalone bootstrapping API.
+وينبغي أن تشغّل هذه الـ migrations بالترتيب المذكور.</li>
 
     </ol>
     
   <h3 id="convert-declarations-to-standalone">
-    <a href="#convert-declarations-to-standalone" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تحويل التصريحات إلى مستقلة">تحويل التصريحات إلى مستقلة</a>
+    <a href="#convert-declarations-to-standalone" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تحويل التصريحات إلى standalone">تحويل التصريحات إلى standalone</a>
   </h3>
-  <p>في هذا الوضع، يحوّل الترحيل جميع المكوّنات والموجّهات والأنابيب إلى مستقلة، وذلك بإزالة <code>standalone: false</code> وإضافة التبعيات (dependencies) إلى مصفوفة <code>imports</code> الخاصة بها.</p>
+  <p>في هذا الوضع، يحوّل الـ migration جميع الـ components والـ directives والـ pipes إلى standalone، وذلك بإزالة <code>standalone: false</code> وإضافة الـ dependencies إلى مصفوفة <code>imports</code> الخاصة بها.</p>
 
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>مفيد:</strong> يتجاهل المخطط في هذه الخطوة وحدات NgModules التي تُقلع مكوّنًا، لأنها على الأرجح وحدات جذرية يستخدمها <code>bootstrapModule</code> لا <a href="api/platform-browser/bootstrapApplication"><code>bootstrapApplication</code></a> المتوافق مع النمط المستقل. ويحوّل المخطط هذه التصريحات تلقائيًا ضمن خطوة <a href="#switch-to-standalone-bootstrapping-api">"التبديل إلى واجهة الإقلاع المستقلة"</a>.</p>
+        <p><strong>مفيد:</strong> يتجاهل الـ schematic في هذه الخطوة الـ NgModules التي تعمل bootstrap لـ component، لأنها على الأرجح root modules يستخدمها <code>bootstrapModule</code> لا <a href="api/platform-browser/bootstrapApplication"><code>bootstrapApplication</code></a> المتوافق مع standalone. ويحوّل الـ schematic هذه التصريحات تلقائيًا ضمن خطوة <a href="#switch-to-standalone-bootstrapping-api">"التبديل إلى الـ standalone bootstrapping API"</a>.</p>
       </div>
       <p><strong>قبل:</strong></p>
 <div class="docs-code" header="shared.module.ts">
@@ -170,18 +170,18 @@
   <h3 id="remove-unnecessary-ngmodules">
     <a href="#remove-unnecessary-ngmodules" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إزالة NgModules غير الضرورية">إزالة NgModules غير الضرورية</a>
   </h3>
-  <p>بعد تحويل جميع التصريحات إلى مستقلة، يمكن إزالة كثير من NgModules بأمان. وتحذف هذه الخطوة تصريحات تلك الوحدات وأكبر عدد ممكن من المراجع المقابلة لها. وإذا تعذّر على الترحيل حذف مرجع تلقائيًا، فإنه يترك تعليق TODO التالي لتتمكن من حذف NgModule يدويًا:</p>
+  <p>بعد تحويل جميع التصريحات إلى standalone، يمكن إزالة كثير من NgModules بأمان. وتحذف هذه الخطوة تصريحات تلك الـ modules وأكبر عدد ممكن من المراجع المقابلة لها. وإذا تعذّر على الـ migration حذف مرجع تلقائيًا، فإنه يترك تعليق TODO التالي لتتمكن من حذف NgModule يدويًا:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* TODO(standalone-migration): clean up removed NgModule reference manually */</span></span></code></pre>
-  </div><p>يَعدّ الترحيل الوحدة آمنة للإزالة إذا كانت:</p>
+  </div><p>يَعدّ الـ migration الـ module آمنًا للإزالة إذا كان:</p>
 
   <ul class="docs-list">
-    <li>لا تحتوي على <code>declarations</code>.</li>
-<li>لا تحتوي على <code>providers</code>.</li>
-<li>لا تحتوي على مكوّنات <code>bootstrap</code>.</li>
-<li>لا تحتوي على <code>imports</code> تشير إلى رمز <a href="api/core/ModuleWithProviders"><code>ModuleWithProviders</code></a> أو إلى وحدة لا يمكن إزالتها.</li>
-<li>لا تحتوي على أعضاء صنف. وتُتجاهل الدوال البانية الفارغة.</li>
+    <li>لا يحتوي على <code>declarations</code>.</li>
+<li>لا يحتوي على <code>providers</code>.</li>
+<li>لا يحتوي على components في <code>bootstrap</code>.</li>
+<li>لا يحتوي على <code>imports</code> تشير إلى رمز <a href="api/core/ModuleWithProviders"><code>ModuleWithProviders</code></a> أو إلى module لا يمكن إزالته.</li>
+<li>لا يحتوي على أعضاء صنف (class). وتُتجاهل الـ constructors الفارغة.</li>
 
   </ul>
   <p><strong>قبل:</strong></p>
@@ -198,9 +198,9 @@
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// Does not exist!</span></span></code></pre>
   </div>
   <h3 id="switch-to-standalone-bootstrapping-api">
-    <a href="#switch-to-standalone-bootstrapping-api" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التبديل إلى واجهة الإقلاع المستقلة">التبديل إلى واجهة الإقلاع المستقلة</a>
+    <a href="#switch-to-standalone-bootstrapping-api" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التبديل إلى الـ standalone bootstrapping API">التبديل إلى الـ standalone bootstrapping API</a>
   </h3>
-  <p>تحوّل هذه الخطوة أي استخدامات لـ <code>bootstrapModule</code> إلى <a href="api/platform-browser/bootstrapApplication"><code>bootstrapApplication</code></a> الجديدة القائمة على النمط المستقل. كما تزيل <code>standalone: false</code> من المكوّن الجذر وتحذف NgModule الجذرية. وإذا كانت للوحدة الجذرية أي <code>providers</code> أو <code>imports</code>، يحاول الترحيل نسخ أكبر قدر ممكن من هذا الإعداد إلى استدعاء الإقلاع الجديد.</p>
+  <p>تحوّل هذه الخطوة أي استخدامات لـ <code>bootstrapModule</code> إلى <a href="api/platform-browser/bootstrapApplication"><code>bootstrapApplication</code></a> الجديدة القائمة على standalone. كما تزيل <code>standalone: false</code> من الـ root component وتحذف الـ root NgModule. وإذا كان للـ root module أي <code>providers</code> أو <code>imports</code>، يحاول الـ migration نسخ أكبر قدر ممكن من هذا الإعداد إلى استدعاء الـ bootstrap الجديد.</p>
 <p><strong>قبل:</strong></p>
 <div class="docs-code" header="./app/app.module.ts">
     <div class="docs-code-header"><h3>./app/app.module.ts</h3></div>
@@ -249,23 +249,23 @@
   <h2 id="common-problems">
     <a href="#common-problems" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مشكلات شائعة">مشكلات شائعة</a>
   </h2>
-  <p>من المشكلات الشائعة التي قد تمنع المخطط من العمل على نحو صحيح:</p>
+  <p>من المشكلات الشائعة التي قد تمنع الـ schematic من العمل على نحو صحيح:</p>
 
   <ul class="docs-list">
-    <li>أخطاء الترجمة البرمجية - إذا كان المشروع يحوي أخطاء ترجمة، فلن يتمكن Angular من تحليله وترحيله على نحو صحيح.</li>
-<li>ملفات غير مضمّنة في tsconfig - يحدد المخطط الملفات المراد ترحيلها بتحليل ملفات <code>tsconfig.json</code> في مشروعك. ويستبعد أي ملفات لا يشملها tsconfig.</li>
-<li>شيفرة لا يمكن تحليلها ثابتًا - يستخدم المخطط التحليل الثابت لفهم شيفرتك وتحديد مواضع التغيير. وقد يتخطى الترحيل أي أصناف ذات بيانات وصفية (metadata) لا يمكن تحليلها ثابتًا وقت البناء.</li>
+    <li>أخطاء الترجمة البرمجية - إذا كان المشروع يحوي أخطاء ترجمة، فلن يتمكن Angular من تحليله وتطبيق الـ migration عليه على نحو صحيح.</li>
+<li>ملفات غير مضمّنة في tsconfig - يحدد الـ schematic الملفات المراد تطبيق الـ migration عليها بتحليل ملفات <code>tsconfig.json</code> في مشروعك. ويستبعد أي ملفات لا يشملها tsconfig.</li>
+<li>شيفرة لا يمكن تحليلها ثابتًا (static) - يستخدم الـ schematic التحليل الثابت لفهم شيفرتك وتحديد مواضع التغيير. وقد يتخطى الـ migration أي أصناف (class) ذات metadata لا يمكن تحليلها ثابتًا وقت البناء (build time).</li>
 
   </ul>
   
   <h2 id="limitations">
     <a href="#limitations" class="docs-anchor" tabindex="-1" aria-label="رابط إلى القيود">القيود</a>
   </h2>
-  <p>نظرًا إلى حجم الترحيل وتعقيده، توجد بعض الحالات التي لا يستطيع المخطط التعامل معها:</p>
+  <p>نظرًا إلى حجم الـ migration وتعقيده، توجد بعض الحالات التي لا يستطيع الـ schematic التعامل معها:</p>
 
   <ul class="docs-list">
-    <li>لأن اختبارات الوحدة لا تُترجم مسبقًا (ahead-of-time أو AoT)، فقد لا تكون <code>imports</code> المضافة إلى المكوّنات في اختبارات الوحدة صحيحة تمامًا.</li>
-<li>يعتمد المخطط على الاستدعاءات المباشرة لواجهات Angular البرمجية. ولا يستطيع التعرّف على الأغلفة المخصصة حول واجهات Angular. فمثلًا، إذا عرّفت دالة مخصصة <code>customConfigureTestModule</code> تغلّف <a href="api/core/testing/TestBed#configureTestingModule"><code>TestBed.configureTestingModule</code></a>، فقد لا يُتعرَّف على المكوّنات التي تصرّح عنها.</li>
+    <li>لأن اختبارات الوحدة (unit test) لا تُترجم مسبقًا (ahead-of-time أو AoT)، فقد لا تكون <code>imports</code> المضافة إلى الـ components في اختبارات الوحدة صحيحة تمامًا.</li>
+<li>يعتمد الـ schematic على الاستدعاءات المباشرة للـ APIs في Angular. ولا يستطيع التعرّف على الـ wrappers المخصصة حول الـ APIs في Angular. فمثلًا، إذا عرّفت دالة (function) مخصصة <code>customConfigureTestModule</code> تغلّف <a href="api/core/testing/TestBed#configureTestingModule"><code>TestBed.configureTestingModule</code></a>، فقد لا يُتعرَّف على الـ components التي تصرّح عنها.</li>
 
   </ul>
   

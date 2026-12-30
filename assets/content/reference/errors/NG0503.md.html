@@ -4,11 +4,11 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">إسقاط غير مدعوم لعقد DOM أثناء الترطيب</h1>
+    <h1 tabindex="-1">إسقاط غير مدعوم لعقد DOM أثناء الـ hydration</h1>
   </div>
     </header>
-    <p>يعني هذا الخطأ أنه أثناء عملية التسلسل (serialization) من جهة الخادم، صادف Angular عقدًا أُنشئت خارج سياق Angular (أي باستخدام واجهات DOM البرمجية الأصلية) ووجد أن تلك العقد قُدّمت بوصفها عقدًا قابلة للإسقاط. والأرجح أنها قُدّمت باستخدام واجهتي <a href="api/core/ViewContainerRef#createComponent"><code>ViewContainerRef.createComponent</code></a> أو <a href="api/core/createComponent"><code>createComponent</code></a> البرمجيتين. لا يدعم الترطيب (hydration) في Angular حالة الاستخدام هذه.</p>
-<p>يمكنك العثور على مزيد من المعلومات حول الترطيب في <a href="guide/hydration">هذا الدليل</a>.</p>
+    <p>يعني هذا الخطأ أنه أثناء عملية الـ serialization من جهة الخادم (server)، صادف Angular عقدًا (node) أُنشئت خارج سياق Angular (أي باستخدام الـ APIs الأصلية للـ DOM) ووجد أن تلك العقد قُدّمت بوصفها عقدًا قابلة للإسقاط. والأرجح أنها قُدّمت باستخدام الـ APIs <a href="api/core/ViewContainerRef#createComponent"><code>ViewContainerRef.createComponent</code></a> أو <a href="api/core/createComponent"><code>createComponent</code></a>. لا يدعم الـ hydration في Angular حالة الاستخدام هذه.</p>
+<p>يمكنك العثور على مزيد من المعلومات حول الـ hydration في <a href="guide/hydration">هذا الدليل</a>.</p>
 <p>الأمثلة التالية ستؤدي إلى حدوث الخطأ.</p>
 <div class="docs-code">
     
@@ -42,5 +42,5 @@
   <h2 id="debugging-the-error">
     <a href="#debugging-the-error" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تصحيح الخطأ">تصحيح الخطأ</a>
   </h2>
-  <p>ينبغي أن تحتوي رسالة الخطأ في وحدة تحكم المطوّر على معلومات عن الجزء المحدد من بنية DOM في التطبيق الذي يسبب المشكلة. راجع ذلك الجزء من التطبيق بحثًا عن أخطاء متعلقة بالترطيب، مثل التلاعب المباشر بـ DOM باستخدام الواجهات البرمجية الأصلية.</p>
-<p>يمكنك إضافة السمة <code>ngSkipHydration</code> إلى العقدة المضيفة لمكوّنك (component) بوصفها حلًا بديلًا ممكنًا.</p>
+  <p>ينبغي أن تحتوي رسالة الخطأ في وحدة التحكم (console) الخاصة بالمطوّر على معلومات عن الجزء المحدد من بنية الـ DOM في التطبيق الذي يسبب المشكلة. راجع ذلك الجزء من التطبيق بحثًا عن أخطاء متعلقة بالـ hydration، مثل التلاعب المباشر بالـ DOM باستخدام الـ APIs الأصلية.</p>
+<p>يمكنك إضافة السمة <code>ngSkipHydration</code> إلى العقدة (node) المضيفة للـ component بوصفها حلًا بديلًا ممكنًا.</p>

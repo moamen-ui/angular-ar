@@ -4,19 +4,19 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">دُمِّر الحاقن بالفعل</h1>
+    <h1 tabindex="-1">دُمِّر الـ injector بالفعل</h1>
   </div>
     </header>
-    <p>يحدث هذا الخطأ عندما تحاول الحصول على خدمة (service) من حاقن (injector) سبق تدميره. ويحدث ذلك عادةً عندما تحاول الشيفرة الوصول إلى التبعيات (dependency) بعد تدمير مكوّن (component) أو موجّه (directive) أو وحدة (module).</p>
+    <p>يحدث هذا الخطأ عندما تحاول الحصول على service من injector سبق تدميره. ويحدث ذلك عادةً عندما تحاول الشيفرة الوصول إلى الـ dependencies بعد تدمير component أو directive أو module.</p>
 
   <h2 id="common-scenarios">
     <a href="#common-scenarios" class="docs-anchor" tabindex="-1" aria-label="رابط إلى السيناريوهات الشائعة">السيناريوهات الشائعة</a>
   </h2>
   
   <h3 id="accessing-services-in-callbacks-after-destruction">
-    <a href="#accessing-services-in-callbacks-after-destruction" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الوصول إلى الخدمات في دوال رد النداء بعد التدمير">الوصول إلى الخدمات في دوال رد النداء بعد التدمير</a>
+    <a href="#accessing-services-in-callbacks-after-destruction" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الوصول إلى الـ services في الـ callbacks بعد التدمير">الوصول إلى الـ services في الـ callbacks بعد التدمير</a>
   </h3>
-  <p>عند تدمير مكوّن، يُدمَّر الحاقن الخاص به أيضًا. فإذا حاولت دالة رد نداء (callback) غير متزامنة (asynchronous) الوصول إلى الخدمات لاحقًا، يحدث هذا الخطأ:</p>
+  <p>عند تدمير component، يُدمَّر الـ injector الخاص به أيضًا. فإذا حاول callback غير متزامن (asynchronous) الوصول إلى الـ services لاحقًا، يحدث هذا الخطأ:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
@@ -33,9 +33,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h3 id="accessing-services-after-unsubscribing">
-    <a href="#accessing-services-after-unsubscribing" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الوصول إلى الخدمات بعد إلغاء الاشتراك">الوصول إلى الخدمات بعد إلغاء الاشتراك</a>
+    <a href="#accessing-services-after-unsubscribing" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الوصول إلى الـ services بعد إلغاء الـ subscription">الوصول إلى الـ services بعد إلغاء الـ subscription</a>
   </h3>
-  <p>تحدث مشكلات مشابهة مع الكائنات القابلة للمراقبة (observable) إذا جرى التنظيف بترتيب خاطئ:</p>
+  <p>تحدث مشكلات مشابهة مع الـ observables إذا جرى التنظيف بترتيب خاطئ:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
@@ -55,11 +55,11 @@
   <p>لإصلاح هذا الخطأ:</p>
 
     <ol class="docs-ordered-list">
-      <li><p><strong>تحقق من العمليات غير المتزامنة</strong>: تأكد من إلغاء دوال رد النداء والوعود (promises) والاشتراكات عند تدمير المكوّن. استخدم <a href="api/core/rxjs-interop/takeUntilDestroyed"><code>takeUntilDestroyed()</code></a> أو <a href="api/core/DestroyRef"><code>DestroyRef</code></a> للتنظيف.</p>
+      <li><p><strong>تحقق من العمليات غير المتزامنة (asynchronous)</strong>: تأكد من إلغاء الـ callbacks والـ promises والـ subscriptions عند تدمير الـ component. استخدم <a href="api/core/rxjs-interop/takeUntilDestroyed"><code>takeUntilDestroyed()</code></a> أو <a href="api/core/DestroyRef"><code>DestroyRef</code></a> للتنظيف.</p>
 </li>
-<li><p><strong>احصل على التبعيات مبكرًا</strong>: خزّن المراجع إلى الخدمات في حقول الصنف (class) بدلًا من الوصول إلى الحاقن داخل دوال رد النداء.</p>
+<li><p><strong>احصل على الـ dependencies مبكرًا</strong>: خزّن المراجع إلى الـ services في حقول الصنف (class) بدلًا من الوصول إلى الـ injector داخل الـ callbacks.</p>
 </li>
-<li><p><strong>احترس من حالة التدمير</strong>: في العمليات التي قد تستمر بعد تدمير المكوّن، تحقق من أن المكوّن ما زال نشطًا قبل الوصول إلى الخدمات.</p>
+<li><p><strong>احترس من حالة (state) التدمير</strong>: في العمليات التي قد تستمر بعد تدمير الـ component، تحقق من أن الـ component ما زال نشطًا قبل الوصول إلى الـ services.</p>
 </li>
 
     </ol>
@@ -79,4 +79,4 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>يشير تتبع المكدس (stack trace) إلى المكان الذي جرى فيه الوصول إلى الحاقن المدمَّر. تتبّع المسار إلى الخلف لتحديد العملية غير المتزامنة التي استمرت بعد تدمير مكوّنها.</p>
+  </div><p>يشير الـ stack trace إلى المكان الذي جرى فيه الوصول إلى الـ injector المدمَّر. تتبّع المسار إلى الخلف لتحديد العملية غير المتزامنة التي استمرت بعد تدمير الـ component الخاص بها.</p>

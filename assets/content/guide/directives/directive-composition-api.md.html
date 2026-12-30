@@ -4,17 +4,17 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">واجهة تركيب الموجّهات البرمجية</h1>
+    <h1 tabindex="-1">الـ directive composition API</h1>
   </div>
     </header>
-    <p>تقدم موجّهات (directives) Angular طريقة رائعة لتغليف السلوكيات القابلة لإعادة الاستخدام. يمكن للموجّهات أن تطبق سمات وأصناف CSS ومستمعي أحداث على عنصر.</p>
-<p>تتيح لك <em>واجهة تركيب الموجّهات البرمجية</em> (directive composition API) تطبيق الموجّهات على العنصر المضيف (host element) للمكوّن من <em>داخل</em> صنف TypeScript الخاص بالمكوّن.</p>
+    <p>تقدم الـ directives في Angular طريقة رائعة لتغليف السلوكيات القابلة لإعادة الاستخدام. يمكن للـ directives أن تطبق سمات (attribute) وأصناف CSS (CSS class) ومستمعي أحداث (event listener) على عنصر (element).</p>
+<p>تتيح لك الـ <em>directive composition API</em> تطبيق الـ directives على الـ host element للـ component من <em>داخل</em> صنف TypeScript الخاص بالـ component.</p>
 
   <h2 id="adding-directives-to-a-component">
-    <a href="#adding-directives-to-a-component" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة موجّهات إلى مكوّن">إضافة موجّهات إلى مكوّن</a>
+    <a href="#adding-directives-to-a-component" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة directives إلى component">إضافة directives إلى component</a>
   </h2>
-  <p>تطبّق الموجّهات على مكوّن (component) بإضافة خاصية <code>hostDirectives</code> إلى مزخرِف (decorator) المكوّن. تسمى هذه الموجّهات <em>موجّهات مضيفة</em> (host directives).</p>
-<p>في هذا المثال، يُطبَّق الموجّه <code>MenuBehavior</code> على العنصر المضيف لـ <code>AdminMenu</code>. يعمل هذا بطريقة مشابهة لتطبيق <code>MenuBehavior</code> على العنصر <code>&lt;admin-menu&gt;</code> في قالب (template).</p>
+  <p>تطبّق الـ directives على component بإضافة خاصية <code>hostDirectives</code> إلى الـ decorator الخاص بالـ component. تسمى هذه الـ directives <em>host directives</em>.</p>
+<p>في هذا المثال، يُطبَّق الـ directive <code>MenuBehavior</code> على الـ host element لـ <code>AdminMenu</code>. يعمل هذا بطريقة مشابهة لتطبيق <code>MenuBehavior</code> على العنصر <code>&lt;admin-menu&gt;</code> في الـ template.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -23,21 +23,21 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  hostDirectives: [MenuBehavior],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AdminMenu</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
-  </div><p>عندما يعرض إطار العمل مكوّنًا، يُنشئ Angular أيضًا نسخة (instance) من كل موجّه مضيف. ويُطبَّق ربط العنصر المضيف الخاص بالموجّهات على العنصر المضيف للمكوّن. بشكل افتراضي، لا تُكشف مُدخلات (inputs) الموجّهات المضيفة ومُخرجاتها (outputs) ضمن الواجهة البرمجية العامة للمكوّن. راجع <a href="#including-inputs-and-outputs">تضمين المُدخلات والمُخرجات</a> أدناه للمزيد من المعلومات.</p>
-<p>تخضع الموجّهات المضيفة للقيود التالية:</p>
+  </div><p>عندما يعرض إطار العمل (framework) component، يُنشئ Angular أيضًا نسخة من كل host directive. وتُطبَّق الـ host bindings الخاصة بالـ directives على الـ host element للـ component. بشكل افتراضي، لا تُكشف الـ inputs والـ outputs الخاصة بالـ host directives ضمن الـ API العام للـ component. راجع <a href="#including-inputs-and-outputs">تضمين الـ inputs والـ outputs</a> أدناه للمزيد من المعلومات.</p>
+<p>تخضع الـ host directives للقيود التالية:</p>
 
   <ul class="docs-list">
-    <li><strong>يطبّق Angular الموجّهات المضيفة بشكل ساكن وقت التصريف (compile).</strong> لا يمكنك إضافة
-موجّهات ديناميكيًا وقت التشغيل.</li>
-<li><strong>لا يجوز للموجّهات المستخدمة في <code>hostDirectives</code> أن تحدد <code>standalone: false</code>.</strong></li>
-<li><strong>يتجاهل Angular خاصية <code>selector</code> للموجّهات المطبقة في خاصية <code>hostDirectives</code>.</strong></li>
+    <li><strong>يطبّق Angular الـ host directives بشكل ثابت (static) وقت التصريف (compile time).</strong> لا يمكنك إضافة
+directives ديناميكيًا وقت التشغيل (runtime).</li>
+<li><strong>لا يجوز للـ directives المستخدمة في <code>hostDirectives</code> أن تحدد <code>standalone: false</code>.</strong></li>
+<li><strong>يتجاهل Angular خاصية <code>selector</code> للـ directives المطبقة في خاصية <code>hostDirectives</code>.</strong></li>
 
   </ul>
   
   <h2 id="including-inputs-and-outputs">
-    <a href="#including-inputs-and-outputs" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تضمين المُدخلات والمُخرجات">تضمين المُدخلات والمُخرجات</a>
+    <a href="#including-inputs-and-outputs" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تضمين الـ inputs والـ outputs">تضمين الـ inputs والـ outputs</a>
   </h2>
-  <p>عندما تطبّق <code>hostDirectives</code> على مكوّنك، لا تُضمَّن مُدخلات الموجّهات المضيفة ومُخرجاتها في الواجهة البرمجية لمكوّنك بشكل افتراضي. يمكنك تضمين المُدخلات والمُخرجات صراحةً في الواجهة البرمجية لمكوّنك بتوسيع العنصر المقابل في <code>hostDirectives</code>:</p>
+  <p>عندما تطبّق <code>hostDirectives</code> على الـ component، لا تُضمَّن الـ inputs والـ outputs الخاصة بالـ host directives في الـ API الخاص بالـ component بشكل افتراضي. يمكنك تضمين الـ inputs والـ outputs صراحةً في الـ API الخاص بالـ component بتوسيع العنصر المقابل في <code>hostDirectives</code>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -52,11 +52,11 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AdminMenu</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
-  </div><p>بتحديد المُدخلات والمُخرجات صراحةً، يمكن لمستخدمي المكوّن الذي يحمل <code>hostDirectives</code> ربطها في قالب:</p>
+  </div><p>بتحديد الـ inputs والـ outputs صراحةً، يمكن لمستخدمي الـ component الذي يحمل <code>hostDirectives</code> ربطها في الـ template:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">admin-menu</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> menuId</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"top-menu"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (menuClosed)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"logMenuClosed()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">admin-menu</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>علاوة على ذلك، يمكنك إعطاء أسماء مستعارة (alias) لمُدخلات موجّه مضيف ومُخرجاته لتخصيص الواجهة البرمجية لمكوّنك:</p>
+  </div><p>علاوة على ذلك، يمكنك إعطاء أسماء مستعارة (alias) للـ inputs والـ outputs الخاصة بـ host directive لتخصيص الـ API الخاص بالـ component:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -76,11 +76,11 @@
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">admin-menu</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> id</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"top-menu"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (closed)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"logMenuClosed()"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">admin-menu</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div>
   <h2 id="adding-directives-to-another-directive">
-    <a href="#adding-directives-to-another-directive" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة موجّهات إلى موجّه آخر">إضافة موجّهات إلى موجّه آخر</a>
+    <a href="#adding-directives-to-another-directive" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة directives إلى directive آخر">إضافة directives إلى directive آخر</a>
   </h2>
-  <p>يمكنك أيضًا إضافة <code>hostDirectives</code> إلى موجّهات أخرى، إضافة إلى المكوّنات. يتيح ذلك التجميع المتعدي لعدة سلوكيات.</p>
-<p>يعرّف المثال التالي موجّهين، <a href="api/aria/menu/Menu"><code>Menu</code></a> و<code>Tooltip</code>، ثم يركّب سلوكهما في <code>MenuWithTooltip</code>. وأخيرًا، يطبّق <code>MenuWithTooltip</code> على <code>SpecializedMenuWithTooltip</code>.</p>
-<p>عند استخدام <code>SpecializedMenuWithTooltip</code> في قالب، فإنه يُنشئ نسخًا من كل من <a href="api/aria/menu/Menu"><code>Menu</code></a> و<code>Tooltip</code> و<code>MenuWithTooltip</code>. ويُطبَّق ربط العنصر المضيف لكل من هذه الموجّهات على العنصر المضيف لـ <code>SpecializedMenuWithTooltip</code>.</p>
+  <p>يمكنك أيضًا إضافة <code>hostDirectives</code> إلى directives أخرى، إضافة إلى الـ components. يتيح ذلك التجميع المتعدي لعدة سلوكيات.</p>
+<p>يعرّف المثال التالي اثنين من الـ directives، <a href="api/aria/menu/Menu"><code>Menu</code></a> و<code>Tooltip</code>، ثم يركّب سلوكهما في <code>MenuWithTooltip</code>. وأخيرًا، يطبّق <code>MenuWithTooltip</code> على <code>SpecializedMenuWithTooltip</code>.</p>
+<p>عند استخدام <code>SpecializedMenuWithTooltip</code> في الـ template، فإنه يُنشئ نسخًا من كل من <a href="api/aria/menu/Menu"><code>Menu</code></a> و<code>Tooltip</code> و<code>MenuWithTooltip</code>. وتُطبَّق الـ host bindings الخاصة بكل من هذه الـ directives على الـ host element لـ <code>SpecializedMenuWithTooltip</code>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
@@ -102,14 +102,14 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> SpecializedMenuWithTooltip</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {}</span></span></code></pre>
   </div>
   <h2 id="host-directive-semantics">
-    <a href="#host-directive-semantics" class="docs-anchor" tabindex="-1" aria-label="رابط إلى دلالات الموجّهات المضيفة">دلالات الموجّهات المضيفة</a>
+    <a href="#host-directive-semantics" class="docs-anchor" tabindex="-1" aria-label="رابط إلى دلالات الـ host directives">دلالات الـ host directives</a>
   </h2>
   
   <h3 id="directive-execution-order">
-    <a href="#directive-execution-order" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ترتيب تنفيذ الموجّهات">ترتيب تنفيذ الموجّهات</a>
+    <a href="#directive-execution-order" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ترتيب تنفيذ الـ directives">ترتيب تنفيذ الـ directives</a>
   </h3>
-  <p>تمر الموجّهات المضيفة بدورة الحياة نفسها التي تمر بها المكوّنات والموجّهات المستخدمة مباشرة في قالب. لكن الموجّهات المضيفة تنفّذ دائمًا دالة البناء (constructor) وخطّافات دورة الحياة والربط الخاصة بها <em>قبل</em> المكوّن أو الموجّه الذي طُبِّقت عليه.</p>
-<p>يبيّن المثال التالي استخدامًا بسيطًا لموجّه مضيف:</p>
+  <p>تمر الـ host directives بدورة الحياة (lifecycle) نفسها التي تمر بها الـ components والـ directives المستخدمة مباشرة في الـ template. لكن الـ host directives تنفّذ دائمًا الـ constructor والـ lifecycle hooks والـ bindings الخاصة بها <em>قبل</em> الـ component أو الـ directive الذي طُبِّقت عليه.</p>
+<p>يبيّن المثال التالي استخدامًا بسيطًا لـ host directive:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -123,14 +123,14 @@
     <ol class="docs-ordered-list">
       <li>إنشاء نسخة من <code>MenuBehavior</code></li>
 <li>إنشاء نسخة من <code>AdminMenu</code></li>
-<li>يستقبل <code>MenuBehavior</code> المُدخلات (<code>ngOnInit</code>)</li>
-<li>يستقبل <code>AdminMenu</code> المُدخلات (<code>ngOnInit</code>)</li>
-<li>يطبّق <code>MenuBehavior</code> ربط العنصر المضيف</li>
-<li>يطبّق <code>AdminMenu</code> ربط العنصر المضيف</li>
+<li>يستقبل <code>MenuBehavior</code> الـ inputs (<code>ngOnInit</code>)</li>
+<li>يستقبل <code>AdminMenu</code> الـ inputs (<code>ngOnInit</code>)</li>
+<li>يطبّق <code>MenuBehavior</code> الـ host bindings</li>
+<li>يطبّق <code>AdminMenu</code> الـ host bindings</li>
 
     </ol>
-    <p>يعني ترتيب العمليات هذا أن المكوّنات التي لديها <code>hostDirectives</code> يمكنها تجاوز أي ربط للعنصر المضيف يحدده موجّه مضيف.</p>
-<p>يمتد ترتيب العمليات هذا إلى سلاسل الموجّهات المضيفة المتداخلة، كما يبيّن المثال التالي.</p>
+    <p>يعني ترتيب العمليات هذا أن الـ components التي لديها <code>hostDirectives</code> يمكنها تجاوز أي host binding يحدده host directive.</p>
+<p>يمتد ترتيب العمليات هذا إلى سلاسل الـ host directives المتداخلة (nested)، كما يبيّن المثال التالي.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">...</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
@@ -151,32 +151,32 @@
       <li>إنشاء نسخة من <code>Tooltip</code></li>
 <li>إنشاء نسخة من <code>CustomTooltip</code></li>
 <li>إنشاء نسخة من <code>EvenMoreCustomTooltip</code></li>
-<li>يستقبل <code>Tooltip</code> المُدخلات (<code>ngOnInit</code>)</li>
-<li>يستقبل <code>CustomTooltip</code> المُدخلات (<code>ngOnInit</code>)</li>
-<li>يستقبل <code>EvenMoreCustomTooltip</code> المُدخلات (<code>ngOnInit</code>)</li>
-<li>يطبّق <code>Tooltip</code> ربط العنصر المضيف</li>
-<li>يطبّق <code>CustomTooltip</code> ربط العنصر المضيف</li>
-<li>يطبّق <code>EvenMoreCustomTooltip</code> ربط العنصر المضيف</li>
+<li>يستقبل <code>Tooltip</code> الـ inputs (<code>ngOnInit</code>)</li>
+<li>يستقبل <code>CustomTooltip</code> الـ inputs (<code>ngOnInit</code>)</li>
+<li>يستقبل <code>EvenMoreCustomTooltip</code> الـ inputs (<code>ngOnInit</code>)</li>
+<li>يطبّق <code>Tooltip</code> الـ host bindings</li>
+<li>يطبّق <code>CustomTooltip</code> الـ host bindings</li>
+<li>يطبّق <code>EvenMoreCustomTooltip</code> الـ host bindings</li>
 
     </ol>
     
   <h3 id="dependency-injection">
-    <a href="#dependency-injection" class="docs-anchor" tabindex="-1" aria-label="رابط إلى حقن التبعيات">حقن التبعيات</a>
+    <a href="#dependency-injection" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ dependency injection">الـ dependency injection</a>
   </h3>
-  <p>يمكن لمكوّن أو موجّه يحدد <code>hostDirectives</code> أن يحقن نسخ تلك الموجّهات المضيفة، والعكس صحيح.</p>
-<p>عند تطبيق موجّهات مضيفة على مكوّن، يمكن لكل من المكوّن والموجّهات المضيفة تعريف مزوّدات (providers).</p>
-<p>إذا كان كلٌّ من المكوّن أو الموجّه الذي لديه <code>hostDirectives</code> وتلك الموجّهات المضيفة يوفّر رمز الحقن (injection token) نفسه، فإن المزوّدات التي يعرّفها الصنف الذي لديه <code>hostDirectives</code> تكون لها الأولوية على المزوّدات التي تعرّفها الموجّهات المضيفة.</p>
+  <p>يمكن للـ component أو الـ directive الذي يحدد <code>hostDirectives</code> أن يحقن نسخ تلك الـ host directives، والعكس صحيح.</p>
+<p>عند تطبيق host directives على component، يمكن لكل من الـ component والـ host directives تعريف providers.</p>
+<p>إذا كان كلٌّ من الـ component أو الـ directive الذي لديه <code>hostDirectives</code> وتلك الـ host directives يوفّر injection token نفسه، فإن الـ providers التي يعرّفها الصنف (class) الذي لديه <code>hostDirectives</code> تكون لها الأولوية على الـ providers التي تعرّفها الـ host directives.</p>
 
   <h3 id="host-directive-de-duplication">
-    <a href="#host-directive-de-duplication" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إزالة تكرار الموجّهات المضيفة">إزالة تكرار الموجّهات المضيفة</a>
+    <a href="#host-directive-de-duplication" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إزالة تكرار الـ host directives">إزالة تكرار الـ host directives</a>
   </h3>
-  <p>عندما يظهر الموجّه نفسه أكثر من مرة في شجرة الموجّهات المضيفة المحلولة، تُزال النسخ المكررة تلقائيًا بدلًا من رمي خطأ. تُستخدم قاعدتان حتميتان لتقرير أي مطابقة تبقى.</p>
+  <p>عندما يظهر الـ directive نفسه أكثر من مرة في شجرة (tree) الـ host directives المحلولة، تُزال النسخ المكررة تلقائيًا بدلًا من رمي خطأ. تُستخدم قاعدتان حتميتان لتقرير أي مطابقة تبقى.</p>
 
   <h4 id="template-match-takes-precedence">
-    <a href="#template-match-takes-precedence" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مطابقة القالب لها الأولوية">مطابقة القالب لها الأولوية</a>
+    <a href="#template-match-takes-precedence" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مطابقة الـ template لها الأولوية">مطابقة الـ template لها الأولوية</a>
   </h4>
-  <p>إذا طابق موجّه عنصرًا مرة عبر <strong>محدِّد قالب</strong> (template selector) وظهر أيضًا بوصفه <strong>موجّهًا مضيفًا</strong>، فإن Angular يُبقي مطابقة القالب فقط ويتخلص من جميع مطابقات الموجّه المضيف.</p>
-<p>النموذج الذهني هو أن مطابقة الموجّه المضيف تمثل <code>Partial&lt;YourDirective&gt;</code>، أي تطبيقًا جزئيًا تُكشف فيه فقط المُدخلات والمُخرجات المدرجة صراحةً في <code>hostDirectives</code>، بينما تمثل مطابقة القالب الموجّه الكامل بواجهته البرمجية العامة الكاملة.</p>
+  <p>إذا طابق directive عنصرًا (element) مرة عبر <strong>الـ template selector</strong> وظهر أيضًا بوصفه <strong>host directive</strong>، فإن Angular يُبقي مطابقة الـ template فقط ويتخلص من جميع مطابقات الـ host directive.</p>
+<p>النموذج الذهني هو أن مطابقة الـ host directive تمثل <code>Partial&lt;YourDirective&gt;</code>، أي تطبيقًا جزئيًا تُكشف فيه فقط الـ inputs والـ outputs المدرجة صراحةً في <code>hostDirectives</code>، بينما تمثل مطابقة الـ template الـ directive الكامل بالـ API العام الكامل الخاص به.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({selector: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'[hoverable]'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span></span>
@@ -194,10 +194,10 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> hoverable</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">app-button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div>
   <h4 id="multiple-host-directive-matches-are-merged">
-    <a href="#multiple-host-directive-matches-are-merged" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تُدمج مطابقات الموجّه المضيف المتعددة">تُدمج مطابقات الموجّه المضيف المتعددة</a>
+    <a href="#multiple-host-directive-matches-are-merged" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تُدمج مطابقات الـ host directive المتعددة">تُدمج مطابقات الـ host directive المتعددة</a>
   </h4>
-  <p>إذا ظهر الموجّه نفسه <strong>أكثر من مرة بوصفه موجّهًا مضيفًا</strong>، على سبيل المثال عندما يصرّح موجّهان كلاهما بتبعية مشتركة في <code>hostDirectives</code> الخاصة بهما، يدمج Angular جميع النسخ في نسخة موجّه واحدة. وتُجمع تعيينات المُدخلات والمُخرجات من جميع النسخ.</p>
-<p>يحل هذا <a href="https://en.wikipedia.org/wiki/Multiple_inheritance#The_diamond_problem" target="_blank">مشكلة الماسة</a> (diamond problem) التقليدية في تركيب الموجّهات المضيفة:</p>
+  <p>إذا ظهر الـ directive نفسه <strong>أكثر من مرة بوصفه host directive</strong>، على سبيل المثال عندما يصرّح اثنان من الـ directives كلاهما عن dependency مشتركة في <code>hostDirectives</code> الخاصة بهما، يدمج Angular جميع النسخ في نسخة directive واحدة. وتُجمع تعيينات الـ inputs والـ outputs من جميع النسخ.</p>
+<p>يحل هذا <a href="https://en.wikipedia.org/wiki/Multiple_inheritance#The_diamond_problem" target="_blank">مشكلة الماسة</a> (diamond problem) التقليدية في تركيب الـ host directives:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// A shared behavior that both triggers need</span></span>
@@ -232,14 +232,14 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> popoverTrigger</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> dropdownTrigger</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Actions&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
   </div>
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>مفيد:</strong> لأن Angular ينتج نسخة واحدة فقط من الموجّه المشترك، فإن كلًا من <code>PopoverTrigger</code> و<code>DropdownTrigger</code> يستقبل نسخة <code>TriggerRef</code> نفسها عند حقنها.</p>
+        <p><strong>مفيد:</strong> لأن Angular ينتج نسخة واحدة فقط من الـ directive المشترك، فإن كلًا من <code>PopoverTrigger</code> و<code>DropdownTrigger</code> يستقبل نسخة <code>TriggerRef</code> نفسها عند حقنها.</p>
       </div>
       
   <h4 id="conflicting-aliases">
     <a href="#conflicting-aliases" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الأسماء المستعارة المتعارضة">الأسماء المستعارة المتعارضة</a>
   </h4>
-  <p>عندما يدمج Angular مطابقات الموجّه المضيف المكررة، فإنه يدمج أيضًا تعيينات المُدخلات والمُخرجات الخاصة بها.</p>
-<p>إذا كشفت نسختان من الموجّه المضيف نفسه <strong>المُدخل أو المُخرج نفسه تحت أسماء بديلة مختلفة</strong>، يرمي Angular خطأ وقت التصريف (<a href="errors/NG8024">NG8024</a>).</p>
+  <p>عندما يدمج Angular مطابقات الـ host directive المكررة، فإنه يدمج أيضًا تعيينات الـ inputs والـ outputs الخاصة بها.</p>
+<p>إذا كشفت نسختان من الـ host directive نفسه <strong>الـ input أو الـ output نفسه تحت أسماء بديلة مختلفة</strong>، يرمي Angular خطأ وقت التصريف (compile time) (<a href="errors/NG8024">NG8024</a>).</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Directive">Directive</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({</span></span>
@@ -259,7 +259,7 @@
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- Error: triggerId is exposed as both "popoverTriggerId" and "dropdownTriggerId". --&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> popoverTrigger</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> dropdownTrigger</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span></code></pre>
-  </div><p>لحل ذلك، تأكد من أن المسارين يكشفان المُدخل أو المُخرج المشترك تحت الاسم المستعار نفسه، أو لا يكشفانه إطلاقًا.</p>
+  </div><p>لحل ذلك، تأكد من أن المسارين يكشفان الـ input أو الـ output المشترك تحت الاسم المستعار نفسه، أو لا يكشفانه إطلاقًا.</p>
 
   <h2 id="whats-next">
     <a href="#whats-next" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ما التالي">ما التالي</a>
@@ -268,11 +268,11 @@
     <nav class="docs-pill-row">
       
     <a class="docs-pill" href="guide/directives/structural-directives">
-      الموجّهات البنيوية
+      الـ structural directives
     </a>
     
     <a class="docs-pill" href="guide/components/host-elements">
-      العناصر المضيفة للمكوّنات
+      الـ host elements الخاصة بالـ components
     </a>
     
 

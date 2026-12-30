@@ -7,8 +7,8 @@
     <h1 tabindex="-1">النماذج الديناميكية باستخدام JSON</h1>
   </div>
     </header>
-    <p>بعض النماذج لا يمكن تعريف بنيتها في وقت التصريف (compile). فالنماذج التي يقودها الخادم، ولوحات الإدارة، والتطبيقات متعددة المستأجرين، والمحتوى المُدار عبر أنظمة إدارة المحتوى (CMS)، تحتاج جميعها إلى عرض الحقول من إعدادات تُسلَّم وقت التشغيل، عادةً على هيئة JSON من الواجهة الخلفية أو من أداة إدارية أو من إعدادات خاصة بكل مستأجر.</p>
-<p>يوضّح هذا الدليل كيفية بناء نماذج يُشتق نموذج بياناتها ومخططها (schema) والتحقق منها وعرضها كلها من إعدادات واحدة وقت التشغيل.</p>
+    <p>بعض النماذج لا يمكن تعريف بنيتها في وقت التصريف (compile time). فالنماذج التي يقودها الخادم (server)، ولوحات الإدارة، والتطبيقات متعددة المستأجرين، والمحتوى المُدار عبر أنظمة إدارة المحتوى (CMS)، تحتاج جميعها إلى عرض الحقول من إعدادات تُسلَّم وقت التشغيل (runtime)، عادةً على هيئة JSON من الـ backend أو من أداة إدارية أو من إعدادات خاصة بكل مستأجر.</p>
+<p>يوضّح هذا الدليل كيفية بناء نماذج يُشتق الـ form model الخاص بها والـ schema الخاص بها والتحقق (validation) منها وعرضها كلها من إعدادات واحدة وقت التشغيل.</p>
 
   <h2 id="when-to-use-json-driven-forms">
     <a href="#when-to-use-json-driven-forms" class="docs-anchor" tabindex="-1" aria-label="رابط إلى متى تستخدم النماذج المعتمدة على JSON">متى تستخدم النماذج المعتمدة على JSON</a>
@@ -16,18 +16,18 @@
   <p>هذا النمط خيار جيد عندما:</p>
 
   <ul class="docs-list">
-    <li>تحدّد الواجهة الخلفية الحقول التي تظهر بناءً على دور المستخدم أو أعلام الميزات أو قواعد العمل</li>
+    <li>يحدّد الـ backend الحقول التي تظهر بناءً على دور المستخدم أو الـ feature flags أو قواعد العمل</li>
 <li>يضبط غير المطوّرين بنية النموذج عبر لوحة إدارة أو نظام إدارة محتوى</li>
 <li>يكون لكل مستأجر في تطبيق متعدد المستأجرين بنية نموذج خاصة به مخزّنة على هيئة إعدادات</li>
-<li>تحتاج النماذج إلى التطور دون إعادة نشر الواجهة الأمامية</li>
+<li>تحتاج النماذج إلى التطور دون إعادة نشر الواجهة الأمامية (frontend)</li>
 
   </ul>
-  <p>استخدم نموذجًا ثابتًا (تُعرَّف فيه الحقول مباشرةً في مكوّنك) عندما تكون البنية معروفة وقت البناء. فالنماذج الثابتة تحظى بفحص TypeScript كامل لكل حقل، إضافةً إلى سهولة الاختبار ودعم الأدوات.</p>
+  <p>استخدم نموذجًا ثابتًا (static) (تُعرَّف فيه الحقول مباشرةً في الـ component) عندما تكون البنية معروفة وقت البناء (build time). فالنماذج الثابتة تحظى بفحص TypeScript كامل لكل حقل، إضافةً إلى سهولة الاختبار ودعم الأدوات.</p>
 
   <h2 id="defining-a-typed-field-config">
     <a href="#defining-a-typed-field-config" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعريف إعدادات حقل محددة الأنواع">تعريف إعدادات حقل محددة الأنواع</a>
   </h2>
-  <p>عندما تريد عرض الحقول من إعدادات وقت التشغيل، ابدأ بنوع TypeScript يصف شكل كل حقل. ويتيح الاتحاد المميَّز (discriminated union) حسب <code>kind</code> لكل صيغة أن تصرّح بخيارات التحقق الخاصة بها:</p>
+  <p>عندما تريد عرض الحقول من إعدادات وقت التشغيل (runtime)، ابدأ بنوع (type) TypeScript يصف شكل كل حقل. ويتيح الاتحاد المميَّز (discriminated union) حسب <code>kind</code> لكل صيغة أن تصرّح بخيارات التحقق (validation) الخاصة بها:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">type</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> FieldConfig</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span></span>
@@ -41,12 +41,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {kind: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'text'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, name: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'fullName'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, label: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Full Name'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, required: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">},</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {kind: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'number'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, name: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'age'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, label: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Age'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, required: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, min: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">18</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, max: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">120</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">},</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
-  </div><p>عمليًا، تصل مصفوفة <code>FieldConfig[]</code> هذه عادةً من الواجهة الخلفية أو من لوحة إدارة أو من نظام إدارة محتوى. وللاختصار، تستخدم الأمثلة أدناه قيمة حرفية داخل المكوّن.</p>
+  </div><p>عمليًا، تصل مصفوفة <code>FieldConfig[]</code> هذه عادةً من الـ backend أو من لوحة إدارة أو من نظام إدارة محتوى. وللاختصار، تستخدم الأمثلة أدناه قيمة حرفية داخل الـ component.</p>
 
   <h2 id="building-the-model-from-config">
-    <a href="#building-the-model-from-config" class="docs-anchor" tabindex="-1" aria-label="رابط إلى بناء نموذج البيانات من الإعدادات">بناء نموذج البيانات من الإعدادات</a>
+    <a href="#building-the-model-from-config" class="docs-anchor" tabindex="-1" aria-label="رابط إلى بناء الـ form model من الإعدادات">بناء الـ form model من الإعدادات</a>
   </h2>
-  <p>يحتاج نموذج البيانات (form model) إلى مدخلة واحدة لكل حقل، بقيمة افتراضية تطابق نوع الحقل (kind). وتتولى ذلك دالة مساعدة صغيرة:</p>
+  <p>يحتاج الـ form model إلى مدخلة واحدة لكل حقل، بقيمة افتراضية تطابق نوع الحقل (kind). وتتولى ذلك دالة مساعدة صغيرة:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">function</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> buildModel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">configs</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> FieldConfig</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[])</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Record</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">string</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> number</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; {</span></span>
@@ -56,13 +56,13 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> initial;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>يستخدم نموذج البيانات <code>Record&lt;string, string | number | null&gt;</code> لأن المفاتيح غير معروفة مسبقًا.</p>
+  </div><p>يستخدم الـ form model <code>Record&lt;string, string | number | null&gt;</code> لأن المفاتيح غير معروفة مسبقًا.</p>
 <p>إضافةً إلى ذلك، تُهيَّأ الحقول الرقمية بالقيمة <code>null</code> لا <code>0</code>، لكي يُقرأ الحقل الفارغ على أنه فارغ. فمع <code>0</code> ستعدّ <a href="api/forms/signals/required"><code>required()</code></a> الحقل معبّأً من قبل، وسيجعل أي قيد <a href="api/forms/signals/min"><code>min()</code></a> أكبر من الصفر الحقل غير صالح قبل أن يُدخل المستخدم أي شيء.</p>
 
   <h2 id="building-the-schema-from-config">
-    <a href="#building-the-schema-from-config" class="docs-anchor" tabindex="-1" aria-label="رابط إلى بناء المخطط من الإعدادات">بناء المخطط من الإعدادات</a>
+    <a href="#building-the-schema-from-config" class="docs-anchor" tabindex="-1" aria-label="رابط إلى بناء الـ schema من الإعدادات">بناء الـ schema من الإعدادات</a>
   </h2>
-  <p>يُشتق المخطط أيضًا من الإعدادات. يمكنك المرور على كل مدخلة وتطبيق المدقِّقات التي تطابق نوعها:</p>
+  <p>يُشتق الـ schema أيضًا من الإعدادات. يمكنك المرور على كل مدخلة وتطبيق الـ validators التي تطابق نوعها:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {required, min, max, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/signals/SchemaFn">SchemaFn</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/signals/SchemaPath">SchemaPath</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -84,12 +84,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  };</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>يضيّق الاتحاد المميَّز نوع <code>config</code> داخل كل فرع، ولذلك يكون نوعا <code>config.min</code> و<code>config.max</code> صحيحين عندما <code>config.kind === &#39;number&#39;</code>.</p>
+  </div><p>يضيّق الاتحاد المميَّز (discriminated union) نوع <code>config</code> داخل كل فرع، ولذلك يكون نوعا <code>config.min</code> و<code>config.max</code> صحيحين عندما <code>config.kind === &#39;number&#39;</code>.</p>
 
   <h2 id="expressing-conditional-rules-in-config">
     <a href="#expressing-conditional-rules-in-config" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التعبير عن القواعد الشرطية في الإعدادات">التعبير عن القواعد الشرطية في الإعدادات</a>
   </h2>
-  <p>بعض قواعد التحقق لا تكون منطقية إلا في ظروف معينة. مثلًا، لا تحتاج رموز الولايات الأمريكية إلى التحقق إلا عندما تكون الدولة هي الولايات المتحدة. عبّر عن هذه التبعيات في الإعدادات بإضافة مميِّز <code>when</code> يسمّي حقلًا آخر والقيمة التي يجب أن يساويها:</p>
+  <p>بعض قواعد التحقق (validation) لا تكون منطقية إلا في ظروف معينة. مثلًا، لا تحتاج رموز الولايات الأمريكية إلى التحقق إلا عندما تكون الدولة هي الولايات المتحدة. عبّر عن هذه الـ dependencies في الإعدادات بإضافة مميِّز <code>when</code> يسمّي حقلًا آخر والقيمة التي يجب أن يساويها:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">type</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> WhenCondition</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">field</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">equals</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> number</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span>
@@ -105,7 +105,7 @@
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">      max</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> number</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">      when</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> WhenCondition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    };</span></span></code></pre>
-  </div><p>حدّث <code>buildSchema()</code> لتحويل <code>when</code> إلى استدعاء <a href="api/forms/signals/applyWhen"><code>applyWhen()</code></a>. وينتقل منطق تطبيق القواعد المشترك إلى دالة إغلاق (closure) صغيرة، بحيث يستدعي الفرعان الشرطي وغير الشرطي الدالة نفسها:</p>
+  </div><p>حدّث <code>buildSchema()</code> لتحويل <code>when</code> إلى استدعاء <a href="api/forms/signals/applyWhen"><code>applyWhen()</code></a>. وينتقل منطق تطبيق القواعد المشترك إلى دالة إغلاق (closure) صغيرة، بحيث يستدعي الفرعان الشرطي وغير الشرطي الدالة (function) نفسها:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/signals/applyWhen">applyWhen</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, required, min, max, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/signals/SchemaFn">SchemaFn</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/signals/SchemaPath">SchemaPath</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -132,7 +132,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  };</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>عندما يتحقق شرط <a href="api/forms/signals/applyWhen"><code>applyWhen()</code></a>، تُفعَّل القواعد التي بداخلها. وعندما يصبح الشرط غير متحقق، تُعطَّل القواعد وتُمسح حالة التحقق للحقل. ولأن دالة الشرط تقرأ عبر <code>valueOf(rootPath[field])</code>، فإن النموذج يعيد تقييم الشرط في كل مرة يتغير فيها الحقل المشار إليه.</p>
+  </div><p>عندما يتحقق شرط <a href="api/forms/signals/applyWhen"><code>applyWhen()</code></a>، تُفعَّل القواعد التي بداخلها. وعندما يصبح الشرط غير متحقق، تُعطَّل القواعد وتُمسح حالة (state) التحقق للحقل. ولأن دالة الشرط تقرأ عبر <code>valueOf(rootPath[field])</code>، فإن النموذج يعيد تقييم الشرط في كل مرة يتغير فيها الحقل المشار إليه.</p>
 <p>تبدو الإعدادات التي تستخدم <code>when</code> هكذا:</p>
 <div class="docs-code">
     
@@ -153,8 +153,8 @@
   <h2 id="expressing-repeating-fields-in-config">
     <a href="#expressing-repeating-fields-in-config" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التعبير عن الحقول المتكررة في الإعدادات">التعبير عن الحقول المتكررة في الإعدادات</a>
   </h2>
-  <p>تحتاج بعض الإعدادات إلى حقول يزداد عددها وينقص وقت التشغيل، مثل قائمة أرقام هواتف أو وسوم أو بنود فاتورة. أضف النوع <code>array</code> إلى الإعدادات وحوّله إلى <a href="api/forms/signals/applyEach"><code>applyEach()</code></a> لتنطبق قواعد كل عنصر بشكل موحّد مع إضافة العناصر وإزالتها.</p>
-<p>وسّع <code>FieldConfig</code> بصيغة <code>array</code>. يستخدم هذا المثال مصفوفات من السلاسل النصية؛ والأسلوب نفسه يتسع لمصفوفات الكائنات بأن يصبح شكل العنصر سجلًا (record):</p>
+  <p>تحتاج بعض الإعدادات إلى حقول يزداد عددها وينقص وقت التشغيل (runtime)، مثل قائمة أرقام هواتف أو وسوم أو بنود فاتورة. أضف النوع <code>array</code> إلى الإعدادات وحوّله إلى <a href="api/forms/signals/applyEach"><code>applyEach()</code></a> لتنطبق قواعد كل عنصر بشكل موحّد مع إضافة العناصر وإزالتها.</p>
+<p>وسّع <code>FieldConfig</code> بصيغة <code>array</code>. يستخدم هذا المثال مصفوفات (array) من السلاسل النصية (string)؛ والأسلوب نفسه يتسع لمصفوفات الكائنات (object) بأن يصبح شكل العنصر سجلًا (record):</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">type</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> FieldConfig</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span></span>
@@ -169,7 +169,7 @@
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">      when</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> WhenCondition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  |</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">kind</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'array'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">name</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">label</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">itemRequired</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> boolean</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">when</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> WhenCondition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
-  </div><p>حدّث <code>buildModel()</code> لتهيئة حقول المصفوفات بمصفوفة فارغة. ويتسع نموذج البيانات ليشمل <code>string[]</code>:</p>
+  </div><p>حدّث <code>buildModel()</code> لتهيئة حقول المصفوفات بمصفوفة فارغة. ويتسع الـ form model ليشمل <code>string[]</code>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">function</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> buildModel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">configs</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> FieldConfig</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[])</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Record</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">string</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> number</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> null</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> |</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[]&gt; {</span></span>
@@ -181,7 +181,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> initial;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>حدّث <code>buildSchema()</code> لتطبيق قواعد كل عنصر باستخدام <a href="api/forms/signals/applyEach"><code>applyEach()</code></a>. إن المسار الآتي من نموذج بيانات من النوع <code>Record&lt;string, string | number | null | string[]&gt;</code> أوسع من أن يجتاز فحص الأنواع مباشرةً مع <a href="api/forms/signals/applyEach"><code>applyEach()</code></a> (وكذلك مع <a href="api/forms/signals/min"><code>min()</code></a> / <a href="api/forms/signals/max"><code>max()</code></a>)، لذا حوّل نوع <code>fieldPath</code> (cast) إلى الشكل المناسب داخل كل فرع من فروع <code>kind</code>:</p>
+  </div><p>حدّث <code>buildSchema()</code> لتطبيق قواعد كل عنصر باستخدام <a href="api/forms/signals/applyEach"><code>applyEach()</code></a>. إن المسار الآتي من form model من النوع <code>Record&lt;string, string | number | null | string[]&gt;</code> أوسع من أن يجتاز فحص الأنواع مباشرةً مع <a href="api/forms/signals/applyEach"><code>applyEach()</code></a> (وكذلك مع <a href="api/forms/signals/min"><code>min()</code></a> / <a href="api/forms/signals/max"><code>max()</code></a>)، لذا حوّل نوع <code>fieldPath</code> (cast) إلى الشكل المناسب داخل كل فرع من فروع <code>kind</code>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -228,7 +228,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  };</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>تحويلات الأنواع داخل كل فرع مخارج استثنائية (escape hatches) مقصودة: فأنت تتخلى عن الضمانة البنيوية التي يقدمها المصرِّف مقابل شرط ثابت (invariant) وقت التشغيل يفرضه فحص <code>kind</code> المحيط. وكل تحويل محصور في كتلة <code>kind</code>، فيبقى الافتراض محليًا وسهل المراجعة.</p>
+  </div><p>تحويلات الأنواع داخل كل فرع مخارج استثنائية (escape hatches) مقصودة: فأنت تتخلى عن الضمانة البنيوية التي يقدمها المصرِّف (compiler) مقابل شرط ثابت (invariant) وقت التشغيل يفرضه فحص <code>kind</code> المحيط. وكل تحويل محصور في كتلة <code>kind</code>، فيبقى الافتراض محليًا وسهل المراجعة.</p>
 <p>تبدو الإعدادات التي تستخدم النوع <code>array</code> هكذا:</p>
 <div class="docs-code">
     
@@ -236,7 +236,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {kind: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'text'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, name: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'fullName'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, label: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Full name'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, required: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">},</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  {kind: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'array'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, name: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'phoneNumbers'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, label: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Phone numbers'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, itemRequired: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">true</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">},</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">];</span></span></code></pre>
-  </div><p>لعرض حقل مصفوفة، مرّ على عناصره باستخدام <code>@for</code> ودع المستخدمين يضيفون العناصر أو يزيلونها بتحديث إشارة (signal) نموذج البيانات. أضف دالة وصول محددة النوع تُرجع <a href="api/forms/signals/FieldTree"><code>FieldTree</code></a> لكي يرى التكرار بنية المصفوفة، وعرّف دوال لإضافة العناصر إلى نموذج البيانات وإزالتها منه:</p>
+  </div><p>لعرض حقل مصفوفة، مرّ على عناصره باستخدام <code>@for</code> ودع المستخدمين يضيفون العناصر أو يزيلونها بتحديث الـ model signal. أضف دالة وصول محددة النوع تُرجع <a href="api/forms/signals/FieldTree"><code>FieldTree</code></a> لكي يرى التكرار بنية المصفوفة، وعرّف دوال الصنف (method) لإضافة العناصر إلى الـ form model وإزالتها منه:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/signals/FieldTree">FieldTree</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -260,7 +260,7 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }));</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>النوع <code>FieldTree&lt;string[]&gt;</code> قابل للتكرار، ولذلك يمكن لـ <code>@for</code> المرور عليه؛ وكل عنصر فيه <code>FieldTree&lt;string&gt;</code> يلبّي <code>[formField]</code> مباشرةً. أما الحقول الطرفية فيمكنها استخدام دوال وصول من النوع <code>Field&lt;T&gt;</code>، لأن <code>Field&lt;T&gt;</code> هو التوقيع القابل للاستدعاء دون إمكانية المرور على العناصر.</p>
-<p>في القالب، اعرض حالة المصفوفة هكذا:</p>
+<p>في الـ template، اعرض حالة المصفوفة هكذا:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@case</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'array'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
@@ -273,12 +273,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"button"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> (click)</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"addItem(config.name)"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;Add&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">button</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">fieldset</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>توسّع الدالة <code>addItem()</code> نموذج البيانات؛ ويعيد النموذج اشتقاق حقول المصفوفة تلقائيًا. وتبدأ العناصر الجديدة بحالة تحقق جديدة. وتصفّي الدالة <code>removeItem()</code> نموذج البيانات. ولأن مصفوفات القيم الأولية <a href="#tracking-item-identity">تُتعقَّب حسب الموضع</a>، فإن حالة الحقل مرتبطة بالفهرس لا بالقيمة: فعند إزالة عنصر، تنزاح القيم التالية إلى مواضع أسبق وترث حالة الحقل الموجودة فيها، بينما يُحذف الحقل الأخير.</p>
+  </div><p>توسّع الدالة <code>addItem()</code> الـ form model؛ ويعيد النموذج اشتقاق حقول المصفوفة تلقائيًا. وتبدأ العناصر الجديدة بحالة (state) تحقق (validation) جديدة. وتصفّي الدالة <code>removeItem()</code> الـ form model. ولأن مصفوفات القيم الأولية <a href="#tracking-item-identity">تُتعقَّب حسب الموضع</a>، فإن حالة الحقل مرتبطة بالفهرس لا بالقيمة: فعند إزالة عنصر، تنزاح القيم التالية إلى مواضع أسبق وترث حالة الحقل الموجودة فيها، بينما يُحذف الحقل الأخير.</p>
 
   <h3 id="tracking-item-identity">
     <a href="#tracking-item-identity" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعقّب هوية العناصر">تعقّب هوية العناصر</a>
   </h3>
-  <p>تتعقّب نماذج الإشارات (Signal Forms) كل عنصر في مصفوفة كائنات حسب هويته. فعندما تخزّن مرجعًا إلى حقل في موضع معين، فإن ذلك المرجع يتبع البيانات الأساسية لا الموضع. وقراءة الحالة عبر المرجع المحتفظ به تُرجع البيانات حتى لو انتقلت:</p>
+  <p>يتعقّب Signal Forms كل عنصر في مصفوفة (array) كائنات (object) حسب هويته. فعندما تخزّن مرجعًا إلى حقل في موضع معين، فإن ذلك المرجع يتبع البيانات الأساسية لا الموضع. وقراءة الحالة (state) عبر المرجع المحتفظ به تُرجع البيانات حتى لو انتقلت:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> contactModel</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">([</span></span>
@@ -298,17 +298,17 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">aliceField</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">value</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().phone); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// '555-0001' (Alice's number)</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">console.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">log</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(contactForm[</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">value</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().phone); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// '555-0002' (Bob, now at index 0)</span></span></code></pre>
   </div><p>يمنع تعقّب الهوية هذا الأخطاء عند الفرز أو إعادة الترتيب أو التصفية، ما دام العنصر المشار إليه باقيًا في المصفوفة. وتبقى مراجع الحقول المخزّنة صالحة حتى عندما يتغير ترتيب المصفوفة؛ أما إزالة العنصر المشار إليه نفسه فتجعل المرجع المحتفظ به يتيمًا.</p>
-<p>أما في مصفوفات القيم الأولية (مثل مثال <code>phoneNumbers</code> أعلاه)، فتتعقّب نماذج الإشارات العناصر حسب الموضع: فالفهرس 0 يشير دائمًا إلى القيمة الموجودة حاليًا في الموضع 0 أيًّا كانت.</p>
-<p>الهوية هنا تعني مرجع كائن JavaScript، لا معرّفًا منطقيًا مثل مفتاح قاعدة البيانات. فإذا استبدلت المصفوفة بكائنات فُكّ تسلسلها حديثًا (بعد إعادة التحميل من الخادم مثلًا)، فإن حالة الحقل لا تتبع العنصر المنطقي حتى لو لم يتغير <code>id</code> لكل عنصر. وتشمل هذه الضمانة العمليات التي تجري في الذاكرة مثل الفرز وإعادة الترتيب والتصفية، لا تحديث البيانات.</p>
+<p>أما في مصفوفات القيم الأولية (مثل مثال <code>phoneNumbers</code> أعلاه)، فيتعقّب Signal Forms العناصر حسب الموضع: فالفهرس 0 يشير دائمًا إلى القيمة الموجودة حاليًا في الموضع 0 أيًّا كانت.</p>
+<p>الهوية هنا تعني مرجع كائن JavaScript، لا معرّفًا منطقيًا مثل مفتاح قاعدة البيانات. فإذا استبدلت المصفوفة بكائنات ناتجة حديثًا عن الـ deserialization (بعد إعادة التحميل من الخادم (server) مثلًا)، فإن حالة الحقل لا تتبع العنصر المنطقي حتى لو لم يتغير <code>id</code> لكل عنصر. وتشمل هذه الضمانة العمليات التي تجري في الذاكرة مثل الفرز وإعادة الترتيب والتصفية، لا تحديث البيانات.</p>
 
   <h2 id="validating-the-config">
     <a href="#validating-the-config" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحقق من الإعدادات">التحقق من الإعدادات</a>
   </h2>
-  <p>تحتاج الإعدادات الآتية من مصادر خارجية إلى التحقق قبل بناء النموذج. فقد تختبئ عدة أنماط من الإخفاق في JSON غير الموثوق:</p>
+  <p>تحتاج الإعدادات الآتية من مصادر خارجية إلى التحقق (validation) قبل بناء النموذج. فقد تختبئ عدة أنماط من الإخفاق في JSON غير الموثوق:</p>
 
   <ul class="docs-list">
-    <li>قيم <code>name</code> المكررة تكتب فوق مدخلات نموذج البيانات السابقة وتُفسد تعبير <code>track config.name</code> في القالب.</li>
-<li>عبارة <code>when</code> التي تسمّي حقلًا غير موجود تفشل وقت التشغيل عند أول تقييم للشرط.</li>
+    <li>قيم <code>name</code> المكررة تكتب فوق مدخلات الـ form model السابقة وتُفسد تعبير <code>track config.name</code> في الـ template.</li>
+<li>عبارة <code>when</code> التي تسمّي حقلًا غير موجود تفشل وقت التشغيل (runtime) عند أول تقييم للشرط.</li>
 <li>عبارة <code>when</code> التي تقارن بحقل من النوع <code>array</code> ليس لها دلالة مساواة محددة.</li>
 <li>قيمة <code>when.equals</code> التي لا يطابق نوعها نوع الحقل المشار إليه لا تتطابق أبدًا دون أي إشعار، فيختفي السلوك الشرطي كأن القاعدة لم تكن مفعّلة قط.</li>
 
@@ -349,12 +349,12 @@
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> configs;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>تفرض الجولة الأولى تفرّد الأسماء؛ وتمر الجولة الثانية على كل عبارة <code>when</code> للتأكد من أن الحقل المشار إليه موجود، وأنه ليس مصفوفة، وأنه يُقارَن بقيمة من النوع الصحيح. وتُرجع الدالة الإعدادات دون تغيير عند النجاح، ولذلك تتركّب بسلاسة مع مُهيِّئ الحقل الذي يحمل الإعدادات في المكوّن. وتظهر الإخفاقات عند الحد الفاصل بين تطبيقك والمصدر الأصلي، لا على هيئة سلوك غامض للنموذج لاحقًا.</p>
+  </div><p>تفرض الجولة الأولى تفرّد الأسماء؛ وتمر الجولة الثانية على كل عبارة <code>when</code> للتأكد من أن الحقل المشار إليه موجود، وأنه ليس مصفوفة (array)، وأنه يُقارَن بقيمة من النوع الصحيح. وتُرجع الدالة (function) الإعدادات دون تغيير عند النجاح، ولذلك تتركّب بسلاسة مع مُهيِّئ الحقل الذي يحمل الإعدادات في الـ component. وتظهر الإخفاقات عند الحد الفاصل بين تطبيقك والمصدر الأصلي، لا على هيئة سلوك غامض للنموذج لاحقًا.</p>
 
   <h2 id="rendering-the-form-dynamically">
     <a href="#rendering-the-form-dynamically" class="docs-anchor" tabindex="-1" aria-label="رابط إلى عرض النموذج ديناميكيًا">عرض النموذج ديناميكيًا</a>
   </h2>
-  <p>في المكوّن، استخدم <code>@for</code> للتكرار على الإعدادات و<code>@switch</code> على <code>kind</code> لاختيار عنصر تحكم الإدخال المناسب:</p>
+  <p>في الـ component، استخدم <code>@for</code> للتكرار على الإعدادات و<code>@switch</code> على <code>kind</code> لاختيار الـ control المناسب للإدخال:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -434,14 +434,14 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }));</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>يعامل فحص أنواع القوالب التعبير <code>dynamicForm[name]</code> بوصفه تعبيرًا مستقلًا، ولذلك لا يسري تضييق <code>@switch</code> لـ <code>config.kind</code> على الوصول المفهرس. وتعيد دوال الوصول صياغة ذلك التضييق على هيئة تحويل نوع عند موضع الربط، ويضمن فرع <code>kind</code> المطابق أن يكون النوع المضيَّق صحيحًا وقت التشغيل.</p>
-<p>ولأن نموذج البيانات والمخطط يُشتقان كلاهما من <code>FieldConfig[]</code> نفسها عند إنشاء المكوّن، فلا يمكن أن يتباعدا بالنسبة لإعدادات معينة. ويفترض المثال أعلاه أن الإعدادات متاحة بشكل متزامن عند إنشاء المكوّن.</p>
+  </div><p>يعامل فحص أنواع الـ template التعبير <code>dynamicForm[name]</code> بوصفه تعبيرًا (expression) مستقلًا، ولذلك لا يسري تضييق <code>@switch</code> لـ <code>config.kind</code> على الوصول المفهرس. وتعيد دوال الوصول صياغة ذلك التضييق على هيئة تحويل نوع عند موضع الـ binding، ويضمن فرع <code>kind</code> المطابق أن يكون النوع المضيَّق صحيحًا وقت التشغيل (runtime).</p>
+<p>ولأن الـ form model والـ schema يُشتقان كلاهما من <code>FieldConfig[]</code> نفسها عند إنشاء الـ component، فلا يمكن أن يتباعدا بالنسبة لإعدادات معينة. ويفترض المثال أعلاه أن الإعدادات متاحة بشكل متزامن (synchronous) عند إنشاء الـ component.</p>
 
   <h2 id="next-steps">
     <a href="#next-steps" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الخطوات التالية">الخطوات التالية</a>
   </h2>
-  <p>تحافظ النماذج المعتمدة على JSON على اتساق نموذج البيانات والمخطط باشتقاقهما من <code>FieldConfig[]</code> نفسها. وكل امتداد في هذا الدليل (القواعد الشرطية، الحقول المتكررة) يوسّع النوع ويضيف خطوة تحويل داخل <code>buildSchema()</code> مع الحفاظ على ذلك الاتساق. ويبقى نموذج البيانات والمخطط متلازمين، أيًّا كان مصدر الإعدادات وكيفما نمت.</p>
-<p>للأدلة ذات الصلة التي تغطي جوانب أخرى من نماذج الإشارات، راجع:</p>
+  <p>تحافظ النماذج المعتمدة على JSON على اتساق الـ form model والـ schema باشتقاقهما من <code>FieldConfig[]</code> نفسها. وكل امتداد في هذا الدليل (القواعد الشرطية، الحقول المتكررة) يوسّع النوع ويضيف خطوة تحويل داخل <code>buildSchema()</code> مع الحفاظ على ذلك الاتساق. ويبقى الـ form model والـ schema متلازمين، أيًّا كان مصدر الإعدادات وكيفما نمت.</p>
+<p>للأدلة ذات الصلة التي تغطي جوانب أخرى من Signal Forms، راجع:</p>
 
     <nav class="docs-pill-row">
       
@@ -450,7 +450,7 @@
     </a>
     
     <a class="docs-pill" href="guide/forms/signals/validation">
-      التحقق
+      التحقق (validation)
     </a>
     
     <a class="docs-pill" href="guide/forms/signals/form-logic">
@@ -458,19 +458,19 @@
     </a>
     
     <a class="docs-pill" href="guide/forms/signals/field-state-management">
-      إدارة حالة الحقل
+      إدارة حالة (state) الحقل
     </a>
     
 
     </nav>
-    <p>للاطلاع على توثيق مفصّل لواجهة البرمجة، راجع:</p>
+    <p>للاطلاع على توثيق مفصّل للـ API، راجع:</p>
 
   <ul class="docs-list">
-    <li><a href="api/forms/signals/form"><code>form()</code></a> - إنشاء نموذج من إشارة نموذج البيانات</li>
-<li><a href="api/forms/signals/applyWhen"><code>applyWhen()</code></a> - تطبيق مخطط بشكل شرطي بناءً على الحالة التفاعلية</li>
-<li><a href="api/forms/signals/applyEach"><code>applyEach()</code></a> - تطبيق مخطط على كل عنصر في حقل مصفوفة</li>
-<li><a href="api/forms/signals/FieldTree"><code>FieldTree</code></a> - شجرة حقول قابلة للتنقل تكشفها <a href="api/forms/signals/form"><code>form()</code></a></li>
-<li><a href="api/forms/signals/SchemaFn"><code>SchemaFn</code></a> - توقيع النوع لدوال المخطط</li>
+    <li><a href="api/forms/signals/form"><code>form()</code></a> - إنشاء نموذج من الـ model signal</li>
+<li><a href="api/forms/signals/applyWhen"><code>applyWhen()</code></a> - تطبيق schema بشكل شرطي بناءً على الحالة التفاعلية (reactive)</li>
+<li><a href="api/forms/signals/applyEach"><code>applyEach()</code></a> - تطبيق schema على كل عنصر في حقل مصفوفة (array)</li>
+<li><a href="api/forms/signals/FieldTree"><code>FieldTree</code></a> - شجرة (tree) حقول قابلة للتنقل تكشفها <a href="api/forms/signals/form"><code>form()</code></a></li>
+<li><a href="api/forms/signals/SchemaFn"><code>SchemaFn</code></a> - توقيع النوع لدوال (function) الـ schema</li>
 
   </ul>
   

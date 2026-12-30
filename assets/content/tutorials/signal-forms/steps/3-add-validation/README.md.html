@@ -7,13 +7,13 @@
     <h1 tabindex="-1">إضافة التحقق إلى النموذج</h1>
   </div>
     </header>
-    <p>إضافة التحقق (validation) إلى النموذج أمر بالغ الأهمية لضمان إدخال المستخدمين بيانات صالحة. تستخدم نماذج الإشارات (Signal Forms) مدقِّقات (validators) ضمن دالة مخطط (schema) تمررها إلى الدالة <a href="api/forms/signals/form"><code>form()</code></a>.</p>
+    <p>إضافة التحقق (validation) إلى النموذج أمر بالغ الأهمية لضمان إدخال المستخدمين بيانات صالحة. يستخدم Signal Forms الـ validators ضمن دالة (function) الـ schema التي تمررها إلى الدالة <a href="api/forms/signals/form"><code>form()</code></a>.</p>
 <p>في هذا النشاط، ستتعلم كيف:</p>
 
   <ul class="docs-list">
-    <li>تستورد المدقِّقات المدمجة</li>
-<li>تعرّف دالة مخطط للنموذج</li>
-<li>تطبّق المدقِّقات على حقول محددة مع رسائل خطأ مخصصة</li>
+    <li>تستورد الـ validators المدمجة</li>
+<li>تعرّف دالة الـ schema للنموذج</li>
+<li>تطبّق الـ validators على حقول محددة مع رسائل خطأ مخصصة</li>
 
   </ul>
   <p>لنُضِف التحقق!</p>
@@ -24,10 +24,10 @@
       <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="import-the-validators">
-    <a href="#import-the-validators" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استورد المدقِّقات">استورد المدقِّقات</a>
+    <a href="#import-the-validators" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استورد الـ validators">استورد الـ validators</a>
   </h3>
   
-      <p>استورد المدقِّقين <code>required</code> و <code>email</code> من <code>@angular/forms/signals</code>:</p>
+      <p>استورد الـ validators <code>required</code> و <code>email</code> من <code>@angular/forms/signals</code>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {form, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/signals/FormField">FormField</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, required, email} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
@@ -38,10 +38,10 @@
       <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="add-a-schema-function-to-your-form">
-    <a href="#add-a-schema-function-to-your-form" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أضف دالة مخطط إلى النموذج">أضف دالة مخطط إلى النموذج</a>
+    <a href="#add-a-schema-function-to-your-form" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أضف دالة الـ schema إلى النموذج">أضف دالة الـ schema إلى النموذج</a>
   </h3>
   
-      <p>حدّث استدعاء <a href="api/forms/signals/form"><code>form()</code></a> ليتضمن دالة مخطط بوصفها المعامل الثاني. تستقبل دالة المخطط معاملًا اسمه <code>fieldPath</code> يتيح لك الوصول إلى كل حقل:</p>
+      <p>حدّث استدعاء <a href="api/forms/signals/form"><code>form()</code></a> ليتضمن دالة الـ schema بوصفها المعامل (parameter) الثاني. تستقبل دالة الـ schema معاملًا اسمه <code>fieldPath</code> يتيح لك الوصول إلى كل حقل:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">loginForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.loginModel, (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">fieldPath</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -57,7 +57,7 @@
     <a href="#add-validation-to-the-email-field" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أضف التحقق إلى حقل البريد الإلكتروني">أضف التحقق إلى حقل البريد الإلكتروني</a>
   </h3>
   
-      <p>داخل دالة المخطط، أضف التحقق لحقل البريد الإلكتروني. استخدم المدقِّقين <a href="api/forms/signals/required"><code>required()</code></a> و <a href="api/forms/signals/email"><code>email()</code></a> معًا:</p>
+      <p>داخل دالة الـ schema، أضف التحقق لحقل البريد الإلكتروني. استخدم الـ validators <a href="api/forms/signals/required"><code>required()</code></a> و <a href="api/forms/signals/email"><code>email()</code></a> معًا:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">loginForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.loginModel, (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">fieldPath</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -75,7 +75,7 @@
     <a href="#add-validation-to-the-password-field" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أضف التحقق إلى حقل كلمة المرور">أضف التحقق إلى حقل كلمة المرور</a>
   </h3>
   
-      <p>أضف التحقق لحقل كلمة المرور باستخدام المدقِّق <a href="api/forms/signals/required"><code>required()</code></a>:</p>
+      <p>أضف التحقق لحقل كلمة المرور باستخدام الـ validator <a href="api/forms/signals/required"><code>required()</code></a>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">loginForm </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> form</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.loginModel, (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">fieldPath</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -87,5 +87,5 @@
     </li>
     
     </ol>
-    <p>ممتاز! لقد أضفت التحقق إلى النموذج. تعمل المدقِّقات تلقائيًا أثناء تفاعل المستخدمين مع النموذج. وعند فشل التحقق، تعكس حالة الحقل الأخطاء.</p>
-<p>بعد ذلك، ستتعلم <a href="tutorials/signal-forms/4-display-errors">كيفية عرض أخطاء التحقق في القالب</a>!</p>
+    <p>ممتاز! لقد أضفت التحقق إلى النموذج. تعمل الـ validators تلقائيًا أثناء تفاعل المستخدمين مع النموذج. وعند فشل التحقق، تعكس حالة الحقل (field state) الأخطاء.</p>
+<p>بعد ذلك، ستتعلم <a href="tutorials/signal-forms/4-display-errors">كيفية عرض أخطاء التحقق في الـ template</a>!</p>

@@ -4,69 +4,69 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">البدء مع عوامل الخدمة</h1>
+    <h1 tabindex="-1">البدء مع الـ service workers</h1>
   </div>
     </header>
-    <p>يشرح هذا المستند كيفية تفعيل دعم عامل الخدمة (service worker) في Angular في المشاريع التي أنشأتها باستخدام <a href="tools/cli">Angular CLI</a>. ثم يستخدم مثالًا ليريك عامل خدمة أثناء العمل، موضحًا التحميل والتخزين المؤقت الأساسي.</p>
+    <p>يشرح هذا المستند كيفية تفعيل دعم الـ service worker في Angular في المشاريع التي أنشأتها باستخدام <a href="tools/cli">Angular CLI</a>. ثم يستخدم مثالًا ليريك service worker أثناء العمل، موضحًا التحميل والـ caching الأساسي.</p>
 
   <h2 id="adding-a-service-worker-to-your-project">
-    <a href="#adding-a-service-worker-to-your-project" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة عامل خدمة إلى مشروعك">إضافة عامل خدمة إلى مشروعك</a>
+    <a href="#adding-a-service-worker-to-your-project" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة service worker إلى مشروعك">إضافة service worker إلى مشروعك</a>
   </h2>
-  <p>لإعداد عامل الخدمة في Angular في مشروعك، نفّذ أمر CLI التالي:</p>
+  <p>لإعداد الـ service worker في Angular في مشروعك، نفّذ أمر CLI التالي:</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> add</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @angular/pwa</span></span></code></pre>
-  </div><p>تُعِدّ CLI تطبيقك لاستخدام عوامل الخدمة عبر الإجراءات التالية:</p>
+  </div><p>يُعِدّ الـ CLI تطبيقك لاستخدام الـ service workers عبر الإجراءات التالية:</p>
 
     <ol class="docs-ordered-list">
-      <li>تضيف الحزمة <code>@angular/service-worker</code> إلى مشروعك.</li>
-<li>تفعّل دعم بناء عامل الخدمة في CLI.</li>
-<li>تستورد عامل الخدمة وتسجّله ضمن مزوّدات (providers) جذر التطبيق.</li>
-<li>تحدّث ملف <code>index.html</code>:
+      <li>يضيف الـ package <code>@angular/service-worker</code> إلى مشروعك.</li>
+<li>يفعّل دعم بناء الـ service worker في الـ CLI.</li>
+<li>يستورد الـ service worker ويسجّله ضمن الـ root providers الخاصة بالتطبيق.</li>
+<li>يحدّث ملف <code>index.html</code>:
   <ul class="docs-list">
-    <li>تضمّن فيه رابطًا لإضافة ملف <code>manifest.webmanifest</code></li>
-<li>تضيف وسم meta للخاصية <code>theme-color</code></li>
+    <li>يضمّن فيه رابطًا لإضافة ملف <code>manifest.webmanifest</code></li>
+<li>يضيف وسم meta لـ <code>theme-color</code></li>
 
   </ul>
   </li>
-<li>تثبّت ملفات الأيقونات لدعم Progressive Web App (PWA) المثبَّت.</li>
-<li>تنشئ ملف إعداد عامل الخدمة المسمى <a href="ecosystem/service-workers/config"><code>ngsw-config.json</code></a>،
-الذي يحدد سلوكيات التخزين المؤقت وإعدادات أخرى.</li>
+<li>يثبّت ملفات الأيقونات لدعم Progressive Web App (PWA) المثبَّت.</li>
+<li>ينشئ ملف إعداد الـ service worker المسمى <a href="ecosystem/service-workers/config"><code>ngsw-config.json</code></a>،
+الذي يحدد سلوكيات الـ caching وإعدادات أخرى.</li>
 
     </ol>
     <p>الآن، ابنِ المشروع:</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> build</span></span></code></pre>
-  </div><p>أصبح مشروع CLI الآن مُعَدّاً لاستخدام عامل الخدمة في Angular.</p>
+  </div><p>أصبح مشروع CLI الآن مُعَدًّا لاستخدام الـ service worker في Angular.</p>
 
   <h2 id="service-worker-in-action-a-tour">
-    <a href="#service-worker-in-action-a-tour" class="docs-anchor" tabindex="-1" aria-label="رابط إلى عامل الخدمة أثناء العمل: جولة">عامل الخدمة أثناء العمل: جولة</a>
+    <a href="#service-worker-in-action-a-tour" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ service worker أثناء العمل: جولة">الـ service worker أثناء العمل: جولة</a>
   </h2>
-  <p>يوضح هذا القسم عامل خدمة أثناء العمل،
-باستخدام تطبيق تجريبي. لتفعيل دعم عامل الخدمة أثناء التطوير المحلي، استخدم إعداد الإنتاج بالأمر التالي:</p>
+  <p>يوضح هذا القسم service worker أثناء العمل،
+باستخدام تطبيق تجريبي. لتفعيل دعم الـ service worker أثناء التطوير المحلي، استخدم إعداد الإنتاج بالأمر التالي:</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> serve</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --configuration=production</span></span></code></pre>
   </div><p>أو يمكنك استخدام <a href="https://www.npmjs.com/package/http-server" target="_blank"><code>http-server package</code></a> من
-npm، وهي تدعم تطبيقات عامل الخدمة. شغّلها دون تثبيت باستخدام:</p>
+npm، وهو يدعم تطبيقات الـ service worker. شغّله دون تثبيت باستخدام:</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">npx</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> http-server</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -p</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 8080</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -c-1</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> dist/</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">project-nam</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">e</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">/browser</span></span></code></pre>
-  </div><p>سيقدّم هذا تطبيقك مع دعم عامل الخدمة على <a href="http://localhost:8080" target="_blank">http://localhost:8080</a>.</p>
+  </div><p>سيقدّم هذا تطبيقك مع دعم الـ service worker على <a href="http://localhost:8080" target="_blank">http://localhost:8080</a>.</p>
 
   <h3 id="initial-load">
     <a href="#initial-load" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحميل الأول">التحميل الأول</a>
   </h3>
-  <p>بينما يعمل الخادم على المنفذ <code>8080</code>، وجّه متصفحك إلى <code>http://localhost:8080</code>.
+  <p>بينما يعمل الخادم (server) على المنفذ <code>8080</code>، وجّه متصفحك إلى <code>http://localhost:8080</code>.
 ينبغي أن يُحمَّل تطبيقك بصورة طبيعية.</p>
 
       <div class="docs-alert docs-alert-tip">
-        <p><strong>نصيحة:</strong> عند اختبار عوامل الخدمة في Angular، يُستحسن استخدام نافذة تصفح خفي أو خاصة في متصفحك، لضمان ألا يقرأ عامل الخدمة من حالة متبقية سابقة، مما قد يسبب سلوكًا غير متوقع.</p>
+        <p><strong>نصيحة:</strong> عند اختبار الـ service workers في Angular، يُستحسن استخدام نافذة تصفح خفي أو خاصة في متصفحك، لضمان ألا يقرأ الـ service worker من حالة (state) متبقية سابقة، مما قد يسبب سلوكًا غير متوقع.</p>
       </div>
       
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>مفيد:</strong> إذا لم تكن تستخدم HTTPS، فلن يُسجَّل عامل الخدمة إلا عند الوصول إلى التطبيق على <code>localhost</code>.</p>
+        <p><strong>مفيد:</strong> إذا لم تكن تستخدم HTTPS، فلن يُسجَّل الـ service worker إلا عند الوصول إلى التطبيق على <code>localhost</code>.</p>
       </div>
       
   <h3 id="simulating-a-network-issue">
@@ -82,44 +82,44 @@ npm، وهي تدعم تطبيقات عامل الخدمة. شغّلها دون 
 
     </ol>
     <img alt="خيار العمل دون اتصال محدَّد في علامة التبويب Network" src="assets/images/guide/service-worker/offline-option.png"><p>الآن لا يستطيع التطبيق الوصول إلى الشبكة.</p>
-<p>بالنسبة إلى التطبيقات التي لا تستخدم عامل الخدمة في Angular، ستعرض إعادة التحميل الآن صفحة انقطاع الإنترنت في Chrome التي تقول "There is no Internet connection".</p>
-<p>أما مع إضافة عامل الخدمة في Angular، فيتغير سلوك التطبيق.
+<p>بالنسبة إلى التطبيقات التي لا تستخدم الـ service worker في Angular، ستعرض إعادة التحميل الآن صفحة انقطاع الإنترنت في Chrome التي تقول "There is no Internet connection".</p>
+<p>أما مع إضافة الـ service worker في Angular، فيتغير سلوك التطبيق.
 فعند إعادة التحميل، تُحمَّل الصفحة بصورة طبيعية.</p>
-<p>انظر إلى علامة التبويب Network للتحقق من أن عامل الخدمة نشط.</p>
-<img alt="الطلبات معلَّمة على أنها من ServiceWorker" src="assets/images/guide/service-worker/sw-active.png">
+<p>انظر إلى علامة التبويب Network للتحقق من أن الـ service worker نشط.</p>
+<img alt="الطلبات (request) معلَّمة على أنها من ServiceWorker" src="assets/images/guide/service-worker/sw-active.png">
       <div class="docs-alert docs-alert-helpful">
-        <p><strong>مفيد:</strong> تظهر حالة الطلبات في العمود "Size" على أنها <code>(ServiceWorker)</code>.
+        <p><strong>مفيد:</strong> تظهر حالة (state) الطلبات في العمود "Size" على أنها <code>(ServiceWorker)</code>.
 وهذا يعني أن الموارد لا تُحمَّل من الشبكة.
-بل تُحمَّل من ذاكرة التخزين المؤقت لعامل الخدمة.</p>
+بل تُحمَّل من الـ cache الخاص بالـ service worker.</p>
       </div>
       
   <h3 id="whats-being-cached">
-    <a href="#whats-being-cached" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ما الذي يُخزَّن مؤقتًا؟">ما الذي يُخزَّن مؤقتًا؟</a>
+    <a href="#whats-being-cached" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ما الذي يُحفَظ في الـ cache؟">ما الذي يُحفَظ في الـ cache؟</a>
   </h3>
-  <p>لاحظ أن جميع الملفات التي يحتاجها المتصفح لعرض هذا التطبيق مخزّنة مؤقتًا.
-فالإعداد الأولي الجاهز (boilerplate) في <code>ngsw-config.json</code> مضبوط لتخزين الموارد المحددة التي تستخدمها CLI:</p>
+  <p>لاحظ أن جميع الملفات التي يحتاجها المتصفح لعرض هذا التطبيق محفوظة في الـ cache.
+فإعداد الـ boilerplate في <code>ngsw-config.json</code> مضبوط لحفظ الموارد المحددة في الـ cache التي يستخدمها الـ CLI:</p>
 
   <ul class="docs-list">
-    <li><code>index.html</code> (و<code>index.csr.html</code> للتطبيقات التي تستخدم العرض من جهة الخادم (SSR) أو العرض المسبق)</li>
+    <li><code>index.html</code> (و<code>index.csr.html</code> للتطبيقات التي تستخدم الـ SSR أو الـ prerendering)</li>
 <li><code>favicon.ico</code> و<code>manifest.webmanifest</code></li>
-<li>مخرجات البناء (حزم JS وCSS)</li>
+<li>مخرجات البناء (الـ bundles الخاصة بـ JS وCSS)</li>
 <li>الصور والخطوط في أي مكان ضمن مخرجات المتصفح (افتراضيًا <code>./dist/&lt;project-name&gt;/browser/</code>)</li>
 
   </ul>
   
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> يتضمن ملف <code>ngsw-config.json</code> المُولَّد قائمة محدودة من امتدادات الخطوط والصور القابلة للتخزين المؤقت. وقد ترغب في بعض الحالات في تعديل نمط glob ليناسب احتياجاتك.</p>
+        <p><strong>مهم:</strong> يتضمن ملف <code>ngsw-config.json</code> المُولَّد قائمة محدودة من امتدادات الخطوط والصور القابلة للحفظ في الـ cache. وقد ترغب في بعض الحالات في تعديل نمط glob ليناسب احتياجاتك.</p>
       </div>
       
   <h3 id="making-changes-to-your-application">
     <a href="#making-changes-to-your-application" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إجراء تغييرات على تطبيقك">إجراء تغييرات على تطبيقك</a>
   </h3>
-  <p>بعد أن رأيت كيف يخزّن عامل الخدمة تطبيقك مؤقتًا، فالخطوة التالية هي فهم كيفية عمل التحديثات.
-أجرِ تغييرًا على التطبيق، وراقب عامل الخدمة وهو يثبّت التحديث:</p>
+  <p>بعد أن رأيت كيف يحفظ الـ service worker تطبيقك في الـ cache، فالخطوة التالية هي فهم كيفية عمل التحديثات.
+أجرِ تغييرًا على التطبيق، وراقب الـ service worker وهو يثبّت التحديث:</p>
 
     <ol class="docs-ordered-list">
       <li><p>إذا كنت تختبر في نافذة تصفح خفي، فافتح علامة تبويب ثانية فارغة.
-يبقي هذا حالة التصفح الخفي وذاكرة التخزين المؤقت قائمة أثناء اختبارك.</p>
+يبقي هذا حالة (state) التصفح الخفي والـ cache قائمة أثناء اختبارك.</p>
 </li>
 <li><p>أغلق علامة تبويب التطبيق، لا النافذة.
 وينبغي أن يغلق هذا أدوات المطوّر أيضًا.</p>
@@ -130,7 +130,7 @@ npm، وهي تدعم تطبيقات عامل الخدمة. شغّلها دون 
 </li>
 <li><p>غيّر النص <code>Hello, {{ title() }}</code> إلى <code>Bienvenue à {{ title() }}!</code>.</p>
 </li>
-<li><p>ابنِ المشروع وشغّل الخادم مرة أخرى:</p>
+<li><p>ابنِ المشروع وشغّل الخادم (server) مرة أخرى:</p>
 </li>
 
     </ol>
@@ -142,36 +142,36 @@ npm، وهي تدعم تطبيقات عامل الخدمة. شغّلها دون 
   <h3 id="updating-your-application-in-the-browser">
     <a href="#updating-your-application-in-the-browser" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تحديث تطبيقك في المتصفح">تحديث تطبيقك في المتصفح</a>
   </h3>
-  <p>انظر الآن كيف يتعامل المتصفح وعامل الخدمة مع التطبيق المحدَّث.</p>
+  <p>انظر الآن كيف يتعامل المتصفح والـ service worker مع التطبيق المحدَّث.</p>
 
     <ol class="docs-ordered-list">
       <li><p>افتح <a href="http://localhost:8080" target="_blank">http://localhost:8080</a> مرة أخرى في النافذة نفسها.
 ماذا يحدث؟</p>
 <img alt="ما زالت الصفحة تقول Welcome to Service Workers!" src="assets/images/guide/service-worker/welcome-msg-en.png"><p>ما الخطأ الذي حدث؟
 <em>لا شيء في الحقيقة!</em>
-فعامل الخدمة في Angular يؤدي عمله ويقدّم إصدار التطبيق الذي <strong>ثبّته</strong>، رغم توفر تحديث.
-وحرصًا على السرعة، لا ينتظر عامل الخدمة التحقق من التحديثات قبل أن يقدّم التطبيق الذي خزّنه.</p>
-<p>انظر إلى سجلات <code>http-server</code> لترى عامل الخدمة وهو يطلب <code>/ngsw.json</code>.</p>
+فالـ service worker في Angular يؤدي عمله ويقدّم إصدار التطبيق الذي <strong>ثبّته</strong>، رغم توفر تحديث.
+وحرصًا على السرعة، لا ينتظر الـ service worker التحقق من التحديثات قبل أن يقدّم التطبيق المحفوظ في الـ cache.</p>
+<p>انظر إلى سجلات <code>http-server</code> لترى الـ service worker وهو يطلب <code>/ngsw.json</code>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span>[2023-09-07T00:37:24.372Z]  "GET /ngsw.json?ngsw-cache-bust=0.9365263935102124" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.0.0 Safari/537.36"</span></span></code></pre>
-  </div><p>هكذا يتحقق عامل الخدمة من وجود تحديثات.</p>
+  </div><p>هكذا يتحقق الـ service worker من وجود تحديثات.</p>
 </li>
 <li><p>أعد تحميل الصفحة.</p>
-<img alt="تغيّر النص ليقول Bienvenue à app!" src="assets/images/guide/service-worker/welcome-msg-fr.png"><p>ثبّت عامل الخدمة الإصدار المحدَّث من تطبيقك <em>في الخلفية</em>، وفي المرة التالية التي تُحمَّل فيها الصفحة أو يُعاد تحميلها، ينتقل عامل الخدمة إلى أحدث إصدار.</p>
+<img alt="تغيّر النص ليقول Bienvenue à app!" src="assets/images/guide/service-worker/welcome-msg-fr.png"><p>ثبّت الـ service worker الإصدار المحدَّث من تطبيقك <em>في الخلفية</em>، وفي المرة التالية التي تُحمَّل فيها الصفحة أو يُعاد تحميلها، ينتقل الـ service worker إلى أحدث إصدار.</p>
 </li>
 
     </ol>
     
   <h2 id="service-worker-configuration">
-    <a href="#service-worker-configuration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعداد عامل الخدمة">إعداد عامل الخدمة</a>
+    <a href="#service-worker-configuration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعداد الـ service worker">إعداد الـ service worker</a>
   </h2>
-  <p>تدعم عوامل الخدمة في Angular خيارات إعداد شاملة عبر الواجهة <a href="api/service-worker/SwRegistrationOptions"><code>SwRegistrationOptions</code></a>، مما يوفر تحكمًا دقيقًا في سلوك التسجيل والتخزين المؤقت وتنفيذ السكربت.</p>
+  <p>تدعم الـ service workers في Angular خيارات إعداد شاملة عبر الواجهة <a href="api/service-worker/SwRegistrationOptions"><code>SwRegistrationOptions</code></a>، مما يوفر تحكمًا دقيقًا في سلوك التسجيل والـ caching وتنفيذ السكربت.</p>
 
   <h3 id="enabling-and-disabling-service-workers">
-    <a href="#enabling-and-disabling-service-workers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تفعيل عوامل الخدمة وتعطيلها">تفعيل عوامل الخدمة وتعطيلها</a>
+    <a href="#enabling-and-disabling-service-workers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تفعيل الـ service workers وتعطيلها">تفعيل الـ service workers وتعطيلها</a>
   </h3>
-  <p>يتحكم الخيار <code>enabled</code> فيما إذا كان عامل الخدمة سيُسجَّل وما إذا كانت الخدمات المرتبطة به ستحاول التواصل معه.</p>
+  <p>يتحكم الخيار <code>enabled</code> فيما إذا كان الـ service worker سيُسجَّل وما إذا كانت الـ services المرتبطة به ستحاول التواصل معه.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/ApplicationConfig">ApplicationConfig</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/isDevMode">isDevMode</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -186,9 +186,9 @@ npm، وهي تدعم تطبيقات عامل الخدمة. شغّلها دون 
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
   </div>
   <h3 id="cache-control-with-updateviacache">
-    <a href="#cache-control-with-updateviacache" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحكم في التخزين المؤقت باستخدام updateViaCache">التحكم في التخزين المؤقت باستخدام updateViaCache</a>
+    <a href="#cache-control-with-updateviacache" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحكم في الـ cache باستخدام updateViaCache">التحكم في الـ cache باستخدام updateViaCache</a>
   </h3>
-  <p>يتحكم الخيار <code>updateViaCache</code> في كيفية رجوع المتصفح إلى ذاكرة التخزين المؤقت لـ HTTP أثناء تحديثات عامل الخدمة. ويوفر هذا تحكمًا دقيقًا في وقت جلب المتصفح لسكربتات عامل الخدمة والوحدات المستوردة المحدَّثة.</p>
+  <p>يتحكم الخيار <code>updateViaCache</code> في كيفية رجوع المتصفح إلى الـ HTTP cache أثناء تحديثات الـ service worker. ويوفر هذا تحكمًا دقيقًا في وقت جلب المتصفح لسكربتات الـ service worker والـ modules المستوردة المحدَّثة.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> appConfig</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/ApplicationConfig">ApplicationConfig</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -202,16 +202,16 @@ npm، وهي تدعم تطبيقات عامل الخدمة. شغّلها دون 
   </div><p>يقبل الخيار <code>updateViaCache</code> القيم التالية:</p>
 
   <ul class="docs-list">
-    <li><strong><code>&#39;imports&#39;</code></strong> - يُرجَع إلى ذاكرة التخزين المؤقت لـ HTTP عند جلب السكربتات التي يستوردها سكربت عامل الخدمة، لا عند جلب سكربت عامل الخدمة نفسه</li>
-<li><strong><code>&#39;all&#39;</code></strong> - يُرجَع إلى ذاكرة التخزين المؤقت لـ HTTP عند جلب سكربت عامل الخدمة والسكربتات التي يستوردها معًا</li>
-<li><strong><code>&#39;none&#39;</code></strong> - لا يُرجَع إلى ذاكرة التخزين المؤقت لـ HTTP عند جلب سكربت عامل الخدمة ولا السكربتات التي يستوردها</li>
+    <li><strong><code>&#39;imports&#39;</code></strong> - يُرجَع إلى الـ HTTP cache عند جلب السكربتات التي يستوردها سكربت الـ service worker، لا عند جلب سكربت الـ service worker نفسه</li>
+<li><strong><code>&#39;all&#39;</code></strong> - يُرجَع إلى الـ HTTP cache عند جلب سكربت الـ service worker والسكربتات التي يستوردها معًا</li>
+<li><strong><code>&#39;none&#39;</code></strong> - لا يُرجَع إلى الـ HTTP cache عند جلب سكربت الـ service worker ولا السكربتات التي يستوردها</li>
 
   </ul>
   
   <h3 id="es-module-support-with-type-option">
-    <a href="#es-module-support-with-type-option" class="docs-anchor" tabindex="-1" aria-label="رابط إلى دعم وحدات ES عبر الخيار type">دعم وحدات ES عبر الخيار type</a>
+    <a href="#es-module-support-with-type-option" class="docs-anchor" tabindex="-1" aria-label="رابط إلى دعم الـ ES modules عبر الخيار type">دعم الـ ES modules عبر الخيار type</a>
   </h3>
-  <p>يتيح الخيار <code>type</code> تحديد نوع السكربت عند تسجيل عوامل الخدمة، مما يوفر دعمًا لميزات وحدات ES في سكربتات عامل الخدمة.</p>
+  <p>يتيح الخيار <code>type</code> تحديد نوع السكربت عند تسجيل الـ service workers، مما يوفر دعمًا لميزات الـ ES modules في سكربتات الـ service worker.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> appConfig</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/ApplicationConfig">ApplicationConfig</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -225,15 +225,15 @@ npm، وهي تدعم تطبيقات عامل الخدمة. شغّلها دون 
   </div><p>يقبل الخيار <code>type</code> القيم التالية:</p>
 
   <ul class="docs-list">
-    <li><strong><code>&#39;classic&#39;</code></strong> (الافتراضي) - التنفيذ التقليدي لسكربت عامل الخدمة. ميزات وحدات ES مثل <code>import</code> و<code>export</code> غير مسموح بها في السكربت</li>
-<li><strong><code>&#39;module&#39;</code></strong> - يسجّل السكربت بوصفه وحدة ES. ويسمح باستخدام صياغة <code>import</code>/<code>export</code> وميزات الوحدات</li>
+    <li><strong><code>&#39;classic&#39;</code></strong> (الافتراضي) - التنفيذ التقليدي لسكربت الـ service worker. ميزات الـ ES modules مثل <code>import</code> و<code>export</code> غير مسموح بها في السكربت</li>
+<li><strong><code>&#39;module&#39;</code></strong> - يسجّل السكربت بوصفه ES module. ويسمح باستخدام صياغة <code>import</code>/<code>export</code> وميزات الـ modules</li>
 
   </ul>
   
   <h3 id="registration-scope-control">
     <a href="#registration-scope-control" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التحكم في نطاق التسجيل">التحكم في نطاق التسجيل</a>
   </h3>
-  <p>يحدد الخيار <code>scope</code> نطاق تسجيل عامل الخدمة، وهو ما يقرر مجموعة عناوين URL التي يمكنه التحكم فيها.</p>
+  <p>يحدد الخيار <code>scope</code> نطاق تسجيل الـ service worker، وهو ما يقرر مجموعة عناوين URL التي يمكنه التحكم فيها.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> appConfig</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/ApplicationConfig">ApplicationConfig</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -246,8 +246,8 @@ npm، وهي تدعم تطبيقات عامل الخدمة. شغّلها دون 
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
   </div>
   <ul class="docs-list">
-    <li>يتحكم في عناوين URL التي يمكن لعامل الخدمة اعتراضها وإدارتها</li>
-<li>يكون النطاق افتراضيًا هو المجلد الذي يحتوي على سكربت عامل الخدمة</li>
+    <li>يتحكم في عناوين URL التي يمكن للـ service worker اعتراضها وإدارتها</li>
+<li>يكون النطاق افتراضيًا هو المجلد الذي يحتوي على سكربت الـ service worker</li>
 <li>يُستخدم عند استدعاء <code>ServiceWorkerContainer.register()</code></li>
 
   </ul>
@@ -255,7 +255,7 @@ npm، وهي تدعم تطبيقات عامل الخدمة. شغّلها دون 
   <h3 id="registration-strategy-configuration">
     <a href="#registration-strategy-configuration" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إعداد استراتيجية التسجيل">إعداد استراتيجية التسجيل</a>
   </h3>
-  <p>يحدد الخيار <code>registrationStrategy</code> متى سيُسجَّل عامل الخدمة في المتصفح، مما يتيح التحكم في توقيت التسجيل.</p>
+  <p>يحدد الخيار <code>registrationStrategy</code> متى سيُسجَّل الـ service worker في المتصفح، مما يتيح التحكم في توقيت التسجيل.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> appConfig</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/ApplicationConfig">ApplicationConfig</a><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -270,8 +270,8 @@ npm، وهي تدعم تطبيقات عامل الخدمة. شغّلها دون 
 
   <ul class="docs-list">
     <li><strong><code>&#39;registerWhenStable:timeout&#39;</code></strong> (الافتراضي: <code>&#39;registerWhenStable:30000&#39;</code>) - التسجيل بمجرد استقرار التطبيق (أي لا توجد مهام micro-/macro-tasks معلّقة)، على ألا يتأخر عن المهلة المحددة بالمللي ثانية
-المهلة مطلوبة. ودونها، تسجّل <code>&#39;registerWhenStable&#39;</code> عامل الخدمة فورًا.</li>
-<li><strong><code>&#39;registerImmediately&#39;</code></strong> - تسجيل عامل الخدمة فورًا</li>
+المهلة مطلوبة. ودونها، تسجّل <code>&#39;registerWhenStable&#39;</code> الـ service worker فورًا.</li>
+<li><strong><code>&#39;registerImmediately&#39;</code></strong> - تسجيل الـ service worker فورًا</li>
 <li><strong><code>&#39;registerWithDelay:timeout&#39;</code></strong> - التسجيل بعد تأخير بمقدار المهلة المحددة بالمللي ثانية</li>
 
   </ul>
@@ -296,7 +296,7 @@ npm، وهي تدعم تطبيقات عامل الخدمة. شغّلها دون 
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }),</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ],</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
-  </div><p>يمكنك أيضًا توفير دالة مصنع (factory) تُرجع كائنًا قابلًا للمراقبة (observable) لتخصيص توقيت التسجيل:</p>
+  </div><p>يمكنك أيضًا توفير دالة (function) factory تُرجع observable لتخصيص توقيت التسجيل:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/ApplicationConfig">ApplicationConfig</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/isDevMode">isDevMode</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -313,7 +313,7 @@ npm، وهي تدعم تطبيقات عامل الخدمة. شغّلها دون 
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">};</span></span></code></pre>
   </div>
   <h2 id="more-on-angular-service-workers">
-    <a href="#more-on-angular-service-workers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المزيد عن عوامل الخدمة في Angular">المزيد عن عوامل الخدمة في Angular</a>
+    <a href="#more-on-angular-service-workers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المزيد عن الـ service workers في Angular">المزيد عن الـ service workers في Angular</a>
   </h2>
   <p>قد تهمك أيضًا المواضيع التالية:</p>
 
@@ -324,7 +324,7 @@ npm، وهي تدعم تطبيقات عامل الخدمة. شغّلها دون 
     </a>
     
     <a class="docs-pill" href="ecosystem/service-workers/communications">
-      التواصل مع عامل الخدمة
+      التواصل مع الـ service worker
     </a>
     
     <a class="docs-pill" href="ecosystem/service-workers/push-notifications">
@@ -332,11 +332,11 @@ npm، وهي تدعم تطبيقات عامل الخدمة. شغّلها دون 
     </a>
     
     <a class="docs-pill" href="ecosystem/service-workers/devops">
-      عمليات DevOps لعامل الخدمة
+      عمليات DevOps للـ service worker
     </a>
     
     <a class="docs-pill" href="ecosystem/service-workers/app-shell">
-      نمط هيكل التطبيق (app shell)
+      نمط هيكل التطبيق
     </a>
     
 

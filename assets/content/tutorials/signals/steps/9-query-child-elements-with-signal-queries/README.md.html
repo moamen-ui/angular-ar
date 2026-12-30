@@ -4,11 +4,11 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">الاستعلام عن العناصر الابنة باستخدام استعلامات الإشارات</h1>
+    <h1 tabindex="-1">الاستعلام عن العناصر الابنة باستخدام الـ signal queries</h1>
   </div>
     </header>
-    <p>بعد أن تعلّمت <a href="tutorials/signals/8-using-signals-with-directives">كيفية استخدام الإشارات (signals) مع الموجّهات</a>، لنستكشف واجهات الاستعلام (query) القائمة على الإشارات. توفّر هذه الواجهات طريقة تفاعلية للوصول إلى المكوّنات (components) والموجّهات (directives) الابنة والتعامل معها. ويمكن لكل من المكوّنات والموجّهات أن تجري استعلامات وأن يُستعلم عنها أيضًا. وعلى عكس ViewChild التقليدي، تتحدّث استعلامات الإشارات تلقائيًا وتوفّر وصولًا آمن الأنواع إلى المكوّنات والموجّهات الابنة.</p>
-<p>في هذا النشاط، ستضيف استعلامات viewChild للتعامل برمجيًا مع المكوّنات الابنة.</p>
+    <p>بعد أن تعلّمت <a href="tutorials/signals/8-using-signals-with-directives">كيفية استخدام الـ signals مع الـ directives</a>، لنستكشف الـ query APIs القائمة على الـ signals. توفّر هذه الـ APIs طريقة تفاعلية (reactive) للوصول إلى الـ components والـ directives الأبناء (child) والتعامل معها. ويمكن لكل من الـ components والـ directives أن تجري queries وأن يُستعلم عنها أيضًا. وعلى عكس ViewChild التقليدي، تتحدّث الـ signal queries تلقائيًا وتوفّر وصولًا آمن الأنواع (type-safe) إلى الـ components والـ directives الأبناء.</p>
+<p>في هذا النشاط، ستضيف الـ viewChild queries للتعامل برمجيًا مع الـ components الأبناء.</p>
 <hr />
     <ol class="docs-steps">
       
@@ -19,7 +19,7 @@
     <a href="#add-viewchild-import" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أضف استيراد viewChild">أضف استيراد viewChild</a>
   </h3>
   
-      <p>أولًا، أضف استيراد <a href="api/core/viewChild"><code>viewChild</code></a> للوصول إلى المكوّنات الابنة في <code>app.ts</code>.</p>
+      <p>أولًا، أضف استيراد <a href="api/core/viewChild"><code>viewChild</code></a> للوصول إلى الـ components الأبناء في <code>app.ts</code>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/computed">computed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/viewChild">viewChild</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/ChangeDetectionStrategy">ChangeDetectionStrategy</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
@@ -30,16 +30,16 @@
       <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="create-viewchild-queries">
-    <a href="#create-viewchild-queries" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنشئ استعلامات viewChild">أنشئ استعلامات viewChild</a>
+    <a href="#create-viewchild-queries" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنشئ الـ viewChild queries">أنشئ الـ viewChild queries</a>
   </h3>
   
-      <p>أضف استعلامات viewChild إلى المكوّن App للوصول إلى المكوّنات الابنة.</p>
+      <p>أضف الـ viewChild queries إلى الـ component App للوصول إلى الـ components الأبناء.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// <a href="api/core/Query">Query</a> APIs to access child components</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">firstProduct </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/viewChild">viewChild</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(ProductCard);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">cartSummary </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/viewChild">viewChild</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(CartSummary);</span></span></code></pre>
-  </div><p>تنشئ هذه الاستعلامات إشارات تشير إلى نسخ (instances) المكوّنات الابنة.</p>
+  </div><p>تنشئ هذه الـ queries signals تشير إلى نسخ الـ components الأبناء.</p>
 
     </li>
     
@@ -47,10 +47,10 @@
       <span class="docs-step-number" aria-hidden="true"></span>
       
   <h3 id="implement-parent-methods">
-    <a href="#implement-parent-methods" class="docs-anchor" tabindex="-1" aria-label="رابط إلى نفّذ دوال المكوّن الأب">نفّذ دوال المكوّن الأب</a>
+    <a href="#implement-parent-methods" class="docs-anchor" tabindex="-1" aria-label="رابط إلى نفّذ دوال الـ component الأب">نفّذ دوال الـ component الأب</a>
   </h3>
   
-      <p>استخدم استعلامات viewChild لاستدعاء دوال المكوّنات الابنة في <code>app.ts</code>:</p>
+      <p>استخدم الـ viewChild queries لاستدعاء دوال الـ components الأبناء في <code>app.ts</code>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">showFirstProductDetails</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() {</span></span>
@@ -83,10 +83,10 @@
 <li><strong>"Initiate Checkout"</strong> - يستدعي <code>initiateCheckout()</code> في CartSummary</li>
 
   </ul>
-  <p>انقر الأزرار لترى كيف تمكّن استعلامات viewChild المكوّنات الأب من التحكم في سلوك المكوّنات الابنة.</p>
+  <p>انقر الأزرار لترى كيف تمكّن الـ viewChild queries الـ components الآباء (parent) من التحكم في سلوك الـ components الأبناء.</p>
 
     </li>
     
     </ol>
-    <p>رائع! لقد تعلّمت كيف تستخدم واجهات الاستعلام القائمة على الإشارات للتعامل مع المكوّنات الابنة:</p>
-<p>في الدرس التالي، ستتعرّف على <a href="tutorials/signals/10-reacting-to-signal-changes-with-effect">كيفية الاستجابة لتغيّرات الإشارات باستخدام effect</a>!</p>
+    <p>رائع! لقد تعلّمت كيف تستخدم الـ query APIs القائمة على الـ signals للتعامل مع الـ components الأبناء:</p>
+<p>في الدرس التالي، ستتعرّف على <a href="tutorials/signals/10-reacting-to-signal-changes-with-effect">كيفية الاستجابة لتغيّرات الـ signals باستخدام effect</a>!</p>

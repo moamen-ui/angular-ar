@@ -1,0 +1,1 @@
+import{t as te}from"./chunk-DqMbjeJ5.js";import{Ur as SU,Wi as jd,aa as mv}from"./main-SMIEJPB6.js";SU();var f=(()=>{class e{static ɵfac=function(o){return new(o||e)};static ɵcmp=mv({type:e,selectors:[[`app-root`]],decls:1,vars:0,template:function(o,i){o&1&&jd(0,`app-actor-form`)},dependencies:[te],encapsulation:2})}return e})();export{f as AppComponent};

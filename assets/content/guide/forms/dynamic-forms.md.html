@@ -8,8 +8,8 @@
   </div>
     </header>
     <p>يمكن أن تتشابه نماذج كثيرة، مثل الاستبيانات، تشابهًا كبيرًا في الشكل والغرض.
-ولجعل توليد إصدارات مختلفة من نموذج كهذا أسرع وأسهل، يمكنك إنشاء <em>قالب نموذج ديناميكي</em> يعتمد على بيانات وصفية (metadata) تصف نموذج كائنات الأعمال.
-ثم تستخدم القالب لتوليد نماذج جديدة تلقائيًا، وفقًا للتغييرات في نموذج البيانات.</p>
+ولجعل توليد إصدارات مختلفة من نموذج كهذا أسرع وأسهل، يمكنك إنشاء <em>template لنموذج ديناميكي</em> يعتمد على الـ metadata الذي يصف نموذج كائنات (object) الأعمال.
+ثم تستخدم الـ template لتوليد نماذج جديدة تلقائيًا، وفقًا للتغييرات في نموذج البيانات.</p>
 <p>تفيد هذه التقنية بشكل خاص عندما يكون لديك نوع من النماذج يجب أن يتغير محتواه باستمرار لتلبية متطلبات الأعمال والمتطلبات التنظيمية سريعة التغير.
 ومن حالات الاستخدام المعتادة الاستبيان.
 فقد تحتاج إلى الحصول على مدخلات من المستخدمين في سياقات مختلفة.
@@ -21,10 +21,10 @@
 <p>يرشدك الدرس التعليمي خلال الخطوات التالية:</p>
 
     <ol class="docs-ordered-list">
-      <li>تفعيل النماذج التفاعلية (reactive forms) لمشروع.</li>
-<li>إنشاء نموذج بيانات لتمثيل عناصر تحكم النموذج.</li>
+      <li>تفعيل الـ reactive forms لمشروع.</li>
+<li>إنشاء نموذج بيانات لتمثيل الـ form controls.</li>
 <li>ملء نموذج البيانات ببيانات تجريبية.</li>
-<li>تطوير مكوّن (component) لإنشاء عناصر تحكم النموذج ديناميكيًا.</li>
+<li>تطوير component لإنشاء الـ form controls ديناميكيًا.</li>
 
     </ol>
     <p>يستخدم النموذج الذي تنشئه التحقق (validation) من المدخلات والتنسيق لتحسين تجربة المستخدم.
@@ -32,10 +32,10 @@
 <p>يمكن أن تتطور النسخة الأساسية لتدعم تنوعًا أغنى من الأسئلة، وعرضًا أكثر سلاسة، وتجربة مستخدم أفضل.</p>
 
   <h2 id="enable-reactive-forms-for-your-project">
-    <a href="#enable-reactive-forms-for-your-project" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تفعيل النماذج التفاعلية لمشروعك">تفعيل النماذج التفاعلية لمشروعك</a>
+    <a href="#enable-reactive-forms-for-your-project" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تفعيل الـ reactive forms لمشروعك">تفعيل الـ reactive forms لمشروعك</a>
   </h2>
-  <p>تعتمد النماذج الديناميكية على النماذج التفاعلية.</p>
-<p>لمنح التطبيق إمكانية الوصول إلى موجّهات (directives) النماذج التفاعلية، استورد <a href="api/forms/ReactiveFormsModule"><code>ReactiveFormsModule</code></a> من الحزمة <code>@angular/forms</code> في المكوّنات اللازمة.</p>
+  <p>تعتمد النماذج الديناميكية على الـ reactive forms.</p>
+<p>لمنح التطبيق إمكانية الوصول إلى الـ directives الخاصة بالـ reactive forms، استورد <a href="api/forms/ReactiveFormsModule"><code>ReactiveFormsModule</code></a> من الـ package <code>@angular/forms</code> في الـ components اللازمة.</p>
 <div class="docs-code-multifile" style="display: none">
     <div class="docs-code" path="adev/src/content/examples/dynamic-form/src/app/dynamic-form.component.ts" header="dynamic-form.component.ts">
     <div class="docs-code-header"><h3>dynamic-form.component.ts</h3></div>
@@ -91,11 +91,11 @@
   <h2 id="create-a-form-object-model">
     <a href="#create-a-form-object-model" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء نموذج كائنات للنموذج">إنشاء نموذج كائنات للنموذج</a>
   </h2>
-  <p>يتطلب النموذج الديناميكي نموذج كائنات يمكنه وصف جميع السيناريوهات التي تحتاج إليها وظيفة النموذج.
-نموذج طلب توظيف الأبطال في المثال عبارة عن مجموعة من الأسئلة، أي إن كل عنصر تحكم في النموذج يجب أن يطرح سؤالًا ويقبل إجابة.</p>
+  <p>يتطلب النموذج الديناميكي نموذج كائنات (object) يمكنه وصف جميع السيناريوهات التي تحتاج إليها وظيفة النموذج.
+نموذج طلب توظيف الأبطال في المثال عبارة عن مجموعة من الأسئلة، أي إن كل control في النموذج يجب أن يطرح سؤالًا ويقبل إجابة.</p>
 <p>يجب أن يمثل نموذج البيانات لهذا النوع من النماذج سؤالًا.
-يتضمن المثال المكوّن <code>DynamicFormQuestionComponent</code>، الذي يعرّف السؤال بوصفه الكائن الأساسي في نموذج البيانات.</p>
-<p>الصنف <code>QuestionBase</code> التالي هو صنف أساس لمجموعة من عناصر التحكم التي يمكنها تمثيل السؤال وإجابته في النموذج.</p>
+يتضمن المثال الـ component <code>DynamicFormQuestionComponent</code>، الذي يعرّف السؤال بوصفه الكائن الأساسي في نموذج البيانات.</p>
+<p>الصنف <code>QuestionBase</code> التالي هو صنف (class) أساس لمجموعة من الـ controls التي يمكنها تمثيل السؤال وإجابته في النموذج.</p>
 <div class="docs-code" path="adev/src/content/examples/dynamic-form/src/app/question-base.ts" header="question-base.ts">
     <div class="docs-code-header"><h3>question-base.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> QuestionBase</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">T</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; {</span></span>
@@ -132,11 +132,11 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h3 id="define-control-classes">
-    <a href="#define-control-classes" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعريف أصناف عناصر التحكم">تعريف أصناف عناصر التحكم</a>
+    <a href="#define-control-classes" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعريف أصناف الـ controls">تعريف أصناف الـ controls</a>
   </h3>
-  <p>من هذا الأساس، يشتق المثال صنفين جديدين، هما <code>TextboxQuestion</code> و<code>DropdownQuestion</code>، يمثلان نوعين مختلفين من عناصر التحكم.
-عندما تنشئ قالب (template) النموذج في الخطوة التالية، فإنك تنشئ نسخًا من أنواع الأسئلة المحددة هذه لعرض عناصر التحكم المناسبة ديناميكيًا.</p>
-<p>يُمثَّل نوع عنصر التحكم <code>TextboxQuestion</code> في قالب النموذج باستخدام العنصر <code>&lt;input&gt;</code>. فهو يعرض سؤالًا ويتيح للمستخدمين إدخال البيانات. تُعرَّف السمة <code>type</code> للعنصر بناءً على الحقل <code>type</code> المحدد في الوسيط <code>options</code> (على سبيل المثال <code>text</code> و<code>email</code> و<code>url</code>).</p>
+  <p>من هذا الأساس، يشتق المثال صنفين (class) جديدين، هما <code>TextboxQuestion</code> و<code>DropdownQuestion</code>، يمثلان نوعين (type) مختلفين من الـ controls.
+عندما تنشئ الـ template الخاص بالنموذج في الخطوة التالية، فإنك تنشئ نسخًا من أنواع الأسئلة المحددة هذه لعرض الـ controls المناسبة ديناميكيًا.</p>
+<p>يُمثَّل نوع الـ control <code>TextboxQuestion</code> في الـ template الخاص بالنموذج باستخدام العنصر <code>&lt;input&gt;</code>. فهو يعرض سؤالًا ويتيح للمستخدمين إدخال البيانات. تُعرَّف السمة <code>type</code> للعنصر (element) بناءً على الحقل <code>type</code> المحدد في الوسيط <code>options</code> (على سبيل المثال <code>text</code> و<code>email</code> و<code>url</code>).</p>
 <div class="docs-code" path="adev/src/content/examples/dynamic-form/src/app/question-textbox.ts" header="question-textbox.ts">
     <div class="docs-code-header"><h3>question-textbox.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {QuestionBase} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> './question-base'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -144,7 +144,7 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> TextboxQuestion</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> extends</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> QuestionBase</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; {</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  override</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70"> controlType</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'textbox'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>يعرض نوع عنصر التحكم <code>DropdownQuestion</code> قائمة من الخيارات في صندوق اختيار.</p>
+  </div><p>يعرض نوع الـ control <code>DropdownQuestion</code> قائمة من الخيارات في صندوق اختيار.</p>
 <div class="docs-code" path="adev/src/content/examples/dynamic-form/src/app/question-dropdown.ts" header="question-dropdown.ts">
     <div class="docs-code-header"><h3>question-dropdown.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {QuestionBase} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> './question-base'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -154,11 +154,11 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h3 id="compose-form-groups">
-    <a href="#compose-form-groups" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تركيب مجموعات النماذج">تركيب مجموعات النماذج</a>
+    <a href="#compose-form-groups" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تركيب الـ form groups">تركيب الـ form groups</a>
   </h3>
-  <p>يستخدم النموذج الديناميكي خدمة (service) لإنشاء مجموعات من عناصر تحكم الإدخال، بناءً على نموذج البيانات.
-تبني <code>QuestionControlService</code> التالية <a href="api/forms/FormGroup"><code>FormGroup</code></a> من نسخ (instances) <a href="api/forms/FormControl"><code>FormControl</code></a> انطلاقًا من البيانات الوصفية في نموذج السؤال.
-يمكنك تحديد القيم الافتراضية وقواعد التحقق.</p>
+  <p>يستخدم النموذج الديناميكي service لإنشاء مجموعات من الـ controls الخاصة بالإدخال، بناءً على نموذج البيانات.
+يبني <code>QuestionControlService</code> التالي <a href="api/forms/FormGroup"><code>FormGroup</code></a> من نسخ <a href="api/forms/FormControl"><code>FormControl</code></a> انطلاقًا من الـ metadata في نموذج السؤال.
+يمكنك تحديد القيم الافتراضية وقواعد التحقق (validation).</p>
 <div class="docs-code" path="adev/src/content/examples/dynamic-form/src/app/question-control.service.ts" header="question-control.service.ts">
     <div class="docs-code-header"><h3>question-control.service.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Injectable">Injectable</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -183,11 +183,11 @@
   <h2 id="compose-dynamic-form-contents">
     <a href="#compose-dynamic-form-contents" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تركيب محتويات النموذج الديناميكي">تركيب محتويات النموذج الديناميكي</a>
   </h2>
-  <p>يُمثَّل النموذج الديناميكي نفسه بمكوّن حاوٍ، تضيفه في خطوة لاحقة.
-ويُمثَّل كل سؤال في قالب مكوّن النموذج بوسم <code>&lt;app-question&gt;</code>، الذي يطابق نسخة من <code>DynamicFormQuestionComponent</code>.</p>
-<p>المكوّن <code>DynamicFormQuestionComponent</code> مسؤول عن عرض تفاصيل سؤال واحد بناءً على القيم الموجودة في كائن السؤال المرتبط بالبيانات.
-ويعتمد النموذج على <a href="api/forms/FormGroupDirective" title="مرجع الواجهة البرمجية">الموجّه <code>[formGroup]</code></a> لربط HTML القالب بكائنات عناصر التحكم التي يستند إليها.
-يستقبل <code>DynamicFormQuestionComponent</code> مجموعة النموذج التي بنتها <code>QuestionControlService</code> ويعرض عنصر التحكم الخاص بسؤاله، مع إظهار حالة التحقق بناءً على القواعد المحددة هناك.</p>
+  <p>يُمثَّل النموذج الديناميكي نفسه بـ component حاوٍ، تضيفه في خطوة لاحقة.
+ويُمثَّل كل سؤال في الـ template الخاص بـ component النموذج بوسم <code>&lt;app-question&gt;</code>، الذي يطابق نسخة من <code>DynamicFormQuestionComponent</code>.</p>
+<p>الـ component <code>DynamicFormQuestionComponent</code> مسؤول عن عرض تفاصيل سؤال واحد بناءً على القيم الموجودة في كائن (object) السؤال المرتبط بالبيانات.
+ويعتمد النموذج على <a href="api/forms/FormGroupDirective" title="مرجع الـ API">الـ directive <code>[formGroup]</code></a> لربط HTML الخاص بالـ template بكائنات الـ controls التي يستند إليها.
+يستقبل <code>DynamicFormQuestionComponent</code> الـ form group الذي بناه <code>QuestionControlService</code> ويعرض الـ control الخاص بسؤاله، مع إظهار حالة (state) التحقق (validation) بناءً على القواعد المحددة هناك.</p>
 <div class="docs-code-multifile" style="display: none">
     <div class="docs-code" path="adev/src/content/examples/dynamic-form/src/app/dynamic-form-question.component.html" header="dynamic-form-question.component.html">
     <div class="docs-code-header"><h3>dynamic-form-question.component.html</h3></div>
@@ -236,19 +236,19 @@
   </div>
     </div><p>الغرض من <code>DynamicFormQuestionComponent</code> هو عرض أنواع الأسئلة المعرَّفة في نموذج البيانات لديك.
 ليس لديك سوى نوعين من الأسئلة حتى الآن، لكن يمكنك تخيل الكثير غيرهما.
-تحدد الكتلة <code>@switch</code> في القالب نوع السؤال المطلوب عرضه.
-وتستخدم هذه الكتلة موجّهين لهما المحدِّدان <a href="api/forms/FormControlName" title="مرجع الواجهة البرمجية للموجّه FormControlName"><code>formControlName</code></a> و<a href="api/forms/FormGroupDirective" title="مرجع الواجهة البرمجية للموجّه FormGroupDirective"><code>formGroup</code></a>.
-وكلا الموجّهين معرَّف في <a href="api/forms/ReactiveFormsModule"><code>ReactiveFormsModule</code></a>.</p>
+تحدد الكتلة <code>@switch</code> في الـ template نوع السؤال المطلوب عرضه.
+وتستخدم هذه الكتلة directives لها الـ selectors <a href="api/forms/FormControlName" title="مرجع الـ API للـ directive FormControlName"><code>formControlName</code></a> و<a href="api/forms/FormGroupDirective" title="مرجع الـ API للـ directive FormGroupDirective"><code>formGroup</code></a>.
+وكلا الـ directives معرَّفة في <a href="api/forms/ReactiveFormsModule"><code>ReactiveFormsModule</code></a>.</p>
 
   <h3 id="supply-data">
     <a href="#supply-data" class="docs-anchor" tabindex="-1" aria-label="رابط إلى توفير البيانات">توفير البيانات</a>
   </h3>
-  <p>تحتاج إلى خدمة أخرى لتوفير مجموعة محددة من الأسئلة التي يُبنى منها نموذج معيّن.
-في هذا التمرين، تنشئ <code>QuestionService</code> لتوفير مصفوفة الأسئلة هذه من البيانات التجريبية المكتوبة مباشرة في الشيفرة.
-في تطبيق واقعي، قد تجلب الخدمة البيانات من نظام خلفي.
-لكن النقطة الأساسية هي أنك تتحكم في أسئلة طلب التوظيف للأبطال بالكامل من خلال الكائنات التي تُرجعها <code>QuestionService</code>.
+  <p>تحتاج إلى service آخر لتوفير مجموعة محددة من الأسئلة التي يُبنى منها نموذج معيّن.
+في هذا التمرين، تنشئ <code>QuestionService</code> لتوفير مصفوفة (array) الأسئلة هذه من البيانات التجريبية المكتوبة مباشرة في الشيفرة.
+في تطبيق واقعي، قد يجلب الـ service البيانات من نظام backend.
+لكن النقطة الأساسية هي أنك تتحكم في أسئلة طلب التوظيف للأبطال بالكامل من خلال الكائنات (object) التي تُرجعها <code>QuestionService</code>.
 ولصيانة الاستبيان مع تغير المتطلبات، لا تحتاج إلا إلى إضافة الكائنات في المصفوفة <code>questions</code> وتحديثها وإزالتها.</p>
-<p>توفر <code>QuestionService</code> مجموعة من الأسئلة في صورة مصفوفة مرتبطة بالأسئلة المعرَّفة عبر <a href="api/core/input"><code>input()</code></a>.</p>
+<p>يوفر <code>QuestionService</code> مجموعة من الأسئلة في صورة مصفوفة مرتبطة بالأسئلة المعرَّفة عبر <a href="api/core/input"><code>input()</code></a>.</p>
 <div class="docs-code" path="adev/src/content/examples/dynamic-form/src/app/question.service.ts" header="question.service.ts">
     <div class="docs-code-header"><h3>question.service.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Injectable">Injectable</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -296,10 +296,10 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h2 id="create-a-dynamic-form-template">
-    <a href="#create-a-dynamic-form-template" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء قالب نموذج ديناميكي">إنشاء قالب نموذج ديناميكي</a>
+    <a href="#create-a-dynamic-form-template" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء template لنموذج ديناميكي">إنشاء template لنموذج ديناميكي</a>
   </h2>
-  <p>المكوّن <code>DynamicFormComponent</code> هو نقطة الدخول والحاوية الرئيسية للنموذج، الذي يُمثَّل باستخدام <code>&lt;app-dynamic-form&gt;</code> في القالب.</p>
-<p>يعرض المكوّن <code>DynamicFormComponent</code> قائمة من الأسئلة عبر ربط كل منها بعنصر <code>&lt;app-question&gt;</code> يطابق <code>DynamicFormQuestionComponent</code>.</p>
+  <p>الـ component <code>DynamicFormComponent</code> هو نقطة الدخول والحاوية الرئيسية للنموذج، الذي يُمثَّل باستخدام <code>&lt;app-dynamic-form&gt;</code> في الـ template.</p>
+<p>يعرض الـ component <code>DynamicFormComponent</code> قائمة من الأسئلة عبر ربط كل منها بعنصر <code>&lt;app-question&gt;</code> يطابق <code>DynamicFormQuestionComponent</code>.</p>
 <div class="docs-code-multifile" style="display: none">
     <div class="docs-code" path="adev/src/content/examples/dynamic-form/src/app/dynamic-form.component.html" header="dynamic-form.component.html">
     <div class="docs-code-header"><h3>dynamic-form.component.html</h3></div>
@@ -354,7 +354,7 @@
   <h3 id="display-the-form">
     <a href="#display-the-form" class="docs-anchor" tabindex="-1" aria-label="رابط إلى عرض النموذج">عرض النموذج</a>
   </h3>
-  <p>لعرض نسخة من النموذج الديناميكي، يمرر القالب الهيكلي للمكوّن <code>AppComponent</code> المصفوفة <code>questions</code> التي تُرجعها <code>QuestionService</code> إلى مكوّن حاوية النموذج <code>&lt;app-dynamic-form&gt;</code>.</p>
+  <p>لعرض نسخة من النموذج الديناميكي، يمرر الـ template الهيكلي للـ component <code>AppComponent</code> المصفوفة <code>questions</code> التي تُرجعها <code>QuestionService</code> إلى component حاوية النموذج <code>&lt;app-dynamic-form&gt;</code>.</p>
 <div class="docs-code" path="adev/src/content/examples/dynamic-form/src/app/app.component.ts" header="app.component.ts">
     <div class="docs-code-header"><h3>app.component.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, inject} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -380,14 +380,14 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> class</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> AppComponent</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  questions$</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Observable</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">QuestionBase</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;[]&gt; </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> inject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(QuestionService).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">getQuestions</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>يتيح لك هذا الفصل بين نموذج البيانات والبيانات إعادة استخدام المكوّنات لأي نوع من الاستطلاعات، ما دام متوافقًا مع نموذج كائن <em>السؤال</em>.</p>
+  </div><p>يتيح لك هذا الفصل بين نموذج البيانات والبيانات إعادة استخدام الـ components لأي نوع من الاستطلاعات، ما دام متوافقًا مع نموذج كائن (object) <em>السؤال</em>.</p>
 
   <h3 id="ensuring-valid-data">
     <a href="#ensuring-valid-data" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ضمان صحة البيانات">ضمان صحة البيانات</a>
   </h3>
-  <p>يستخدم قالب النموذج ربط البيانات الديناميكي للبيانات الوصفية لعرض النموذج دون وضع أي افتراضات ثابتة في الشيفرة حول أسئلة بعينها.
-ويضيف كلًا من البيانات الوصفية لعناصر التحكم ومعايير التحقق ديناميكيًا.</p>
-<p>ولضمان صحة المدخلات، يظل زر <em>Save</em> معطلًا حتى يصبح النموذج في حالة صالحة.
+  <p>يستخدم الـ template الخاص بالنموذج الـ data binding الديناميكي للـ metadata لعرض النموذج دون وضع أي افتراضات ثابتة في الشيفرة حول أسئلة بعينها.
+ويضيف كلًا من الـ metadata الخاص بالـ controls ومعايير التحقق (validation) ديناميكيًا.</p>
+<p>ولضمان صحة المدخلات، يظل زر <em>Save</em> معطلًا حتى يصبح النموذج في حالة (state) صالحة.
 وعندما يكون النموذج صالحًا، انقر على <em>Save</em> فيعرض التطبيق قيم النموذج الحالية بصيغة JSON.</p>
 <p>يوضح الشكل التالي النموذج النهائي.</p>
 <img alt="نموذج ديناميكي" src="assets/images/guide/dynamic-form/dynamic-form.png">
@@ -398,7 +398,7 @@
     <nav class="docs-pill-row">
       
     <a class="docs-pill" href="guide/forms/reactive-forms#validating-form-input">
-      التحقق من مدخلات النموذج
+      التحقق (validation) من مدخلات النموذج
     </a>
     
     <a class="docs-pill" href="guide/forms/form-validation">

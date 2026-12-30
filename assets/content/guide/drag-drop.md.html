@@ -11,20 +11,20 @@
   <h2 id="overview">
     <a href="#overview" class="docs-anchor" tabindex="-1" aria-label="رابط إلى نظرة عامة">نظرة عامة</a>
   </h2>
-  <p>تصف هذه الصفحة موجّهات (directives) السحب والإفلات التي تتيح لك بسرعة إنشاء واجهات سحب وإفلات تتضمن ما يلي:</p>
+  <p>تصف هذه الصفحة الـ directives الخاصة بالسحب والإفلات التي تتيح لك بسرعة إنشاء واجهات سحب وإفلات (interface) تتضمن ما يلي:</p>
 
   <ul class="docs-list">
     <li>السحب الحر</li>
-<li>إنشاء قائمة من عناصر قابلة للسحب يمكن إعادة ترتيبها</li>
+<li>إنشاء قائمة من عناصر (element) قابلة للسحب يمكن إعادة ترتيبها</li>
 <li>نقل العناصر القابلة للسحب بين القوائم</li>
 <li>الرسوم المتحركة للسحب</li>
 <li>تقييد العناصر القابلة للسحب على محور أو داخل عنصر</li>
 <li>إضافة مقابض سحب مخصصة</li>
 <li>إضافة معاينات أثناء السحب</li>
-<li>إضافة عنصر نائب مخصص للسحب</li>
+<li>إضافة placeholder مخصص للسحب</li>
 
   </ul>
-  <p>للاطلاع على المرجع الكامل لواجهة البرمجة، راجع <a href="api#angular_cdk_drag-drop">صفحة مرجع واجهة السحب والإفلات في Angular CDK</a>.</p>
+  <p>للاطلاع على مرجع الـ API الكامل، راجع <a href="api#angular_cdk_drag-drop">صفحة مرجع الـ API الخاص بالسحب والإفلات في Angular CDK</a>.</p>
 
   <h2 id="before-you-start">
     <a href="#before-you-start" class="docs-anchor" tabindex="-1" aria-label="رابط إلى قبل أن تبدأ">قبل أن تبدأ</a>
@@ -33,7 +33,7 @@
   <h3 id="cdk-installation">
     <a href="#cdk-installation" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تثبيت CDK">تثبيت CDK</a>
   </h3>
-  <p><a href="https://material.angular.dev/cdk/categories" target="_blank">Component Dev Kit (CDK)</a> مجموعة من السلوكيات الأولية لبناء المكوّنات (components). لاستخدام موجّهات السحب والإفلات، ثبّت أولًا <code>@angular/cdk</code> من npm. يمكنك فعل ذلك من الطرفية باستخدام Angular CLI:</p>
+  <p><a href="https://material.angular.dev/cdk/categories" target="_blank">Component Dev Kit (CDK)</a> مجموعة من السلوكيات الأولية لبناء الـ components. لاستخدام الـ directives الخاصة بالسحب والإفلات، ثبّت أولًا <code>@angular/cdk</code> من npm. يمكنك فعل ذلك من الطرفية باستخدام Angular CLI:</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ng</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> add</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @angular/cdk</span></span></code></pre>
@@ -41,7 +41,7 @@
   <h3 id="importing-drag-and-drop">
     <a href="#importing-drag-and-drop" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استيراد السحب والإفلات">استيراد السحب والإفلات</a>
   </h3>
-  <p>لاستخدام السحب والإفلات، استورد ما تحتاج إليه من الموجّهات في مكوّنك.</p>
+  <p>لاستخدام السحب والإفلات، استورد ما تحتاج إليه من الـ directives في الـ component.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -57,7 +57,7 @@
   <h2 id="create-draggable-elements">
     <a href="#create-draggable-elements" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء عناصر قابلة للسحب">إنشاء عناصر قابلة للسحب</a>
   </h2>
-  <p>يمكنك جعل أي عنصر قابلًا للسحب بإضافة الموجّه <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a>. وتدعم جميع العناصر القابلة للسحب السحب الحر افتراضيًا.</p>
+  <p>يمكنك جعل أي عنصر (element) قابلًا للسحب بإضافة الـ directive <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a>. وتدعم جميع العناصر القابلة للسحب السحب الحر افتراضيًا.</p>
 <div class="docs-code-multifile" style="display: none" path="adev/src/content/examples/drag-drop/src/overview/app/app.ts" preview="true">
     <div class="docs-code" path="adev/src/content/examples/drag-drop/src/overview/app/app.html" header="app.html">
     <div class="docs-code-header"><h3>app.html</h3></div>
@@ -112,8 +112,8 @@
   <h2 id="create-a-list-of-reorderable-draggable-elements">
     <a href="#create-a-list-of-reorderable-draggable-elements" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء قائمة من عناصر قابلة للسحب يمكن إعادة ترتيبها">إنشاء قائمة من عناصر قابلة للسحب يمكن إعادة ترتيبها</a>
   </h2>
-  <p>أضف الموجّه <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a> إلى عنصر أب لتجميع العناصر القابلة للسحب في مجموعة يمكن إعادة ترتيبها. يحدد هذا المكان الذي يمكن إفلات العناصر القابلة للسحب فيه. وتعيد العناصر في مجموعة قائمة الإفلات ترتيب نفسها تلقائيًا عند تحرك أحدها.</p>
-<p>لا تحدّث موجّهات السحب والإفلات نموذج بياناتك. لتحديثه، استمع إلى الحدث (event) <code>cdkDropListDropped</code> (عند انتهاء المستخدم من السحب) وحدّث نموذج البيانات يدويًا.</p>
+  <p>أضف الـ directive <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a> إلى عنصر (element) أب (parent) لتجميع العناصر القابلة للسحب في مجموعة (collection) يمكن إعادة ترتيبها. يحدد هذا المكان الذي يمكن إفلات العناصر القابلة للسحب فيه. وتعيد العناصر في مجموعة قائمة الإفلات ترتيب نفسها تلقائيًا عند تحرك أحدها.</p>
+<p>لا تحدّث الـ directives الخاصة بالسحب والإفلات نموذج بياناتك. لتحديثه، استمع إلى الحدث (event) <code>cdkDropListDropped</code> (عند انتهاء المستخدم من السحب) وحدّث نموذج البيانات يدويًا.</p>
 <div class="docs-code-multifile" style="display: none" path="adev/src/content/examples/drag-drop/src/sorting/app/app.ts" preview="true">
     <div class="docs-code" path="adev/src/content/examples/drag-drop/src/sorting/app/app.html" header="app.html">
     <div class="docs-code-header"><h3>app.html</h3></div>
@@ -207,19 +207,19 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: transform </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">250</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">ms</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> cubic-bezier</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0.2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
-    </div><p>يمكنك استخدام رمز الحقن (injection token) <a href="api/cdk/drag-drop/CDK_DROP_LIST"><code>CDK_DROP_LIST</code></a> للإشارة إلى نسخ (instances) من <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a>. لمزيد من المعلومات، راجع <a href="guide/di">دليل حقن التبعيات (dependency injection)</a> و<a href="api/cdk/drag-drop/CDK_DROP_LIST">واجهة رمز حقن قائمة الإفلات</a>.</p>
+    </div><p>يمكنك استخدام الـ injection token <a href="api/cdk/drag-drop/CDK_DROP_LIST"><code>CDK_DROP_LIST</code></a> للإشارة إلى نسخ من <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a>. لمزيد من المعلومات، راجع <a href="guide/di">دليل الـ dependency injection</a> و<a href="api/cdk/drag-drop/CDK_DROP_LIST">الـ API الخاص بالـ injection token لقائمة الإفلات</a>.</p>
 
   <h2 id="transfer-draggable-elements-between-lists">
     <a href="#transfer-draggable-elements-between-lists" class="docs-anchor" tabindex="-1" aria-label="رابط إلى نقل العناصر القابلة للسحب بين القوائم">نقل العناصر القابلة للسحب بين القوائم</a>
   </h2>
-  <p>يدعم الموجّه <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a> نقل العناصر القابلة للسحب بين قوائم الإفلات المتصلة. توجد طريقتان لربط نسخة أو أكثر من <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a> معًا:</p>
+  <p>يدعم الـ directive <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a> نقل العناصر (element) القابلة للسحب بين قوائم الإفلات المتصلة. توجد طريقتان لربط نسخة أو أكثر من <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a> معًا:</p>
 
   <ul class="docs-list">
     <li>اضبط الخاصية (property) <code>cdkDropListConnectedTo</code> على قائمة إفلات أخرى.</li>
 <li>غلّف العناصر بعنصر يحمل السمة (attribute) <a href="api/cdk/drag-drop/CdkDropListGroup"><code>cdkDropListGroup</code></a>.</li>
 
   </ul>
-  <p>يعمل الموجّه <code>cdkDropListConnectedTo</code> إما بمرجع مباشر إلى <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a> أخرى، أو بالإشارة إلى معرّف id لحاوية إفلات أخرى.</p>
+  <p>يعمل الـ directive <code>cdkDropListConnectedTo</code> إما بمرجع مباشر إلى <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a> أخرى، أو بالإشارة إلى معرّف id لحاوية إفلات أخرى.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">&lt;!-- This is valid --&gt;</span></span>
@@ -367,7 +367,7 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: transform </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">250</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">ms</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> cubic-bezier</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0.2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
-    </div><p>استخدم الموجّه <a href="api/cdk/drag-drop/CdkDropListGroup"><code>cdkDropListGroup</code></a> إذا كان لديك عدد غير معروف من قوائم الإفلات المتصلة، لإعداد الاتصال تلقائيًا. فأي <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a> جديدة تُضاف ضمن المجموعة تتصل تلقائيًا بجميع القوائم الأخرى.</p>
+    </div><p>استخدم الـ directive <a href="api/cdk/drag-drop/CdkDropListGroup"><code>cdkDropListGroup</code></a> إذا كان لديك عدد غير معروف من قوائم الإفلات المتصلة، لإعداد الاتصال تلقائيًا. فأي <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a> جديدة تُضاف ضمن المجموعة تتصل تلقائيًا بجميع القوائم الأخرى.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">div</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/cdk/drag-drop/CdkDropListGroup">cdkDropListGroup</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
@@ -513,12 +513,12 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: transform </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">250</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">ms</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> cubic-bezier</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0.2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
-    </div><p>يمكنك استخدام رمز الحقن <a href="api/cdk/drag-drop/CDK_DROP_LIST_GROUP"><code>CDK_DROP_LIST_GROUP</code></a> للإشارة إلى نسخ من <a href="api/cdk/drag-drop/CdkDropListGroup"><code>cdkDropListGroup</code></a>. لمزيد من المعلومات، راجع <a href="guide/di">دليل حقن التبعيات</a> و<a href="api/cdk/drag-drop/CDK_DROP_LIST_GROUP">واجهة رمز حقن مجموعة قوائم الإفلات</a>.</p>
+    </div><p>يمكنك استخدام الـ injection token <a href="api/cdk/drag-drop/CDK_DROP_LIST_GROUP"><code>CDK_DROP_LIST_GROUP</code></a> للإشارة إلى نسخ من <a href="api/cdk/drag-drop/CdkDropListGroup"><code>cdkDropListGroup</code></a>. لمزيد من المعلومات، راجع <a href="guide/di">دليل الـ dependency injection</a> و<a href="api/cdk/drag-drop/CDK_DROP_LIST_GROUP">الـ API الخاص بالـ injection token لمجموعة قوائم الإفلات</a>.</p>
 
   <h3 id="selective-dragging">
     <a href="#selective-dragging" class="docs-anchor" tabindex="-1" aria-label="رابط إلى السحب الانتقائي">السحب الانتقائي</a>
   </h3>
-  <p>يستطيع المستخدم افتراضيًا نقل عناصر <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a> من حاوية إلى حاوية أخرى متصلة بها. للتحكم بدقة أكبر في العناصر التي يمكن إفلاتها في حاوية، استخدم <code>cdkDropListEnterPredicate</code>. يستدعي Angular دالة الشرط هذه كلما دخل عنصر قابل للسحب إلى حاوية جديدة. وبحسب ما إذا أعادت الدالة true أو false، قد يُسمح للعنصر بدخول الحاوية الجديدة أو لا يُسمح.</p>
+  <p>يستطيع المستخدم افتراضيًا نقل عناصر <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a> من حاوية إلى حاوية أخرى متصلة بها. للتحكم بدقة أكبر في العناصر (element) التي يمكن إفلاتها في حاوية، استخدم <code>cdkDropListEnterPredicate</code>. يستدعي Angular دالة الشرط هذه كلما دخل عنصر قابل للسحب إلى حاوية جديدة. وبحسب ما إذا أعادت الدالة true أو false، قد يُسمح للعنصر بدخول الحاوية الجديدة أو لا يُسمح.</p>
 <div class="docs-code-multifile" style="display: none" path="adev/src/content/examples/drag-drop/src/enter-predicate/app/app.ts" preview="true">
     <div class="docs-code" path="adev/src/content/examples/drag-drop/src/enter-predicate/app/app.html" header="app.html">
     <div class="docs-code-header"><h3>app.html</h3></div>
@@ -671,7 +671,7 @@
   <h2 id="attach-data">
     <a href="#attach-data" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إرفاق البيانات">إرفاق البيانات</a>
   </h2>
-  <p>يمكنك ربط أي بيانات تشاء بكل من <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a> و<a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a> بضبط <code>cdkDragData</code> أو <code>cdkDropListData</code> على الترتيب. ويمكنك الربط بالأحداث التي يطلقها الموجّهان والتي تتضمن هذه البيانات، مما يتيح لك تحديد مصدر عملية السحب أو الإفلات بسهولة.</p>
+  <p>يمكنك ربط أي بيانات تشاء بكل من <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a> و<a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a> بضبط <code>cdkDragData</code> أو <code>cdkDropListData</code> على الترتيب. ويمكنك الربط بالأحداث (event) التي يطلقها كلا الـ directives والتي تتضمن هذه البيانات، مما يتيح لك تحديد مصدر عملية السحب أو الإفلات بسهولة.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">list</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> of</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> lists; </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">track</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> list) {</span></span>
@@ -689,7 +689,7 @@
   <h3 id="customize-drag-handle">
     <a href="#customize-drag-handle" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تخصيص مقبض السحب">تخصيص مقبض السحب</a>
   </h3>
-  <p>يستطيع المستخدم افتراضيًا سحب عنصر <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a> كاملًا لتحريكه. ولقصر ذلك على استخدام عنصر مقبض فقط، أضف الموجّه <a href="api/cdk/drag-drop/CdkDragHandle"><code>cdkDragHandle</code></a> إلى عنصر داخل <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a>. يمكنك إضافة أي عدد تريده من عناصر <a href="api/cdk/drag-drop/CdkDragHandle"><code>cdkDragHandle</code></a>.</p>
+  <p>يستطيع المستخدم افتراضيًا سحب عنصر <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a> كاملًا لتحريكه. ولقصر ذلك على استخدام عنصر (element) مقبض فقط، أضف الـ directive <a href="api/cdk/drag-drop/CdkDragHandle"><code>cdkDragHandle</code></a> إلى عنصر داخل <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a>. يمكنك إضافة أي عدد تريده من عناصر <a href="api/cdk/drag-drop/CdkDragHandle"><code>cdkDragHandle</code></a>.</p>
 <div class="docs-code-multifile" style="display: none" path="adev/src/content/examples/drag-drop/src/custom-handle/app/app.ts" preview="true">
     <div class="docs-code" path="adev/src/content/examples/drag-drop/src/custom-handle/app/app.html" header="app.html">
     <div class="docs-code-header"><h3>app.html</h3></div>
@@ -762,14 +762,14 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  height</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">24</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">px</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
-    </div><p>يمكنك استخدام رمز الحقن <a href="api/cdk/drag-drop/CDK_DRAG_HANDLE"><code>CDK_DRAG_HANDLE</code></a> للإشارة إلى نسخ من <a href="api/cdk/drag-drop/CdkDragHandle"><code>cdkDragHandle</code></a>. لمزيد من المعلومات، راجع <a href="guide/di">دليل حقن التبعيات</a> و<a href="api/cdk/drag-drop/CDK_DRAG_HANDLE">واجهة رمز حقن مقبض السحب</a>.</p>
+    </div><p>يمكنك استخدام الـ injection token <a href="api/cdk/drag-drop/CDK_DRAG_HANDLE"><code>CDK_DRAG_HANDLE</code></a> للإشارة إلى نسخ من <a href="api/cdk/drag-drop/CdkDragHandle"><code>cdkDragHandle</code></a>. لمزيد من المعلومات، راجع <a href="guide/di">دليل الـ dependency injection</a> و<a href="api/cdk/drag-drop/CDK_DRAG_HANDLE">الـ API الخاص بالـ injection token لمقبض السحب</a>.</p>
 
   <h3 id="customize-drag-preview">
     <a href="#customize-drag-preview" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تخصيص معاينة السحب">تخصيص معاينة السحب</a>
   </h3>
-  <p>يظهر عنصر معاينة أثناء سحب عنصر <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a>. والمعاينة افتراضيًا نسخة مطابقة للعنصر الأصلي توضع بجوار مؤشر المستخدم.</p>
-<p>لتخصيص المعاينة، قدّم قالبًا (template) مخصصًا عبر <code>*cdkDragPreview</code>. لن تطابق المعاينة المخصصة حجم العنصر الأصلي المسحوب، لأنه لا يُفترض شيء عن محتوى العنصر. ولمطابقة حجم العنصر في معاينة السحب، مرّر القيمة true إلى المُدخل (input) <code>matchSize</code>.</p>
-<p>تُزال السمة id من العنصر المستنسخ لتجنب وجود عدة عناصر تحمل المعرّف نفسه في الصفحة. وسيؤدي هذا إلى عدم تطبيق أي CSS يستهدف ذلك المعرّف.</p>
+  <p>يظهر عنصر (element) معاينة أثناء سحب عنصر <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a>. والمعاينة افتراضيًا نسخة مطابقة للعنصر الأصلي توضع بجوار مؤشر المستخدم.</p>
+<p>لتخصيص المعاينة، قدّم template مخصصًا عبر <code>*cdkDragPreview</code>. لن تطابق المعاينة المخصصة حجم العنصر الأصلي المسحوب، لأنه لا يُفترض شيء عن محتوى العنصر. ولمطابقة حجم العنصر في معاينة السحب، مرّر القيمة true إلى الـ input <code>matchSize</code>.</p>
+<p>تُزال السمة (attribute) id من العنصر المستنسخ لتجنب وجود عدة عناصر تحمل المعرّف نفسه في الصفحة. وسيؤدي هذا إلى عدم تطبيق أي CSS يستهدف ذلك المعرّف.</p>
 <div class="docs-code-multifile" style="display: none" path="adev/src/content/examples/drag-drop/src/custom-preview/app/app.ts" preview="true">
     <div class="docs-code" path="adev/src/content/examples/drag-drop/src/custom-preview/app/app.html" header="app.html" preview="true">
     <div class="docs-code-header"><h3>app.html</h3></div>
@@ -906,13 +906,13 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: transform </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">250</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">ms</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> cubic-bezier</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0.2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
-    </div><p>يمكنك استخدام رمز الحقن <a href="api/cdk/drag-drop/CDK_DRAG_PREVIEW"><code>CDK_DRAG_PREVIEW</code></a> للإشارة إلى نسخ من <a href="api/cdk/drag-drop/CdkDragPreview"><code>cdkDragPreview</code></a>. لمزيد من المعلومات، راجع <a href="guide/di">دليل حقن التبعيات</a> و<a href="api/cdk/drag-drop/CDK_DRAG_PREVIEW">واجهة رمز حقن معاينة السحب</a>.</p>
+    </div><p>يمكنك استخدام الـ injection token <a href="api/cdk/drag-drop/CDK_DRAG_PREVIEW"><code>CDK_DRAG_PREVIEW</code></a> للإشارة إلى نسخ من <a href="api/cdk/drag-drop/CdkDragPreview"><code>cdkDragPreview</code></a>. لمزيد من المعلومات، راجع <a href="guide/di">دليل الـ dependency injection</a> و<a href="api/cdk/drag-drop/CDK_DRAG_PREVIEW">الـ API الخاص بالـ injection token لمعاينة السحب</a>.</p>
 
   <h3 id="customize-drag-insertion-point">
     <a href="#customize-drag-insertion-point" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تخصيص موضع إدراج السحب">تخصيص موضع إدراج السحب</a>
   </h3>
   <p>يُدرج Angular افتراضيًا معاينة <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a> في <code>&lt;body&gt;</code> الصفحة لتجنب مشكلات تحديد الموضع وتجاوز المحتوى. وقد لا يكون هذا مرغوبًا في بعض الحالات، لأن الأنماط الموروثة لن تُطبَّق على المعاينة.</p>
-<p>يمكنك تغيير المكان الذي يُدرج فيه Angular المعاينة باستخدام المُدخل <code>cdkDragPreviewContainer</code> على <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a>. القيم الممكنة هي:</p>
+<p>يمكنك تغيير المكان الذي يُدرج فيه Angular المعاينة باستخدام الـ input <code>cdkDragPreviewContainer</code> على <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a>. القيم الممكنة هي:</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -929,31 +929,31 @@
         <tr>
 <td align="left"><code>global</code></td>
 <td align="left">القيمة الافتراضية. يُدرج Angular المعاينة في <body> أو في أقرب shadow root.</td>
-<td align="left">لن تتأثر المعاينة بـ <code>z-index</code> أو <code>overflow: hidden</code>. كما أنها لن تؤثر في محددات <code>:nth-child</code> وتخطيطات flex.</td>
+<td align="left">لن تتأثر المعاينة بـ <code>z-index</code> أو <code>overflow: hidden</code>. كما أنها لن تؤثر في الـ selectors <code>:nth-child</code> وتخطيطات flex.</td>
 <td align="left">لا تحتفظ بالأنماط الموروثة.</td>
 </tr>
 <tr>
 <td align="left"><code>parent</code></td>
 <td align="left">يُدرج Angular المعاينة داخل العنصر الأب للعنصر المسحوب.</td>
 <td align="left">ترث المعاينة أنماط العنصر المسحوب نفسها.</td>
-<td align="left">قد يقتطع <code>overflow: hidden</code> المعاينة أو توضع تحت عناصر أخرى بسبب <code>z-index</code>. علاوة على ذلك، قد تؤثر في محددات <code>:nth-child</code> وبعض تخطيطات flex.</td>
+<td align="left">قد يقتطع <code>overflow: hidden</code> المعاينة أو توضع تحت عناصر أخرى بسبب <code>z-index</code>. علاوة على ذلك، قد تؤثر في الـ selectors <code>:nth-child</code> وبعض تخطيطات flex.</td>
 </tr>
 <tr>
 <td align="left"><a href="api/core/ElementRef"><code>ElementRef</code></a> أو <code>HTMLElement</code></td>
 <td align="left">يُدرج Angular المعاينة في العنصر المحدد.</td>
 <td align="left">ترث المعاينة الأنماط من عنصر الحاوية المحدد.</td>
-<td align="left">قد يقتطع <code>overflow: hidden</code> المعاينة أو توضع تحت عناصر أخرى بسبب <code>z-index</code>. علاوة على ذلك، قد تؤثر في محددات <code>:nth-child</code> وبعض تخطيطات flex.</td>
+<td align="left">قد يقتطع <code>overflow: hidden</code> المعاينة أو توضع تحت عناصر أخرى بسبب <code>z-index</code>. علاوة على ذلك، قد تؤثر في الـ selectors <code>:nth-child</code> وبعض تخطيطات flex.</td>
 </tr>
 
       </tbody>
     </table>
   </div>
-  <p>بدلًا من ذلك، يمكنك تعديل رمز الحقن <a href="api/cdk/drag-drop/CDK_DRAG_CONFIG"><code>CDK_DRAG_CONFIG</code></a> لتحديث <code>previewContainer</code> ضمن الإعدادات إذا كانت القيمة <code>global</code> أو <code>parent</code>. لمزيد من المعلومات، راجع <a href="guide/di">دليل حقن التبعيات</a>، و<a href="api/cdk/drag-drop/CDK_DRAG_CONFIG">واجهة رمز حقن إعدادات السحب</a>، و<a href="api/cdk/drag-drop/DragDropConfig">واجهة إعدادات السحب والإفلات</a>.</p>
+  <p>بدلًا من ذلك، يمكنك تعديل الـ injection token <a href="api/cdk/drag-drop/CDK_DRAG_CONFIG"><code>CDK_DRAG_CONFIG</code></a> لتحديث <code>previewContainer</code> ضمن الإعدادات إذا كانت القيمة <code>global</code> أو <code>parent</code>. لمزيد من المعلومات، راجع <a href="guide/di">دليل الـ dependency injection</a>، و<a href="api/cdk/drag-drop/CDK_DRAG_CONFIG">الـ API الخاص بالـ injection token لإعدادات السحب</a>، و<a href="api/cdk/drag-drop/DragDropConfig">الـ API الخاص بإعدادات السحب والإفلات</a>.</p>
 
   <h3 id="customize-drag-placeholder">
-    <a href="#customize-drag-placeholder" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تخصيص العنصر النائب للسحب">تخصيص العنصر النائب للسحب</a>
+    <a href="#customize-drag-placeholder" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تخصيص الـ placeholder للسحب">تخصيص الـ placeholder للسحب</a>
   </h3>
-  <p>أثناء سحب عنصر <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a>، ينشئ الموجّه عنصرًا نائبًا يبيّن المكان الذي سيوضع فيه العنصر عند إفلاته. والعنصر النائب افتراضيًا نسخة مطابقة للعنصر المسحوب. يمكنك استبداله بعنصر مخصص باستخدام الموجّه <code>*cdkDragPlaceholder</code>:</p>
+  <p>أثناء سحب عنصر <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a>، ينشئ الـ directive عنصر placeholder يبيّن المكان الذي سيوضع فيه العنصر (element) عند إفلاته. والـ placeholder افتراضيًا نسخة مطابقة للعنصر المسحوب. يمكنك استبداله بـ placeholder مخصص باستخدام الـ directive <code>*cdkDragPlaceholder</code>:</p>
 <div class="docs-code-multifile" style="display: none" path="adev/src/content/examples/drag-drop/src/custom-placeholder/app/app.ts" preview="true">
     <div class="docs-code" path="adev/src/content/examples/drag-drop/src/custom-placeholder/app/app.html" header="app.html">
     <div class="docs-code-header"><h3>app.html</h3></div>
@@ -1059,13 +1059,13 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: transform </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">250</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">ms</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> cubic-bezier</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0.2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
-    </div><p>يمكنك استخدام رمز الحقن <a href="api/cdk/drag-drop/CDK_DRAG_PLACEHOLDER"><code>CDK_DRAG_PLACEHOLDER</code></a> للإشارة إلى نسخ من <a href="api/cdk/drag-drop/CdkDragPlaceholder"><code>cdkDragPlaceholder</code></a>. لمزيد من المعلومات، راجع <a href="guide/di">دليل حقن التبعيات</a> و<a href="api/cdk/drag-drop/CDK_DRAG_PLACEHOLDER">واجهة رمز حقن العنصر النائب للسحب</a>.</p>
+    </div><p>يمكنك استخدام الـ injection token <a href="api/cdk/drag-drop/CDK_DRAG_PLACEHOLDER"><code>CDK_DRAG_PLACEHOLDER</code></a> للإشارة إلى نسخ من <a href="api/cdk/drag-drop/CdkDragPlaceholder"><code>cdkDragPlaceholder</code></a>. لمزيد من المعلومات، راجع <a href="guide/di">دليل الـ dependency injection</a> و<a href="api/cdk/drag-drop/CDK_DRAG_PLACEHOLDER">الـ API الخاص بالـ injection token للـ placeholder الخاص بالسحب</a>.</p>
 
   <h3 id="customize-drag-root-element">
     <a href="#customize-drag-root-element" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تخصيص العنصر الجذر للسحب">تخصيص العنصر الجذر للسحب</a>
   </h3>
-  <p>اضبط السمة <code>cdkDragRootElement</code> إذا كان هناك عنصر تريد جعله قابلًا للسحب لكن لا يمكنك الوصول إليه مباشرة.</p>
-<p>تقبل السمة محدِّدًا (selector) وتبحث صعودًا في DOM حتى تجد عنصرًا يطابقه. وإذا وُجد عنصر، صار قابلًا للسحب. وهذا مفيد في حالات مثل جعل مربع حوار قابلًا للسحب.</p>
+  <p>اضبط السمة <code>cdkDragRootElement</code> إذا كان هناك عنصر (element) تريد جعله قابلًا للسحب لكن لا يمكنك الوصول إليه مباشرة.</p>
+<p>تقبل السمة (attribute) قيمة selector وتبحث صعودًا في الـ DOM حتى تجد عنصرًا يطابقه. وإذا وُجد عنصر، صار قابلًا للسحب. وهذا مفيد في حالات مثل جعل dialog قابلًا للسحب.</p>
 <div class="docs-code-multifile" style="display: none" path="adev/src/content/examples/drag-drop/src/root-element/app/app.ts" preview="true">
     <div class="docs-code" path="adev/src/content/examples/drag-drop/src/root-element/app/app.html" header="app.html">
     <div class="docs-code-header"><h3>app.html</h3></div>
@@ -1152,12 +1152,12 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    0</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 3</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">px</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 14</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">px</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 2</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">px</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> rgba</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0.12</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
-    </div><p>بدلًا من ذلك، يمكنك تعديل رمز الحقن <a href="api/cdk/drag-drop/CDK_DRAG_CONFIG"><code>CDK_DRAG_CONFIG</code></a> لتحديث <code>rootElementSelector</code> ضمن الإعدادات. لمزيد من المعلومات، راجع <a href="guide/di">دليل حقن التبعيات</a>، و<a href="api/cdk/drag-drop/CDK_DRAG_CONFIG">واجهة رمز حقن إعدادات السحب</a>، و<a href="api/cdk/drag-drop/DragDropConfig">واجهة إعدادات السحب والإفلات</a>.</p>
+    </div><p>بدلًا من ذلك، يمكنك تعديل الـ injection token <a href="api/cdk/drag-drop/CDK_DRAG_CONFIG"><code>CDK_DRAG_CONFIG</code></a> لتحديث <code>rootElementSelector</code> ضمن الإعدادات. لمزيد من المعلومات، راجع <a href="guide/di">دليل الـ dependency injection</a>، و<a href="api/cdk/drag-drop/CDK_DRAG_CONFIG">الـ API الخاص بالـ injection token لإعدادات السحب</a>، و<a href="api/cdk/drag-drop/DragDropConfig">الـ API الخاص بإعدادات السحب والإفلات</a>.</p>
 
   <h3 id="set-dom-position-of-a-draggable-element">
-    <a href="#set-dom-position-of-a-draggable-element" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ضبط موضع عنصر قابل للسحب في DOM">ضبط موضع عنصر قابل للسحب في DOM</a>
+    <a href="#set-dom-position-of-a-draggable-element" class="docs-anchor" tabindex="-1" aria-label="رابط إلى ضبط موضع عنصر قابل للسحب في الـ DOM">ضبط موضع عنصر قابل للسحب في الـ DOM</a>
   </h3>
-  <p>لا تتحرك عناصر <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a> غير الموجودة في <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a> افتراضيًا من موضعها المعتاد في DOM إلا عندما يحرّك المستخدم العنصر يدويًا. استخدم المُدخل <code>cdkDragFreeDragPosition</code> لضبط موضع العنصر صراحةً. ومن حالات الاستخدام الشائعة لذلك استعادة موضع عنصر قابل للسحب بعد أن ينتقل المستخدم إلى مكان آخر ثم يعود.</p>
+  <p>لا تتحرك عناصر <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a> غير الموجودة في <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a> افتراضيًا من موضعها المعتاد في الـ DOM إلا عندما يحرّك المستخدم العنصر (element) يدويًا. استخدم الـ input <code>cdkDragFreeDragPosition</code> لضبط موضع العنصر صراحةً. ومن حالات الاستخدام الشائعة لذلك استعادة موضع عنصر قابل للسحب بعد أن ينتقل المستخدم إلى مكان آخر ثم يعود.</p>
 <div class="docs-code-multifile" style="display: none" path="adev/src/content/examples/drag-drop/src/free-drag-position/app/app.ts" preview="true">
     <div class="docs-code" path="adev/src/content/examples/drag-drop/src/free-drag-position/app/app.html" header="app.html">
     <div class="docs-code-header"><h3>app.html</h3></div>
@@ -1222,7 +1222,7 @@
   <h3 id="restrict-movement-within-an-element">
     <a href="#restrict-movement-within-an-element" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تقييد الحركة داخل عنصر">تقييد الحركة داخل عنصر</a>
   </h3>
-  <p>لمنع المستخدم من سحب عنصر <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a> إلى خارج عنصر آخر، مرّر محدِّد CSS إلى السمة <code>cdkDragBoundary</code>. تقبل هذه السمة محدِّدًا وتبحث صعودًا في DOM حتى تجد عنصرًا يطابقه. وإذا وُجد تطابق، صار العنصر هو الحد الذي لا يمكن سحب العنصر القابل للسحب خارجه. ويمكن أيضًا استخدام <code>cdkDragBoundary</code> عندما يكون <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a> موضوعًا داخل <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a>.</p>
+  <p>لمنع المستخدم من سحب عنصر <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a> إلى خارج عنصر (element) آخر، مرّر CSS selector إلى السمة <code>cdkDragBoundary</code>. تقبل هذه السمة (attribute) قيمة selector وتبحث صعودًا في الـ DOM حتى تجد عنصرًا يطابقه. وإذا وُجد تطابق، صار العنصر هو الحد الذي لا يمكن سحب العنصر القابل للسحب خارجه. ويمكن أيضًا استخدام <code>cdkDragBoundary</code> عندما يكون <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a> موضوعًا داخل <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a>.</p>
 <div class="docs-code-multifile" style="display: none" path="adev/src/content/examples/drag-drop/src/boundary/app/app.ts" preview="true">
     <div class="docs-code" path="adev/src/content/examples/drag-drop/src/boundary/app/app.html" header="app.html">
     <div class="docs-code-header"><h3>app.html</h3></div>
@@ -1287,12 +1287,12 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  border</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">dotted</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> #ccc</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 2</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">px</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
-    </div><p>بدلًا من ذلك، يمكنك تعديل رمز الحقن <a href="api/cdk/drag-drop/CDK_DRAG_CONFIG"><code>CDK_DRAG_CONFIG</code></a> لتحديث boundaryElement ضمن الإعدادات. لمزيد من المعلومات، راجع <a href="guide/di">دليل حقن التبعيات</a>، و<a href="api/cdk/drag-drop/CDK_DRAG_CONFIG">واجهة رمز حقن إعدادات السحب</a>، و<a href="api/cdk/drag-drop/DragDropConfig">واجهة إعدادات السحب والإفلات</a>.</p>
+    </div><p>بدلًا من ذلك، يمكنك تعديل الـ injection token <a href="api/cdk/drag-drop/CDK_DRAG_CONFIG"><code>CDK_DRAG_CONFIG</code></a> لتحديث boundaryElement ضمن الإعدادات. لمزيد من المعلومات، راجع <a href="guide/di">دليل الـ dependency injection</a>، و<a href="api/cdk/drag-drop/CDK_DRAG_CONFIG">الـ API الخاص بالـ injection token لإعدادات السحب</a>، و<a href="api/cdk/drag-drop/DragDropConfig">الـ API الخاص بإعدادات السحب والإفلات</a>.</p>
 
   <h3 id="restrict-movement-along-an-axis">
     <a href="#restrict-movement-along-an-axis" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تقييد الحركة على محور">تقييد الحركة على محور</a>
   </h3>
-  <p>يسمح <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a> افتراضيًا بالحركة الحرة في جميع الاتجاهات. ولتقييد السحب على محور معين، اضبط <code>cdkDragLockAxis</code> على "x" أو "y" في <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a>. ولتقييد سحب عدة عناصر قابلة للسحب داخل <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a>، اضبط بدلًا من ذلك <code>cdkDropListLockAxis</code> على <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a>.</p>
+  <p>يسمح <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a> افتراضيًا بالحركة الحرة في جميع الاتجاهات. ولتقييد السحب على محور معين، اضبط <code>cdkDragLockAxis</code> على "x" أو "y" في <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a>. ولتقييد سحب عدة عناصر (element) قابلة للسحب داخل <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a>، اضبط بدلًا من ذلك <code>cdkDropListLockAxis</code> على <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a>.</p>
 <div class="docs-code-multifile" style="display: none" path="adev/src/content/examples/drag-drop/src/axis-lock/app/app.ts" preview="true">
     <div class="docs-code" path="adev/src/content/examples/drag-drop/src/axis-lock/app/app.html" header="app.html">
     <div class="docs-code-header"><h3>app.html</h3></div>
@@ -1346,13 +1346,13 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    0</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 3</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">px</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 14</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">px</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 2</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">px</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> rgba</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0.12</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
-    </div><p>بدلًا من ذلك، يمكنك تعديل رمز الحقن <a href="api/cdk/drag-drop/CDK_DRAG_CONFIG"><code>CDK_DRAG_CONFIG</code></a> لتحديث <code>lockAxis</code> ضمن الإعدادات. لمزيد من المعلومات، راجع <a href="guide/di">دليل حقن التبعيات</a>، و<a href="api/cdk/drag-drop/CDK_DRAG_CONFIG">واجهة رمز حقن إعدادات السحب</a>، و<a href="api/cdk/drag-drop/DragDropConfig">واجهة إعدادات السحب والإفلات</a>.</p>
+    </div><p>بدلًا من ذلك، يمكنك تعديل الـ injection token <a href="api/cdk/drag-drop/CDK_DRAG_CONFIG"><code>CDK_DRAG_CONFIG</code></a> لتحديث <code>lockAxis</code> ضمن الإعدادات. لمزيد من المعلومات، راجع <a href="guide/di">دليل الـ dependency injection</a>، و<a href="api/cdk/drag-drop/CDK_DRAG_CONFIG">الـ API الخاص بالـ injection token لإعدادات السحب</a>، و<a href="api/cdk/drag-drop/DragDropConfig">الـ API الخاص بإعدادات السحب والإفلات</a>.</p>
 
   <h3 id="delay-dragging">
     <a href="#delay-dragging" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تأخير السحب">تأخير السحب</a>
   </h3>
-  <p>تبدأ عملية السحب افتراضيًا عندما يضغط المستخدم بالمؤشر على <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a>. وقد لا يكون هذا السلوك مرغوبًا في حالات مثل العناصر القابلة للسحب التي تملأ الشاشة في الأجهزة اللمسية، حيث قد يُطلق المستخدم حدث سحب دون قصد أثناء تمرير الصفحة.</p>
-<p>يمكنك تأخير بدء السحب باستخدام المُدخل <code>cdkDragStartDelay</code>. فهو ينتظر أن يُبقي المستخدم مؤشره مضغوطًا للمدة المحددة بالميلي ثانية قبل سحب العنصر.</p>
+  <p>تبدأ عملية السحب افتراضيًا عندما يضغط المستخدم بالمؤشر على <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a>. وقد لا يكون هذا السلوك مرغوبًا في حالات مثل العناصر (element) القابلة للسحب التي تملأ الشاشة في الأجهزة اللمسية، حيث قد يُطلق المستخدم حدث (event) سحب دون قصد أثناء تمرير الصفحة.</p>
+<p>يمكنك تأخير بدء السحب باستخدام الـ input <code>cdkDragStartDelay</code>. فهو ينتظر أن يُبقي المستخدم مؤشره مضغوطًا للمدة المحددة بالميلي ثانية قبل سحب العنصر.</p>
 <div class="docs-code-multifile" style="display: none" path="adev/src/content/examples/drag-drop/src/delay-drag/app/app.ts" preview="true">
     <div class="docs-code" path="adev/src/content/examples/drag-drop/src/delay-drag/app/app.html" header="app.html">
     <div class="docs-code-header"><h3>app.html</h3></div>
@@ -1403,12 +1403,12 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    0</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 3</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">px</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 14</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">px</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 2</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">px</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> rgba</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0.12</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
-    </div><p>بدلًا من ذلك، يمكنك تعديل رمز الحقن <a href="api/cdk/drag-drop/CDK_DRAG_CONFIG"><code>CDK_DRAG_CONFIG</code></a> لتحديث dragStartDelay ضمن الإعدادات. لمزيد من المعلومات، راجع <a href="guide/di">دليل حقن التبعيات</a>، و<a href="api/cdk/drag-drop/CDK_DRAG_CONFIG">واجهة رمز حقن إعدادات السحب</a>، و<a href="api/cdk/drag-drop/DragDropConfig">واجهة إعدادات السحب والإفلات</a>.</p>
+    </div><p>بدلًا من ذلك، يمكنك تعديل الـ injection token <a href="api/cdk/drag-drop/CDK_DRAG_CONFIG"><code>CDK_DRAG_CONFIG</code></a> لتحديث dragStartDelay ضمن الإعدادات. لمزيد من المعلومات، راجع <a href="guide/di">دليل الـ dependency injection</a>، و<a href="api/cdk/drag-drop/CDK_DRAG_CONFIG">الـ API الخاص بالـ injection token لإعدادات السحب</a>، و<a href="api/cdk/drag-drop/DragDropConfig">الـ API الخاص بإعدادات السحب والإفلات</a>.</p>
 
   <h3 id="disable-dragging">
     <a href="#disable-dragging" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعطيل السحب">تعطيل السحب</a>
   </h3>
-  <p>إذا أردت تعطيل السحب لعنصر سحب معين، فاضبط المُدخل <code>cdkDragDisabled</code> في عنصر <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a> على true أو false. ويمكنك تعطيل قائمة كاملة باستخدام المُدخل <code>cdkDropListDisabled</code> في <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a>. ومن الممكن أيضًا تعطيل مقبض محدد عبر <code>cdkDragHandleDisabled</code> في <a href="api/cdk/drag-drop/CdkDragHandle"><code>cdkDragHandle</code></a>.</p>
+  <p>إذا أردت تعطيل السحب لعنصر سحب معين، فاضبط الـ input <code>cdkDragDisabled</code> في عنصر <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a> على true أو false. ويمكنك تعطيل قائمة كاملة باستخدام الـ input <code>cdkDropListDisabled</code> في <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a>. ومن الممكن أيضًا تعطيل مقبض محدد عبر <code>cdkDragHandleDisabled</code> في <a href="api/cdk/drag-drop/CdkDragHandle"><code>cdkDragHandle</code></a>.</p>
 <div class="docs-code-multifile" style="display: none" path="adev/src/content/examples/drag-drop/src/disable-drag/app/app.ts" preview="true">
     <div class="docs-code" path="adev/src/content/examples/drag-drop/src/disable-drag/app/app.html" header="app.html">
     <div class="docs-code-header"><h3>app.html</h3></div>
@@ -1501,7 +1501,7 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: transform </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">250</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">ms</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> cubic-bezier</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0.2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
-    </div><p>بدلًا من ذلك، يمكنك تعديل رمز الحقن <a href="api/cdk/drag-drop/CDK_DRAG_CONFIG"><code>CDK_DRAG_CONFIG</code></a> لتحديث <code>draggingDisabled</code> ضمن الإعدادات. لمزيد من المعلومات، راجع <a href="guide/di">دليل حقن التبعيات</a>، و<a href="api/cdk/drag-drop/CDK_DRAG_CONFIG">واجهة رمز حقن إعدادات السحب</a>، و<a href="api/cdk/drag-drop/DragDropConfig">واجهة إعدادات السحب والإفلات</a>.</p>
+    </div><p>بدلًا من ذلك، يمكنك تعديل الـ injection token <a href="api/cdk/drag-drop/CDK_DRAG_CONFIG"><code>CDK_DRAG_CONFIG</code></a> لتحديث <code>draggingDisabled</code> ضمن الإعدادات. لمزيد من المعلومات، راجع <a href="guide/di">دليل الـ dependency injection</a>، و<a href="api/cdk/drag-drop/CDK_DRAG_CONFIG">الـ API الخاص بالـ injection token لإعدادات السحب</a>، و<a href="api/cdk/drag-drop/DragDropConfig">الـ API الخاص بإعدادات السحب والإفلات</a>.</p>
 
   <h2 id="sorting-customizations">
     <a href="#sorting-customizations" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تخصيص الترتيب">تخصيص الترتيب</a>
@@ -1510,7 +1510,7 @@
   <h3 id="list-orientation">
     <a href="#list-orientation" class="docs-anchor" tabindex="-1" aria-label="رابط إلى اتجاه القائمة">اتجاه القائمة</a>
   </h3>
-  <p>يفترض الموجّه <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a> افتراضيًا أن القوائم رأسية. ويمكن تغيير ذلك بضبط الخاصية <code>cdkDropListOrientation</code> على horizontal.</p>
+  <p>يفترض الـ directive <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a> افتراضيًا أن القوائم رأسية. ويمكن تغيير ذلك بضبط الخاصية <code>cdkDropListOrientation</code> على horizontal.</p>
 <div class="docs-code-multifile" style="display: none" path="adev/src/content/examples/drag-drop/src/horizontal-sorting/app/app.ts" preview="true">
     <div class="docs-code" path="adev/src/content/examples/drag-drop/src/horizontal-sorting/app/app.html" header="app.html">
     <div class="docs-code-header"><h3>app.html</h3></div>
@@ -1607,13 +1607,13 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: transform </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">250</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">ms</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> cubic-bezier</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0.2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
-    </div><p>بدلًا من ذلك، يمكنك تعديل رمز الحقن <a href="api/cdk/drag-drop/CDK_DRAG_CONFIG"><code>CDK_DRAG_CONFIG</code></a> لتحديث <code>listOrientation</code> ضمن الإعدادات. لمزيد من المعلومات، راجع <a href="guide/di">دليل حقن التبعيات</a>، و<a href="api/cdk/drag-drop/CDK_DRAG_CONFIG">واجهة رمز حقن إعدادات السحب</a>، و<a href="api/cdk/drag-drop/DragDropConfig">واجهة إعدادات السحب والإفلات</a>.</p>
+    </div><p>بدلًا من ذلك، يمكنك تعديل الـ injection token <a href="api/cdk/drag-drop/CDK_DRAG_CONFIG"><code>CDK_DRAG_CONFIG</code></a> لتحديث <code>listOrientation</code> ضمن الإعدادات. لمزيد من المعلومات، راجع <a href="guide/di">دليل الـ dependency injection</a>، و<a href="api/cdk/drag-drop/CDK_DRAG_CONFIG">الـ API الخاص بالـ injection token لإعدادات السحب</a>، و<a href="api/cdk/drag-drop/DragDropConfig">الـ API الخاص بإعدادات السحب والإفلات</a>.</p>
 
   <h3 id="list-wrapping">
     <a href="#list-wrapping" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التفاف القائمة">التفاف القائمة</a>
   </h3>
-  <p>ترتّب <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a> افتراضيًا العناصر القابلة للسحب بتحريكها باستخدام خاصية transform في CSS. وهذا يسمح بتحريك عملية الترتيب بصريًا، مما يوفر تجربة مستخدم أفضل. غير أن لهذا عيبًا، وهو أن قائمة الإفلات تعمل في اتجاه واحد فقط: رأسيًا أو أفقيًا.</p>
-<p>إذا كانت لديك قائمة قابلة للترتيب تحتاج إلى الالتفاف إلى أسطر جديدة، فيمكنك ضبط السمة <code>cdkDropListOrientation</code> على <code>mixed</code>. يجعل هذا القائمة تستخدم استراتيجية مختلفة لترتيب العناصر تقوم على نقلها في DOM. لكن القائمة لن تستطيع بعد ذلك تحريك عملية الترتيب بصريًا.</p>
+  <p>ترتّب <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a> افتراضيًا العناصر (element) القابلة للسحب بتحريكها باستخدام خاصية transform في CSS. وهذا يسمح بتحريك عملية الترتيب بصريًا، مما يوفر تجربة مستخدم أفضل. غير أن لهذا عيبًا، وهو أن قائمة الإفلات تعمل في اتجاه واحد فقط: رأسيًا أو أفقيًا.</p>
+<p>إذا كانت لديك قائمة قابلة للترتيب تحتاج إلى الالتفاف إلى أسطر جديدة، فيمكنك ضبط السمة <code>cdkDropListOrientation</code> على <code>mixed</code>. يجعل هذا القائمة تستخدم استراتيجية مختلفة لترتيب العناصر تقوم على نقلها في الـ DOM. لكن القائمة لن تستطيع بعد ذلك تحريك عملية الترتيب بصريًا.</p>
 <div class="docs-code-multifile" style="display: none" path="adev/src/content/examples/drag-drop/src/mixed-sorting/app/app.ts" preview="true">
     <div class="docs-code" path="adev/src/content/examples/drag-drop/src/mixed-sorting/app/app.html" header="app.html">
     <div class="docs-code-header"><h3>app.html</h3></div>
@@ -1699,7 +1699,7 @@
   <h3 id="selective-sorting">
     <a href="#selective-sorting" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الترتيب الانتقائي">الترتيب الانتقائي</a>
   </h3>
-  <p>تُرتَّب عناصر <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a> افتراضيًا في أي موضع داخل <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a>. ولتغيير هذا السلوك، اضبط السمة <code>cdkDropListSortPredicate</code> التي تقبل دالة. تُستدعى دالة الشرط هذه كلما أوشك عنصر قابل للسحب على الانتقال إلى فهرس جديد داخل قائمة الإفلات. فإذا أعادت true، نُقل العنصر إلى الفهرس الجديد، وإلا احتفظ بموضعه الحالي.</p>
+  <p>تُرتَّب عناصر <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a> افتراضيًا في أي موضع داخل <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a>. ولتغيير هذا السلوك، اضبط السمة <code>cdkDropListSortPredicate</code> التي تقبل دالة (function). تُستدعى دالة الشرط هذه كلما أوشك عنصر (element) قابل للسحب على الانتقال إلى فهرس جديد داخل قائمة الإفلات. فإذا أعادت true، نُقل العنصر إلى الفهرس الجديد، وإلا احتفظ بموضعه الحالي.</p>
 <div class="docs-code-multifile" style="display: none" path="adev/src/content/examples/drag-drop/src/sort-predicate/app/app.ts" preview="true">
     <div class="docs-code" path="adev/src/content/examples/drag-drop/src/sort-predicate/app/app.html" header="app.html">
     <div class="docs-code-header"><h3>app.html</h3></div>
@@ -1799,7 +1799,7 @@
   <h3 id="disable-sorting">
     <a href="#disable-sorting" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعطيل الترتيب">تعطيل الترتيب</a>
   </h3>
-  <p>توجد حالات يمكن فيها سحب العناصر من <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a> إلى أخرى، لكن لا ينبغي للمستخدم أن يتمكن من إعادة ترتيبها داخل قائمة المصدر. في هذه الحالات، أضف السمة <code>cdkDropListSortingDisabled</code> لمنع ترتيب العناصر القابلة للسحب في <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a>. ويحافظ هذا على الموضع الأولي للعنصر المسحوب في قائمة المصدر إذا لم يُسحب إلى موضع جديد صالح.</p>
+  <p>توجد حالات يمكن فيها سحب العناصر (element) من <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a> إلى أخرى، لكن لا ينبغي للمستخدم أن يتمكن من إعادة ترتيبها داخل قائمة المصدر. في هذه الحالات، أضف السمة <code>cdkDropListSortingDisabled</code> لمنع ترتيب العناصر القابلة للسحب في <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a>. ويحافظ هذا على الموضع الأولي للعنصر المسحوب في قائمة المصدر إذا لم يُسحب إلى موضع جديد صالح.</p>
 <div class="docs-code-multifile" style="display: none" path="adev/src/content/examples/drag-drop/src/disable-sorting/app/app.ts" preview="true">
     <div class="docs-code" path="adev/src/content/examples/drag-drop/src/disable-sorting/app/app.html" header="app.html">
     <div class="docs-code-header"><h3>app.html</h3></div>
@@ -1937,13 +1937,13 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  transition</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: transform </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">250</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">ms</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> cubic-bezier</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0.2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
-    </div><p>بدلًا من ذلك، يمكنك تعديل رمز الحقن <a href="api/cdk/drag-drop/CDK_DRAG_CONFIG"><code>CDK_DRAG_CONFIG</code></a> لتحديث sortingDisabled ضمن الإعدادات. لمزيد من المعلومات، راجع <a href="guide/di">دليل حقن التبعيات</a>، و<a href="api/cdk/drag-drop/CDK_DRAG_CONFIG">واجهة رمز حقن إعدادات السحب</a>، و<a href="api/cdk/drag-drop/DragDropConfig">واجهة إعدادات السحب والإفلات</a>.</p>
+    </div><p>بدلًا من ذلك، يمكنك تعديل الـ injection token <a href="api/cdk/drag-drop/CDK_DRAG_CONFIG"><code>CDK_DRAG_CONFIG</code></a> لتحديث sortingDisabled ضمن الإعدادات. لمزيد من المعلومات، راجع <a href="guide/di">دليل الـ dependency injection</a>، و<a href="api/cdk/drag-drop/CDK_DRAG_CONFIG">الـ API الخاص بالـ injection token لإعدادات السحب</a>، و<a href="api/cdk/drag-drop/DragDropConfig">الـ API الخاص بإعدادات السحب والإفلات</a>.</p>
 
   <h3 id="copying-items-between-lists">
     <a href="#copying-items-between-lists" class="docs-anchor" tabindex="-1" aria-label="رابط إلى نسخ العناصر بين القوائم">نسخ العناصر بين القوائم</a>
   </h3>
-  <p>عندما يُسحب عنصر من قائمة إلى أخرى، يُنقل افتراضيًا من قائمته الأصلية. لكن يمكنك إعداد الموجّهات لنسخ العنصر وترك العنصر الأصلي في قائمة المصدر.</p>
-<p>لتفعيل النسخ، يمكنك ضبط المُدخل <code>cdkDropListHasAnchor</code>. يطلب هذا من <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a> إنشاء عنصر "مرساة" يبقى في الحاوية الأصلية ولا يتحرك مع العنصر. وإذا أعاد المستخدم العنصر إلى الحاوية الأصلية، أُزيلت المرساة تلقائيًا. ويمكن تنسيق عنصر المرساة باستهداف صنف CSS المسمى <code>.cdk-drag-anchor</code>.</p>
+  <p>عندما يُسحب عنصر من قائمة إلى أخرى، يُنقل افتراضيًا من قائمته الأصلية. لكن يمكنك إعداد الـ directives لنسخ العنصر وترك العنصر الأصلي في قائمة المصدر.</p>
+<p>لتفعيل النسخ، يمكنك ضبط الـ input <code>cdkDropListHasAnchor</code>. يطلب هذا من <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a> إنشاء عنصر (element) "مرساة" يبقى في الحاوية الأصلية ولا يتحرك مع العنصر. وإذا أعاد المستخدم العنصر إلى الحاوية الأصلية، أُزيلت المرساة تلقائيًا. ويمكن تنسيق عنصر المرساة باستهداف صنف CSS (CSS class) المسمى <code>.cdk-drag-anchor</code>.</p>
 <p>يتيح الجمع بين <code>cdkDropListHasAnchor</code> و<code>cdkDropListSortingDisabled</code> إنشاء قائمة يستطيع المستخدم نسخ العناصر منها دون أن يتمكن من إعادة ترتيب قائمة المصدر (مثل قائمة منتجات وعربة تسوق).</p>
 <div class="docs-code-multifile" style="display: none" path="adev/src/content/examples/drag-drop/src/copy-list/app/app.ts" preview="true">
     <div class="docs-code" path="adev/src/content/examples/drag-drop/src/copy-list/app/app.html" header="app.html">
@@ -2084,11 +2084,11 @@
   <p>يدعم السحب والإفلات الرسوم المتحركة في كل من:</p>
 
   <ul class="docs-list">
-    <li>ترتيب عنصر قابل للسحب داخل قائمة</li>
+    <li>ترتيب عنصر (element) قابل للسحب داخل قائمة</li>
 <li>انتقال العنصر القابل للسحب من الموضع الذي أفلته فيه المستخدم إلى موضعه النهائي داخل القائمة</li>
 
   </ul>
-  <p>لإعداد الرسوم المتحركة، عرّف انتقال CSS يستهدف خاصية transform. يمكن استخدام الأصناف التالية للرسوم المتحركة:</p>
+  <p>لإعداد الرسوم المتحركة، عرّف انتقال CSS يستهدف خاصية (property) transform. يمكن استخدام الأصناف (class) التالية للرسوم المتحركة:</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -2116,7 +2116,7 @@
   <h2 id="styling">
     <a href="#styling" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التنسيق">التنسيق</a>
   </h2>
-  <p>لا يطبّق الموجّهان <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a> و<a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a> إلا الأنماط الأساسية اللازمة لعملهما. ويمكن للتطبيقات تخصيص أنماطها باستهداف أصناف CSS المحددة التالية.</p>
+  <p>لا تطبّق الـ directives <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a> و<a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a> إلا الأنماط الأساسية اللازمة لعملها. ويمكن للتطبيقات تخصيص أنماطها باستهداف أصناف CSS (CSS class) المحددة التالية.</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -2130,43 +2130,43 @@
       <tbody>
         <tr>
 <td align="left">.cdk-drop-list</td>
-<td align="left">محدِّد عناصر حاوية <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a>.</td>
+<td align="left">الـ selector لعناصر حاوية <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a>.</td>
 </tr>
 <tr>
 <td align="left">.cdk-drag</td>
-<td align="left">محدِّد عناصر <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a>.</td>
+<td align="left">الـ selector لعناصر <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a>.</td>
 </tr>
 <tr>
 <td align="left">.cdk-drag-disabled</td>
-<td align="left">محدِّد عناصر <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a> المعطلة.</td>
+<td align="left">الـ selector لعناصر <a href="api/cdk/drag-drop/CdkDrag"><code>cdkDrag</code></a> المعطلة.</td>
 </tr>
 <tr>
 <td align="left">.cdk-drag-handle</td>
-<td align="left">محدِّد العنصر المضيف (host element) لـ <a href="api/cdk/drag-drop/CdkDragHandle"><code>cdkDragHandle</code></a>.</td>
+<td align="left">الـ selector للـ host element الخاص بـ <a href="api/cdk/drag-drop/CdkDragHandle"><code>cdkDragHandle</code></a>.</td>
 </tr>
 <tr>
 <td align="left">.cdk-drag-preview</td>
-<td align="left">محدِّد عنصر معاينة السحب. وهو العنصر الذي يظهر بجوار المؤشر أثناء سحب المستخدم لعنصر في قائمة قابلة للترتيب.<br><br>يبدو العنصر مطابقًا تمامًا للعنصر المسحوب ما لم يُخصَّص بقالب مخصص عبر <code>*cdkDragPreview</code>.</td>
+<td align="left">الـ selector لعنصر معاينة السحب. وهو العنصر الذي يظهر بجوار المؤشر أثناء سحب المستخدم لعنصر في قائمة قابلة للترتيب.<br><br>يبدو العنصر مطابقًا تمامًا للعنصر المسحوب ما لم يُخصَّص بـ template مخصص عبر <code>*cdkDragPreview</code>.</td>
 </tr>
 <tr>
 <td align="left">.cdk-drag-placeholder</td>
-<td align="left">محدِّد العنصر النائب للسحب. وهو العنصر الظاهر في المكان الذي سيُسحب إليه العنصر القابل للسحب عند انتهاء عملية السحب.<br><br>يبدو هذا العنصر مطابقًا تمامًا للعنصر الذي يجري ترتيبه ما لم يُخصَّص بالموجّه cdkDragPlaceholder.</td>
+<td align="left">الـ selector للـ placeholder الخاص بالسحب. وهو العنصر الظاهر في المكان الذي سيُسحب إليه العنصر القابل للسحب عند انتهاء عملية السحب.<br><br>يبدو هذا العنصر مطابقًا تمامًا للعنصر الذي يجري ترتيبه ما لم يُخصَّص بالـ directive cdkDragPlaceholder.</td>
 </tr>
 <tr>
 <td align="left">.cdk-drop-list-dragging</td>
-<td align="left">محدِّد عنصر حاوية <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a> الذي يجري حاليًا سحب عنصر قابل للسحب منه.</td>
+<td align="left">الـ selector لعنصر حاوية <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a> الذي يجري حاليًا سحب عنصر قابل للسحب منه.</td>
 </tr>
 <tr>
 <td align="left">.cdk-drop-list-disabled</td>
-<td align="left">محدِّد عناصر حاوية <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a> المعطلة.</td>
+<td align="left">الـ selector لعناصر حاوية <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a> المعطلة.</td>
 </tr>
 <tr>
 <td align="left">.cdk-drop-list-receiving</td>
-<td align="left">محدِّد عنصر حاوية <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a> الذي يمكنه استقبال عنصر قابل للسحب يجري سحبه حاليًا من قائمة إفلات متصلة.</td>
+<td align="left">الـ selector لعنصر حاوية <a href="api/cdk/drag-drop/CdkDropList"><code>cdkDropList</code></a> الذي يمكنه استقبال عنصر قابل للسحب يجري سحبه حاليًا من قائمة إفلات متصلة.</td>
 </tr>
 <tr>
 <td align="left">.cdk-drag-anchor</td>
-<td align="left">محدِّد عنصر المرساة الذي يُنشأ عند تفعيل <code>cdkDropListHasAnchor</code>. يبيّن هذا العنصر الموضع الذي بدأ منه العنصر المسحوب.</td>
+<td align="left">الـ selector لعنصر المرساة الذي يُنشأ عند تفعيل <code>cdkDropListHasAnchor</code>. يبيّن هذا العنصر الموضع الذي بدأ منه العنصر المسحوب.</td>
 </tr>
 
       </tbody>
@@ -2176,9 +2176,9 @@
   <h2 id="dragging-in-a-scrollable-container">
     <a href="#dragging-in-a-scrollable-container" class="docs-anchor" tabindex="-1" aria-label="رابط إلى السحب داخل حاوية قابلة للتمرير">السحب داخل حاوية قابلة للتمرير</a>
   </h2>
-  <p>إذا كانت عناصرك القابلة للسحب داخل حاوية قابلة للتمرير (مثل <code>div</code> ذي <code>overflow: auto</code>)، فلن يعمل التمرير التلقائي ما لم تحمل الحاوية القابلة للتمرير الموجّه <code>cdkScrollable</code>. فبدونه لا تستطيع CDK اكتشاف سلوك تمرير الحاوية أو التحكم فيه أثناء عمليات السحب.</p>
+  <p>إذا كانت عناصرك القابلة للسحب داخل حاوية قابلة للتمرير (مثل <code>div</code> ذي <code>overflow: auto</code>)، فلن يعمل التمرير التلقائي ما لم تحمل الحاوية القابلة للتمرير الـ directive <code>cdkScrollable</code>. فبدونه لا تستطيع CDK اكتشاف سلوك تمرير الحاوية أو التحكم فيه أثناء عمليات السحب.</p>
 
   <h2 id="integrations-with-other-components">
-    <a href="#integrations-with-other-components" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التكامل مع مكوّنات أخرى">التكامل مع مكوّنات أخرى</a>
+    <a href="#integrations-with-other-components" class="docs-anchor" tabindex="-1" aria-label="رابط إلى التكامل مع الـ components الأخرى">التكامل مع الـ components الأخرى</a>
   </h2>
-  <p>يمكن دمج وظيفة السحب والإفلات في CDK مع مكوّنات مختلفة. ومن حالات الاستخدام الشائعة مكوّنات <code>MatTable</code> القابلة للترتيب ومكوّنات <code>MatTabGroup</code> القابلة للترتيب.</p>
+  <p>يمكن دمج وظيفة السحب والإفلات في CDK مع components مختلفة. ومن حالات الاستخدام الشائعة الـ components <code>MatTable</code> القابلة للترتيب والـ components <code>MatTabGroup</code> القابلة للترتيب.</p>

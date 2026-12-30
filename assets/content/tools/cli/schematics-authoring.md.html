@@ -4,47 +4,47 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">تأليف مخططات التوليد</h1>
+    <h1 tabindex="-1">تأليف الـ schematics</h1>
   </div>
     </header>
-    <p>يمكنك إنشاء مخططات التوليد (schematics) الخاصة بك للعمل على مشاريع Angular.
-وعادةً ما يحزّم مطورو المكتبات مخططات التوليد مع مكتباتهم لدمجها مع Angular CLI.
-ويمكنك أيضًا إنشاء مخططات توليد مستقلة للتعامل مع الملفات والبُنى في تطبيقات Angular، وذلك لتخصيصها لبيئة التطوير لديك وجعلها متوافقة مع معاييرك وقيودك.
-ويمكن ربط مخططات التوليد في سلسلة، بحيث تشغّل مخططات أخرى لتنفيذ عمليات معقدة.</p>
+    <p>يمكنك إنشاء الـ schematics الخاصة بك للعمل على مشاريع Angular.
+وعادةً ما يحزّم مطورو المكتبات الـ schematics مع مكتباتهم لدمجها مع Angular CLI.
+ويمكنك أيضًا إنشاء schematics مستقلة للتعامل مع الملفات والبُنى في تطبيقات Angular، وذلك لتخصيصها لبيئة التطوير لديك وجعلها متوافقة مع معاييرك وقيودك.
+ويمكن ربط الـ schematics في سلسلة، بحيث تشغّل schematics أخرى لتنفيذ عمليات معقدة.</p>
 <p>التعامل مع الشيفرة في أي تطبيق قد يكون بالغ القوة، وبالقدر نفسه بالغ الخطورة.
 فمثلًا، يُعدّ إنشاء ملف موجود بالفعل خطأً، ولو طُبّق فورًا لأدى إلى التخلص من كل التغييرات الأخرى المطبقة حتى تلك اللحظة.
-تحمي أدوات Angular Schematics من الآثار الجانبية والأخطاء بإنشاء نظام ملفات افتراضي.
-يصف مخطط التوليد سلسلة من التحويلات التي يمكن تطبيقها على نظام الملفات الافتراضي.
-وعند تشغيل مخطط توليد، تُسجَّل التحويلات في الذاكرة، ولا تُطبَّق على نظام الملفات الحقيقي إلا بعد التأكد من صحتها.</p>
+تحمي أدوات Angular Schematics من الـ side effects والأخطاء بإنشاء نظام ملفات افتراضي.
+يصف الـ schematic سلسلة من التحويلات التي يمكن تطبيقها على نظام الملفات الافتراضي.
+وعند تشغيل schematic، تُسجَّل التحويلات في الذاكرة، ولا تُطبَّق على نظام الملفات الحقيقي إلا بعد التأكد من صحتها.</p>
 
   <h2 id="schematics-concepts">
-    <a href="#schematics-concepts" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مفاهيم مخططات التوليد">مفاهيم مخططات التوليد</a>
+    <a href="#schematics-concepts" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مفاهيم الـ schematics">مفاهيم الـ schematics</a>
   </h2>
-  <p>تعرّف الواجهة البرمجية العامة لمخططات التوليد أصنافًا تمثل المفاهيم الأساسية.</p>
+  <p>يعرّف الـ API العام للـ schematics أصنافًا (class) تمثل المفاهيم الأساسية.</p>
 
   <ul class="docs-list">
     <li><p>يُمثَّل نظام الملفات الافتراضي بـ <a href="api/aria/tree/Tree"><code>Tree</code></a>.
 تحتوي بنية البيانات <a href="api/aria/tree/Tree"><code>Tree</code></a> على جزأين: <em>قاعدة</em> (مجموعة من الملفات الموجودة بالفعل)، ثم <em>منطقة تجهيز</em> (قائمة بالتغييرات المراد تطبيقها على القاعدة).
 وعند إجراء تعديلات، فإنك لا تغيّر القاعدة فعليًا، بل تضيف تلك التعديلات إلى منطقة التجهيز.</p>
 </li>
-<li><p>يعرّف الكائن <code>Rule</code> دالة تأخذ <a href="api/aria/tree/Tree"><code>Tree</code></a>، وتطبّق التحويلات، وتعيد <a href="api/aria/tree/Tree"><code>Tree</code></a> جديدة.
-ويعرّف الملف الرئيسي لمخطط التوليد، <code>index.ts</code>، مجموعة من القواعد التي تنفّذ منطق المخطط.</p>
+<li><p>يعرّف الكائن <code>Rule</code> دالة (function) تأخذ <a href="api/aria/tree/Tree"><code>Tree</code></a>، وتطبّق التحويلات، وتعيد <a href="api/aria/tree/Tree"><code>Tree</code></a> جديدة.
+ويعرّف الملف الرئيسي للـ schematic، <code>index.ts</code>، مجموعة من القواعد التي تنفّذ منطق الـ schematic.</p>
 </li>
 <li><p>يُمثَّل التحويل بـ <code>Action</code>.
 وهناك أربعة أنواع من الإجراءات: <code>Create</code> و<code>Rename</code> و<code>Overwrite</code> و<code>Delete</code>.</p>
 </li>
-<li><p>يعمل كل مخطط توليد ضمن سياق، يمثّله الكائن <code>SchematicContext</code>.</p>
+<li><p>يعمل كل schematic ضمن سياق، يمثّله الكائن <code>SchematicContext</code>.</p>
 </li>
 
   </ul>
-  <p>يوفر كائن السياق الممرَّر إلى القاعدة وصولًا إلى الدوال المساعدة والبيانات الوصفية التي قد يحتاج مخطط التوليد إلى العمل معها، ومنها واجهة برمجية للتسجيل تساعد في تصحيح الأخطاء.
-ويعرّف السياق أيضًا <em>استراتيجية دمج</em> تحدد كيفية دمج التغييرات من الشجرة المجهَّزة في الشجرة الأساسية.
+  <p>يوفر كائن (object) السياق الممرَّر إلى القاعدة وصولًا إلى الدوال المساعدة والـ metadata الذي قد يحتاج الـ schematic إلى العمل معها، ومنها API خاص بالتسجيل يساعد في تصحيح الأخطاء.
+ويعرّف السياق أيضًا <em>استراتيجية دمج</em> تحدد كيفية دمج التغييرات من الشجرة (tree) المجهَّزة في الشجرة الأساسية.
 ويمكن قبول التغيير أو تجاهله أو إطلاق استثناء بسببه.</p>
 
   <h3 id="defining-rules-and-actions">
     <a href="#defining-rules-and-actions" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعريف القواعد والإجراءات">تعريف القواعد والإجراءات</a>
   </h3>
-  <p>عندما تنشئ مخطط توليد فارغًا جديدًا باستخدام <a href="#schematics-cli">Schematics CLI</a>، تكون دالة الدخول المولَّدة <em>مصنع قواعد</em>.
+  <p>عندما تنشئ schematic فارغًا جديدًا باستخدام <a href="#schematics-cli">Schematics CLI</a>، تكون دالة (function) الدخول المولَّدة <em>rule factory</em>.
 ويعرّف الكائن <code>RuleFactory</code> دالة عالية الرتبة تنشئ <code>Rule</code>.</p>
 <div class="docs-code" header="index.ts">
     <div class="docs-code-header"><h3>index.ts</h3></div>
@@ -58,9 +58,9 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  };</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div><p>يمكن لقواعدك إجراء تغييرات على مشاريعك باستدعاء أدوات خارجية وتنفيذ منطق.
-فأنت تحتاج مثلًا إلى قاعدة تحدد كيفية دمج قالب (template) في مخطط التوليد ضمن المشروع المضيف.</p>
-<p>ويمكن للقواعد الاستفادة من الأدوات المساعدة المتوفرة في حزمة <code>@schematics/angular</code>.
-ابحث عن الدوال المساعدة للعمل مع الوحدات، والتبعيات، وTypeScript، وAST، وJSON، ومساحات العمل (workspaces) والمشاريع في Angular CLI، وغير ذلك.</p>
+فأنت تحتاج مثلًا إلى قاعدة تحدد كيفية دمج الـ template الموجود في الـ schematic ضمن المشروع المضيف.</p>
+<p>ويمكن للقواعد الاستفادة من الأدوات المساعدة المتوفرة في الـ package <code>@schematics/angular</code>.
+ابحث عن الدوال المساعدة للعمل مع الـ modules، والـ dependencies، وTypeScript، وAST، وJSON، والـ workspaces والمشاريع في Angular CLI، وغير ذلك.</p>
 <div class="docs-code" header="index.ts">
     <div class="docs-code-header"><h3>index.ts</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
@@ -74,13 +74,13 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular-devkit/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
   </div>
   <h3 id="defining-input-options-with-a-schema-and-interfaces">
-    <a href="#defining-input-options-with-a-schema-and-interfaces" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعريف خيارات المُدخلات باستخدام بنية JSON (schema) وواجهات">تعريف خيارات المُدخلات باستخدام بنية JSON (schema) وواجهات</a>
+    <a href="#defining-input-options-with-a-schema-and-interfaces" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعريف خيارات المُدخلات باستخدام الـ schema والواجهات">تعريف خيارات المُدخلات باستخدام الـ schema والواجهات</a>
   </h3>
-  <p>يمكن للقواعد جمع قيم الخيارات من المستدعي وحقنها في القوالب.
-وتُعرَّف الخيارات المتاحة لقواعدك، مع قيمها المسموح بها وقيمها الافتراضية، في ملف بنية JSON الخاصة بمخطط التوليد، وهو <code>&lt;schematic&gt;/schema.json</code>.
-عرّف أنواع البيانات المتغيرة أو التعدادية لبنية JSON باستخدام واجهات TypeScript.</p>
-<p>تعرّف بنية JSON أنواع المتغيرات المستخدمة في مخطط التوليد وقيمها الافتراضية.
-فمثلًا، قد يكون لمخطط التوليد المفترَض "Hello World" بنية JSON التالية.</p>
+  <p>يمكن للقواعد جمع قيم الخيارات من المستدعي وحقنها في الـ templates.
+وتُعرَّف الخيارات المتاحة لقواعدك، مع قيمها المسموح بها وقيمها الافتراضية، في ملف الـ JSON schema الخاص بالـ schematic، وهو <code>&lt;schematic&gt;/schema.json</code>.
+عرّف أنواع البيانات المتغيرة أو التعدادية للـ schema باستخدام واجهات (interface) TypeScript.</p>
+<p>يعرّف الـ schema أنواع المتغيرات (variable) المستخدمة في الـ schematic وقيمها الافتراضية.
+فمثلًا، قد يكون للـ schematic المفترَض "Hello World" الـ schema التالي.</p>
 <div class="docs-code" header="schema.json">
     <div class="docs-code-header"><h3>schema.json</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -95,19 +95,19 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>اطّلع على أمثلة لملفات بنية JSON (schema) الخاصة بمخططات توليد أوامر Angular CLI في <a href="https://github.com/angular/angular-cli/blob/main/packages/schematics/angular/application/schema.json" target="_blank"><code>@schematics/angular</code></a>.</p>
+  </div><p>اطّلع على أمثلة لملفات الـ schema الخاصة بـ schematics أوامر Angular CLI في <a href="https://github.com/angular/angular-cli/blob/main/packages/schematics/angular/application/schema.json" target="_blank"><code>@schematics/angular</code></a>.</p>
 
   <h3 id="schematic-prompts">
-    <a href="#schematic-prompts" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المطالبات في مخططات التوليد">المطالبات في مخططات التوليد</a>
+    <a href="#schematic-prompts" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المطالبات في الـ schematics">المطالبات في الـ schematics</a>
   </h3>
-  <p>تضيف <em>المطالبات</em> (prompts) تفاعل المستخدم إلى تنفيذ مخطط التوليد.
-اضبط خيارات مخطط التوليد لعرض سؤال قابل للتخصيص على المستخدم.
-وتُعرض المطالبات قبل تنفيذ مخطط التوليد، ثم يستخدم المخطط الإجابة بوصفها قيمة الخيار.
-ويتيح ذلك للمستخدمين توجيه عمل المخطط دون الحاجة إلى معرفة متعمقة بكامل طيف الخيارات المتاحة.</p>
-<p>فقد يسأل مخطط التوليد "Hello World" المستخدم عن اسمه مثلًا، ويعرض ذلك الاسم بدلًا من الاسم الافتراضي "world".
-ولتعريف مطالبة كهذه، أضف الخاصية <code>x-prompt</code> إلى بنية المتغير <code>name</code> (schema).</p>
-<p>وبالمثل، يمكنك إضافة مطالبة تتيح للمستخدم أن يقرر ما إذا كان مخطط التوليد سيستخدم الألوان عند تنفيذ إجراء التحية.
-وتكون بنية JSON التي تتضمن المطالبتين على النحو التالي.</p>
+  <p>تضيف <em>المطالبات</em> (prompts) تفاعل المستخدم إلى تنفيذ الـ schematic.
+اضبط خيارات الـ schematic لعرض سؤال قابل للتخصيص على المستخدم.
+وتُعرض المطالبات قبل تنفيذ الـ schematic، ثم يستخدم الـ schematic الإجابة بوصفها قيمة الخيار.
+ويتيح ذلك للمستخدمين توجيه عمل الـ schematic دون الحاجة إلى معرفة متعمقة بكامل طيف الخيارات المتاحة.</p>
+<p>فقد يسأل الـ schematic "Hello World" المستخدم عن اسمه مثلًا، ويعرض ذلك الاسم بدلًا من الاسم الافتراضي "world".
+ولتعريف مطالبة كهذه، أضف الخاصية <code>x-prompt</code> إلى الـ schema الخاص بالمتغير <code>name</code>.</p>
+<p>وبالمثل، يمكنك إضافة مطالبة تتيح للمستخدم أن يقرر ما إذا كان الـ schematic سيستخدم الألوان عند تنفيذ إجراء التحية.
+ويكون الـ schema الذي يتضمن المطالبتين على النحو التالي.</p>
 <div class="docs-code" header="schema.json">
     <div class="docs-code-header"><h3>schema.json</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -128,10 +128,10 @@
   <h4 id="prompt-short-form-syntax">
     <a href="#prompt-short-form-syntax" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الصياغة المختصرة للمطالبات">الصياغة المختصرة للمطالبات</a>
   </h4>
-  <p>تستخدم هذه الأمثلة صياغة مختصرة للمطالبات، لا تقدّم سوى نص السؤال.
+  <p>تستخدم هذه الأمثلة صياغة (syntax) مختصرة للمطالبات (prompt)، لا تقدّم سوى نص السؤال.
 وفي معظم الحالات، يكون هذا كل ما هو مطلوب.
 لكن لاحظ أن المطالبتين تتوقعان نوعين مختلفين من المُدخلات.
-فعند استخدام الصياغة المختصرة، يُختار النوع الأنسب تلقائيًا بناءً على بنية الخاصية (schema).
+فعند استخدام الصياغة المختصرة، يُختار النوع الأنسب تلقائيًا بناءً على الـ schema الخاص بالخاصية (property).
 في المثال، تستخدم مطالبة <code>name</code> النوع <code>input</code> لأنها خاصية نصية.
 أما مطالبة <code>useColor</code> فتستخدم النوع <code>confirmation</code> لأنها خاصية منطقية (Boolean).
 وفي هذه الحالة، تقابل "yes" القيمة <code>true</code> وتقابل "no" القيمة <code>false</code>.</p>
@@ -169,7 +169,7 @@
     <table>
       <thead>
         <tr>
-<th align="left">بنية الخاصية</th>
+<th align="left">الـ schema الخاص بالخاصية</th>
 <th align="left">نوع المطالبة</th>
 </tr>
 
@@ -199,7 +199,7 @@
       </tbody>
     </table>
   </div>
-  <p>في المثال التالي، تأخذ الخاصية قيمة تعدادية، ولذلك يختار مخطط التوليد تلقائيًا نوع القائمة، وينشئ قائمة من القيم الممكنة.</p>
+  <p>في المثال التالي، تأخذ الخاصية قيمة تعدادية، ولذلك يختار الـ schematic تلقائيًا نوع القائمة، وينشئ قائمة من القيم الممكنة.</p>
 <div class="docs-code" header="schema.json">
     <div class="docs-code-header"><h3>schema.json</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -211,15 +211,15 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    "x-prompt"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"Which stylesheet format would you like to use?"</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>تتحقق بيئة تشغيل المطالبات تلقائيًا من الإجابة المقدَّمة وفق القيود المحددة في بنية JSON.
+  </div><p>تتحقق بيئة تشغيل المطالبات تلقائيًا من الإجابة المقدَّمة وفق القيود المحددة في الـ JSON schema.
 وإذا لم تكن القيمة مقبولة، يُطلب من المستخدم إدخال قيمة جديدة.
-ويضمن ذلك أن أي قيم تُمرَّر إلى مخطط التوليد تستوفي توقعات تنفيذ المخطط، فلا تحتاج إلى إضافة فحوصات إضافية داخل شيفرة المخطط.</p>
+ويضمن ذلك أن أي قيم تُمرَّر إلى الـ schematic تستوفي توقعات تنفيذ الـ schematic، فلا تحتاج إلى إضافة فحوصات إضافية داخل شيفرة الـ schematic.</p>
 
   <h4 id="prompt-long-form-syntax">
     <a href="#prompt-long-form-syntax" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الصياغة الطويلة للمطالبات">الصياغة الطويلة للمطالبات</a>
   </h4>
-  <p>تدعم صياغة الحقل <code>x-prompt</code> صياغة طويلة للحالات التي تحتاج فيها إلى تخصيص إضافي وتحكم أكبر في المطالبة.
-وفي هذه الصياغة، تكون قيمة الحقل <code>x-prompt</code> كائن JSON ذا حقول فرعية تخصّص سلوك المطالبة.</p>
+  <p>تدعم صياغة (syntax) الحقل <code>x-prompt</code> صياغة طويلة للحالات التي تحتاج فيها إلى تخصيص إضافي وتحكم أكبر في المطالبة (prompt).
+وفي هذه الصياغة، تكون قيمة الحقل <code>x-prompt</code> كائنًا (object) JSON ذا حقول فرعية تخصّص سلوك المطالبة.</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -247,9 +247,9 @@
       </tbody>
     </table>
   </div>
-  <p>المثال التالي للصياغة الطويلة مأخوذ من بنية JSON الخاصة بمخطط التوليد الذي تستخدمه CLI <a href="https://github.com/angular/angular-cli/blob/ba8a6ea59983bb52a6f1e66d105c5a77517f062e/packages/schematics/angular/application/schema.json#L56" target="_blank">لتوليد التطبيقات</a>.
+  <p>المثال التالي للصياغة الطويلة مأخوذ من الـ JSON schema الخاص بالـ schematic الذي يستخدمه الـ CLI <a href="https://github.com/angular/angular-cli/blob/ba8a6ea59983bb52a6f1e66d105c5a77517f062e/packages/schematics/angular/application/schema.json#L56" target="_blank">لتوليد التطبيقات</a>.
 وهو يعرّف المطالبة التي تتيح للمستخدمين اختيار المعالج المسبق للأنماط الذي يريدون استخدامه في التطبيق الجاري إنشاؤه.
-وباستخدام الصياغة الطويلة، يمكن لمخطط التوليد توفير تنسيق أكثر صراحةً لخيارات القائمة.</p>
+وباستخدام الصياغة الطويلة، يمكن للـ schematic توفير تنسيق أكثر صراحةً لخيارات القائمة.</p>
 <div class="docs-code" header="schema.json">
     <div class="docs-code-header"><h3>schema.json</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -275,11 +275,11 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <h4 id="x-prompt-schema">
-    <a href="#x-prompt-schema" class="docs-anchor" tabindex="-1" aria-label="رابط إلى بنية x-prompt (schema)">بنية x-prompt (schema)</a>
+    <a href="#x-prompt-schema" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ schema الخاص بـ x-prompt">الـ schema الخاص بـ x-prompt</a>
   </h4>
-  <p>تدعم بنية JSON التي تعرّف خيارات مخطط التوليد امتدادات تتيح التعريف التصريحي للمطالبات وسلوك كل منها.
-ولا يلزم أي منطق إضافي أو تغييرات في شيفرة مخطط التوليد لدعم المطالبات.
-وبنية JSON التالية وصف كامل للصياغة الطويلة للحقل <code>x-prompt</code>.</p>
+  <p>يدعم الـ JSON schema الذي يعرّف خيارات الـ schematic امتدادات تتيح التعريف التصريحي (declarative) للمطالبات (prompt) وسلوك كل منها.
+ولا يلزم أي منطق إضافي أو تغييرات في شيفرة الـ schematic لدعم المطالبات.
+والـ JSON schema التالي وصف كامل للصياغة (syntax) الطويلة للحقل <code>x-prompt</code>.</p>
 <div class="docs-code" header="x-prompt schema">
     <div class="docs-code-header"><h3>x-prompt schema</h3></div>
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -325,27 +325,27 @@
   <h2 id="schematics-cli">
     <a href="#schematics-cli" class="docs-anchor" tabindex="-1" aria-label="رابط إلى Schematics CLI">Schematics CLI</a>
   </h2>
-  <p>تأتي مخططات التوليد مع أداة سطر أوامر خاصة بها.
+  <p>تأتي الـ schematics مع أداة سطر أوامر خاصة بها.
 ثبّت أداة سطر الأوامر Schematics تثبيتًا عامًّا:</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> install</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> -g</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> @angular-devkit/schematics-cli</span></span></code></pre>
-  </div><p>يثبّت هذا الأمر الملف التنفيذي <code>schematics</code>، الذي يمكنك استخدامه لإنشاء مجموعة مخططات توليد (collection) جديدة في مجلد مشروع خاص بها، أو إضافة مخطط جديد إلى مجموعة موجودة، أو توسيع مخطط موجود.</p>
-<p>في الأقسام التالية، ستنشئ مجموعة مخططات توليد جديدة باستخدام CLI، للتعرف على الملفات وبنيتها وبعض المفاهيم الأساسية.</p>
-<p>غير أن الاستخدام الأكثر شيوعًا لمخططات التوليد هو دمج مكتبة Angular مع Angular CLI.
-ويتم ذلك بإنشاء ملفات المخطط مباشرةً داخل مشروع المكتبة في مساحة عمل Angular، دون استخدام Schematics CLI.
-راجع <a href="tools/cli/schematics-for-libraries">مخططات التوليد للمكتبات</a>.</p>
+  </div><p>يثبّت هذا الأمر الملف التنفيذي <code>schematics</code>، الذي يمكنك استخدامه لإنشاء مجموعة schematics (collection) جديدة في مجلد مشروع خاص بها، أو إضافة schematic جديد إلى مجموعة موجودة، أو توسيع schematic موجود.</p>
+<p>في الأقسام التالية، ستنشئ مجموعة schematics جديدة باستخدام CLI، للتعرف على الملفات وبنيتها وبعض المفاهيم الأساسية.</p>
+<p>غير أن الاستخدام الأكثر شيوعًا للـ schematics هو دمج مكتبة Angular مع Angular CLI.
+ويتم ذلك بإنشاء ملفات الـ schematic مباشرةً داخل مشروع المكتبة في الـ workspace الخاص بـ Angular، دون استخدام Schematics CLI.
+راجع <a href="tools/cli/schematics-for-libraries">الـ schematics للمكتبات</a>.</p>
 
   <h3 id="creating-a-schematics-collection">
-    <a href="#creating-a-schematics-collection" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء مجموعة مخططات توليد">إنشاء مجموعة مخططات توليد</a>
+    <a href="#creating-a-schematics-collection" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء مجموعة schematics">إنشاء مجموعة schematics</a>
   </h3>
-  <p>ينشئ الأمر التالي مخطط توليد جديدًا باسم <code>hello-world</code> في مجلد مشروع جديد يحمل الاسم نفسه.</p>
+  <p>ينشئ الأمر التالي schematic جديدًا باسم <code>hello-world</code> في مجلد مشروع جديد يحمل الاسم نفسه.</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">schematics</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> blank</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --name=hello-world</span></span></code></pre>
-  </div><p>توفر Schematics CLI المخطط <code>blank</code>.
-ينشئ الأمر مجلد مشروع جديدًا (المجلد الجذر للمجموعة) ومخطط توليد أوليًا مسمّى في المجموعة.</p>
-<p>انتقل إلى مجلد المجموعة، وثبّت تبعيات npm، وافتح مجموعتك الجديدة في محررك المفضل لترى الملفات المولَّدة.
+  </div><p>يوفر Schematics CLI الـ schematic <code>blank</code>.
+ينشئ الأمر مجلد مشروع جديدًا (المجلد الجذر للمجموعة) إضافةً إلى schematic أولي مسمّى في المجموعة (collection).</p>
+<p>انتقل إلى مجلد المجموعة، وثبّت الـ dependencies الخاصة بـ npm، وافتح مجموعتك الجديدة في محررك المفضل لترى الملفات المولَّدة.
 فمثلًا، إذا كنت تستخدم VS Code:</p>
 <div class="docs-code shell">
     
@@ -353,41 +353,41 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> install</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">npm</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> run</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> build</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">code</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> .</span></span></code></pre>
-  </div><p>يأخذ مخطط التوليد الأولي الاسم نفسه لمجلد المشروع، ويُولَّد في <code>src/hello-world</code>.
-أضف مخططات ذات صلة إلى هذه المجموعة، وعدّل شيفرة الهيكل المولَّدة لتعريف وظيفة مخططك.
-ويجب أن يكون اسم كل مخطط فريدًا داخل المجموعة.</p>
+  </div><p>يأخذ الـ schematic الأولي الاسم نفسه لمجلد المشروع، ويُولَّد في <code>src/hello-world</code>.
+أضف schematics ذات صلة إلى هذه المجموعة، وعدّل شيفرة الهيكل المولَّدة لتعريف وظيفة الـ schematic.
+ويجب أن يكون اسم كل schematic فريدًا داخل المجموعة.</p>
 
   <h3 id="running-a-schematic">
-    <a href="#running-a-schematic" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تشغيل مخطط توليد">تشغيل مخطط توليد</a>
+    <a href="#running-a-schematic" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تشغيل schematic">تشغيل schematic</a>
   </h3>
-  <p>استخدم الأمر <code>schematics</code> لتشغيل مخطط توليد مسمّى.
-مرّر مسار مجلد المشروع، واسم المخطط، وأي خيارات إلزامية، بالصياغة التالية.</p>
+  <p>استخدم الأمر <code>schematics</code> لتشغيل schematic مسمّى.
+مرّر مسار مجلد المشروع، واسم الـ schematic، وأي خيارات إلزامية، بالصياغة التالية.</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">schematics</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> &lt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">path-to-schematics-projec</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">t</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">:</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">schematics-nam</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">e</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">required-option</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">=</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">value</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">&gt;</span></span></code></pre>
   </div><p>يمكن أن يكون المسار مطلقًا أو نسبيًا إلى مجلد العمل الحالي الذي يُنفَّذ فيه الأمر.
-فمثلًا، لتشغيل المخطط الذي ولّدته للتو (وليس له خيارات مطلوبة)، استخدم الأمر التالي.</p>
+فمثلًا، لتشغيل الـ schematic الذي ولّدته للتو (وليس له خيارات مطلوبة)، استخدم الأمر التالي.</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">schematics</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> .:hello-world</span></span></code></pre>
   </div>
   <h3 id="adding-a-schematic-to-a-collection">
-    <a href="#adding-a-schematic-to-a-collection" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة مخطط توليد إلى مجموعة">إضافة مخطط توليد إلى مجموعة</a>
+    <a href="#adding-a-schematic-to-a-collection" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إضافة schematic إلى مجموعة">إضافة schematic إلى مجموعة</a>
   </h3>
-  <p>لإضافة مخطط توليد إلى مجموعة موجودة، استخدم الأمر نفسه الذي تستخدمه لبدء مشروع مخططات جديد، لكن نفّذه داخل مجلد المشروع.</p>
+  <p>لإضافة schematic إلى مجموعة (collection) موجودة، استخدم الأمر نفسه الذي تستخدمه لبدء مشروع schematics جديد، لكن نفّذه داخل مجلد المشروع.</p>
 <div class="docs-code shell">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">cd</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> hello-world</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">schematics</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> blank</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> --name=goodbye-world</span></span></code></pre>
-  </div><p>يولّد الأمر المخطط المسمّى الجديد داخل مجموعتك، مع ملف رئيسي <code>index.ts</code> وملف مواصفات الاختبار المرتبط به.
-ويضيف أيضًا اسم المخطط الجديد ووصفه ودالة المصنع الخاصة به إلى بنية المجموعة (schema) في الملف <code>collection.json</code>.</p>
+  </div><p>يولّد الأمر الـ schematic المسمّى الجديد داخل مجموعتك، مع ملف رئيسي <code>index.ts</code> وملف مواصفات الاختبار المرتبط به.
+ويضيف أيضًا اسم الـ schematic الجديد ووصفه ودالة الـ factory الخاصة به إلى الـ schema الخاص بالمجموعة في الملف <code>collection.json</code>.</p>
 
   <h2 id="collection-contents">
     <a href="#collection-contents" class="docs-anchor" tabindex="-1" aria-label="رابط إلى محتويات المجموعة">محتويات المجموعة</a>
   </h2>
-  <p>يحتوي المستوى الأعلى من المجلد الجذر لمشروع المجموعة على ملفات الإعدادات، ومجلد <code>node_modules</code>، ومجلد <code>src/</code>.
-ويحتوي المجلد <code>src/</code> على مجلدات فرعية لمخططات التوليد المسمّاة في المجموعة، وعلى بنية <code>collection.json</code> (schema) التي تصف مخططات التوليد المجمَّعة.
-ويُنشأ كل مخطط توليد باسم ووصف ودالة مصنع.</p>
+  <p>يحتوي المستوى الأعلى من المجلد الجذر لمشروع المجموعة (collection) على ملفات الإعدادات، ومجلد <code>node_modules</code>، ومجلد <code>src/</code>.
+ويحتوي المجلد <code>src/</code> على مجلدات فرعية للـ schematics المسمّاة في المجموعة، وعلى الـ schema <code>collection.json</code> الذي يصف الـ schematics المجمَّعة.
+ويُنشأ كل schematic باسم ووصف ودالة الـ factory.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">{</span></span>
@@ -401,30 +401,30 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
   </div>
   <ul class="docs-list">
-    <li><p>تحدد الخاصية <code>$schema</code> بنية JSON التي تستخدمها CLI للتحقق.</p>
+    <li><p>تحدد الخاصية <code>$schema</code> الـ JSON schema الذي يستخدمه الـ CLI للتحقق (validation).</p>
 </li>
-<li><p>تسرد الخاصية <code>schematics</code> مخططات التوليد المسمّاة التي تنتمي إلى هذه المجموعة.
-ولكل مخطط توليد وصف بنص عادي، ويشير إلى دالة الدخول المولَّدة في الملف الرئيسي.</p>
+<li><p>تسرد الخاصية <code>schematics</code> الـ schematics المسمّاة التي تنتمي إلى هذه المجموعة.
+ولكل schematic وصف بنص عادي، ويشير إلى دالة (function) الدخول المولَّدة في الملف الرئيسي.</p>
 </li>
 <li><p>تشير الخاصية <code>factory</code> إلى دالة الدخول المولَّدة.
-وفي هذا المثال، تستدعي مخطط <code>hello-world</code> باستدعاء دالة المصنع <code>helloWorld()</code>.</p>
+وفي هذا المثال، تستدعي الـ schematic <code>hello-world</code> باستدعاء دالة الـ factory <code>helloWorld()</code>.</p>
 </li>
-<li><p>تشير الخاصية الاختيارية <a href="api/forms/signals/schema"><code>schema</code></a> إلى ملف بنية JSON يعرّف خيارات سطر الأوامر المتاحة لمخطط التوليد.</p>
+<li><p>تشير الخاصية (property) الاختيارية <a href="api/forms/signals/schema"><code>schema</code></a> إلى ملف الـ JSON schema الذي يعرّف خيارات سطر الأوامر المتاحة للـ schematic.</p>
 </li>
-<li><p>تحدد المصفوفة الاختيارية <code>aliases</code> نصًّا أو أكثر يمكن استخدامه لاستدعاء مخطط التوليد.
-فمثلًا، لمخطط الأمر "generate" في Angular CLI اسم بديل "g"، يتيح لك استخدام الأمر <code>ng g</code>.</p>
+<li><p>تحدد المصفوفة (array) الاختيارية <code>aliases</code> نصًّا أو أكثر يمكن استخدامه لاستدعاء الـ schematic.
+فمثلًا، لـ schematic الأمر "generate" في Angular CLI اسم بديل "g"، يتيح لك استخدام الأمر <code>ng g</code>.</p>
 </li>
 
   </ul>
   
   <h3 id="named-schematics">
-    <a href="#named-schematics" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مخططات التوليد المسمّاة">مخططات التوليد المسمّاة</a>
+    <a href="#named-schematics" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ schematics المسمّاة">الـ schematics المسمّاة</a>
   </h3>
-  <p>عندما تستخدم Schematics CLI لإنشاء مشروع مخططات فارغ، يكون المخطط الفارغ الجديد أول عضو في المجموعة، ويحمل اسمها نفسه.
-وعندما تضيف مخطط توليد مسمّى جديدًا إلى هذه المجموعة، يُضاف تلقائيًا إلى بنية <code>collection.json</code> (schema).</p>
-<p>وإضافةً إلى الاسم والوصف، لكل مخطط توليد خاصية <code>factory</code> تحدد نقطة دخوله.
-وفي المثال، تستدعي الوظيفة المعرّفة للمخطط باستدعاء الدالة <code>helloWorld()</code> في الملف الرئيسي <code>hello-world/index.ts</code>.</p>
-<img alt="نظرة عامة" src="assets/images/guide/schematics/collection-files.gif"><p>يتكون كل مخطط توليد مسمّى في المجموعة من الأجزاء الرئيسية التالية.</p>
+  <p>عندما تستخدم Schematics CLI لإنشاء مشروع schematics فارغ، يكون الـ schematic الفارغ الجديد أول عضو في المجموعة (collection)، ويحمل اسمها نفسه.
+وعندما تضيف schematic مسمّى جديدًا إلى هذه المجموعة، يُضاف تلقائيًا إلى الـ schema <code>collection.json</code>.</p>
+<p>وإضافةً إلى الاسم والوصف، لكل schematic خاصية <code>factory</code> تحدد نقطة دخوله.
+وفي المثال، تستدعي الوظيفة المعرّفة للـ schematic باستدعاء الدالة <code>helloWorld()</code> في الملف الرئيسي <code>hello-world/index.ts</code>.</p>
+<img alt="نظرة عامة" src="assets/images/guide/schematics/collection-files.gif"><p>يتكون كل schematic مسمّى في المجموعة من الأجزاء الرئيسية التالية.</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -438,24 +438,24 @@
       <tbody>
         <tr>
 <td align="left"><code>index.ts</code></td>
-<td align="left">الشيفرة التي تعرّف منطق التحويل لمخطط توليد مسمّى.</td>
+<td align="left">الشيفرة التي تعرّف منطق التحويل لـ schematic مسمّى.</td>
 </tr>
 <tr>
 <td align="left"><code>schema.json</code></td>
-<td align="left">تعريف متغيرات مخطط التوليد.</td>
+<td align="left">تعريف متغيرات الـ schematic.</td>
 </tr>
 <tr>
 <td align="left"><code>schema.d.ts</code></td>
-<td align="left">متغيرات مخطط التوليد.</td>
+<td align="left">متغيرات الـ schematic.</td>
 </tr>
 <tr>
 <td align="left"><code>files/</code></td>
-<td align="left">ملفات مكوّنات (components)/قوالب اختيارية لنسخها.</td>
+<td align="left">ملفات component/template اختيارية لنسخها.</td>
 </tr>
 
       </tbody>
     </table>
   </div>
-  <p>من الممكن أن يوفر مخطط التوليد كل منطقه في الملف <code>index.ts</code>، دون قوالب إضافية.
-لكن يمكنك إنشاء مخططات توليد ديناميكية لـ Angular بتوفير مكوّنات وقوالب في المجلد <code>files</code>، مثل تلك الموجودة في مشاريع Angular المستقلة.
-ويضبط المنطق الموجود في ملف index هذه القوالب بتعريف قواعد تحقن البيانات وتعدّل المتغيرات.</p>
+  <p>من الممكن أن يوفر الـ schematic كل منطقه في الملف <code>index.ts</code>، دون templates إضافية.
+لكن يمكنك إنشاء schematics ديناميكية لـ Angular بتوفير الـ components والـ templates في المجلد <code>files</code>، مثل تلك الموجودة في مشاريع Angular المستقلة.
+ويضبط المنطق الموجود في ملف index هذه الـ templates بتعريف قواعد تحقن البيانات وتعدّل المتغيرات (variable).</p>

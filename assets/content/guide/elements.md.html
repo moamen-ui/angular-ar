@@ -7,20 +7,20 @@
     <h1 tabindex="-1">نظرة عامة على عناصر Angular</h1>
   </div>
     </header>
-    <p><em>عناصر Angular</em> (Angular elements) هي مكوّنات (components) Angular مُغلَّفة على شكل <em>عناصر مخصصة</em> (custom elements) (تُسمى أيضًا مكوّنات الويب (Web Components))، وهي معيار ويب لتعريف عناصر HTML جديدة بطريقة مستقلة عن إطار العمل.</p>
+    <p><em>عناصر Angular</em> (Angular elements) هي components في Angular مُغلَّفة على شكل <em>عناصر مخصصة</em> (custom elements) (تُسمى أيضًا الـ Web Components)، وهي معيار ويب لتعريف عناصر HTML جديدة بطريقة مستقلة عن إطار العمل (framework).</p>
 <p><a href="https://developer.mozilla.org/docs/Web/Web_Components/Using_custom_elements" target="_blank">العناصر المخصصة</a> ميزة من ميزات منصة الويب متاحة في جميع المتصفحات التي يدعمها Angular.
 يوسّع العنصر المخصص لغة HTML إذ يتيح لك تعريف وسم تنشئ شيفرة JavaScript محتواه وتتحكم فيه.
-يحتفظ المتصفح بسجل <code>CustomElementRegistry</code> للعناصر المخصصة المعرَّفة، وهو يربط صنف JavaScript قابلًا لإنشاء نسخ منه بوسم HTML.</p>
-<p>تصدّر الحزمة <code>@angular/elements</code> واجهة <a href="api/elements/createCustomElement"><code>createCustomElement()</code></a> التي توفر جسرًا بين واجهة المكوّن ووظيفة كشف التغييرات (change detection) في Angular وبين واجهة DOM المدمجة.</p>
-<p>يجعل تحويلُ مكوّن إلى عنصر مخصص كلَّ بنية Angular التحتية اللازمة متاحةً للمتصفح.
-إنشاء عنصر مخصص أمر بسيط ومباشر، وهو يربط تلقائيًا العرض (view) الذي يعرّفه مكوّنك بكشف التغييرات وربط البيانات (data binding)، رابطًا وظائف Angular بما يقابلها في HTML المدمج.</p>
+يحتفظ المتصفح بسجل <code>CustomElementRegistry</code> للعناصر المخصصة المعرَّفة، وهو يربط صنف (class) JavaScript قابلًا لإنشاء نسخ منه بوسم HTML.</p>
+<p>تصدّر الـ package <code>@angular/elements</code> الـ API <a href="api/elements/createCustomElement"><code>createCustomElement()</code></a> الذي يوفر جسرًا بين واجهة (interface) الـ component ووظيفة الـ change detection في Angular وبين الـ DOM API المدمج.</p>
+<p>يجعل تحويلُ الـ component إلى عنصر مخصص كلَّ بنية Angular التحتية اللازمة متاحةً للمتصفح.
+إنشاء عنصر مخصص أمر بسيط ومباشر، وهو يربط تلقائيًا الـ view الذي يعرّفه الـ component بالـ change detection والـ data binding، رابطًا وظائف Angular بما يقابلها في HTML المدمج.</p>
 
   <h2 id="using-custom-elements">
     <a href="#using-custom-elements" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام العناصر المخصصة">استخدام العناصر المخصصة</a>
   </h2>
-  <p>تقلع العناصر المخصصة من تلقاء نفسها، فهي تبدأ عند إضافتها إلى DOM، وتُدمَّر عند إزالتها منه.
-وبمجرد إضافة عنصر مخصص إلى DOM في أي صفحة، يبدو ويتصرف مثل أي عنصر HTML آخر، ولا يتطلب أي معرفة خاصة بمصطلحات Angular أو أعراف استخدامه.</p>
-<p>لإضافة الحزمة <code>@angular/elements</code> إلى مساحة العمل (workspace)، نفّذ الأمر التالي:</p>
+  <p>تعمل العناصر (element) المخصصة bootstrap لنفسها، فهي تبدأ عند إضافتها إلى الـ DOM، وتُدمَّر عند إزالتها منه.
+وبمجرد إضافة عنصر مخصص إلى الـ DOM في أي صفحة، يبدو ويتصرف مثل أي عنصر HTML آخر، ولا يتطلب أي معرفة خاصة بمصطلحات Angular أو أعراف استخدامه.</p>
+<p>لإضافة الـ package <code>@angular/elements</code> إلى الـ workspace، نفّذ الأمر التالي:</p>
 <div class="docs-code-multifile" style="display: none">
     <div class="docs-code shell" header="npm">
     <div class="docs-code-header"><h3>npm</h3></div>
@@ -39,57 +39,57 @@
   <h3 id="how-it-works">
     <a href="#how-it-works" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كيف يعمل">كيف يعمل</a>
   </h3>
-  <p>تحوّل الدالة <a href="api/elements/createCustomElement"><code>createCustomElement()</code></a> المكوّن إلى صنف يمكن تسجيله لدى المتصفح بوصفه عنصرًا مخصصًا.
-بعد أن تسجّل صنفك المُهيّأ في سجل العناصر المخصصة في المتصفح، استخدم العنصر الجديد تمامًا مثل عنصر HTML مدمج في المحتوى الذي تضيفه مباشرة إلى DOM:</p>
+  <p>تحوّل الدالة <a href="api/elements/createCustomElement"><code>createCustomElement()</code></a> الـ component إلى صنف (class) يمكن تسجيله لدى المتصفح بوصفه عنصرًا (element) مخصصًا.
+بعد أن تسجّل صنفك المُهيّأ في سجل العناصر المخصصة في المتصفح، استخدم العنصر الجديد تمامًا مثل عنصر HTML مدمج في المحتوى الذي تضيفه مباشرة إلى الـ DOM:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">my-popup</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> message</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"Use Angular!"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> /&gt;</span></span></code></pre>
-  </div><p>عند وضع عنصرك المخصص في صفحة، ينشئ المتصفح نسخة (instance) من الصنف المسجَّل ويضيفها إلى DOM.
-يوفّر قالب المكوّن المحتوى، وهو يستخدم صيغة قوالب Angular، ويُعرَض باستخدام بيانات المكوّن وبيانات DOM.
-تقابل خصائص المُدخلات (input) في المكوّن سمات المُدخلات في العنصر.</p>
+  </div><p>عند وضع عنصرك المخصص في صفحة، ينشئ المتصفح نسخة من الصنف المسجَّل ويضيفها إلى الـ DOM.
+يوفّر الـ template في الـ component المحتوى، وهو يستخدم صياغة (syntax) الـ template في Angular، ويُعرَض باستخدام بيانات الـ component وبيانات DOM.
+تقابل خصائص (property) الـ input في الـ component سمات (attribute) الـ input في العنصر.</p>
 
   <h2 id="transforming-components-to-custom-elements">
-    <a href="#transforming-components-to-custom-elements" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تحويل المكوّنات إلى عناصر مخصصة">تحويل المكوّنات إلى عناصر مخصصة</a>
+    <a href="#transforming-components-to-custom-elements" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تحويل الـ components إلى عناصر مخصصة">تحويل الـ components إلى عناصر مخصصة</a>
   </h2>
-  <p>يوفر Angular الدالة <a href="api/elements/createCustomElement"><code>createCustomElement()</code></a> لتحويل مكوّن Angular، مع تبعياته (dependencies)، إلى عنصر مخصص.</p>
+  <p>يوفر Angular الدالة <a href="api/elements/createCustomElement"><code>createCustomElement()</code></a> لتحويل الـ component في Angular، مع الـ dependencies التي يعتمد عليها، إلى عنصر (element) مخصص.</p>
 <p>تطبّق عملية التحويل الواجهة <a href="api/elements/NgElementConstructor"><code>NgElementConstructor</code></a>، وتنشئ
-صنف دالة بناء (constructor) مُهيّأً لإنتاج نسخة ذاتية الإقلاع من مكوّنك.</p>
-<p>استخدم الدالة الأصلية في المتصفح <a href="https://developer.mozilla.org/docs/Web/API/CustomElementRegistry/define" target="_blank"><code>customElements.define()</code></a> لتسجيل دالة البناء المُهيّأة ووسم العنصر المخصص المرتبط بها في <a href="https://developer.mozilla.org/docs/Web/API/CustomElementRegistry" target="_blank"><code>CustomElementRegistry</code></a> الخاص بالمتصفح.
-وعندما يصادف المتصفح وسم العنصر المسجَّل، يستخدم دالة البناء لإنشاء نسخة من العنصر المخصص.</p>
+صنفًا (class) للـ constructor مُهيّأً لإنتاج نسخة تعمل bootstrap لنفسها من الـ component.</p>
+<p>استخدم الدالة (function) الأصلية في المتصفح <a href="https://developer.mozilla.org/docs/Web/API/CustomElementRegistry/define" target="_blank"><code>customElements.define()</code></a> لتسجيل الـ constructor المُهيّأ ووسم العنصر المخصص المرتبط به في <a href="https://developer.mozilla.org/docs/Web/API/CustomElementRegistry" target="_blank"><code>CustomElementRegistry</code></a> الخاص بالمتصفح.
+وعندما يصادف المتصفح وسم العنصر المسجَّل، يستخدم الـ constructor لإنشاء نسخة من العنصر المخصص.</p>
 
       <div class="docs-alert docs-alert-important">
-        <p><strong>مهم:</strong> تجنّب استخدام محدِّد (selector) المكوّن اسمًا لوسم العنصر المخصص.
-قد يؤدي ذلك إلى سلوك غير متوقع، لأن Angular ينشئ نسختين من المكوّن لعنصر DOM واحد:
-مكوّن Angular عادي، ومكوّن ثانٍ يستخدم العنصر المخصص.</p>
+        <p><strong>مهم:</strong> تجنّب استخدام الـ selector الخاص بالـ component اسمًا لوسم العنصر المخصص.
+قد يؤدي ذلك إلى سلوك غير متوقع، لأن Angular ينشئ نسختين من الـ component لعنصر DOM واحد:
+الأول component عادي في Angular، والثاني يستخدم العنصر المخصص.</p>
       </div>
       
   <h3 id="mapping">
     <a href="#mapping" class="docs-anchor" tabindex="-1" aria-label="رابط إلى المقابلة">المقابلة</a>
   </h3>
-  <p><em>يستضيف</em> العنصر المخصص مكوّن Angular، موفرًا جسرًا بين البيانات والمنطق المعرَّفين في المكوّن وواجهات DOM القياسية.
-تُقابل خصائص المكوّن ومنطقه مباشرة سمات HTML ونظام أحداث المتصفح.</p>
+  <p><em>يستضيف</em> العنصر (element) المخصص الـ component في Angular، موفرًا جسرًا بين البيانات والمنطق المعرَّفين في الـ component وبين الـ DOM APIs القياسية.
+تُقابل خصائص (property) الـ component ومنطقه مباشرة سمات (attribute) HTML ونظام أحداث (event) المتصفح.</p>
 
   <ul class="docs-list">
-    <li><p>تحلّل واجهة الإنشاء المكوّن بحثًا عن خصائص المُدخلات، وتعرّف سمات مقابلة للعنصر المخصص.
-وتحوّل أسماء الخصائص لتصبح متوافقة مع العناصر المخصصة التي لا تميّز بين حالة الأحرف.
+    <li><p>يحلّل الـ API الخاص بالإنشاء الـ component بحثًا عن خصائص الـ input، ويعرّف سمات مقابلة للعنصر المخصص.
+ويحوّل أسماء الخصائص لتصبح متوافقة مع العناصر المخصصة التي لا تميّز بين حالة الأحرف.
 تستخدم أسماء السمات الناتجة أحرفًا صغيرة مفصولة بشرطات.
-فمثلًا، لمكوّن يحتوي على <code>inputProp = input(&#39;&#39;, {alias: &#39;myInputProp&#39;})</code>، يعرّف العنصر المخصص المقابل سمة <code>my-input-prop</code>.</p>
+فمثلًا، لـ component يحتوي على <code>inputProp = input(&#39;&#39;, {alias: &#39;myInputProp&#39;})</code>، يعرّف العنصر المخصص المقابل سمة <code>my-input-prop</code>.</p>
 </li>
-<li><p>تُرسَل مُخرجات (outputs) المكوّن على شكل <a href="https://developer.mozilla.org/docs/Web/API/CustomEvent" target="_blank">أحداث مخصصة</a> في HTML، ويطابق اسم الحدث المخصص اسم المُخرج.
-فمثلًا، لمكوّن يحتوي على <code>valueChanged = output()</code>، يرسل العنصر المخصص المقابل أحداثًا باسم "valueChanged"، وتُخزَّن البيانات المرسَلة في خاصية <code>detail</code> للحدث.
-وإذا وفّرت اسمًا بديلًا (alias)، فتُستخدم تلك القيمة؛ فمثلًا، ينتج عن <code>clicks = output&lt;string&gt;({alias: &#39;myClick&#39;});</code> إرسال أحداث باسم "myClick".</p>
+<li><p>يعمل Angular dispatch للـ outputs في الـ component على شكل <a href="https://developer.mozilla.org/docs/Web/API/CustomEvent" target="_blank">أحداث مخصصة</a> في HTML، ويطابق اسم الحدث المخصص اسم الـ output.
+فمثلًا، لـ component يحتوي على <code>valueChanged = output()</code>، يعمل العنصر المخصص المقابل dispatch لأحداث باسم "valueChanged"، وتُخزَّن البيانات المرسَلة في خاصية <code>detail</code> للحدث.
+وإذا وفّرت اسمًا بديلًا (alias)، فتُستخدم تلك القيمة؛ فمثلًا، ينتج عن <code>clicks = output&lt;string&gt;({alias: &#39;myClick&#39;});</code> أن يعمل dispatch لأحداث باسم "myClick".</p>
 </li>
 
   </ul>
-  <p>للمزيد من المعلومات، راجع توثيق مكوّنات الويب حول <a href="https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Events#creating_custom_events" target="_blank">إنشاء الأحداث المخصصة</a>.</p>
+  <p>للمزيد من المعلومات، راجع توثيق الـ Web Components حول <a href="https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Events#creating_custom_events" target="_blank">إنشاء الأحداث المخصصة</a>.</p>
 
   <h2 id="example-a-popup-service">
-    <a href="#example-a-popup-service" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مثال: خدمة النوافذ المنبثقة">مثال: خدمة النوافذ المنبثقة</a>
+    <a href="#example-a-popup-service" class="docs-anchor" tabindex="-1" aria-label="رابط إلى مثال: الـ service الخاص بالنوافذ المنبثقة">مثال: الـ service الخاص بالنوافذ المنبثقة</a>
   </h2>
-  <p>لإضافة مكوّن إلى تطبيق في وقت التشغيل، يمكنك <a href="guide/components/programmatic-rendering">عرضه برمجيًا</a> باستخدام واجهة <a href="api/core/createComponent"><code>createComponent</code></a>.
-في هذا الأسلوب، تكون مسؤولًا عن البنية التحتية المحيطة: إرفاق العرض المضيف للمكوّن بـ <a href="api/core/ApplicationRef"><code>ApplicationRef</code></a> كي يعمل كشف التغييرات، وضبط مُدخلاته، والاشتراك في مُخرجاته، وفصل العرض وتنظيفه عند إزالة المكوّن.</p>
-<p>يجعل استخدام عنصر Angular مخصص العملية أبسط وأكثر شفافية، إذ يوفر كل هذه البنية التحتية تلقائيًا، وكل ما عليك هو تحديد نوع معالجة الأحداث التي تريدها.</p>
-<p>يعرّف تطبيق المثال التالي، خدمة النوافذ المنبثقة (Popup Service)، مكوّنًا يمكنك إما تحميله ديناميكيًا أو تحويله إلى عنصر مخصص.</p>
+  <p>لإضافة component إلى تطبيق في وقت التشغيل (runtime)، يمكنك <a href="guide/components/programmatic-rendering">عرضه برمجيًا</a> باستخدام الـ API <a href="api/core/createComponent"><code>createComponent</code></a>.
+في هذا الأسلوب، تكون مسؤولًا عن البنية التحتية المحيطة: إرفاق الـ host view للـ component بـ <a href="api/core/ApplicationRef"><code>ApplicationRef</code></a> كي يعمل الـ change detection، وضبط الـ inputs الخاصة به، وعمل subscribe في الـ outputs الخاصة به، وفصل الـ view وتنظيفه عند إزالة الـ component.</p>
+<p>يجعل استخدام عنصر (element) Angular مخصص العملية أبسط وأكثر شفافية، إذ يوفر كل هذه البنية التحتية تلقائيًا، وكل ما عليك هو تحديد نوع معالجة الأحداث (event) التي تريدها.</p>
+<p>يعرّف تطبيق المثال التالي، الـ Popup Service، component يمكنك إما تحميله ديناميكيًا أو تحويله إلى عنصر مخصص.</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
@@ -107,11 +107,11 @@
 </tr>
 <tr>
 <td align="left"><code>popup.service.ts</code></td>
-<td align="left">ينشئ خدمة (service) قابلة للحقن توفر طريقتين مختلفتين لاستدعاء <code>Popup</code>: مكوّنًا ديناميكيًا، أو عنصرًا مخصصًا. لاحظ مقدار الإعداد الإضافي الذي تتطلبه طريقة التحميل الديناميكي.</td>
+<td align="left">ينشئ service من نوع injectable يوفر طريقتين مختلفتين لاستدعاء <code>Popup</code>: على شكل component ديناميكي، أو عنصر مخصص. لاحظ مقدار الإعداد الإضافي الذي تتطلبه طريقة التحميل الديناميكي.</td>
 </tr>
 <tr>
 <td align="left"><code>app.ts</code></td>
-<td align="left">يعرّف المكوّن الجذر للتطبيق، وهو يستخدم <code>PopupService</code> لإضافة النافذة المنبثقة إلى DOM في وقت التشغيل. وعند تشغيل التطبيق، تحوّل دالة البناء (constructor) في المكوّن الجذر <code>Popup</code> إلى عنصر مخصص.</td>
+<td align="left">يعرّف الـ root component للتطبيق، وهو يستخدم <code>PopupService</code> لإضافة النافذة المنبثقة إلى الـ DOM في وقت التشغيل. وعند تشغيل التطبيق، يحوّل الـ constructor في الـ root component الصنف <code>Popup</code> إلى عنصر مخصص.</td>
 </tr>
 
       </tbody>
@@ -265,15 +265,15 @@
   <h2 id="typings-for-custom-elements">
     <a href="#typings-for-custom-elements" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعريفات الأنواع للعناصر المخصصة">تعريفات الأنواع للعناصر المخصصة</a>
   </h2>
-  <p>تُرجع واجهات DOM العامة، مثل <code>document.createElement()</code> أو <code>document.querySelector()</code>، نوع عنصر يناسب الوسائط المحددة.
+  <p>تُرجع الـ DOM APIs العامة، مثل <code>document.createElement()</code> أو <code>document.querySelector()</code>، نوع (type) عنصر (element) يناسب الوسائط (arguments) المحددة.
 فمثلًا، يُرجع استدعاء <code>document.createElement(&#39;a&#39;)</code> عنصر <code>HTMLAnchorElement</code>، ويعلم TypeScript أن له خاصية <code>href</code>.
 وبالمثل، يُرجع <code>document.createElement(&#39;div&#39;)</code> عنصر <code>HTMLDivElement</code>، ويعلم TypeScript أنه لا يملك خاصية <code>href</code>.</p>
 <p>وعند استدعاء هذه الدوال بعناصر غير معروفة، مثل اسم عنصر مخصص (<code>popup-element</code> في مثالنا)، تُرجع نوعًا عامًا، مثل <code>HTMLElement</code>، لأن TypeScript لا يستطيع استنتاج النوع الصحيح للعنصر المُرجَع.</p>
 <p>توسّع العناصر المخصصة المنشأة باستخدام Angular النوع <a href="api/elements/NgElement"><code>NgElement</code></a> (الذي يوسّع بدوره <code>HTMLElement</code>).
-وبالإضافة إلى ذلك، سيكون لهذه العناصر المخصصة خاصية لكل مُدخل من مُدخلات المكوّن المقابل.
+وبالإضافة إلى ذلك، سيكون لهذه العناصر المخصصة خاصية (property) لكل input في الـ component المقابل.
 فمثلًا، لعنصرنا <code>popup-element</code> خاصية <code>message</code> من النوع <code>string</code>.</p>
 <p>هناك عدة خيارات إذا أردت الحصول على أنواع صحيحة لعناصرك المخصصة.
-افترض أنك تنشئ عنصرًا مخصصًا <code>my-dialog</code> اعتمادًا على المكوّن التالي:</p>
+افترض أنك تنشئ عنصرًا مخصصًا <code>my-dialog</code> اعتمادًا على الـ component التالي:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* ... */</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
@@ -312,11 +312,11 @@
   <h2 id="limitations">
     <a href="#limitations" class="docs-anchor" tabindex="-1" aria-label="رابط إلى القيود">القيود</a>
   </h2>
-  <p>ينبغي توخي الحذر عند تدمير العناصر المخصصة المنشأة باستخدام <code>@angular/elements</code> ثم إعادة إرفاقها، بسبب مشكلات في دالة رد النداء (callback) <a href="https://github.com/angular/angular/issues/38778" target="_blank">disconnect()</a>. والحالات التي قد تواجه فيها هذه المشكلة هي:</p>
+  <p>ينبغي توخي الحذر عند تدمير العناصر (element) المخصصة المنشأة باستخدام <code>@angular/elements</code> ثم إعادة إرفاقها، بسبب مشكلات في الـ callback <a href="https://github.com/angular/angular/issues/38778" target="_blank">disconnect()</a>. والحالات التي قد تواجه فيها هذه المشكلة هي:</p>
 
   <ul class="docs-list">
-    <li>عرض مكوّن داخل <code>ng-if</code> أو <code>ng-repeat</code> في <code>AngularJS</code></li>
-<li>فصل عنصر يدويًا وإعادة إرفاقه بـ DOM</li>
+    <li>عرض component داخل <code>ng-if</code> أو <code>ng-repeat</code> في <code>AngularJS</code></li>
+<li>فصل عنصر يدويًا وإعادة إرفاقه بالـ DOM</li>
 
   </ul>
   

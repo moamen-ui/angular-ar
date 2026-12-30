@@ -1,0 +1,1 @@
+import{t as S}from"./chunk-CcmN7H1g.js";import"./main-SMIEJPB6.js";export{S as FavoriteColorTemplate};

@@ -4,16 +4,16 @@
       
   <!-- Page title -->
   <div class="docs-page-title">
-    <h1 tabindex="-1">البيانات الوصفية للحقل</h1>
+    <h1 tabindex="-1">الـ metadata للحقل</h1>
   </div>
     </header>
-    <p>البيانات الوصفية (metadata) للحقل هي بيانات تفاعلية يمكنك إرفاقها بحقل بعينه. وتستخدم مدقِّقات القيود المدمجة في Angular مثل <a href="api/forms/signals/required"><code>required()</code></a> و<a href="api/forms/signals/min"><code>min()</code></a> هذا النظام داخليًا. بعبارة أخرى، في كل مرة تستدعي فيها مدقِّقًا، فإنك تسهم بقيمة في مفتاح بيانات وصفية خاص بذلك الحقل.</p>
-<p>يتناول هذا الدليل نظام البيانات الوصفية بعمق: كيف تجمع دوال الاختزال (reducers) الإسهامات من قواعد متعددة في المخطط (schema)، وكيف تكتب دوال اختزال مخصصة، وكيف تتركّب القراءة مع <code>hasMetadata()</code>، وكيف تربط البيانات الوصفية المُدارة الكائنات الواعية بدورة الحياة بحقول فردية.</p>
+    <p>الـ metadata للحقل هو بيانات تفاعلية (reactive) يمكنك إرفاقها بحقل بعينه. وتستخدم الـ validators المدمجة للقيود في Angular مثل <a href="api/forms/signals/required"><code>required()</code></a> و<a href="api/forms/signals/min"><code>min()</code></a> هذا النظام داخليًا. بعبارة أخرى، في كل مرة تستدعي فيها validator، فإنك تسهم بقيمة في مفتاح metadata خاص بذلك الحقل.</p>
+<p>يتناول هذا الدليل نظام الـ metadata بعمق: كيف تجمع الـ reducers الإسهامات من قواعد متعددة في الـ schema، وكيف تكتب reducers مخصصة، وكيف تتركّب القراءة مع <code>hasMetadata()</code>، وكيف يربط الـ metadata المُدار الكائنات (object) الواعية بدورة الحياة (lifecycle) بحقول فردية.</p>
 
   <h2 id="you-have-already-been-using-metadata">
-    <a href="#you-have-already-been-using-metadata" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنت تستخدم البيانات الوصفية بالفعل">أنت تستخدم البيانات الوصفية بالفعل</a>
+    <a href="#you-have-already-been-using-metadata" class="docs-anchor" tabindex="-1" aria-label="رابط إلى أنت تستخدم الـ metadata بالفعل">أنت تستخدم الـ metadata بالفعل</a>
   </h2>
-  <p>عندما تستدعي <a href="api/forms/signals/required"><code>required()</code></a> في مخطط ثم تقرأ <code>.required()</code> من الحقل الناتج في قالب (template)، فأنت تستخدم نظام البيانات الوصفية. ليست <code>state.required</code> خاصية تُعامَل معاملة استثنائية، بل هي دالة جلب (getter) للتسهيل تُرجع القيمة الحالية لمفتاح البيانات الوصفية المدمج <a href="api/forms/signals/REQUIRED"><code>REQUIRED</code></a>.</p>
+  <p>عندما تستدعي <a href="api/forms/signals/required"><code>required()</code></a> في الـ schema ثم تقرأ <code>.required()</code> من الحقل الناتج في الـ template، فأنت تستخدم نظام الـ metadata. ليست <code>state.required</code> خاصية (property) تُعامَل معاملة استثنائية، بل هو getter للتسهيل يُرجع القيمة الحالية لمفتاح الـ metadata المدمج <a href="api/forms/signals/REQUIRED"><code>REQUIRED</code></a>.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -41,17 +41,17 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">    required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(path.username);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>يؤدي استدعاء <code>required(path.username)</code> إلى الإسهام بقيمة في مفتاح البيانات الوصفية <a href="api/forms/signals/REQUIRED"><code>REQUIRED</code></a> في ذلك الحقل. وتؤدي قراءة <code>registrationForm.username().required()</code> إلى إرجاع القيمة المتراكمة. ومفتاح البيانات الوصفية هو الجسر الذي يصل بينهما.</p>
-<p>تتبع هذا النمط عدة مدقِّقات قيود مدمجة:</p>
+  </div><p>يؤدي استدعاء <code>required(path.username)</code> إلى الإسهام بقيمة في مفتاح الـ metadata <a href="api/forms/signals/REQUIRED"><code>REQUIRED</code></a> في ذلك الحقل. وتؤدي قراءة <code>registrationForm.username().required()</code> إلى إرجاع القيمة المتراكمة. ومفتاح الـ metadata هو الجسر الذي يصل بينهما.</p>
+<p>تتبع هذا النمط عدة validators مدمجة للقيود:</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
       <thead>
         <tr>
-<th>المدقِّق</th>
-<th>مفتاح البيانات الوصفية</th>
+<th>الـ validator</th>
+<th>مفتاح الـ metadata</th>
 <th>النوع</th>
-<th>دالة الجلب في <a href="api/forms/signals/FieldState"><code>FieldState</code></a></th>
+<th>الـ getter في <a href="api/forms/signals/FieldState"><code>FieldState</code></a></th>
 </tr>
 
       </thead>
@@ -108,41 +108,41 @@
       </tbody>
     </table>
   </div>
-  <p>أما المدقِّقات التي لا تمثّل قيودًا مثل <a href="api/forms/signals/email"><code>email()</code></a> و<a href="api/forms/signals/validate"><code>validate()</code></a> فلا تسهم في البيانات الوصفية. فهي تنفّذ فحصها وتُظهر خطأ تحقق، لكنها لا تنشر قيمة تفاعلية تقرأها القوالب.</p>
+  <p>أما الـ validators التي لا تمثّل قيودًا مثل <a href="api/forms/signals/email"><code>email()</code></a> و<a href="api/forms/signals/validate"><code>validate()</code></a> فلا تسهم في الـ metadata. فهي تنفّذ فحصها وتُظهر خطأ تحقق (validation)، لكنها لا تنشر قيمة تفاعلية تقرأها الـ templates.</p>
 
   <h2 id="when-to-use-custom-metadata">
-    <a href="#when-to-use-custom-metadata" class="docs-anchor" tabindex="-1" aria-label="رابط إلى متى تستخدم البيانات الوصفية المخصصة">متى تستخدم البيانات الوصفية المخصصة</a>
+    <a href="#when-to-use-custom-metadata" class="docs-anchor" tabindex="-1" aria-label="رابط إلى متى تستخدم الـ metadata المخصص">متى تستخدم الـ metadata المخصص</a>
   </h2>
-  <p>عندما تحتاج إلى بيانات تفاعلية مرفقة بحقل محدد لا تغطيها إشارات (signals) الحالة المدمجة مثل <code>valid()</code> و<a href="api/forms/signals/disabled"><code>disabled()</code></a> و<code>touched()</code>، استخدم <strong>البيانات الوصفية المخصصة</strong>.</p>
+  <p>عندما تحتاج إلى بيانات تفاعلية (reactive) مرفقة بحقل محدد لا تغطيها الـ signals المدمجة للحالة (state) مثل <code>valid()</code> و<a href="api/forms/signals/disabled"><code>disabled()</code></a> و<code>touched()</code>، استخدم <strong>الـ metadata المخصص</strong>.</p>
 <p>من الأمثلة على ذلك:</p>
 
   <ul class="docs-list">
-    <li><strong>إعدادات مرفقة بمخططات حقول قابلة لإعادة الاستخدام.</strong> مثل رمز العملة في حقل السعر، ليتمكن أي قالب أو عنصر تحكم (control) مخصص يعرض الحقل من إظهاره. أو <a href="api/forms/signals/MIN_DATE"><code>MIN_DATE</code></a> و<a href="api/forms/signals/MAX_DATE"><code>MAX_DATE</code></a> في حقل تاريخ، يقرأهما منتقي نطاقات قابل لإعادة الاستخدام.</li>
-<li><strong>قيم محلَّلة تتشاركها القواعد في حقل واحد.</strong> مثل رقم هاتف يُحلَّل مرة واحدة إلى صيغة E.164، فيقرأ كل من مدقِّق الصيغة وفحص التفرّد الصيغة القياسية نفسها دون إعادة التحليل.</li>
+    <li><strong>إعدادات مرفقة بالـ schemas الخاصة بحقول قابلة لإعادة الاستخدام.</strong> مثل رمز العملة في حقل السعر، ليتمكن أي template أو control مخصص يعرض الحقل من إظهاره. أو <a href="api/forms/signals/MIN_DATE"><code>MIN_DATE</code></a> و<a href="api/forms/signals/MAX_DATE"><code>MAX_DATE</code></a> في حقل تاريخ، يقرأهما منتقي نطاقات قابل لإعادة الاستخدام.</li>
+<li><strong>قيم محلَّلة تتشاركها القواعد في حقل واحد.</strong> مثل رقم هاتف يُحلَّل مرة واحدة إلى صيغة E.164، فيقرأ كل من validator الصيغة وفحص التفرّد الصيغة القياسية نفسها دون إعادة التحليل.</li>
 <li><strong>تلميحات للعرض مستخلصة من حالة الحقل.</strong> مثل مستوى خطورة (<code>&#39;info&#39; | &#39;warning&#39; | &#39;error&#39;</code>) تحوّله واجهة المستخدم إلى شارات وأيقونات، أو رسالة مساعدة تراعي السياق وتتغير بحسب ما كتبه المستخدم والحقول الأخرى المملوءة.</li>
 
   </ul>
-  <p>إن وجدت نفسك تحتفظ بكائن <code>Map&lt;fieldKey, value&gt;</code> موازٍ لنموذجك لتتبّع شيء ما لكل حقل، فهذه علامة على أن البيانات الوصفية هي الأداة المناسبة. فالبيانات الوصفية تبقى بجوار المخطط، وتبقى تفاعلية، وتشارك في دورة حياة الحقل.</p>
+  <p>إن وجدت نفسك تحتفظ بكائن <code>Map&lt;fieldKey, value&gt;</code> موازٍ لنموذجك لتتبّع شيء ما لكل حقل، فهذه علامة على أن الـ metadata هو الأداة المناسبة. فالـ metadata يبقى بجوار الـ schema، ويبقى تفاعليًا، ويشارك في دورة حياة (lifecycle) الحقل.</p>
 
   <h2 id="creating-a-metadata-key">
-    <a href="#creating-a-metadata-key" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء مفتاح بيانات وصفية">إنشاء مفتاح بيانات وصفية</a>
+    <a href="#creating-a-metadata-key" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء مفتاح metadata">إنشاء مفتاح metadata</a>
   </h2>
-  <p>عندما تريد إنشاء مفتاح مخصص، استدعِ <code>createMetadataKey&lt;TWrite&gt;()</code>. ويصف معامل النوع القيمة التي ستسهم بها قواعد المخطط.</p>
+  <p>عندما تريد إنشاء مفتاح مخصص، استدعِ <code>createMetadataKey&lt;TWrite&gt;()</code>. ويصف معامل النوع (type parameter) القيمة التي ستسهم بها قواعد الـ schema.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/signals/createMetadataKey">createMetadataKey</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> USERNAME_HELP</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/signals/createMetadataKey">createMetadataKey</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;();</span></span></code></pre>
-  </div><p>يُنشئ كل استدعاء لـ <a href="api/forms/signals/createMetadataKey"><code>createMetadataKey()</code></a> مفتاحًا فريدًا جديدًا. فالاستدعاءان اللذان يحملان معاملَي نوع متطابقين ينشئان مع ذلك مفتاحين مختلفين، لذا عرّف كل مفتاح مرة واحدة في نطاق الوحدة واستورده حيثما احتجت إليه.</p>
+  </div><p>يُنشئ كل استدعاء لـ <a href="api/forms/signals/createMetadataKey"><code>createMetadataKey()</code></a> مفتاحًا فريدًا جديدًا. فالاستدعاءان اللذان يحملان معاملَي نوع متطابقين ينشئان مع ذلك مفتاحين مختلفين، لذا عرّف كل مفتاح مرة واحدة في نطاق الـ module واستورده حيثما احتجت إليه.</p>
 
       <div class="docs-alert docs-alert-note">
-        <p><strong>ملاحظة:</strong> يستخدم المفتاح المُنشأ دون دالة اختزال دلالة «التجاوز» افتراضيًا: إذا عيّنت قواعد متعددة المفتاح، فالغلبة لآخر إسهام.</p>
+        <p><strong>ملاحظة:</strong> يستخدم المفتاح المُنشأ دون reducer دلالة «التجاوز» افتراضيًا: إذا عيّنت قواعد متعددة المفتاح، فالغلبة لآخر إسهام.</p>
       </div>
       
   <h2 id="setting-values-from-a-schema">
-    <a href="#setting-values-from-a-schema" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعيين القيم من المخطط">تعيين القيم من المخطط</a>
+    <a href="#setting-values-from-a-schema" class="docs-anchor" tabindex="-1" aria-label="رابط إلى تعيين القيم من الـ schema">تعيين القيم من الـ schema</a>
   </h2>
-  <p>عندما تحتاج إلى تسجيل قيمة للمفتاح في حقل محدد، استخدم <code>metadata(path, key, logic)</code> داخل دالة المخطط.</p>
+  <p>عندما تحتاج إلى تسجيل قيمة للمفتاح في حقل محدد، استخدم <code>metadata(path, key, logic)</code> داخل دالة (function) الـ schema.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/computed">computed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -183,23 +183,23 @@
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">  usernameHelp</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/core/computed">computed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.registrationForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">username</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/signals/metadata">metadata</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">USERNAME_HELP</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)?.() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">??</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> ''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>تتلقى دالة المنطق سياق الحقل، وهو يوفر <code>value</code> بوصفها إشارة للقيمة الحالية للحقل، و<code>state</code> بوصفها <a href="api/forms/signals/FieldState"><code>FieldState</code></a> الخاصة بالحقل، ودوالَّ مثل <code>valueOf(path)</code> و<code>stateOf(path)</code> لقراءة حقول أخرى في النموذج نفسه. وكل إشارة تقرأها الدالة تصبح تبعية تفاعلية: فعندما تتغير <code>value()</code>، يُعاد حساب البيانات الوصفية، ويتحدث أي قالب يقرأ المفتاح.</p>
+  </div><p>تتلقى دالة المنطق سياق الحقل، وهو يوفر <code>value</code> بوصفه signal للقيمة الحالية للحقل، و<code>state</code> بوصفها <a href="api/forms/signals/FieldState"><code>FieldState</code></a> الخاصة بالحقل، ودوالَّ مثل <code>valueOf(path)</code> و<code>stateOf(path)</code> لقراءة حقول أخرى في النموذج نفسه. وكل signal تقرأه الدالة يصبح dependency تفاعليًا (reactive): فعندما تتغير <code>value()</code>، يُعاد حساب الـ metadata، ويتحدث أي template يقرأ المفتاح.</p>
 
   <h2 id="reading-metadata-from-a-field">
-    <a href="#reading-metadata-from-a-field" class="docs-anchor" tabindex="-1" aria-label="رابط إلى قراءة البيانات الوصفية من الحقل">قراءة البيانات الوصفية من الحقل</a>
+    <a href="#reading-metadata-from-a-field" class="docs-anchor" tabindex="-1" aria-label="رابط إلى قراءة الـ metadata من الحقل">قراءة الـ metadata من الحقل</a>
   </h2>
-  <p>تُرجع <code>hasMetadata(key)</code> القيمة <code>true</code> إذا سجّلت أي قاعدة في المخطط المفتاح في هذا الحقل. وتُرجع <code>state.metadata(key)</code> القيمة <code>undefined</code> إن لم تسجّل أي قاعدة المفتاح، وإلا فتُرجع إشارة للقيمة المختزلة الحالية.</p>
+  <p>تُرجع <code>hasMetadata(key)</code> القيمة <code>true</code> إذا سجّلت أي قاعدة في الـ schema المفتاح في هذا الحقل. وتُرجع <code>state.metadata(key)</code> القيمة <code>undefined</code> إن لم تسجّل أي قاعدة المفتاح، وإلا فتُرجع signal للقيمة المختزلة الحالية.</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">registrationForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">username</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">hasMetadata</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">USERNAME_HELP</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// true if any metadata() rule registered this key</span></span></code></pre>
-  </div><p>يعتمد شكل تلك القيمة الداخلية (هل يمكن أن تكون هي نفسها <code>undefined</code>، وما النوع الذي تحمله) على دالة اختزال المفتاح. ويتناول القسم التالي دوال الاختزال.</p>
+  </div><p>يعتمد شكل تلك القيمة الداخلية (هل يمكن أن تكون هي نفسها <code>undefined</code>، وما النوع الذي تحمله) على الـ reducer الخاص بالمفتاح. ويتناول القسم التالي الـ reducers.</p>
 <p>عندما يُحتمل ألا يكون المفتاح مسجَّلًا، اجعل القراءة مشروطة بـ <code>hasMetadata()</code>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (registrationForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">username</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">hasMetadata</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">USERNAME_HELP</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)) {</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &lt;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> class</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"help"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;{{ registrationForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">username</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/signals/metadata">metadata</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">USERNAME_HELP</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() }}&lt;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>عندما تعلم أن قاعدة ما تسجّل المفتاح دائمًا (لأن المخطط في الملف نفسه يفعل ذلك)، يمكنك تخطي الفحص بـ <code>hasMetadata()</code> واستخدام التسلسل الاختياري (optional chaining) بديلًا موجزًا:</p>
+  </div><p>عندما تعلم أن قاعدة ما تسجّل المفتاح دائمًا (لأن الـ schema في الملف نفسه يفعل ذلك)، يمكنك تخطي الفحص بـ <code>hasMetadata()</code> واستخدام التسلسل الاختياري (optional chaining) بديلًا موجزًا:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> message</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> registrationForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">username</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/signals/metadata">metadata</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">USERNAME_HELP</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)?.();</span></span>
@@ -209,11 +209,11 @@
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> message</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> registrationForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">username</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/signals/metadata">metadata</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">USERNAME_HELP</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// message: string | undefined (still, because the inner value may be undefined)</span></span></code></pre>
-  </div><p>يستخدم مثال المكوّن (component) أعلاه التسلسل الاختياري داخل <a href="api/core/computed"><code>computed()</code></a> ليرتبط القالب بقيمة <code>string</code> عادية، مع قيمة احتياطية فارغة للإطار الأول.</p>
-<p>هذه هي الواجهة البرمجية بأكملها في حالة وجود مساهم واحد. يغطي القسم التالي ما يحدث عندما تسهم أكثر من قاعدة من قواعد المخطط في المفتاح نفسه، وكيف تجمع تلك الإسهامات بدوال الاختزال.</p>
+  </div><p>يستخدم مثال الـ component أعلاه التسلسل الاختياري داخل <a href="api/core/computed"><code>computed()</code></a> ليرتبط الـ template بقيمة <code>string</code> عادية، مع قيمة احتياطية فارغة للإطار الأول.</p>
+<p>هذا هو الـ API بأكمله في حالة وجود مساهم واحد. يغطي القسم التالي ما يحدث عندما تسهم أكثر من قاعدة من قواعد الـ schema في المفتاح نفسه، وكيف تجمع تلك الإسهامات بالـ reducers.</p>
 
   <h2 id="combining-contributions-with-reducers">
-    <a href="#combining-contributions-with-reducers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى جمع الإسهامات بدوال الاختزال">جمع الإسهامات بدوال الاختزال</a>
+    <a href="#combining-contributions-with-reducers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى جمع الإسهامات بالـ reducers">جمع الإسهامات بالـ reducers</a>
   </h2>
   <p>تصلح دلالة التجاوز عندما تسهم قاعدة واحدة فقط في مفتاح على حقل معين. وبمجرد أن تسهم قاعدتان، تُهمَل القيمة الأولى دون تنبيه:</p>
 <div class="docs-code">
@@ -224,8 +224,8 @@
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/signals/metadata">metadata</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(path.username, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">HELP</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'Choose something unique across the system.'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/signals/metadata">metadata</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(path.username, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">HELP</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'Usernames are 3 to 20 characters.'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>بعد تشغيل القاعدتين، تُرجع <code>state.metadata(HELP)!()</code> الرسالة الثانية فقط. وهذا نادرًا ما يكون ما تريده. فالإسهامات تأتي غالبًا من مصادر مختلفة: مخططان مركّبان بواسطة <a href="api/forms/signals/apply"><code>apply()</code></a> يرفق كل منهما نص مساعدة، أو عدة قواعد تحقق يسهم كل منها بتلميح.</p>
-<p>لجمع الإسهامات، مرّر دالة اختزال إلى <a href="api/forms/signals/createMetadataKey"><code>createMetadataKey()</code></a>. تصف دالة الاختزال كيفية طي القيم الفردية في نتيجة متراكمة:</p>
+  </div><p>بعد تشغيل القاعدتين، تُرجع <code>state.metadata(HELP)!()</code> الرسالة الثانية فقط. وهذا نادرًا ما يكون ما تريده. فالإسهامات تأتي غالبًا من مصادر مختلفة: اثنان من الـ schemas المركّبة بواسطة <a href="api/forms/signals/apply"><code>apply()</code></a> يرفق كل منهما نص مساعدة، أو عدة قواعد تحقق (validation) يسهم كل منها بتلميح.</p>
+<p>لجمع الإسهامات، مرّر reducer إلى <a href="api/forms/signals/createMetadataKey"><code>createMetadataKey()</code></a>. يصف الـ reducer كيفية طي القيم الفردية في نتيجة متراكمة:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/signals/createMetadataKey">createMetadataKey</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/signals/MetadataReducer">MetadataReducer</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, form, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/signals/metadata">metadata</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -242,21 +242,21 @@
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">//   'Choose something unique across the system.',</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">//   'Usernames are 3 to 20 characters.',</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// ]</span></span></code></pre>
-  </div><p>لاحظ معاملَي النوع في <code>createMetadataKey&lt;TWrite, TAcc&gt;</code>: الأول هو النوع الذي تسهم به كل قاعدة، والثاني هو النوع الذي تنتجه دالة الاختزال. فمع <code>list()</code>، تسهم القواعد بقيمة <code>string</code> ويقرأ الحقل في المقابل <code>string[]</code>.</p>
+  </div><p>لاحظ معاملَي النوع (type parameter) في <code>createMetadataKey&lt;TWrite, TAcc&gt;</code>: الأول هو النوع الذي تسهم به كل قاعدة، والثاني هو النوع الذي ينتجه الـ reducer. فمع <code>list()</code>، تسهم القواعد بقيمة <code>string</code> ويقرأ الحقل في المقابل <code>string[]</code>.</p>
 
   <h3 id="built-in-reducers">
-    <a href="#built-in-reducers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى دوال الاختزال المدمجة">دوال الاختزال المدمجة</a>
+    <a href="#built-in-reducers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الـ reducers المدمجة">الـ reducers المدمجة</a>
   </h3>
-  <p>يوفر Angular ست دوال اختزال مدمجة في فضاء الأسماء <a href="api/forms/signals/MetadataReducer"><code>MetadataReducer</code></a>. وللدالة <code>override()</code> صيغتان تختلف دلالتهما قليلًا، وهما مدرجتان منفصلتين في الجدول:</p>
+  <p>يوفّر Angular ستة reducers مدمجة في فضاء الأسماء <a href="api/forms/signals/MetadataReducer"><code>MetadataReducer</code></a>. وللدالة <code>override()</code> صيغتان تختلف دلالتهما قليلًا، وهما مدرجتان منفصلتين في الجدول:</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
       <thead>
         <tr>
-<th>دالة الاختزال</th>
+<th>الـ reducer</th>
 <th>نوع المُراكِم</th>
 <th>وظيفتها</th>
-<th>القيمة الابتدائية</th>
+<th>القيمة الأولية</th>
 </tr>
 
       </thead>
@@ -300,27 +300,27 @@
 <tr>
 <td><code>override(fn)</code></td>
 <td><code>T</code></td>
-<td>مثلها، لكن مع قيمة ابتدائية تقدمها أنت</td>
+<td>مثلها، لكن مع قيمة أولية تقدمها أنت</td>
 <td><code>fn()</code></td>
 </tr>
 
       </tbody>
     </table>
   </div>
-  <p><code>list()</code> هي دالة الاختزال المدمجة الوحيدة التي يكون نوع عناصرها أوسع من نوع عناصر مُراكِمها. فيمكن للقاعدة أن تسهم بـ <code>undefined</code> وستُسقطها دالة الاختزال بصمت. وبهذه الطريقة يتعامل المفتاح المدمج <a href="api/forms/signals/PATTERN"><code>PATTERN</code></a> مع قواعد <a href="api/forms/signals/pattern"><code>pattern()</code></a> الديناميكية التي تُرجع دالة منطقها <code>undefined</code>: فيُتخطى الإسهام <code>undefined</code> بدلًا من إدراجه في قائمة التعابير النمطية النهائية.</p>
+  <p><code>list()</code> هو الـ reducer المدمج الوحيد الذي يكون نوع عناصره أوسع من نوع عناصر (element) مُراكِمه. فيمكن للقاعدة أن تسهم بـ <code>undefined</code> وسيُسقطه الـ reducer بصمت. وبهذه الطريقة يتعامل المفتاح المدمج <a href="api/forms/signals/PATTERN"><code>PATTERN</code></a> مع قواعد <a href="api/forms/signals/pattern"><code>pattern()</code></a> الديناميكية التي تُرجع دالة (function) منطقها <code>undefined</code>: فيُتخطى الإسهام <code>undefined</code> بدلًا من إدراجه في قائمة التعابير النمطية النهائية.</p>
 
   <h3 id="how-built-in-validator-keys-use-reducers">
-    <a href="#how-built-in-validator-keys-use-reducers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كيف تستخدم مفاتيح المدقِّقات المدمجة دوال الاختزال">كيف تستخدم مفاتيح المدقِّقات المدمجة دوال الاختزال</a>
+    <a href="#how-built-in-validator-keys-use-reducers" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كيف تستخدم مفاتيح الـ validators المدمجة الـ reducers">كيف تستخدم مفاتيح الـ validators المدمجة الـ reducers</a>
   </h3>
-  <p>مع أن <a href="api/forms/signals/MetadataReducer#min"><code>MetadataReducer.min()</code></a> و<a href="api/forms/signals/MetadataReducer#max"><code>MetadataReducer.max()</code></a> دالتا اختزال، قد يفاجئك أنهما ليستا مدقِّقين. تختار <a href="api/forms/signals/MetadataReducer#min"><code>MetadataReducer.min()</code></a> أصغر إسهام في المفتاح، بينما يفرض المدقِّق <a href="api/forms/signals/min"><code>min()</code></a> حدًا أدنى على قيمة الحقل. فهما يشتركان في الاسم لكنهما يحلان مشكلتين مختلفتين.</p>
-<p>تختار مفاتيح القيود المدمجة دوال اختزالها بناءً على معنى «الأكثر صرامة» بالنسبة إلى القيد، وهو غالبًا عكس ما يوحي به اسم المفتاح:</p>
+  <p>مع أن <a href="api/forms/signals/MetadataReducer#min"><code>MetadataReducer.min()</code></a> و<a href="api/forms/signals/MetadataReducer#max"><code>MetadataReducer.max()</code></a> من الـ reducers، قد يفاجئك أنهما ليستا validators. تختار <a href="api/forms/signals/MetadataReducer#min"><code>MetadataReducer.min()</code></a> أصغر إسهام في المفتاح، بينما يفرض الـ validator <a href="api/forms/signals/min"><code>min()</code></a> حدًا أدنى على قيمة الحقل. فهما يشتركان في الاسم لكنهما يحلان مشكلتين مختلفتين.</p>
+<p>تختار مفاتيح القيود المدمجة الـ reducers الخاصة بها بناءً على معنى «الأكثر صرامة» بالنسبة إلى القيد، وهو غالبًا عكس ما يوحي به اسم المفتاح:</p>
 
   <div class="docs-table docs-scroll-track-transparent">
     <table>
       <thead>
         <tr>
 <th>المفتاح</th>
-<th>دالة الاختزال</th>
+<th>الـ reducer</th>
 <th>التعليل</th>
 </tr>
 
@@ -371,19 +371,19 @@
     </table>
   </div>
   <p><a href="api/forms/signals/MIN"><code>MIN</code></a> و<a href="api/forms/signals/MAX"><code>MAX</code></a> مفتاحا اختيار. فهما يشيران إلى المفتاح الفعلي المطابق لنوع قيمة الحقل، مثل <a href="api/forms/signals/MIN_NUMBER"><code>MIN_NUMBER</code></a> لـ <a href="api/forms/signals/min"><code>min()</code></a> و<a href="api/forms/signals/MIN_DATE"><code>MIN_DATE</code></a> لـ <a href="api/forms/signals/minDate"><code>minDate()</code></a>. ولهذا يعمل <code>field().min()</code> و<code>field().max()</code> مع حقول الأرقام وحقول التاريخ على السواء.</p>
-<p>هذا الاقتران على مبدأ «الأكثر صرامة يغلب» هو ما يجعل استدعاء <code>min(path.age, 18)</code> و<code>min(path.age, 21)</code> في مخططين مركّبين يعمل بشكل صحيح. فكل استدعاء يسجّل مدقِّقه الخاص الذي يفرض حده المحدد (فالقيمة الأدنى من أي من الحدين تُخفق في التحقق). وبصورة منفصلة، يسهم كل استدعاء في المفتاح <a href="api/forms/signals/MIN_NUMBER"><code>MIN_NUMBER</code></a>، وتعطي <code>state.min!()</code> القيمة المجمَّعة (<code>21</code>) ليتمكن كل من واجهة المستخدم وعناصر التحكم المخصصة من قراءة الحد الأدنى الفعلي.</p>
+<p>هذا الاقتران على مبدأ «الأكثر صرامة يغلب» هو ما يجعل استدعاء <code>min(path.age, 18)</code> و<code>min(path.age, 21)</code> في اثنين من الـ schemas المركّبة يعمل بشكل صحيح. فكل استدعاء يسجّل الـ validator الخاص به الذي يفرض حده المحدد (فالقيمة الأدنى من أي من الحدين تُخفق في التحقق). وبصورة منفصلة، يسهم كل استدعاء في المفتاح <a href="api/forms/signals/MIN_NUMBER"><code>MIN_NUMBER</code></a>، وتعطي <code>state.min!()</code> القيمة المجمَّعة (<code>21</code>) ليتمكن كل من واجهة المستخدم والـ controls المخصصة من قراءة الحد الأدنى الفعلي.</p>
 
   <h3 id="writing-a-custom-reducer">
-    <a href="#writing-a-custom-reducer" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كتابة دالة اختزال مخصصة">كتابة دالة اختزال مخصصة</a>
+    <a href="#writing-a-custom-reducer" class="docs-anchor" tabindex="-1" aria-label="رابط إلى كتابة reducer مخصص">كتابة reducer مخصص</a>
   </h3>
-  <p>عندما تريد كتابة دالة اختزال خاصة بك، نفّذ كائنًا يطابق الواجهة <code>MetadataReducer&lt;TAcc, TItem&gt;</code>:</p>
+  <p>عندما تريد كتابة reducer خاص بك، نفّذ كائنًا (object) يطابق الواجهة <code>MetadataReducer&lt;TAcc, TItem&gt;</code>:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">interface</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> </span><a style="--shiki-light:#6F42C1;--shiki-dark:#B392F0" href="api/forms/signals/MetadataReducer">MetadataReducer</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&lt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">TAcc</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">TItem</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&gt; {</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  reduce</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">acc</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> TAcc</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">item</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> TItem</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> TAcc</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  getInitial</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> () </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> TAcc</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>يمكنك تعريف دالة اختزال مخصصة عندما لا تطابق أي من الدوال المدمجة الدلالة التي تحتاج إليها. مثلًا، مفتاح <code>SEVERITY</code> يحتفظ بأشد مستوى خطورة أسهمت به أي قاعدة:</p>
+  </div><p>يمكنك تعريف reducer مخصص عندما لا يطابق أي من الـ reducers المدمجة الدلالة التي تحتاج إليها. مثلًا، مفتاح <code>SEVERITY</code> يحتفظ بأشد مستوى خطورة أسهمت به أي قاعدة:</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/signals/createMetadataKey">createMetadataKey</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/forms/signals/MetadataReducer">MetadataReducer</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/forms/signals'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -411,16 +411,16 @@
 <span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">    /</span><span style="--shiki-light:#032F62;--shiki-dark:#DBEDFF">password</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">|</span><span style="--shiki-light:#032F62;--shiki-dark:#DBEDFF">1234</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">/</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">i</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">test</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">value</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">()) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'error'</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> :</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'info'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">,</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  );</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>تعمل دالة الاختزال كلما تغيرت إشارات أي إسهام، فتبقى <code>state.metadata(SEVERITY)!()</code> متزامنة مع أسوأ حالة حالية عبر جميع القواعد.</p>
+  </div><p>يعمل الـ reducer كلما تغيرت الـ signals الخاصة بأي إسهام، فتبقى <code>state.metadata(SEVERITY)!()</code> متزامنة مع أسوأ حالة حالية عبر جميع القواعد.</p>
 
       <div class="docs-alert docs-alert-tip">
-        <p><strong>نصيحة:</strong> أبقِ دوال الاختزال نقية: ينبغي أن تعتمد <code>reduce()</code> على وسيطَيها فقط، وأن تُرجع <code>getInitial()</code> القيمة نفسها في كل مرة تُستدعى فيها. تعمل دوال الاختزال داخل حساب تفاعلي يُعاد تنفيذه عندما تتغير إشارات أي إسهام، لذا تنتج الدوال غير النقية بيانات وصفية غير متسقة.</p>
+        <p><strong>نصيحة:</strong> أبقِ الـ reducers نقية: ينبغي أن تعتمد <code>reduce()</code> على وسيطَيها (argument) فقط، وأن تُرجع <code>getInitial()</code> القيمة نفسها في كل مرة تُستدعى فيها. تعمل الـ reducers داخل حساب تفاعلي (reactive) يُعاد تنفيذه عندما تتغير الـ signals الخاصة بأي إسهام، لذا تنتج الـ reducers غير النقية metadata غير متسق.</p>
       </div>
       
   <h2 id="attaching-lifecycle-aware-objects-with-managed-metadata">
-    <a href="#attaching-lifecycle-aware-objects-with-managed-metadata" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إرفاق كائنات واعية بدورة الحياة باستخدام البيانات الوصفية المُدارة">إرفاق كائنات واعية بدورة الحياة باستخدام البيانات الوصفية المُدارة</a>
+    <a href="#attaching-lifecycle-aware-objects-with-managed-metadata" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إرفاق كائنات واعية بدورة الحياة باستخدام الـ metadata المُدار">إرفاق كائنات واعية بدورة الحياة باستخدام الـ metadata المُدار</a>
   </h2>
-  <p>تخزّن البيانات الوصفية المُدارة (managed metadata) في الحقل كائنًا واعيًا بدورة الحياة بدلًا من قيمة تفاعلية. استخدمها للكائنات الخاصة بكل حقل، مثل <a href="api/core/resource"><code>resource()</code></a> تجلب بيانات خارجية، أو <a href="api/core/effect"><code>effect()</code></a> يزامن مع نظام خارجي، أو مقبض خدمة (service) محصور في حقل واحد.</p>
+  <p>يخزّن الـ metadata المُدار في الحقل كائنًا (object) واعيًا بدورة الحياة (lifecycle) بدلًا من قيمة تفاعلية. استخدمه للكائنات الخاصة بكل حقل، مثل <a href="api/core/resource"><code>resource()</code></a> تجلب بيانات خارجية، أو <a href="api/core/effect"><code>effect()</code></a> يزامن مع نظام خارجي، أو مقبض service محصور في حقل واحد.</p>
 
   <h3 id="creating-a-managed-key">
     <a href="#creating-a-managed-key" class="docs-anchor" tabindex="-1" aria-label="رابط إلى إنشاء مفتاح مُدار">إنشاء مفتاح مُدار</a>
@@ -444,14 +444,14 @@
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> currentUrl </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">?</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {url: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'/api/url-preview'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, params: {url: currentUrl}} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> undefined</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  });</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
-  </div><p>تستقبل دالة <code>create</code> كائن <a href="api/forms/signals/FieldState"><code>FieldState</code></a> الخاص بالحقل و<code>Signal&lt;TAcc&gt;</code> للبيانات التي أسهمت بها قواعد <a href="api/forms/signals/metadata"><code>metadata()</code></a> لهذا المفتاح، وتُرجع أي كائن ينبغي أن يرتبط بالحقل. وتُخزَّن القيمة المُرجَعة كما هي: فخلافًا للمفاتيح غير المُدارة، لا يغلّفها إطار العمل في <a href="api/core/computed"><code>computed()</code></a>.</p>
-<p>تعمل <code>create</code> مرة واحدة عند إنشاء الحقل، داخل سياق الحقن الخاص بالحقل. ويتيح لك ذلك استدعاء <code>inject()</code> و<a href="api/core/resource"><code>resource()</code></a> و<a href="api/core/effect"><code>effect()</code></a> داخل <code>create</code>، ويربط التنظيف بدورة حياة الحقل: فعند تدمير الحقل، يدمّر Angular سياق الحقن، وتُنظَّف تلقائيًا أي <a href="api/core/resource"><code>resource()</code></a> أو <a href="api/core/effect"><code>effect()</code></a> أو دالة رد نداء (callback) من <a href="api/core/DestroyRef"><code>DestroyRef</code></a> سجّلتها هناك.</p>
-<p>ولأن <code>create</code> نفسها ليست تفاعلية، فإن أي سلوك يحتاج إلى الاستجابة لتغيّرات الإشارات يجب أن يوجد داخل <a href="api/core/effect"><code>effect()</code></a> أو <a href="api/core/resource"><code>resource()</code></a> أو <a href="api/common/http/httpResource"><code>httpResource()</code></a> تُعدَّ خلال ذلك الاستدعاء الأول. يوضح <code>URL_PREVIEW</code> هذا النمط: تقرأ <a href="api/common/http/httpResource"><code>httpResource()</code></a> إشارة الرابط داخل دالة الطلب (request)، فيُعاد تنفيذ الطلب كلما تغيرت الإشارة. تقرر قاعدة المخطط (<code>metadata(path.url, URL_PREVIEW, ({value}) =&gt; value())</code>) ما البيانات التي تُمرَّر، ويقرر المفتاح المُدار ما يفعله بها.</p>
+  </div><p>تستقبل دالة <code>create</code> كائن <a href="api/forms/signals/FieldState"><code>FieldState</code></a> الخاص بالحقل و<code>Signal&lt;TAcc&gt;</code> للبيانات التي أسهمت بها قواعد <a href="api/forms/signals/metadata"><code>metadata()</code></a> لهذا المفتاح، وتُرجع أي كائن (object) ينبغي أن يرتبط بالحقل. وتُخزَّن القيمة المُرجَعة كما هي: فخلافًا للمفاتيح غير المُدارة، لا يغلّفها إطار العمل (framework) في <a href="api/core/computed"><code>computed()</code></a>.</p>
+<p>تعمل <code>create</code> مرة واحدة عند إنشاء الحقل، داخل الـ injection context الخاص بالحقل. ويتيح لك ذلك استدعاء <code>inject()</code> و<a href="api/core/resource"><code>resource()</code></a> و<a href="api/core/effect"><code>effect()</code></a> داخل <code>create</code>، ويربط التنظيف بدورة حياة (lifecycle) الحقل: فعند تدمير الحقل، يدمّر Angular الـ injection context، وتُنظَّف تلقائيًا أي <a href="api/core/resource"><code>resource()</code></a> أو <a href="api/core/effect"><code>effect()</code></a> أو callback من <a href="api/core/DestroyRef"><code>DestroyRef</code></a> سجّلتها هناك.</p>
+<p>ولأن <code>create</code> نفسها ليست تفاعلية، فإن أي سلوك يحتاج إلى الاستجابة لتغيّرات الـ signals يجب أن يوجد داخل <a href="api/core/effect"><code>effect()</code></a> أو <a href="api/core/resource"><code>resource()</code></a> أو <a href="api/common/http/httpResource"><code>httpResource()</code></a> تُعدَّ خلال ذلك الاستدعاء الأول. يوضح <code>URL_PREVIEW</code> هذا النمط: تقرأ <a href="api/common/http/httpResource"><code>httpResource()</code></a> الـ signal الخاص بالرابط داخل دالة الطلب (request)، فيُعاد تنفيذ الطلب كلما تغير الـ signal. تقرر قاعدة الـ schema (<code>metadata(path.url, URL_PREVIEW, ({value}) =&gt; value())</code>) ما البيانات التي تُمرَّر، ويقرر المفتاح المُدار ما يفعله بها.</p>
 
   <h3 id="using-a-managed-key-in-a-form">
     <a href="#using-a-managed-key-in-a-form" class="docs-anchor" tabindex="-1" aria-label="رابط إلى استخدام مفتاح مُدار في نموذج">استخدام مفتاح مُدار في نموذج</a>
   </h3>
-  <p>عندما تحتاج إلى استخدام مفتاح مُدار في نموذج، سجّل قاعدة <a href="api/forms/signals/metadata"><code>metadata()</code></a> للمفتاح، ثم اقرأ الكائن المُرجَع من حالة الحقل.</p>
+  <p>عندما تحتاج إلى استخدام مفتاح مُدار في نموذج، سجّل قاعدة <a href="api/forms/signals/metadata"><code>metadata()</code></a> للمفتاح، ثم اقرأ الكائن (object) المُرجَع من حالة الحقل (field state).</p>
 <div class="docs-code">
     
     <pre class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/Component">Component</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/computed">computed</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><a style="--shiki-light:#24292E;--shiki-dark:#E1E4E8" href="api/core/signal">signal</a><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@angular/core'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
@@ -507,22 +507,22 @@
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    this</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">.linksForm.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">links</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().value.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">update</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">((</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">links</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=&gt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> [</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">...</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">links, {url: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">''</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}]);</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
-  </div><p>يحصل كل عنصر في المصفوفة على مورد <code>URL_PREVIEW</code> خاص به لأن <a href="api/forms/signals/applyEach"><code>applyEach</code></a> تسجّل قواعد المخطط لكل عنصر على حدة. فعندما يضيف المستخدم رابطًا، تعمل <code>create</code> لحقل العنصر الجديد. وعندما يُزال رابط (لم يُعرض ذلك هنا، لكنه نمط شائع)، يفكك إطار العمل حاقن ذلك الحقل مع المورد.</p>
+  </div><p>يحصل كل عنصر في المصفوفة (array) على resource <code>URL_PREVIEW</code> خاص به لأن <a href="api/forms/signals/applyEach"><code>applyEach</code></a> تسجّل قواعد الـ schema لكل عنصر على حدة. فعندما يضيف المستخدم رابطًا، تعمل <code>create</code> لحقل العنصر الجديد. وعندما يُزال رابط (لم يُعرض ذلك هنا، لكنه نمط شائع)، يفكك إطار العمل (framework) الـ injector الخاص بذلك الحقل مع الـ resource.</p>
 
   <h2 id="next-steps">
     <a href="#next-steps" class="docs-anchor" tabindex="-1" aria-label="رابط إلى الخطوات التالية">الخطوات التالية</a>
   </h2>
-  <p>تذكّر أن البيانات الوصفية وُجدت لكي تنتقل البيانات التفاعلية مع الحقل عبر تركيب المخططات، وتتراكم عبر القواعد، وتُفكَّك مع دورة حياة الحقل. وهي تستفيد من النظام نفسه الذي تستخدمه مدقِّقات Angular المدمجة، ويمكن تكييفها مع حالات استخدامك.</p>
-<p>للاطلاع على توثيق مفصل للواجهات البرمجية، راجع:</p>
+  <p>تذكّر أن الـ metadata وُجد لكي تنتقل البيانات التفاعلية مع الحقل عبر تركيب الـ schemas، وتتراكم عبر القواعد، وتُفكَّك مع دورة حياة (lifecycle) الحقل. وهو يستفيد من النظام نفسه الذي تستخدمه الـ validators المدمجة في Angular، ويمكن تكييفه مع حالات استخدامك.</p>
+<p>للاطلاع على توثيق مفصل للـ APIs، راجع:</p>
 
   <ul class="docs-list">
-    <li><a href="api/forms/signals/createMetadataKey"><code>createMetadataKey()</code></a> - تعريف مفتاح بيانات وصفية مع دالة اختزال اختيارية</li>
-<li><a href="api/forms/signals/createManagedMetadataKey"><code>createManagedMetadataKey()</code></a> - تعريف مفتاح بيانات وصفية واعٍ بدورة الحياة</li>
-<li><a href="api/forms/signals/metadata"><code>metadata()</code></a> - الإسهام بقيمة في مفتاح بيانات وصفية داخل مخطط</li>
-<li><a href="api/forms/signals/MetadataReducer"><code>MetadataReducer</code></a> - دوال الاختزال المدمجة لجمع الإسهامات</li>
+    <li><a href="api/forms/signals/createMetadataKey"><code>createMetadataKey()</code></a> - تعريف مفتاح metadata مع reducer اختياري</li>
+<li><a href="api/forms/signals/createManagedMetadataKey"><code>createManagedMetadataKey()</code></a> - تعريف مفتاح metadata واعٍ بدورة الحياة</li>
+<li><a href="api/forms/signals/metadata"><code>metadata()</code></a> - الإسهام بقيمة في مفتاح metadata داخل schema</li>
+<li><a href="api/forms/signals/MetadataReducer"><code>MetadataReducer</code></a> - الـ reducers المدمجة لجمع الإسهامات</li>
 
   </ul>
-  <p>وللمزيد من الأدلة ذات الصلة حول نماذج الإشارات، اطّلع على:</p>
+  <p>وللمزيد من الأدلة ذات الصلة حول الـ signal forms، اطّلع على:</p>
 
     <nav class="docs-pill-row">
       
